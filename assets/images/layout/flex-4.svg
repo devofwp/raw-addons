@@ -1,0 +1,42 @@
+<svg width="133" height="77" viewBox="0 0 133 77" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="132" height="76" transform="translate(0.906006 0.587769)" fill="white"/>
+<rect x="112.467" y="10.0643" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="112.467" y="17.2474" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="71.7642" y="10.0643" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="71.7642" y="17.2474" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="112.467" y="34.7057" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="112.467" y="41.8888" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="71.7642" y="34.7057" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="71.7642" y="41.8888" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="112.467" y="59.347" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="112.467" y="66.5302" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="71.7642" y="59.347" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="71.7642" y="66.5302" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="25.6924" y="59.347" width="9.85595" height="2.56476" rx="1.28238" fill="#565656"/>
+<rect x="25.6924" y="66.5302" width="15.787" height="1.39455" rx="0.697277" fill="#565656"/>
+<rect x="92.4625" y="6.7085" width="16.9877" height="15.2893" rx="1.75" fill="#FF7D80" stroke="black" stroke-width="0.5"/>
+<rect x="51.7599" y="6.7085" width="16.9877" height="15.2893" rx="1.75" fill="#AEFFA7" stroke="black" stroke-width="0.5"/>
+<rect x="92.4625" y="31.3499" width="16.9877" height="15.2893" rx="1.75" fill="#8CEAE6" stroke="black" stroke-width="0.5"/>
+<rect x="51.7599" y="31.3499" width="16.9877" height="15.2893" rx="1.75" fill="#81BBFF" stroke="black" stroke-width="0.5"/>
+<rect x="92.4625" y="55.9912" width="16.9877" height="15.2893" rx="1.75" fill="#FFD75A" stroke="black" stroke-width="0.5"/>
+<rect x="51.7599" y="55.9912" width="16.9877" height="15.2893" rx="1.75" fill="#FFB35A" stroke="black" stroke-width="0.5"/>
+<rect x="5.68811" y="55.9912" width="16.9877" height="15.2893" rx="1.75" fill="#8AFF88" stroke="black" stroke-width="0.5"/>
+<rect x="5.43811" y="6.4585" width="39.7166" height="41.3282" rx="3" fill="#81A5B5"/>
+<mask id="mask0_298_91" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="5" y="6" width="41" height="42">
+<rect x="5.43811" y="6.521" width="39.7166" height="41.3282" rx="3" fill="#E4F7FF"/>
+</mask>
+<g mask="url(#mask0_298_91)">
+<mask id="mask1_298_91" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-7" y="2" width="64" height="46">
+<rect x="-6.38586" y="2.0509" width="63.3647" height="45.7982" rx="3" fill="#9ECFE6"/>
+</mask>
+<g mask="url(#mask1_298_91)">
+<path d="M15.2831 30.0505C16.322 29.3926 17.6921 29.4039 18.7432 30.0791L56.302 54.2072C58.3851 55.5454 58.045 58.515 55.715 59.3326L19.8096 71.933C18.8885 72.2563 17.8512 72.1414 17.0195 71.624L-13.0696 52.9044C-14.9243 51.7505 -14.9679 49.2089 -13.1527 48.0594L15.2831 30.0505Z" fill="#14BD8C"/>
+<path d="M31.0151 28.2929C31.9164 27.4458 33.2748 27.1994 34.4394 27.6716L76.2915 44.6416C78.5854 45.5717 78.7961 48.5475 76.6553 49.78L44.045 68.5543C43.1971 69.0425 42.1537 69.1209 41.2393 68.7652L7.80442 55.7577C5.77613 54.9686 5.26225 52.4956 6.82199 51.0297L31.0151 28.2929Z" fill="#087050"/>
+<path d="M23.6985 17.5036C23.6985 19.1908 22.1521 20.5585 20.2446 20.5585C18.337 20.5585 16.7906 19.1908 16.7906 17.5036C16.7906 15.8165 18.337 14.4487 20.2446 14.4487C22.1521 14.4487 23.6985 15.8165 23.6985 17.5036Z" fill="#FFC306"/>
+</g>
+</g>
+<rect x="5.68811" y="6.7085" width="39.2166" height="40.8282" rx="2.75" stroke="black" stroke-width="0.5"/>
+<rect x="9.86035" y="26.0708" width="14.6937" height="2.12545" rx="1.06273" fill="white"/>
+<rect x="9.86035" y="32.2719" width="30.8719" height="2.8015" rx="1.40075" fill="white"/>
+<rect x="9.86035" y="39.1489" width="10.8541" height="3.18992" rx="1.59496" fill="white"/>
+</svg>

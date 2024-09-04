@@ -1,0 +1,115 @@
+<?php
+/**
+ * @author  DevofWP
+ * @since   1.0
+ * @version 1.2
+ */
+
+namespace RawAddons\Elementor\Addons;
+
+use RawAddons\Helper\Fns;
+use RawAddons\Abstracts\ElementorBase;
+use RawAddons\Traits\PostTraits;
+
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Post Class
+ */
+class PostSlider extends ElementorBase {
+	use PostTraits;
+
+	/**
+	 * Class Constructor
+	 *
+	 * @param $data
+	 * @param $args
+	 *
+	 * @throws \Exception
+	 */
+	public function __construct( $data = [], $args = null ) {
+		$this->dowp_name = esc_html__( 'Post Slider', 'raw-addons' );
+		$this->dowp_base = 'dowp-post-slider';
+		parent::__construct( $data, $args );
+	}
+
+	/**
+	 * Register Controls
+	 *
+	 * @return void
+	 */
+	protected function register_controls() {
+		//Layout
+		$this->layout( $this );
+
+		//Global
+		$this->section_title( $this );
+		$this->slider_settings( $this );
+
+		//Post Content
+		$this->thumbnail_settings( $this );
+		$this->title_settings( $this );
+		$this->excerpt_settings( $this );
+		$this->meta_settings( $this );
+		$this->separate_category( $this );
+		$this->readmore_settings( $this );
+		$this->post_card_settings( $this );
+	}
+
+	/**
+	 * Content Render
+	 *
+	 * @return void
+	 */
+	protected function render() {
+		$data = $this->get_settings();
+
+		$args  = Fns::query_args( $data );
+		$query = new \WP_Query( $args );
+
+		$common_clsss  = 'raw_addons-post-card raw_addons-blog-item';
+		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		$blog_style    = 'blog-' . $data['layout'];
+		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
+		$post_classes  = Fns::class_list( [
+			"raw_addons-blog-item $different_cat",
+			$common_clsss,
+			$blog_style,
+		] );
+
+		$dataSlick = Fns::slack_args( $data );
+		$sliderCol = 'slider-col-' . $dataSlick['slidesToShow'];
+		?>
+        <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] . ' ' . $sliderCol ) ?>">
+			<?php if ( $query->have_posts() ) : ?>
+                <div class="row swiper swiper-container">
+                    <div class="dowp-post-slider swiper-wrapper" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+						<?php while ( $query->have_posts() ) : $query->the_post(); ?>
+                            <div class="item swiper-slide">
+                                <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
+									<?php Fns::get_template( "elementor/post-slider/{$data['layout']}", $data ); ?>
+                                </article>
+                            </div>
+						<?php
+						endwhile; ?>
+                    </div>
+
+                    <div class="swiper-pagination"></div>
+
+                      <!-- If we need navigation buttons -->
+                      <div class="swiper-button-prev"></div>
+                      <div class="swiper-button-next"></div>
+
+                      <!-- If we need scrollbar -->
+                      <div class="swiper-scrollbar"></div>
+                </div>
+			<?php endif; ?>
+			<?php wp_reset_postdata(); ?>
+        </div>
+		<?php
+	}
+
+}

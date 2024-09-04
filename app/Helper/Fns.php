@@ -1,0 +1,953 @@
+<?php
+
+namespace RawAddons\Helper;
+
+use RawAddons\Modules\PostMeta;
+
+class Fns {
+
+	public static function doing_it_wrong( $function, $message, $version ) {
+		// @codingStandardsIgnoreStart
+		$message .= ' Backtrace: ' . wp_debug_backtrace_summary();
+		_doing_it_wrong( $function, $message, $version );
+	}
+
+	/**
+	 * @param        $template_name
+	 * @param string $template_path
+	 * @param string $default_path
+	 *
+	 * @return mixed|void
+	 */
+	public static function locate_template( $template_name, $template_path = '', $default_path = '' ) {
+		$template_name = $template_name . ".php";
+		if ( ! $template_path ) {
+			$template_path = 'raw-addons/';
+		}
+
+		if ( ! $default_path ) {
+			$default_path = untrailingslashit( RAW_ADDONS_BASE_DIR ) . '/templates/';
+		}
+
+		$template_files = trailingslashit( $template_path ) . $template_name;
+
+		$template = locate_template( apply_filters( 'dowp_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
+
+		// Get default template/.
+		if ( ! $template ) {
+			$template = trailingslashit( $default_path ) . $template_name;
+		}
+
+		return apply_filters( 'dowp_locate_template', $template, $template_name );
+	}
+
+	/**
+	 * Template Content
+	 *
+	 * @param string $template_name Template name.
+	 * @param array $args Arguments. (default: array).
+	 * @param string $template_path Template path. (default: '').
+	 * @param string $default_path Default path. (default: '').
+	 */
+	public static function get_template( $template_name, $args = null, $template_path = '', $default_path = '' ) {
+
+		if ( ! empty( $args ) && is_array( $args ) ) {
+			extract( $args ); // @codingStandardsIgnoreLine
+		}
+
+		$located = self::locate_template( $template_name, $template_path, $default_path );
+
+
+		if ( ! file_exists( $located ) ) {
+			// translators: %s template
+			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'classified-listing' ), '<code>' . $located . '</code>' ), '1.0' );
+
+			return;
+		}
+
+		// Allow 3rd party plugin filter template file from their plugin.
+		$located = apply_filters( 'dowp_get_template', $located, $template_name, $args );
+
+		do_action( 'dowp_before_template_part', $template_name, $located, $args );
+
+		include $located;
+
+		do_action( 'dowp_after_template_part', $template_name, $located, $args );
+	}
+
+	/**
+	 * Get Asset URL
+	 * @return string
+	 */
+	public static function get_assets_url( $path = null ) {
+		return RAW_ADDONS_BASE_URL . 'assets/' . $path;
+	}
+
+	/**
+	 * Class list
+	 *
+	 * @param $clsses
+	 *
+	 * @return string
+	 */
+	public static function class_list( $clsses ): string {
+		return trim( implode( ' ', $clsses ) );
+	}
+
+	/**
+	 * Get all Post Type
+	 * @return array
+	 */
+	public static function get_post_types( $exc = '' ) {
+		$post_types = get_post_types(
+			[
+				'public' => true,
+			],
+			'objects'
+		);
+		$post_types = wp_list_pluck( $post_types, 'label', 'name' );
+
+		$exclude = [ 'attachment', 'revision', 'nav_menu_item', 'elementor_library', 'tpg_builder', 'e-landing-page', 'elementor-raw_addons' ];
+		if ( $exc ) {
+			$exclude = array_merge( $exclude, $exc );
+		}
+
+		foreach ( $exclude as $ex ) {
+			unset( $post_types[ $ex ] );
+		}
+
+		return $post_types;
+	}
+
+
+	/**
+	 * Get Nav menu list
+	 * @return array
+	 */
+	public static function nav_menu_list() {
+		$nav_menus     = wp_get_nav_menus();
+		$nav_list      = [];
+		$nav_list['0'] = __( 'Select A Menu', 'raw-addons' );
+		foreach ( (array) $nav_menus as $_nav_menu ) {
+			$nav_list[ $_nav_menu->term_id ] = $_nav_menu->name;
+		}
+
+		return $nav_list;
+	}
+
+	/**
+	 * Check WooCommerce is installed or not
+	 * @return false|string
+	 */
+	public static function is_woocommerce() {
+		if ( class_exists( 'WooCommerce' ) ) {
+			return "woo";
+		}
+
+		return false;
+	}
+
+	/**
+	 * Render Elementor Link
+	 *
+	 * @param $link
+	 * @param $context
+	 *
+	 * @return void
+	 */
+	public static function el_link( $link, $context = 'start', $class = 'dwp-link', $empty_check = false ) {
+
+		if ( $empty_check && empty( $link['url'] ) ) {
+			return;
+		}
+
+		$target   = $link['is_external'] ? '_blank' : '_self';
+		$nofollow = $link['nofollow'] ? "nofollow" : '';
+
+		if ( 'start' === $context ) {
+			printf(
+				'<a href="%s" class="%s" target="%s" rel="%s">',
+				! empty( $link['url'] ) ? esc_url( $link['url'] ) : '#',
+				esc_attr( $class ),
+				esc_attr( $target ),
+				esc_attr( $nofollow )
+			);
+		}
+
+		if ( 'end' === $context ) {
+			echo '</a>';
+		}
+
+	}
+
+	/**
+	 * Link Attribute
+	 *
+	 * @param $link
+	 *
+	 * @return void
+	 */
+	public static function link_attr( $link ) {
+		if ( empty( $link['url'] ) ) {
+			return;
+		}
+		$attr = "href={$link['url']}";
+		$attr .= ! empty( $link['is_external'] ) ? " target=_blank" : '';
+		$attr .= ! empty( $link['nofollow'] ) ? " rel=nofollow" : '';
+		echo esc_attr( $attr );
+	}
+
+	/**
+	 * Print Validated html tags
+	 *
+	 * @param $tag
+	 * @param $context
+	 * @param $class
+	 *
+	 * @return void
+	 */
+	public static function heading( $tag, $context = 'start', $class = '' ) {
+		$allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'p',
+			'div',
+		] );
+
+		$title_tag = in_array( strtolower( $tag ), $allowed_tags, true ) ? $tag : 'div';
+
+		if ( 'start' === $context ) {
+			printf( '<%s class="%s">', esc_attr( $title_tag ), esc_attr( $class ) );
+		}
+
+		if ( 'end' === $context ) {
+			printf( '</%s>', esc_attr( $title_tag ) );
+		}
+	}
+
+	/**
+	 * Label change with language dir
+	 *
+	 * @param $rtl_label
+	 * @param $rtr_label
+	 *
+	 * @return mixed
+	 */
+	public static function label_rtl( $rtl_label, $rtr_label ) {
+		return is_rtl() ? $rtl_label : $rtr_label;
+	}
+
+	/**
+	 * Elementor Animation List
+	 *
+	 * @return array
+	 */
+	public static function el_animation() {
+		return [
+			""                       => __( "None", "dowp-core" ),
+			'toptobottom'            => __( 'Top to Bottom', 'dowp-core' ),
+			'bottomtotop'            => __( 'Bottom to Top', 'dowp-core' ),
+			'lefttoright'            => __( 'Left to Right', 'dowp-core' ),
+			'righttoleft'            => __( 'Right to Left', 'dowp-core' ),
+			"grow"                   => __( "Grow", "dowp-core" ),
+			"shrink"                 => __( "Shrink", "dowp-core" ),
+			"pulse"                  => __( "Pulse", "dowp-core" ),
+			"pulse-grow"             => __( "Pulse Grow", "dowp-core" ),
+			"pulse-shrink"           => __( "Pulse Shrink", "dowp-core" ),
+			"push"                   => __( "Push", "dowp-core" ),
+			"pop"                    => __( "Pop", "dowp-core" ),
+			"bounce-in"              => __( "Bounce In", "dowp-core" ),
+			"bounce-out"             => __( "Bounce Out", "dowp-core" ),
+			"rotate"                 => __( "Rotate", "dowp-core" ),
+			"grow-rotate"            => __( "Grow Rotate", "dowp-core" ),
+			"float"                  => __( "Float", "dowp-core" ),
+			"sink"                   => __( "Sink", "dowp-core" ),
+			"bob"                    => __( "Bob", "dowp-core" ),
+			"hang"                   => __( "Hang", "dowp-core" ),
+			"skew"                   => __( "Skew", "dowp-core" ),
+			"skew-forward"           => __( "Skew Forward", "dowp-core" ),
+			"skew-backward"          => __( "Skew Backward", "dowp-core" ),
+			"wobble-vertical"        => __( "Wobble Vertical", "dowp-core" ),
+			"wobble-horizontal"      => __( "Wobble Horizontal", "dowp-core" ),
+			"wobble-to-bottom-right" => __( "Wobble To Bottom Right", "dowp-core" ),
+			"wobble-to-top-right"    => __( "Wobble To Top Right", "dowp-core" ),
+			"wobble-top"             => __( "Wobble Top", "dowp-core" ),
+			"wobble-bottom"          => __( "Wobble Bottom", "dowp-core" ),
+			"wobble-skew"            => __( "Wobble Skew", "dowp-core" ),
+			"buzz"                   => __( "Buzz", "dowp-core" ),
+			"buzz-out"               => __( "Buzz Out", "dowp-core" ),
+		];
+	}
+
+	/**
+	 * Grid Columns
+	 *
+	 * @return mixed|null
+	 */
+	public static function column_list() {
+		$columns = [
+			''   => __( '-Select-', 'raw-addons' ),
+			'2'  => __( '6 Columns', 'raw-addons' ),
+			'20' => __( '5 Columns', 'raw-addons' ),
+			'3'  => __( '4 Columns', 'raw-addons' ),
+			'4'  => __( '3 Columns', 'raw-addons' ),
+			'6'  => __( '2 Columns', 'raw-addons' ),
+			'12' => __( '1 Columns', 'raw-addons' ),
+		];
+
+		return apply_filters( 'raw_addons_gird_columns', $columns );
+	}
+
+
+	/**
+	 * Grid Columns
+	 *
+	 * @return mixed|null
+	 */
+	public static function slider_list() {
+		$columns = [
+			''   => __( '-Select', 'raw-addons' ),
+			'1'  => __( '1 Columns', 'raw-addons' ),
+			'2'  => __( '2 Columns', 'raw-addons' ),
+			'3'  => __( '3 Columns', 'raw-addons' ),
+			'4'  => __( '4 Columns', 'raw-addons' ),
+			'5'  => __( '5 Columns', 'raw-addons' ),
+			'6'  => __( '6 Columns', 'raw-addons' ),
+			'7'  => __( '7 Columns', 'raw-addons' ),
+			'8'  => __( '8 Columns', 'raw-addons' ),
+			'9'  => __( '9 Columns', 'raw-addons' ),
+			'10' => __( '10 Columns', 'raw-addons' ),
+		];
+
+		return apply_filters( 'raw_addons_slider_columns', $columns );
+	}
+
+	/**
+	 * Grid Column
+	 *
+	 * @param $data
+	 *
+	 * @return string
+	 */
+	public static function grid_column( $data ) {
+		$default = [ '4', '6', '12' ];
+
+		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
+			$default = [ '6', '6', '12' ];
+		}
+
+		$grid_column_lg = ! empty( $data['grid_column'] ) ? $data['grid_column'] : $default[0];
+		$grid_column_md = ! empty( $data['grid_column_tablet'] ) ? $data['grid_column_tablet'] : $default[1];
+		$grid_column_sm = ! empty( $data['grid_column_mobile'] ) ? $data['grid_column_mobile'] : $default[2];
+
+		return "col-lg-$grid_column_lg col-md-$grid_column_md col-sm-$grid_column_sm col-$grid_column_sm";
+	}
+
+	/**
+	 * Get Slack Arguments
+	 *
+	 * @param $args
+	 *
+	 * @return array
+	 */
+	public static function slack_args( $data ) {
+
+		$default = [ '4', '2', '1' ];
+
+		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
+			$default = [ '2', '2', '1' ];
+		}
+
+		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
+		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
+		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
+
+		$is_fade = (bool) $data['fade'];
+
+		if ( $is_fade ) {
+			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+		}
+
+		return [
+			'dots'           => (bool) $data['dots'],
+			'arrows'         => (bool) $data['arrows'],
+			'fade'           => $is_fade,
+			'autoplay'       => (bool) $data['autoplay'],
+			'adaptiveHeight' => (bool) $data['adaptiveHeight'],
+			'infinite'       => (bool) $data['infinite'],
+			'draggable'      => (bool) $data['draggable'],
+			'rtl'            => is_rtl(),
+			'speed'          => absint( $data['speed'] ),
+			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
+			'slidesToShow'   => $slider_column_lg,
+			'slidesToScroll' => $slider_column_lg,
+			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
+			'touchThreshold' => 100,
+			'responsive'     => [
+				[
+					'breakpoint' => 1240,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_md,
+						'slidesToScroll' => $slider_column_md,
+						'infinite'       => true,
+						'dots'           => true
+					]
+				],
+				[
+					'breakpoint' => 768,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_sm,
+						'slidesToScroll' => $slider_column_sm
+					]
+				],
+				[
+					'breakpoint' => 480,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_sm,
+						'slidesToScroll' => $slider_column_sm
+					]
+				]
+			]
+		];
+
+
+	}
+
+	/**
+	 * Post Query Arguments
+	 *
+	 * @param $data
+	 *
+	 * @return array
+	 */
+	public static function query_args( $data ) {
+		$args = [
+			'post_type'           => 'post',
+			'ignore_sticky_posts' => 1,
+
+			'post_status' => 'publish',
+		];
+
+		if ( $data['post_limit'] ) {
+			$args['posts_per_page'] = $data['post_limit'];
+		} else {
+			if ( $data['layout'] == 'flex-1' ) {
+				$args['posts_per_page'] = 5;
+			}
+		}
+
+
+		if ( ! empty( $data['category'] ) || ! empty( $data['post_tag'] ) ) {
+			$args['tax_query']['relation'] = $data['tax_relation'];
+
+			if ( ! empty( $data['category'] ) ) {
+				$args['tax_query'][] = [
+					'taxonomy' => 'category',
+					'field'    => 'id',
+					'terms'    => $data['category'],
+				];
+			}
+
+			if ( ! empty( $data['post_tag'] ) ) {
+				$args['tax_query'][] = [
+					'taxonomy' => 'post_tag',
+					'field'    => 'id',
+					'terms'    => $data['post_tag'],
+				];
+			}
+
+		}
+
+		if ( ! empty( $data['tags'] ) ) {
+			$args['tag_slug__in'] = $data['tags'];
+		}
+
+		if ( ! empty ( $data['orderby'] ) ) {
+			$args['orderby'] = $data['orderby'];
+		}
+
+		if ( ! empty( $data['order'] ) ) {
+			$args['order'] = $data['order'];
+		}
+
+
+		if ( ! empty( $data['post_id'] ) ) {
+			$args['post__in'] = $data['post_id'];
+		}
+
+		if ( ! empty( $data['exclude'] ) ) {
+			$args['post__not_in'] = $data['exclude'];
+		}
+
+		if ( $data['offset'] ) {
+			$args['offset'] = $data['offset'];
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Contact markup render
+	 *
+	 * @param $instance
+	 *
+	 * @return false|string
+	 */
+	public static function contact_render( $instance ) {
+		ob_start();
+		?>
+        <div class="raw_addons-contact-widget-wrapper">
+            <ul>
+				<?php if ( ! empty( $instance['address'] ) ) : ?>
+                    <li>
+                        <p><?php echo esc_html( $instance['address'] ); ?></p>
+                    </li>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $instance['phone'] ) ) : ?>
+                    <li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
+                    </li>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $instance['mail'] ) ) : ?>
+                    <li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
+                    </li>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $instance['website'] ) ) : ?>
+                    <li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
+                    </li>
+				<?php endif; ?>
+            </ul>
+        </div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * Get posts list by post type
+	 *
+	 * @param $post_type
+	 *
+	 * @return array
+	 */
+	public static function posts_list( $post_type = 'post' ) {
+		$posts = get_posts( [
+			'numberposts' => - 1,
+			'post_type'   => $post_type
+		] );
+
+		$categories = [];
+		foreach ( $posts as $pn_cat ) {
+			$categories[ $pn_cat->ID ] = get_the_title( $pn_cat->ID );
+		}
+
+		return $categories;
+	}
+
+	/**
+	 * Get Taxonomies Lists
+	 *
+	 * @param $taxonomy
+	 *
+	 * @return array
+	 */
+	public static function taxonomies_list( $taxonomy = 'category' ) {
+		$categories = get_categories( [
+			'taxonomy' => $taxonomy
+		] );
+
+		$category_dropdown = [];
+		if ( ! empty( $categories ) ) {
+			foreach ( $categories as $category ) {
+				$category_dropdown[ $category->term_id ] = $category->name;
+			}
+		}
+
+		return $category_dropdown;
+	}
+
+	/**
+	 * Get All Image Sizes
+	 *
+	 * @return array
+	 */
+	public static function image_size_lists() {
+		global $_wp_additional_image_sizes;
+		$image_sizes = [
+			'full'      => __( 'Full', 'raw-addons' ),
+			'large'     => __( 'Large', 'raw-addons' ),
+			'medium'    => __( 'Medium', 'raw-addons' ),
+			'thumbnail' => __( 'Thumbnail', 'raw-addons' ),
+		];
+		if ( ! empty( $_wp_additional_image_sizes ) ) {
+			foreach ( $_wp_additional_image_sizes as $index => $item ) {
+				$image_sizes[ $index ] = __( ucwords( $index . ' - ' . $item['width'] . 'x' . $item['height'] ), 'raw-addons' );
+			}
+		}
+
+		return $image_sizes;
+	}
+
+	/**
+	 * Flex post dynamic classes
+	 *
+	 * @param $layout
+	 * @param $count
+	 *
+	 * @return string
+	 */
+	public static function dynamic_classes( $layout, $count ) {
+		switch ( $layout ) {
+			case 'flex-1':
+			case 'flex-12':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				break;
+			case 'flex-2':
+				$classes = $count === 1 ? 'has-big-image is-overlay-layout' : '';
+				$classes .= in_array( $count, [ 2, 3, 4 ] ) ? 'flex-list-layout' : '';
+				break;
+			case 'flex-3':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 2, 3, 4, 5, 6, 7 ] ) ? 'flex-list-layout' : '';
+				break;
+			case 'flex-4':
+			case 'flex-5':
+			case 'flex-6':
+				$classes = $count === 1 ? 'has-big-image is-overlay-layout' : 'flex-list-layout';
+				break;
+			case 'flex-7':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 1, 2, 3, 4, 5 ] ) ? ' is-overlay-layout' : '';
+				break;
+			case 'flex-8':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 1, 2, 3 ] ) ? ' is-overlay-layout' : '';
+				break;
+			case 'flex-9':
+			case 'flex-10':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 1, 2, 3, 4 ] ) ? ' is-overlay-layout' : '';
+				break;
+			case 'flex-11':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= ' flex-list-layout';
+				break;
+			default:
+				$classes = '';
+				break;
+		}
+
+
+		return ' ' . $classes;
+	}
+
+	public static function loader_spin() {
+		echo '<div class="dowp-loader"><div></div><div></div></div>';
+	}
+
+	public static function html_all( $html, $all_html = false, $echo = true ) {
+		if ( ! $html ) {
+			return;
+		}
+
+		$html   = stripslashes_deep( $html );
+		$output = $all_html ? $html : wp_kses_post( $html );
+
+		if ( $echo ) {
+			echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		} else {
+			return $output;
+		}
+	}
+
+	public static function html( $html, $context = '', $echo = true ) {
+
+		if ( 'plain' === $context ) {
+			$tags = [
+				'a'    => [ 'href' => [] ],
+				'b'    => [],
+				'span' => [ 'class' => [] ],
+				'p'    => [ 'class' => [] ]
+			];
+		} elseif ( 'social' === $context ) {
+			$tags = [
+				'a' => [ 'href' => [] ],
+				'b' => []
+			];
+		} elseif ( 'allow_link' === $context ) {
+			$tags = [
+				'a'   => [
+					'class'  => [],
+					'href'   => [],
+					'rel'    => [],
+					'title'  => [],
+					'target' => [],
+				],
+				'img' => [
+					'alt'    => [],
+					'class'  => [],
+					'height' => [],
+					'src'    => [],
+					'srcset' => [],
+					'width'  => [],
+				],
+				'b'   => []
+			];
+		} elseif ( 'allow_title' === $context ) {
+			$tags = [
+				'a'      => [
+					'class'  => [],
+					'href'   => [],
+					'rel'    => [],
+					'title'  => [],
+					'target' => [],
+				],
+				'br'     => [],
+				'p'      => [],
+				'span'   => [
+					'class' => [],
+					'style' => [],
+				],
+				'img'    => [
+					'alt'    => [],
+					'class'  => [],
+					'height' => [],
+					'src'    => [],
+					'srcset' => [],
+					'width'  => [],
+				],
+				'b'      => [],
+				'strong' => [],
+			];
+		} else {
+			$tags = [
+				'a'          => [
+					'class'  => [],
+					'href'   => [],
+					'rel'    => [],
+					'title'  => [],
+					'target' => [],
+				],
+				'abbr'       => [
+					'title' => [],
+				],
+				'b'          => [],
+				'br'         => [],
+				'sub'        => [],
+				'blockquote' => [
+					'cite' => [],
+				],
+				'cite'       => [
+					'title' => [],
+				],
+				'code'       => [],
+				'del'        => [
+					'datetime' => [],
+					'title'    => [],
+				],
+				'dd'         => [],
+				'div'        => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'dl'         => [],
+				'dt'         => [],
+				'em'         => [],
+				'h1'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'h2'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'h3'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'h4'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'h5'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'h6'         => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+					'id'    => [],
+				],
+				'i'          => [
+					'class' => [],
+				],
+				'img'        => [
+					'alt'    => [],
+					'class'  => [],
+					'height' => [],
+					'src'    => [],
+					'srcset' => [],
+					'width'  => [],
+				],
+				'li'         => [
+					'class' => [],
+				],
+				'ol'         => [
+					'class' => [],
+				],
+				'p'          => [
+					'class' => [],
+				],
+				'q'          => [
+					'cite'  => [],
+					'title' => [],
+				],
+				'span'       => [
+					'class' => [],
+					'title' => [],
+					'style' => [],
+				],
+				'strike'     => [],
+				'strong'     => [],
+				'ul'         => [
+					'class' => [],
+				],
+				'iframe'     => [
+					'class'                 => [],
+					'id'                    => [],
+					'name'                  => [],
+					'src'                   => [],
+					'title'                 => [],
+					'frameBorder'           => [],
+					'width'                 => [],
+					'height'                => [],
+					'scrolling'             => [],
+					'allowvr'               => [],
+					'allow'                 => [],
+					'allowFullScreen'       => [],
+					'webkitallowfullscreen' => [],
+					'mozallowfullscreen'    => [],
+					'loading'               => [],
+				],
+			];
+		}
+		if ( $echo ) {
+			echo wp_kses( $html, $tags );
+		} else {
+			return $html;
+		}
+
+	}
+
+	/**
+	 * Blog Meta Style
+	 * @return array
+	 */
+	public static function blog_meta_list() {
+		return [
+			'author'   => __( 'Author', 'neuzin' ),
+			'date'     => __( 'Date', 'neuzin' ),
+			'category' => __( 'Category', 'neuzin' ),
+			'tag'      => __( 'Tag', 'neuzin' ),
+			'comment'  => __( 'Comment', 'neuzin' ),
+			'reading'  => __( 'Reading', 'neuzin' ),
+			'view'     => __( 'Views', 'neuzin' ),
+		];
+	}
+
+	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
+		?>
+        <div class="separate-meta">
+			<?php
+			PostMeta::get_meta( $post_type, [
+				'with_list' => false,
+				'with_icon' => false,
+				'include'   => $includes,
+			] );
+			?>
+        </div>
+		<?php
+
+	}
+
+	public static function entry_content( $limit = '' ) {
+		$length = $limit ?: neuzin_option( 'dowp_excerpt_limit' );
+		echo wp_trim_words( get_the_excerpt(), $length );
+	}
+
+
+	/**
+	 * Post reading time calculate
+	 *
+	 * @param $content
+	 * @param $is_zero
+	 * @param $reading_suffix
+	 *
+	 * @return string
+	 */
+	public static function reading_time_count( $content = '', $is_zero = false, $reading_suffix = '' ) {
+		global $post;
+		$post_content = $content ?? $post->post_content;
+		$word         = str_word_count( wp_strip_all_tags( strip_shortcodes( $post_content ) ) );
+		$m            = floor( $word / 200 );
+		$s            = floor( $word % 200 / ( 200 / 60 ) );
+		if ( $is_zero && $m < 10 ) {
+			$m = '0' . $m;
+		}
+		if ( $is_zero && $s < 10 ) {
+			$s = '0' . $s;
+		}
+		$suffix = $reading_suffix ? ' ' . $reading_suffix : null;
+
+		/* translators: used time as singular and plular */
+		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'dowp' ), $m );
+
+		if ( $m < 1 ) {
+			/* translators: used time as singular and plular */
+			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'dowp' ), $s );
+		}
+
+		return $text . $suffix;
+	}
+
+	public static function isColorDark( $hex = '' ) {
+		if ( '' == $hex ) {
+			return;
+		}
+		// Remove the hash at the start if it's there
+		$hex = str_replace( '#', '', $hex );
+
+		// Convert hex to RGB
+		$r = hexdec( substr( $hex, 0, 2 ) );
+		$g = hexdec( substr( $hex, 2, 2 ) );
+		$b = hexdec( substr( $hex, 4, 2 ) );
+
+		// Calculate the brightness (luminance)
+		// Using the formula for luminance: (0.299 * R + 0.587 * G + 0.114 * B)
+		$luminance = ( 0.299 * $r + 0.587 * $g + 0.114 * $b ) / 255;
+
+		// Return true if the color is dark, otherwise false
+		return $luminance < 0.8;
+	}
+
+}
+
+

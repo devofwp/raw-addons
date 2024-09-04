@@ -1,0 +1,25 @@
+<svg width="133" height="76" viewBox="0 0 133 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="132" height="76" transform="translate(0.906006)" fill="white"/>
+<rect x="6.7063" y="5.87079" width="50.8146" height="64.9737" rx="3" fill="#81A5B5"/>
+<mask id="mask0_318_456" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="6" y="5" width="52" height="66">
+<rect x="6.7063" y="5.96906" width="50.8146" height="64.9737" rx="3" fill="#E4F7FF"/>
+</mask>
+<g mask="url(#mask0_318_456)">
+<mask id="mask1_318_456" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-9" y="-2" width="82" height="73">
+<rect x="-8.42163" y="-1.05865" width="81.0707" height="72.0012" rx="3" fill="#9ECFE6"/>
+</mask>
+<g mask="url(#mask1_318_456)">
+<path d="M19.8862 42.5062C20.86 41.7483 22.1203 41.7355 23.0556 42.4738L73.7794 82.5141C75.6071 83.9568 75.1726 87.2106 73.0289 88.1351L24.5722 109.031C23.7216 109.397 22.7836 109.283 22.0508 108.723L-18.5929 77.6517C-20.2076 76.4173 -20.1541 73.6658 -18.4904 72.371L19.8862 42.5062Z" fill="#14BD8C"/>
+<path d="M40.0199 39.5164C40.818 38.5946 42.0303 38.3332 43.0802 38.8564L99.3905 66.9124C101.469 67.9481 101.704 71.2334 99.7953 72.5834L55.5752 103.866C54.8206 104.4 53.8844 104.482 53.0573 104.086L8.16636 82.6266C6.32367 81.7457 5.82706 79.0029 7.21919 77.3952L40.0199 39.5164Z" fill="#087050"/>
+<path d="M30.0692 23.2351C30.0692 25.8876 28.0907 28.0379 25.6502 28.0379C23.2096 28.0379 21.2311 25.8876 21.2311 23.2351C21.2311 20.5826 23.2096 18.4324 25.6502 18.4324C28.0907 18.4324 30.0692 20.5826 30.0692 23.2351Z" fill="#FFC306"/>
+</g>
+</g>
+<rect x="6.9563" y="6.12079" width="50.3146" height="64.4737" rx="2.75" stroke="black" stroke-width="0.5"/>
+<rect x="12.3643" y="36.7041" width="18.7996" height="3.34151" rx="1.67075" fill="white"/>
+<rect x="12.3643" y="46.453" width="39.4985" height="4.40435" rx="2.20218" fill="white"/>
+<rect x="12.3643" y="57.2647" width="13.8871" height="5.015" rx="2.5075" fill="white"/>
+<rect x="100.291" y="6.21906" width="27.3933" height="27.4899" rx="1.75" fill="#FF7D80" stroke="black" stroke-width="0.5"/>
+<rect x="100.291" y="43.1046" width="27.3933" height="27.4899" rx="1.75" fill="#CD6FEE" stroke="black" stroke-width="0.5"/>
+<rect x="66.156" y="6.21906" width="27.3933" height="27.4899" rx="1.75" fill="#FFD75A" stroke="black" stroke-width="0.5"/>
+<rect x="66.156" y="43.1046" width="27.3933" height="27.4899" rx="1.75" fill="#62D8B6" stroke="black" stroke-width="0.5"/>
+</svg>

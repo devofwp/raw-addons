@@ -1,0 +1,87 @@
+<?php
+/**
+ * @author  DevOfWP
+ * @since   1.0
+ * @version 1.0
+ *
+ * Template variables:
+ *
+ * @var $link
+ * @var $bg_animation_2
+ * @var $bg_animation
+ * @var $image
+ * @var $icon_animation
+ * @var $thumbnail_size
+ * @var $image_invert
+ * @var $icon_type
+ * @var $image_icon
+ * @var $info_icon
+ * @var $button_style
+ * @var $title
+ * @var $sub_title
+ * @var $show_readmore_btn
+ * @var $read_more_btn
+ * @var $btn_visibility
+ * @var $btn_icon_position
+ * @var $show_btn_icon
+ * @var $button_icon
+ * @var $read_more_btn_text
+ */
+
+use RawAddons\Helper\Fns;
+use Elementor\Icons_Manager;
+?>
+
+<div class="dwp-info-box-wrapper">
+	<div class="service-box">
+		<header class="icon-holder">
+			<a <?php Fns::link_attr( $link ); ?>>
+				<?php
+				if ( 'image' == $icon_type ) {
+					echo "<div class='img-wrap animate-trigger'>";
+					echo wp_get_attachment_image( $image['id'], $thumbnail_size );
+					echo '</div>';
+				} else {
+					echo "<div class='elementor-icon animate-trigger'>";
+					Icons_Manager::render_icon( $info_icon );
+					echo '</div>';
+				}
+				?>
+			</a>
+		</header>
+
+		<div class="content-holder">
+			<?php if ( $title ) : ?>
+				<h3 class="info-title">
+					<a <?php Fns::link_attr( $link ); ?>>
+						<?php echo wp_kses_post( $title ); ?>
+					</a>
+				</h3>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $content ) ) : ?>
+				<div class="text"><?php echo wp_kses_post( $content ); ?></div>
+			<?php endif; ?>
+
+			<?php if ( 'hide' !== $btn_visibility ) : ?>
+				<footer class="info-footer <?php echo esc_attr( $btn_visibility ); ?>">
+					<?php
+					if ( ! empty( $link['url'] ) ) :
+						$class = 'readmore ' . $button_style;
+						?>
+						<a class="<?php echo esc_attr( $class ) ?>" <?php Fns::link_attr( $link ); ?>>
+							<span class="button-text"><?php echo esc_html( $read_more_btn ); ?></span>
+								<?php if ( $show_btn_icon ) : ?>
+									<span class="elementor-icon">
+								<?php Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] ); ?>
+							</span>
+							<?php endif; ?>
+						</a>
+					<?php
+					endif;
+					?>
+				</footer>
+			<?php endif; ?>
+		</div>
+	</div>
+</div>
