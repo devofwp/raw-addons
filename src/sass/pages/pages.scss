@@ -1,0 +1,38 @@
+.page-template-default {
+	&.layout-full-width {
+		.page-content-wrapper article {
+			padding-left: 120px;
+			padding-right: 120px;
+		}
+
+		.page-content-wrapper .post-thumbnail-wrap {
+			margin-left: -120px;
+			margin-right: -120px;
+		}
+	}
+
+	.site-content {
+		--dowp-container-width: 1220px;
+	}
+
+	.page-content-wrapper {
+		.post-thumbnail {
+			margin-bottom: 20px;
+			max-height: 460px;
+			img {
+				object-fit: cover;
+			}
+		}
+
+		.entry-title {
+			font-size: 36px;
+		}
+	}
+}
+
+@import 'home';
+@import 'blog';
+@import 'single';
+@import 'service';
+@import 'project';
+@import '404';

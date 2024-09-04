@@ -1,0 +1,160 @@
+// Video Icon Block
+.dowp-video-icon-wrapper {
+	position: relative;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	&:before {
+		position: absolute;
+		content: "";
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0,0,0,0);
+	}
+	.video-icon-inner {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+	}
+	.icon-box {
+		position: relative;
+		z-index: 1;
+	}
+	.video-popup-icon {
+		width: 85px;
+		height: 85px;
+		border-radius: 50%;
+		background-color: $white_color;
+		color: $primary_color;
+		line-height: 42px;
+		text-align: center;
+		font-size: 24px;
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		&:hover {
+			background-color: $primary_color;
+			color: $white_color;
+		}
+	}
+	.button-text {
+		margin-left: 24px;
+		display: inline-block;
+		font-size: 14px;
+		color: #70778b;
+		font-weight: 600;
+	}
+}
+
+.clip-path {
+	@media(max-width: 767px) {
+		clip-path: none !important;
+	}
+}
+@-webkit-keyframes sppbModalRipple {
+	0% {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 0;
+	}
+	to {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+
+@keyframes sppbModalRipple {
+	0% {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 0;
+	}
+	to {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+
+.icon-style1 .dowp-ripple-effect {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	top: 0;
+	box-shadow: 0 0 0 10px rgb(0 0 0 / 30%), 0 0 0 20px rgb(0 0 0 / 20%), 0 0 0 30px rgb(0 0 0 / 10%);
+	z-index: -1;
+	animation: sppbModalRipple 2s infinite;
+	border-radius: 50%;
+}
+
+.icon-style2 .dowp-ripple-effect {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	top: 0;
+	z-index: -1;
+	border-radius: 50%;
+}
+
+.icon-style2 .dowp-ripple-effect::before,
+.icon-style2 .dowp-ripple-effect::after {
+	content: "";
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border-style: solid;
+	border-color: $white_color;
+	border-width: 0.5px;
+	left: 0;
+	top: 0;
+	transition: 0.4s;
+}
+
+.icon-style2 .dowp-ripple-effect::before {
+	animation: toTopAnimation 2s linear infinite;
+}
+
+.icon-style2 .dowp-ripple-effect::after {
+	animation: toTopAnimation 3s linear infinite;
+}
+
+@-webkit-keyframes toTopAnimation {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.4);
+	}
+	100% {
+		transform: scale(1.8);
+		opacity: 0;
+	}
+}
+
+@keyframes toTopAnimation {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.4);
+	}
+	100% {
+		transform: scale(1.8);
+		opacity: 0;
+	}
+}

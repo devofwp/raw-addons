@@ -1,0 +1,283 @@
+// Ajax Search
+.dowp-hero-section-search {
+	position: relative;
+	z-index: 2;
+}
+.dowp-search-box-container {
+	&:not(.dowp-search-container)~#dowp_datafetch,
+	&:not(.dowp-search-container) #dowp_datafetch {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+.dowp-search-box-form {
+	width: 100%;
+	background: $white_color;
+	border: 1px solid $border_color;
+	border-radius: 100px;
+	padding-left: 20px;
+	.dowp-data-fetch {
+		position: absolute;
+		width: 100%;
+		left: 50%;
+		top: 80px;
+		border-radius: 12px;
+		padding: 20px;
+		transform: translateX(-50%);
+		z-index: 2;
+	}
+	.dowp-search-result-list {
+		+ .dowp-search-result-list {
+			border-top: 1px solid #D7D7D7;
+			padding-top: 10px;
+			margin-top: 10px;
+		}
+		.dowp-top-title {
+			color: $body_color;
+			font-size: $base_fs;
+			font-weight: 600;
+			i {
+				color: $meta_color;
+				font-size: 12px;
+				margin-right: 5px;
+			}
+			&:hover {
+				color: $primary_color;
+			}
+		}
+		.dowp-search-breadcrumb {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 5px;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			font-size: 14px;
+			font-weight: 400;
+			i {
+				color: $meta_color;
+				font-size: 12px;
+				margin-right: 5px;
+			}
+			a {
+				color: $body_color;
+				&:hover {
+					color: $primary_color;
+				}
+			}
+		}
+	}
+	.search-box-text-field,
+	.input-area,
+	.input-group-addon {
+		width: 100%;
+	}
+	.search-box-input {
+		font-size: $base_fs;
+		background-color: transparent;
+		color: $black_color;
+		width: 94%;
+		height: 60px;
+		border: none;
+		&:focus {
+			border: none;
+			outline: none;
+			box-shadow: none;
+		}
+	}
+	#cleanText {
+		cursor: pointer;
+		transition: 0.4s;
+		opacity: 0;
+		visibility: hidden;
+		color: $primary_color;
+	}
+	.category-selector {
+		position: relative;
+		min-width: 165px;
+		select {
+			border: none;
+			cursor: pointer;
+			width: 100%;
+		}
+		.nice-select {
+			box-sizing: border-box;
+			clear: both;
+			cursor: pointer;
+			outline: none;
+			transition: all 0.2s ease-in-out;
+			user-select: none;
+			white-space: nowrap;
+			width: auto;
+			&:after {
+				border-bottom: 2px solid #999;
+				border-right: 2px solid #999;
+				content: '';
+				display: block;
+				height: 8px;
+				margin-top: -4px;
+				pointer-events: none;
+				position: absolute;
+				right: 25px;
+				top: 40%;
+				transform-origin: 66% 66%;
+				transform: rotate(45deg);
+				transition: all 0.15s ease-in-out;
+				width: 8px;
+			}
+			span {
+				font-weight: 500;
+				font-size: 15px;
+				line-height: 18px;
+				color: $black_color;
+			}
+			.list {
+				font-size: 15px;
+				background-color: #fff;
+				border-radius: 5px;
+				box-shadow: 0 0 0 1px rgba(68, 68, 68, 0.11);
+				box-sizing: border-box;
+				opacity: 0;
+				visibility: hidden;
+				overflow: hidden;
+				margin: 0;
+				padding: 15px 20px;
+				pointer-events: none;
+				position: absolute;
+				top: 100%;
+				left: 0;
+				list-style: none;
+				transform-origin: 50% 0;
+				transform: scale(0.75) translateY(-21px);
+				transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;
+				z-index: 9;
+				li {
+					margin: 3px 0;
+					&.selected, &:hover {
+						color: $primary_color;
+					}
+				}
+			}
+			&.open {
+				.list {
+					opacity: 1;
+					visibility: visible;
+					pointer-events: auto;
+					transform: scale(1) translateY(16px);
+				}
+				&:after {
+					transform: rotate(-135deg);
+				}
+			}
+		}
+	}
+	.dowp-search-box-btn {
+		font-size: $base_fs;
+		font-weight: 700;
+		border-radius: 100px;
+		letter-spacing: 0.5px;
+		height: 60px;
+		width: 150px;
+		border: none;
+		background: linear-gradient(to left, $primary_color, $secondary_color, $primary_color, $secondary_color);
+		background-size: 300% 100%;
+		overflow: hidden;
+		transition: all 0.4s ease-in-out;
+		z-index: 5;
+		&:hover {
+			transition: all 0.4s ease-in-out;
+			background-position: 100% 0;
+		}
+	}
+	@media(max-width: 575px) {
+		display: block;
+		border-radius: 12px;
+		padding: 0 20px 20px;
+		.search-box-input {
+			border-bottom: 1px solid $border_color !important;
+		}
+		.category-selector {
+			margin-bottom: 20px;
+			padding: 15px 0;
+			border-bottom: 1px solid $border_color !important;
+		}
+	}
+}
+.dowp-search-container {
+	.dowp-data-fetch {
+		background-color: $white_color;
+		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+		text-align: left;
+		z-index: 3;
+	}
+	#cleanText {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+.dowp-search-text {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 15px;
+	margin-top: 25px;
+	.popular-label {
+		font-size: 15px;
+		font-weight: 600;
+	}
+	.dowp-search-key {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: inline-flex;
+		gap: 7px;
+		li {
+			position: relative;
+			display: inline-block;
+			a {
+				border-radius: 100px;
+				background-color: $body_bg_color;
+				border: 1px solid $border_color;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 13px;
+				font-weight: 500;
+				padding: 8px 15px;
+				color: $body_color;
+				line-height: 1.3;
+			}
+		}
+	}
+}
+.dowp-hero-section-content-wrapper .dowp-searchbox-container:not(.dowp-search-container)~#dowp_datafetch,
+.dowp-hero-section-content-wrapper .dowp-searchbox-container:not(.dowp-search-container) #dowp_datafetch {
+	opacity: 0;
+	visibility: hidden;
+}
+.dowp-search-box-form .search-box-text-field .search-box-input::-webkit-input-placeholder,
+.dowp-search-box-form .search-box-text-field .search-box-input::-moz-placeholder,
+.dowp-search-box-form .search-box-text-field .search-box-input:-ms-input-placeholder,
+.dowp-search-box-form .search-box-text-field .search-box-input::-ms-input-placeholder,
+.dowp-search-box-form .search-box-text-field .search-box-input::placeholder {
+	font-size: 1rem;
+	line-height: 19px;
+	color: #000;
+}
+.dowp-focus {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	transition: all .3s linear;
+	opacity: 0;
+	visibility: hidden;
+	background: linear-gradient(180deg, rgba(4, 3, 40, 0.3) 15.13%, rgba(0, 0, 0, 0.85) 100%);
+	z-index: 1;
+}
+.dowp-search-active .dowp-focus {
+	opacity: 1;
+	visibility: visible;
+}

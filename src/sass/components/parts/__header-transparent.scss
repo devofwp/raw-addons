@@ -1,0 +1,105 @@
+/* Transparent Header
+***************************/
+
+.has-trheader {
+	#dowp-sticky-placeholder {
+		height: 0 !important;
+	}
+	.neuzin-breadcrumb-wrapper *,
+	.neuzin-breadcrumb-wrapper .breadcrumb-area *,
+	.site-header .site-branding a,
+	.site-header .neuzin-navigation a,
+	.site-header .menu-icon-wrapper .neuzin-hamburger,
+	.site-header .menu-icon-wrapper li:not(.neuzin-button) a,
+	.site-header .neuzin-navigation ul li a {
+		color: $transparent_menu_color !important;
+	}
+
+	.site-header .menu-icon-wrapper li:not(.neuzin-button) a:hover,
+	.site-header .menu-icon-wrapper a:hover .dowp-icon-search,
+	.site-header .site-branding a:hover,
+	.site-header .menu-icon-wrapper .neuzin-hamburger:hover,
+	.site-header .neuzin-navigation a:hover {
+		color: $transparent_menu_hover !important;
+	}
+
+	&.has-menu-shadow.no-banner .site-header::before,
+	&.has-menu-shadow.has-banner .neuzin-breadcrumb-wrapper::after {
+		content: "";
+		background: rgba(0, 0, 0, 0);
+		background: -webkit-linear-gradient(top, rgb(0 0 0 / 58%) 0%, rgba(0, 0, 0, 0) 100%);
+		background: linear-gradient(to bottom, rgb(0 0 0 / 68%) 0%, rgba(0, 0, 0, 0) 100%);
+		top: 0;
+		position: absolute;
+		width: 100%;
+		height: 268px;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.site-header {
+		position: absolute;
+		width: 100%;
+		z-index: 999;
+		color: $white_color;
+
+		.main-header-section:not(.dowp-sticky .main-header-section) {
+			background: none !important;
+		}
+
+		.neuzin-navigation ul li.current-menu-item > a,
+		.neuzin-navigation ul li.current-menu-ancestor > a {
+			color: $transparent_menu_hover;
+		}
+
+		.neuzin-navigation ul li a svg {
+			opacity: 0.7;
+		}
+
+		.neuzin-topbar .caret svg,
+		.main-header-section .caret svg {
+			width: 9px;
+			height: 9px;
+		}
+
+		.neuzin-navigation ul > li > ul {
+			background-color: rgba($title_rgb, 0.9);
+		}
+		.neuzin-navigation ul li.mega-menu > ul.dropdown-menu ul {
+			background: none !important;
+		}
+
+		.neuzin-navigation ul > li > ul li > a:hover {
+			background-color: transparent;
+			color: $primary_light;
+		}
+
+		.menu-icon-wrapper svg {
+			color: currentColor;
+		}
+
+		.menu-icon-wrapper .has-hamburger svg path {
+			stroke: currentColor;
+		}
+
+		.menu-icon-wrapper .has-separator li::after {
+			background: $transparent_menu_color;
+			opacity: .5;
+		}
+	}
+
+	.dowp-sticky .main-header-section {
+		background: rgba($title_rgb, 0.94);
+	}
+}
+
+
+.dowp-sticky ~ .site-content .neuzin-breadcrumb-wrapper > * {
+	z-index: 10;
+}
+
+.has-trheader.neuzin-header-2 .menu-icon-wrapper li [class*=dowp-icon],
+.has-trheader.neuzin-header-3 .menu-icon-wrapper li [class*=dowp-icon],
+.has-trheader.neuzin-header-4 .menu-icon-wrapper li [class*=dowp-icon]{
+	border: none;
+}

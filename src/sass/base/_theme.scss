@@ -1,0 +1,114 @@
+body {
+	margin: 0;
+	background-color: $body_bg_color;
+}
+
+body .site {
+	opacity: 1;
+	transition: .3s;
+	transition-delay: 1s;
+}
+
+.content-area {
+	padding-top: 90px;
+	padding-bottom: 100px;
+}
+
+.no-trheader.no-banner .content-area {
+	padding-top: 64px;
+	padding-bottom: 80px;
+}
+
+.has-trheader.no-banner .content-area {
+	padding-top: 180px;
+}
+
+.neuzin-breadcrumb-wrapper.no-bg.no-color + div {
+	padding-top: 5px;
+}
+
+.post-edit-link {
+	position: absolute;
+	top: 0;
+	left: 0;
+	font-size: 13px;
+	color: $white_color !important;
+	background: rgba(0, 0, 0, 0.5);
+	padding: 5px 10px;
+	line-height: 1;
+	max-width: 44px;
+	max-height: 24px;
+	opacity: 0;
+	visibility: hidden;
+	display: flex !important;
+	justify-content: center;
+	align-items: center;
+	z-index: 10;
+
+	&:hover {
+		background: $black_color;
+	}
+
+	.post-thumbnail:hover & {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+/*blend mode*/
+.dowp-blend img {
+	filter: brightness(100%) contrast(100%) saturate(0%) blur(0px) hue-rotate(0deg) !important;
+}
+
+/*scroll bar*/
+.neuzin-offcanvas-drawer::-webkit-scrollbar {
+	width: 1px;
+}
+
+.neuzin-offcanvas-drawer::-webkit-scrollbar {
+	background: $primary_color;
+}
+
+.neuzin-offcanvas-drawer::-webkit-scrollbar-thumb {
+	background: $primary_color;
+}
+
+//Custom Layout
+.dowp-custom-layout {
+	display: flex;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
+	flex-direction: row;
+	gap: $custom_gutter;
+	margin-left: -15px;
+	margin-right: -15px;
+	padding-left: 15px;
+	padding-right: 15px;
+	@media (min-width: 768px) {
+		flex-wrap: nowrap;
+	}
+
+	.neuzin-widget-area {
+		width: 100%;
+		padding: 0 !important;
+		@media (min-width: 768px) {
+			flex: 0 0 $sidebar_width;
+			max-width: $sidebar_width;
+		}
+	}
+}
+
+body.layout-full-width .dowp-custom-layout .dowp-content-area {
+	max-width: 100%;
+}
+
+body:not(.layout-full-width) .dowp-custom-layout .dowp-content-area {
+	flex: 0 0 1 !important;
+	max-width: 100%;
+	padding: 0;
+	@media(min-width: 768px) {
+		flex: 0 0 calc(100% - ($sidebar_width + $custom_gutter));
+		max-width: calc(100% - ($sidebar_width + $custom_gutter));
+	}
+}
+

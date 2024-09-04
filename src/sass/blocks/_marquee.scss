@@ -1,0 +1,62 @@
+// Marquee slider
+.dowp-marquee-slider {
+	position: relative;
+	.dowp-marquee {
+		width: 100%;
+		overflow: hidden;
+		white-space: nowrap;
+		background-color: $button_text_color;
+		padding: 20px;
+		line-height: 1;
+		&.marquee-left {
+			.dowp-marquee-item {
+				display: inline-block;
+				will-change: transform;
+				animation: marquee_left 40s linear infinite;
+			}
+		}
+		&.marquee-right {
+			.dowp-marquee-item {
+				display: inline-block;
+				will-change: transform;
+				animation: marquee_right 40s linear infinite;
+			}
+		}
+		&:hover {
+			.dowp-marquee-item {
+				animation-play-state: paused;
+			}
+		}
+	}
+
+	.dowp-marquee-item {
+		.entry-title {
+			display: inline-flex;
+			align-items: center;
+			font-size: 24px;
+			font-weight: 700;
+			line-height: 1.4;
+			position: relative;
+			margin-bottom: 0;
+			text-transform: uppercase;
+			color: $white_color;
+			a {
+				color: $white_color;
+				&:hover {
+					color: $primary_color;
+				}
+			}
+		}
+		.title-gradient {
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+		.icon-holder {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 120px;
+			text-align: center;
+		}
+	}
+}

@@ -1,0 +1,44 @@
+// Footer builder
+.elementor-widget-dowp-site-logo {
+	.site-branding {
+		.dowp-mobile-logo, .dowp-site-logo {
+			display: none !important;
+		}
+		&.dark {
+			.dark-logo {
+				display: block !important;
+			}
+		}
+		&.light {
+			.light-logo {
+				display: block !important;
+			}
+		}
+	}
+}
+.neuzin-footer-builder {
+	.neuzin-navbar {
+		li {
+			a {
+				position: relative;
+				&:before {
+					background-color: $meta_color;
+					position: absolute;
+					content: "";
+					bottom: 8px;
+					left: 0;
+					height: 1px;
+					width: 0;
+					opacity: 0;
+					transition: 0.5s;
+				}
+				&:hover {
+					&:before {
+						width: 100%;
+						opacity: 1;
+					}
+				}
+			}
+		}
+	}
+}

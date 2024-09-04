@@ -1,0 +1,96 @@
+//Grid
+$columns: 12;
+$gutter: 32px;
+$spacing: 20;
+$container_width: var(--dowp-container-width);
+
+//Custom Layout
+$sidebar_width: 320px;
+$custom_gutter: 50px;
+
+
+//Spacing
+$paddings: ('pt': 'padding-top', 'pr': 'padding-right', 'pb': 'padding-bottom', 'pl': 'padding-left');
+$margins: ('mt': 'margin-top', 'mr': 'margin-right', 'mb': 'margin-bottom', 'ml': 'margin-left');
+
+$allSpacing: 0, 5, 8, 10, 15, 16, 20, 30, 40, 50, 60, 80, 100, 120, 150, 180, 200;
+$mediaSpacing: 30, 50, 80, 100, 120, 150;
+
+//Media Queries
+
+$sm: 576px;
+$md: 768px;
+$lg: 992px;
+$xl: 1240px;
+
+$breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
+
+//Colours
+
+$primary_color: var(--dowp-primary-color);
+$primary_dark: var(--dowp-primary-dark);
+$primary_light: var(--dowp-primary-light);
+$secondary_color: var(--dowp-secondary-color);
+$body_bg_color: var(--dowp-body-bg-color);
+$body_color: var(--dowp-body-color);
+$border_color: var(--dowp-border-color);
+$title_color: var(--dowp-title-color);
+$rating_color: var(--dowp-rating-color);
+$button_color: var(--dowp-button-color);
+$button_text_color: var(--dowp-button-text-color);
+$meta_color: var(--dowp-meta-color);
+$meta_light: var(--dowp-meta-light);
+$footer_dark_color: #abb5c5;
+$gray10: var(--dowp-gray10);
+$gray20: var(--dowp-gray20);
+
+$body_rgb: var(--dowp-body-rgb);
+$title_rgb: var(--dowp-title-rgb);
+$primary_rgb: var(--dowp-primary-rgb);
+$secondary_rgb: var(--dowp-secondary-rgb);
+$category_color: var(--dowp-cat-color, $primary_color);
+
+
+$white_color: #FFFFFF;
+$black_color: #000000;
+$meta_overlay_color: #CBCBCB;
+$footer_bg_color: #00081B;
+$footer_border_color: #323748;
+
+//Header
+$dropdown_width: 230px;
+$transparent_menu_color: var(--dowp-tr-menu);
+$transparent_menu_hover: var(--dowp-tr-menu-hover);
+
+// custom colours
+
+$colors: (
+	'primary': $primary_color,
+	'secondary': $secondary_color,
+	'body': $body_color,
+	'title': $title_color,
+	'meta': $meta_color,
+	'grey1': $gray10,
+	'grey2': $gray20,
+	'white': $white_color,
+	'black': $black_color,
+);
+
+//Typography
+
+$base_font: var(--dowp-body-font, 'Urbanist'), sans-serif;
+$heading_font: var(--dowp-heading-font, 'Urbanist'), sans-serif;
+$menu_font: var(--dowp-menu-font, 'Urbanist'), sans-serif;
+
+$base_fs: var(--dowp-body-fs, 15px);
+
+//Animations
+$time: 320ms;
+$time_slow: 700ms;
+
+$swing: cubic-bezier(0.55, 0, 0.1, 1);
+$swift: cubic-bezier(0.4, 0, 0.2, 1);
+$ease: ease;
+
+//nav drawer width
+$nav_drawer_width: 350px;

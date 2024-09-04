@@ -1,0 +1,278 @@
+/* Post Block
+===================================*/
+.neuzin-post-card {
+	.article-inner-wrapper {
+		position: relative;
+
+		.entry-content {
+			margin-top: 15px;
+		}
+	}
+
+	.title-one-line & .entry-title a {
+		@include line_clamp(1)
+	}
+
+	.title-two-line & .entry-title a {
+		@include line_clamp(2)
+	}
+
+	.title-three-line & .entry-title a {
+		@include line_clamp(3)
+	}
+
+	.entry-wrapper {
+		position: relative;
+		max-width: 100%;
+	}
+
+	.post-thumbnail-wrap + .entry-wrapper {
+		padding: 30px 0 0;
+	}
+
+	//Post Title
+	.entry-title {
+		@include font_size(24px, 1.4);
+		margin-bottom: 12px;
+		-ms-word-wrap: break-word;
+		word-wrap: break-word;
+
+		a {
+			color: $title_color;
+
+			&:hover {
+				color: $primary_color;
+			}
+		}
+	}
+
+	.entry-footer {
+		margin-top: 22px;
+		padding-bottom: 2px;
+
+		.btn {
+			border-radius: 3px;
+			display: inline-flex;
+			justify-content: center;
+			gap: 10px;
+			padding: 9px 13px;
+			font-size: 12px;
+			font-weight: 500;
+			text-transform: uppercase;
+			background: $meta_color;
+			color: $white_color;
+
+			[class*=dowp-icon] {
+				font-size: inherit;
+			}
+
+			svg {
+				color: currentColor;
+			}
+
+			&:hover {
+				border-color: $secondary_color;
+				background-color: $secondary_color;
+				color: $white_color;
+			}
+		}
+	}
+
+	//&:hover .post-thumbnail-wrap:not(.thumbnail-gallery) img {
+	&:not(.single-article-content):hover .post-thumbnail-wrap img {
+		transform: scale(1.05);
+
+	}
+
+}
+
+/**
+** Blog Style
+*****************
+ */
+
+//Blog default
+.blog-default {
+	.article-inner-wrapper {
+		position: relative;
+		border-radius: 4px;
+		overflow: hidden;
+		height: 100%;
+	}
+}
+
+
+.blog-grid-2,
+.blog-grid-3 {
+	.article-inner-wrapper {
+		text-align: center;
+
+		.entry-content {
+			margin-bottom: 20px;
+		}
+
+		.separate-meta a {
+			border-radius: 30px !important;
+		}
+
+		.entry-footer .read-more {
+			border-radius: 30px !important;
+			color: $white_color;
+			background: $primary_color;
+			border-color: $primary_color;
+			font-size: 13px;
+
+			&:hover {
+				background: $primary_dark;
+				border-color: $primary_dark;
+				color: $white_color;
+			}
+		}
+
+		.entry-footer .read-more {
+			font-weight: 500;
+			text-transform: uppercase;
+		}
+
+	}
+
+}
+
+.blog-grid-3 {
+	.article-inner-wrapper {
+		border: 1px solid $border_color;
+		padding: 30px;
+		border-radius: 10px;
+		text-align: left;
+
+		.post-thumbnail {
+			border-radius: 10px;
+		}
+	}
+}
+
+
+/**
+** List Style
+*****************
+ */
+
+.blog-list {
+	.article-inner-wrapper {
+		display: flex;
+		gap: 50px;
+
+		.post-thumbnail-wrap {
+			flex: 0 0 240px;
+
+			&.post-grid .post-thumbnail {
+				aspect-ratio: 10/10;
+			}
+		}
+
+		.entry-wrapper {
+			padding: 0;
+		}
+	}
+
+}
+
+.blog-list-2,
+.blog-grid-4 {
+	.article-inner-wrapper {
+		.separate-meta a {
+			font-size: 12px;
+			padding: 0 12px;
+		}
+
+		.entry-footer .btn {
+			background: none;
+
+			&:hover {
+				color: $primary_color
+			}
+		}
+	}
+}
+
+.blog-list-2,
+.blog-grid-4 {
+	.article-inner-wrapper {
+		position: relative;
+
+		.entry-content + .neuzin-post-meta {
+			margin-top: 15px;
+			margin-bottom: 15px;
+		}
+
+		.entry-wrapper {
+			position: static;
+		}
+
+		.entry-footer .btn {
+			border: none;
+			font-weight: bold;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			padding: 0;
+			font-size: 14px;
+			color: $meta_color;
+		}
+
+	}
+
+	&.has-post-thumbnail .separate-meta {
+		position: absolute;
+		right: 15px;
+		top: 15px;
+		z-index: 1;
+	}
+
+	&.meta-style-default .neuzin-post-meta {
+		ul li:not(:last-child):after {
+			content: "-----";
+			margin-left: 10px;
+			letter-spacing: -5px;
+			opacity: .6;
+			white-space: nowrap;
+		}
+	}
+}
+
+
+.blog-list-2 {
+	.article-inner-wrapper {
+		.separate-meta {
+			position: static !important;
+		}
+	}
+}
+
+.blog-list-3 {
+	.article-inner-wrapper {
+		gap: 30px;
+		.post-thumbnail-wrap {
+			flex: 0 0 120px;
+		}
+
+		.post-thumbnail {
+			overflow: hidden;
+			border-radius: 100%;
+		}
+	}
+	.post-edit-link {
+		left: 50%;
+		transform: translateX(-50%);
+	}
+	.dowp-popup-video,
+	.slick-arrow {
+		width: 32px !important;
+		height: 32px !important;
+	}
+	.slick-arrow.slick-prev {
+		left: 5px;
+	}
+	.slick-arrow.slick-next {
+		right: 5px;
+	}
+}

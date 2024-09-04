@@ -1,0 +1,38 @@
+/*===============================
+Fluent form style
+================================*/
+.fluentform {
+	.frm-fluent-form {
+		.seo-subscribe-form {
+			.ff-el-group {
+				.ff-btn-submit {
+					&:hover {
+						box-shadow: none !important;
+					}
+				}
+				@media(max-width: 767px) {
+					.ff-el-form-control, .ff-btn-submit {
+						border-radius: 6px !important;
+					}
+				}
+			}
+			@media(min-width: 768px) {
+				gap: 0;
+			}
+		}
+		.main-contact-form {
+			&.ff_submit_btn_wrapper {
+				margin-bottom: 0;
+			}
+			.ff-btn-submit {
+				i {
+					font-size: 13px;
+					padding-left: 3px;
+				}
+				&:hover {
+					box-shadow: none !important;
+				}
+			}
+		}
+	}
+}

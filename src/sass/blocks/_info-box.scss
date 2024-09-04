@@ -1,0 +1,178 @@
+/*Info box
+=================================*/
+
+.dowp-info-box-wrapper {
+	.service-box {
+		display: flex;
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.info-title,
+	.info-title a {
+		color: $title_color;
+	}
+
+	.icon-position-center & {
+		.service-box {
+			align-items: center;
+		}
+
+		.icon-holder {
+			margin-bottom: 20px;
+		}
+	}
+
+	.icon-position-bottom & {
+		.service-box {
+			align-items: center;
+			flex-direction: column-reverse;
+		}
+
+		.icon-holder {
+			margin-top: 20px;
+		}
+	}
+
+	.text-align-left & {
+		.service-box * {
+			text-align: left;
+		}
+
+		.service-box {
+			align-items: flex-start;
+		}
+	}
+
+	.text-align-center & {
+		.service-box * {
+			text-align: center;
+		}
+	}
+
+	.text-align-right & {
+		.service-box * {
+			text-align: right;
+		}
+
+		.service-box {
+			align-items: flex-end;
+		}
+	}
+
+	.icon-position-left &,
+	.icon-position-right & {
+		.service-box {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 15px;
+		}
+
+		.icon-holder {
+			display: inline-flex;
+			flex: 0 0 auto;
+			max-width: 150px;
+			padding-top: 6px;
+		}
+	}
+
+	.icon-position-left & .service-box {
+		text-align: left;
+	}
+
+
+	.icon-position-right & .service-box {
+		flex-direction: row-reverse;
+		text-align: right;
+	}
+
+	i, svg, svg * {
+		color: currentColor !important;
+		fill: currentColor !important;
+		stroke: currentColor !important;
+	}
+
+	.icon-holder .img-wrap {
+		transition: 0.4s;
+		margin-bottom: 15px;
+
+		img {
+			display: block;
+		}
+	}
+
+	.icon-holder .elementor-icon {
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+		transition: 0.4s;
+		color: $meta_color;
+		fill: $meta_color;
+		font-size: 60px;
+
+		svg {
+			font-size: 1em;
+		}
+	}
+
+	&:hover .icon-holder .elementor-icon {
+		overflow: hidden;
+	}
+
+	.button-show-hover & {
+		.info-footer .readmore {
+			transform: translateY(10px);
+			display: inline-block;
+			opacity: 0;
+			visibility: hidden;
+		}
+
+		&:hover .info-footer .readmore {
+			transform: translateY(0);
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+
+	.text {
+		margin-bottom: 20px;
+	}
+
+	.readmore {
+		color: $meta_color;
+		display: inline-flex;
+		gap: 6px;
+		justify-content: center;
+		align-items: center;
+		padding: 8px 15px;
+
+		.elementor-icon {
+			font-size: 16px;
+			color: $meta_color;
+			fill: $meta_color;
+		}
+
+		&:hover {
+			color: $primary_color;
+
+			.elementor-icon {
+				color: $primary_color;
+				fill: $primary_color;
+			}
+		}
+
+		&.btn {
+			background: $gray20;
+
+			&:hover {
+				background: $meta_color;
+				color: $white_color;
+
+				.elementor-icon {
+					color: $white_color;
+					fill: $white_color;
+				}
+			}
+		}
+	}
+}

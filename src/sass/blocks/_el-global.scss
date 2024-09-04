@@ -1,0 +1,75 @@
+
+/* Elementor global CSS
+===============================*/
+.elementor-icon.elementor-social-icon {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+}
+
+// Magnific popup
+.mfp-iframe-holder {
+	.mfp-iframe {
+		border-radius: 20px;
+	}
+}
+// Faq Style
+.faq-style-1 {
+	.elementor-accordion {
+		.elementor-accordion-item {
+			border: none;
+			border-bottom: 1px solid $border_color;
+			&:last-child {
+				border-bottom: none;
+			}
+		}
+		.elementor-tab-title {
+			font-size: 20px;
+			font-weight: 600;
+			padding: 15px 0;
+		}
+		.elementor-accordion-icon {
+			font-size: $base_fs;
+		}
+		.elementor-tab-content {
+			border: none;
+			padding: 15px 0;
+		}
+	}
+}
+.faq-style-2 {
+	.elementor-accordion {
+		.elementor-accordion-item {
+			border: none;
+			margin-bottom: 15px;
+			&:last-child {
+				border-bottom: none;
+				margin-bottom: 0;
+			}
+		}
+		.elementor-tab-title {
+			color: $title_color;
+			border: 1px solid $border_color;
+			border-radius: 12px;
+			font-size: 20px;
+			font-weight: 600;
+			padding: 20px;
+			.elementor-accordion-icon-closed {
+				transform: rotate(-45deg);
+			}
+			&.elementor-active {
+				color: $primary_color;
+				.elementor-accordion-icon-opened {
+					transform: rotate(45deg);
+				}
+			}
+		}
+		.elementor-accordion-icon {
+			font-size: 14px;
+		}
+		.elementor-tab-content {
+			border: none;
+			padding: 20px;
+		}
+	}
+}

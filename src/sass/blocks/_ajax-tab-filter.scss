@@ -1,0 +1,168 @@
+.dowp-post-ajax-filter {
+
+	.section-title-wrapper {
+		display: flex;
+		margin-bottom: 20px;
+		justify-content: space-between;
+		align-items: center;
+		gap: 30px;
+
+		.main-title {
+			margin-bottom: 0;
+			white-space: nowrap;
+		}
+	}
+
+	.ajax-filter-wrapper {
+		.dowp-ajax-filter-tab {
+
+			a {
+				margin: 2px 5px 2px 3px;
+			}
+
+			.dowp-ajax-nav-icon {
+				width: auto;
+				padding: 0;
+				border-radius: 3px;
+				background: transparent;
+				border: none;
+				color: $body_color;
+				transform: translateY(3px);
+
+				&:not(.finish):hover {
+					color: $primary_color;
+				}
+			}
+		}
+	}
+
+	.dowp-ajax-nav-icon {
+
+		&.finish {
+			opacity: .5;
+		}
+
+		&:hover {
+			background: $secondary_color;
+			border-color: $secondary_color;
+			color: $white_color;
+		}
+
+		&.previous {
+			margin-left: 3px;
+
+			span {
+				transform: rotate(180deg);
+			}
+		}
+
+
+	}
+
+	.load-post-button {
+		text-align: center;
+
+		.dowp-ajax-nav-icon {
+			background: $white_color;
+			color: $meta_color;
+			border: 1px solid $meta_light;
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			gap: 7px;
+			padding: 7px 20px;
+
+			&:hover {
+				background: $secondary_color;
+				border-color: $secondary_color;
+				color: $white_color;
+			}
+
+			[class*=dowp-icon] {
+				font-size: 90%;
+			}
+		}
+
+		.loadmore-btn {
+
+		}
+	}
+}
+
+.has-dowp-loader {
+	position: relative;
+
+	&.has-loader {
+		.dowp-loader {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		*:not(.dowp-loader) {
+			opacity: 0.9;
+		}
+
+		+ .load-post-button .loadmore-btn .dowp-icon-load {
+			animation: spin 1s linear forwards;
+		}
+	}
+
+	.dowp-loader {
+		position: absolute;
+		top: 40%;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 20;
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+.dowp-filter-border {
+	.dowp-post-ajax-filter .ajax-filter-wrapper {
+		.dowp-ajax-filter-tab {
+			> * {
+				border: 1px solid $border_color;
+				padding: 5px 10px;
+				border-radius: 4px;
+				font-size: 14px;
+				&:hover {
+					background: $secondary_color;
+
+					&, svg{
+						color: $white_color;
+					}
+				}
+			}
+
+			.dowp-ajax-nav-icon {
+				transform: translateY(0px);
+
+				[class*=dowp-icon] {
+					font-size: 12px;
+				}
+
+			}
+		}
+
+
+	}
+
+}
+
+//Animation
+.animate-up {
+	position: relative;
+	animation: moveUp 0.3s ease-in-out forwards;
+}
+
+@keyframes moveUp {
+	from {
+		bottom: -15px;
+		opacity: 0;
+	}
+	to {
+		bottom: 0;
+		opacity: 1;
+	}
+}

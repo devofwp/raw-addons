@@ -1,0 +1,14 @@
+/* Blog Card CSS
+===============================*/
+
+.layout-left-sidebar #sidebar {
+	order: -1;
+}
+
+.neuzin-widget-area .widget-title {
+	margin-top: -8px;
+}
+@import "parts/_thumbnail";
+@import "parts/_meta";
+@import "parts/_separate_meta";
+@import "parts/_pagination";

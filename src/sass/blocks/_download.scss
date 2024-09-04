@@ -1,0 +1,30 @@
+// Download Style
+
+.download-list {
+	.item-list + .item-list {
+		margin-top: 24px;
+	}
+	.download-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		background-color: $gray10;
+		border: 1px solid $border_color;
+		color: $title_color;
+		border-radius: 12px;
+		padding: 24px 40px;
+		font-size: 18px;
+		font-weight: 600;
+		i {
+			font-size: 22px;
+			color: $primary_color;
+			@include transition_default;
+		}
+		.text {
+			display: flex;
+			align-items: center;
+			column-gap: 12px;
+		}
+	}
+}
