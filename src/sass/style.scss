@@ -4,10 +4,7 @@
 
 //Base
 @import 'base/base';
-@import 'lib/vendor';
-//Components
-@import 'components/components';
-//Pages
-@import 'pages/pages';
+@import 'lib/lib';
 //Blocks
+@import "blog/blog";
 @import "blocks/blocks";

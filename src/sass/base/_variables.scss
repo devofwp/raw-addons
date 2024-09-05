@@ -4,10 +4,6 @@ $gutter: 32px;
 $spacing: 20;
 $container_width: var(--dowp-container-width);
 
-//Custom Layout
-$sidebar_width: 320px;
-$custom_gutter: 50px;
-
 
 //Spacing
 $paddings: ('pt': 'padding-top', 'pr': 'padding-right', 'pb': 'padding-bottom', 'pl': 'padding-left');
@@ -50,17 +46,13 @@ $primary_rgb: var(--dowp-primary-rgb);
 $secondary_rgb: var(--dowp-secondary-rgb);
 $category_color: var(--dowp-cat-color, $primary_color);
 
-
 $white_color: #FFFFFF;
 $black_color: #000000;
 $meta_overlay_color: #CBCBCB;
 $footer_bg_color: #00081B;
 $footer_border_color: #323748;
 
-//Header
-$dropdown_width: 230px;
-$transparent_menu_color: var(--dowp-tr-menu);
-$transparent_menu_hover: var(--dowp-tr-menu-hover);
+$base_fs: var(--dowp-body-fs, 15px);
 
 // custom colours
 
@@ -76,13 +68,6 @@ $colors: (
 	'black': $black_color,
 );
 
-//Typography
-
-$base_font: var(--dowp-body-font, 'Urbanist'), sans-serif;
-$heading_font: var(--dowp-heading-font, 'Urbanist'), sans-serif;
-$menu_font: var(--dowp-menu-font, 'Urbanist'), sans-serif;
-
-$base_fs: var(--dowp-body-fs, 15px);
 
 //Animations
 $time: 320ms;
