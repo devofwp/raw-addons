@@ -40,10 +40,10 @@ final class Init {
 
 		if ( is_admin() ) {
 			Hooks\CategoryHooks::instance();
+			Controllers\Admin\AdminController::instance();
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
-			error_log( print_r( 'asdfasf', true ) . "\n\n", 3, __DIR__ . '/log.txt' );
 			Controllers\ElementorController::instance();
 			Controllers\ElmentorBuilderController::instance();
 		}

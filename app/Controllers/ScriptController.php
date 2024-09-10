@@ -36,8 +36,25 @@ class ScriptController {
 	 *
 	 * @return void
 	 */
-	public static function load_styles_and_scripts() {
-
+	public static function load_styles_and_scripts( $screen ) {
+		if ( 'toplevel_page_raw-addons' == $screen ) {
+			wp_enqueue_style('wp-components');
+			    wp_enqueue_style('wp-editor');
+			wp_enqueue_script(
+				'raw-settings',
+				RAW_ADDONS_BASE_URL . 'assets/js/admin/settings.js',
+				[
+					'wp-block-editor',
+					'wp-blocks',
+					'wp-components',
+					'wp-element',
+					'wp-i18n',
+					'jquery',
+				],
+				null,
+				true
+			);
+		}
 	}
 
 
