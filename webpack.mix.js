@@ -41,6 +41,7 @@ mix.js('src/js/settings/main.js', 'assets/js/admin/settings.js').react().setPubl
 
 
 mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
+    .sass('src/sass/admin/settings.scss', `assets/css/admin/settings.css`)
     .options({
         terser: {
             extractComments: false

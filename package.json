@@ -33,6 +33,9 @@
     "@wordpress/i18n": "^4.8.0",
     "@wordpress/icons": "^9.14.0",
     "@wordpress/plugins": "^5.0.0",
+    "antd": "^4.20.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
     "classnames": "^2.3.2",
     "cogo-toast": "^4.2.3",
     "css-mqpacker": "^7.0.0",
@@ -42,7 +45,10 @@
     "react-lazy-load-image-component": "^1.5.6",
     "react-responsive-masonry": "^2.1.7",
     "react-select": "^5.3.2",
-    "select2": "^4.0.13"
+    "select2": "^4.0.13",
+    "toastr": "^2.1.4",
+    "zustand": "^4.4.6",
+    "sonner": "^1.0.3"
   },
   "devDependencies": {
     "@wordpress/babel-preset-default": "^6.3.2",

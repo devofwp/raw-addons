@@ -18,6 +18,23 @@ final class Init {
 	use SingletonTraits;
 
 	/**
+	 * @var string
+	 */
+	public $nonceId = '__raw_wpnonce';
+
+	/**
+	 * @var string
+	 */
+	public $nonceText = 'raw_nonce_secret';
+
+	/**
+	 * Option settings key
+	 *
+	 * @var string
+	 */
+	public $settingKey = 'raw_addons_options';
+
+	/**
 	 * Class constructor
 	 */
 	public function __construct() {
@@ -40,6 +57,7 @@ final class Init {
 
 		if ( is_admin() ) {
 			Hooks\CategoryHooks::instance();
+			Controllers\Admin\SettingsController::instance();
 			Controllers\Admin\AdminController::instance();
 		}
 
@@ -52,6 +70,13 @@ final class Init {
 
 	public function load_textdomain() {
 		load_plugin_textdomain( 'raw-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+
+	/**
+	 * @return string
+	 */
+	public function has_pro() {
+		return class_exists( 'RawAddonsPro\\Init' );
 	}
 
 }

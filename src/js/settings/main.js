@@ -1,17 +1,7 @@
-import { render } from '@wordpress/element';
+import ReactDOM from 'react-dom';
+import 'antd/dist/antd.css';
+
 import Settings from './Settings';
 
-wp.domReady(function () {
-    setTimeout(function () {
-
-        const toolbar = document.querySelector("#raw-settings");
-
-        // Ensure the element exists before rendering
-        if (toolbar) {
-            // Render the Settings component using JSX
-            render(<Settings />, toolbar);
-        } else {
-            console.error("#raw-settings element not found.");
-        }
-    }, 400);
-});
+const toolbar = document.querySelector("#raw-settings");
+ReactDOM.render(<Settings/>, toolbar);

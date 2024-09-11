@@ -26,5 +26,9 @@ if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) :
 endif;
 
 if ( class_exists( 'RawAddons\\Init' ) ) :
-	RawAddons\Init::instance();
+	function rawAddons() {
+		return RawAddons\Init::instance();
+	}
+
+	rawAddons();
 endif;

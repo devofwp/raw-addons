@@ -1,92 +1,93 @@
-import {useState} from '@wordpress/element';
-import {
-    __experimentalNumberControl as NumberControl,
-    SelectControl,
-    TextControl,
-    ToggleControl,
-    PanelBody,
-} from "@wordpress/components";
+import {Button, Checkbox, Space, Spin, Switch} from "antd";
+import React, {useEffect, useState} from "react";
+import {Tabs} from 'antd';
+import {toast} from "sonner";
 
-const {__} = wp.i18n;
+const GeneralSettings = () => {
+    return (
+        <div>
+            This is General Settings
+        </div>
+    )
+}
+
+
+const initialItems = [
+    {
+        label: 'General Settings',
+        children: <GeneralSettings/>,
+        key: '1',
+    },
+    {
+        label: 'Tab 2',
+        children: 'Content of Tab 2',
+        key: '2',
+    },
+    {
+        label: 'Tab 3',
+        children: 'Content of Tab 3',
+        key: '3',
+        closable: false,
+    },
+];
 const Settings = () => {
-    // Component state
-    const [enabled, setEnabled] = useState(false);
-    const [option, setOption] = useState('option1');
-    const [show_pagination, setShow_pagination] = useState(false);
-    const [perPage, setPerPage] = useState(5);
+    const [activeKey, setActiveKey] = useState(initialItems[0].key);
+    const [loading, setLoading] = useState(false);
+    const [options, setOptions] = useState(null);
 
-    // Handle form submission
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        console.log('Form submitted with values:', {enabled, option});
+    const opt = {
+        'one': "One",
+        'two': "Two",
+        three: "Three"
+    }
+    const updateOptions = () => {
+
+        jQuery.ajax({
+            method: "post",
+            url: rawParams.ajaxurl,
+            data: {
+                nonce: rawParams.nonce,
+                options: opt,
+                action: "raw_settings_update_action",
+            },
+            beforeSend: function () {
+                setLoading(true);
+            },
+            success: function (res) {
+                if (res.success) {
+                    setOptions(res.data);
+                    toast.success('Successfully saved.');
+                } else {
+                    toast.error(res.data);
+                }
+            },
+            error: function (res) {
+                console.log(res.responseText);
+                toast.error(res.responseText);
+            },
+            complete: () => {
+                setLoading(false);
+            }
+        });
+    }
+    const onChange = (newActiveKey) => {
+        setActiveKey(newActiveKey);
     };
 
     return (
-        <div className="settings-container">
-            <h2>Settings</h2>
-            <PanelBody title={__('Field Selection', 'the-post-grid')} initialOpen={true}>
-            <ToggleControl
-                label={__("Show Pagination", "the-post-grid")}
-                className="rttpg-toggle-control-field"
-                checked={show_pagination}
-                onChange={(val) => {
-                    setShow_pagination(val)
-                    console.log(val)
-                }}
+        <>
+            <Tabs
+                tabPosition="left"
+                onChange={onChange}
+                activeKey={activeKey}
+                items={initialItems}
             />
-            <NumberControl
-                isShiftStepEnabled
-                label={__("Display Per Page", "the-post-grid")}
-                max={100}
-                min={0}
-                value={perPage}
-                onChange={(value) => {
-                    setPerPage(value)
-                }}
-                shiftStep={10}
-                step="1"
-                className="rttpg-control-field label-inline"
-            />
-            </PanelBody>
 
-            {/* Checkbox field */}
-            <label>
-                <input
-                    type="checkbox"
-                    checked={enabled}
-                    onChange={() => setEnabled(!enabled)}
-                />
-                Enable feature
-            </label>
-
-            {/* Radio button fields */}
-            <div className="options">
-                <label>
-                    <input
-                        type="radio"
-                        value="option1"
-                        checked={option === 'option1'}
-                        onChange={() => setOption('option1')}
-                    />
-                    Option 1
-                </label>
-                <label>
-                    <input
-                        type="radio"
-                        value="option2"
-                        checked={option === 'option2'}
-                        onChange={() => setOption('option2')}
-                    />
-                    Option 2
-                </label>
-            </div>
-
-            {/* Submit button */}
-            <button type="submit" onClick={handleSubmit}>
-                Save Settings
-            </button>
-        </div>
+            <Button
+                onClick={updateOptions}
+                type="primary"
+            >Primary Button</Button>
+        </>
     );
 };
-
 export default Settings;

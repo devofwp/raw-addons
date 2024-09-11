@@ -38,8 +38,8 @@ class ScriptController {
 	 */
 	public static function load_styles_and_scripts( $screen ) {
 		if ( 'toplevel_page_raw-addons' == $screen ) {
-			wp_enqueue_style('wp-components');
-			    wp_enqueue_style('wp-editor');
+			wp_enqueue_style( 'wp-components' );
+			wp_enqueue_style( 'wp-editor' );
 			wp_enqueue_script(
 				'raw-settings',
 				RAW_ADDONS_BASE_URL . 'assets/js/admin/settings.js',
@@ -53,6 +53,27 @@ class ScriptController {
 				],
 				null,
 				true
+			);
+
+			$rawParams = apply_filters(
+				'raw_localize_settings_params',
+				[
+					'isAdmin' => is_admin(),
+					'hasPro'  => rawAddons()->has_pro(),
+					'options' => [],
+					'ajaxurl' => esc_url( admin_url( 'admin-ajax.php' ) ),
+					'nonceId' => rawAddons()->nonceId,
+					'nonce'   => wp_create_nonce( rawAddons()->nonceText ),
+				]
+			);
+
+			wp_localize_script( 'raw-settings', 'rawParams', $rawParams );
+
+			wp_enqueue_style(
+				'raw-settings',
+				RAW_ADDONS_BASE_URL . 'assets/css/admin/settings.css',
+				'',
+				null
 			);
 		}
 	}
