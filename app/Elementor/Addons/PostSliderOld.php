@@ -80,7 +80,7 @@ class PostSliderOld extends ElementorBase {
 			$blog_style,
 		] );
 
-		$dataSlick = Fns::slack_args( $data );
+		$dataSlick = Fns::swiper_args( $data );
 		$sliderCol = 'slider-col-' . $dataSlick['slidesToShow'];
 		?>
         <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] . ' ' . $sliderCol ) ?>">

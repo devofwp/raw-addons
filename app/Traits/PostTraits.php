@@ -20,6 +20,7 @@ use Elementor\Group_Control_Typography;
 trait PostTraits {
 
 	use QueryTraits;
+
 	/**
 	 * Content Tab
 	 *
@@ -351,7 +352,7 @@ trait PostTraits {
 		$object->start_controls_section(
 			'slider_settings',
 			[
-				'label' => __( 'Slider Settigns', 'raw-addons' ),
+				'label' => __( 'Slider Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -365,90 +366,121 @@ trait PostTraits {
 				'tablet_default' => '',
 				'mobile_default' => '',
 				'options'        => Fns::slider_list(),
-				'condition'      => [
-					'fade!' => 'yes'
-				]
+			]
+		);
+
+		$object->add_responsive_control(
+			'direction',
+			[
+				'label'   => esc_html__( 'Direction', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'ltr',
+				'options' => [
+					'ltr' => __( 'LTR', 'raw-addons' ),
+					'rtl' => __( 'RTL', 'raw-addons' ),
+				],
 			]
 		);
 
 		$object->add_control(
-			'fade',
+			'spaceBetween',
 			[
-				'label'   => esc_html__( 'Fade?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'   => __( 'Space Between', 'raw-addons' ),
+				'type'    => Controls_Manager::NUMBER,
+				'default' => 30,
 			]
 		);
-
-		$object->add_control(
-			'dots',
-			[
-				'label'   => esc_html__( 'Dots?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'arrows',
-			[
-				'label'   => esc_html__( 'Arrows?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'autoplay',
-			[
-				'label'   => esc_html__( 'Autoplay?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'adaptiveHeight',
-			[
-				'label'   => esc_html__( 'AdaptiveHeight?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'infinite',
-			[
-				'label'   => esc_html__( 'Infinite?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-		$object->add_control(
-			'draggable',
-			[
-				'label'   => esc_html__( 'Draggable?', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-
 		$object->add_control(
 			'speed',
 			[
-				'label'   => __( 'speed', 'raw-addons' ),
+				'label'   => __( 'Speed', 'raw-addons' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 300,
 			]
 		);
 
 		$object->add_control(
-			'autoplaySpeed',
+			'pagination',
 			[
-				'label'   => __( 'autoplaySpeed', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 3000,
+				'label'        => esc_html__( 'pagination?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+
+		$object->add_control(
+			'navigation',
+			[
+				'label'        => esc_html__( 'navigation?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+
+		$object->add_control(
+			'scrollbar',
+			[
+				'label'        => esc_html__( 'scrollbar?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'no',
+				'return_value' => 'yes',
+			]
+		);
+
+		$object->add_control(
+			'grabCursor',
+			[
+				'label'        => esc_html__( 'Grab Cursor ?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+		$object->add_control(
+			'allowTouchMove',
+			[
+				'label'        => esc_html__( 'allowTouchMove?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+		$object->add_control(
+			'loop',
+			[
+				'label'        => esc_html__( 'loop?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+		$object->add_control(
+			'autoHeight',
+			[
+				'label'        => esc_html__( 'autoHeight?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+		$object->add_control(
+			'lazy',
+			[
+				'label'        => esc_html__( 'lazy?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			]
+		);
+		$object->add_control(
+			'slidesPerGroup',
+			[
+				'label'        => esc_html__( 'slidesPerGroup?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
 			]
 		);
 

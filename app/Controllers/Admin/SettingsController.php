@@ -30,8 +30,6 @@ class SettingsController {
 			wp_send_json_error( esc_html__( "Session error !!", "classified-listing" ) );
 		}
 
-		error_log( print_r( $_REQUEST, true ) . "\n\n", 3, __DIR__ . '/log.txt' );
-
 		$rawOptions = ! empty( $_POST['options'] ) ? $_POST['options'] : '';
 		$rawOptions = is_array( $rawOptions ) ? $rawOptions : [];
 		$options    = [];

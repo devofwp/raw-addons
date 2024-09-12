@@ -80,13 +80,12 @@ class PostSlider extends ElementorBase {
 			$blog_style,
 		] );
 
-		$dataSlick = Fns::slack_args( $data );
-		$sliderCol = 'slider-col-' . $dataSlick['slidesToShow'];
+		$dataSwiper = Fns::swiper_args( $data );
 		?>
-        <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] . ' ' . $sliderCol ) ?>">
+        <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-                <div class="dowp-post-slider swiper swiper-container">
-                    <div class="swiper-wrapper" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+                <div class="dowp-post-slider swiper swiper-container" dir="<?php echo esc_attr( $data['direction'] ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+                    <div class="swiper-wrapper">
 						<?php while ( $query->have_posts() ) : $query->the_post(); ?>
                             <div class="item swiper-slide">
                                 <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
@@ -97,14 +96,18 @@ class PostSlider extends ElementorBase {
 						endwhile; ?>
                     </div>
 
-                    <div class="swiper-pagination"></div>
+					<?php if ( 'yes' === $data['pagination'] ) : ?>
+                        <div class="swiper-pagination"></div>
+					<?php endif; ?>
 
-                      <!-- If we need navigation buttons -->
-                      <div class="swiper-button-prev"></div>
-                      <div class="swiper-button-next"></div>
+					<?php if ( 'yes' === $data['navigation'] ) : ?>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+					<?php endif; ?>
 
-                      <!-- If we need scrollbar -->
-                      <div class="swiper-scrollbar"></div>
+					<?php if ( 'yes' === $data['scrollbar'] ) : ?>
+                        <div class="swiper-scrollbar"></div>
+					<?php endif; ?>
                 </div>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>

@@ -354,7 +354,7 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function slack_args( $data ) {
+	public static function swiper_args( $data ) {
 
 		$default = [ '4', '2', '1' ];
 
@@ -366,53 +366,63 @@ class Fns {
 		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
 		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
 
-		$is_fade = (bool) $data['fade'];
+		//$is_fade = (bool) $data['fade'];
 
-		if ( $is_fade ) {
-			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+//		if ( $is_fade ) {
+//			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+//		}
+        
+		$swiper_options = [
+			'slidesPerView'  => $slider_column_lg,
+			'spaceBetween'   => $data['spaceBetween'] ?? 30,
+			'speed'          => $data['speed'] ?? 300,
+			'grabCursor'     => $data['grabCursor'] == 'yes',
+			'loop'           => $data['loop'] == 'yes',
+			'allowTouchMove' => $data['allowTouchMove'] == 'yes',
+			'autoHeight'     => $data['autoHeight'] == 'yes',
+			'lazy'           => $data['lazy'] == 'yes',
+			'observer'       => true,
+			'observeParents' => true,
+
+			// Breakpoints
+			'breakpoints'    => [
+				0    => [
+					'slidesPerView'  => $slider_column_sm,
+					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_sm : 1,
+				],
+				768  => [
+					'slidesPerView'  => $slider_column_md,
+					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_md : 1,
+				],
+				1200 => [
+					'slidesPerView'  => $slider_column_lg,
+					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_lg : 1,
+				],
+			],
+		];
+
+
+		if ( 'yes' === $data['pagination'] ) {
+			$swiper_options['pagination'] = [
+				'el'        => '.swiper-pagination',
+				'clickable' => true,
+			];
 		}
 
-		return [
-			'dots'           => (bool) $data['dots'],
-			'arrows'         => (bool) $data['arrows'],
-			'fade'           => $is_fade,
-			'autoplay'       => (bool) $data['autoplay'],
-			'adaptiveHeight' => (bool) $data['adaptiveHeight'],
-			'infinite'       => (bool) $data['infinite'],
-			'draggable'      => (bool) $data['draggable'],
-			'rtl'            => is_rtl(),
-			'speed'          => absint( $data['speed'] ),
-			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
-			'slidesToShow'   => $slider_column_lg,
-			'slidesToScroll' => $slider_column_lg,
-			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
-			'touchThreshold' => 100,
-			'responsive'     => [
-				[
-					'breakpoint' => 1240,
-					'settings'   => [
-						'slidesToShow'   => $slider_column_md,
-						'slidesToScroll' => $slider_column_md,
-						'infinite'       => true,
-						'dots'           => true
-					]
-				],
-				[
-					'breakpoint' => 768,
-					'settings'   => [
-						'slidesToShow'   => $slider_column_sm,
-						'slidesToScroll' => $slider_column_sm
-					]
-				],
-				[
-					'breakpoint' => 480,
-					'settings'   => [
-						'slidesToShow'   => $slider_column_sm,
-						'slidesToScroll' => $slider_column_sm
-					]
-				]
-			]
-		];
+		if ( 'yes' === $data['navigation'] ) {
+			$swiper_options['navigation'] = [
+				'nextEl' => '.swiper-button-next',
+				'prevEl' => '.swiper-button-prev',
+			];
+		}
+		if ( 'yes' === $data['scrollbar'] ) {
+			$swiper_options['scrollbar'] = [
+				'el'        => '.swiper-scrollbar',
+				'draggable' => true,
+			];
+		}
+
+		return apply_filters( 'raw_addons_swiper_args', $swiper_options );
 
 
 	}
