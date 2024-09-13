@@ -358,20 +358,13 @@ class Fns {
 
 		$default = [ '4', '2', '1' ];
 
-		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
-			$default = [ '2', '2', '1' ];
-		}
-
 		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
 		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
 		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
 
-		//$is_fade = (bool) $data['fade'];
-
-//		if ( $is_fade ) {
-//			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
-//		}
-        
+		if ( $data['v_direction'] == 'yes' ) {
+			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+		}
 		$swiper_options = [
 			'slidesPerView'  => $slider_column_lg,
 			'spaceBetween'   => $data['spaceBetween'] ?? 30,
@@ -402,7 +395,11 @@ class Fns {
 		];
 
 
-		if ( 'yes' === $data['pagination'] ) {
+		if ( 'yes' === $data['v_direction'] ) {
+			$swiper_options['direction'] = 'vertical';
+		}
+
+		if ( 'yes' === $data['v_direction'] ) {
 			$swiper_options['pagination'] = [
 				'el'        => '.swiper-pagination',
 				'clickable' => true,

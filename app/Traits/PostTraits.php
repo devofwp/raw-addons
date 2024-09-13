@@ -145,7 +145,19 @@ trait PostTraits {
 				]
 			);
 		}
-
+		if ( 'dowp-post-slider' == $object->dowp_base ) {
+			$object->add_responsive_control(
+				'slider_column',
+				[
+					'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
+					'type'           => Controls_Manager::SELECT,
+					'default'        => '',
+					'tablet_default' => '',
+					'mobile_default' => '',
+					'options'        => Fns::slider_list(),
+				]
+			);
+		}
 		$object->add_responsive_control(
 			'alignment',
 			[
@@ -358,18 +370,6 @@ trait PostTraits {
 		);
 
 		$object->add_responsive_control(
-			'slider_column',
-			[
-				'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
-				'type'           => Controls_Manager::SELECT,
-				'default'        => '',
-				'tablet_default' => '',
-				'mobile_default' => '',
-				'options'        => Fns::slider_list(),
-			]
-		);
-
-		$object->add_responsive_control(
 			'direction',
 			[
 				'label'   => esc_html__( 'Direction', 'raw-addons' ),
@@ -402,7 +402,7 @@ trait PostTraits {
 		$object->add_control(
 			'pagination',
 			[
-				'label'        => esc_html__( 'pagination?', 'raw-addons' ),
+				'label'        => esc_html__( 'Pagination?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -412,7 +412,7 @@ trait PostTraits {
 		$object->add_control(
 			'navigation',
 			[
-				'label'        => esc_html__( 'navigation?', 'raw-addons' ),
+				'label'        => esc_html__( 'Navigation?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -422,7 +422,7 @@ trait PostTraits {
 		$object->add_control(
 			'scrollbar',
 			[
-				'label'        => esc_html__( 'scrollbar?', 'raw-addons' ),
+				'label'        => esc_html__( 'Scrollbar?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'no',
 				'return_value' => 'yes',
@@ -441,7 +441,7 @@ trait PostTraits {
 		$object->add_control(
 			'allowTouchMove',
 			[
-				'label'        => esc_html__( 'allowTouchMove?', 'raw-addons' ),
+				'label'        => esc_html__( 'Allow Touch Move?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -450,7 +450,7 @@ trait PostTraits {
 		$object->add_control(
 			'loop',
 			[
-				'label'        => esc_html__( 'loop?', 'raw-addons' ),
+				'label'        => esc_html__( 'Loop?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -459,7 +459,7 @@ trait PostTraits {
 		$object->add_control(
 			'autoHeight',
 			[
-				'label'        => esc_html__( 'autoHeight?', 'raw-addons' ),
+				'label'        => esc_html__( 'Auto Height?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -468,7 +468,7 @@ trait PostTraits {
 		$object->add_control(
 			'lazy',
 			[
-				'label'        => esc_html__( 'lazy?', 'raw-addons' ),
+				'label'        => esc_html__( 'Lazy?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -477,14 +477,166 @@ trait PostTraits {
 		$object->add_control(
 			'slidesPerGroup',
 			[
-				'label'        => esc_html__( 'slidesPerGroup?', 'raw-addons' ),
+				'label'        => esc_html__( 'Slides Per Group?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
 			]
 		);
 
+		$object->add_control(
+			'v_direction',
+			[
+				'label'        => esc_html__( 'Vertical Direction', 'raw-addons' ),
+				'description'  => esc_html__( 'If you enable this feature you must have to use a fixed height for the slider from the below.', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => false,
+				'return_value' => 'yes',
+			]
+		);
 
+		$object->add_control(
+			'slider_style',
+			[
+				'label'     => __( 'Slider Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'classes'   => 'main-heading',
+			]
+		);
+
+		$this->add_responsive_control(
+			'slider_height',
+			[
+				'label'      => __( 'Slider Height', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ '%', 'px' ],
+				'range'      => [
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 0,
+						'max' => 2400,
+					],
+				],
+				'condition'  => [
+					'v_direction' => 'yes'
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .swiper-container.swiper-vertical' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$object->add_control(
+			'arrow_style',
+			[
+				'label'     => __( 'Arrow Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'arrow_size',
+			[
+				'label'      => __( 'Arrow Size', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min' => 30,
+						'max' => 100,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev'             => 'width: {{SIZE}}px;height: {{SIZE}}px;',
+					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'font-size: calc(({{SIZE}}px / 50) * 18);',
+				],
+			]
+		);
+
+
+		$object->add_responsive_control(
+			'arrow_radius',
+			[
+				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+		$this->start_controls_tabs(
+			'slider_tabs'
+		);
+
+		$this->start_controls_tab(
+			'slider_normal_tab',
+			[
+				'label' => __( 'Normal', 'neuzin-core' ),
+			]
+		);
+
+		$this->add_control(
+			'arrow_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Arrow Color', 'neuzin-core' ),
+				'selectors' => [
+					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'arrow_bg',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Arrow Background', 'neuzin-core' ),
+				'selectors' => [
+					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'slider_hover_tab',
+			[
+				'label' => __( 'Hover', 'neuzin-core' ),
+			]
+		);
+
+		$this->add_control(
+			'arrow_color_h',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Arrow Color:hover', 'neuzin-core' ),
+				'selectors' => [
+					'{{WRAPPER}} .swiper-button-next:hover:after, {{WRAPPER}} .swiper-button-prev:hover:after' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'arrow_bg_h',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Arrow Background:hover', 'neuzin-core' ),
+				'selectors' => [
+					'{{WRAPPER}} .swiper-button-next:hover, {{WRAPPER}} .swiper-button-prev:hover' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 		$object->end_controls_section();
 	}
 

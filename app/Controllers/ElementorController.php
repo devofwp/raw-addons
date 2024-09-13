@@ -150,6 +150,8 @@ class ElementorController {
 		$editor_style .= '.elementor-panel .section-main-heading {background:#0c0d0e;pointer-events:none}';
 		$editor_style .= '.elementor-panel .section-main-heading .elementor-section-toggle {display:none}';
 		$editor_style .= '.elementor-panel .section-main-heading .elementor-panel-heading {color:#FFFFFF;height: 40px;text-transform: uppercase;}';
+		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading{background-color:#e4e6f0;padding-bottom: 12px;border-bottom:2px solid #ced1e0}';
+		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading .elementor-control-title {text-transform: uppercase;color:#000000 !important}';
 
 		wp_add_inline_style( 'elementor-editor', $editor_style );
 	}
