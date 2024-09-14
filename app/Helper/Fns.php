@@ -354,7 +354,7 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function swiper_args( $data ) {
+	public static function swiper_args( $data, $uid ) {
 
 		$default = [ '4', '2', '1' ];
 
@@ -369,11 +369,11 @@ class Fns {
 			'slidesPerView'  => $slider_column_lg,
 			'spaceBetween'   => $data['spaceBetween'] ?? 30,
 			'speed'          => $data['speed'] ?? 300,
-			'grabCursor'     => $data['grabCursor'] == 'yes',
-			'loop'           => $data['loop'] == 'yes',
-			'allowTouchMove' => $data['allowTouchMove'] == 'yes',
-			'autoHeight'     => $data['autoHeight'] == 'yes',
-			'lazy'           => $data['lazy'] == 'yes',
+			'grabCursor'     => $data['grabCursor'] === 'yes',
+			'loop'           => $data['loop'] === 'yes',
+			'allowTouchMove' => $data['allowTouchMove'] === 'yes',
+			'autoHeight'     => $data['autoHeight'] === 'yes',
+			'lazy'           => $data['lazy'] === 'yes',
 			'observer'       => true,
 			'observeParents' => true,
 
@@ -381,15 +381,15 @@ class Fns {
 			'breakpoints'    => [
 				0    => [
 					'slidesPerView'  => $slider_column_sm,
-					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_sm : 1,
+					'slidesPerGroup' => $data['slidesPerGroup'] === 'yes' ? $slider_column_sm : 1,
 				],
 				768  => [
 					'slidesPerView'  => $slider_column_md,
-					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_md : 1,
+					'slidesPerGroup' => $data['slidesPerGroup'] === 'yes' ? $slider_column_md : 1,
 				],
 				1200 => [
 					'slidesPerView'  => $slider_column_lg,
-					'slidesPerGroup' => $data['slidesPerGroup'] == 'yes' ? $slider_column_lg : 1,
+					'slidesPerGroup' => $data['slidesPerGroup'] === 'yes' ? $slider_column_lg : 1,
 				],
 			],
 		];
@@ -399,17 +399,18 @@ class Fns {
 			$swiper_options['direction'] = 'vertical';
 		}
 
-		if ( 'yes' === $data['v_direction'] ) {
+		if ( 'yes' === $data['pagination'] ) {
 			$swiper_options['pagination'] = [
-				'el'        => '.swiper-pagination',
-				'clickable' => true,
+				'el'             => '.swiper-pagination',
+				'clickable'      => true,
+				'dynamicBullets' => $data['dynamic_dots'] === 'yes',
 			];
 		}
 
 		if ( 'yes' === $data['navigation'] ) {
 			$swiper_options['navigation'] = [
-				'nextEl' => '.swiper-button-next',
-				'prevEl' => '.swiper-button-prev',
+				'nextEl' => '.swiper-button-next-' . $uid,
+				'prevEl' => '.swiper-button-prev-' . $uid,
 			];
 		}
 		if ( 'yes' === $data['scrollbar'] ) {
@@ -507,30 +508,30 @@ class Fns {
 	public static function contact_render( $instance ) {
 		ob_start();
 		?>
-        <div class="raw_addons-contact-widget-wrapper">
-            <ul>
+		<div class="raw_addons-contact-widget-wrapper">
+			<ul>
 				<?php if ( ! empty( $instance['address'] ) ) : ?>
-                    <li>
-                        <p><?php echo esc_html( $instance['address'] ); ?></p>
-                    </li>
+					<li>
+						<p><?php echo esc_html( $instance['address'] ); ?></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['phone'] ) ) : ?>
-                    <li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
-                    </li>
+					<li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['mail'] ) ) : ?>
-                    <li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
-                    </li>
+					<li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['website'] ) ) : ?>
-                    <li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
-                    </li>
+					<li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
-            </ul>
-        </div>
+			</ul>
+		</div>
 		<?php
 		return ob_get_clean();
 	}
@@ -882,7 +883,7 @@ class Fns {
 
 	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
 		?>
-        <div class="separate-meta">
+		<div class="separate-meta">
 			<?php
 			PostMeta::get_meta( $post_type, [
 				'with_list' => false,
@@ -890,7 +891,7 @@ class Fns {
 				'include'   => $includes,
 			] );
 			?>
-        </div>
+		</div>
 		<?php
 
 	}

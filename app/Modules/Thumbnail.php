@@ -9,6 +9,8 @@ use RawAddons\Helper\Fns;
  */
 class Thumbnail {
 
+	private static $args = [];
+
 	/**
 	 * Get Thumbnail Markup
 	 *
@@ -28,19 +30,28 @@ class Thumbnail {
 				'post-' . ( $single ? 'single' : 'grid' ),
 				$post_img_position
 			]
-		)
+		);
+
+		self::$args = [
+			$size,
+			$single,
+			$post_format,
+			$thumb_cat,
+			$classes
+		];
+
 		?>
 		<?php
 		switch ( $post_format ) {
 			case 'video':
 			case 'audio':
-				self::video_audio_thumbnail( $size, $single, $post_format, $thumb_cat, $classes );
+				self::video_audio_thumbnail();
 				break;
 			case 'gallery':
-				self::gallery_thumbnail( $size, $single, $post_format, $thumb_cat, $classes );
+				self::gallery_thumbnail();
 				break;
 			default:
-				self::default_thumbnail( $size, $single, $post_format, $thumb_cat, $classes );
+				self::default_thumbnail();
 		}
 		?>
 		<?php
@@ -56,8 +67,8 @@ class Thumbnail {
 	 *
 	 * @return void
 	 */
-	public static function gallery_thumbnail( $size, $single, $post_format, $thumb_cat, $classes ) {
-
+	public static function gallery_thumbnail() {
+		[ $size, $single, $post_format, $thumb_cat, $classes ] = self::$args;
 		$gallery_meta = get_post_meta( get_the_ID(), 'dowp_gallery', 'true' );
 		$gallery_ids  = explode( ',', $gallery_meta );
 		$thumb_id     = get_post_thumbnail_id( get_the_ID() );
@@ -86,24 +97,44 @@ class Thumbnail {
 				if ( ! $single ) {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
 				}
+
+				$dataSwiper = [
+					'slidesPerView'  => 1,
+					'speed'          => 300,
+					'loop'           => true,
+					'autoHeight'=>false,
+					'navigation' =>[
+						'nextEl' => '.swiper-button-next',
+						'prevEl' => '.swiper-button-prev',
+					]
+				];
+
+
+				$dir = is_rtl() ? 'rtl' : 'ltr';
 				?>
-				<div class="dowp-slick dowp-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
-					<?php foreach ( $gallery_ids as $id ) : ?>
-						<div class="item">
-							<?php if ( ! $single ) : ?>
-							<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
+				<div class="raw-swiper-slider" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+					<div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+						<div class="swiper-wrapper">
+							<?php foreach ( $gallery_ids as $id ) : ?>
+								<div class="swiper-slide">
+									<?php if ( ! $single ) : ?>
+									<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
+										<?php endif; ?>
+										<?php echo wp_get_attachment_image( $id, $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] ); ?>
+										<?php if ( ! $single ) : ?>
+									</a>
 								<?php endif; ?>
-								<?php echo wp_get_attachment_image( $id, $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] ); ?>
-								<?php if ( ! $single ) : ?>
-							</a>
-						<?php endif; ?>
-							<?php
-							if ( $single ) {
-								self::thumb_description( $id );
-							}
-							?>
+									<?php
+									if ( $single ) {
+										self::thumb_description( $id );
+									}
+									?>
+								</div>
+							<?php endforeach; ?>
 						</div>
-					<?php endforeach; ?>
+						<div class="swiper-button-prev"></div>
+						<div class="swiper-button-next"></div>
+					</div>
 				</div>
 				<?php edit_post_link( 'Edit' ); ?>
 			</figure><!-- .post-thumbnail -->
@@ -120,7 +151,9 @@ class Thumbnail {
 	 *
 	 * @return void
 	 */
-	public static function video_audio_thumbnail( $size, $single, $post_format, $thumb_cat, $classes ) {
+	public static function video_audio_thumbnail() {
+
+		[ $size, $single, $post_format, $thumb_cat, $classes ] = self::$args;
 
 		if ( 'video' === $post_format ) {
 			$media_url  = get_post_meta( get_the_ID(), 'dowp_video_url', 'true' );
@@ -188,10 +221,11 @@ class Thumbnail {
 	 *
 	 * @return void
 	 */
-	public static function default_thumbnail( $size, $single, $post_format, $thumb_cat, $classes ) {
+	public static function default_thumbnail() {
 		if ( ! self::can_show_post_thumbnail() ) {
 			return;
 		}
+		[ $size, $single, , $thumb_cat, $classes ] = self::$args;
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 			<figure class="post-thumbnail">
@@ -203,7 +237,8 @@ class Thumbnail {
 				<?php if ( ! $single ) : ?>
 				<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 					<?php endif; ?>
-					<?php the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] ); ?>
+					<?php the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image swiper-lazy' ] ); ?>
+					<div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>
 					<?php if ( ! $single ) : ?>
 				</a>
 			<?php endif; ?>

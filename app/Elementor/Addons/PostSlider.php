@@ -79,39 +79,41 @@ class PostSlider extends ElementorBase {
 			$common_clsss,
 			$blog_style,
 		] );
+		$uid           = uniqid();
+		$dataSwiper    = Fns::swiper_args( $data, $uid );
 
-		$dataSwiper = Fns::swiper_args( $data );
+		$dir = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
-        <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
+		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-                <div class="dowp-post-slider swiper swiper-container" dir="<?php echo esc_attr( $data['direction'] ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
-                    <div class="swiper-wrapper">
+				<div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+					<div class="swiper-wrapper">
 						<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-                            <div class="item swiper-slide">
-                                <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
+							<div class="swiper-slide">
+								<article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
 									<?php Fns::get_template( "elementor/post-slider/{$data['layout']}", $data ); ?>
-                                </article>
-                            </div>
+								</article>
+							</div>
 						<?php
 						endwhile; ?>
-                    </div>
+					</div>
 
 					<?php if ( 'yes' === $data['pagination'] ) : ?>
-                        <div class="swiper-pagination"></div>
-					<?php endif; ?>
-
-					<?php if ( 'yes' === $data['navigation'] ) : ?>
-                        <div class="swiper-button-prev"></div>
-                        <div class="swiper-button-next"></div>
+						<div class="swiper-pagination"></div>
 					<?php endif; ?>
 
 					<?php if ( 'yes' === $data['scrollbar'] ) : ?>
-                        <div class="swiper-scrollbar"></div>
+						<div class="swiper-scrollbar"></div>
 					<?php endif; ?>
-                </div>
+				</div>
+
+				<?php if ( 'yes' === $data['navigation'] ) : ?>
+					<div class="swiper-button-prev swiper-button-prev-<?php echo esc_attr( $uid ) ?>"></div>
+					<div class="swiper-button-next swiper-button-next-<?php echo esc_attr( $uid ) ?>"></div>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
-        </div>
+		</div>
 		<?php
 	}
 

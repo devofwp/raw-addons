@@ -1,27 +1,110 @@
-.swiper-container {
+.raw-swiper-slider {
+    opacity: 0;
 
+    .swiper-scrollbar-drag {
+        cursor: pointer;
+    }
 
-
-    .swiper-wrapper {
-
+    .swiper-pagination-bullet {
+        width: 7px;
+        height: 7px;
+        cursor: pointer;
     }
 
     .swiper-button-next,
     .swiper-button-prev {
-        width: 50px;
-        height: 50px;
+        width: 40px;
+        height: 40px;
         padding: 0;
         border-radius: 50%;
-        background-color: rgba(0, 0, 0, .1);
+        background-color: rgba(0, 0, 0, .7);
         transition: 0.4s;
 
         &:hover {
-            background-color: rgba(0, 0, 0, .15);
+            background-color: $primary_color;
         }
 
         &:after {
-            font-size: 18px;
+            color: $white_color;
+            font-size: 14px;
             font-weight: 900;
         }
+    }
+
+}
+
+.arrow-outside {
+    padding-left: 60px;
+    padding-right: 60px;
+}
+
+.arrow-top-left,
+.arrow-top-right {
+    padding-top: 50px;
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        margin: 0;
+        top: 0;
+    }
+}
+
+.arrow-top-left {
+    .swiper-button-prev {
+        left: 0;
+        right: auto;
+    }
+
+    .swiper-button-next {
+        left: 50px;
+        right: auto;
+    }
+}
+
+.arrow-top-right {
+    .swiper-button-next {
+        right: 0;
+        left: auto;
+    }
+
+    .swiper-button-prev {
+        right: 50px;
+        left: auto;
+    }
+}
+
+.has-scrollbar-yes,
+.has-dots-yes {
+    .swiper-container {
+        padding-bottom: 40px;
+    }
+}
+.has-scrollbar-yes.has-dots-yes {
+    .swiper-container {
+        padding-bottom: 60px;
+        .swiper-pagination {
+            bottom: 15px !important;
+        }
+    }
+}
+
+.post-thumbnail {
+    .raw-swiper-slider,
+    .swiper-container {
+        width: 100%;
+        height:100%;
+        padding: 0 !important;
+       .swiper-button-next,
+       .swiper-button-prev {
+            width: 35px;
+            height: 35px;
+           &::after {
+               font-size: 10px;
+           }
+        }
+    }
+    .swiper-slide,
+    .swiper-wrapper {
+        height: 100%;
     }
 }

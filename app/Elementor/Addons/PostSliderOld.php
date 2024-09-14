@@ -86,7 +86,7 @@ class PostSliderOld extends ElementorBase {
         <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] . ' ' . $sliderCol ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
                 <div class="row">
-                    <div class="dowp-post-slider" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+                    <div class="dowp-swiper-slider" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
 						<?php while ( $query->have_posts() ) : $query->the_post(); ?>
                             <div class="item">
                                 <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
