@@ -14,34 +14,33 @@ class Thumbnail {
 	/**
 	 * Get Thumbnail Markup
 	 *
-	 * @param $size
-	 * @param $single
+	 * @param string $size
+	 * @param bool $single
 	 *
 	 * @return void
 	 */
-	public static function get_thumbnail( $size = 'large', $single = false, $thumb_cat = '' ) {
+	public static function get_thumbnail( string $size = 'large', bool $single = false, bool $thumb_cat = false, bool $swiper = false ) {
 		$post_id           = get_the_ID();
 		$post_format       = get_post_meta( $post_id, 'dowp_post_format', true );
-		$post_img_position = '';// TODO: Need to implement Fns::layout_meta( $post_id, 'post_img_position' );
+		$dowp_img_position = get_post_meta( $post_id, 'dowp_img_position', true );
 
 		$classes = Fns::class_list(
 			[
 				'thumbnail-' . ( $post_format ?: 'standard' ),
 				'post-' . ( $single ? 'single' : 'grid' ),
-				$post_img_position
+				$dowp_img_position
 			]
 		);
 
 		self::$args = [
-			$size,
-			$single,
-			$post_format,
-			$thumb_cat,
-			$classes
+			'size'        => $size,
+			'single'      => $single,
+			'post_format' => $post_format,
+			'thumb_cat'   => $thumb_cat,
+			'classes'     => $classes,
+			'swiper'      => $swiper
 		];
 
-		?>
-		<?php
 		switch ( $post_format ) {
 			case 'video':
 			case 'audio':
@@ -53,8 +52,7 @@ class Thumbnail {
 			default:
 				self::default_thumbnail();
 		}
-		?>
-		<?php
+
 	}
 
 
@@ -68,7 +66,7 @@ class Thumbnail {
 	 * @return void
 	 */
 	public static function gallery_thumbnail() {
-		[ $size, $single, $post_format, $thumb_cat, $classes ] = self::$args;
+		extract( self::$args );
 		$gallery_meta = get_post_meta( get_the_ID(), 'dowp_gallery', 'true' );
 		$gallery_ids  = explode( ',', $gallery_meta );
 		$thumb_id     = get_post_thumbnail_id( get_the_ID() );
@@ -77,16 +75,11 @@ class Thumbnail {
 		}
 		$gallery_ids = array_unique( $gallery_ids );
 		if ( ! $gallery_ids ) {
-			self::default_thumbnail( $size, $single, $post_format );
+			self::default_thumbnail();
 
 			return;
 		}
 
-		$dataSlick = [
-			'autoplay'       => false,
-			'dots'           => false,
-			'adaptiveHeight' => (bool) $single,
-		];
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 			<figure class="post-thumbnail">
@@ -95,24 +88,23 @@ class Thumbnail {
 					neuzin_separate_meta( 'post', $thumb_cat );
 				}
 				if ( ! $single ) {
-					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
+					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] );
 				}
 
 				$dataSwiper = [
-					'slidesPerView'  => 1,
-					'speed'          => 300,
-					'loop'           => true,
-					'autoHeight'=>false,
-					'navigation' =>[
+					'slidesPerView' => 1,
+					'speed'         => 300,
+					'loop'          => true,
+					'autoHeight'    => false,
+					'navigation'    => [
 						'nextEl' => '.swiper-button-next',
 						'prevEl' => '.swiper-button-prev',
 					]
 				];
 
-
 				$dir = is_rtl() ? 'rtl' : 'ltr';
 				?>
-				<div class="raw-swiper-slider" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+				<div class="raw-swiper-slider">
 					<div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 						<div class="swiper-wrapper">
 							<?php foreach ( $gallery_ids as $id ) : ?>
@@ -120,7 +112,7 @@ class Thumbnail {
 									<?php if ( ! $single ) : ?>
 									<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 										<?php endif; ?>
-										<?php echo wp_get_attachment_image( $id, $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] ); ?>
+										<?php echo wp_get_attachment_image( $id, $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] ); ?>
 										<?php if ( ! $single ) : ?>
 									</a>
 								<?php endif; ?>
@@ -153,7 +145,7 @@ class Thumbnail {
 	 */
 	public static function video_audio_thumbnail() {
 
-		[ $size, $single, $post_format, $thumb_cat, $classes ] = self::$args;
+		extract(self::$args);
 
 		if ( 'video' === $post_format ) {
 			$media_url  = get_post_meta( get_the_ID(), 'dowp_video_url', 'true' );
@@ -174,7 +166,7 @@ class Thumbnail {
 				}
 
 				if ( has_post_thumbnail() && 'audio' !== $post_format ) {
-					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
+					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] );
 					?>
 					<a class="dowp-popup-video" href="<?php echo esc_url( $media_url ); ?>">
 						<?php Svg::get_svg( $media_icon ); ?>
@@ -225,7 +217,7 @@ class Thumbnail {
 		if ( ! self::can_show_post_thumbnail() ) {
 			return;
 		}
-		[ $size, $single, , $thumb_cat, $classes ] = self::$args;
+		extract(self::$args);
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 			<figure class="post-thumbnail">
@@ -237,7 +229,8 @@ class Thumbnail {
 				<?php if ( ! $single ) : ?>
 				<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 					<?php endif; ?>
-					<?php the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image swiper-lazy' ] ); ?>
+					<?php self::thumb_image( $size ); ?>
+					<?php the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image swiper-lazy' ] ); ?>
 					<div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>
 					<?php if ( ! $single ) : ?>
 				</a>
@@ -249,6 +242,14 @@ class Thumbnail {
 		if ( $single ) {
 			self::thumb_description();
 		}
+	}
+
+	public static function thumb_image( $size = 'large' ) {
+		$thumb_class = 'blog-post-image';
+		$thumb_class .= ' swiper-lazy';
+		the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => $thumb_class ] ); ?>
+		<div class="swiper-lazy-preloader swiper-lazy-preloader-white"></div>
+		<?php
 	}
 
 

@@ -4,7 +4,10 @@
 
 //Base
 @import 'base/base';
-@import 'lib/lib';
+@import 'lib/magnific-popup';
+@import 'components/components';
+@import 'overwrite/overwrite';
+
 //Blocks
 @import "blog/blog";
 @import "blocks/blocks";

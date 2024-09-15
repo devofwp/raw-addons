@@ -54,6 +54,8 @@ final class Init {
 		Hooks\ActionHooks::instance();
 		Api\RestApi::instance();
 		Controllers\ScriptController::instance();
+		Controllers\FrameworkController::instance();
+		Controllers\PostMetaController::instance();
 
 		if ( is_admin() ) {
 			Hooks\CategoryHooks::instance();

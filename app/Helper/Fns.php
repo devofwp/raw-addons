@@ -936,6 +936,40 @@ class Fns {
 		return $text . $suffix;
 	}
 
+
+	public static function post_views_count( $text = '', $post_id = 0 ) {
+
+		if ( empty( $post_id ) ) {
+			$post_id = get_the_ID();
+		}
+		$views_class = '';
+		$count_key   = 'dowp_post_views';
+		$view_count  = get_post_meta( $post_id, $count_key, true );
+
+		if ( ! empty( $view_count ) ) {
+			if ( $view_count > 1000 ) {
+				$views_class = 'very-high';
+			} elseif ( $view_count > 100 ) {
+				$views_class = 'high';
+			} elseif ( $view_count > 5 ) {
+				$views_class = 'rising';
+			}
+		} else if ( $view_count == '' ) {
+			$view_count = 0;
+		} else {
+			$view_count = 0;
+		}
+
+		if ( $view_count == 1 ) {
+			$neuzin_view_html = esc_html__( 'View', 'neuzin' );
+		} else {
+			$neuzin_view_html = esc_html__( 'Views', 'neuzin' );
+		}
+		$view_count        = number_format_i18n( (int) $view_count );
+		$neuzin_views_html = '<span class="view-number" >' . $view_count . '</span> ' . $neuzin_view_html;
+
+		return '<span class="meta-views meta-item ' . $views_class . '">' . $neuzin_views_html . '</span> ';
+	}
 	public static function isColorDark( $hex = '' ) {
 		if ( '' == $hex ) {
 			return;

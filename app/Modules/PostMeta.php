@@ -62,7 +62,7 @@ class PostMeta {
 			$_meta_data['tag'] = $tag_source;
 		}
 		$_meta_data['comment'] = $comments_text;
-		$_meta_data['view']    = dowp_post_views(); //Fns::post_view();
+		$_meta_data['view']    = Fns::post_views_count(); //Fns::post_view();
 		$_meta_data['reading'] = Fns::reading_time_count( get_the_content(), true );
 
 		$meta_list = $args['include'] ?? array_keys( $_meta_data );

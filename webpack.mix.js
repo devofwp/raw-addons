@@ -41,7 +41,8 @@ mix.js('src/js/settings/main.js', 'assets/js/admin/settings.js').react().setPubl
 
 
 mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
-    .sass('src/sass/admin/settings.scss', `assets/css/admin/settings.css`)
+    .sass('src/sass/settings.scss', `assets/css/admin/settings.css`)
+    .sass('src/sass/admin.scss', `assets/css/admin/admin.css`)
     .options({
         terser: {
             extractComments: false
@@ -53,6 +54,8 @@ mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
         require('rtlcss'),
     ])
 
+
+mix.scripts('src/js/admin/admin.js', `assets/js/admin/admin${min}.js`);
 
 // Make package
 if (process.env.npm_config_package) {
