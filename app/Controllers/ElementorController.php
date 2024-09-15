@@ -76,7 +76,7 @@ class ElementorController {
 
 		wp_enqueue_script(
 			'raw_addons-editor-script',
-			Fns::get_assets_url( 'js/editor.js' ),
+			Fns::get_assets_url( 'js/elementor/rawSelect2.js' ),
 			[
 				'jquery',
 				'elementor-editor',
@@ -201,7 +201,7 @@ class ElementorController {
 	}
 
 	/**
-	 * Ajax callback for dowp-select2
+	 * Ajax callback for raw-select2
 	 *
 	 * @param $post_type
 	 * @param $limit
@@ -258,7 +258,7 @@ class ElementorController {
 	}
 
 	/**
-	 * Ajax callback for dowp-select2
+	 * Ajax callback for raw-select2
 	 *
 	 * @return void
 	 */
@@ -332,7 +332,7 @@ class ElementorController {
 
 
 	/**
-	 * Ajax callback for dowp-select2
+	 * Ajax callback for raw-select2
 	 *
 	 * @return void
 	 */

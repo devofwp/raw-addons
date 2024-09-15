@@ -30,6 +30,9 @@
             font-weight: 900;
         }
     }
+    .swiper-slide-active {
+        z-index: 10;
+    }
 
 }
 

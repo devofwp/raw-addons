@@ -28,7 +28,7 @@ trait QueryTraits {
 		$object->add_control(
 			'post_id',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => __( 'By Posts', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'post',
@@ -41,7 +41,7 @@ trait QueryTraits {
 		$object->add_control(
 			'category',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'By Categories', 'raw-addons' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'category',
@@ -54,7 +54,7 @@ trait QueryTraits {
 		$object->add_control(
 			'post_tag',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'By Tags', 'raw-addons' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'post_tag',
@@ -90,7 +90,7 @@ trait QueryTraits {
 		$object->add_control(
 			'exclude',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => __( 'Exclude posts', 'raw-addons' ),
 				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
 				'source_name'          => 'post',

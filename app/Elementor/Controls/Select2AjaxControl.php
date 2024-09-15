@@ -21,7 +21,7 @@ class Select2AjaxControl extends Base_Data_Control {
 	 *
 	 * @var string
 	 */
-	public static $controlName = 'dowp-select2';
+	public static $controlName = 'raw-select2';
 
 	public function get_type() {
 		return self::$controlName;
@@ -39,11 +39,11 @@ class Select2AjaxControl extends Base_Data_Control {
 		);
 		?>
         <style>
-            .dowp-select2-main-wrapper ul.select2-selection__rendered li:last-child {
+            .raw-select2-main-wrapper ul.select2-selection__rendered li:last-child {
                 pointer-events: none;
             }
 
-            .dowp-select2-main-wrapper ul.select2-selection__rendered li:last-child::before {
+            .raw-select2-main-wrapper ul.select2-selection__rendered li:last-child::before {
                 background: var(--e-a-btn-bg);
                 content: '+';
                 padding: 1px 5px;
@@ -53,7 +53,7 @@ class Select2AjaxControl extends Base_Data_Control {
                 color: #fff;
             }
 
-            .dowp-select2-main-wrapper ul.select2-selection__rendered li[title=search] {
+            .raw-select2-main-wrapper ul.select2-selection__rendered li[title=search] {
                 display: none;
             }
         </style>
@@ -78,13 +78,13 @@ class Select2AjaxControl extends Base_Data_Control {
         <# var controlUID = '<?php echo esc_html( $control_uid ); ?>'; #>
         <# var currentID = elementor.panel.currentView.currentPageView.model.attributes.settings.attributes[data.name]; #>
         <# var maxSelection = (data.maximum_selection_length > 0) ? 'max-select'+data.maximum_selection_length : 'unlimited-select' #>
-        <div class="elementor-control-field dowp-select2-main-wrapper {{maxSelection}}">
+        <div class="elementor-control-field raw-select2-main-wrapper {{maxSelection}}">
             <# if ( data.label ) { #>
             <label for="<?php echo esc_attr( $control_uid ); ?>" class="elementor-control-title">{{{data.label }}}</label>
             <# } #>
             <div class="elementor-control-input-wrapper elementor-control-unit-5">
                 <# var multiple = ( data.multiple ) ? 'multiple' : ''; #>
-                <select id="<?php echo esc_attr( $control_uid ); ?>" {{ multiple }} class="dowp-select2" data-setting="{{ data.name }}"></select>
+                <select id="<?php echo esc_attr( $control_uid ); ?>" {{ multiple }} class="raw-select2" data-setting="{{ data.name }}"></select>
             </div>
             <# if ( data.description ) { #>
             <div class="elementor-control-field-description dowp-description">{{{ data.description }}}</div>

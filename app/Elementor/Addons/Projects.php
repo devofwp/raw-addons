@@ -229,7 +229,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'categories',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Choose Categories', 'shopbuilder' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'dowp-project-category',
@@ -245,7 +245,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'post_id',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => __( 'Enter post IDs', 'raw-addons' ),
 				'description'          => __( 'Enter the post IDs separated by comma', 'raw-addons' ),
 				'source_name'          => 'post',
@@ -272,7 +272,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'exclude',
 			[
-				'type'                 => 'dowp-select2',
+				'type'                 => 'raw-select2',
 				'label'                => __( 'Exclude posts', 'raw-addons' ),
 				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
 				'source_name'          => 'post',

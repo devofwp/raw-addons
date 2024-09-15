@@ -44,7 +44,7 @@ trait PostTraits {
 			$layouts_default = 'flex-1';
 		} else {
 			$layouts         = $this->grid_layout();
-			$layouts_default = 'default';
+			$layouts_default = 'grid-1';
 		}
 
 		$object->add_control(
@@ -2281,7 +2281,7 @@ trait PostTraits {
 	 */
 	protected function grid_layout() {
 		return [
-			'default' => [
+			'grid-1' => [
 				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-1.svg' ) ),
 			],

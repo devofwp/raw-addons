@@ -8,20 +8,20 @@
 
 (function ($, elementor) {
     $(document).on('dowp_select2_event', function (event, obj) {
-        rtsbEditorHelpers.rtSelect2Init(event, obj, $);
+        rtsbEditorHelpers.RawSelect2Init(event, obj, $);
     });
 })(jQuery, window.elementor);
 
 
 const rtsbEditorHelpers = {
 
-    rtSelect2Init: (event, obj, $) => {
-        const rtSelect = '#elementor-control-default-' + obj.data._cid;
+    RawSelect2Init: (event, obj, $) => {
+        const rawSelect = '#elementor-control-default-' + obj.data._cid;
 
         console.log(dowpSelect2Obj.ajaxurl)
 
         setTimeout(function () {
-            const IDSelect2 = $(rtSelect).select2({
+            const IDSelect2 = $(rawSelect).select2({
                 minimumInputLength: obj.data.minimum_input_length,
                 maximumSelectionLength: obj.data.maximum_selection_length ?? -1,
                 allowClear: true,
@@ -79,7 +79,7 @@ const rtsbEditorHelpers = {
                                 response.success &&
                                 typeof response.data.results !== 'undefined'
                             ) {
-                                let rtSelect2Options = '';
+                                let rawSelect2Options = '';
                                 ids.forEach(function (item, index) {
                                     if (
                                         typeof response.data.results[item] !==
@@ -88,11 +88,11 @@ const rtsbEditorHelpers = {
                                         const key = item;
                                         const value =
                                             response.data.results[item];
-                                        rtSelect2Options += `<option selected="selected" value="${key}">${value}</option>`;
+                                        rawSelect2Options += `<option selected="selected" value="${key}">${value}</option>`;
                                     }
                                 });
 
-                                element.append(rtSelect2Options);
+                                element.append(rawSelect2Options);
                             }
                             label
                                 .siblings('.elementor-control-spinner')

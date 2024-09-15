@@ -84,8 +84,10 @@ class PostFlex extends ElementorBase {
 			$blog_style,
 		] );
 
+		$data['template'] = 'post-flex';
+
 		$sendData = [
-			'template'                => 'post-flex',
+			'template'                => $data['template'] ,
 			'layout'                  => $data['layout'],
 			'title_tag'               => $data['title_tag'],
 			'filter_source'           => $data['filter_source'],

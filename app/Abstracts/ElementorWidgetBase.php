@@ -306,7 +306,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 				$type = ImageSelectorControl::$controlName;
 				break;
 
-			case 'dowp-select2':
+			case 'raw-select2':
 				$type = Select2AjaxControl::$controlName;
 				break;
 

@@ -33,7 +33,7 @@ use Elementor\Icons_Manager;
 	<?php
 	$has_thumb_cat = ( $separate_cat_visibility && 'in-thumb' === $separate_meta_position ) ? $separate_cat : '';
 	if ( $thumbnail_visibility ) {
-		Thumbnail::get_thumbnail( $thumbnail_size, false, $has_thumb_cat );
+		Thumbnail::get_thumbnail( $thumbnail_size, false, $has_thumb_cat, true );
 	}
 	?>
 
@@ -68,25 +68,25 @@ use Elementor\Icons_Manager;
 		<?php endif; ?>
 
 		<?php
-        if ( $readmore_visibility && $readmore_text) {
-        			?>
-        			<footer class="entry-footer raw_addons-button">
-        				<a class="btn read-more" href="<?php the_permalink(); ?>">
-        					<?php
-        						echo esc_html( $readmore_text );
+		if ( $readmore_visibility && $readmore_text ) {
+			?>
+			<footer class="entry-footer raw_addons-button">
+				<a class="btn read-more" href="<?php the_permalink(); ?>">
+					<?php
+					echo esc_html( $readmore_text );
 
-        					if ( $show_btn_icon ) {
-        						if ( ! empty( $btn_icon['value'] ) ) {
-        							Icons_Manager::render_icon( $btn_icon );
-        						} else {
-        							Svg::get_svg( 'arrow-right' );
-        						}
-        					}
-        					?>
-        				</a>
-        			</footer>
-        			<?php
-        		}
+					if ( $show_btn_icon ) {
+						if ( ! empty( $btn_icon['value'] ) ) {
+							Icons_Manager::render_icon( $btn_icon );
+						} else {
+							Svg::get_svg( 'arrow-right' );
+						}
+					}
+					?>
+				</a>
+			</footer>
+			<?php
+		}
 		?>
 	</div>
 </div>
