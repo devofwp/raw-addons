@@ -70,7 +70,7 @@ use Elementor\Icons_Manager;
 		</ul>
 	</div>
 
-	<div class="raw_addons-button">
+	<div class="">
 		<a class="btn button-2" <?php Fns::link_attr( $link ); ?>>
 		<?php
 		echo esc_html( $btn_text );

@@ -118,7 +118,7 @@ $query = new WP_Query( $args );
                 }
 
 				?>
-                <div class="col-lg-<?php echo esc_attr($cols) ?> raw_addons-blog-item <?php echo esc_attr( $terms_of_item ); ?>">
+                <div class="col-lg-<?php echo esc_attr($cols) ?> dowp-post-card <?php echo esc_attr( $terms_of_item ); ?>">
                     <div class="project-item">
                         <div class="project-thumbs <?php echo esc_attr( $grayscale_display );?>">
 			                <?php raw_addons_post_thumbnail( esc_attr( $thumb_size ) ); ?>
@@ -141,7 +141,7 @@ $query = new WP_Query( $args );
                         </div>
 
 		                <?php if( $button_display ) { ?>
-                            <div class="raw_addons-button">
+                            <div class="">
 	                            <?php if( $link_popup == 'popup' ) { ?>
                                     <a class="btn button-1" href="<?php echo wp_get_attachment_url( get_post_thumbnail_id() ); ?>"
                                        data-elementor-open-lightbox="yes"

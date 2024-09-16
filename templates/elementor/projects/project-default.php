@@ -62,7 +62,7 @@ $force_exclude = false;
 		<?php
 		if ( $readmore_visibility ) {
 			?>
-			<footer class="entry-footer raw_addons-button">
+			<footer class="entry-footer ">
 				<a class="btn read-more" href="<?php the_permalink(); ?>">
 					<?php
 					if ( $readmore_text ) {

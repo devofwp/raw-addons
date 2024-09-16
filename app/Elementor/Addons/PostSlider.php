@@ -71,19 +71,18 @@ class PostSlider extends ElementorBase {
 		$query = new \WP_Query( $args );
 
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw_addons-post-card raw_addons-blog-item';
+		$common_clsss  = 'raw_addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $layout;
 		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"raw_addons-blog-item $different_cat",
+			"dowp-post-card $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
 		$uid           = uniqid();
 		$dataSwiper    = Fns::swiper_args( $data, $uid );
-
 		$dir = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
 		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">

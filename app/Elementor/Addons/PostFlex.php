@@ -74,41 +74,19 @@ class PostFlex extends ElementorBase {
 		$args = Fns::query_args( $data );
 
 		$query         = new \WP_Query( $args );
-		$common_clsss  = 'raw_addons-post-card raw_addons-blog-item';
+		$common_clsss  = 'raw_addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $data['layout'];
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"raw_addons-blog-item animate-up $different_cat",
+			"dowp-post-card animate-up $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
 
 		$data['template'] = 'post-flex';
 
-		$sendData = [
-			'template'                => $data['template'] ,
-			'layout'                  => $data['layout'],
-			'title_tag'               => $data['title_tag'],
-			'filter_source'           => $data['filter_source'],
-			'post_limit'              => $data['post_limit'],
-			'meta_list'               => $data['meta_list'],
-			'thumbnail_visibility'    => $data['thumbnail_visibility'],
-			'thumbnail_size'          => $data['thumbnail_size'],
-			'content_limit'           => $data['content_limit'],
-			'separate_cat_visibility' => $data['separate_cat_visibility'],
-			'meta_visibility'         => $data['meta_visibility'],
-			'meta_author'             => $data['meta_author'],
-			'excerpt_visibility'      => $data['excerpt_visibility'],
-			'readmore_visibility'     => $data['readmore_visibility'],
-			'readmore_text'           => $data['readmore_text'],
-			'show_btn_icon'           => $data['show_btn_icon'],
-			'separate_cat'            => $data['separate_cat'],
-			'separate_meta_position'  => $data['separate_meta_position'],
-			'hide_images'             => $data['hide_images'],
-			'post_class'              => $post_classes
-		];
-
+		$sendData    = Fns::post_layout_data( $data, $post_classes );
 		$ajax_filter = AjaxFilter::instance( $data );
 		?>
 		<div class="dowp-el-post-wrapper dowp-flex-wrapper-main dowp-post-ajax-filter blog-grid"

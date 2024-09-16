@@ -22,7 +22,7 @@ if ( empty( $button_text ) ) {
 	return;
 }
 ?>
-<div class="dowp-button raw_addons-button">
+<div class="dowp-button ">
 	<a class="<?php echo esc_attr( $btn_class ) ?>" <?php Fns::link_attr( $link ); ?>>
 		<?php
 		echo esc_html( $button_text );

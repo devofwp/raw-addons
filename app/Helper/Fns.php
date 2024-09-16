@@ -970,6 +970,7 @@ class Fns {
 
 		return '<span class="meta-views meta-item ' . $views_class . '">' . $neuzin_views_html . '</span> ';
 	}
+
 	public static function isColorDark( $hex = '' ) {
 		if ( '' == $hex ) {
 			return;
@@ -988,6 +989,39 @@ class Fns {
 
 		// Return true if the color is dark, otherwise false
 		return $luminance < 0.8;
+	}
+
+	/**
+	 * Post Layout Data
+	 *
+	 * @param $data
+	 * @param $post_classes
+	 *
+	 * @return array
+	 */
+	public static function post_layout_data( $data, $post_classes ) {
+		return [
+			'template'                => 'post-grid',
+			'layout'                  => $data['layout'],
+			'title_tag'               => $data['title_tag'],
+			'filter_source'           => $data['filter_source'],
+			'post_limit'              => $data['post_limit'],
+			'meta_list'               => $data['meta_list'],
+			'thumbnail_visibility'    => $data['thumbnail_visibility'],
+			'thumbnail_size'          => $data['thumbnail_size'],
+			'content_limit'           => $data['content_limit'],
+			'separate_cat_visibility' => $data['separate_cat_visibility'],
+			'meta_visibility'         => $data['meta_visibility'],
+			'meta_author'             => $data['meta_author'],
+			'excerpt_visibility'      => $data['excerpt_visibility'],
+			'readmore_visibility'     => $data['readmore_visibility'],
+			'readmore_text'           => $data['readmore_text'],
+			'show_btn_icon'           => $data['show_btn_icon'],
+			'separate_cat'            => $data['separate_cat'],
+			'separate_meta_position'  => $data['separate_meta_position'],
+			'hide_images'             => $data['hide_images'],
+			'post_class'              => $post_classes,
+		];
 	}
 
 }

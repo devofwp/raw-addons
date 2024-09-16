@@ -71,7 +71,7 @@ use Elementor\Icons_Manager;
 		<?php
         if ( $readmore_visibility && $readmore_text) {
         			?>
-        			<footer class="entry-footer raw_addons-button">
+        			<footer class="entry-footer">
         				<a class="btn read-more" href="<?php the_permalink(); ?>">
         					<?php
         						echo esc_html( $readmore_text );

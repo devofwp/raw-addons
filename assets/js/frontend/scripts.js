@@ -161,7 +161,7 @@
                         }
 
                         articleWrapper.parent().removeClass('has-loader');
-                        articleWrapper.find('.neuzin-post-card').not('.animate-up').each(function () {
+                        articleWrapper.find('.dowp-post-card').not('.animate-up').each(function () {
                             var articleItem = $(this);
                             articleItem.addClass('animate-up');
                         });

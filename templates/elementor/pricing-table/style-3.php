@@ -52,7 +52,7 @@ use Elementor\Icons_Manager;
 			<span class="period"><?php echo esc_html( $period ) ?></span>
 		</div>
 
-		<div class="raw_addons-button">
+		<div class="">
 			<a class="btn button-4" <?php Fns::link_attr( $link ); ?>>
 			<?php
 			echo esc_html( $btn_text );

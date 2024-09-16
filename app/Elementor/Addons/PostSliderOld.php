@@ -70,12 +70,12 @@ class PostSliderOld extends ElementorBase {
 		$args  = Fns::query_args( $data );
 		$query = new \WP_Query( $args );
 
-		$common_clsss  = 'raw_addons-post-card raw_addons-blog-item';
+		$common_clsss  = 'raw_addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $data['layout'];
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"raw_addons-blog-item $different_cat",
+			"dowp-post-card $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
