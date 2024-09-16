@@ -377,8 +377,8 @@ trait PostTraits {
 				'default' => 'default',
 				'options' => [
 					'default' => __( 'Default', 'raw-addons' ),
-					'ltr' => __( 'LTR', 'raw-addons' ),
-					'rtl' => __( 'RTL', 'raw-addons' ),
+					'ltr'     => __( 'LTR', 'raw-addons' ),
+					'rtl'     => __( 'RTL', 'raw-addons' ),
 				],
 			]
 		);
@@ -544,7 +544,6 @@ trait PostTraits {
 		);
 
 
-
 		$object->add_control(
 			'arrow_style',
 			[
@@ -552,7 +551,7 @@ trait PostTraits {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-				    'navigation' => 'yes'
+					'navigation' => 'yes'
 				]
 			]
 		);
@@ -571,7 +570,25 @@ trait PostTraits {
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
 				'default'      => 'default',
-				'condition' => [
+				'condition'    => [
+					'navigation' => 'yes'
+				]
+			]
+		);
+
+		$this->add_control(
+			'arrow_show_on_hover',
+			[
+				'label'        => esc_html__( 'Arrow Show On', 'neeon-core' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					'show-on-hover' => esc_html__( 'Show on Hover', 'neeon-core' ),
+					'show-always'   => esc_html__( 'Always Show', 'neeon-core' ),
+				],
+				'prefix_class' => 'arrow-',
+				'render_type'  => 'template',
+				'default'      => 'show-always',
+				'condition'    => [
 					'navigation' => 'yes'
 				]
 			]
@@ -593,7 +610,7 @@ trait PostTraits {
 					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev'             => 'width: {{SIZE}}px;height: {{SIZE}}px;',
 					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'font-size: calc(({{SIZE}}px / 50) * 18);',
 				],
-				'condition' => [
+				'condition'  => [
 					'navigation' => 'yes'
 				]
 			]
@@ -609,13 +626,13 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-				'condition' => [
+				'condition'  => [
 					'navigation' => 'yes'
 				]
 			]
 		);
 		$this->start_controls_tabs(
-			'arrow_tabs',[
+			'arrow_tabs', [
 				'condition' => [
 					'navigation' => 'yes'
 				]
@@ -693,7 +710,7 @@ trait PostTraits {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-				    'pagination' => 'yes'
+					'pagination' => 'yes'
 				]
 			]
 		);
@@ -713,7 +730,7 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
 				],
-				'condition' => [
+				'condition'  => [
 					'pagination' => 'yes'
 				]
 			]
@@ -729,7 +746,7 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-				'condition' => [
+				'condition'  => [
 					'pagination' => 'yes'
 				]
 			]
@@ -771,7 +788,7 @@ trait PostTraits {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-				    'scrollbar' => 'yes'
+					'scrollbar' => 'yes'
 				]
 			]
 		);
@@ -791,7 +808,7 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-horizontal>.swiper-scrollbar, {{WRAPPER}} .swiper-scrollbar.swiper-scrollbar-horizontal' => 'height: {{SIZE}}px;',
 				],
-				'condition' => [
+				'condition'  => [
 					'scrollbar' => 'yes'
 				]
 			]
@@ -807,7 +824,7 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-scrollbar-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-				'condition' => [
+				'condition'  => [
 					'scrollbar' => 'yes'
 				]
 			]
@@ -2285,23 +2302,23 @@ trait PostTraits {
 				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-1.svg' ) ),
 			],
-			'grid-2'  => [
+			'grid-2' => [
 				'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-2.svg' ) ),
 			],
-			'grid-3'  => [
+			'grid-3' => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
 			],
-			'list'    => [
+			'list'   => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-1.svg' ) ),
 			],
-			'list-2'  => [
+			'list-2' => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-2.svg' ) ),
 			],
-			'list-3'  => [
+			'list-3' => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-3.svg' ) ),
 			],
