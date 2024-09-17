@@ -10,6 +10,7 @@ namespace RawAddons\Elementor\Addons;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Traits\PostTraits;
+use RawAddons\Traits\SliderTraits;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Post Class
  */
-class PostSliderOld extends ElementorBase {
-	use PostTraits;
+class PostSliderSwiper extends ElementorBase {
+	use PostTraits, SliderTraits;
 
 	/**
 	 * Class Constructor
@@ -70,25 +71,27 @@ class PostSliderOld extends ElementorBase {
 		$args  = Fns::query_args( $data );
 		$query = new \WP_Query( $args );
 
-		$common_clsss  = 'raw_addons-post-card dowp-post-card';
+		$layout        = $data['layout'];
+		$common_clsss  = 'raw-addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
-		$blog_style    = 'blog-' . $data['layout'];
+		$blog_style    = 'blog-' . $layout;
+		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
 			"dowp-post-card $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
-
-		$dataSlick = Fns::swiper_args( $data );
-		$sliderCol = 'slider-col-' . $dataSlick['slidesToShow'];
+		$uid           = uniqid();
+		$dataSwiper    = Fns::swiper_args( $data, $uid );
+		$dir           = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
-        <div class="dowp-el-post-wrapper dowp-post-slider-wrap blog-grid <?php echo esc_attr( $data['layout'] . ' ' . $sliderCol ) ?>">
+        <div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-                <div class="row">
-                    <div class="dowp-swiper-slider" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+                <div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+                    <div class="swiper-wrapper">
 						<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-                            <div class="item">
+                            <div class="swiper-slide">
                                 <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
 									<?php Fns::get_template( "elementor/post-slider/{$data['layout']}", $data ); ?>
                                 </article>
@@ -96,10 +99,24 @@ class PostSliderOld extends ElementorBase {
 						<?php
 						endwhile; ?>
                     </div>
+
+					<?php if ( 'yes' === $data['pagination'] ) : ?>
+                        <div class="swiper-pagination"></div>
+					<?php endif; ?>
+
+					<?php if ( 'yes' === $data['scrollbar'] ) : ?>
+                        <div class="swiper-scrollbar"></div>
+					<?php endif; ?>
                 </div>
+
+				<?php if ( 'yes' === $data['navigation'] ) : ?>
+                    <div class="swiper-button-prev swiper-button-prev-<?php echo esc_attr( $uid ) ?>"></div>
+                    <div class="swiper-button-next swiper-button-next-<?php echo esc_attr( $uid ) ?>"></div>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
         </div>
+
 		<?php
 	}
 

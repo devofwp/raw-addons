@@ -352,501 +352,6 @@ trait PostTraits {
 		$object->end_controls_section();
 	}
 
-	/**
-	 * Slider Settings
-	 *
-	 * @param $object
-	 *
-	 * @return void
-	 */
-	protected function slider_settings( $object ) {
-
-		$object->start_controls_section(
-			'slider_settings',
-			[
-				'label' => __( 'Slider Settings', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$object->add_responsive_control(
-			'direction',
-			[
-				'label'   => esc_html__( 'Direction', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'default',
-				'options' => [
-					'default' => __( 'Default', 'raw-addons' ),
-					'ltr'     => __( 'LTR', 'raw-addons' ),
-					'rtl'     => __( 'RTL', 'raw-addons' ),
-				],
-			]
-		);
-
-		$object->add_control(
-			'spaceBetween',
-			[
-				'label'   => __( 'Space Between', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 30,
-			]
-		);
-		$object->add_control(
-			'speed',
-			[
-				'label'   => __( 'Speed', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 300,
-			]
-		);
-
-		$object->add_control(
-			'navigation',
-			[
-				'label'        => esc_html__( 'Arrow', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-				'prefix_class' => 'has-arrows-',
-			]
-		);
-
-		$object->add_control(
-			'pagination',
-			[
-				'label'        => esc_html__( 'Dots', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-				'prefix_class' => 'has-dots-',
-			]
-		);
-		$object->add_control(
-			'dynamic_dots',
-			[
-				'label'        => esc_html__( 'Dynamic Dots', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'scrollbar',
-			[
-				'label'        => esc_html__( 'Scrollbar?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'no',
-				'return_value' => 'yes',
-				'prefix_class' => 'has-scrollbar-',
-			]
-		);
-
-		$object->add_control(
-			'grabCursor',
-			[
-				'label'        => esc_html__( 'Grab Cursor ?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-		$object->add_control(
-			'allowTouchMove',
-			[
-				'label'        => esc_html__( 'Allow Touch Move?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-		$object->add_control(
-			'loop',
-			[
-				'label'        => esc_html__( 'Loop?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-		$object->add_control(
-			'autoHeight',
-			[
-				'label'        => esc_html__( 'Auto Height?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-		$object->add_control(
-			'lazy',
-			[
-				'label'        => esc_html__( 'Lazy Load?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-		$object->add_control(
-			'slidesPerGroup',
-			[
-				'label'        => esc_html__( 'Slides Per Group?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'v_direction',
-			[
-				'label'        => esc_html__( 'Vertical Direction', 'raw-addons' ),
-				'description'  => esc_html__( 'If you enable this feature you must have to use a fixed height for the slider from the below.', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => false,
-				'return_value' => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'slider_style',
-			[
-				'label'     => __( 'Slider Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'classes'   => 'main-heading',
-			]
-		);
-
-		$this->add_responsive_control(
-			'slider_height',
-			[
-				'label'      => __( 'Slider Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 2400,
-					],
-				],
-				'condition'  => [
-					'v_direction' => 'yes'
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-container.swiper-vertical' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-
-		$object->add_control(
-			'arrow_style',
-			[
-				'label'     => __( 'Arrow Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'arrow_position',
-			[
-				'label'        => esc_html__( 'Arrow Position', 'neeon-core' ),
-				'type'         => Controls_Manager::SELECT,
-				'options'      => [
-					'default'   => esc_html__( 'Default', 'neeon-core' ),
-					'outside'   => esc_html__( 'Outside', 'neeon-core' ),
-					'top-left'  => esc_html__( 'Top Left', 'neeon-core' ),
-					'top-right' => esc_html__( 'Top Right', 'neeon-core' ),
-				],
-				'prefix_class' => 'arrow-',
-				'render_type'  => 'template',
-				'default'      => 'default',
-				'condition'    => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'arrow_show_on_hover',
-			[
-				'label'        => esc_html__( 'Arrow Show On', 'neeon-core' ),
-				'type'         => Controls_Manager::SELECT,
-				'options'      => [
-					'show-on-hover' => esc_html__( 'Show on Hover', 'neeon-core' ),
-					'show-always'   => esc_html__( 'Always Show', 'neeon-core' ),
-				],
-				'prefix_class' => 'arrow-',
-				'render_type'  => 'template',
-				'default'      => 'show-always',
-				'condition'    => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-
-		$this->add_responsive_control(
-			'arrow_size',
-			[
-				'label'      => __( 'Arrow Size', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min' => 30,
-						'max' => 100,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev'             => 'width: {{SIZE}}px;height: {{SIZE}}px;',
-					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'font-size: calc(({{SIZE}}px / 50) * 18);',
-				],
-				'condition'  => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_responsive_control(
-			'arrow_radius',
-			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-				'condition'  => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-		$this->start_controls_tabs(
-			'arrow_tabs', [
-				'condition' => [
-					'navigation' => 'yes'
-				]
-			]
-		);
-
-		$this->start_controls_tab(
-			'arrow_normal_tab',
-			[
-				'label' => __( 'Normal', 'neuzin-core' ),
-			]
-		);
-
-		$this->add_control(
-			'arrow_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Color', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'arrow_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Background', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'arrow_hover_tab',
-			[
-				'label' => __( 'Hover', 'neuzin-core' ),
-			]
-		);
-
-		$this->add_control(
-			'arrow_color_h',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Color:hover', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:hover:after, {{WRAPPER}} .swiper-button-prev:hover:after' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'arrow_bg_h',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Background:hover', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:hover, {{WRAPPER}} .swiper-button-prev:hover' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$object->add_control(
-			'dots_style',
-			[
-				'label'     => __( 'Dots Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-		$this->add_responsive_control(
-			'dots_size',
-			[
-				'label'      => __( 'Dots Size', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min' => 5,
-						'max' => 40,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
-				],
-				'condition'  => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_responsive_control(
-			'dots_radius',
-			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-				'condition'  => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'dots_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Color', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'background-color: {{VALUE}};opacity:1;',
-				],
-				'condition' => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'dots_bg_active',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Active', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-pagination-bullet:hover, {{WRAPPER}} .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'background-color: {{VALUE}};opacity:1;',
-				],
-				'condition' => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_control(
-			'scrollbar_style',
-			[
-				'label'     => __( 'Scrollbar Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-		$this->add_responsive_control(
-			'scrollbar_size',
-			[
-				'label'      => __( 'Scrollbar Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min' => 5,
-						'max' => 40,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-horizontal>.swiper-scrollbar, {{WRAPPER}} .swiper-scrollbar.swiper-scrollbar-horizontal' => 'height: {{SIZE}}px;',
-				],
-				'condition'  => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_responsive_control(
-			'scrollbar_radius',
-			[
-				'label'      => __( 'Scrollbar Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-scrollbar-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-				'condition'  => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'scrollbar_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Scrollbar Color', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-scrollbar-bullet' => 'background-color: {{VALUE}};opacity:1;',
-				],
-				'condition' => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-
-		$object->end_controls_section();
-	}
 
 	/**
 	 * Ajax Filter
@@ -1275,6 +780,28 @@ trait PostTraits {
 			]
 		);
 
+		$object->add_responsive_control(
+			'image_width',
+			[
+				'label'      => __( 'Image Width', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range'      => [
+					'px' => [
+						'min'  => 50,
+						'max'  => 1000,
+						'step' => .5,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .article-inner-wrapper .post-thumbnail-wrap' => 'flex: 0 0 {{SIZE}}{{UNIT}};max-width:{{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+				    'layout' => ['list', 'list-2', 'list-3']
+				]
+			]
+		);
+
 		$object->add_control(
 			'thumb_box_radius',
 			[
@@ -1443,7 +970,7 @@ trait PostTraits {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
 			]
 		);
 
@@ -1454,7 +981,7 @@ trait PostTraits {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -1484,7 +1011,7 @@ trait PostTraits {
 				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1504,7 +1031,7 @@ trait PostTraits {
 				'label'     => __( 'Title Hover Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -1806,7 +1333,7 @@ trait PostTraits {
 				],
 				'default'   => 'left',
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -1816,7 +1343,7 @@ trait PostTraits {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'separate_cat_typography',
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner',
 			]
 		);
 
@@ -1827,7 +1354,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1839,7 +1366,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1851,7 +1378,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1861,7 +1388,7 @@ trait PostTraits {
 			[
 				'name'     => 'separate_meta_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner',
 			]
 		);
 
@@ -1883,7 +1410,7 @@ trait PostTraits {
 				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1893,7 +1420,7 @@ trait PostTraits {
 				'label'     => __( 'Link Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1924,7 +1451,7 @@ trait PostTraits {
 				'label'     => __( 'Link Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta .meta-inner a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1974,7 +1501,7 @@ trait PostTraits {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
 			]
 		);
 
@@ -1993,7 +1520,7 @@ trait PostTraits {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2005,7 +1532,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2018,7 +1545,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2053,7 +1580,7 @@ trait PostTraits {
 				'label'     => __( 'Text Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -2064,7 +1591,7 @@ trait PostTraits {
 				'label'     => __( 'Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -2075,7 +1602,7 @@ trait PostTraits {
 				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -2095,7 +1622,7 @@ trait PostTraits {
 				'label'     => __( 'Text Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -2106,7 +1633,7 @@ trait PostTraits {
 				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -2117,7 +1644,7 @@ trait PostTraits {
 				'label'     => __( 'Background Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

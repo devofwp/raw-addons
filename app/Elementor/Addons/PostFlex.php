@@ -74,7 +74,7 @@ class PostFlex extends ElementorBase {
 		$args = Fns::query_args( $data );
 
 		$query         = new \WP_Query( $args );
-		$common_clsss  = 'raw_addons-post-card dowp-post-card';
+		$common_clsss  = 'raw-addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $data['layout'];
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';

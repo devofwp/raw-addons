@@ -425,6 +425,77 @@ class Fns {
 
 	}
 
+    /**
+    	 * Get Slick Arguments
+    	 *
+    	 * @param $args
+    	 *
+    	 * @return array
+    	 */
+    	public static function slick_args( $data ) {
+
+    		$default = [ '4', '2', '1' ];
+
+    		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
+    			$default = [ '2', '2', '1' ];
+    		}
+
+    		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
+    		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
+    		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
+
+    		$is_fade = (bool) $data['fade'];
+
+    		if ( $is_fade ) {
+    			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+    		}
+
+    		return [
+    			'dots'           => (bool) $data['dots'],
+    			'arrows'         => false,//(bool) $data['arrows'],
+    			'fade'           => $is_fade,
+    			'autoplay'       => (bool) $data['autoplay'],
+    			'adaptiveHeight' => false,//(bool) $data['adaptiveHeight'],
+    			'infinite'       => (bool) $data['infinite'],
+    			'draggable'      => (bool) $data['draggable'],
+    			'rtl'            => is_rtl(),
+    			'speed'          => absint( $data['speed'] ),
+    			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
+    			'slidesToShow'   => $slider_column_lg,
+    			'slidesToScroll' => $slider_column_lg,
+    			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
+    			'touchThreshold' => 100,
+    			'responsive'     => [
+    				[
+    					'breakpoint' => 1240,
+    					'settings'   => [
+    						'slidesToShow'   => $slider_column_md,
+    						'slidesToScroll' => $slider_column_md,
+    						'infinite'       => true,
+    						'dots'           => true
+    					]
+    				],
+    				[
+    					'breakpoint' => 768,
+    					'settings'   => [
+    						'slidesToShow'   => $slider_column_sm,
+    						'slidesToScroll' => $slider_column_sm
+    					]
+    				],
+    				[
+    					'breakpoint' => 480,
+    					'settings'   => [
+    						'slidesToShow'   => $slider_column_sm,
+    						'slidesToScroll' => $slider_column_sm
+    					]
+    				]
+    			]
+    		];
+
+
+    	}
+
+
 	/**
 	 * Post Query Arguments
 	 *

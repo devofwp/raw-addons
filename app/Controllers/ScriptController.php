@@ -33,13 +33,14 @@ class ScriptController {
 
 		$elementor_page = (bool) get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 
-		if ( ! $elementor_page ) {
 
-			wp_enqueue_style( 'raw-swiper', RAW_ADDONS_BASE_URL . 'assets/lib/swiper/swiper.min.css', null, self::get_version() );
-			wp_enqueue_script( 'raw-swiper', RAW_ADDONS_BASE_URL . 'assets/lib/swiper/swiper.min.js', [ 'jquery', 'imagesloaded' ], self::get_version(), true );
+//		wp_enqueue_style( 'raw-swiper', RAW_ADDONS_BASE_URL . 'assets/lib/swiper/swiper.min.css', null, self::get_version() );
+//		wp_enqueue_script( 'raw-swiper', RAW_ADDONS_BASE_URL . 'assets/lib/swiper/swiper.min.js', [ 'jquery', 'imagesloaded' ], self::get_version(), true );
 
-			self::main_scripts( true );
-		}
+		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
+
+		self::main_scripts( true );
+
 	}
 
 	public static function after_enqueue_scripts() {

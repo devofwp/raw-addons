@@ -119,15 +119,14 @@
 }
 
 .arrow-show-on-hover {
-    .swiper-button-next,
-    .swiper-button-prev {
+    .swiper-button-next:not(.post-thumbnail),
+    .swiper-button-prev:not(.post-thumbnail) {
         opacity: 0;
+        transition: opacity 0.3s ease;
     }
 
-    &:hover {
-        .swiper-button-next,
-        .swiper-button-prev {
-            opacity: 1;
-        }
+    &:hover .swiper-button-next:not(.post-thumbnail),
+    &:hover .swiper-button-prev:not(.post-thumbnail) {
+        opacity: 1;
     }
 }

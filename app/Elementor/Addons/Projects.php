@@ -468,7 +468,7 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
 			]
 		);
 
@@ -479,7 +479,7 @@ class Projects extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -509,7 +509,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -529,7 +529,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Title Hover Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -672,7 +672,7 @@ class Projects extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .separate-meta a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -776,7 +776,7 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .raw_addons-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
 			]
 		);
 
@@ -795,7 +795,7 @@ class Projects extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -807,7 +807,7 @@ class Projects extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -820,7 +820,7 @@ class Projects extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -885,7 +885,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Text Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -896,7 +896,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -907,7 +907,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -927,7 +927,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Text Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -938,7 +938,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -949,7 +949,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Background Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -1078,7 +1078,7 @@ class Projects extends ElementorBase {
 
 		$query = new \WP_Query( $args );
 
-		$common_class = 'raw_addons-post-card raw_addons-project-item';
+		$common_class = 'raw-addons-post-card raw_addons-project-item';
 		$blog_style   = 'blog-' . $data['layout'];
 		$masonry      = false ? 'masonry-item' : '';
 		$post_classes = Fns::class_list( [

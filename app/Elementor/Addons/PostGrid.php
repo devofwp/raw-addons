@@ -74,7 +74,7 @@ class PostGrid extends ElementorBase {
 
 		$query         = new \WP_Query( $args );
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw_addons-post-card dowp-post-card';
+		$common_clsss  = 'raw-addons-post-card dowp-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $layout;
 		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';

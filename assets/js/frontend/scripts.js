@@ -222,38 +222,39 @@
 
         slickSlider: function () {
 
-
-            $('.dowp-carousel, .raw-swiper-slider').css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
-
-
-            $('.swiper-container').each(function () {
-                var swiperElement = $(this);
-                var swiperConfig = swiperElement.data('swiper');
-
-                // console.log(swiperConfig)
-
-                //var reviewSwiper = new Swiper(swiperElement, swiperConfig);
-
-                if (RawObj.swiper) {
-                    const rawSwiper = new Swiper(swiperElement[0], swiperConfig);
+            $('.dowp-news-ticker-wrapper').each(function () {
+                var labelWidth = $(this).find('.label').outerWidth();
+                if (DOWPobj.isRtl) {
+                    $(this).css({'paddingRight': (labelWidth + 15) + 'px'})
                 } else {
-                    var asyncSwiper = elementorFrontend.utils.swiper;
-                    new asyncSwiper(swiperElement, swiperConfig).then((newSwiperInstance) => {
-                        var rawSwiper = newSwiperInstance;
-                    });
+                    $(this).css({'paddingLeft': (labelWidth + 15) + 'px'})
                 }
+            })
 
-                /*
-                if ('undefined' === typeof Swiper) {
-                    const asyncSwiper = elementorFrontend.utils.swiper;
-                    new asyncSwiper(swiperElement, swiperConfig).then((newSwiperInstance) => {
-                        var rawSwiper = newSwiperInstance;
-                    });
-                } else {
-                    var rawSwiper = new Swiper(swiperElement, swiperConfig);
+
+            $('.raw-slick').each(function () {
+
+                var slickElement = $(this);
+                var swiperConfig = slickElement.data('swiper');
+                var left = slickElement.parent().find('.left');
+                var right = slickElement.parent().find('.right');
+
+                slickElement.css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
+
+
+                if (typeof $.fn.slick == 'function') {
+                    slickElement.slick();
                 }
-*/
+                left.click(function(){
+                    console.log('asdfasdf')
+                  slickElement.slick('slickPrev');
+                })
 
+                right.click(function(){
+                    console.log('asdfasdf')
+
+                  slickElement.slick('slickNext');
+                })
 
             })
 
@@ -397,7 +398,7 @@
             if (gridIsoContainer.length) {
                 var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
                     imageGallerIso.masonry({
-                        "columnWidth": ".neuzin-blog-item"
+                        "columnWidth": ".dowp-post-card"
                     });
                 });
             }
