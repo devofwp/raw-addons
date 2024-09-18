@@ -233,26 +233,20 @@
 
 
             $('.raw-slick').each(function () {
-
                 var slickElement = $(this);
-                var swiperConfig = slickElement.data('swiper');
-                var left = slickElement.parent().find('.left');
-                var right = slickElement.parent().find('.right');
+                var left = slickElement.next().find('.slick-prev');
+                var right = slickElement.next().find('.slick-next');
 
                 slickElement.css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
-
 
                 if (typeof $.fn.slick == 'function') {
                     slickElement.slick();
                 }
                 left.click(function(){
-                    console.log('asdfasdf')
                   slickElement.slick('slickPrev');
                 })
 
                 right.click(function(){
-                    console.log('asdfasdf')
-
                   slickElement.slick('slickNext');
                 })
 

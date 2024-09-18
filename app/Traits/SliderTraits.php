@@ -39,6 +39,7 @@ trait SliderTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => false,
 				'return_value' => 'yes',
+				'description'  => esc_html__( 'This option works only for the single column.', 'neuzin-core' ),
 			]
 		);
 
@@ -76,6 +77,7 @@ trait SliderTraits {
 			'adaptiveHeight',
 			[
 				'label'        => esc_html__( 'AdaptiveHeight?', 'neuzin-core' ),
+				'description'  => esc_html__( 'This option works only for the single column.', 'neuzin-core' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -130,31 +132,6 @@ trait SliderTraits {
 			]
 		);
 
-		$this->add_responsive_control(
-			'slider_height',
-			[
-				'label'      => __( 'Slider Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 2400,
-					],
-				],
-				'condition'  => [
-					'v_direction' => 'yes'
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-container.swiper-vertical' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
 
 		$object->add_control(
 			'arrow_style',
@@ -163,7 +140,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
@@ -183,7 +160,7 @@ trait SliderTraits {
 				'render_type'  => 'template',
 				'default'      => 'default',
 				'condition'    => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
@@ -201,7 +178,7 @@ trait SliderTraits {
 				'render_type'  => 'template',
 				'default'      => 'show-always',
 				'condition'    => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
@@ -223,7 +200,7 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'font-size: calc(({{SIZE}}px / 50) * 18);',
 				],
 				'condition'  => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
@@ -239,14 +216,14 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition'  => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
 		$this->start_controls_tabs(
 			'arrow_tabs', [
 				'condition' => [
-					'navigation' => 'yes'
+					'arrows' => 'yes'
 				]
 			]
 		);
@@ -322,7 +299,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'pagination' => 'yes'
+					'dots' => 'yes'
 				]
 			]
 		);
@@ -343,7 +320,7 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
 				],
 				'condition'  => [
-					'pagination' => 'yes'
+					'dots' => 'yes'
 				]
 			]
 		);
@@ -359,7 +336,7 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition'  => [
-					'pagination' => 'yes'
+					'dots' => 'yes'
 				]
 			]
 		);
@@ -373,7 +350,7 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
-					'pagination' => 'yes'
+					'dots' => 'yes'
 				]
 			]
 		);
@@ -387,7 +364,7 @@ trait SliderTraits {
 					'{{WRAPPER}} .swiper-pagination-bullet:hover, {{WRAPPER}} .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
-					'pagination' => 'yes'
+					'dots' => 'yes'
 				]
 			]
 		);

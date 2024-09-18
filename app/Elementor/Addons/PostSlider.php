@@ -87,7 +87,7 @@ class PostSlider extends ElementorBase {
 		?>
         <div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-                <p class="left">left</p>
+
                 <div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 					<?php while ( $query->have_posts() ) : $query->the_post(); ?>
                         <div class="item">
@@ -97,11 +97,12 @@ class PostSlider extends ElementorBase {
                         </div>
 					<?php
 					endwhile; ?>
-
-
                 </div>
 
-                       <p class="right">right</p>
+                <div class="navigation">
+                    <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
+                    <button class="slick-next slick-arrow" aria-label="Next" type="button" style="" tabindex="-1">Next</button>
+                </div>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
         </div>

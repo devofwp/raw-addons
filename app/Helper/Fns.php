@@ -462,7 +462,7 @@ class Fns {
     			'speed'          => absint( $data['speed'] ),
     			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
     			'slidesToShow'   => $slider_column_lg,
-    			'slidesToScroll' => $slider_column_lg,
+    			'slidesToScroll' => 1,//$slider_column_lg,
     			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
     			'touchThreshold' => 100,
     			'responsive'     => [
