@@ -80,7 +80,7 @@ class Thumbnail {
 		}
 		$dataSlick = [
 			'autoplay'       => false,
-			'dots'           => false,
+			'dots'           => true,
 			'adaptiveHeight' => (bool) $single,
 		];
 		?>

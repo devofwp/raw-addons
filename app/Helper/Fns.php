@@ -452,17 +452,17 @@ class Fns {
 
     		return [
     			'dots'           => (bool) $data['dots'],
-    			'arrows'         => false,//(bool) $data['arrows'],
+    			'arrows'         => false, //We have custom arrows
     			'fade'           => $is_fade,
     			'autoplay'       => (bool) $data['autoplay'],
-    			'adaptiveHeight' => false,//(bool) $data['adaptiveHeight'],
+    			'adaptiveHeight' => (bool) $data['adaptiveHeight'],
     			'infinite'       => (bool) $data['infinite'],
     			'draggable'      => (bool) $data['draggable'],
     			'rtl'            => is_rtl(),
     			'speed'          => absint( $data['speed'] ),
     			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
     			'slidesToShow'   => $slider_column_lg,
-    			'slidesToScroll' => 1,//$slider_column_lg,
+    			'slidesToScroll' => $slider_column_lg,
     			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
     			'touchThreshold' => 100,
     			'responsive'     => [

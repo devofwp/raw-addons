@@ -17,6 +17,7 @@
     .slick-list {
         margin-left: -15px;
         margin-right: -15px;
+        transition: all .5s ease;
     }
 }
 
@@ -30,6 +31,13 @@
     justify-content: center;
     align-items: center;
 
+    .post-thumbnail & {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+    }
 
     button {
         background: rgba(0, 0, 0, .3);
@@ -38,7 +46,7 @@
         display: block;
         text-indent: -9999px;
         overflow: hidden;
-        border-radius: 50% !important;
+        border-radius: 50%;
         padding: 0;
         margin: 0 3px;
 
@@ -107,9 +115,13 @@
         mask-position: center;
         mask-repeat: no-repeat;
         transform: scale(.7);
+        transition: 0.4s;
     }
 }
 
+.navigation .slick-arrow::before {
+    transform: scale(.8);
+}
 
 .arrow-outside {
     padding-left: 70px;
@@ -117,6 +129,7 @@
 }
 
 .arrow-top-left,
+.arrow-top-center,
 .arrow-top-right {
     padding-top: 70px;
 
@@ -125,39 +138,28 @@
         top: 0;
         left: 0;
         right: 0;
+        display: flex;
+        gap: 10px;
 
         .slick-next,
         .slick-prev {
-            position: static;
-        }
-    }
+            position: relative;
+            left: inherit !important;
+            right: inherit !important;
+            margin-top: 0;
 
-}
-
-.arrow-top-left {
-    .navigation {
-        .slick-prev {
-            left: 0;
-            right: auto;
-        }
-
-        .slick-next {
-            left: 50px;
-            right: auto;
         }
     }
 }
 
-.arrow-top-right {
-    .navigation {
-        .slick-next {
-            right: 0;
-            left: auto;
-        }
+.arrow-top-left .navigation {
+    justify-content: flex-start;
+}
 
-        .slick-prev {
-            right: 50px;
-            left: auto;
-        }
-    }
+.arrow-top-center .navigation {
+    justify-content: center;
+}
+
+.arrow-top-right .navigation {
+    justify-content: flex-end;
 }

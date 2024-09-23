@@ -99,10 +99,12 @@ class PostSlider extends ElementorBase {
 					endwhile; ?>
                 </div>
 
-                <div class="navigation">
-                    <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
-                    <button class="slick-next slick-arrow" aria-label="Next" type="button" style="" tabindex="-1">Next</button>
-                </div>
+				<?php if ( $data['arrows'] ) : ?>
+                    <div class="navigation">
+                        <button class="slick-prev slick-arrow" aria-label="Previous" type="button"><?php echo esc_html( 'Previous' ) ?></button>
+                        <button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1"><?php echo esc_html( 'Next' ) ?></button>
+                    </div>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
         </div>

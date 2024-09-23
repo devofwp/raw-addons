@@ -77,7 +77,6 @@ trait SliderTraits {
 			'adaptiveHeight',
 			[
 				'label'        => esc_html__( 'AdaptiveHeight?', 'neuzin-core' ),
-				'description'  => esc_html__( 'This option works only for the single column.', 'neuzin-core' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -151,10 +150,11 @@ trait SliderTraits {
 				'label'        => esc_html__( 'Arrow Position', 'neeon-core' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'default'   => esc_html__( 'Default', 'neeon-core' ),
-					'outside'   => esc_html__( 'Outside', 'neeon-core' ),
-					'top-left'  => esc_html__( 'Top Left', 'neeon-core' ),
-					'top-right' => esc_html__( 'Top Right', 'neeon-core' ),
+					'default'    => esc_html__( 'Center Inside', 'neeon-core' ),
+					'outside'    => esc_html__( 'Center Outside', 'neeon-core' ),
+					'top-left'   => esc_html__( 'Top Left', 'neeon-core' ),
+					'top-center' => esc_html__( 'Top Center', 'neeon-core' ),
+					'top-right'  => esc_html__( 'Top Right', 'neeon-core' ),
 				],
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
@@ -178,7 +178,8 @@ trait SliderTraits {
 				'render_type'  => 'template',
 				'default'      => 'show-always',
 				'condition'    => [
-					'arrows' => 'yes'
+					'arrows'         => 'yes',
+					'arrow_position' => [ 'default', 'outside' ]
 				]
 			]
 		);
@@ -196,8 +197,8 @@ trait SliderTraits {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev'             => 'width: {{SIZE}}px;height: {{SIZE}}px;',
-					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'font-size: calc(({{SIZE}}px / 50) * 18);',
+					'{{WRAPPER}} .navigation .slick-arrow'         => 'width: {{SIZE}}px;height: {{SIZE}}px;',
+					'{{WRAPPER}} .navigation .slick-arrow::before' => 'transform: scale(calc(({{SIZE}} * 0.8) / 50));',
 				],
 				'condition'  => [
 					'arrows' => 'yes'
@@ -213,7 +214,7 @@ trait SliderTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .navigation .slick-arrow' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition'  => [
 					'arrows' => 'yes'
@@ -241,7 +242,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Arrow Color', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:after, {{WRAPPER}} .swiper-button-prev:after' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .navigation .slick-arrow:before' => 'background: {{VALUE}}',
 				],
 			]
 		);
@@ -252,7 +253,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Arrow Background', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next, {{WRAPPER}} .swiper-button-prev' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .navigation .slick-arrow' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -272,7 +273,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Arrow Color:hover', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:hover:after, {{WRAPPER}} .swiper-button-prev:hover:after' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .navigation .slick-arrow:hover:before' => 'background: {{VALUE}}',
 				],
 			]
 		);
@@ -283,7 +284,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Arrow Background:hover', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-button-next:hover, {{WRAPPER}} .swiper-button-prev:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .navigation .slick-arrow:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -317,7 +318,7 @@ trait SliderTraits {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
+					'{{WRAPPER}} .slick-dots button' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
 				],
 				'condition'  => [
 					'dots' => 'yes'
@@ -333,7 +334,7 @@ trait SliderTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .slick-dots button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition'  => [
 					'dots' => 'yes'
@@ -347,7 +348,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dots Color', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-pagination-bullet' => 'background-color: {{VALUE}};opacity:1;',
+					'{{WRAPPER}} .slick-dots button' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
 					'dots' => 'yes'
@@ -361,88 +362,10 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dots Active', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .swiper-pagination-bullet:hover, {{WRAPPER}} .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'background-color: {{VALUE}};opacity:1;',
+					'{{WRAPPER}} .slick-dots button:hover, {{WRAPPER}} .slick-dots .slick-active button' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
 					'dots' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_control(
-			'scrollbar_style',
-			[
-				'label'     => __( 'Scrollbar Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-		$this->add_responsive_control(
-			'scrollbar_size',
-			[
-				'label'      => __( 'Scrollbar Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min' => 5,
-						'max' => 40,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-horizontal>.swiper-scrollbar, {{WRAPPER}} .swiper-scrollbar.swiper-scrollbar-horizontal' => 'height: {{SIZE}}px;',
-				],
-				'condition'  => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-
-		$object->add_responsive_control(
-			'scrollbar_radius',
-			[
-				'label'      => __( 'Scrollbar Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} :is(.swiper-scrollbar, .swiper-scrollbar-drag)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-				'condition'  => [
-					'scrollbar' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'scrollbar_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Scrollbar Color', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-scrollbar' => 'background-color: {{VALUE}};opacity:1;',
-				],
-				'condition' => [
-					'pagination' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'scroll_drag_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Scroll drag Color', 'neuzin-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .swiper-scrollbar-drag' => 'background-color: {{VALUE}};opacity:1;',
-				],
-				'condition' => [
-					'pagination' => 'yes'
 				]
 			]
 		);
