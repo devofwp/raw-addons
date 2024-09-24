@@ -796,8 +796,8 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .article-inner-wrapper .post-thumbnail-wrap' => 'flex: 0 0 {{SIZE}}{{UNIT}};max-width:{{SIZE}}{{UNIT}};',
 				],
-				'condition' => [
-				    'layout' => ['list', 'list-2', 'list-3']
+				'condition'  => [
+					'layout' => [ 'list', 'list-2', 'list-3' ]
 				]
 			]
 		);
@@ -842,7 +842,7 @@ trait PostTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Video/Gallery Icon Background', 'dowp-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video, .slick-arrow)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -856,8 +856,9 @@ trait PostTraits {
 						'label' => esc_html__( 'Overlay Background', 'raw-addons' ),
 					],
 				],
+				'exclude'        => [ 'image' ],
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}}.is-overlay-yes .post-thumbnail-wrap .post-thumbnail::before',
+				'selector'       => '{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail::before',
 			]
 		);
 
@@ -887,7 +888,7 @@ trait PostTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'dowp-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video:hover, .slick-arrow:hover)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -901,8 +902,9 @@ trait PostTraits {
 						'label' => esc_html__( 'Overlay Background:hover', 'raw-addons' ),
 					],
 				],
+				'exclude'        => [ 'image' ],
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}}.is-overlay-yes .post-thumbnail-wrap .post-thumbnail::after',
+				'selector'       => '{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail::after',
 			]
 		);
 		$object->end_controls_tab();

@@ -425,75 +425,75 @@ class Fns {
 
 	}
 
-    /**
-    	 * Get Slick Arguments
-    	 *
-    	 * @param $args
-    	 *
-    	 * @return array
-    	 */
-    	public static function slick_args( $data ) {
+	/**
+	 * Get Slick Arguments
+	 *
+	 * @param $args
+	 *
+	 * @return array
+	 */
+	public static function slick_args( $data ) {
 
-    		$default = [ '4', '2', '1' ];
+		$default = [ '4', '2', '1' ];
 
-    		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
-    			$default = [ '2', '2', '1' ];
-    		}
+		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
+			$default = [ '2', '2', '1' ];
+		}
 
-    		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
-    		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
-    		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
+		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
+		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
+		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
 
-    		$is_fade = (bool) $data['fade'];
+		$is_fade = (bool) $data['fade'];
 
-    		if ( $is_fade ) {
-    			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
-    		}
+		if ( $is_fade ) {
+			$slider_column_lg = $slider_column_md = $slider_column_sm = 1;
+		}
 
-    		return [
-    			'dots'           => (bool) $data['dots'],
-    			'arrows'         => false, //We have custom arrows
-    			'fade'           => $is_fade,
-    			'autoplay'       => (bool) $data['autoplay'],
-    			'adaptiveHeight' => (bool) $data['adaptiveHeight'],
-    			'infinite'       => (bool) $data['infinite'],
-    			'draggable'      => (bool) $data['draggable'],
-    			'rtl'            => is_rtl(),
-    			'speed'          => absint( $data['speed'] ),
-    			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
-    			'slidesToShow'   => $slider_column_lg,
-    			'slidesToScroll' => $slider_column_lg,
-    			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
-    			'touchThreshold' => 100,
-    			'responsive'     => [
-    				[
-    					'breakpoint' => 1240,
-    					'settings'   => [
-    						'slidesToShow'   => $slider_column_md,
-    						'slidesToScroll' => $slider_column_md,
-    						'infinite'       => true,
-    						'dots'           => true
-    					]
-    				],
-    				[
-    					'breakpoint' => 768,
-    					'settings'   => [
-    						'slidesToShow'   => $slider_column_sm,
-    						'slidesToScroll' => $slider_column_sm
-    					]
-    				],
-    				[
-    					'breakpoint' => 480,
-    					'settings'   => [
-    						'slidesToShow'   => $slider_column_sm,
-    						'slidesToScroll' => $slider_column_sm
-    					]
-    				]
-    			]
-    		];
+		return [
+			'dots'           => (bool) $data['dots'],
+			'arrows'         => false, //We have custom arrows
+			'fade'           => $is_fade,
+			'autoplay'       => (bool) $data['autoplay'],
+			'adaptiveHeight' => (bool) $data['adaptiveHeight'],
+			'infinite'       => (bool) $data['infinite'],
+			'draggable'      => (bool) $data['draggable'],
+			'rtl'            => is_rtl(),
+			'speed'          => absint( $data['speed'] ),
+			'autoplaySpeed'  => absint( $data['autoplaySpeed'] ),
+			'slidesToShow'   => $slider_column_lg,
+			'slidesToScroll' => $slider_column_lg,
+			'cssEase'        => 'cubic-bezier(0.7, 0, 0.3, 1)',
+			'touchThreshold' => 100,
+			'responsive'     => [
+				[
+					'breakpoint' => 1240,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_md,
+						'slidesToScroll' => $slider_column_md,
+						'infinite'       => true,
+						'dots'           => true
+					]
+				],
+				[
+					'breakpoint' => 768,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_sm,
+						'slidesToScroll' => $slider_column_sm
+					]
+				],
+				[
+					'breakpoint' => 480,
+					'settings'   => [
+						'slidesToShow'   => $slider_column_sm,
+						'slidesToScroll' => $slider_column_sm
+					]
+				]
+			]
+		];
 
 
-    	}
+	}
 
 
 	/**
@@ -579,30 +579,30 @@ class Fns {
 	public static function contact_render( $instance ) {
 		ob_start();
 		?>
-		<div class="raw_addons-contact-widget-wrapper">
-			<ul>
+        <div class="raw_addons-contact-widget-wrapper">
+            <ul>
 				<?php if ( ! empty( $instance['address'] ) ) : ?>
-					<li>
-						<p><?php echo esc_html( $instance['address'] ); ?></p>
-					</li>
+                    <li>
+                        <p><?php echo esc_html( $instance['address'] ); ?></p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['phone'] ) ) : ?>
-					<li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
-					</li>
+                    <li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['mail'] ) ) : ?>
-					<li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
-					</li>
+                    <li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['website'] ) ) : ?>
-					<li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
-					</li>
+                    <li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
+                    </li>
 				<?php endif; ?>
-			</ul>
-		</div>
+            </ul>
+        </div>
 		<?php
 		return ob_get_clean();
 	}
@@ -954,7 +954,7 @@ class Fns {
 
 	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
 		?>
-		<div class="separate-meta">
+        <div class="separate-meta">
 			<?php
 			PostMeta::get_meta( $post_type, [
 				'with_list' => false,
@@ -962,7 +962,7 @@ class Fns {
 				'include'   => $includes,
 			] );
 			?>
-		</div>
+        </div>
 		<?php
 
 	}
@@ -1070,7 +1070,7 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function post_layout_data( $data, $post_classes ) {
+	public static function post_layout_data( $data, $post_classes = '' ) {
 		return [
 			'template'                => 'post-grid',
 			'layout'                  => $data['layout'],
@@ -1092,7 +1092,24 @@ class Fns {
 			'separate_meta_position'  => $data['separate_meta_position'],
 			'hide_images'             => $data['hide_images'],
 			'post_class'              => $post_classes,
+			'thumbnail_cat'           => ( $data['separate_cat_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_cat'] : '',
 		];
+	}
+
+	/**
+	 * Thumbnail Visibility condition
+	 *
+	 * @param $data
+	 * @param $count
+	 *
+	 * @return bool
+	 */
+	public static function thumbnail_visibility( $data, $count ) {
+		if ( ! $data['thumbnail_visibility'] ) {
+			return false;
+		}
+
+		return $data['hide_images'] == 0 || $data['hide_images'] >= $count;
 	}
 
 }

@@ -31,13 +31,6 @@
     justify-content: center;
     align-items: center;
 
-    .post-thumbnail & {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 10;
-    }
 
     button {
         background: rgba(0, 0, 0, .3);
@@ -70,19 +63,11 @@
     width: var(--slickWidth);
     height: var(--slickWidth);
     border-radius: 50%;
-    background-color: rgba(0, 0, 0, .7);
+    background-color: rgba(0, 0, 0, .6);
     color: $white_color;
-    opacity: .6;
+    opacity: 1;
     padding: 0;
 
-    .post-thumbnail & {
-        width: calc(var(--slickWidth) - 10px);
-        height: calc(var(--slickWidth) - 10px);
-    }
-
-    .post-thumbnail:hover & {
-        opacity: 1;
-    }
 
     &:hover {
         opacity: 1;
@@ -152,6 +137,25 @@
     }
 }
 
+.post-thumbnail {
+    .slick-dots {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+    }
+
+    .slick-arrow {
+        width: calc(var(--slickWidth) - 10px);
+        height: calc(var(--slickWidth) - 10px);
+    }
+
+    .slick-arrow:hover & {
+        opacity: 1;
+    }
+}
+
 .arrow-top-left .navigation {
     justify-content: flex-start;
 }
@@ -162,4 +166,9 @@
 
 .arrow-top-right .navigation {
     justify-content: flex-end;
+}
+
+.slick-disabled {
+    opacity: .5 !important;
+    cursor: not-allowed;
 }

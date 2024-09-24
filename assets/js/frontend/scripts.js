@@ -242,12 +242,12 @@
 
 				if (typeof $.fn.slick == 'function') {
 
-					if(slickData.adaptiveHeight){
-					slickSlider = slickElement.on('init', function (slick) {
-						RawAddons.multiSlideAdaptiveHeight(this);
-					}).on('beforeChange', function (slick, currentSlide, nextSlide) {
-						RawAddons.multiSlideAdaptiveHeight(this);
-					}).slick();
+					if (slickData.adaptiveHeight) {
+						slickSlider = slickElement.on('init', function (slick) {
+							RawAddons.multiSlideAdaptiveHeight(this);
+						}).on('beforeChange', function (slick, currentSlide, nextSlide) {
+							RawAddons.multiSlideAdaptiveHeight(this);
+						}).slick();
 					} else {
 						slickSlider = slickElement.slick()
 					}

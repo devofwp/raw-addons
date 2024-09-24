@@ -17,6 +17,7 @@
  * @var $readmore_text
  * @var $show_btn_icon
  * @var $separate_cat
+ * @var $thumbnail_cat
  * @var $separate_meta_position
  */
 
@@ -31,9 +32,8 @@ use Elementor\Icons_Manager;
 <div class="article-inner-wrapper">
 
 	<?php
-	$has_thumb_cat = ( $separate_cat_visibility && 'in-thumb' === $separate_meta_position ) ? $separate_cat : '';
 	if ( $thumbnail_visibility ) {
-		Thumbnail::get_thumbnail( $thumbnail_size, false, $has_thumb_cat );
+		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_cat );
 	}
 	?>
 

@@ -89,39 +89,40 @@ class PostFlex extends ElementorBase {
 		$sendData    = Fns::post_layout_data( $data, $post_classes );
 		$ajax_filter = AjaxFilter::instance( $data );
 		?>
-		<div class="dowp-el-post-wrapper dowp-flex-wrapper-main dowp-post-ajax-filter blog-grid"
-		     data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
-		     data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
-		>
+        <div class="dowp-el-post-wrapper dowp-flex-wrapper-main dowp-post-ajax-filter blog-grid"
+             data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
+             data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
+        >
 			<?php
 			//Ajax Filter Markup
 			$ajax_filter->ajax_filter();
 			?>
 
 			<?php if ( $query->have_posts() ) : ?>
-				<div class="dowp-article-main has-dowp-loader">
+                <div class="dowp-article-main has-dowp-loader">
 					<?php Fns::loader_spin(); ?>
-					<div class="row-grid dowp-article-wrap">
+                    <div class="row-grid dowp-article-wrap">
 						<?php $count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
-							$sendData['count'] = $count;
-							$dynamic_classes   = Fns::dynamic_classes( $data['layout'], $count );//Make dynamic classes depending on the layout?>
-							<article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes . ' ' . $dynamic_classes ); ?>>
+							$sendData['count']                = $count;
+							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count );
+							$dynamic_classes                  = Fns::dynamic_classes( $data['layout'], $count );//Make dynamic classes depending on the layout?>
+                            <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes . ' ' . $dynamic_classes ); ?>>
 								<?php Fns::get_template( "elementor/post-flex/{$sendData['layout']}", $sendData ); ?>
-							</article>
+                            </article>
 							<?php
 							$count ++;
 						endwhile; ?>
-					</div>
-				</div>
+                    </div>
+                </div>
 			<?php else: ?>
-				<p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
+                <p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
 
 			<?php $ajax_filter->load_more_group(); ?>
 
-		</div>
+        </div>
 		<?php
 	}
 

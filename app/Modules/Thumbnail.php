@@ -82,6 +82,7 @@ class Thumbnail {
 			'autoplay'       => false,
 			'dots'           => true,
 			'adaptiveHeight' => (bool) $single,
+			'infinite'       => false,
 		];
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">

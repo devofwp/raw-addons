@@ -318,7 +318,7 @@ trait SliderTraits {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .slick-dots button' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
+					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button' => 'width: {{SIZE}}px;height: {{SIZE}}px;',
 				],
 				'condition'  => [
 					'dots' => 'yes'
@@ -334,7 +334,7 @@ trait SliderTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .slick-dots button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'condition'  => [
 					'dots' => 'yes'
@@ -348,7 +348,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dots Color', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .slick-dots button' => 'background-color: {{VALUE}};opacity:1;',
+					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
 					'dots' => 'yes'
@@ -362,7 +362,7 @@ trait SliderTraits {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dots Active', 'neuzin-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .slick-dots button:hover, {{WRAPPER}} .slick-dots .slick-active button' => 'background-color: {{VALUE}};opacity:1;',
+					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button:hover, {{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) .slick-active button' => 'background-color: {{VALUE}};opacity:1;',
 				],
 				'condition' => [
 					'dots' => 'yes'
