@@ -32,7 +32,7 @@
 
     //Post Title
     .entry-title {
-        @include font_size(24px, 1.4);
+        @include font_size(20px, 1.3);
         margin-bottom: 12px;
         -ms-word-wrap: break-word;
         word-wrap: break-word;
@@ -49,33 +49,6 @@
     .entry-footer {
         margin-top: 22px;
         padding-bottom: 2px;
-
-        .btn {
-            border-radius: 3px;
-            display: inline-flex;
-            justify-content: center;
-            gap: 10px;
-            padding: 9px 13px;
-            font-size: 12px;
-            font-weight: 500;
-            text-transform: uppercase;
-            background: $meta_color;
-            color: $white_color;
-
-            [class*=dowp-icon] {
-                font-size: inherit;
-            }
-
-            svg {
-                color: currentColor;
-            }
-
-            &:hover {
-                border-color: $secondary_color;
-                background-color: $secondary_color;
-                color: $white_color;
-            }
-        }
     }
 
     //&:hover .post-thumbnail-wrap:not(.thumbnail-gallery) img {
@@ -86,6 +59,55 @@
 
 }
 
+//Read more button style
+.dowp-read-more {
+    border-radius: 3px;
+    display: inline-flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    background: $meta_color;
+    color: $white_color;
+
+    [class*=dowp-icon] {
+        font-size: inherit;
+    }
+
+    svg {
+        color: currentColor;
+    }
+
+    &:hover {
+        border-color: $secondary_color;
+        background-color: $secondary_color;
+        color: $white_color;
+    }
+    .more-btn-primary & {
+        background-color: $primary_color;
+        color: $white_color;
+        &:hover {
+            background-color: $secondary_color;
+        }
+    }
+
+
+    .more-btn-text & {
+        background:none;
+        border: none;
+        font-weight: bold;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 0;
+        font-size: 14px;
+        color: var(--dowp-meta-color);
+        &:hover {
+            color: $primary_color;
+        }
+    }
+}
 /**
 ** Blog Style
 *****************
@@ -115,25 +137,6 @@
             border-radius: 30px !important;
         }
 
-        .entry-footer .read-more {
-            border-radius: 30px !important;
-            color: $white_color;
-            background: $primary_color;
-            border-color: $primary_color;
-            font-size: 13px;
-
-            &:hover {
-                background: $primary_dark;
-                border-color: $primary_dark;
-                color: $white_color;
-            }
-        }
-
-        .entry-footer .read-more {
-            font-weight: 500;
-            text-transform: uppercase;
-        }
-
     }
 
 }
@@ -161,7 +164,9 @@
     .article-inner-wrapper {
         display: flex;
         gap: 50px;
-
+        @media (max-width: 1000px) {
+            gap: 30px;
+        }
         .post-thumbnail-wrap {
             flex: 0 0 240px;
             max-width: 240px;
@@ -170,7 +175,12 @@
                 aspect-ratio: 10/10;
             }
 
-            @media (max-width: 767px) {
+            @media (max-width: 1000px) {
+                flex: 0 0 200px;
+                max-width: 200px;
+            }
+
+            @media (max-width: 800px) {
                 flex: 0 0 160px;
                 max-width: 160px;
             }
@@ -190,14 +200,6 @@
             font-size: 12px;
             padding: 0 12px;
         }
-
-        .entry-footer .btn {
-            background: none;
-
-            &:hover {
-                color: $primary_color
-            }
-        }
     }
 }
 
@@ -215,15 +217,6 @@
             position: static;
         }
 
-        .entry-footer .btn {
-            border: none;
-            font-weight: bold;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            padding: 0;
-            font-size: 14px;
-            color: $meta_color;
-        }
 
     }
 

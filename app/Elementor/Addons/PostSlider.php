@@ -33,7 +33,8 @@ class PostSlider extends ElementorBase {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->dowp_name = esc_html__( 'Post Slider', 'raw-addons' );
-		$this->dowp_base = 'dowp-post-slider';
+		$this->prefix    = 'slider';
+		$this->dowp_base = 'dowp-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
 
@@ -84,40 +85,37 @@ class PostSlider extends ElementorBase {
 		] );
 		$dataSwiper    = Fns::slick_args( $data );
 		$sendData      = Fns::post_layout_data( $data );
-		//$dir           = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
-        <div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
+		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-
-                <div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
+				<div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 					<?php
 					$count = 1;
 					while ( $query->have_posts() ) : $query->the_post();
 						$sendData['count']                = $count;
 						$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count );
 						?>
-                        <div class="item">
-                            <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
+						<div class="item">
+							<article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
 								<?php Fns::get_template( "elementor/post-slider/{$sendData['layout']}", $sendData ); ?>
-                            </article>
-                        </div>
+							</article>
+						</div>
 						<?php
 						$count ++;
 					endwhile; ?>
-                    <div class="raw-dots"></div>
-                </div>
+				</div>
 
 				<?php if ( $data['arrows'] ) : ?>
-                    <div class="navigation">
-                        <button class="slick-prev slick-arrow" aria-label="Previous" type="button"><?php echo esc_html( 'Previous' ) ?></button>
-                        <button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1"><?php echo esc_html( 'Next' ) ?></button>
-                    </div>
+					<div class="navigation">
+						<button class="slick-prev slick-arrow" aria-label="Previous" type="button"><?php echo esc_html( 'Previous' ) ?></button>
+						<button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1"><?php echo esc_html( 'Next' ) ?></button>
+					</div>
 				<?php endif; ?>
 
 
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
-        </div>
+		</div>
 
 		<?php
 	}

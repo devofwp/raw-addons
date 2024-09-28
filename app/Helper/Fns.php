@@ -2,7 +2,9 @@
 
 namespace RawAddons\Helper;
 
+use Elementor\Icons_Manager;
 use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\Svg;
 
 class Fns {
 
@@ -579,30 +581,30 @@ class Fns {
 	public static function contact_render( $instance ) {
 		ob_start();
 		?>
-        <div class="raw_addons-contact-widget-wrapper">
-            <ul>
+		<div class="raw_addons-contact-widget-wrapper">
+			<ul>
 				<?php if ( ! empty( $instance['address'] ) ) : ?>
-                    <li>
-                        <p><?php echo esc_html( $instance['address'] ); ?></p>
-                    </li>
+					<li>
+						<p><?php echo esc_html( $instance['address'] ); ?></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['phone'] ) ) : ?>
-                    <li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
-                    </li>
+					<li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['mail'] ) ) : ?>
-                    <li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
-                    </li>
+					<li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['website'] ) ) : ?>
-                    <li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
-                    </li>
+					<li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
+					</li>
 				<?php endif; ?>
-            </ul>
-        </div>
+			</ul>
+		</div>
 		<?php
 		return ob_get_clean();
 	}
@@ -954,7 +956,7 @@ class Fns {
 
 	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
 		?>
-        <div class="separate-meta">
+		<div class="separate-meta">
 			<?php
 			PostMeta::get_meta( $post_type, [
 				'with_list' => false,
@@ -962,7 +964,7 @@ class Fns {
 				'include'   => $includes,
 			] );
 			?>
-        </div>
+		</div>
 		<?php
 
 	}
@@ -970,6 +972,24 @@ class Fns {
 	public static function entry_content( $limit = '' ) {
 		$length = $limit ?: neuzin_option( 'dowp_excerpt_limit' );
 		echo wp_trim_words( get_the_excerpt(), $length );
+	}
+
+	public static function read_more( $readmore_text, $show_btn_icon, $btn_icon ) {
+		?>
+		<a class="btn dowp-read-more" href="<?php the_permalink(); ?>">
+			<?php
+			echo esc_html( $readmore_text );
+
+			if ( $show_btn_icon ) {
+				if ( ! empty( $btn_icon['value'] ) ) {
+					Icons_Manager::render_icon( $btn_icon );
+				} else {
+					Svg::get_svg( 'arrow-right' );
+				}
+			}
+			?>
+		</a>
+		<?php
 	}
 
 
@@ -1075,7 +1095,7 @@ class Fns {
 			'template'                => 'post-grid',
 			'layout'                  => $data['layout'],
 			'title_tag'               => $data['title_tag'],
-			'filter_source'           => $data['filter_source'],
+			'filter_source'           => $data['filter_source'] ?? '',
 			'post_limit'              => $data['post_limit'],
 			'meta_list'               => $data['meta_list'],
 			'thumbnail_visibility'    => $data['thumbnail_visibility'],
@@ -1090,7 +1110,7 @@ class Fns {
 			'show_btn_icon'           => $data['show_btn_icon'],
 			'separate_cat'            => $data['separate_cat'],
 			'separate_meta_position'  => $data['separate_meta_position'],
-			'hide_images'             => $data['hide_images'],
+			'hide_images'             => $data['hide_images'] ?? '',
 			'post_class'              => $post_classes,
 			'thumbnail_cat'           => ( $data['separate_cat_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_cat'] : '',
 		];
@@ -1105,8 +1125,13 @@ class Fns {
 	 * @return bool
 	 */
 	public static function thumbnail_visibility( $data, $count ) {
+
 		if ( ! $data['thumbnail_visibility'] ) {
 			return false;
+		}
+
+		if ( ! isset( $data['hide_images'] ) ) {
+			return true;
 		}
 
 		return $data['hide_images'] == 0 || $data['hide_images'] >= $count;

@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 abstract class ElementorBase extends Widget_Base {
 
+	public $prefix;
 	public $dowp_name;
 	public $dowp_base;
 	public $dowp_category;

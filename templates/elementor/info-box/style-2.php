@@ -59,7 +59,7 @@ $nofollow = $link['nofollow'] ? ' rel="nofollow"' : '';
 			<p><?php echo wp_kses_post( $sub_title ); ?></p>
 
 			<?php if ( $show_readmore_btn ) : ?>
-				<div class="read-more-btn <?php echo esc_attr( $btn_visibility ) ?>">
+				<div class="dowp-read-more-btn <?php echo esc_attr( $btn_visibility ) ?>">
 					<a class="button-el" href="<?php echo esc_url( $link['url'] ) ?>" <?php echo esc_attr( $target . ' ' . $nofollow ) ?>>
 						<div class="button-text">
 							<?php ( $btn_icon_position == 'left' ) ? Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] ) : null; ?>

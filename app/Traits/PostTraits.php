@@ -39,7 +39,7 @@ trait PostTraits {
 		);
 
 
-		if ( 'dowp-post-flex' == $object->dowp_base ) {
+		if ( 'flex' == $object->prefix ) {
 			$layouts         = $this->flex_layout();
 			$layouts_default = 'flex-1';
 		} else {
@@ -60,8 +60,7 @@ trait PostTraits {
 			]
 		);
 
-		if ( 'dowp-post-flex' == $object->dowp_base ) {
-
+		if ( 'flex' == $object->prefix ) {
 			$conditional_presets = [ 'flex-8', 'flex-9', 'flex-12' ];
 			$object->add_control(
 				'presets',
@@ -132,7 +131,7 @@ trait PostTraits {
 			);
 		}
 
-		if ( 'dowp-post-grid' == $object->dowp_base ) {
+		if ( 'grid' == $object->prefix ) {
 			$object->add_responsive_control(
 				'grid_column',
 				[
@@ -145,7 +144,7 @@ trait PostTraits {
 				]
 			);
 		}
-		if ( 'dowp-post-slider' == $object->dowp_base ) {
+		if ( 'slider' == $object->prefix ) {
 			$object->add_responsive_control(
 				'slider_column',
 				[
@@ -738,28 +737,30 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_control(
-			'hide_images',
-			[
-				'label'   => __( 'Hide Images', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'0'  => __( 'Select', 'raw-addons' ),
-					'1'  => __( 'All except first one', 'raw-addons' ),
-					'2'  => __( 'All except first two', 'raw-addons' ),
-					'3'  => __( 'All except first three', 'raw-addons' ),
-					'4'  => __( 'All except first four', 'raw-addons' ),
-					'5'  => __( 'All except first five', 'raw-addons' ),
-					'6'  => __( 'All except first six', 'raw-addons' ),
-					'7'  => __( 'All except first seven', 'raw-addons' ),
-					'8'  => __( 'All except first eight', 'raw-addons' ),
-					'9'  => __( 'All except first nine', 'raw-addons' ),
-					'10' => __( 'All except first ten', 'raw-addons' ),
+		if ( 'slider' !== $object->prefix ) {
+			$object->add_control(
+				'hide_images',
+				[
+					'label'   => __( 'Hide Images', 'raw-addons' ),
+					'type'    => Controls_Manager::SELECT,
+					'options' => [
+						'0'  => __( 'Select', 'raw-addons' ),
+						'1'  => __( 'All except first one', 'raw-addons' ),
+						'2'  => __( 'All except first two', 'raw-addons' ),
+						'3'  => __( 'All except first three', 'raw-addons' ),
+						'4'  => __( 'All except first four', 'raw-addons' ),
+						'5'  => __( 'All except first five', 'raw-addons' ),
+						'6'  => __( 'All except first six', 'raw-addons' ),
+						'7'  => __( 'All except first seven', 'raw-addons' ),
+						'8'  => __( 'All except first eight', 'raw-addons' ),
+						'9'  => __( 'All except first nine', 'raw-addons' ),
+						'10' => __( 'All except first ten', 'raw-addons' ),
 
-				],
-				'default' => '0',
-			]
-		);
+					],
+					'default' => '0',
+				]
+			);
+		}
 
 		$object->add_responsive_control(
 			'image_height',
@@ -911,7 +912,6 @@ trait PostTraits {
 
 		$object->end_controls_tabs();
 		// End Icon Style Tab.
-
 
 		$object->end_controls_section();
 	}
@@ -1488,6 +1488,20 @@ trait PostTraits {
 			]
 		);
 
+		$object->add_control(
+			'readmore_btn_style',
+			[
+				'label'        => esc_html__( 'Style', 'neeon-core' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					'btn-default' => esc_html__( 'Default', 'neeon-core' ),
+					'btn-primary' => esc_html__( 'Primary', 'neeon-core' ),
+					'btn-text'    => esc_html__( 'Text Button', 'neeon-core' ),
+				],
+				'default'      => 'btn-default',
+				'prefix_class' => 'more-'
+			]
+		);
 
 		$object->add_control(
 			'readmore_text',

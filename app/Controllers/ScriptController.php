@@ -44,6 +44,8 @@ class ScriptController {
 	}
 
 	public static function after_enqueue_scripts() {
+		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
+
 		self::main_scripts();
 	}
 

@@ -68,7 +68,7 @@ use Elementor\Icons_Manager;
 		if ( $readmore_visibility ) {
 			?>
 			<footer class="entry-footer ">
-				<a class="btn read-more" href="<?php the_permalink(); ?>">
+				<a class="btn dowp-read-more" href="<?php the_permalink(); ?>">
 					<?php
 					if ( $readmore_text ) {
 						echo esc_html( $readmore_text );

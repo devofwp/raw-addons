@@ -8,6 +8,7 @@
  * @var $meta_list
  * @var $thumbnail_visibility
  * @var $thumbnail_size
+ * @var $thumbnail_cat
  * @var $content_limit
  * @var $separate_cat_visibility
  * @var $meta_visibility
@@ -18,7 +19,10 @@
  * @var $show_btn_icon
  * @var $separate_cat
  * @var $separate_meta_position
+ * @var $args
+ * @var $btn_icon
  */
+
 
 
 use RawAddons\Modules\PostMeta;
@@ -31,9 +35,9 @@ use Elementor\Icons_Manager;
 <div class="article-inner-wrapper">
 
 	<?php
-    if ( $thumbnail_visibility ) {
-   		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_cat );
-   	}
+	if ( $thumbnail_visibility ) {
+		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_cat );
+	}
 	?>
 
 	<div class="entry-wrapper">
@@ -69,20 +73,8 @@ use Elementor\Icons_Manager;
 		<?php
 		if ( $readmore_visibility && $readmore_text ) {
 			?>
-			<footer class="entry-footer ">
-				<a class="btn read-more" href="<?php the_permalink(); ?>">
-					<?php
-					echo esc_html( $readmore_text );
-
-					if ( $show_btn_icon ) {
-						if ( ! empty( $btn_icon['value'] ) ) {
-							Icons_Manager::render_icon( $btn_icon );
-						} else {
-							Svg::get_svg( 'arrow-right' );
-						}
-					}
-					?>
-				</a>
+			<footer class="entry-footer">
+				<?php Fns::read_more( $readmore_text, $show_btn_icon, $btn_icon ); ?>
 			</footer>
 			<?php
 		}

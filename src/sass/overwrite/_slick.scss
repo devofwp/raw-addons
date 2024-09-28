@@ -67,7 +67,7 @@
     color: $white_color;
     opacity: 1;
     padding: 0;
-
+    overflow: hidden;
 
     &:hover {
         opacity: 1;
@@ -144,6 +144,15 @@
         left: 0;
         right: 0;
         z-index: 10;
+
+        button {
+            width: 10px;
+            height: 10px;
+        }
+    }
+
+    .slick-list {
+        height: 100% !important;
     }
 
     .slick-arrow {

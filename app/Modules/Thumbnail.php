@@ -78,15 +78,18 @@ class Thumbnail {
 
 			return;
 		}
+
 		$dataSlick = [
-			'autoplay'       => false,
-			'dots'           => true,
+			'autoplay'       => (bool) neuzin_option( 'dowp_blog_gallery_autoplay' ),
+			'arrows'         => (bool) neuzin_option( 'dowp_blog_gallery_arrows' ),
+			'dots'           => (bool) neuzin_option( 'dowp_blog_gallery_dots' ),
 			'adaptiveHeight' => (bool) $single,
-			'infinite'       => false,
+			'infinite'       => (bool) neuzin_option( 'dowp_blog_gallery_infinite' ),
+			'fade'           => (bool) neuzin_option( 'dowp_blog_gallery_fade' ),
 		];
 		?>
-        <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
-            <figure class="post-thumbnail">
+		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
+			<figure class="post-thumbnail">
 				<?php
 				if ( $thumb_cat ) {
 					neuzin_separate_meta( 'post', $thumb_cat );
@@ -95,27 +98,27 @@ class Thumbnail {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
 				}
 				?>
-                <div class="raw-slick dowp-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+				<div class="raw-slick dowp-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
 					<?php foreach ( $gallery_ids as $id ) : ?>
-                        <div class="item">
+						<div class="item">
 							<?php if ( ! $single ) : ?>
-                            <a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
+							<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 								<?php endif; ?>
 								<?php echo wp_get_attachment_image( $id, $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] ); ?>
 								<?php if ( ! $single ) : ?>
-                            </a>
+							</a>
 						<?php endif; ?>
 							<?php
 							if ( $single ) {
 								self::thumb_description( $id );
 							}
 							?>
-                        </div>
+						</div>
 					<?php endforeach; ?>
-                </div>
+				</div>
 				<?php edit_post_link( 'Edit' ); ?>
-            </figure><!-- .post-thumbnail -->
-        </div>
+			</figure><!-- .post-thumbnail -->
+		</div>
 		<?php
 	}
 
@@ -142,8 +145,8 @@ class Thumbnail {
 
 
 		?>
-        <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
-            <figure class="post-thumbnail">
+		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
+			<figure class="post-thumbnail">
 
 				<?php
 				if ( $thumb_cat ) {
@@ -153,23 +156,23 @@ class Thumbnail {
 				if ( has_post_thumbnail() && 'audio' !== $post_format ) {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] );
 					?>
-                    <a class="dowp-popup-video" href="<?php echo esc_url( $media_url ); ?>">
+					<a class="dowp-popup-video" href="<?php echo esc_url( $media_url ); ?>">
 						<?php Svg::get_svg( $media_icon ); ?>
-                    </a>
+					</a>
 					<?php
 				} else {
 					echo "<div class='video-wrapper'>";
 					if ( strpos( $media_url, '.mp4' ) ) {
 						?>
-                        <video controls>
-                            <source src="<?php echo esc_url( $media_url ); ?>" type="video/mp4">
-                        </video>
+						<video controls>
+							<source src="<?php echo esc_url( $media_url ); ?>" type="video/mp4">
+						</video>
 						<?php
 					} elseif ( strpos( $media_url, '.mp3' ) ) {
 						?>
-                        <audio controls>
-                            <source src="<?php echo esc_url( $media_url ); ?>" type="audio/mpeg">
-                        </audio>
+						<audio controls>
+							<source src="<?php echo esc_url( $media_url ); ?>" type="audio/mpeg">
+						</audio>
 						<?php
 					} else {
 						neuzin_html_all( wp_oembed_get( $media_url ) );
@@ -178,11 +181,11 @@ class Thumbnail {
 				}
 				?>
 				<?php if ( ! $single && ! $media_url ) : ?>
-                    <a class="post-thumb-link alignwide" href="<?php echo esc_url( $media_url ); ?>" aria-hidden="true" tabindex="-1"></a>
+					<a class="post-thumb-link alignwide" href="<?php echo esc_url( $media_url ); ?>" aria-hidden="true" tabindex="-1"></a>
 				<?php endif; ?>
 				<?php edit_post_link( 'Edit' ); ?>
-            </figure><!-- .post-thumbnail -->
-        </div>
+			</figure><!-- .post-thumbnail -->
+		</div>
 		<?php
 		if ( $single ) {
 			self::thumb_description();
@@ -204,23 +207,23 @@ class Thumbnail {
 		}
 		extract( self::$args );
 		?>
-        <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
-            <figure class="post-thumbnail">
+		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
+			<figure class="post-thumbnail">
 				<?php
 				if ( $thumb_cat ) {
 					neuzin_separate_meta( 'post', $thumb_cat );
 				}
 				?>
 				<?php if ( ! $single ) : ?>
-                <a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
+				<a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 					<?php endif; ?>
 					<?php the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] ); ?>
 					<?php if ( ! $single ) : ?>
-                </a>
+				</a>
 			<?php endif; ?>
 				<?php edit_post_link( 'Edit' ); ?>
-            </figure><!-- .post-thumbnail -->
-        </div>
+			</figure><!-- .post-thumbnail -->
+		</div>
 		<?php
 		if ( $single ) {
 			self::thumb_description();
@@ -237,10 +240,10 @@ class Thumbnail {
 		$image_id = $thumb_id ?: get_post_thumbnail_id();
 		if ( wp_get_attachment_caption( $image_id ) ) :
 			?>
-            <figcaption class="wp-caption-text">
+			<figcaption class="wp-caption-text">
 				<?php Svg::get_svg( 'camera' ); ?>
-                <span><?php neuzin_html( wp_get_attachment_caption( $image_id ) ); ?></span>
-            </figcaption>
+				<span><?php neuzin_html( wp_get_attachment_caption( $image_id ) ); ?></span>
+			</figcaption>
 		<?php
 		endif;
 	}

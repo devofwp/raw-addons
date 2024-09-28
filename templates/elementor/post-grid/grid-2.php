@@ -71,21 +71,9 @@ use Elementor\Icons_Manager;
 		<?php
 		if ( $readmore_visibility && $readmore_text ) {
 			?>
-            <footer class="entry-footer">
-                <a class="btn read-more" href="<?php the_permalink(); ?>">
-					<?php
-					echo esc_html( $readmore_text );
-
-					if ( $show_btn_icon ) {
-						if ( ! empty( $btn_icon['value'] ) ) {
-							Icons_Manager::render_icon( $btn_icon );
-						} else {
-							Svg::get_svg( 'arrow-right' );
-						}
-					}
-					?>
-                </a>
-            </footer>
+			<footer class="entry-footer">
+				<?php Fns::read_more( $readmore_text, $show_btn_icon, $btn_icon ); ?>
+			</footer>
 			<?php
 		}
 		?>
