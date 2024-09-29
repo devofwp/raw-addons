@@ -75,16 +75,14 @@
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, .1);
-            z-index: 1;
-            transition: 1s;
+            z-index: 2;
+            transition: .4s;
         }
 
-        &:after,
-        &:hover::before {
+        &:after{
             opacity: 0;
         }
-        &:before,
-        &:hover::after {
+        &:before{
             opacity: 1;
         }
 
@@ -153,6 +151,15 @@
         object-fit: cover;
         object-position: center;
     }
+}
+
+
+.article-inner-wrapper:hover .post-thumbnail::before {
+    opacity: 0;
+    transition-duration: 1s;
+}
+.article-inner-wrapper:hover .post-thumbnail::after {
+    opacity: 1;
 }
 
 //Thumbnail Fixed Height

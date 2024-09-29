@@ -69,24 +69,22 @@ class PostSlider extends ElementorBase {
 	protected function render() {
 		$data = $this->get_settings();
 
-		$args  = Fns::query_args( $data );
-		$query = new \WP_Query( $args );
-
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw-addons-post-card dowp-post-card';
-		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
-		$blog_style    = 'blog-' . $layout;
-		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
+		$common_class  = 'raw-addons-post-card dowp-post-card';
+		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
 			"dowp-post-card $different_cat",
-			$common_clsss,
-			$blog_style,
+			$common_class,
+			Fns::layout_prefix( $layout ),
 		] );
 		$dataSwiper    = Fns::slick_args( $data );
 		$sendData      = Fns::post_layout_data( $data );
+
+		$args  = Fns::query_args( $data );
+		$query = new \WP_Query( $args );
 		?>
-		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
+		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid">
 			<?php if ( $query->have_posts() ) : ?>
 				<div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 					<?php

@@ -25,7 +25,7 @@ class ImageSelectorControl extends Base_Data_Control {
 	 *
 	 * @var string
 	 */
-	public static $controlName = 'raw_addons-image-select';
+	public static $controlName = 'raw-addons-image-select';
 
 	/**
 	 * Set control type.
@@ -38,7 +38,7 @@ class ImageSelectorControl extends Base_Data_Control {
 	 * Enqueue control scripts and styles.
 	 */
 	public function enqueue() {
-		wp_enqueue_style( 'raw_addons-image-selector', Fns::get_assets_url('css/elementor-image-selector.css'), [], '1.0' );
+		wp_enqueue_style( 'raw-addons-image-selector', Fns::get_assets_url('css/elementor-image-selector.css'), [], '1.0' );
 	}
 
 	/**

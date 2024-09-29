@@ -71,29 +71,24 @@ class PostGrid extends ElementorBase {
 	protected function render() {
 		$data = $this->get_settings();
 
-		$args = Fns::query_args( $data );
-
-		$query         = new \WP_Query( $args );
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw-addons-post-card dowp-post-card';
-		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
-		$blog_style    = 'blog-' . $layout;
-		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
-		$masonry       = false ? 'masonry-item' : '';
+		$common_class  = 'raw-addons-post-card dowp-post-card';
+		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
 			"dowp-post-card animate-up $different_cat",
-			$common_clsss,
-			$blog_style,
-			$masonry,
+			$common_class,
+			Fns::layout_prefix( $layout ),
 			Fns::grid_column( $data )
 		] );
-
 		$sendData = Fns::post_layout_data( $data, $post_classes );
 
 		$ajax_filter = AjaxFilter::instance( $data );
+
+		$args = Fns::query_args( $data );
+		$query         = new \WP_Query( $args );
 		?>
-		<div class="dowp-el-post-wrapper dowp-post-ajax-filter blog-grid <?php echo esc_attr( $layout ) ?>"
+		<div class="dowp-el-post-wrapper dowp-post-ajax-filter blog-grid"
 		     data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
 		     data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
 		>

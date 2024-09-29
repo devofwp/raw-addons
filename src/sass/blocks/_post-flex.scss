@@ -130,7 +130,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-1
-.dowp-flex-1 {
+.blog-flex-1 {
     .row-grid {
         @media (max-width: 991px) {
             grid-template-columns: repeat(2, 1fr);
@@ -210,7 +210,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-2
-.dowp-flex-2 {
+.blog-flex-2 {
 
     .row-grid {
         @media (max-width: 991px) {
@@ -331,7 +331,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-3
-.dowp-flex-3 {
+.blog-flex-3 {
 
     .row-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -407,7 +407,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-4
-.dowp-flex-4 {
+.blog-flex-4 {
     .row-grid {
         grid-template-columns: repeat(3, 1fr);
         @media (max-width: 1219px) {
@@ -484,8 +484,8 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-5
-.dowp-flex-5 {
-    @extend .dowp-flex-4;
+.blog-flex-5 {
+    @extend .blog-flex-4;
 
     .dowp-post-card {
         &:nth-child(1) {
@@ -508,8 +508,8 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-6
-.dowp-flex-6 {
-    @extend .dowp-flex-4;
+.blog-flex-6 {
+    @extend .blog-flex-4;
 
     .dowp-post-card {
 
@@ -578,7 +578,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-7
-.dowp-flex-7 {
+.blog-flex-7 {
 
     .row-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -665,8 +665,8 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-8
-.dowp-flex-8 {
-    @extend .dowp-flex-7;
+.blog-flex-8 {
+    @extend .blog-flex-7;
 
     .dowp-post-card {
         &:nth-child(1) {
@@ -743,9 +743,9 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-9
-.dowp-flex-9 {
+.blog-flex-9 {
 
-    @extend .dowp-flex-7;
+    @extend .blog-flex-7;
 
     .dowp-post-card {
         &:nth-child(1) {
@@ -802,7 +802,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-10
-.dowp-flex-10 {
+.blog-flex-10 {
     .row-grid {
 
         @media (max-width: 767px) {
@@ -912,7 +912,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-11
-.dowp-flex-11 {
+.blog-flex-11 {
     .row-grid {
         grid-template-columns: repeat(3, 1fr);
         @media (max-width: 992px) {
@@ -1039,7 +1039,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 }
 
 //Flex-12
-.dowp-flex-12 {
+.blog-flex-12 {
     .row-grid {
         grid-template-columns: repeat(3, 1fr);
 

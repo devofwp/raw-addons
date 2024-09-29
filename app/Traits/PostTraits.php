@@ -50,12 +50,12 @@ trait PostTraits {
 		$object->add_control(
 			'layout',
 			[
-				'type'         => 'raw_addons-image-select',
+				'type'         => 'raw-addons-image-select',
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => $layouts,
 				'default'      => $layouts_default,
-				'prefix_class' => 'dowp-',
+				'prefix_class' => 'blog-',
 				'render_type'  => 'template',
 			]
 		);
@@ -196,28 +196,31 @@ trait PostTraits {
 		$object->add_control(
 			'section_title_visibility',
 			[
-				'label'   => esc_html__( 'Section Title Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'ajax_filter',
 			[
-				'label'   => esc_html__( 'Ajax Filter', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'load_more',
 			[
-				'label'     => esc_html__( 'Load More', 'raw-addons' ),
-				'type'      => Controls_Manager::SWITCHER,
-				'default'   => 'yes',
-				'separator' => 'after',
+				'label'        => esc_html__( 'Load More', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'after',
 			]
 		);
 
@@ -225,45 +228,50 @@ trait PostTraits {
 		$object->add_control(
 			'thumbnail_visibility',
 			[
-				'label'   => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'excerpt_visibility',
 			[
-				'label'   => esc_html__( 'Excerpt Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Excerpt Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'meta_visibility',
 			[
-				'label'   => esc_html__( 'Meta Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Meta Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'separate_cat_visibility',
 			[
-				'label'   => esc_html__( 'Separate Category Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Separate Category Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
 			]
 		);
 
 		$object->add_control(
 			'readmore_visibility',
 			[
-				'label'   => esc_html__( 'Read More Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Read More Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
 			]
 		);
 
@@ -763,6 +771,28 @@ trait PostTraits {
 		}
 
 		$object->add_responsive_control(
+			'image_gap_list',
+			[
+				'label'      => __( 'Image Gap', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 1,
+						'max'  => 200,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .blog-list .article-inner-wrapper' => 'gap: {{SIZE}}px;',
+				],
+				'condition'  => [
+					'layout' => [ 'list-1', 'list-2', 'list-3' ]
+				]
+			]
+		);
+
+		$object->add_responsive_control(
 			'image_height',
 			[
 				'label'      => __( 'Image Height Ratio', 'raw-addons' ),
@@ -798,7 +828,7 @@ trait PostTraits {
 					'{{WRAPPER}} .article-inner-wrapper .post-thumbnail-wrap' => 'flex: 0 0 {{SIZE}}{{UNIT}};max-width:{{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
-					'layout' => [ 'list', 'list-2', 'list-3' ]
+					'layout' => [ 'list-1', 'list-2', 'list-3' ]
 				]
 			]
 		);
@@ -1073,6 +1103,22 @@ trait PostTraits {
 				'label'   => __( 'Excerpt Limit', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => '15',
+			]
+		);
+
+		$object->add_control(
+			'excerpt_line',
+			[
+				'label'        => __( 'Excerpt Line number', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					'full'       => __( '-Select-', 'raw-addons' ),
+					'one-line'   => esc_html__( 'One line', 'raw-addons' ),
+					'tow-line'   => esc_html__( 'Tow line', 'raw-addons' ),
+					'three-line' => esc_html__( 'Three line', 'raw-addons' ),
+				],
+				'default'      => '',
+				'prefix_class' => 'excerpt-'
 			]
 		);
 
@@ -1578,6 +1624,14 @@ trait PostTraits {
 			]
 		);
 
+		$this->add_control(
+			'btn_icon',
+			[
+				'label' => esc_html__( 'Button Icon', 'raw-addons' ),
+				'type'  => \Elementor\Controls_Manager::ICONS,
+			]
+		);
+
 		//Button style Tabs
 		$object->start_controls_tabs(
 			'readmore_style_tabs'
@@ -1841,27 +1895,39 @@ trait PostTraits {
 	 */
 	protected function grid_layout() {
 		return [
-			'grid-1' => [
+			'grid-1'  => [
 				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-1.svg' ) ),
 			],
-			'grid-2' => [
+			'grid-2'  => [
 				'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-2.svg' ) ),
 			],
-			'grid-3' => [
+			'grid-3'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
 			],
-			'list'   => [
+			'hover-1' => [
+				'title' => esc_html__( 'Layout 4', 'raw-addons' ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+			],
+			'hover-2' => [
+				'title' => esc_html__( 'Layout 5', 'raw-addons' ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+			],
+			'hover-3' => [
+				'title' => esc_html__( 'Layout 6', 'raw-addons' ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+			],
+			'list-1'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-1.svg' ) ),
 			],
-			'list-2' => [
+			'list-2'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-2.svg' ) ),
 			],
-			'list-3' => [
+			'list-3'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-3.svg' ) ),
 			],

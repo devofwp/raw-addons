@@ -350,6 +350,20 @@ class Fns {
 	}
 
 	/**
+	 * Make layout depended on class for css
+	 *
+	 * @param $layout
+	 * @param $prefix
+	 *
+	 * @return string
+	 */
+	public static function layout_prefix( $layout, $prefix = 'blog' ) {
+		$parts = explode( '-', $layout );
+
+		return $prefix . '-' . $parts[0];
+	}
+
+	/**
 	 * Get Slack Arguments
 	 *
 	 * @param $args
@@ -1108,6 +1122,7 @@ class Fns {
 			'readmore_visibility'     => $data['readmore_visibility'],
 			'readmore_text'           => $data['readmore_text'],
 			'show_btn_icon'           => $data['show_btn_icon'],
+			'btn_icon'                => $data['btn_icon'] ?? '',
 			'separate_cat'            => $data['separate_cat'],
 			'separate_meta_position'  => $data['separate_meta_position'],
 			'hide_images'             => $data['hide_images'] ?? '',
