@@ -10,33 +10,26 @@
 
         _init: function () {
 
-            var offCanvas = {
-                menuBar: $('.trigger-off-canvas'),
-                drawer: $('.neuzin-offcanvas-drawer'),
-                drawerClass: '.neuzin-offcanvas-drawer',
-                menuDropdown: $('.dropdown-menu.depth_0'),
-            };
-
             RawAddons.ajaxFilter();
             RawAddons.newsTicker();
-            RawAddons.readyFunctionality();
+            // RawAddons.readyFunctionality();
             RawAddons.slickSlider();
             RawAddons.magnificPopup();
-            RawAddons.headerSticky();
-            RawAddons.menuDrawerOpen(offCanvas);
-            RawAddons.offcanvasMenuToggle(offCanvas);
-            RawAddons.headerSearchOpen();
-            RawAddons.backToTop();
+            // RawAddons.headerSticky();
+            // RawAddons.menuDrawerOpen(offCanvas);
+            // RawAddons.offcanvasMenuToggle(offCanvas);
+            // RawAddons.headerSearchOpen();
+            // RawAddons.backToTop();
             RawAddons.counterUp();
             RawAddons.pricingTab();
             RawAddons.parallaxMouse();
             RawAddons.preLoader();
             RawAddons.ProgressBar();
-            RawAddons.menuOffset();
-            RawAddons.AjaxSearch();
-            RawAddons.wow();
+            // RawAddons.menuOffset();
+            // RawAddons.AjaxSearch();
+            // RawAddons.wow();
             RawAddons.magnificPopup();
-            RawAddons.hasAnimation();
+            // RawAddons.hasAnimation();
             RawAddons.masonary();
             RawAddons.Isotope();
             RawAddons.documentReady();
@@ -76,23 +69,12 @@
                     var currentItem = $(this);
                     var mode = currentItem.data('mode');
 
-                    /*if (page < 2) {
-                        return false;
-                    } else {
-                        page = page - 1;
-                    }
-
-                    if (page < 2) {
-                        currentItem.addClass('finish');
-                    }*/
-
                     if (page > 1) {
                         page -= 1;
                         currentItem.toggleClass('finish', page < 2);
                     } else {
                         return false;
                     }
-
 
                     data.catId = ajaxFilterItemWrap.find('a.active').data('term');
                     query.paged = page;
@@ -174,12 +156,7 @@
         },
 
         documentReady: function () {
-            // $('.menu-icon-wrapper .neuzin-button').prev().addClass('nav-button-prev');
 
-            $('.neuzin-navigation ul li.mega-menu > ul.dropdown-menu').each(function () {
-                var liCount = $(this).children('li').length;
-                $(this).addClass('columns-' + liCount);
-            });
         },
         headerSticky: function () {
 
@@ -330,96 +307,6 @@
             wow.init();
         },
 
-        // Ajax search 1
-        AjaxSearch: function () {
-            if ($(".dowp-hero-section-search").length) {
-                $(".dowp-hero-section-search").focusin(function () {
-                    $('body').addClass('dowp-search-active');
-                    $(this).css('z-index', '100')
-                });
-                $(".dowp-hero-section-search").focusout(function () {
-                    $('body').removeClass('dowp-search-active');
-                    $(this).attr('style', '')
-                });
-            }
-            //nice-select
-            if ($(".dowp-search-box-form").length) {
-                $('select').niceSelect();
-            }
-            // Search ajax
-            if ($("#dowp_datafetch").length) {
-                $('#searchInput').on('keyup', function () {
-                    fetchResults();
-                });
-                $(document).on('neuzin_search_input_change', function () {
-                    fetchResults();
-                    $('#searchInput').focus();
-                });
-
-                function fetchResults() {
-                    var keyword = $('#searchInput').val();
-                    var meta = $('#categories').val();
-                    var searchkey = $('.dowp-addon-search .keyword a').val();
-                    var searchTerm = $('#searchInput').val();
-                    $('#cleanText').on('click', function () {
-                        $('#searchInput').val('');
-                        $('.dowp-search-box-container').removeClass('dowp-search-container');
-                    });
-                    if (searchTerm.length > 0) {
-                        $('.dowp-search-box-container').addClass('dowp-search-container');
-
-                    } else {
-                        $('.dowp-search-box-container').removeClass('dowp-search-container');
-                    }
-
-                    if (keyword.length < 3) {
-                        $('#dowp_datafetch').html("<span class='letters'>Minimum 3 Latters</span>");
-                        return;
-                    }
-                    $.ajax({
-                        url: RawObj.ajaxURL,
-                        type: 'post',
-                        data: {
-                            action: 'dowp_data_fetch',
-                            security: RawObj.neuzinNonce,
-                            keyword: keyword,
-                            meta: meta,
-                            searchkey: searchkey,
-                        },
-                        success: function (data) {
-                            $('#dowp_datafetch').html(data);
-                        }
-                    });
-                }
-
-                //Search Keyword
-                $(".dowp-addon-search .keyword").on("click", function () {
-                    var keyword = $(this).text();
-                    $('.dowp-input-wrap #searchInput').val(keyword);
-                    $(document).trigger('neuzin_search_input_change');
-                });
-
-            }
-
-            $('form.dowp-search-box-form').on('submit', function (e) {
-                e.preventDefault();
-                var $form = $(this);
-                var catLink = $form.find('select[name=categories]').val();
-                var searchValue = $form.find('input.search-box-input').val();
-                if (catLink) {
-                    var newUrl = new URL(catLink);
-                    if (searchValue) {
-                        newUrl.searchParams.set('s', searchValue);
-                    }
-                    window.location = newUrl.toString();
-                } else {
-                    if (searchValue) {
-                        $form[0].submit();
-                    }
-                }
-            })
-        },
-
         menuOffset: function () {
             $(".dropdown-menu > li").each(function () {
                 var $this = $(this),
@@ -479,76 +366,6 @@
                     $(".hide-all .dowp-isotope-tab a").first().trigger('click');
                 });
             }
-        },
-
-        readyFunctionality: function () {
-            const siteHeader = $('.site-header');
-            const adminBar = $('#wpadminbar');
-            const paddingTop = siteHeader.height() + 30 + adminBar.height();
-
-            const headerHeight = $('.site-header').outerHeight();
-            const topbarHeight = $('.dowp-topbar').outerHeight() || 0;
-
-            // Set CSS variables on the body
-            $('body').css({
-                '--header-height': `${headerHeight}px`,
-                '--topbar-height': `${topbarHeight}px`
-            });
-            $('.has-trheader .neuzin-breadcrumb-wrapper').css({'paddingTop': paddingTop + 'px', 'opacity': 1})
-            $('.has-trheader.no-banner .content-area').css({'paddingTop': (paddingTop + 20) + 'px', 'opacity': 1})
-        },
-
-        menuDrawerOpen: function (offCanvas) {
-            offCanvas.menuBar.on('click', e => {
-                e.preventDefault();
-                offCanvas.menuBar.toggleClass('is-open')
-                offCanvas.drawer.toggleClass('is-open');
-                e.stopPropagation()
-            });
-
-            $(document).on('click', e => {
-                if (!$(e.target).closest(offCanvas.drawerClass).length) {
-                    offCanvas.drawer.removeClass('is-open');
-                    offCanvas.menuBar.removeClass('is-open')
-                }
-            });
-        },
-
-        offcanvasMenuToggle: function (offCanvas) {
-            offCanvas.drawer.each(function () {
-                const caret = $(this).find('.caret');
-                caret.on('click', function (e) {
-                    e.preventDefault();
-                    $(this).closest('li').toggleClass('is-open');
-                    $(this).parent().next().slideToggle(300);
-                })
-            })
-        },
-
-        headerSearchOpen: function () {
-            $('a[href="#header-search"]').on("click", function (event) {
-                event.preventDefault();
-                $("#header-search").addClass("open");
-                $('#header-search > form > input[type="search"]').focus();
-            });
-
-            $("#header-search, #header-search button.close").on("click keyup", function (event) {
-                if (
-                    event.target === this ||
-                    event.target.className === "close" ||
-                    event.keyCode === 27
-                ) {
-                    $(this).removeClass("open");
-                }
-            });
-        },
-
-        backToTop: function () {
-            /* Scroll to top */
-            $('.scrollToTop').on('click', function () {
-                $('html, body').animate({scrollTop: 0}, 800);
-                return false;
-            });
         },
 
         /* windrow back to top scroll */
@@ -635,28 +452,6 @@
             });
         },
 
-        /* windrow scroll animation */
-        hasAnimation: function () {
-            if (!!window.IntersectionObserver) {
-                let observer = new IntersectionObserver((entries, observer) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("active-animation");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    rootMargin: "0px 0px -100px 0px"
-                });
-                document.querySelectorAll('.has-animation').forEach(block => {
-                    observer.observe(block)
-                });
-            } else {
-                document.querySelectorAll('.has-animation').forEach(block => {
-                    block.classList.remove('has-animation')
-                });
-            }
-        },
 
     };
 

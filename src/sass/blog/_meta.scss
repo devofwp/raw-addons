@@ -1,3 +1,14 @@
+@use '../abstract' as *;
+.metaStyleDash {
+	content: "-----";
+	margin-right: 7px;
+	letter-spacing: -4px;
+	transform: scaleY(.8);
+	width: 10px;
+	overflow: hidden;
+	white-space: nowrap;
+	//@include transition_default();
+}
 .neuzin-post-meta {
 	color: $title_color;
 	font-size: calc($base_fs - 1px);

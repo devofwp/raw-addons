@@ -1,3 +1,4 @@
+@use '../abstract' as *;
 button {
 	@include transition_default();
 	cursor: pointer;

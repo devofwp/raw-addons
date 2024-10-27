@@ -1,9 +1,10 @@
+@use '../abstract' as *;
 .row {
 	display: flex;
 	flex-direction: row;
 	box-sizing: border-box;
-	margin-right: - calc($gutter / 2);
-	margin-left: - calc($gutter / 2);
+	margin-right: calc(-1 * $gutter / 2);
+	margin-left: calc(-1 * $gutter / 2);
 	flex: 0 1 auto;
 	flex-wrap: wrap;
 	@include clearfix;
@@ -49,7 +50,7 @@
 
 @for $i from 1 through $columns {
 	.col-xs-#{$i} {
-		width: percentage(calc(calc($i / $columns)));
+		width: percentage(calc($i / $columns));
 	}
 }
 
@@ -57,7 +58,7 @@ $breakpoint-counter: 0;
 
 @for $i from 1 through $columns {
 	.col-#{$i} {
-		max-width: percentage(calc(calc($i / $columns)));
+		max-width: percentage(calc($i / $columns));
 		flex: 0 0 percentage(calc($i / $columns));
 	}
 }

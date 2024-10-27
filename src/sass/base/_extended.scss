@@ -1,13 +1,5 @@
-.metaStyleDash {
-	content: "-----";
-	margin-right: 7px;
-	letter-spacing: -4px;
-	transform: scaleY(.8);
-	width: 10px;
-	overflow: hidden;
-	white-space: nowrap;
-	//@include transition_default();
-}
+@use '../abstract' as *;
+
 
 .primaryColor {
 	color: $primary_color;

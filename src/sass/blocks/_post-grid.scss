@@ -1,3 +1,7 @@
+@use '../abstract' as *;
+@forward "_blog-list";
+@forward "_blog-hover";
+
 /* Post Block
 ===================================*/
 .dowp-post-card {
@@ -67,7 +71,7 @@
     display: inline-flex;
     justify-content: center;
     gap: 10px;
-    padding: 9px 13px;
+    padding: 11px 15px;
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
@@ -155,6 +159,3 @@
         }
     }
 }
-
-@import "_blog-list";
-@import "_blog-hover";

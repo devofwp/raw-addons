@@ -1,4 +1,4 @@
-@import "lib/jquery.timepicker";
-@import "lib/jquery-ui";
-@import "lib/select2";
-@import "admin/meta";
+@forward "lib/jquery.timepicker";
+@forward "lib/jquery-ui";
+@forward "lib/select2";
+@forward "admin/meta";

@@ -1,8 +1,6 @@
-@import 'variables';
-@import 'normalize';
-@import 'mixins';
-@import 'animations';
-@import 'containers';
-@import 'grid';
-@import 'spacing';
-@import 'extended';
+@forward 'normalize';
+@forward 'animations';
+@forward 'containers';
+@forward 'grid';
+@forward 'spacing';
+@forward 'extended';

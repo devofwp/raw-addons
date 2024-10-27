@@ -3,8 +3,8 @@
 *  1. is-overlay-layout
 *  2. flex-list-layout
  */
-
-@import "_post-border";
+@use '../abstract' as *;
+@forward "_post-border";
 
 $flex_border: var(--flex-item-border, #d3dfe9);
 $flex_bg: var(--flex-item-bg, #ebf6ff);
