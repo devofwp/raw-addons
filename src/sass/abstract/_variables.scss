@@ -3,7 +3,7 @@ $columns: 12;
 $gutter: 32px;
 $spacing: 20;
 $container_width: var(--dowp-container-width);
-
+$dropdown_width: 230px;
 
 //Spacing
 $paddings: ('pt': 'padding-top', 'pr': 'padding-right', 'pb': 'padding-bottom', 'pl': 'padding-left');
@@ -79,3 +79,21 @@ $ease: ease;
 
 //nav drawer width
 $nav_drawer_width: 350px;
+
+
+//Custom Layout
+$sidebar_width: 320px;
+$custom_gutter: 50px;
+
+//Header
+$dropdown_width: 230px;
+$transparent_menu_color: var(--dowp-tr-menu);
+$transparent_menu_hover: var(--dowp-tr-menu-hover);
+/*
+//Typography
+$base_fs: var(--dowp-body-fs, 15px);
+*/
+
+$base_font: var(--dowp-body-font, 'Urbanist'), sans-serif;
+$heading_font: var(--dowp-heading-font, 'Urbanist'), sans-serif;
+$menu_font: var(--dowp-menu-font, 'Urbanist'), sans-serif;

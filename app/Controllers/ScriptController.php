@@ -51,7 +51,11 @@ class ScriptController {
 
 	public static function main_scripts( $swiper = false ) {
 
-		wp_enqueue_script( 'raw-main', RAW_ADDONS_BASE_URL . 'assets/js/frontend/scripts.js', [ 'jquery', 'imagesloaded' ], self::get_version(), true );
+		wp_enqueue_style( 'raw-main', RAW_ADDONS_BASE_URL . 'assets/css/style.css', '', self::get_version() );
+		wp_enqueue_script( 'raw-main', RAW_ADDONS_BASE_URL . 'assets/js/frontend/scripts.js', [
+			'jquery',
+			'imagesloaded'
+		], self::get_version(), true );
 
 		wp_localize_script(
 			'raw-main',
