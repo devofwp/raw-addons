@@ -126,33 +126,34 @@
         ajaxFunc: function (data, articleWrapper, mode = '') {
 
             data.action = 'dowp_ajax_filter';
-            data.nonce = RawObj.neuzinNonce,
+            data.nonce = RawObj.neuzinNonce;
 
-                $.ajax({
-                    url: RawObj.ajaxURL,
-                    type: 'post',
-                    data: data,
-                    beforeSend: function () {
-                        articleWrapper.parent().addClass('has-loader');
-                    },
-                    success: function (data) {
-                        if ('append' === mode) {
-                            articleWrapper.append(data);
-                        } else {
-                            articleWrapper.html(data);
-                        }
-
-                        articleWrapper.parent().removeClass('has-loader');
-                        articleWrapper.find('.dowp-post-card').not('.animate-up').each(function () {
-                            var articleItem = $(this);
-                            articleItem.addClass('animate-up');
-                        });
-                    },
-                    error: function (e) {
-                        console.log(error)
-                        articleWrapper.parent().removeClass('has-loader');
+            console.log(RawObj.ajaxURL)
+            $.ajax({
+                url: RawObj.ajaxURL,
+                type: 'post',
+                data: data,
+                beforeSend: function () {
+                    articleWrapper.parent().addClass('has-loader');
+                },
+                success: function (data) {
+                    if ('append' === mode) {
+                        articleWrapper.append(data);
+                    } else {
+                        articleWrapper.html(data);
                     }
-                });
+
+                    articleWrapper.parent().removeClass('has-loader');
+                    articleWrapper.find('.dowp-post-card').not('.animate-up').each(function () {
+                        var articleItem = $(this);
+                        articleItem.addClass('animate-up');
+                    });
+                },
+                error: function (e) {
+                    console.log(error)
+                    articleWrapper.parent().removeClass('has-loader');
+                }
+            });
         },
 
         documentReady: function () {
@@ -477,7 +478,7 @@
         if (elementorFrontend.isEditMode()) {
             //For all widgets
             elementorFrontend.hooks.addAction('frontend/element_ready/widget', () => {
-                    RawAddons._init();
+                RawAddons._init();
             });
 
 

@@ -50,6 +50,7 @@ final class Init {
 	 * @return void
 	 */
 	public function after_theme_loaded() {
+		Hooks\AjaxHooks::instance();
 		Hooks\FilterHooks::instance();
 		Hooks\ActionHooks::instance();
 		Api\RestApi::instance();

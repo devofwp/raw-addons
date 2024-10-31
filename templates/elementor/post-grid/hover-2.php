@@ -21,10 +21,8 @@
  */
 
 use RawAddons\Modules\PostMeta;
-use RawAddons\Modules\Svg;
 use RawAddons\Modules\Thumbnail;
 use RawAddons\Helper\Fns;
-use Elementor\Icons_Manager;
 ?>
 
 <div class="article-inner-wrapper">

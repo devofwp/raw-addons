@@ -15,10 +15,23 @@ class ActionHooks {
 	public function __construct() {
 		add_action( 'raw_addons_daily_scheduled_events', [ __CLASS__, 'daily_scheduled_events' ] );
 		add_filter( 'wp_head', [ __CLASS__, 'set_post_view_count' ], 9999 );
+		add_action( 'raw_addon_before_post_grid', [ __CLASS__, 'raw_addon_before_post_grid' ] );
+		add_action( 'raw_addon_after_post_grid', [ __CLASS__, 'raw_addon_after_post_grid' ] );
 	}
 
+	public static function raw_addon_before_post_grid( $data ) {
+		$layout = $data['layout'] ?? '';
+		if ( str_contains( $layout, 'hover' ) ) {
+			add_filter( 'raw_addon_can_show_post_thumbnail', '__return_true' );
+		}
+	}
 
-
+	public static function raw_addon_after_post_grid( $data ) {
+		$layout = $data['layout'] ?? '';
+		if ( str_contains( $layout, 'hover' ) ) {
+			remove_filter( 'raw_addon_can_show_post_thumbnail', '__return_false' );
+		}
+	}
 
 	public static function daily_scheduled_events() {
 		try {

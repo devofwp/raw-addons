@@ -83,6 +83,7 @@ class PostSlider extends ElementorBase {
 
 		$args  = Fns::query_args( $data );
 		$query = new \WP_Query( $args );
+		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
 		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid">
 			<?php if ( $query->have_posts() ) : ?>
@@ -114,8 +115,8 @@ class PostSlider extends ElementorBase {
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
 		</div>
-
 		<?php
+		do_action( 'raw_addon_after_post_grid', $sendData );
 	}
 
 }

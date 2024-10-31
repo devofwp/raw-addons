@@ -81,17 +81,18 @@ class PostGrid extends ElementorBase {
 			Fns::layout_prefix( $layout ),
 			Fns::grid_column( $data )
 		] );
-		$sendData = Fns::post_layout_data( $data, $post_classes );
+		$sendData      = Fns::post_layout_data( $data, $post_classes );
 
 		$ajax_filter = AjaxFilter::instance( $data );
 
-		$args = Fns::query_args( $data );
-		$query         = new \WP_Query( $args );
+		$args  = Fns::query_args( $data );
+		$query = new \WP_Query( $args );
+		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
-		<div class="dowp-el-post-wrapper dowp-post-ajax-filter blog-grid"
-		     data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
-		     data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
-		>
+        <div class="dowp-el-post-wrapper dowp-post-ajax-filter blog-grid"
+             data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
+             data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
+        >
 
 			<?php
 			//Ajax Filter Markup
@@ -99,31 +100,32 @@ class PostGrid extends ElementorBase {
 			?>
 
 			<?php if ( $query->have_posts() ) : ?>
-				<div class="dowp-article-main has-dowp-loader">
+                <div class="dowp-article-main has-dowp-loader">
 					<?php Fns::loader_spin() ?>
-					<div class="row dowp-article-wrap">
+                    <div class="row dowp-article-wrap">
 						<?php
 						$count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
 							$sendData['count']                = $count;
 							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count ); ?>
-							<article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
+                            <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
 								<?php Fns::get_template( "elementor/post-grid/{$sendData['layout']}", $sendData ); ?>
-							</article>
+                            </article>
 							<?php
 							$count ++;
 						endwhile; ?>
-					</div>
-				</div>
+                    </div>
+                </div>
 			<?php else: ?>
-				<p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
+                <p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
 
 			<?php $ajax_filter->load_more_group(); ?>
 
-		</div>
+        </div>
 		<?php
+		do_action( 'raw_addon_after_post_grid', $sendData );
 	}
 
 }

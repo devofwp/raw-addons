@@ -76,3 +76,4 @@ use Elementor\Icons_Manager;
 		?>
 	</div>
 </div>
+<?php

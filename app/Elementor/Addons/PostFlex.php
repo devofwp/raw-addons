@@ -89,6 +89,7 @@ class PostFlex extends ElementorBase {
 
 		$sendData    = Fns::post_layout_data( $data, $post_classes );
 		$ajax_filter = AjaxFilter::instance( $data );
+		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
 		<div class="dowp-el-post-wrapper dowp-flex-wrapper-main dowp-post-ajax-filter blog-grid"
 		     data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
@@ -122,9 +123,9 @@ class PostFlex extends ElementorBase {
 			<?php wp_reset_postdata(); ?>
 
 			<?php $ajax_filter->load_more_group(); ?>
-
 		</div>
 		<?php
+		do_action( 'raw_addon_after_post_grid', $sendData );
 	}
 
 

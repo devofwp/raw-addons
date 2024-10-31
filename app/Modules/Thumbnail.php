@@ -256,7 +256,7 @@ class Thumbnail {
 	 */
 	public static function can_show_post_thumbnail() {
 		return apply_filters(
-			'neuzin_can_show_post_thumbnail',
+			'raw_addon_can_show_post_thumbnail',
 			! post_password_required() && ! is_attachment() && has_post_thumbnail()
 		);
 	}

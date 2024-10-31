@@ -1909,15 +1909,15 @@ trait PostTraits {
 			],
 			'hover-1' => [
 				'title' => esc_html__( 'Layout 4', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/hover-1.svg' ) ),
 			],
 			'hover-2' => [
 				'title' => esc_html__( 'Layout 5', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/hover-2.svg' ) ),
 			],
 			'hover-3' => [
 				'title' => esc_html__( 'Layout 6', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
+				'url'   => esc_url( Fns::get_assets_url( 'images/layout/hover-3.svg' ) ),
 			],
 			'list-1'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),

@@ -61,8 +61,12 @@ class ScriptController {
 			'raw-main',
 			'RawObj',
 			[
-				'isRtl'  => is_rtl(),
-				'swiper' => $swiper
+				'isRtl'   => is_rtl(),
+				'swiper'  => $swiper,
+				'ajaxURL' => admin_url( 'admin-ajax.php' ),
+				'hasPro'  => rawAddons()->has_pro(),
+				'nonceId' => rawAddons()->nonceId,
+				'nonce'   => wp_create_nonce( rawAddons()->nonceText ),
 			]
 		);
 	}
