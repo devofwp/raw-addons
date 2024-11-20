@@ -9,11 +9,11 @@
  * @var $social_icon                array
  */
 
-
+use RawAddons\Helper\Fns;
 ?>
 <div class="dowp-social-icon">
 	<?php if ( $label ): ?>
-		<label><?php raw_addons_html( $label, 'allow_title' ); ?></label>
+		<label><?php Fns::raw_kses( $label, 'allow_title' ); ?></label>
 	<?php endif; ?>
 	<div class="dowp-social-item">
 		<?php foreach ( $social_icon as $social_icons ):

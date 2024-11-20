@@ -29,6 +29,7 @@
  */
 
 use Elementor\Icons_Manager;
+use RawAddons\Helper\Fns;
 
 $args = array(
 	'post_type'      	=> 'dowp-project',
@@ -139,7 +140,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 									<?php if ( $i > 1 ){ echo esc_html( ', ' ); } ?><a href="<?php echo esc_url( $link ); ?>">
 									<?php echo esc_html( $term_list->name ); ?></a><?php $i++; } } ?></span>
 					<?php } if ( $content_display == 'yes' ) { ?>
-						<div class="project-excerpt"><?php raw_addons_html( $content , false ); ?></div>
+						<div class="project-excerpt"><?php Fns::raw_kses( $content , false ); ?></div>
 					<?php } ?>
 				</div>
 			</div>

@@ -10,7 +10,7 @@
  * @var $popular_text                     string
  * @var $word_repeat                      string
  */
-
+use RawAddons\Helper\Fns;
 $terms             = get_terms( array( 'taxonomy' => 'category' ) );
 $category_dropdown = array( 0 => __( 'All Category', 'raw-addons' ) );
 foreach ( $terms as $category ) {
@@ -25,7 +25,7 @@ foreach ( $terms as $category ) {
 			<div class="search-box-text-field">
 				<div class="input-area d-flex align-items-center">
 					<div class="input-group-addon dowp-input-wrap flex-grow-1">
-						<input type="text" class="search-box-input" name="s" id="searchInput" placeholder="<?php raw_addons_html( $placeholder, 'allow_title' ); ?>" autocomplete="off">
+						<input type="text" class="search-box-input" name="s" id="searchInput" placeholder="<?php Fns::raw_kses( $placeholder, 'allow_title' ); ?>" autocomplete="off">
 						<span id="cleanText">x</span>
 					</div>
 				</div>

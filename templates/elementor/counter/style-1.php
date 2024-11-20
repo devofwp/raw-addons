@@ -13,7 +13,7 @@
  * @var $shape_display
  * @var $counter_shape
  */
-
+use RawAddons\Helper\Fns;
 ?>
 
 <div class="dowp-counter-wrapper <?php echo esc_attr( $layout ) ?>">
@@ -22,7 +22,7 @@
 			<span class="counter" data-num="<?php echo esc_html( $number ); ?>" data-dowpspeed="<?php echo esc_attr( $speed ); ?>" data-dowpsteps="<?php echo esc_attr( $steps ); ?>"><?php echo esc_html( $number ); ?></span>
 			<?php if ( $unit ) { ?><span class="counter-unit"><?php echo esc_html( $unit ); ?></span><?php } ?>
 		</div>
-		<p class="counter-label"><?php raw_addons_html( $title, 'allow_title' ); ?></p>
+		<p class="counter-label"><?php Fns::raw_kses( $title, 'allow_title' ); ?></p>
 		<?php if ( $layout == 'layout-1' && $shape_display == 'yes' ) { ?>
 			<span class="counter-blr-shape <?php echo esc_attr( $counter_shape ); ?>"></span>
 		<?php } ?>

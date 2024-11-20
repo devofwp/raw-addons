@@ -31,7 +31,7 @@ use RawAddons\Helper\Fns;
             <a class="download-link" download <?php Fns::link_attr( $item['link'] ) ?>>
                 <span class="text">
 	                <?php \Elementor\Icons_Manager::render_icon( $item['list_icon'] ) ; ?>
-	                <?php raw_addons_html( $item['title'], 'allow_title' );?>
+	                <?php Fns::raw_kses( $item['title'], 'allow_title' );?>
                 </span>
                 <span class="icon"><i class="icon-dowp-download"></i></span>
             </a>

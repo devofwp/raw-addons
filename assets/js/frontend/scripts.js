@@ -246,8 +246,8 @@
         multiSlideAdaptiveHeight: function (slider) {
 
             // set our vars
-            let activeSlides = [];
-            let tallestSlide = 0;
+            var activeSlides = [];
+            var tallestSlide = 0;
 
             // very short delay in order for us get the correct active slides
             setTimeout(function () {
@@ -380,7 +380,7 @@
 
         /* Counter */
         counterUp: function () {
-            const counterContainer = $('.counter');
+            var counterContainer = $('.counter');
             if (counterContainer.length) {
                 counterContainer.counterUp({
                     delay: counterContainer.data('dowpsteps'),
@@ -392,8 +392,8 @@
         /* Pricing Switch */
         pricingTab: function () {
             $(".pricing-switch-container").on("click", function () {
-                let $this = $(this);
-                let $wrapper = $this.closest('.dowp-pricing-tab');
+                var $this = $(this);
+                var $wrapper = $this.closest('.dowp-pricing-tab');
                 $wrapper.find(".pricing-switch")
                     .parents(".price-switch-box")
                     .toggleClass("price-switch-box--active");
@@ -404,9 +404,9 @@
 
         //mouse-parallax
         parallaxMouse: function () {
-            const parallaxWrapper = $(".dowp-image-parallax");
+            var parallaxWrapper = $(".dowp-image-parallax");
             if (parallaxWrapper.length) {
-                const parallaxInstances = [];
+                var parallaxInstances = [];
                 $('.dowp-mouse-parallax').each(function (index) {
                     var $this = $(this);
                     $this.attr('id', "dowp-parallax-instance-" + index);
@@ -426,14 +426,14 @@
 
         // with skill bar
         ProgressBar: function () {
-            let counter = true;
+            var counter = true;
             $(".counter-appear").appear();
             $(".counter-appear").on("appear", function () {
                 if (counter) {
                     // with skill bar
                     $(".skill-per").each(function () {
-                        let $this = $(this);
-                        let per = $this.attr("data-per");
+                        var $this = $(this);
+                        var per = $this.attr("data-per");
                         $this.css("width", per + "%");
                         $({animatedValue: 0}).animate(
                             {animatedValue: per},

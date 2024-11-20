@@ -138,15 +138,78 @@ class Fns {
 	}
 
 	/**
-	 * Check WooCommerce is installed or not
-	 * @return false|string
+     * Print HTML with wp_kses
+     *
+	 * @param $html
+	 * @param $context
+	 * @param $echo
+	 *
+	 * @return string|void
 	 */
-	public static function is_woocommerce() {
-		if ( class_exists( 'WooCommerce' ) ) {
-			return "woo";
+ 	public static function raw_kses( $html, $context = '', $echo = true ) {
+		// Define reusable tag configurations
+		$base_tags = [
+			'a'      => [ 'href' => [], 'class' => [], 'rel' => [], 'title' => [], 'target' => [] ],
+			'b'      => [],
+			'img'    => [ 'src' => [], 'alt' => [], 'class' => [], 'width' => [], 'height' => [], 'srcset' => [] ],
+			'p'      => [ 'class' => [] ],
+			'span'   => [ 'class' => [], 'style' => [], 'title' => [] ],
+			'strong' => [],
+			'br'     => [],
+		];
+
+		// Context-specific tag adjustments
+		$tags_by_context = [
+			'plain'       => [ 'a' => [ 'href' => [] ], 'b' => [], 'span' => [ 'class' => [] ], 'p' => [ 'class' => [] ] ],
+			'social'      => [ 'a' => [ 'href' => [] ], 'b' => [] ],
+			'allow_link'  => array_merge( $base_tags, [ 'img' => $base_tags['img'] ] ),
+			'allow_title' => array_merge( $base_tags, [ 'strong' => [], 'br' => [] ] ),
+			'default'     => array_merge( $base_tags, [
+				'abbr'       => [ 'title' => [] ],
+				'blockquote' => [ 'cite' => [] ],
+				'code'       => [],
+				'del'        => [ 'datetime' => [], 'title' => [] ],
+				'div'        => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h1'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h2'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h3'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h4'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h5'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h6'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'i'          => [ 'class' => [] ],
+				'li'         => [ 'class' => [] ],
+				'ol'         => [ 'class' => [] ],
+				'ul'         => [ 'class' => [] ],
+				'iframe'     => [
+					'class'                 => [],
+					'id'                    => [],
+					'name'                  => [],
+					'src'                   => [],
+					'title'                 => [],
+					'frameBorder'           => [],
+					'width'                 => [],
+					'height'                => [],
+					'scrolling'             => [],
+					'allow'                 => [],
+					'allowvr'               => [],
+					'allowFullScreen'       => [],
+					'webkitallowfullscreen' => [],
+					'mozallowfullscreen'    => [],
+					'loading'               => []
+				],
+			] ),
+		];
+
+		// Determine tags for the given context
+		$tags = $tags_by_context[ $context ] ?? $tags_by_context['default'];
+
+		// If echo is false, return the sanitized HTML
+		if ( ! $echo ) {
+			return wp_kses( $html, $tags );
 		}
 
-		return false;
+		// Echo the sanitized HTML
+		echo wp_kses( $html, $tags );
 	}
 
 	/**

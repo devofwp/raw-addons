@@ -29,7 +29,7 @@ use Elementor\Icons_Manager;
 		<?php
 		if ( $title ) :
 			Fns::heading( $title_tag, 'start', 'info-title' );
-			raw_addons_html( $title, 'allow_title' );
+			Fns::raw_kses( $title, 'allow_title' );
 			Fns::heading( $title_tag, 'end' );
 		endif;
 		?>
