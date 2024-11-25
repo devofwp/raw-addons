@@ -39,7 +39,7 @@ final class Init {
 	 */
 	public function __construct() {
 		add_action( 'setup_theme', [ $this, 'after_theme_loaded' ] );
-		add_action( 'plugins_loaded', [ $this, 'load_textdomain' ], 20 );
+		add_action( 'init', [ $this, 'load_textdomain' ], 20 );
 
 		register_activation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'activate' ] );
 		register_deactivation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );

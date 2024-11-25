@@ -31,9 +31,9 @@ class ScriptController {
 	 */
 	public function enqueue_scripts() {
 
-		$elementor_page = (bool) get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
+		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 
-		$asset_loading = get_options( 'raw_addons_assets_loading' );
+		$asset_loading = get_option( 'raw_addons_assets_loading' );
 		$min_suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
 		$scripts = [];
@@ -55,7 +55,7 @@ class ScriptController {
 		];
 
 		$scripts[] = [
-			'handle'  => 'raw-addons-main',
+			'handle'  => 'raw-addons-main-2',
 			'src'     => RAW_ADDONS_BASE_URL . 'assets/js/frontend/frontend.min.js',
 			'deps'    => [ 'jquery', 'imagesloaded' ],
 			'footer'  => true,
@@ -66,6 +66,7 @@ class ScriptController {
 //		wp_enqueue_script( 'raw-swiper', RAW_ADDONS_BASE_URL . 'assets/lib/swiper/swiper.min.js', [ 'jquery', 'imagesloaded' ], self::get_version(), true );
 
 		//wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
+
 
 		foreach ( $scripts as $script ) {
 			wp_register_script( $script['handle'], $script['src'], $script['deps'], isset( $script['version'] ) ? $script['version'] : self::get_version(), $script['footer'] );

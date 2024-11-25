@@ -91,7 +91,7 @@ class SectionTitle extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Background Title', 'dowp-core' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Properties',
+				'default' => 'Lorem Ipsum',
 			]
 		);
 
@@ -174,18 +174,24 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'top_title_icon',
 			[
-				'label'   => __( 'Choose Icons', 'dowp-core' ),
-				'type'    => \Elementor\Controls_Manager::ICON,
-				'include' => [
-					'fa fa-check',
-					'fa fa-check-square',
-					'fa fa-square',
-					'fa fa-circle',
-					'fa fa-angle-right',
-					'fa fa-caret-right',
-					'fa fa-arrow-right',
+				'label' => esc_html__( 'Choose Icon', 'textdomain' ),
+				'type' => \Elementor\Controls_Manager::ICONS,
+				'default' => [
+					'value' => 'fas fa-circle',
+					'library' => 'fa-solid',
 				],
-				'default' => 'fa fa-circle',
+				'recommended' => [
+					'fa-solid' => [
+						'circle',
+						'dot-circle',
+						'square-full',
+					],
+					'fa-regular' => [
+						'circle',
+						'dot-circle',
+						'square-full',
+					],
+				],
 			]
 		);
 
@@ -405,88 +411,6 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'description_list_settings',
-			[
-				'label'     => __( 'List Settings (if you use list item in description)', 'dowp-core' ),
-				'type'      => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_control(
-			'description_li_icon',
-			[
-				'label'     => __( 'List Icon', 'dowp-core' ),
-				'type'      => \Elementor\Controls_Manager::SELECT,
-				'default'   => '\f00c',
-				'options'   => [
-					''      => __( 'No Icon', 'dowp-core' ),
-					'\f00c' => __( 'Check', 'dowp-core' ),
-					'\f14a' => __( 'Check-square', 'dowp-core' ),
-					'\f105' => __( 'Angle-right', 'dowp-core' ),
-					'\f0da' => __( 'Caret-right', 'dowp-core' ),
-					'\f061' => __( 'Arrow-right', 'dowp-core' ),
-					'\f30b' => __( 'Long-arrow-alt-right', 'dowp-core' ),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .description ul li::before' => 'content: "{{VALUE}}"',
-				],
-			]
-		);
-
-		$this->add_control(
-			'description_li_icon_position',
-			[
-				'label'      => __( 'Icon Position', 'dowp-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 100,
-						'max'  => 100,
-						'step' => 0,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .section-title-wrapper .description ul li::before' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
-				],
-				'condition'  => [
-					'description_li_icon!' => '',
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'description_list_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'List Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .description ul li' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'description_list_icon_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'List Icon Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .description ul li::before' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'description_li_icon!' => '',
-				],
-			]
-		);
-
 		$this->end_controls_section();
 
 		// Background Title Settings
@@ -496,23 +420,6 @@ class SectionTitle extends ElementorBase {
 			[
 				'label' => esc_html__( 'Background Title Settings', 'dowp-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'bg_title_position',
-			[
-				'label'     => __( 'Position', 'dowp-core' ),
-				'type'      => \Elementor\Controls_Manager::SELECT,
-				'default'   => '',
-				'options'   => [
-					''         => __( 'Absolute Position', 'dowp-core' ),
-					'static'   => __( 'Position Static', 'dowp-core' ),
-					'relative' => __( 'Position Relative', 'dowp-core' ),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .bg-title-wrap' => 'position: {{VALUE}};',
-				],
 			]
 		);
 
@@ -546,14 +453,10 @@ class SectionTitle extends ElementorBase {
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
-						'min'  => 1,
+						'min'  => 0.1,
 						'max'  => 5,
 						'step' => 1,
 					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 1,
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .section-title-wrapper .background-title' => ' -webkit-text-stroke-width:{{SIZE}}{{UNIT}};',
@@ -588,10 +491,6 @@ class SectionTitle extends ElementorBase {
 						'step' => 0.1,
 					],
 				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 1,
-				],
 				'selectors'  => [
 					'{{WRAPPER}} .section-title-wrapper .background-title' => 'opacity:{{SIZE}};',
 				],
@@ -613,7 +512,7 @@ class SectionTitle extends ElementorBase {
 				],
 				'allowed_dimensions' => [ 'top', 'left' ],
 				'selectors'          => [
-					'{{WRAPPER}} .section-title-wrapper .bg-title-wrap' => 'top: {{TOP}}{{UNIT}}; right: {{RIGHT}}{{UNIT}}; bottom: {{BOTTOM}}{{UNIT}}; left: {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .section-title-wrapper .background-title' => 'top: {{TOP}}{{UNIT}}; right: {{RIGHT}}{{UNIT}};',
 				],
 			]
 		);
