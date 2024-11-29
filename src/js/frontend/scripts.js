@@ -33,6 +33,38 @@
             RawAddons.masonary();
             RawAddons.Isotope();
             RawAddons.documentReady();
+            RawAddons.button();
+
+        },
+
+        button: function () {
+            const $rippleBtn = $("#ripple");
+            let $ripples = $("<span></span>");
+            let clearTimeoutId;
+
+// If you want this effect on a click event instead of mouseover, replace "mouseover" with "click"
+            $rippleBtn.on("mouseover", function (e) {
+                let x = e.clientX - $(this).offset().left;
+                let y = e.clientY - $(this).offset().top;
+
+                $ripples.css({
+                    position: "absolute",
+                    left: x + "px",
+                    top: y + "px",
+                });
+
+                $(this).append($ripples);
+
+                clearTimeoutId = setTimeout(() => {
+                    $ripples.remove();
+                }, 1000);
+            });
+
+            $rippleBtn.on("mouseout", function () {
+                clearTimeout(clearTimeoutId);
+                $ripples.remove();
+            });
+
         },
 
         newsTicker: function () {
