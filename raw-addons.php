@@ -1,12 +1,20 @@
 <?php
-/*
-Plugin Name: Raw Addons for Elementor
-Plugin URI: https://www.devofwp.com
-Description: RawAddons is plugin for make a webpage easily
-Version: 1.0.0
-Author: DevofWP
-Author URI: https://www.devofwp.com
-*/
+
+/**
+ * Plugin Name: Raw Addons
+ * Plugin URI: https://github.com/devofwp/raw-addons
+ * Description: RawAddons is a plugin for make a webpage easily
+ * Author: DevOfWP
+ * Version: 1.0.0
+ * Text Domain: raw-addons
+ * Domain Path: /languages
+ * Author URI: https://devofwp.com/
+ * License: GPLv3
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * @package RAW_ADDONS
+ */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

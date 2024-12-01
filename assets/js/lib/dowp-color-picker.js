@@ -1,1 +1,11 @@
-!function(o,c){"use strict";c(document).ready((function(){c(".dowp-color").length&&c(".dowp-color").wpColorPicker()}))}(0,jQuery);
+(function (global, $) {
+    'use strict';
+
+    $(document).ready(function () {
+        if ($('.dowp-color').length) {
+            $('.dowp-color').wpColorPicker();
+        }
+    });
+
+
+})(this, jQuery);

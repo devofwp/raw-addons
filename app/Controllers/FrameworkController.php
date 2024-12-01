@@ -7,7 +7,7 @@
 
 namespace RawAddons\Controllers;
 
-use RawAddons\Framework\Postmeta\Postmeta;
+use RawAddons\Framework\Postmeta\PostMeta;
 use RawAddons\Framework\Taxmeta\TaxMeta;
 use RawAddons\Traits\SingletonTraits;
 

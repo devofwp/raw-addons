@@ -85,6 +85,7 @@ if (process.env.npm_config_package) {
         let includes = [
             "app",
             "assets",
+            "assets",
             "templates",
             "vendor",
             "app",
@@ -119,16 +120,17 @@ if (process.env.npm_config_zip) {
     async function getVersion() {
         let data;
         try {
-            data = await fs.readFile(package_path + `/style.css`, "utf-8");
+            data = await fs.readFile(package_path + `/${package_slug}.php`, 'utf-8');
         } catch (err) {
             console.error(err);
         }
         const lines = data.split(/\r?\n/);
-        let version = "";
+        let version = '';
         for (let i = 0; i < lines.length; i++) {
-            if (lines[i].includes("* Version:") || lines[i].includes("Version:")) {
+            if (lines[i].includes('* Version:') || lines[i].includes('*Version:')) {
                 version = lines[i]
-                    .replace("Version:", "")
+                    .replace('* Version:', '')
+                    .replace('*Version:', '')
                     .trim();
                 break;
             }
@@ -140,18 +142,18 @@ if (process.env.npm_config_zip) {
     version_get.then(function (version) {
         const destinationPath = `${temDirectory}/${package_slug}.${version}.zip`;
         const output = fs.createWriteStream(destinationPath);
-        const archive = archiver("zip", {zlib: {level: 9}});
-        output.on("close", function () {
-            console.log(archive.pointer() + " total bytes");
+        const archive = archiver('zip', {zlib: {level: 9}});
+        output.on('close', function () {
+            console.log(archive.pointer() + ' total bytes');
             console.log(
-                "Archive has been finalized and the output file descriptor has closed."
+                'Archive has been finalized and the output file descriptor has closed.'
             );
             fs.removeSync(`${temDirectory}/${package_slug}`);
         });
-        output.on("end", function () {
-            console.log("Data has been drained");
+        output.on('end', function () {
+            console.log('Data has been drained');
         });
-        archive.on("error", function (err) {
+        archive.on('error', function (err) {
             throw err;
         });
 
