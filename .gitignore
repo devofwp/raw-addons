@@ -69,8 +69,9 @@ yarn.lock
 ##########
 /README.html
 /build/
-/assets/dist/css/*.css
-/assets/dist/js/*.**
+/assets/css/
+/assets/js/
+/assets/dist
 mix-manifest.json
 
 # PhpStrom Project Files #

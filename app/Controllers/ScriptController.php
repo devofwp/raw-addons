@@ -31,7 +31,7 @@ class ScriptController {
 	 */
 	public function enqueue_scripts() {
 
-		$elementor_page = (bool) get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
+		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 
 		$asset_loading = 'no';// get_options( 'raw_addons_assets_loading' );
 		$min_suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';

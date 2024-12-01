@@ -16,22 +16,20 @@ Section Title
 	z-index: 2;
 }
 
-.section-title-wrapper .bg-title-wrap {
+.section-title-wrapper .background-title {
 	position: absolute;
-	top: -7px;
+	top: -30px;
 	left: 0;
 	width: 100%;
-	display: none;
-}
-
-.section-title-wrapper .background-title {
+	opacity: 0.1;
 	display: inline-block;
-	font-family: "quentinregular", sans-serif;
+	font-family: cursive, sans-serif;
 	font-size: 100px;
 	line-height: 130px;
 	color: var(--dwp-primary-light2);
 	pointer-events: none;
 	word-break: break-all;
+	font-weight: bold;
 }
 
 @media (max-width: 767px) {
@@ -61,6 +59,7 @@ Section Title
 	color: var(--dwp-primary-color);
 	font-weight: 500;
 	letter-spacing: 1.1px;
+	gap:5px;
 }
 
 .section-title-wrapper .top-sub-title i {
