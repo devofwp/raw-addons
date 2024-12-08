@@ -21,8 +21,8 @@ class CategoryHooks {
 
     use SingletonTraits;
 
-    private $category_meta_key = 'dowp_category_color';
-    private $category_thumb_meta_key = 'dowp_category_thumb';
+    private $category_meta_key = 'rawadd_category_color';
+    private $category_thumb_meta_key = 'rawadd_category_thumb';
 
 	/**
 	 * Class constructor
@@ -50,7 +50,7 @@ class CategoryHooks {
 		?>
 		<div class="form-field term-colorpicker-wrap">
 			<label for="term-colorpicker"><?php esc_html_e( 'Category Color - The Post Grid', 'raw-addons' ); ?></label>
-			<input name="<?php echo esc_attr( $this->category_meta_key ); ?>" value="" class="dowp-color"
+			<input name="<?php echo esc_attr( $this->category_meta_key ); ?>" value="" class="rawadd-color"
 				   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
 			<p><?php esc_html_e( 'Category color [RawAddons]', 'raw-addons' ); ?></p>
 		</div>
@@ -81,7 +81,7 @@ class CategoryHooks {
 			</th>
 			<td>
 				<input name="<?php echo esc_attr( $this->category_meta_key ); ?>"
-					   value="<?php echo esc_attr( $color ); ?>" class="dowp-color"
+					   value="<?php echo esc_attr( $color ); ?>" class="rawadd-color"
 					   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
 				<p class="description"><?php esc_html_e( 'Please add category color for The Post Grid plugins\'s Layout', 'raw-addons' ); ?></p>
 			</td>
@@ -236,8 +236,8 @@ class CategoryHooks {
 			});
 
             jQuery(document).ready(function () {
-                if (jQuery('.dowp-color').length) {
-                    jQuery('.dowp-color').wpColorPicker();
+                if (jQuery('.rawadd-color').length) {
+                    jQuery('.rawadd-color').wpColorPicker();
                 }
             });
 		</script>

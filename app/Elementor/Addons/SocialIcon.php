@@ -27,8 +27,8 @@ class SocialIcon extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Social Icon', 'raw-addons' );
-		$this->dowp_base = 'dowp-social-icon';
+		$this->rawadd_name = esc_html__( 'Social Icon', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-social-icon';
 		parent::__construct( $data, $args );
 	}
 
@@ -39,7 +39,7 @@ class SocialIcon extends ElementorBase {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section(
-			'dowp_social_setting',
+			'rawadd_social_setting',
 			[
 				'label' => esc_html__( 'Social Icon Setting', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -198,7 +198,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon' => 'flex-direction: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-social-icon' => 'flex-direction: {{VALUE}};',
 				],
 			]
 		);
@@ -223,7 +223,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-social-icon' => 'align-items: {{VALUE}};',
 				],
 			]
 		);
@@ -233,7 +233,7 @@ class SocialIcon extends ElementorBase {
 			[
 				'name'     => 'label_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-social-icon label',
+				'selector' => '{{WRAPPER}} .rawadd-social-icon label',
 			]
 		);
 
@@ -243,7 +243,7 @@ class SocialIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon label'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-social-icon label'   => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -261,7 +261,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-social-icon' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -283,7 +283,7 @@ class SocialIcon extends ElementorBase {
 			[
 				'name'     => 'social_typo',
 				'label'    => esc_html__( 'Social Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-social-icon .dowp-social-item a',
+				'selector' => '{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a',
 			]
 		);
 
@@ -300,7 +300,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -322,7 +322,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -344,7 +344,7 @@ class SocialIcon extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -356,7 +356,7 @@ class SocialIcon extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -379,7 +379,7 @@ class SocialIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -390,7 +390,7 @@ class SocialIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -400,7 +400,7 @@ class SocialIcon extends ElementorBase {
 			[
 				'name'     => 'social_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-social-icon .dowp-social-item a',
+				'selector' => '{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a',
 			]
 		);
 
@@ -419,7 +419,7 @@ class SocialIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -430,7 +430,7 @@ class SocialIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-social-icon .dowp-social-item a:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -440,7 +440,7 @@ class SocialIcon extends ElementorBase {
 			[
 				'name'     => 'social_hover_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-social-icon .dowp-social-item a:hover',
+				'selector' => '{{WRAPPER}} .rawadd-social-icon .rawadd-social-item a:hover',
 			]
 		);
 

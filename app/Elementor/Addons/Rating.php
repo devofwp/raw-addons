@@ -30,8 +30,8 @@ class Rating extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Rating', 'raw-addons' );
-		$this->dowp_base = 'dowp-rating';
+		$this->rawadd_name = esc_html__( 'Rating', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-rating';
 		parent::__construct( $data, $args );
 	}
 
@@ -104,7 +104,7 @@ class Rating extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-rating-layout' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -135,7 +135,7 @@ class Rating extends ElementorBase {
 			[
 				'name'     => 'number_typo',
 				'label'    => esc_html__( 'Number Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-rating-layout .rating-number',
+				'selector' => '{{WRAPPER}} .rawadd-rating-layout .rating-number',
 			]
 		);
 
@@ -145,7 +145,7 @@ class Rating extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Number Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout .rating-number' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-rating-layout .rating-number' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -164,7 +164,7 @@ class Rating extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-rating-layout .rating-number' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-rating-layout .rating-number' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -184,7 +184,7 @@ class Rating extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Rating Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout .item-rating .deactive' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-rating-layout .item-rating .deactive' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -194,7 +194,7 @@ class Rating extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Rating Active Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout .item-rating .active' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-rating-layout .item-rating .active' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -209,7 +209,7 @@ class Rating extends ElementorBase {
 				'step'      => 1,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout .item-rating' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .rawadd-rating-layout .item-rating' => 'font-size: {{VALUE}}px',
 				],
 			]
 		);
@@ -228,7 +228,7 @@ class Rating extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-rating-layout .item-rating' => 'column-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-rating-layout .item-rating' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -247,7 +247,7 @@ class Rating extends ElementorBase {
 			[
 				'name'     => 'label_typo',
 				'label'    => esc_html__( 'Label Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-rating-layout .rating-label',
+				'selector' => '{{WRAPPER}} .rawadd-rating-layout .rating-label',
 			]
 		);
 
@@ -257,7 +257,7 @@ class Rating extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Label Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-rating-layout .rating-label' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-rating-layout .rating-label' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -276,7 +276,7 @@ class Rating extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-rating-layout .rating-wrap' => 'column-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-rating-layout .rating-wrap' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);

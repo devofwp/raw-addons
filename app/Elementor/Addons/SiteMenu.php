@@ -30,8 +30,8 @@ class SiteMenu extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = __( 'Site Menu', 'raw-addons' );
-		$this->dowp_base = 'dowp-site-menu';
+		$this->rawadd_name = __( 'Site Menu', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-site-menu';
 		parent::__construct( $data, $args );
 	}
 

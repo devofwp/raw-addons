@@ -18,7 +18,7 @@
  */
 use Elementor\Icons_Manager;
 ?>
-<div class="dowp-testimonial-slider dowp-horizontal-slider dowp-testimonial-<?php echo esc_attr( $layout ) ?>">
+<div class="rawadd-testimonial-slider rawadd-horizontal-slider rawadd-testimonial-<?php echo esc_attr( $layout ) ?>">
 	<?php if ( $quote_display ) { ?><span class="quote"><?php Icons_Manager::render_icon( $quote_icon ); ?></span><?php } ?>
     <div class="swiper-container swiper horizontal-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
         <div class="swiper-wrapper">
@@ -26,9 +26,9 @@ use Elementor\Icons_Manager;
                 <div class="swiper-slide">
                     <div class="slider-item">
                         <div class="testimonial-content">
-                            <<?php echo esc_attr( $title_tag ) ?> class="dowp-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
+                            <<?php echo esc_attr( $title_tag ) ?> class="rawadd-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
 	                        <?php if ( $item['designation'] && $designation_display ) { ?>
-                                <div class="dowp-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
+                                <div class="rawadd-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
 	                        <?php } ?>
 							<?php if ( $rating_display ) { ?>
                                 <ul class="item-rating">
@@ -38,11 +38,11 @@ use Elementor\Icons_Manager;
 										} else {
 											$full = 'deactive';
 										}
-										echo '<li class="has-rating"><i class="icon-dowp-star '.$full.'"></i></li>';
+										echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
 									} ?>
                                 </ul>
 							<?php } ?>
-                            <div class="dowp-content">
+                            <div class="rawadd-content">
                                 <span><?php echo esc_html( $item['content'] ); ?></span>
                             </div>
                         </div>
@@ -52,7 +52,7 @@ use Elementor\Icons_Manager;
         </div>
     </div>
 
-        <div class="dowp-thumbnail-area">
+        <div class="rawadd-thumbnail-area">
             <div class="swiper swiper-item-wrap horizontal-thumb-slider" data-xld ="<?php echo esc_attr( $swiper_data );?>">
                 <div class="swiper-wrapper">
 				    <?php foreach ( $items as $item ) { ?>
@@ -72,8 +72,8 @@ use Elementor\Icons_Manager;
 
 		<?php if ( $display_arrow == 'yes' ) { ?>
             <div class="swiper-navigation">
-                <div class="swiper-button swiper-button-prev"><i class="icon-dowp-left-arrow"></i></div>
-                <div class="swiper-button swiper-button-next"><i class="icon-dowp-right-arrow"></i></div>
+                <div class="swiper-button swiper-button-prev"><i class="icon-rawadd-left-arrow"></i></div>
+                <div class="swiper-button swiper-button-next"><i class="icon-rawadd-right-arrow"></i></div>
             </div>
 		<?php } ?>
 		<?php if ( $display_pagination == 'yes' ) { ?>

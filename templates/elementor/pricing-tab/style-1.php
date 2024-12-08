@@ -16,7 +16,7 @@ use Elementor\Icons_Manager;
 
 ?>
 
-<div class="dowp-pricing-tab">
+<div class="rawadd-pricing-tab">
     <div class="price-switch-box price-switch-box--active">
         <span class="pack-name"><?php echo esc_html($monthly_text) ?></span>
         <div class="pricing-switch-container">
@@ -36,14 +36,14 @@ use Elementor\Icons_Manager;
             }
             ?>
             <div class="col-xl-4 col-md-6">
-                <div class="dowp-price-tab-box">
+                <div class="rawadd-price-tab-box">
 	                <?php if($feature_list['is_featured'] == 'is-featured') { ?>
                         <div class="is-featured">
                             <span><?php echo esc_html( $feature_list['featured_text'] ); ?></span>
                         </div>
 	                <?php } ?>
                     <div class="price-header">
-                        <<?php echo esc_attr( $title_tag ) ?> class="dowp-title"><?php echo esc_html( $feature_list['title'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
+                        <<?php echo esc_attr( $title_tag ) ?> class="rawadd-title"><?php echo esc_html( $feature_list['title'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
 	                    <?php if( $feature_list['is_subtitle'] == 'is-subtitle' && $feature_list['subtitle']) { ?>
                             <div class="sub-title">
 			                    <?php echo esc_html($feature_list['subtitle']); ?>

@@ -18,7 +18,7 @@ use Elementor\Icons_Manager;
 
 ?>
 <?php if ( $query->have_posts() ) : ?>
-    <div class="dowp-breaking-news-ticker dowp-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
+    <div class="rawadd-breaking-news-ticker rawadd-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
 		<?php if ( $breaking_title ) : ?>
             <div class="bn-label"><?php echo esc_html( $breaking_title ); ?></div>
 		<?php endif; ?>

@@ -42,9 +42,7 @@ use Elementor\Icons_Manager;
 			}
 			?>
 
-			<?php Fns::heading( $title_tag, 'start', 'entry-title default-max-width' ); ?>
-			<a href="<?php echo esc_url( get_permalink() ) ?>"><?php the_title() ?></a>
-			<?php Fns::heading( $title_tag, 'end' ); ?>
+			<?php Fns::post_title_with_tag( $title_tag ); ?>
 		</header>
 
 		<?php
@@ -63,7 +61,7 @@ use Elementor\Icons_Manager;
 			if ( ! empty( $meta_list ) ) {
 				$args['include'] = $meta_list;
 			}
-			PostMeta::get_meta( 'dowp-project', $args );
+			PostMeta::get_meta( 'rawadd-project', $args );
 		}
 		?>
 
@@ -71,7 +69,7 @@ use Elementor\Icons_Manager;
 		if ( $readmore_visibility ) {
 			?>
 			<footer class="entry-footer ">
-				<a class="btn dowp-read-more" href="<?php the_permalink(); ?>">
+				<a class="btn rawadd-read-more" href="<?php the_permalink(); ?>">
 					<?php
 					if ( $readmore_text ) {
 						echo esc_html( $readmore_text );

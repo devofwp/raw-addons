@@ -32,8 +32,8 @@ class SectionTitle extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Section Title', 'raw-addons' );
-		$this->dowp_base = 'dowp-title';
+		$this->rawadd_name = esc_html__( 'Section Title', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-title';
 		parent::__construct( $data, $args );
 	}
 
@@ -43,23 +43,31 @@ class SectionTitle extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
-		/*
-		 * General Options
-		 * ************************************
-		 */
+		$this->general_settings();
+		$this->common_settings();
+		$this->main_title_settings();
+		$this->subtitle_settings();
+		$this->description_settings();
+		$this->background_settings();
+	}
 
+	/**
+	 * General Settings
+	 * @return void
+	 */
+	public function general_settings() {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'dowp-core' ),
+				'label' => esc_html__( 'General', 'rawadd-core' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
 
 		$this->add_control(
-			'top_sub_title',
+			'sub_title',
 			[
-				'label'       => esc_html__( 'Top Sub Title', 'dowp-core' ),
+				'label'       => esc_html__( 'Top Sub Title', 'rawadd-core' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default'     => 'Why Choose Our Properties',
@@ -69,18 +77,18 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Main Title', 'dowp-core' ),
+				'label'       => esc_html__( 'Main Title', 'rawadd-core' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
 				'default'     => "We're going to became <br><span>partners for the long run</span>",
-				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'dowp-core' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'rawadd-core' ),
 			]
 		);
 
 		$this->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'Description', 'dowp-core' ),
+				'label'   => esc_html__( 'Description', 'rawadd-core' ),
 				'type'    => Controls_Manager::WYSIWYG,
 				'default' => 'Lorem Ipsum has been standard daand scrambled. Rimply dummy text of the printing and typesetting industry',
 			]
@@ -89,28 +97,44 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title',
 			[
-				'label'   => esc_html__( 'Background Title', 'dowp-core' ),
+				'label'   => esc_html__( 'Background Title', 'rawadd-core' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => 'Lorem Ipsum',
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Common Settings
+	 * @return void
+	 */
+	public function common_settings() {
+		$this->start_controls_section(
+			'Common Settings',
+			[
+				'label' => esc_html__( 'Common Settings', 'rawadd-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'dowp-core' ),
+				'label'     => __( 'Alignment', 'rawadd-core' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'dowp-core' ),
+						'title' => __( 'Left', 'rawadd-core' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'dowp-core' ),
+						'title' => __( 'Center', 'rawadd-core' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'dowp-core' ),
+						'title' => __( 'Right', 'rawadd-core' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -122,210 +146,67 @@ class SectionTitle extends ElementorBase {
 		);
 
 		$this->add_control(
-			'main_title_tag',
+			'section_title_color',
 			[
-				'label'   => esc_html__( 'Main Title Tag', 'dowp' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h2',
-				'options' => [
-					'h1' => esc_html__( 'H1', 'dowp' ),
-					'h2' => esc_html__( 'H2', 'dowp' ),
-					'h3' => esc_html__( 'H3', 'dowp' ),
-					'h4' => esc_html__( 'H4', 'dowp' ),
-					'h5' => esc_html__( 'H5', 'dowp' ),
-					'h6' => esc_html__( 'H6', 'dowp' ),
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'All colors together', 'rawadd-core' ),
+				'description' => esc_html__( 'You can overwrite all color from their own settings.', 'rawadd-core' ),
+				'selectors'   => [
+					'{{WRAPPER}} .section-title-wrapper :is(.top-sub-title, .top-sub-title i, .main-title, .main-title span, .description, .background-title)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg path'                                                                               => 'fill: {{VALUE}}',
 				],
-			]
-		);
-
-		$this->end_controls_section();
-
-		/*
-		 * Additional Options
-		 * ************************************
-
-
-		$this->start_controls_section(
-			'additional_option',
-			[
-				'label' => esc_html__( 'Additional Option', 'dowp-core' ),
-				'tab' => Controls_Manager::TAB_CONTENT,
-			]
-		);
-
-
-
-		$this->end_controls_section();
-		*/
-
-		/*
-		 * Top Sub Title
-		 * ************************************
-		 */
-
-		$this->start_controls_section(
-			'top_title_settings',
-			[
-				'label' => esc_html__( 'Top Sub Title Settings', 'dowp-core' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'top_title_icon',
-			[
-				'label' => esc_html__( 'Choose Icon', 'textdomain' ),
-				'type' => \Elementor\Controls_Manager::ICONS,
-				'default' => [
-					'value' => 'fas fa-circle',
-					'library' => 'fa-solid',
-				],
-				'recommended' => [
-					'fa-solid' => [
-						'circle',
-						'dot-circle',
-						'square-full',
-					],
-					'fa-regular' => [
-						'circle',
-						'dot-circle',
-						'square-full',
-					],
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'icon_position',
-			[
-				'label'     => __( 'Border Style', 'dowp-core' ),
-				'type'      => \Elementor\Controls_Manager::SELECT,
-				'default'   => 'left',
-				'options'   => [
-					'left'  => __( 'Left', 'dowp-core' ),
-					'right' => __( 'Right', 'dowp-core' ),
-					'both'  => __( 'Both', 'dowp-core' ),
-				],
-				'condition' => [
-					'top_title_icon!' => '',
-				],
-			]
-		);
-
-		$this->add_control(
-			'top_title_icon_size',
-			[
-				'label'      => __( 'Icon Size', 'dowp-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 5,
-						'max'  => 40,
-						'step' => 1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 7,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-				],
-				'condition'  => [
-					'top_title_icon!' => '',
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'top_title_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title' => 'color: {{VALUE}}',
-				],
-			]
-		);
-		$this->add_control(
-			'top_title_icon_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg path' => 'fill: {{VALUE}}',
-				],
-				'condition' => [
-					'top_title_icon!' => '',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'top_title_two_typo',
-				'label'    => esc_html__( 'Typography', 'dowp-core' ),
-				'selector' => '{{WRAPPER}} .section-title-wrapper .top-sub-title',
 			]
 		);
 
 		$this->add_responsive_control(
-			'top_title_margin',
+			'section_title_wrap_margin',
 			[
-				'label'              => __( 'Margin', 'dowp-core' ),
+				'label'              => __( 'Wrapper Margin', 'rawadd-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
 					'top'      => '',
 					'right'    => '',
-					'bottom'   => '',
+					'bottom'   => '30',
 					'left'     => '',
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .top-sub-title-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .section-title-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
 		$this->end_controls_section();
+	}
 
-		// Main Title Settings
-		//==============================================================
+	/**
+	 * Main Title Settings
+	 * @return void
+	 */
+	public function main_title_settings() {
 		$this->start_controls_section(
 			'title_settings',
 			[
-				'label' => esc_html__( 'Main Title Settings', 'dowp-core' ),
+				'label' => esc_html__( 'Main Title Settings', 'rawadd-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_control(
-			'title_color',
+			'main_title_tag',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .main-title' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'title_color_two',
-			[
-				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Color 2', 'dowp-core' ),
-				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'dowp-core' ),
-				'selectors'   => [
-					'{{WRAPPER}} .section-title-wrapper .main-title span' => 'color: {{VALUE}}',
+				'label'   => esc_html__( 'Title Tag', 'rawadd' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'h2',
+				'options' => [
+					'h1' => esc_html__( 'H1', 'rawadd' ),
+					'h2' => esc_html__( 'H2', 'rawadd' ),
+					'h3' => esc_html__( 'H3', 'rawadd' ),
+					'h4' => esc_html__( 'H4', 'rawadd' ),
+					'h5' => esc_html__( 'H5', 'rawadd' ),
+					'h6' => esc_html__( 'H6', 'rawadd' ),
 				],
 			]
 		);
@@ -334,7 +215,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Typography', 'dowp-core' ),
+				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .main-title',
 			]
 		);
@@ -342,7 +223,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'heading_margin',
 			[
-				'label'              => __( 'Margin', 'dowp-core' ),
+				'label'              => __( 'Margin', 'rawadd-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -359,14 +240,201 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->end_controls_section();
+		$this->add_control(
+			'title_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'selectors' => [
+					'body {{WRAPPER}} .section-title-wrapper .main-title' => 'color: {{VALUE}}',
+				],
+			]
+		);
 
-		// Description Settings
-		//==============================================================
+		$this->add_control(
+			'title_color_two',
+			[
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Color 2', 'rawadd-core' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'rawadd-core' ),
+				'selectors'   => [
+					'body {{WRAPPER}} .section-title-wrapper .main-title span' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Sub Title Settings
+	 * @return void
+	 */
+	public function subtitle_settings() {
+		$this->start_controls_section(
+			'subtitle_settings',
+			[
+				'label' => esc_html__( 'Sub Title Settings', 'rawadd-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'subtitle_typo',
+				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
+				'selector' => '{{WRAPPER}} .section-title-wrapper .top-sub-title',
+			]
+		);
+
+		$this->add_responsive_control(
+			'subtitle_margin',
+			[
+				'label'              => __( 'Margin', 'rawadd-core' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'allowed_dimensions' => 'vertical',
+				'default'            => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
+				],
+				'selectors'          => [
+					'{{WRAPPER}} .top-sub-title-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'selectors' => [
+					'body {{WRAPPER}} .section-title-wrapper .top-sub-title' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_icon_heading',
+			[
+				'label'     => __( 'Icon Setting', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+
+		$this->add_control(
+			'subtitle_icon_position',
+			[
+				'label'   => __( 'Icon Visibility', 'rawadd-core' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'none',
+				'options' => [
+					'left'  => __( 'Left', 'rawadd-core' ),
+					'right' => __( 'Right', 'rawadd-core' ),
+					'both'  => __( 'Both', 'rawadd-core' ),
+					'none'  => __( 'None', 'rawadd-core' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_icon',
+			[
+				'label'       => esc_html__( 'Choose Icon', 'textdomain' ),
+				'type'        => \Elementor\Controls_Manager::ICONS,
+				'default'     => [
+					'value'   => 'fas fa-circle',
+					'library' => 'fa-solid',
+				],
+				'recommended' => [
+					'fa-solid'   => [
+						'circle',
+						'dot-circle',
+						'square-full',
+					],
+					'fa-regular' => [
+						'circle',
+						'dot-circle',
+						'square-full',
+					],
+				],
+				'condition'   => [
+					'subtitle_icon_position!' => 'none',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_icon_size',
+			[
+				'label'     => __( 'Icon Size (px)', 'raw-addons' ),
+				'type'      => \Elementor\Controls_Manager::NUMBER,
+				'min'       => 0,
+				'max'       => 50,
+				'step'      => 1,
+				'default'   => 7,
+				'selectors' => [
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title i'   => 'font-size: {{SIZE}}px;',
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
+				],
+				'condition' => [
+					'subtitle_icon_position!' => 'none',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_icon_gap',
+			[
+				'label'     => __( 'Icon Gap (px)', 'raw-addons' ),
+				'type'      => \Elementor\Controls_Manager::NUMBER,
+				'min'       => 0,
+				'max'       => 50,
+				'step'      => 1,
+				'default'   => '',
+				'selectors' => [
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title' => 'gap: {{VALUE}}px',
+				],
+				'condition' => [
+					'subtitle_icon_position!' => 'none',
+				],
+			]
+		);
+		$this->add_control(
+			'subtitle_icon_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'rawadd-core' ),
+				'selectors' => [
+					'body {{WRAPPER}} .section-title-wrapper .top-sub-title i'        => 'color: {{VALUE}}',
+					'body {{WRAPPER}} .section-title-wrapper .top-sub-title svg path' => 'fill: {{VALUE}}',
+				],
+				'condition' => [
+					'subtitle_icon_position!' => 'none',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Description Settings
+	 * @return void
+	 */
+	public function description_settings() {
 		$this->start_controls_section(
 			'description_settings',
 			[
-				'label' => esc_html__( 'Description Settings', 'dowp-core' ),
+				'label' => esc_html__( 'Description Settings', 'rawadd-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -375,26 +443,15 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typo',
-				'label'    => esc_html__( 'Typography', 'dowp-core' ),
+				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .description',
-			]
-		);
-
-		$this->add_control(
-			'description_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .description' => 'color: {{VALUE}}',
-				],
 			]
 		);
 
 		$this->add_responsive_control(
 			'description_margin',
 			[
-				'label'              => __( 'Margin', 'dowp-core' ),
+				'label'              => __( 'Margin', 'rawadd-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -411,14 +468,29 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->end_controls_section();
+		$this->add_control(
+			'description_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'selectors' => [
+					'body {{WRAPPER}} .section-title-wrapper .description' => 'color: {{VALUE}}',
+				],
+			]
+		);
 
-		// Background Title Settings
-		//==============================================================
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Backgrounded Settings
+	 * @return void
+	 */
+	public function background_settings() {
 		$this->start_controls_section(
 			'background_title_settings',
 			[
-				'label' => esc_html__( 'Background Title Settings', 'dowp-core' ),
+				'label' => esc_html__( 'Background Title Settings', 'rawadd-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -427,7 +499,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'background_title_typo',
-				'label'    => esc_html__( 'Typography', 'dowp-core' ),
+				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .background-title',
 			]
 		);
@@ -435,12 +507,12 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title_style',
 			[
-				'label'   => __( 'Title Style', 'dowp-core' ),
+				'label'   => __( 'Title Style', 'rawadd-core' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'solid',
 				'options' => [
-					'solid'   => __( 'Solid', 'dowp-core' ),
-					'outline' => __( 'Outline', 'dowp-core' ),
+					'solid'   => __( 'Solid', 'rawadd-core' ),
+					'outline' => __( 'Outline', 'rawadd-core' ),
 				],
 			]
 		);
@@ -448,7 +520,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_border_width',
 			[
-				'label'      => __( 'Outline Width', 'dowp-core' ),
+				'label'      => __( 'Outline Width', 'rawadd-core' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -468,20 +540,9 @@ class SectionTitle extends ElementorBase {
 		);
 
 		$this->add_control(
-			'background_title_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'dowp-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .background-title' => 'color: {{VALUE}}; -webkit-text-stroke-color:{{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
 			'background_title_opacity',
 			[
-				'label'      => __( 'Opacity', 'dowp-core' ),
+				'label'      => __( 'Opacity', 'rawadd-core' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -500,7 +561,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'background_title_position',
 			[
-				'label'              => __( 'Position', 'dowp-core' ),
+				'label'              => __( 'Position', 'rawadd-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'default'            => [
@@ -517,41 +578,20 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->end_controls_section();
-
-		// Background Title Settings
-		//==============================================================
-		$this->start_controls_section(
-			'Common Settings',
+		$this->add_control(
+			'background_title_color',
 			[
-				'label' => esc_html__( 'Common Settings', 'dowp-core' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_responsive_control(
-			'section_title_wrap_margin',
-			[
-				'label'              => __( 'Wrapper Margin', 'dowp-core' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
-					'top'      => '',
-					'right'    => '',
-					'bottom'   => '30',
-					'left'     => '',
-					'isLinked' => false,
-				],
-				'selectors'          => [
-					'{{WRAPPER}} .section-title-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'selectors' => [
+					'body {{WRAPPER}} .section-title-wrapper .background-title' => 'color: {{VALUE}}; -webkit-text-stroke-color:{{VALUE}};',
 				],
 			]
 		);
 
 		$this->end_controls_section();
-
 	}
+
 
 	/**
 	 * Content Render

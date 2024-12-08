@@ -67,7 +67,7 @@ class TaxMeta extends Postmeta {
 			'priority' => $priority,
 			'fields'   => $fields,
 		];
-		self::$tax_meta[ $id ] = apply_filters( 'dowp_tax_meta_' . $id, $tax_metas );
+		self::$tax_meta[ $id ] = apply_filters( 'rawadd_tax_meta_' . $id, $tax_metas );
 	}
 
 	/**

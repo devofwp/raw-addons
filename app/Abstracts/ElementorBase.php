@@ -16,31 +16,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class ElementorBase extends Widget_Base {
 
 	public $prefix;
-	public $dowp_name;
-	public $dowp_base;
-	public $dowp_category;
-	public $dowp_icon;
-	public $dowp_translate;
+	public $rawadd_name;
+	public $rawadd_base;
+	public $rawadd_category;
+	public $rawadd_icon;
+	public $rawadd_translate;
 
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
-		$this->dowp_icon     = 'rdtheme-el-custom';
+		$this->rawadd_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
+		$this->rawadd_icon     = 'rdtheme-el-custom';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_name() {
-		return $this->dowp_base;
+		return $this->rawadd_base;
 	}
 
 	public function get_title() {
-		return $this->dowp_name;
+		return $this->rawadd_name;
 	}
 
 	public function get_icon() {
-		return $this->dowp_icon;
+		return $this->rawadd_icon;
 	}
 
 	public function get_categories() {
-		return [ $this->dowp_category ];
+		return [ $this->rawadd_category ];
 	}
 }

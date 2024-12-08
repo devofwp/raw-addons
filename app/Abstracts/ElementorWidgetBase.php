@@ -302,7 +302,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 				$type = $controls::POPOVER_TOGGLE;
 				break;
 
-			case 'dowp-image-select':
+			case 'rawadd-image-select':
 				$type = ImageSelectorControl::$controlName;
 				break;
 

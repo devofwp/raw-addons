@@ -32,8 +32,8 @@ class PostSliderSwiper extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Post Slider', 'raw-addons' );
-		$this->dowp_base = 'dowp-post-slider';
+		$this->rawadd_name = esc_html__( 'Post Slider', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-post-slider';
 		parent::__construct( $data, $args );
 	}
 
@@ -72,13 +72,13 @@ class PostSliderSwiper extends ElementorBase {
 		$query = new \WP_Query( $args );
 
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw-addons-post-card dowp-post-card';
+		$common_clsss  = 'raw-addons-post-card rawadd-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $layout;
 		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"dowp-post-card $different_cat",
+			"rawadd-post-card $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
@@ -86,7 +86,7 @@ class PostSliderSwiper extends ElementorBase {
 		$dataSwiper    = Fns::swiper_args( $data, $uid );
 		$dir           = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
-        <div class="dowp-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
+        <div class="rawadd-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
                 <div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ) ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
                     <div class="swiper-wrapper">

@@ -1,5 +1,5 @@
 @use '../abstract' as *;
-.dowp-post-ajax-filter {
+.rawadd-post-ajax-filter {
 
 	.section-title-wrapper {
 		display: flex;
@@ -15,13 +15,13 @@
 	}
 
 	.ajax-filter-wrapper {
-		.dowp-ajax-filter-tab {
+		.rawadd-ajax-filter-tab {
 
 			a {
 				margin: 2px 5px 2px 3px;
 			}
 
-			.dowp-ajax-nav-icon {
+			.rawadd-ajax-nav-icon {
 				width: auto;
 				padding: 0;
 				border-radius: 3px;
@@ -37,7 +37,7 @@
 		}
 	}
 
-	.dowp-ajax-nav-icon {
+	.rawadd-ajax-nav-icon {
 
 		&.finish {
 			opacity: .5;
@@ -63,7 +63,7 @@
 	.load-post-button {
 		text-align: center;
 
-		.dowp-ajax-nav-icon {
+		.rawadd-ajax-nav-icon {
 			background: $white_color;
 			color: $meta_color;
 			border: 1px solid $meta_light;
@@ -79,7 +79,7 @@
 				color: $white_color;
 			}
 
-			[class*=dowp-icon] {
+			[class*=rawadd-icon] {
 				font-size: 90%;
 			}
 		}
@@ -90,25 +90,25 @@
 	}
 }
 
-.has-dowp-loader {
+.has-rawadd-loader {
 	position: relative;
 
 	&.has-loader {
-		.dowp-loader {
+		.rawadd-loader {
 			opacity: 1;
 			visibility: visible;
 		}
 
-		*:not(.dowp-loader) {
+		*:not(.rawadd-loader) {
 			opacity: 0.9;
 		}
 
-		+ .load-post-button .loadmore-btn .dowp-icon-load {
+		+ .load-post-button .loadmore-btn .rawadd-icon-load {
 			animation: spin 1s linear forwards;
 		}
 	}
 
-	.dowp-loader {
+	.rawadd-loader {
 		position: absolute;
 		top: 40%;
 		left: 50%;
@@ -119,9 +119,9 @@
 	}
 }
 
-.dowp-filter-border {
-	.dowp-post-ajax-filter .ajax-filter-wrapper {
-		.dowp-ajax-filter-tab {
+.rawadd-filter-border {
+	.rawadd-post-ajax-filter .ajax-filter-wrapper {
+		.rawadd-ajax-filter-tab {
 			> * {
 				border: 1px solid $border_color;
 				padding: 5px 10px;
@@ -136,10 +136,10 @@
 				}
 			}
 
-			.dowp-ajax-nav-icon {
+			.rawadd-ajax-nav-icon {
 				transform: translateY(0px);
 
-				[class*=dowp-icon] {
+				[class*=rawadd-icon] {
 					font-size: 12px;
 				}
 

@@ -1,8 +1,8 @@
 @use '../abstract' as *;
 // Counter style
 
-.dowp-counter-wrapper {
-	.dowp-counter-box {
+.rawadd-counter-wrapper {
+	.rawadd-counter-box {
 		position: relative;
 		display: inline-block;
 
@@ -26,7 +26,7 @@
 
 	//Style 2
 	&.style-2 {
-		.dowp-counter-box {
+		.rawadd-counter-box {
 			.counter-number {
 				color: transparent;
 				text-decoration: none;
@@ -39,7 +39,7 @@
 
 	//Style 3
 	&.style-3 {
-		.dowp-counter-box {
+		.rawadd-counter-box {
 			padding-left: 48px;
 
 			&:before {
@@ -66,7 +66,7 @@
 
 	//Style 4
 	&.style-4 {
-		.dowp-counter-box {
+		.rawadd-counter-box {
 			display: flex;
 			align-items: center;
 			column-gap: 12px;

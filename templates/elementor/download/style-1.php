@@ -33,7 +33,7 @@ use RawAddons\Helper\Fns;
 	                <?php \Elementor\Icons_Manager::render_icon( $item['list_icon'] ) ; ?>
 	                <?php Fns::raw_kses( $item['title'], 'allow_title' );?>
                 </span>
-                <span class="icon"><i class="icon-dowp-download"></i></span>
+                <span class="icon"><i class="icon-rawadd-download"></i></span>
             </a>
         </div>
 	<?php endforeach; ?>

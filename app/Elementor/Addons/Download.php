@@ -30,8 +30,8 @@ class Download extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = __( 'Download', 'raw-addons' );
-		$this->dowp_base = 'dowp-download';
+		$this->rawadd_name = __( 'Download', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-download';
 		parent::__construct( $data, $args );
 	}
 

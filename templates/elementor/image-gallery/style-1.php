@@ -29,12 +29,12 @@ use Elementor\Icons_Manager;
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 
 ?>
-<div class="dowp-image-gallery">
+<div class="rawadd-image-gallery">
     <div class="row <?php echo esc_attr( $gallery_masonry );?> <?php echo esc_attr( $item_space );?>">
         <?php $ade = $delay; $adu = $duration;
         foreach ( $gallery as $image ) { ?>
-        <div class="<?php echo esc_attr( $col_class );?> dowp-post-card">
-            <div class="dowp-gallery-item">
+        <div class="<?php echo esc_attr( $col_class );?> rawadd-post-card">
+            <div class="rawadd-gallery-item">
                 <?php if( $gallery_link == 'file' ) { ?>
                 <a style="line-height: 0; display: block" class="image-link" href="<?php echo wp_get_attachment_url( $image['id'] ); ?>"
                     <?php if( $open_lightbox == 'yes' ) { ?>
@@ -51,7 +51,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
                 </a>
                 <?php } ?>
 	            <?php if( $gallery_display_caption == '' ) { ?>
-                <div class="dowp-caption-text dowp-gallery-caption"><?php echo wp_get_attachment_caption($image['id']); ?></div>
+                <div class="rawadd-caption-text rawadd-gallery-caption"><?php echo wp_get_attachment_caption($image['id']); ?></div>
 	            <?php } ?>
             </div>
         </div>

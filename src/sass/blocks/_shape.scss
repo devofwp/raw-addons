@@ -1,7 +1,7 @@
 @use '../abstract' as *;
 // Shape style
 
-.dowp-blur-shape {
+.rawadd-blur-shape {
 	ul {
 		list-style: none;
 		margin: 0;
@@ -12,7 +12,7 @@
 		}
 	}
 }
-.dowp-blur-shape-layout-1 {
+.rawadd-blur-shape-layout-1 {
 	li {
 		height: 536px;
 		width: 536px;
@@ -24,7 +24,7 @@
 		transform: translateX(-50%);
 	}
 }
-.dowp-blur-shape-layout-2 {
+.rawadd-blur-shape-layout-2 {
 	li {
 		width: 431px;
 		height: 431px;
@@ -42,7 +42,7 @@
 	}
 }
 
-.dowp-blur-shape-layout-3 {
+.rawadd-blur-shape-layout-3 {
 	li {
 		height: 529px;
 		width: 529px;

@@ -31,7 +31,7 @@ class Select2AjaxControl extends Base_Data_Control {
 		wp_enqueue_script( 'raw_addons-editor-script' );
 		wp_localize_script(
 			'raw_addons-editor-script',
-			'dowpSelect2Obj',
+			'rawaddSelect2Obj',
 			[
 				'ajaxurl'     => esc_url( admin_url( 'admin-ajax.php' ) ),
 				'search_text' => esc_html__( 'Please Select', 'raw-addons' ),
@@ -87,12 +87,12 @@ class Select2AjaxControl extends Base_Data_Control {
                 <select id="<?php echo esc_attr( $control_uid ); ?>" {{ multiple }} class="raw-select2" data-setting="{{ data.name }}"></select>
             </div>
             <# if ( data.description ) { #>
-            <div class="elementor-control-field-description dowp-description">{{{ data.description }}}</div>
+            <div class="elementor-control-field-description rawadd-description">{{{ data.description }}}</div>
             <# } #>
         </div>
         <#
         ( function( $ ) {
-        $( document.body ).trigger( 'dowp_select2_event',{currentID:data.controlValue,data:data,controlUID:controlUID,multiple:data.multiple} );
+        $( document.body ).trigger( 'rawadd_select2_event',{currentID:data.controlValue,data:data,controlUID:controlUID,multiple:data.multiple} );
         }( jQuery ) );
         #>
 		<?php

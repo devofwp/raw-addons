@@ -18,16 +18,16 @@ class PostMeta {
 	 */
 	public static function get_meta( $post_tyle = 'post', $args = [] ) {
 
-		if ( 'dowp-project' === $post_tyle ) {
-			$meta_list       = neuzin_option( 'dowp_project_meta', '', true );
-			$category_source = self::posted_in( 'dowp-project-category' );
+		if ( 'rawadd-project' === $post_tyle ) {
+			$meta_list       = neuzin_option( 'rawadd_project_meta', '', true );
+			$category_source = self::posted_in( 'rawadd-project-category' );
 			$tag_source      = false;
-		} elseif ( 'dowp-service' === $post_tyle ) {
-			$meta_list       = neuzin_option( 'dowp_service_meta', '', true );
-			$category_source = self::posted_in( 'dowp-service-category' );
+		} elseif ( 'rawadd-service' === $post_tyle ) {
+			$meta_list       = neuzin_option( 'rawadd_service_meta', '', true );
+			$category_source = self::posted_in( 'rawadd-service-category' );
 			$tag_source      = false;
 		} else {
-			$meta_list       = neuzin_option( 'dowp_blog_meta', '', true );
+			$meta_list       = neuzin_option( 'rawadd_blog_meta', '', true );
 			$category_source = self::posted_in();
 			$tag_source      = self::posted_in( 'post_tag' );
 		}
@@ -37,8 +37,8 @@ class PostMeta {
 			'with_icon'     => true,
 			'include'       => $meta_list,
 			'class'         => '',
-			'author_prefix' => neuzin_option( 'dowp_author_prefix' ),
-			'with_avatar'   => neuzin_option( 'dowp_meta_user_avatar' ),
+			'author_prefix' => neuzin_option( 'rawadd_author_prefix' ),
+			'with_avatar'   => neuzin_option( 'rawadd_meta_user_avatar' ),
 			'avatar_size'   => 30,
 			'category'      => 'category',
 			'tag'           => 'post_tag',
@@ -132,7 +132,7 @@ class PostMeta {
 	/*	public static function posted_in_old( $tax_id = 'category' ) {
 			$tax = get_the_term_list( 0, $tax_id, '', self::list_item_separator(), '' );
 
-			$meta_color = get_term_meta( $term->term_id, 'dowp_category_color', true );
+			$meta_color = get_term_meta( $term->term_id, 'rawadd_category_color', true );
 
 			if ( $tax && ! is_wp_error( $tax ) ) {
 				return sprintf(
@@ -161,9 +161,9 @@ class PostMeta {
 		$links = [];
 
 		foreach ( $terms as $term ) {
-			$meta_color      = get_term_meta( $term->term_id, 'dowp_category_color', true );
+			$meta_color      = get_term_meta( $term->term_id, 'rawadd_category_color', true );
 			$color_pref = Fns::isColorDark($meta_color) ? 'dark-bg' : 'bright-bg';
-			$meta_color_code = $meta_color ? '--dowp-cat-color:#' . ltrim( $meta_color, '#' ) : '';
+			$meta_color_code = $meta_color ? '--rawadd-cat-color:#' . ltrim( $meta_color, '#' ) : '';
 			$has_bg          = $meta_color ? "has-bg $color_pref" : '';
 			$link            = get_term_link( $term, $taxonomy );
 			if ( is_wp_error( $link ) ) {

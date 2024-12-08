@@ -19,7 +19,7 @@ class PostMetaController {
 
 		// Post Format Settings.
 		PostMeta::add_meta_box(
-			'dowp_post_format',
+			'rawadd_post_format',
 			__( 'Post Format Settings', 'neuzin-core' ),
 			[ 'post' ],
 			'',
@@ -37,9 +37,9 @@ class PostMetaController {
 	 */
 	public function get_post_format_meta() {
 		return apply_filters(
-			'dowp_post_format_meta',
+			'rawadd_post_format_meta',
 			[
-				'dowp_post_format' => [
+				'rawadd_post_format' => [
 					'label'   => __( 'Post Format', 'neuzin-core' ),
 					'type'    => 'select',
 					'options' => [
@@ -50,30 +50,30 @@ class PostMetaController {
 					],
 				],
 
-				'dowp_video_url' => [
+				'rawadd_video_url' => [
 					'label'       => __( 'Video URL', 'neuzin-core' ),
 					'placeholder' => __( 'Enter Video URL', 'neuzin-core' ),
 					'desc'        => __( 'Enter video link from youtube, vimeo or any .mp4 link. Ex: https://www.youtube.com/watch?v=u31qwQUeGuM', 'neuzin-core' ),
 					'type'        => 'text',
-					'required'    => [ 'dowp_post_format', 'video' ],
+					'required'    => [ 'rawadd_post_format', 'video' ],
 				],
 
-				'dowp_audio_url' => [
+				'rawadd_audio_url' => [
 					'label'       => __( 'Audio URL', 'neuzin-core' ),
 					'placeholder' => __( 'Enter Audio URL', 'neuzin-core' ),
 					'desc'        => __( 'Enter audio link from soundcloud, spotify or any .mp3 link. Ex: https://on.soundcloud.com/KdHHh', 'neuzin-core' ),
 					'type'        => 'text',
-					'required'    => [ 'dowp_post_format', 'audio' ],
+					'required'    => [ 'rawadd_post_format', 'audio' ],
 				],
 
-				'dowp_gallery' => [
+				'rawadd_gallery' => [
 					'label'    => __( 'Choose Gallery', 'neuzin-core' ),
 					'desc'     => __( 'Choose gallery images', 'neuzin-core' ),
 					'type'     => 'gallery',
-					'required' => [ 'dowp_post_format', 'gallery' ],
+					'required' => [ 'rawadd_post_format', 'gallery' ],
 				],
 
-				'dowp_img_position' => [
+				'rawadd_img_position' => [
 					'label'   => __( 'Image Position', 'neuzin-core' ),
 					'type'    => 'select',
 					'desc'    => __( 'You can change image y-position. This options will work for everywhere for this post', 'neuzin-core' ),

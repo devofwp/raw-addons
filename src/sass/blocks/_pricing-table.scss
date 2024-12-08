@@ -1,7 +1,7 @@
 @use '../abstract' as *;
 // Start Pricing Table
 
-.dowp-pricing-box-wrapper {
+.rawadd-pricing-box-wrapper {
 	border: 1px solid $border_color;
 	padding: 40px;
 	overflow: hidden;
@@ -121,7 +121,7 @@
 		margin: 20px 0;
 	}
 }
-.dowp-pricing-layout-2 {
+.rawadd-pricing-layout-2 {
 	.price-wrap {
 		.price {
 			display: block;
@@ -136,7 +136,7 @@
 		margin: 30px 0;
 	}
 }
-.dowp-pricing-layout-3 {
+.rawadd-pricing-layout-3 {
 	header {
 		text-align: center;
 	}
@@ -151,7 +151,7 @@
 }
 
 // Pricing Tab
-.dowp-pricing-tab {
+.rawadd-pricing-tab {
 	.price-switch-box {
 		display: -webkit-box;
 		display: -ms-flexbox;
@@ -246,7 +246,7 @@
 		padding: 12px 24px;
 	}
 }
-.dowp-price-tab-box {
+.rawadd-price-tab-box {
 	border: 1px solid $border_color;
 	padding: 40px;
 	overflow: hidden;
@@ -294,7 +294,7 @@
 		font-weight: bold;
 		transition: 0.4s ease-in-out;
 	}
-	.dowp-title {
+	.rawadd-title {
 		color: $title_color;
 		font-size: 20px;
 		font-weight: 500;

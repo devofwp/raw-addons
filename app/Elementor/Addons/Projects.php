@@ -33,8 +33,8 @@ class Projects extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Project Grid', 'raw-addons' );
-		$this->dowp_base = 'dowp-projects-grid';
+		$this->rawadd_name = esc_html__( 'Project Grid', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-projects-grid';
 		parent::__construct( $data, $args );
 	}
 
@@ -63,7 +63,7 @@ class Projects extends ElementorBase {
 	protected function content( $object ) {
 		// widget title
 		$object->start_controls_section(
-			'dowp_post_grid',
+			'rawadd_post_grid',
 			[
 				'label' => esc_html__( 'Project Grid', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -232,7 +232,7 @@ class Projects extends ElementorBase {
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Choose Categories', 'shopbuilder' ),
 				'source_name'          => 'taxonomy',
-				'source_type'          => 'dowp-project-category',
+				'source_type'          => 'rawadd-project-category',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 1,
@@ -249,7 +249,7 @@ class Projects extends ElementorBase {
 				'label'                => __( 'Enter post IDs', 'raw-addons' ),
 				'description'          => __( 'Enter the post IDs separated by comma', 'raw-addons' ),
 				'source_name'          => 'post',
-				'source_type'          => 'dowp-project',
+				'source_type'          => 'rawadd-project',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
@@ -276,7 +276,7 @@ class Projects extends ElementorBase {
 				'label'                => __( 'Exclude posts', 'raw-addons' ),
 				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
 				'source_name'          => 'post',
-				'source_type'          => 'dowp-project',
+				'source_type'          => 'rawadd-project',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
@@ -394,7 +394,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'dowp-core' ),
+				'label' => __( 'Normal', 'rawadd-core' ),
 			]
 		);
 
@@ -418,7 +418,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'dowp-core' ),
+				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
 
@@ -1040,7 +1040,7 @@ class Projects extends ElementorBase {
 		$data = $this->get_settings();
 
 		$args = [
-			'post_type'           => 'dowp-project',
+			'post_type'           => 'rawadd-project',
 			'ignore_sticky_posts' => 1,
 			'posts_per_page'      => $data['post_limit'],
 			'post_status'         => 'publish',
@@ -1057,7 +1057,7 @@ class Projects extends ElementorBase {
 		if ( $data['post_source'] == 'by_category' && ! empty( $data['categories'] ) ) {
 			$args['tax_query'] = [
 				[
-					'taxonomy' => 'dowp-project-category',
+					'taxonomy' => 'rawadd-project-category',
 					'field'    => 'term_id',
 					'terms'    => $data['categories'],
 				],
@@ -1082,14 +1082,14 @@ class Projects extends ElementorBase {
 		$blog_style   = 'blog-' . $data['layout'];
 		$masonry      = false ? 'masonry-item' : '';
 		$post_classes = Fns::class_list( [
-			'dowp-post-card',
+			'rawadd-post-card',
 			$common_class,
 			$blog_style,
 			$masonry,
 			Fns::grid_column( $data )
 		] );
 		?>
-		<div class="dowp-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
+		<div class="rawadd-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
 				<div class="row">
 					<?php while ( $query->have_posts() ) : $query->the_post(); ?>

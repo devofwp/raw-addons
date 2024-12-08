@@ -32,9 +32,9 @@ class PostGrid extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Post Grid', 'raw-addons' );
+		$this->rawadd_name = esc_html__( 'Post Grid', 'raw-addons' );
 		$this->prefix    = 'grid';
-		$this->dowp_base = 'dowp-post-' . $this->prefix;
+		$this->rawadd_base = 'rawadd-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
 
@@ -72,11 +72,11 @@ class PostGrid extends ElementorBase {
 		$data = $this->get_settings();
 
 		$layout        = $data['layout'];
-		$common_class  = 'raw-addons-post-card dowp-post-card';
+		$common_class  = 'raw-addons-post-card rawadd-post-card';
 		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"dowp-post-card animate-up $different_cat",
+			"rawadd-post-card animate-up $different_cat",
 			$common_class,
 			Fns::layout_prefix( $layout ),
 			Fns::grid_column( $data )
@@ -89,7 +89,7 @@ class PostGrid extends ElementorBase {
 		$query = new \WP_Query( $args );
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
-        <div class="dowp-el-post-wrapper dowp-post-ajax-filter blog-grid"
+        <div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"
              data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
              data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
         >
@@ -100,9 +100,9 @@ class PostGrid extends ElementorBase {
 			?>
 
 			<?php if ( $query->have_posts() ) : ?>
-                <div class="dowp-article-main has-dowp-loader">
+                <div class="rawadd-article-main has-rawadd-loader">
 					<?php Fns::loader_spin() ?>
-                    <div class="row dowp-article-wrap">
+                    <div class="row rawadd-article-wrap">
 						<?php
 						$count = 1;
 						while ( $query->have_posts() ) : $query->the_post();

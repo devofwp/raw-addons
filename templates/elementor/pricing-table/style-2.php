@@ -25,7 +25,7 @@ use Elementor\Icons_Manager;
 
 ?>
 
-<div class="dowp-pricing-box-wrapper dowp-pricing-<?php echo esc_attr( $layout ) ?> <?php echo esc_attr( $is_featured ) ?>">
+<div class="rawadd-pricing-box-wrapper rawadd-pricing-<?php echo esc_attr( $layout ) ?> <?php echo esc_attr( $is_featured ) ?>">
 
 	<?php if ( $is_featured == 'is-featured' ) : ?>
 		<div class="is-featured">
@@ -34,11 +34,7 @@ use Elementor\Icons_Manager;
 	<?php endif; ?>
 	<header>
 		<div class="plan-name-wrap">
-			<?php
-			Fns::heading( $title_tag, 'start', 'plan-name' );
-			echo esc_html( $title );
-			Fns::heading( $title_tag, 'end' );
-			?>
+			<?php Fns::allow_html_tag( $title, $title_tag, 'plan-name' ); ?>
 		</div>
 
 		<?php if ( $subtitle ) { ?>

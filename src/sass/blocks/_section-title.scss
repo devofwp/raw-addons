@@ -60,6 +60,8 @@ Section Title
 	font-weight: 500;
 	letter-spacing: 1.1px;
 	gap:5px;
+	display: flex;
+	gap: 5px;
 }
 
 .section-title-wrapper .top-sub-title i {
@@ -70,16 +72,14 @@ Section Title
 .section-title-wrapper .main-title {
 	font-size: 28px;
 	color: #212121;
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.2;
-	font-family: var(--dwp-heading-font);
 }
 
 .section-title-wrapper .description {
 	font-size: 16px;
 	color: #70778a;
 	line-height: 1.5;
-	font-family: var(--dwp-body-font);
 }
 
 .section-title-wrapper .description p {

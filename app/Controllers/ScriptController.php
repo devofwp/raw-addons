@@ -15,6 +15,7 @@ class ScriptController {
 	 * @return
 	 */
 	public function __construct() {
+		add_action( 'wp_head', [ $this, 'enqueue_scripts' ], 99 );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ], 99 );
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_scripts' ], 999 );
 		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'load_styles_and_scripts' ] );

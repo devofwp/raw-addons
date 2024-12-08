@@ -1,7 +1,7 @@
 
 @use '../abstract' as *;
 // Video Icon Block
-.dowp-video-icon-wrapper {
+.rawadd-video-icon-wrapper {
 	position: relative;
 	background-size: cover;
 	background-position: center;
@@ -28,7 +28,7 @@
 		width: 85px;
 		height: 85px;
 		border-radius: 50%;
-		background-color: $white_color;
+		background-color: var(--rawadd-video-btn, $white_color);
 		color: $primary_color;
 		line-height: 42px;
 		text-align: center;
@@ -90,7 +90,7 @@
 	}
 }
 
-.icon-style1 .dowp-ripple-effect {
+.icon-style1 .rawadd-ripple-effect {
 	position: absolute;
 	left: 0;
 	right: 0;
@@ -102,7 +102,7 @@
 	border-radius: 50%;
 }
 
-.icon-style2 .dowp-ripple-effect {
+.icon-style2 .rawadd-ripple-effect {
 	position: absolute;
 	left: 0;
 	right: 0;
@@ -112,8 +112,8 @@
 	border-radius: 50%;
 }
 
-.icon-style2 .dowp-ripple-effect::before,
-.icon-style2 .dowp-ripple-effect::after {
+.icon-style2 .rawadd-ripple-effect::before,
+.icon-style2 .rawadd-ripple-effect::after {
 	content: "";
 	position: absolute;
 	width: 100%;
@@ -127,11 +127,11 @@
 	transition: 0.4s;
 }
 
-.icon-style2 .dowp-ripple-effect::before {
+.icon-style2 .rawadd-ripple-effect::before {
 	animation: toTopAnimation 2s linear infinite;
 }
 
-.icon-style2 .dowp-ripple-effect::after {
+.icon-style2 .rawadd-ripple-effect::after {
 	animation: toTopAnimation 3s linear infinite;
 }
 

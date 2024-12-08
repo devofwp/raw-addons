@@ -33,14 +33,14 @@ class Fns {
 
 		$template_files = trailingslashit( $template_path ) . $template_name;
 
-		$template = locate_template( apply_filters( 'dowp_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
+		$template = locate_template( apply_filters( 'rawadd_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
 
 		// Get default template/.
 		if ( ! $template ) {
 			$template = trailingslashit( $default_path ) . $template_name;
 		}
 
-		return apply_filters( 'dowp_locate_template', $template, $template_name );
+		return apply_filters( 'rawadd_locate_template', $template, $template_name );
 	}
 
 	/**
@@ -68,13 +68,13 @@ class Fns {
 		}
 
 		// Allow 3rd party plugin filter template file from their plugin.
-		$located = apply_filters( 'dowp_get_template', $located, $template_name, $args );
+		$located = apply_filters( 'rawadd_get_template', $located, $template_name, $args );
 
-		do_action( 'dowp_before_template_part', $template_name, $located, $args );
+		do_action( 'rawadd_before_template_part', $template_name, $located, $args );
 
 		include $located;
 
-		do_action( 'dowp_after_template_part', $template_name, $located, $args );
+		do_action( 'rawadd_after_template_part', $template_name, $located, $args );
 	}
 
 	/**
@@ -109,7 +109,15 @@ class Fns {
 		);
 		$post_types = wp_list_pluck( $post_types, 'label', 'name' );
 
-		$exclude = [ 'attachment', 'revision', 'nav_menu_item', 'elementor_library', 'tpg_builder', 'e-landing-page', 'elementor-raw_addons' ];
+		$exclude = [
+			'attachment',
+			'revision',
+			'nav_menu_item',
+			'elementor_library',
+			'tpg_builder',
+			'e-landing-page',
+			'elementor-raw_addons'
+		];
 		if ( $exc ) {
 			$exclude = array_merge( $exclude, $exc );
 		}
@@ -135,81 +143,6 @@ class Fns {
 		}
 
 		return $nav_list;
-	}
-
-	/**
-     * Print HTML with wp_kses
-     *
-	 * @param $html
-	 * @param $context
-	 * @param $echo
-	 *
-	 * @return string|void
-	 */
- 	public static function raw_kses( $html, $context = '', $echo = true ) {
-		// Define reusable tag configurations
-		$base_tags = [
-			'a'      => [ 'href' => [], 'class' => [], 'rel' => [], 'title' => [], 'target' => [] ],
-			'b'      => [],
-			'img'    => [ 'src' => [], 'alt' => [], 'class' => [], 'width' => [], 'height' => [], 'srcset' => [] ],
-			'p'      => [ 'class' => [] ],
-			'span'   => [ 'class' => [], 'style' => [], 'title' => [] ],
-			'strong' => [],
-			'br'     => [],
-		];
-
-		// Context-specific tag adjustments
-		$tags_by_context = [
-			'plain'       => [ 'a' => [ 'href' => [] ], 'b' => [], 'span' => [ 'class' => [] ], 'p' => [ 'class' => [] ] ],
-			'social'      => [ 'a' => [ 'href' => [] ], 'b' => [] ],
-			'allow_link'  => array_merge( $base_tags, [ 'img' => $base_tags['img'] ] ),
-			'allow_title' => array_merge( $base_tags, [ 'strong' => [], 'br' => [] ] ),
-			'default'     => array_merge( $base_tags, [
-				'abbr'       => [ 'title' => [] ],
-				'blockquote' => [ 'cite' => [] ],
-				'code'       => [],
-				'del'        => [ 'datetime' => [], 'title' => [] ],
-				'div'        => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h1'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h2'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h3'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h4'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h5'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'h6'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
-				'i'          => [ 'class' => [] ],
-				'li'         => [ 'class' => [] ],
-				'ol'         => [ 'class' => [] ],
-				'ul'         => [ 'class' => [] ],
-				'iframe'     => [
-					'class'                 => [],
-					'id'                    => [],
-					'name'                  => [],
-					'src'                   => [],
-					'title'                 => [],
-					'frameBorder'           => [],
-					'width'                 => [],
-					'height'                => [],
-					'scrolling'             => [],
-					'allow'                 => [],
-					'allowvr'               => [],
-					'allowFullScreen'       => [],
-					'webkitallowfullscreen' => [],
-					'mozallowfullscreen'    => [],
-					'loading'               => []
-				],
-			] ),
-		];
-
-		// Determine tags for the given context
-		$tags = $tags_by_context[ $context ] ?? $tags_by_context['default'];
-
-		// If echo is false, return the sanitized HTML
-		if ( ! $echo ) {
-			return wp_kses( $html, $tags );
-		}
-
-		// Echo the sanitized HTML
-		echo wp_kses( $html, $tags );
 	}
 
 	/**
@@ -263,16 +196,20 @@ class Fns {
 	}
 
 	/**
-	 * Print Validated html tags
+	 * Allow HTML Tag
 	 *
+	 * @param $content
 	 * @param $tag
-	 * @param $context
 	 * @param $class
 	 *
 	 * @return void
 	 */
-	public static function heading( $tag, $context = 'start', $class = '' ) {
-		$allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
+	public static function allow_html_tag( $content, $tag = 'h2', $class = '' ) {
+		if ( ! $content ) {
+			return;
+		}
+
+        $allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
 			'h1',
 			'h2',
 			'h3',
@@ -285,13 +222,26 @@ class Fns {
 
 		$title_tag = in_array( strtolower( $tag ), $allowed_tags, true ) ? $tag : 'div';
 
-		if ( 'start' === $context ) {
-			printf( '<%s class="%s">', esc_attr( $title_tag ), esc_attr( $class ) );
-		}
+		printf(
+			'<%s class="%s">%s</%s>',
+			esc_attr( $title_tag ),
+			esc_attr( $class ),
+			self::html( $content, 'plain', false ),
+			esc_attr( $title_tag )
+		);
+	}
 
-		if ( 'end' === $context ) {
-			printf( '</%s>', esc_attr( $title_tag ) );
-		}
+	/**
+	 * Post title with allowed tag
+	 *
+	 * @param $title_tag
+	 * @param $class
+	 *
+	 * @return void
+	 */
+	public static function post_title_with_tag( $title_tag, $class = 'entry-title default-max-width' ) {
+		$title = sprintf( "<a href='%s'>%s</a>", get_permalink(), get_the_title() );
+		Fns::allow_html_tag( $title, $title_tag, 'entry-title default-max-width' );
 	}
 
 	/**
@@ -313,38 +263,38 @@ class Fns {
 	 */
 	public static function el_animation() {
 		return [
-			""                       => __( "None", "dowp-core" ),
-			'toptobottom'            => __( 'Top to Bottom', 'dowp-core' ),
-			'bottomtotop'            => __( 'Bottom to Top', 'dowp-core' ),
-			'lefttoright'            => __( 'Left to Right', 'dowp-core' ),
-			'righttoleft'            => __( 'Right to Left', 'dowp-core' ),
-			"grow"                   => __( "Grow", "dowp-core" ),
-			"shrink"                 => __( "Shrink", "dowp-core" ),
-			"pulse"                  => __( "Pulse", "dowp-core" ),
-			"pulse-grow"             => __( "Pulse Grow", "dowp-core" ),
-			"pulse-shrink"           => __( "Pulse Shrink", "dowp-core" ),
-			"push"                   => __( "Push", "dowp-core" ),
-			"pop"                    => __( "Pop", "dowp-core" ),
-			"bounce-in"              => __( "Bounce In", "dowp-core" ),
-			"bounce-out"             => __( "Bounce Out", "dowp-core" ),
-			"rotate"                 => __( "Rotate", "dowp-core" ),
-			"grow-rotate"            => __( "Grow Rotate", "dowp-core" ),
-			"float"                  => __( "Float", "dowp-core" ),
-			"sink"                   => __( "Sink", "dowp-core" ),
-			"bob"                    => __( "Bob", "dowp-core" ),
-			"hang"                   => __( "Hang", "dowp-core" ),
-			"skew"                   => __( "Skew", "dowp-core" ),
-			"skew-forward"           => __( "Skew Forward", "dowp-core" ),
-			"skew-backward"          => __( "Skew Backward", "dowp-core" ),
-			"wobble-vertical"        => __( "Wobble Vertical", "dowp-core" ),
-			"wobble-horizontal"      => __( "Wobble Horizontal", "dowp-core" ),
-			"wobble-to-bottom-right" => __( "Wobble To Bottom Right", "dowp-core" ),
-			"wobble-to-top-right"    => __( "Wobble To Top Right", "dowp-core" ),
-			"wobble-top"             => __( "Wobble Top", "dowp-core" ),
-			"wobble-bottom"          => __( "Wobble Bottom", "dowp-core" ),
-			"wobble-skew"            => __( "Wobble Skew", "dowp-core" ),
-			"buzz"                   => __( "Buzz", "dowp-core" ),
-			"buzz-out"               => __( "Buzz Out", "dowp-core" ),
+			""                       => __( "None", "rawadd-core" ),
+			'toptobottom'            => __( 'Top to Bottom', 'rawadd-core' ),
+			'bottomtotop'            => __( 'Bottom to Top', 'rawadd-core' ),
+			'lefttoright'            => __( 'Left to Right', 'rawadd-core' ),
+			'righttoleft'            => __( 'Right to Left', 'rawadd-core' ),
+			"grow"                   => __( "Grow", "rawadd-core" ),
+			"shrink"                 => __( "Shrink", "rawadd-core" ),
+			"pulse"                  => __( "Pulse", "rawadd-core" ),
+			"pulse-grow"             => __( "Pulse Grow", "rawadd-core" ),
+			"pulse-shrink"           => __( "Pulse Shrink", "rawadd-core" ),
+			"push"                   => __( "Push", "rawadd-core" ),
+			"pop"                    => __( "Pop", "rawadd-core" ),
+			"bounce-in"              => __( "Bounce In", "rawadd-core" ),
+			"bounce-out"             => __( "Bounce Out", "rawadd-core" ),
+			"rotate"                 => __( "Rotate", "rawadd-core" ),
+			"grow-rotate"            => __( "Grow Rotate", "rawadd-core" ),
+			"float"                  => __( "Float", "rawadd-core" ),
+			"sink"                   => __( "Sink", "rawadd-core" ),
+			"bob"                    => __( "Bob", "rawadd-core" ),
+			"hang"                   => __( "Hang", "rawadd-core" ),
+			"skew"                   => __( "Skew", "rawadd-core" ),
+			"skew-forward"           => __( "Skew Forward", "rawadd-core" ),
+			"skew-backward"          => __( "Skew Backward", "rawadd-core" ),
+			"wobble-vertical"        => __( "Wobble Vertical", "rawadd-core" ),
+			"wobble-horizontal"      => __( "Wobble Horizontal", "rawadd-core" ),
+			"wobble-to-bottom-right" => __( "Wobble To Bottom Right", "rawadd-core" ),
+			"wobble-to-top-right"    => __( "Wobble To Top Right", "rawadd-core" ),
+			"wobble-top"             => __( "Wobble Top", "rawadd-core" ),
+			"wobble-bottom"          => __( "Wobble Bottom", "rawadd-core" ),
+			"wobble-skew"            => __( "Wobble Skew", "rawadd-core" ),
+			"buzz"                   => __( "Buzz", "rawadd-core" ),
+			"buzz-out"               => __( "Buzz Out", "rawadd-core" ),
 		];
 	}
 
@@ -658,30 +608,36 @@ class Fns {
 	public static function contact_render( $instance ) {
 		ob_start();
 		?>
-		<div class="raw_addons-contact-widget-wrapper">
-			<ul>
+        <div class="raw_addons-contact-widget-wrapper">
+            <ul>
 				<?php if ( ! empty( $instance['address'] ) ) : ?>
-					<li>
-						<p><?php echo esc_html( $instance['address'] ); ?></p>
-					</li>
+                    <li>
+                        <p><?php echo esc_html( $instance['address'] ); ?></p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['phone'] ) ) : ?>
-					<li class="phone-no"><p><a target="_blank" href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a></p>
-					</li>
+                    <li class="phone-no"><p><a target="_blank"
+                                               href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a>
+                        </p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['mail'] ) ) : ?>
-					<li><p><a target="_blank" href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a></p>
-					</li>
+                    <li><p><a target="_blank"
+                              href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a>
+                        </p>
+                    </li>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $instance['website'] ) ) : ?>
-					<li><p><a target="_blank" href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a></p>
-					</li>
+                    <li><p><a target="_blank"
+                              href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a>
+                        </p>
+                    </li>
 				<?php endif; ?>
-			</ul>
-		</div>
+            </ul>
+        </div>
 		<?php
 		return ob_get_clean();
 	}
@@ -805,7 +761,7 @@ class Fns {
 	}
 
 	public static function loader_spin() {
-		echo '<div class="dowp-loader"><div></div><div></div></div>';
+		echo '<div class="rawadd-loader"><div></div><div></div></div>';
 	}
 
 	public static function html_all( $html, $all_html = false, $echo = true ) {
@@ -823,7 +779,7 @@ class Fns {
 		}
 	}
 
-	public static function html( $html, $context = '', $echo = true ) {
+	public static function html_old( $html, $context = '', $echo = true ) {
 
 		if ( 'plain' === $context ) {
 			$tags = [
@@ -1010,9 +966,89 @@ class Fns {
 		if ( $echo ) {
 			echo wp_kses( $html, $tags );
 		} else {
-			return $html;
+			return wp_kses( $html, $tags );
 		}
 
+	}
+
+	/**
+	 * Print HTML with wp_kses
+	 *
+	 * @param $html
+	 * @param $context
+	 * @param $echo
+	 *
+	 * @return string|void
+	 */
+	public static function html( $html, $context = '', $echo = true ) {
+		// Define reusable tag configurations
+		$base_tags = [
+			'a'      => [ 'href' => [], 'class' => [], 'rel' => [], 'title' => [], 'target' => [] ],
+			'b'      => [],
+			'img'    => [ 'src' => [], 'alt' => [], 'class' => [], 'width' => [], 'height' => [], 'srcset' => [] ],
+			'p'      => [ 'class' => [] ],
+			'span'   => [ 'class' => [], 'style' => [], 'title' => [] ],
+			'strong' => [],
+			'br'     => [],
+		];
+
+		// Context-specific tag adjustments
+		$tags_by_context = [
+			'plain'       => [
+				'a'    => [ 'href' => [] ],
+				'b'    => [],
+				'span' => [ 'class' => [] ],
+				'p'    => [ 'class' => [] ]
+			],
+			'social'      => [ 'a' => [ 'href' => [] ], 'b' => [] ],
+			'allow_link'  => array_merge( $base_tags, [ 'img' => $base_tags['img'] ] ),
+			'allow_title' => array_merge( $base_tags, [ 'strong' => [], 'br' => [] ] ),
+			'default'     => array_merge( $base_tags, [
+				'abbr'       => [ 'title' => [] ],
+				'blockquote' => [ 'cite' => [] ],
+				'code'       => [],
+				'del'        => [ 'datetime' => [], 'title' => [] ],
+				'div'        => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h1'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h2'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h3'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h4'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h5'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'h6'         => [ 'class' => [], 'style' => [], 'title' => [], 'id' => [] ],
+				'i'          => [ 'class' => [] ],
+				'li'         => [ 'class' => [] ],
+				'ol'         => [ 'class' => [] ],
+				'ul'         => [ 'class' => [] ],
+				'iframe'     => [
+					'class'                 => [],
+					'id'                    => [],
+					'name'                  => [],
+					'src'                   => [],
+					'title'                 => [],
+					'frameBorder'           => [],
+					'width'                 => [],
+					'height'                => [],
+					'scrolling'             => [],
+					'allow'                 => [],
+					'allowvr'               => [],
+					'allowFullScreen'       => [],
+					'webkitallowfullscreen' => [],
+					'mozallowfullscreen'    => [],
+					'loading'               => []
+				],
+			] ),
+		];
+
+		// Determine tags for the given context
+		$tags = $tags_by_context[ $context ] ?? $tags_by_context['default'];
+
+		// If echo is false, return the sanitized HTML
+		if ( ! $echo ) {
+			return wp_kses( $html, $tags );
+		}
+
+		// Echo the sanitized HTML
+		echo wp_kses( $html, $tags );
 	}
 
 	/**
@@ -1033,7 +1069,7 @@ class Fns {
 
 	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
 		?>
-		<div class="separate-meta">
+        <div class="separate-meta">
 			<?php
 			PostMeta::get_meta( $post_type, [
 				'with_list' => false,
@@ -1041,19 +1077,19 @@ class Fns {
 				'include'   => $includes,
 			] );
 			?>
-		</div>
+        </div>
 		<?php
 
 	}
 
 	public static function entry_content( $limit = '' ) {
-		$length = $limit ?: neuzin_option( 'dowp_excerpt_limit' );
+		$length = $limit ?: neuzin_option( 'rawadd_excerpt_limit' );
 		echo wp_trim_words( get_the_excerpt(), $length );
 	}
 
 	public static function read_more( $readmore_text, $show_btn_icon, $btn_icon ) {
 		?>
-		<a class="btn dowp-read-more" href="<?php the_permalink(); ?>">
+        <a class="btn rawadd-read-more" href="<?php the_permalink(); ?>">
 			<?php
 			echo esc_html( $readmore_text );
 
@@ -1065,7 +1101,7 @@ class Fns {
 				}
 			}
 			?>
-		</a>
+        </a>
 		<?php
 	}
 
@@ -1094,11 +1130,11 @@ class Fns {
 		$suffix = $reading_suffix ? ' ' . $reading_suffix : null;
 
 		/* translators: used time as singular and plular */
-		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'dowp' ), $m );
+		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'rawadd' ), $m );
 
 		if ( $m < 1 ) {
 			/* translators: used time as singular and plular */
-			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'dowp' ), $s );
+			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'rawadd' ), $s );
 		}
 
 		return $text . $suffix;
@@ -1111,7 +1147,7 @@ class Fns {
 			$post_id = get_the_ID();
 		}
 		$views_class = '';
-		$count_key   = 'dowp_post_views';
+		$count_key   = 'rawadd_post_views';
 		$view_count  = get_post_meta( $post_id, $count_key, true );
 
 		if ( ! empty( $view_count ) ) {
@@ -1158,6 +1194,47 @@ class Fns {
 		// Return true if the color is dark, otherwise false
 		return $luminance < 0.8;
 	}
+
+	/**
+     * Hex To RGBA
+     *
+	 * @param $hex
+	 * @param $alpha
+	 *
+	 * @return string
+	 */
+	public static function hex_to_rgba($color, $alpha = 1) {
+		// If the color is already rgba, return it directly
+		if (stripos($color, 'rgba') === 0) {
+			return $color;
+		}
+
+		// If the color is rgb, add the alpha value and return as rgba
+		if (stripos($color, 'rgb') === 0) {
+			return str_replace('rgb', 'rgba', $color) . ", $alpha)";
+		}
+
+		// Handle hexadecimal colors
+		$color = str_replace('#', '', $color);
+
+		// Handle shorthand hex
+		if (strlen($color) === 3) {
+			$color = $color[0] . $color[0] . $color[1] . $color[1] . $color[2] . $color[2];
+		}
+
+		// Convert hex to RGB
+		$r = hexdec(substr($color, 0, 2));
+		$g = hexdec(substr($color, 2, 2));
+		$b = hexdec(substr($color, 4, 2));
+
+		// Handle alpha if present in hex
+		if (strlen($color) === 8) {
+			$alpha = round(hexdec(substr($color, 6, 2)) / 255, 2);
+		}
+
+		return "rgba($r, $g, $b, $alpha)";
+	}
+
 
 	/**
 	 * Post Layout Data
@@ -1214,6 +1291,7 @@ class Fns {
 
 		return $data['hide_images'] == 0 || $data['hide_images'] >= $count;
 	}
+
 
 }
 

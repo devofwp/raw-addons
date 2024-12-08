@@ -24,13 +24,11 @@ use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
-<div class="dowp-contact-info">
+<div class="rawadd-contact-info">
 	<div class="content-holder">
 		<?php
 		if ( $title ) :
-			Fns::heading( $title_tag, 'start', 'info-title' );
-			Fns::raw_kses( $title, 'allow_title' );
-			Fns::heading( $title_tag, 'end' );
+			Fns::allow_html_tag( $title, $title_tag, 'info-title' );
 		endif;
 		?>
 		<ul class="contact-list">

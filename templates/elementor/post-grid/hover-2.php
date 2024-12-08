@@ -41,9 +41,7 @@ use RawAddons\Helper\Fns;
 			}
 			?>
 
-			<?php Fns::heading( $title_tag, 'start', 'entry-title default-max-width' ); ?>
-			<a href="<?php echo esc_url( get_permalink() ) ?>"><?php the_title() ?></a>
-			<?php Fns::heading( $title_tag, 'end' ); ?>
+			<?php Fns::post_title_with_tag( $title_tag ); ?>
 		</header>
 
 		<?php

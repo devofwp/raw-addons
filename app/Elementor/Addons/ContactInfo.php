@@ -31,8 +31,8 @@ class ContactInfo extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Contact Info', 'raw-addons' );
-		$this->dowp_base = 'dowp-contact-info';
+		$this->rawadd_name = esc_html__( 'Contact Info', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-contact-info';
 		parent::__construct( $data, $args );
 	}
 
@@ -43,7 +43,7 @@ class ContactInfo extends ElementorBase {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section(
-			'dowp_info_box',
+			'rawadd_info_box',
 			[
 				'label' => esc_html__( 'Contact Info Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -145,7 +145,7 @@ class ContactInfo extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info-box .content-align *' => 'text-align: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-contact-info-box .content-align *' => 'text-align: {{VALUE}} !important',
 				],
 				'toggle'    => true,
 			]
@@ -183,7 +183,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .info-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .info-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -193,7 +193,7 @@ class ContactInfo extends ElementorBase {
 			[
 				'name'     => 'title_typography',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-contact-info .info-title',
+				'selector' => '{{WRAPPER}} .rawadd-contact-info .info-title',
 			]
 		);
 
@@ -212,7 +212,7 @@ class ContactInfo extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-contact-info .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-contact-info .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -235,7 +235,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -246,7 +246,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Link Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -257,7 +257,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Link Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -267,7 +267,7 @@ class ContactInfo extends ElementorBase {
 			[
 				'name'     => 'list_item_typo',
 				'label'    => esc_html__( 'List Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-contact-info .contact-list li',
+				'selector' => '{{WRAPPER}} .rawadd-contact-info .contact-list li',
 			]
 		);
 
@@ -286,7 +286,7 @@ class ContactInfo extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -305,7 +305,7 @@ class ContactInfo extends ElementorBase {
 			[
 				'name'     => 'list_item_heading_typo',
 				'label'    => esc_html__( 'List Heading Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-contact-info .contact-list li span',
+				'selector' => '{{WRAPPER}} .rawadd-contact-info .contact-list li span',
 			]
 		);
 
@@ -315,7 +315,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Heading Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li span' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -334,7 +334,7 @@ class ContactInfo extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li span' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li span' => 'margin-right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -362,7 +362,7 @@ class ContactInfo extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li :is(i, svg)' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li :is(i, svg)' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -373,7 +373,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -392,7 +392,7 @@ class ContactInfo extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li :is(i, svg)' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li :is(i, svg)' => 'margin-right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -411,7 +411,7 @@ class ContactInfo extends ElementorBase {
 			[
 				'name'     => 'list_item_phone_typo',
 				'label'    => esc_html__( 'Phone Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-contact-info .contact-list li.phone-no a',
+				'selector' => '{{WRAPPER}} .rawadd-contact-info .contact-list li.phone-no a',
 			]
 		);
 
@@ -421,7 +421,7 @@ class ContactInfo extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Phone Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-contact-info .contact-list li.phone-no a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-contact-info .contact-list li.phone-no a' => 'color: {{VALUE}}',
 				],
 			]
 		);

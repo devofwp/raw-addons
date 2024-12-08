@@ -30,8 +30,8 @@ class Button extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Button', 'raw-addons' );
-		$this->dowp_base = 'dowp-button';
+		$this->rawadd_name = esc_html__( 'Button', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-button';
 		parent::__construct( $data, $args );
 	}
 
@@ -112,7 +112,7 @@ class Button extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-button' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-button' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -133,7 +133,7 @@ class Button extends ElementorBase {
 			[
 				'name'     => 'button_typo',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-button .btn',
 			]
 		);
 
@@ -144,7 +144,7 @@ class Button extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -155,7 +155,7 @@ class Button extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-button .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-button .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -179,7 +179,7 @@ class Button extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-button .btn' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-button .btn' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -202,7 +202,7 @@ class Button extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-button .btn' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-button .btn' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -225,7 +225,7 @@ class Button extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-button .btn span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-button .btn span' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -241,7 +241,7 @@ class Button extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-button .btn',
+				'selector'       => '{{WRAPPER}} .rawadd-button .btn',
 			]
 		);
 
@@ -249,7 +249,7 @@ class Button extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'selector' => '{{WRAPPER}} .dowp-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-button .btn',
 			]
 		);
 
@@ -258,7 +258,7 @@ class Button extends ElementorBase {
 			[
 				'name'     => 'button_box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-button .btn',
 			]
 		);
 
@@ -277,7 +277,7 @@ class Button extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-button .btn:hover span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-button .btn:hover span' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -293,7 +293,7 @@ class Button extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-button .btn:hover',
+				'selector'       => '{{WRAPPER}} .rawadd-button .btn:hover',
 			]
 		);
 
@@ -301,7 +301,7 @@ class Button extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_hover_border',
-				'selector' => '{{WRAPPER}} .dowp-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-button .btn:hover',
 			]
 		);
 
@@ -310,7 +310,7 @@ class Button extends ElementorBase {
 			[
 				'name'     => 'button_hover_box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-button .btn:hover',
 			]
 		);
 
@@ -360,8 +360,8 @@ class Button extends ElementorBase {
 					'size' => 14,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-button .btn i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .dowp-button .btn svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-button .btn i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-button .btn svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -372,8 +372,8 @@ class Button extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-button .btn i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-button .btn svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-button .btn i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-button .btn svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);

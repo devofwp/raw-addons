@@ -31,13 +31,13 @@ class Counter extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Counter', 'raw-addons' );
-		$this->dowp_base = 'dowp-counter';
+		$this->rawadd_name = esc_html__( 'Counter', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-counter';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'dowp-counterup', 'dowp-waypoints' ];
+		return [ 'rawadd-counterup', 'rawadd-waypoints' ];
 	}
 
 	/**
@@ -138,7 +138,7 @@ class Counter extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-counter-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-counter-wrapper' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -160,7 +160,7 @@ class Counter extends ElementorBase {
 			[
 				'name'     => 'counter_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-number',
+				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number',
 			]
 		);
 
@@ -168,7 +168,7 @@ class Counter extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'counter_color',
-				'selector' => '{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-number',
+				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number',
 			]
 		);
 
@@ -178,7 +178,7 @@ class Counter extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Stroke Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-number' => '-webkit-text-stroke: 2px {{VALUE}}',
+					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number' => '-webkit-text-stroke: 2px {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'style-2',
@@ -200,7 +200,7 @@ class Counter extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-number' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -211,7 +211,7 @@ class Counter extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dot Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-counter-wrapper.style-3 .dowp-counter-box:before' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-counter-wrapper.style-3 .rawadd-counter-box:before' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'style-3',
@@ -235,7 +235,7 @@ class Counter extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-label',
+				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-label',
 			]
 		);
 
@@ -245,7 +245,7 @@ class Counter extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-label' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-label' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -264,7 +264,7 @@ class Counter extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-counter-wrapper .dowp-counter-box .counter-label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -329,7 +329,7 @@ class Counter extends ElementorBase {
 			[
 				'name'     => 'icon_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-counter-wrapper .bg-shape',
+				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .bg-shape',
 			]
 		);
 
@@ -339,7 +339,7 @@ class Counter extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-counter-wrapper .bg-shape' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-counter-wrapper .bg-shape' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -358,7 +358,7 @@ class Counter extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-counter-wrapper .bg-shape' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-counter-wrapper .bg-shape' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);

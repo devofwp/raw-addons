@@ -15,7 +15,7 @@
  */
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 ?>
-<div class="dowp-logo-slider">
+<div class="rawadd-logo-slider">
     <div class="row <?php echo esc_attr( $item_space );?>">
         <?php foreach ( $logos as $logo ):
             $attr = '';
