@@ -30,12 +30,12 @@
 
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
+$thumbnail_size = 'full';
 ?>
 
-<div class="dwp-info-box-wrapper">
+<div class="rawadd-info-box-wrapper <?php echo esc_attr( $layout )?>">
 	<div class="service-box">
 		<header class="icon-holder">
-			<a <?php Fns::link_attr( $link ); ?>>
 				<?php
 				if ( 'image' == $icon_type ) {
 					echo "<div class='img-wrap animate-trigger'>";
@@ -47,19 +47,21 @@ use Elementor\Icons_Manager;
 					echo '</div>';
 				}
 				?>
-			</a>
 		</header>
 
 		<div class="content-holder">
 			<?php if ( $title ) : ?>
 				<h3 class="info-title">
-					<a <?php Fns::link_attr( $link ); ?>>
-						<?php echo wp_kses_post( $title ); ?>
-					</a>
+					<?php Fns::link_button( $link, $title ); ?>
 				</h3>
 			<?php endif; ?>
 
-			<?php if ( ! empty( $content ) ) : ?>
+			<?php if ( ! empty( $subtitle ) ) : ?>
+				<div class="subtitle"><?php echo wp_kses_post( $subtitle ); ?></div>
+			<?php endif; ?>
+
+
+            <?php if ( ! empty( $content ) ) : ?>
 				<div class="text"><?php echo wp_kses_post( $content ); ?></div>
 			<?php endif; ?>
 

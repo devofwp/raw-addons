@@ -23,7 +23,7 @@ use Elementor\Icons_Manager;
 					Icons_Manager::render_icon( $item['list_icon'] );
 				}
 				?>
-				<span><?php echo Fns::raw_kses( $item['title'], 'allow_title' ); ?></span>
+				<span><?php echo Fns::html( $item['title'], 'allow_title' ); ?></span>
 				</a>
 			</li>
 			<?php

@@ -5,72 +5,35 @@
 	.rawadd-counter-box {
 		position: relative;
 		display: inline-block;
+	}
 
+	.counter-number {
+		display: inline-flex;
+		font-size: 56px;
+		font-weight: 700;
+		line-height: 1.2;
+		background-clip: text;
+		color: transparent;
+		background-color: $title_color;
+	}
+
+	.counter-label {
+		font-size: 18px;
+		font-weight: 600;
+		color: $body_color;
+		line-height: 1;
+	}
+
+	//Stroke Title
+	.stroke-title-yes & {
 		.counter-number {
-			display: inline-flex;
-			font-size: 100px;
-			font-weight: 700;
-			line-height: 1.2;
-			background-clip: text;
 			color: transparent;
-			background-color: $title_color;
-		}
-
-		.counter-label {
-			font-size: 18px;
-			font-weight: 600;
-			color: $body_color;
-			line-height: 1;
+			text-decoration: none;
+			-webkit-text-stroke: 2px #565656;
+			background-color: $white_color;
+			@include transition_default;
 		}
 	}
 
-	//Style 2
-	&.style-2 {
-		.rawadd-counter-box {
-			.counter-number {
-				color: transparent;
-				text-decoration: none;
-				-webkit-text-stroke: 2px #565656;
-				background-color: $white_color;
-				@include transition_default;
-			}
-		}
-	}
-
-	//Style 3
-	&.style-3 {
-		.rawadd-counter-box {
-			padding-left: 48px;
-
-			&:before {
-				position: absolute;
-				content: "";
-				height: 30px;
-				width: 30px;
-				background-color: #c5ec4f;
-				top: 50%;
-				transform: translateY(-50%);
-				left: 0;
-				border-radius: 50%;
-			}
-
-			.counter-number {
-				font-size: 50px;
-			}
-
-			.counter-label {
-				font-size: $base_fs;
-			}
-		}
-	}
-
-	//Style 4
-	&.style-4 {
-		.rawadd-counter-box {
-			display: flex;
-			align-items: center;
-			column-gap: 12px;
-		}
-	}
 }
 

@@ -137,7 +137,7 @@ $query = new WP_Query( $args );
 							                <?php if ( $i > 1 ){ echo esc_html( ', ' ); } ?><a href="<?php echo esc_url( $link ); ?>">
 							                <?php echo esc_html( $term_list->name ); ?></a><?php $i++; } } ?></span>
 			                <?php } if ( $content_display == 'yes' ) { ?>
-                                <div class="project-excerpt"><?php Fns::raw_kses( $content , false ); ?></div>
+                                <div class="project-excerpt"><?php Fns::html( $content , false ); ?></div>
 			                <?php } ?>
                         </div>
 

@@ -153,7 +153,7 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function el_link( $link, $context = 'start', $class = 'dwp-link', $empty_check = false ) {
+	public static function el_link( $link, $context = 'start', $class = 'rawadd-link', $empty_check = false ) {
 
 		if ( $empty_check && empty( $link['url'] ) ) {
 			return;
@@ -185,6 +185,26 @@ class Fns {
 	 *
 	 * @return void
 	 */
+	public static function link_button( $link, $title = '' ) {
+		if ( ! empty( $link['url'] ) ) {
+			$attr = "href={$link['url']}";
+			$attr .= ! empty( $link['is_external'] ) ? " target=_blank" : '';
+			$attr .= ! empty( $link['nofollow'] ) ? " rel=nofollow" : '';
+
+			printf( "<a %s>%s</a>", $attr, $title );
+		} else {
+			self::html( $title );
+		}
+	}
+
+	/**
+	 * Link Attribute
+	 *
+	 * @param $link
+	 *
+	 * @return void
+	 */
+
 	public static function link_attr( $link ) {
 		if ( empty( $link['url'] ) ) {
 			return;
@@ -209,7 +229,7 @@ class Fns {
 			return;
 		}
 
-        $allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
+		$allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
 			'h1',
 			'h2',
 			'h3',
@@ -980,7 +1000,7 @@ class Fns {
 	 *
 	 * @return string|void
 	 */
-	public static function html( $html, $context = '', $echo = true ) {
+	public static function html( $html, $context = 'plain', $echo = true ) {
 		// Define reusable tag configurations
 		$base_tags = [
 			'a'      => [ 'href' => [], 'class' => [], 'rel' => [], 'title' => [], 'target' => [] ],
@@ -1196,40 +1216,40 @@ class Fns {
 	}
 
 	/**
-     * Hex To RGBA
-     *
+	 * Hex To RGBA
+	 *
 	 * @param $hex
 	 * @param $alpha
 	 *
 	 * @return string
 	 */
-	public static function hex_to_rgba($color, $alpha = 1) {
+	public static function hex_to_rgba( $color, $alpha = 1 ) {
 		// If the color is already rgba, return it directly
-		if (stripos($color, 'rgba') === 0) {
+		if ( stripos( $color, 'rgba' ) === 0 ) {
 			return $color;
 		}
 
 		// If the color is rgb, add the alpha value and return as rgba
-		if (stripos($color, 'rgb') === 0) {
-			return str_replace('rgb', 'rgba', $color) . ", $alpha)";
+		if ( stripos( $color, 'rgb' ) === 0 ) {
+			return str_replace( 'rgb', 'rgba', $color ) . ", $alpha)";
 		}
 
 		// Handle hexadecimal colors
-		$color = str_replace('#', '', $color);
+		$color = str_replace( '#', '', $color );
 
 		// Handle shorthand hex
-		if (strlen($color) === 3) {
+		if ( strlen( $color ) === 3 ) {
 			$color = $color[0] . $color[0] . $color[1] . $color[1] . $color[2] . $color[2];
 		}
 
 		// Convert hex to RGB
-		$r = hexdec(substr($color, 0, 2));
-		$g = hexdec(substr($color, 2, 2));
-		$b = hexdec(substr($color, 4, 2));
+		$r = hexdec( substr( $color, 0, 2 ) );
+		$g = hexdec( substr( $color, 2, 2 ) );
+		$b = hexdec( substr( $color, 4, 2 ) );
 
 		// Handle alpha if present in hex
-		if (strlen($color) === 8) {
-			$alpha = round(hexdec(substr($color, 6, 2)) / 255, 2);
+		if ( strlen( $color ) === 8 ) {
+			$alpha = round( hexdec( substr( $color, 6, 2 ) ) / 255, 2 );
 		}
 
 		return "rgba($r, $g, $b, $alpha)";

@@ -8,6 +8,7 @@
 namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
@@ -49,6 +50,16 @@ class VideoIcon extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$this->general_settings();
+		$this->image_settings();
+		$this->button_settings();
+	}
+
+	/**
+	 * General Settings
+	 * @return void
+	 */
+	protected function general_settings() {
 		$this->start_controls_section(
 			'sec_general',
 			[
@@ -58,19 +69,20 @@ class VideoIcon extends ElementorBase {
 		);
 
 		$this->add_control(
-			'layout',
+			'style',
 			[
-				'label'   => __( 'Video Style', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'icon-style1',
-				'options' => [
-					'style1' => __( 'Video 01', 'raw-addons' ),
-					'style2' => __( 'Video 02', 'raw-addons' ),
+				'label'        => __( 'Style', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SELECT,
+				'default'      => 'backgrounded',
+				'options'      => [
+					'backgrounded' => esc_html__( 'Backgrounded', 'raw-addons' ),
+					'bordered'     => esc_html__( 'Bordered', 'raw-addons' ),
 				],
+				'prefix_class' => 'ripple-',
 			]
 		);
 
-		$this->add_control(
+		/*$this->add_control(
 			'image',
 			[
 				'label'   => __( 'Choose Image', 'raw-addons' ),
@@ -79,20 +91,14 @@ class VideoIcon extends ElementorBase {
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
 				],
 			]
-		);
+		);*/
+
 
 		$this->add_control(
 			'video_url',
 			[
 				'label'       => __( 'Video URL', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'dynamic'     => [
-					'active'     => true,
-					'categories' => [
-						TagsModule::POST_META_CATEGORY,
-						TagsModule::URL_CATEGORY,
-					],
-				],
 				'placeholder' => __( 'Enter your URL', 'raw-addons' ),
 				'default'     => 'https://www.youtube.com/watch?v=1iIZeIy7TqM',
 				'label_block' => true,
@@ -105,34 +111,10 @@ class VideoIcon extends ElementorBase {
 				'label'       => __( 'Button Text', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter button text', 'raw-addons' ),
-				'default'     => __( 'Play Video', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
 
-		$this->add_responsive_control(
-			'wrap_height',
-			[
-				'label'      => __( 'Wrapper Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'vh' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 1000,
-						'step' => 1,
-					],
-					'vh' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
 
 		$this->add_control(
 			'text_align',
@@ -160,31 +142,123 @@ class VideoIcon extends ElementorBase {
 			]
 		);
 
-		$this->add_responsive_control(
-			'align',
+		$this->end_controls_section();
+	}
+
+	protected function image_settings() {
+		$this->start_controls_section(
+			'image_settings',
 			[
-				'label'     => __( 'Horizontal Align', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'center',
-				'options'   => [
-					''              => __( 'Default', 'raw-addons' ),
-					'flex-start'    => __( 'Start', 'raw-addons' ),
-					'center'        => __( 'Center', 'raw-addons' ),
-					'flex-end'      => __( 'End', 'raw-addons' ),
-					'space-between' => __( 'Space Between', 'raw-addons' ),
-					'space-around'  => __( 'Space Around', 'raw-addons' ),
-					'space-evenly'  => __( 'Space Evenly', 'raw-addons' ),
+				'label'     => esc_html__( 'Image Style', 'raw-addons' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'           => 'video',
+				'label'          => __( 'Background Image', 'raw-addons' ),
+				'types'          => [ 'classic' ],
+				'fields_options' => [
+					'background' => [
+						'label'   => esc_html__( 'Choose Image', 'raw-addons' ),
+					],
+					'position' => [
+						'default' => 'center center',
+					],
+					'size' => [
+						'default' => 'cover',
+					],
 				],
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'justify-content: {{VALUE}}; display:flex',
+				'exclude'        => [ 'gradient', 'video', 'color' ],
+				'selector'       => '{{WRAPPER}} .rawadd-video-icon-wrapper',
+			]
+		);
+
+		$this->add_responsive_control(
+			'image_height',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Image Height', 'raw-addons' ),
+				'size_units' => [ 'px', 'vh' ],
+				'range'      => [
+					'px' => [
+						'min' => 100,
+						'max' => 2000,
+					],
+					'vh' => [
+						'min' => 5,
+						'max' => 100,
+					],
+				],
+				'condition'  => [
+					'video_image[url]!' => ''
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-video-icon-wrapper.has-image' => 'height: {{SIZE}}{{UNIT}};',
+				],
+				'separator'  => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'image_radius',
+			[
+				'label'      => __( 'Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
 				],
 			]
 		);
 
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'           => 'image_overlay',
+				'label'          => __( 'Background', 'raw-addons' ),
+				'types'          => [ 'classic', 'gradient' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Overlay', 'raw-addons' ),
+					],
+				],
+				'exclude'        => [ 'image' ],
+				'selector'       => '{{WRAPPER}} .rawadd-video-icon-wrapper.has-image::before',
+				'condition'  => [
+					'video_image[url]!' => ''
+				],
+			]
+		);
+
+		$this->add_group_control(
+		    Group_Control_Border::get_type(),
+		    [
+		        'name'     => 'video-border',
+		        'label'    => __( 'Video Border', 'raw-addons' ),
+		        'selector' => '{{WRAPPER}} .rawadd-video-icon-wrapper',
+		    ]
+		);
+
+		$this->add_group_control(
+		    \Elementor\Group_Control_Box_Shadow::get_type(),
+		    [
+		        'name' => 'video_box_shadow',
+		        'selector' => '{{WRAPPER}} .rawadd-video-icon-wrapper',
+		    ]
+		);
+
 		$this->end_controls_section();
+	}
 
 
-		//Play Button Style
+	/**
+	 * Button Settings
+	 * @return void
+	 */
+	protected function button_settings() {
 		$this->start_controls_section(
 			'button_style',
 			[
@@ -201,59 +275,22 @@ class VideoIcon extends ElementorBase {
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
-						'min'  => 0,
-						'max'  => 3,
-						'step' => 0.1,
+						'min'  => 30,
+						'max'  => 300,
+						'step' => 5,
 					],
 				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 1,
-				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper .icon-box' => 'transform: scale({{SIZE}});',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon' => 'width:{{SIZE}}px;height:{{SIZE}}px;',
 				],
 			]
 		);
 
 		$this->add_control(
-			'button_spacing',
+			'button_icon',
 			[
-				'label'      => __( 'Button Spacing', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper .icon-box' => 'margin-right:{{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'rawadd_animation_duration',
-			[
-				'label'     => __( 'Animation Duration', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::NUMBER,
-				'min'       => 1,
-				'max'       => 10,
-				'step'      => 1,
-				'default'   => '2',
-				'selectors' => [
-					'{{WRAPPER}} .icon-style1 .rawadd-ripple-effect' => 'animation-duration:{{VALUE}}s;',
-				],
-				'condition' => [
-					'layout' => [ 'style1' ],
-				],
+				'label' => esc_html__( 'Choose Icon', 'raw-addons' ),
+				'type' => \Elementor\Controls_Manager::ICONS,
 			]
 		);
 
@@ -272,7 +309,7 @@ class VideoIcon extends ElementorBase {
 			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Play Icon Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon' => 'color: {{VALUE}}',
 				],
@@ -283,54 +320,10 @@ class VideoIcon extends ElementorBase {
 			'icon_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Button Background', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon' => 'background-color: {{VALUE}}',
 				],
-			]
-		);
-
-		$this->add_control(
-			'icon_ripple_color',
-			[
-				'type'  => Controls_Manager::COLOR,
-				'label' => esc_html__( 'Icon Ripple Color', 'raw-addons' ),
-				'alpha' => false,
-				'default' => '#FFFFFF',
-			]
-		);
-
-		$this->add_responsive_control(
-			'ripple_opacity',
-			[
-				'label'      => __( 'Ripple Opacity', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ '%' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 1,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper .rawadd-ripple-effect' => 'opacity: {{SIZE}};',
-				],
-			]
-		);
-
-
-		$this->add_control(
-			'animation_border2_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Animate Border Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .icon-style2 .video-popup-icon .rawadd-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon .rawadd-ripple-effect::after' => 'border-color: {{VALUE}}',
-				],
-				'condition' => [
-					'layout' => 'style2'
-				]
 			]
 		);
 
@@ -347,7 +340,7 @@ class VideoIcon extends ElementorBase {
 			'button_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Play Icon Hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon:hover' => 'color: {{VALUE}}',
 				],
@@ -358,30 +351,41 @@ class VideoIcon extends ElementorBase {
 			'button_bg_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Background Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Button Background Hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
 
-		$this->add_control(
-			'animation_border2_color_hover',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Animate Border Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .icon-style2 .video-popup-icon:hover .rawadd-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon:hover .rawadd-ripple-effect::after' => 'border-color: {{VALUE}}',
-				],
-				'condition' => [
-					'layout' => 'style2'
-				]
-			]
-		);
 
 		$this->end_controls_tab();
 
+
+		$this->add_control(
+			'ripple_style',
+			[
+				'label'     => __( 'Ripple Style', 'raw-addons' ),
+				'type'      => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+
+		$this->add_control(
+			'ripple_circle_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Ripple Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}}.ripple-backgrounded .ripple-circle' => '--rippleColor: {{VALUE}}',
+					'{{WRAPPER}}.ripple-bordered .video-popup-icon' => '--rippleColor2: {{VALUE}}',
+				],
+			]
+		);
+
 		$this->end_controls_tabs();
+
 
 		$this->add_control(
 			'text_style',
@@ -389,15 +393,21 @@ class VideoIcon extends ElementorBase {
 				'label'     => __( 'Text Style', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
+				'condition' => [
+					'button_text!' => ''
+				]
 			]
 		);
 
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
-				'name'     => 'content_typography',
-				'label'    => __( 'Text Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-video-icon-wrapper .button-text',
+				'name'      => 'content_typography',
+				'label'     => __( 'Text Typography', 'raw-addons' ),
+				'selector'  => '{{WRAPPER}} .rawadd-video-icon-wrapper .button-text',
+				'condition' => [
+					'button_text!' => ''
+				]
 			]
 		);
 
@@ -409,55 +419,14 @@ class VideoIcon extends ElementorBase {
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-video-icon-wrapper .button-text' => 'color: {{VALUE}}',
 				],
-			]
-		);
-
-		$this->add_control(
-			'text_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text Hover Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper .button-text:hover' => 'color: {{VALUE}}',
-				],
+				'condition' => [
+					'button_text!' => ''
+				]
 			]
 		);
 
 		$this->end_controls_section();
 
-		$this->start_controls_section(
-			'box_style',
-			[
-				'label' => esc_html__( 'Box Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_responsive_control(
-			'radius',
-			[
-				'label'      => __( 'Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper'        => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-					'{{WRAPPER}} .rawadd-video-icon-wrapper:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'overlay_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-video-icon-wrapper:before' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
 	}
 
 	/**

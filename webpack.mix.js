@@ -61,17 +61,24 @@ mix
     .scripts('src/js/admin/admin.js', `assets/js/admin/admin${min}.js`)
 
     //Lib frontend
+    .scripts('src/lib/waypoints.js', `assets/js/lib/waypoints.min.js`)
     .scripts('src/lib/slick.js', `assets/js/lib/slick.min.js`)
     .scripts('src/lib/swiper.js', `assets/js/lib/swiper.min.js`)
+    .scripts('src/lib/magnific-popup.js', `assets/js/lib/magnific-popup.min.js`)
+    .scripts('src/lib/counterup.js', `assets/js/lib/counterup.min.js`)
+
     //Lib admin
     .scripts('src/lib/rawadd-color-picker.js', `assets/js/lib/rawadd-color-picker.js`)
     .scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
-    .scripts('src/lib/select2.min.js', `assets/js/lib/select2.min.js`)
+    .scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
 
 //Merge all front-end js file
 if (mix.inProduction()) {
     mix.scripts([
+        'src/lib/waypoints.js',
         'src/lib/slick.js',
+        'src/lib/magnific-popup.js',
+        'src/lib/counterup.js',
         // 'src/lib/swiper.js',
         'src/js/frontend/scripts.js'
     ], 'assets/js/frontend/frontend.min.js');

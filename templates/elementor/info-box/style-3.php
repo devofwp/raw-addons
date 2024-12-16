@@ -27,7 +27,7 @@ use Elementor\Icons_Manager;
 $target   = $link['is_external'] ? ' target="_blank"' : '';
 $nofollow = $link['nofollow'] ? ' rel="nofollow"' : '';
 ?>
-<div class="dwp-info-box-wrap-3 dwp-info-box">
+<div class="rawadd-info-box-wrap-3 rawadd-info-box">
 	<div class="service-box <?php echo esc_attr( $bg_animation_2 ) ?>">
 		<div class="icon-holder <?php echo esc_attr( $bg_animation . ' ' . $icon_animation . ' ' . $image_invert ) ?>">
 			<?php

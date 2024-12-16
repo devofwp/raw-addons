@@ -46,6 +46,18 @@ class Counter extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$this->general_settings();
+		$this->counter_settings();
+		$this->title_settings();
+	}
+
+
+	/**
+	 * General Settings
+	 *
+	 * @return void
+	 */
+	protected function general_settings() {
 		$this->start_controls_section(
 			'sec_general',
 			[
@@ -57,15 +69,15 @@ class Counter extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'       => esc_html__( 'Counter Layout', 'raw-addons' ),
-				'type'        => Controls_Manager::SELECT,
-				'options'   => [
+				'label'   => esc_html__( 'Counter Layout', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
 					'style-1' => __( 'Layout 01', 'raw-addons' ),
 					'style-2' => __( 'Layout 02', 'raw-addons' ),
 					'style-3' => __( 'Layout 03', 'raw-addons' ),
 					'style-4' => __( 'Layout 04', 'raw-addons' ),
 				],
-				'default'     => 'style-1',
+				'default' => 'style-1',
 			]
 		);
 
@@ -82,9 +94,9 @@ class Counter extends ElementorBase {
 		$this->add_control(
 			'number',
 			[
-				'label'       => esc_html__( 'Count Number', 'raw-addons' ),
-				'type'        => Controls_Manager::NUMBER,
-				'default'     => 567,
+				'label'   => esc_html__( 'Count Number', 'raw-addons' ),
+				'type'    => Controls_Manager::NUMBER,
+				'default' => 567,
 			]
 		);
 
@@ -92,6 +104,7 @@ class Counter extends ElementorBase {
 			'unit',
 			[
 				'label'       => esc_html__( 'Counter Unit', 'raw-addons' ),
+				'placeholder' => esc_html__( 'K+', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default'     => '',
@@ -101,19 +114,20 @@ class Counter extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'type'    => Controls_Manager::NUMBER,
-				'label'   => esc_html__( 'Counter Speed', 'raw-addons' ),
-				'default' => 5000,
-				'description' => esc_html__( 'The total duration of the count animation in milisecond eg. 5000', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'label'       => esc_html__( 'Counter Speed', 'raw-addons' ),
+				'default'     => 3000,
+				'description' => esc_html__( 'The total duration of the count animation in milisecond eg. 3000', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'steps',
 			[
-				'type'    => Controls_Manager::NUMBER,
-				'label'   => esc_html__( 'Counter Steps', 'raw-addons' ),
-				'default' => 10,
+				'type'        => Controls_Manager::NUMBER,
+				'label'       => esc_html__( 'Counter Steps', 'raw-addons' ),
+				'default'     => 10,
+				'min'         => 1,
 				'description' => esc_html__( 'Counter steps eg. 10', 'raw-addons' ),
 			]
 		);
@@ -145,7 +159,14 @@ class Counter extends ElementorBase {
 		);
 
 		$this->end_controls_section();
+	}
 
+	/**
+	 * Counter Settings
+	 *
+	 * @return void
+	 */
+	protected function counter_settings() {
 		// Counter number setting
 		$this->start_controls_section(
 			'counter_style',
@@ -164,11 +185,14 @@ class Counter extends ElementorBase {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
+		$this->add_control(
+			'stroke_title',
 			[
-				'name' => 'counter_color',
-				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number',
+				'label'        => esc_html__( 'Stroke Title', 'neuzin-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => false,
+				'return_value' => 'yes',
+				'prefix_class' => 'stroke-title-',
 			]
 		);
 
@@ -181,15 +205,15 @@ class Counter extends ElementorBase {
 					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number' => '-webkit-text-stroke: 2px {{VALUE}}',
 				],
 				'condition' => [
-					'layout' => 'style-2',
+					'stroke_title' => 'yes',
 				],
 			]
 		);
 
 		$this->add_control(
-			'counter_space',
+			'counter_gap',
 			[
-				'label'      => __( 'Counter Space', 'raw-addons' ),
+				'label'      => __( 'Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -200,27 +224,53 @@ class Counter extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-counter-wrapper .counter-number' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
 
-		$this->add_control(
-			'dot_color',
+		$this->add_responsive_control(
+			'counter_space',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dot Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-counter-wrapper.style-3 .rawadd-counter-box:before' => 'background-color: {{VALUE}}',
+				'label'              => __( 'Counter Spacing', 'raw-addons' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'allowed_dimensions' => 'vertical',
+				'default'            => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
 				],
-				'condition' => [
-					'layout' => 'style-3',
+				'selectors'          => [
+					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'           => 'counter_bg',
+				'selector'       => '{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-number',
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Counter Background', 'raw-addons' ),
+					],
 				],
 			]
 		);
 
 		$this->end_controls_section();
+	}
 
+	/**
+	 * Title Settings
+	 *
+	 * @return void
+	 */
+	protected function title_settings() {
 		// Title setting
 		$this->start_controls_section(
 			'title_style',
@@ -250,115 +300,22 @@ class Counter extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_space',
 			[
-				'label'      => __( 'Space', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
+				'label'              => __( 'Spacing', 'raw-addons' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'allowed_dimensions' => 'vertical',
+				'default'            => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
 				],
-				'selectors'  => [
+				'selectors'          => [
 					'{{WRAPPER}} .rawadd-counter-wrapper .rawadd-counter-box .counter-label' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-
-		// Counter shape setting
-		$this->start_controls_section(
-			'counter_shape_style',
-			[
-				'label' => esc_html__( 'Shape Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'layout' => 'style-1',
-				],
-			]
-		);
-		$this->add_control(
-			'shape_display',
-			[
-				'label'        => __( 'Shape Display', 'raw-addons' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'yes',
-				'default'      => 'no',
-			]
-		);
-		$this->add_control(
-			'counter_shape',
-			[
-				'label'       => esc_html__( 'Counter Shape', 'raw-addons' ),
-				'type'        => Controls_Manager::SELECT,
-				'default'     => 'shape-1',
-				'options'   => [
-					'shape-1' => __( 'Shape 01', 'raw-addons' ),
-					'shape-2' => __( 'Shape 02', 'raw-addons' ),
-					'shape-3' => __( 'Shape 03', 'raw-addons' ),
-					'shape-4' => __( 'Shape 04', 'raw-addons' ),
-				],
-				'condition'   => [
-					'shape_display' => 'yes',
-				],
-			]
-		);
-		$this->end_controls_section();
-
-		// Icon style
-		$this->start_controls_section(
-			'counter_icon_style',
-			[
-				'label' => esc_html__( 'Icon Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'layout!' => 'style-4',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'icon_typo',
-				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-counter-wrapper .bg-shape',
-			]
-		);
-
-		$this->add_control(
-			'icon_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-counter-wrapper .bg-shape' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'icon_space',
-			[
-				'label'      => __( 'Icon Space', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-counter-wrapper .bg-shape' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -372,7 +329,7 @@ class Counter extends ElementorBase {
 	 * @return void
 	 */
 	protected function render() {
-		$data  = $this->get_settings();
+		$data = $this->get_settings();
 		Fns::get_template( "elementor/counter/style-1", $data );
 	}
 
