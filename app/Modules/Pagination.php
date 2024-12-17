@@ -33,7 +33,7 @@ class Pagination {
 			$links[] = $paged + 2;
 			$links[] = $paged + 1;
 		}
-		echo '<div class="' . neuzin_option( 'dowp_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
+		echo '<div class="' . neuzin_option( 'rawadd_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
 
 		$previous_text = Svg::get_svg( 'arrow-right', false, '180' );
 		$next_text     = Svg::get_svg( 'arrow-right', false );

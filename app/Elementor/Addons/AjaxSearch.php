@@ -29,13 +29,13 @@ class AjaxSearch extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Ajax Search', 'raw-addons' );
-		$this->dowp_base = 'dowp-ajax-search';
+		$this->rawadd_name = esc_html__( 'Ajax Search', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-ajax-search';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'dowp-nice-select' ];
+		return [ 'rawadd-nice-select' ];
 	}
 
 	/**
@@ -149,7 +149,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .search-box-input' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .search-box-input' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -160,7 +160,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -183,7 +183,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .search-box-input' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-search-box-form .search-box-input' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -195,7 +195,7 @@ class AjaxSearch extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-search-box-form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-search-box-form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -208,7 +208,7 @@ class AjaxSearch extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-search-box-form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-search-box-form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -218,7 +218,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'input_border',
-				'selector' => '{{WRAPPER}} .dowp-search-box-form',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form',
 			]
 		);
 
@@ -238,7 +238,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'name'     => 'button_typo',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
 			]
 		);
 
@@ -249,7 +249,7 @@ class AjaxSearch extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -273,7 +273,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -296,7 +296,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -319,7 +319,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -335,7 +335,7 @@ class AjaxSearch extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
 			]
 		);
 
@@ -343,7 +343,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'button_border',
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
 			]
 		);
 
@@ -352,7 +352,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'name' => 'button_box_shadow',
 				'label' => __('Box Shadow', 'raw-addons'),
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
 			]
 		);
 
@@ -371,7 +371,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -387,7 +387,7 @@ class AjaxSearch extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
 			]
 		);
 
@@ -395,7 +395,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'button_hover_border',
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
 			]
 		);
 
@@ -404,7 +404,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'name' => 'button_hover_box_shadow',
 				'label' => __('Box Shadow', 'raw-addons'),
-				'selector' => '{{WRAPPER}} .dowp-search-box-form .dowp-search-box-btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
 			]
 		);
 
@@ -429,7 +429,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Category Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .category-selector .nice-select span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select span' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -439,7 +439,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Category List Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .category-selector .nice-select .list li' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select .list li' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -449,7 +449,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Category Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-box-form .category-selector .nice-select .list' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select .list' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -468,7 +468,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'name'     => 'pop_label_typo',
 				'label'    => esc_html__( 'Label Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-search-text .popular-label',
+				'selector' => '{{WRAPPER}} .rawadd-search-text .popular-label',
 			]
 		);
 
@@ -478,7 +478,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Popular Label Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-text .popular-label' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-text .popular-label' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -488,7 +488,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'name'     => 'pop_item_typo',
 				'label'    => esc_html__( 'Popular Item Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-search-text .dowp-search-key li a',
+				'selector' => '{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a',
 			]
 		);
 
@@ -498,7 +498,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Popular Search Item Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-text .dowp-search-key li a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -509,7 +509,7 @@ class AjaxSearch extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Popular Search Item BG Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-search-text .dowp-search-key li a' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -520,7 +520,7 @@ class AjaxSearch extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-search-text .dowp-search-key li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);

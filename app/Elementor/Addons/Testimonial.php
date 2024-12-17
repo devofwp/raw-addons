@@ -30,8 +30,8 @@ class Testimonial extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Testimonial', 'raw-addons' );
-		$this->dowp_base = 'dowp-testimonial';
+		$this->rawadd_name = esc_html__( 'Testimonial', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-testimonial';
 		parent::__construct( $data, $args );
 	}
 
@@ -281,7 +281,7 @@ class Testimonial extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -293,7 +293,7 @@ class Testimonial extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -302,7 +302,7 @@ class Testimonial extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'border',
-				'selector' => '{{WRAPPER}} .dowp-testimonial-slider .slider-item',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial-slider .slider-item',
 			]
 		);
 		$this->add_responsive_control(
@@ -325,7 +325,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -364,7 +364,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .testimonial-img img' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .testimonial-img img' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -383,7 +383,7 @@ class Testimonial extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Name Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-title',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-title',
 			]
 		);
 
@@ -393,7 +393,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Name Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -404,7 +404,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Border Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-layout-1 .dowp-title:after' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-layout-1 .rawadd-title:after' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'layout-1',
@@ -425,7 +425,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .dowp-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .rawadd-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -444,7 +444,7 @@ class Testimonial extends ElementorBase {
 			[
 				'name'     => 'designation_typo',
 				'label'    => esc_html__( 'Designation Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-subtitle',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-subtitle',
 			]
 		);
 
@@ -454,7 +454,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Designation', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-subtitle' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-subtitle' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -473,7 +473,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-subtitle' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-subtitle' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -492,7 +492,7 @@ class Testimonial extends ElementorBase {
 			[
 				'name'     => 'content_typo',
 				'label'    => esc_html__( 'Content Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-content',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-content',
 			]
 		);
 
@@ -502,7 +502,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Content', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-content' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-content' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -521,7 +521,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .dowp-content' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .rawadd-content' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -542,8 +542,8 @@ class Testimonial extends ElementorBase {
 				'label'     => esc_html__( 'Quote Icon', 'raw-addons' ),
 				'description' => esc_html__( 'If you would like to use only icon color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .quote' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-testimonial-layout-3 .quote' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .quote' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-layout-3 .quote' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -554,8 +554,8 @@ class Testimonial extends ElementorBase {
 				'label'     => esc_html__( 'Quote Size', 'raw-addons' ),
 				'description' => esc_html__( 'If you would like to use only icon size', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .quote' => 'font-size: {{VALUE}}px',
-					'{{WRAPPER}} .dowp-testimonial-layout-3 .quote' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .quote' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .rawadd-testimonial-layout-3 .quote' => 'font-size: {{VALUE}}px',
 				],
 			]
 		);
@@ -578,7 +578,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Rating Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .item-rating .deactive' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .item-rating .deactive' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'rating_display' => 'yes',
@@ -591,7 +591,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Rating Active Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .item-rating .active' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .item-rating .active' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'rating_display' => 'yes',
@@ -609,7 +609,7 @@ class Testimonial extends ElementorBase {
 				'step'      => 1,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .item-rating' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .item-rating' => 'font-size: {{VALUE}}px',
 				],
 				'condition' => [
 					'rating_display' => 'yes',
@@ -631,7 +631,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-testimonial-slider .slider-item .item-rating' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial-slider .slider-item .item-rating' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);

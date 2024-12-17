@@ -64,7 +64,7 @@ mix
     .scripts('src/lib/slick.js', `assets/js/lib/slick.min.js`)
     .scripts('src/lib/swiper.js', `assets/js/lib/swiper.min.js`)
     //Lib admin
-    .scripts('src/lib/dowp-color-picker.js', `assets/js/lib/dowp-color-picker.js`)
+    .scripts('src/lib/rawadd-color-picker.js', `assets/js/lib/rawadd-color-picker.js`)
     .scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
     .scripts('src/lib/select2.min.js', `assets/js/lib/select2.min.js`)
 

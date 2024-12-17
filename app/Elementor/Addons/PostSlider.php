@@ -32,9 +32,9 @@ class PostSlider extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Post Slider', 'raw-addons' );
+		$this->rawadd_name = esc_html__( 'Post Slider', 'raw-addons' );
 		$this->prefix    = 'slider';
-		$this->dowp_base = 'dowp-post-' . $this->prefix;
+		$this->rawadd_base = 'rawadd-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
 
@@ -70,11 +70,11 @@ class PostSlider extends ElementorBase {
 		$data = $this->get_settings();
 
 		$layout        = $data['layout'];
-		$common_class  = 'raw-addons-post-card dowp-post-card';
+		$common_class  = 'raw-addons-post-card rawadd-post-card';
 		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"dowp-post-card $different_cat",
+			"rawadd-post-card $different_cat",
 			$common_class,
 			Fns::layout_prefix( $layout ),
 		] );
@@ -85,7 +85,7 @@ class PostSlider extends ElementorBase {
 		$query = new \WP_Query( $args );
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
-		<div class="dowp-el-post-wrapper raw-swiper-slider blog-grid">
+		<div class="rawadd-el-post-wrapper raw-swiper-slider blog-grid">
 			<?php if ( $query->have_posts() ) : ?>
 				<div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 					<?php

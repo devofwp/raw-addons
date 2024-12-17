@@ -30,17 +30,17 @@ class VideoIcon extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Video', 'raw-addons' );
-		$this->dowp_base = 'dowp-video-icon';
+		$this->rawadd_name = esc_html__( 'Video', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-video-icon';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'dowp-magnific-popup' ];
+		return [ 'rawadd-magnific-popup' ];
 	}
 
 	public function get_style_depends() {
-		return [ 'dowp-magnific-popup' ];
+		return [ 'rawadd-magnific-popup' ];
 	}
 
 	/**
@@ -64,8 +64,8 @@ class VideoIcon extends ElementorBase {
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'icon-style1',
 				'options' => [
-					'icon-style1' => __( 'Video 01', 'raw-addons' ),
-					'icon-style2' => __( 'Video 02', 'raw-addons' ),
+					'style1' => __( 'Video 01', 'raw-addons' ),
+					'style2' => __( 'Video 02', 'raw-addons' ),
 				],
 			]
 		);
@@ -78,24 +78,6 @@ class VideoIcon extends ElementorBase {
 				'default' => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
 				],
-			]
-		);
-
-		$this->add_control(
-			'clip_path',
-			[
-				'label'   => esc_html__( 'Clip Path', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'default'                    => esc_html__( 'default', 'raw-addons' ),
-					'clip-path clip-path-style1' => esc_html__( 'Clip Path Style 1', 'raw-addons' ),
-					'clip-path clip-path-style2' => esc_html__( 'Clip Path Style 2', 'raw-addons' ),
-					'clip-path clip-path-style3' => esc_html__( 'Clip Path Style 3', 'raw-addons' ),
-					'clip-path clip-path-style4' => esc_html__( 'Clip Path Style 4', 'raw-addons' ),
-					'clip-path clip-path-style5' => esc_html__( 'Clip Path Style 5', 'raw-addons' ),
-					'clip-path clip-path-style6' => esc_html__( 'Clip Path Style 6', 'raw-addons' ),
-				],
-				'default' => 'default',
 			]
 		);
 
@@ -147,7 +129,7 @@ class VideoIcon extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -173,7 +155,7 @@ class VideoIcon extends ElementorBase {
 				],
 				'toggle'    => true,
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -194,7 +176,7 @@ class VideoIcon extends ElementorBase {
 					'space-evenly'  => __( 'Space Evenly', 'raw-addons' ),
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper' => 'justify-content: {{VALUE}}; display:flex',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper' => 'justify-content: {{VALUE}}; display:flex',
 				],
 			]
 		);
@@ -229,7 +211,7 @@ class VideoIcon extends ElementorBase {
 					'size' => 1,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .icon-box' => 'transform: scale({{SIZE}});',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .icon-box' => 'transform: scale({{SIZE}});',
 				],
 			]
 		);
@@ -252,13 +234,13 @@ class VideoIcon extends ElementorBase {
 					'size' => 0,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .icon-box' => 'margin-right:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .icon-box' => 'margin-right:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
 
 		$this->add_control(
-			'dowp_animation_duration',
+			'rawadd_animation_duration',
 			[
 				'label'     => __( 'Animation Duration', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
@@ -267,10 +249,10 @@ class VideoIcon extends ElementorBase {
 				'step'      => 1,
 				'default'   => '2',
 				'selectors' => [
-					'{{WRAPPER}} .icon-style1 .dowp-ripple-effect' => 'animation-duration:{{VALUE}}s;',
+					'{{WRAPPER}} .icon-style1 .rawadd-ripple-effect' => 'animation-duration:{{VALUE}}s;',
 				],
 				'condition' => [
-					'layout' => [ 'icon-style1' ],
+					'layout' => [ 'style1' ],
 				],
 			]
 		);
@@ -292,7 +274,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .video-popup-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -303,10 +285,40 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .video-popup-icon' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
+
+		$this->add_control(
+			'icon_ripple_color',
+			[
+				'type'  => Controls_Manager::COLOR,
+				'label' => esc_html__( 'Icon Ripple Color', 'raw-addons' ),
+				'alpha' => false,
+				'default' => '#FFFFFF',
+			]
+		);
+
+		$this->add_responsive_control(
+			'ripple_opacity',
+			[
+				'label'      => __( 'Ripple Opacity', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ '%' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 1,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .rawadd-ripple-effect' => 'opacity: {{SIZE}};',
+				],
+			]
+		);
+
 
 		$this->add_control(
 			'animation_border2_color',
@@ -314,10 +326,10 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Animate Border Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .icon-style2 .video-popup-icon .dowp-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon .dowp-ripple-effect::after' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .icon-style2 .video-popup-icon .rawadd-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon .rawadd-ripple-effect::after' => 'border-color: {{VALUE}}',
 				],
 				'condition' => [
-					'layout' => 'icon-style2'
+					'layout' => 'style2'
 				]
 			]
 		);
@@ -337,7 +349,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .video-popup-icon:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -348,7 +360,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Background Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .video-popup-icon:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .video-popup-icon:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -359,10 +371,10 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Animate Border Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .icon-style2 .video-popup-icon:hover .dowp-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon:hover .dowp-ripple-effect::after' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .icon-style2 .video-popup-icon:hover .rawadd-ripple-effect::before, {{WRAPPER}} .icon-style2 .video-popup-icon:hover .rawadd-ripple-effect::after' => 'border-color: {{VALUE}}',
 				],
 				'condition' => [
-					'layout' => 'icon-style2'
+					'layout' => 'style2'
 				]
 			]
 		);
@@ -385,7 +397,7 @@ class VideoIcon extends ElementorBase {
 			[
 				'name'     => 'content_typography',
 				'label'    => __( 'Text Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-video-icon-wrapper .button-text',
+				'selector' => '{{WRAPPER}} .rawadd-video-icon-wrapper .button-text',
 			]
 		);
 
@@ -395,7 +407,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .button-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .button-text' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -406,7 +418,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Text Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper .button-text:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper .button-text:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -428,8 +440,8 @@ class VideoIcon extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper'        => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-					'{{WRAPPER}} .dowp-video-icon-wrapper:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper'        => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -440,7 +452,7 @@ class VideoIcon extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-video-icon-wrapper:before' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-video-icon-wrapper:before' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

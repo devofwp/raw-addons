@@ -73,7 +73,7 @@ class ActionHooks {
 				set_transient( $key, $value, HOUR_IN_SECONDS * 12 ); // store the unique key, Post ID & IP address for 12 hours if it does not exist.
 
 				// now run post views function.
-				$count_key = 'dowp_post_views';
+				$count_key = 'rawadd_post_views';
 				$count     = get_post_meta( $post_id, $count_key, true );
 
 				if ( '' == $count ) {

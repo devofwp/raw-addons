@@ -71,9 +71,9 @@ class TaxMetaFields extends MetaFields {
 
 		// class
 		if ( ! empty( $field['class'] ) ) {
-			$class = 'class="dowp-meta-field ' . esc_attr( $field['class'] ) . '"';
+			$class = 'class="rawadd-meta-field ' . esc_attr( $field['class'] ) . '"';
 		} else {
-			$class = 'class="dowp-meta-field"';
+			$class = 'class="rawadd-meta-field"';
 		}
 
 		if ( $type == 'add' ) {
@@ -96,7 +96,7 @@ class TaxMetaFields extends MetaFields {
 	private static function edit_field_html( $key, $field, $default, $class ) {
 		$desc = '';
 		if ( ! empty( $field['desc'] ) ) {
-			$desc = '<div class="dowp-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
+			$desc = '<div class="rawadd-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
 		}
 		?>
 		<tr class="form-field term-<?php echo esc_attr( $key ); ?>-wrap">
@@ -126,7 +126,7 @@ class TaxMetaFields extends MetaFields {
 	private static function add_field_html( $key, $field, $default, $class ) {
 		$desc = '';
 		if ( ! empty( $field['desc'] ) ) {
-			$desc = '<div class="dowp-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
+			$desc = '<div class="rawadd-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
 		}
 		?>
 		<div class="form-field term-<?php echo esc_attr( $key ); ?>-wrap">

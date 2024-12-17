@@ -32,8 +32,8 @@ class ListsItem extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'List Item', 'raw-addons' );
-		$this->dowp_base = 'dowp-list-item';
+		$this->rawadd_name = esc_html__( 'List Item', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-list-item';
 		parent::__construct( $data, $args );
 	}
 
@@ -44,7 +44,7 @@ class ListsItem extends ElementorBase {
 	 */
 	protected function register_controls() {
 		$this->start_controls_section(
-			'dowp_icon_list',
+			'rawadd_icon_list',
 			[
 				'label' => esc_html__( 'Icon List', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -98,8 +98,8 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -111,7 +111,7 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -127,42 +127,42 @@ class ListsItem extends ElementorBase {
 					[
 						'title'     => __( 'Financing Management', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-data-service',
+							'value'   => 'icon-rawadd-data-service',
 							'library' => 'solid',
 						],
 					],
 					[
 						'title'     => __( 'Business Analytics', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-secure-data-service',
+							'value'   => 'icon-rawadd-secure-data-service',
 							'library' => 'solid',
 						],
 					],
 					[
 						'title'     => __( 'Investment Planning', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-app-service-alt',
+							'value'   => 'icon-rawadd-app-service-alt',
 							'library' => 'solid',
 						],
 					],
 					[
 						'title'     => __( 'Tax Advisory', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-tax-service',
+							'value'   => 'icon-rawadd-tax-service',
 							'library' => 'solid',
 						],
 					],
 					[
 						'title'     => __( 'Financial Guidance', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-guidance-service',
+							'value'   => 'icon-rawadd-guidance-service',
 							'library' => 'solid',
 						],
 					],
 					[
 						'title'     => __( 'Money Analytics', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-dowp-money-analysis-service',
+							'value'   => 'icon-rawadd-money-analysis-service',
 							'library' => 'solid',
 						],
 					],
@@ -187,7 +187,7 @@ class ListsItem extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-icon-list .title-link',
+				'selector' => '{{WRAPPER}} .rawadd-icon-list .title-link',
 			]
 		);
 
@@ -208,7 +208,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -228,7 +228,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link:hover' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -265,7 +265,7 @@ class ListsItem extends ElementorBase {
 			[
 				'name'     => 'icon_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-icon-list .title-link i',
+				'selector' => '{{WRAPPER}} .rawadd-icon-list .title-link i',
 			]
 		);
 		$this->add_responsive_control(
@@ -286,7 +286,7 @@ class ListsItem extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-icon-list .title-link' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-icon-list .title-link' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -296,7 +296,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link i' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -307,7 +307,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link:hover i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link:hover i' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -341,7 +341,7 @@ class ListsItem extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-icon-list ul li' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-icon-list ul li' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -364,7 +364,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link' => 'background-color: {{VALUE}}',
 
 				],
 			]
@@ -374,7 +374,7 @@ class ListsItem extends ElementorBase {
 			[
 				'name'     => 'box_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-icon-list .title-link',
+				'selector' => '{{WRAPPER}} .rawadd-icon-list .title-link',
 			]
 		);
 
@@ -393,7 +393,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-icon-list .title-link:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link:hover' => 'background-color: {{VALUE}}',
 
 				],
 			]
@@ -403,7 +403,7 @@ class ListsItem extends ElementorBase {
 			[
 				'name'     => 'box_hover_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-icon-list .title-link:hover',
+				'selector' => '{{WRAPPER}} .rawadd-icon-list .title-link:hover',
 			]
 		);
 
@@ -418,7 +418,7 @@ class ListsItem extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-icon-list .title-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -430,7 +430,7 @@ class ListsItem extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-icon-list .title-link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-icon-list .title-link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]

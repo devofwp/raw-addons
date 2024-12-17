@@ -11,7 +11,7 @@ use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
-<div class="dowp-icon-list">
+<div class="rawadd-icon-list">
 	<ul class="list-items">
 		<?php
 		foreach ( $list as $item ) {

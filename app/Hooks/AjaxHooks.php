@@ -21,11 +21,11 @@ class AjaxHooks {
 	 * Class Construct
 	 */
 	function __construct() {
-		add_action( 'wp_ajax_dowp_data_fetch', [ $this, 'data_fetch' ] );
-		add_action( 'wp_ajax_nopriv_dowp_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_rawadd_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_nopriv_rawadd_data_fetch', [ $this, 'data_fetch' ] );
 
-		add_action( 'wp_ajax_dowp_ajax_filter', [ $this, 'ajax_filter' ] );
-		add_action( 'wp_ajax_nopriv_dowp_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_rawadd_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_nopriv_rawadd_ajax_filter', [ $this, 'ajax_filter' ] );
 	}
 
 	/**
@@ -35,7 +35,7 @@ class AjaxHooks {
 	 */
 	public function ajax_filter() {
 		// Checking nonce.
-		//check_ajax_referer( 'dowp-neuzin-nonce', 'nonce' );
+		//check_ajax_referer( 'rawadd-neuzin-nonce', 'nonce' );
 
 		$args          = $_REQUEST['query'];
 		$settings      = $_REQUEST['settings'];
@@ -84,7 +84,7 @@ class AjaxHooks {
 	 */
 	public function data_fetch() {
 		// Checking nonce.
-		check_ajax_referer( 'dowp-neuzin-nonce', 'security' );
+		check_ajax_referer( 'rawadd-neuzin-nonce', 'security' );
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,
@@ -96,9 +96,9 @@ class AjaxHooks {
 		if ( $the_query->have_posts() ) :
 			while ( $the_query->have_posts() ):
 				$the_query->the_post(); ?>
-				<div class="dowp-search-result-list">
-					<a class="dowp-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-dowp-arrow-right-1"></i><?php the_title(); ?></a>
-					<ul class="dowp-search-breadcrumb">
+				<div class="rawadd-search-result-list">
+					<a class="rawadd-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-rawadd-arrow-right-1"></i><?php the_title(); ?></a>
+					<ul class="rawadd-search-breadcrumb">
 						<?php
 						$term_lists = get_the_terms( get_the_ID(), 'category' );
 						if ( $term_lists ) {
@@ -114,13 +114,13 @@ class AjaxHooks {
 							$category_dropdown[ $category->slug ] = $category->name;
 						}
 						?>
-						<li><i class="icon-dowp-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
+						<li><i class="icon-rawadd-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
 					</ul>
 				</div>
 			<?php endwhile;
 			wp_reset_postdata();
 		else: ?>
-			<h3 class="dowp-no-found"><?php esc_html_e( 'No Results Found', 'neuzin' ); ?></h3>
+			<h3 class="rawadd-no-found"><?php esc_html_e( 'No Results Found', 'neuzin' ); ?></h3>
 		<?php endif;
 		die();
 	}

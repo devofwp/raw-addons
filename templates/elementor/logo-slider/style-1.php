@@ -13,8 +13,8 @@
  */
 
 ?>
-<div class="dowp-logo-slider">
-    <div class="dowp-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
+<div class="rawadd-logo-slider">
+    <div class="rawadd-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
         <div class="swiper-wrapper">
             <?php foreach ( $logos as $logo ):
 	            $attr = '';
@@ -41,8 +41,8 @@
         </div>
 	    <?php if ( $display_arrow == 'yes' ) { ?>
             <div class="swiper-navigation">
-                <div class="swiper-button swiper-button-prev"><i class="icon-dowp-left-arrow"></i></div>
-                <div class="swiper-button swiper-button-next"><i class="icon-dowp-right-arrow"></i></div>
+                <div class="swiper-button swiper-button-prev"><i class="icon-rawadd-left-arrow"></i></div>
+                <div class="swiper-button swiper-button-next"><i class="icon-rawadd-right-arrow"></i></div>
             </div>
 	    <?php } ?>
 	    <?php if ( $display_pagination == 'yes' ) { ?>

@@ -3,26 +3,26 @@
     jQuery(document).ready(function ($) {
 
         // ColorPicker, Datepicker, Timepicker
-        $(".dowp-metabox-picker").each(function () {
+        $(".rawadd-metabox-picker").each(function () {
             // Exclude first hidden repeater field
-            if (!$(this).parents('.dowp-postmeta-repeater.repeater-init').length) {
+            if (!$(this).parents('.rawadd-postmeta-repeater.repeater-init').length) {
                 executePickers($(this));
             }
         });
 
         // Multi Select
-        $(".dowp-multi-select").select2();
+        $(".rawadd-multi-select").select2();
         $(document).on('widget-updated', function (event) {
-            $(".dowp-multi-select").select2();
+            $(".rawadd-multi-select").select2();
         });
 
 
         // initialize conditionals
-        $(".dowp-postmeta-container .dowp-postmeta-dependent").each(function () {
+        $(".rawadd-postmeta-container .rawadd-postmeta-dependent").each(function () {
             var name = $(this).data('required');
             var value = $(this).data('required-value');
             let newName = name.replace(/\[/g, '\\[').replace(/\]/g, '\\]');
-            var fieldValue = $(".dowp-meta-field[name=" + newName + "]").val();
+            var fieldValue = $(".rawadd-meta-field[name=" + newName + "]").val();
             //action
             if (value != fieldValue) {
                 $(this).hide();
@@ -30,18 +30,18 @@
         });
 
         // radio field onchange conditional
-        $(".dowp-postmeta-container .has-condition .dowp-meta-field").on('change', function () {
+        $(".rawadd-postmeta-container .has-condition .rawadd-meta-field").on('change', function () {
             var name = $(this).attr('name');
             var value = $(this).val();
 
             // hide
-            $('.dowp-postmeta-container tr[data-required="' + name + '"]')
+            $('.rawadd-postmeta-container tr[data-required="' + name + '"]')
                 .filter(function () {
                     return $(this).data("required-value") != value;
                 }).hide();
 
             // show
-            $('.dowp-postmeta-container tr[data-required="' + name + '"]')
+            $('.rawadd-postmeta-container tr[data-required="' + name + '"]')
                 .filter(function () {
                     return $(this).data("required-value") == value;
                 }).show();
@@ -50,7 +50,7 @@
 
         /*
 
- $(".dowp-postmeta-container .dowp-postmeta-dependent").each(function () {
+ $(".rawadd-postmeta-container .rawadd-postmeta-dependent").each(function () {
             var name = $(this).data('required');
             var value = $(this).data('required-value');
 
@@ -71,18 +71,18 @@
         });
 
 
-        $(".dowp-postmeta-container input[type=radio]").on('change', function () {
+        $(".rawadd-postmeta-container input[type=radio]").on('change', function () {
             var name = $(this).attr('name');
             var value = $(this).val();
 
             // hide
-            $('.dowp-postmeta-container tr[data-required="' + name + '"]')
+            $('.rawadd-postmeta-container tr[data-required="' + name + '"]')
                 .filter(function () {
                     return $(this).data("required-value") != value;
                 }).hide();
 
             // show
-            $('.dowp-postmeta-container tr[data-required="' + name + '"]')
+            $('.rawadd-postmeta-container tr[data-required="' + name + '"]')
                 .filter(function () {
                     return $(this).data("required-value") == value;
                 }).show();
@@ -92,27 +92,27 @@
         /*Repeater*/
 
         // Generate close button
-        var repeaterCloseHtml = '<a class="dowp-postmeta-repeater-close"></a>'
-        $(".dowp-postmeta-repeater tr:last-child td").append(repeaterCloseHtml);
+        var repeaterCloseHtml = '<a class="rawadd-postmeta-repeater-close"></a>'
+        $(".rawadd-postmeta-repeater tr:last-child td").append(repeaterCloseHtml);
 
         // Close button action
-        $(".dowp-postmeta-repeater-wrap").on('click', '.dowp-postmeta-repeater-close', function (event) {
-            $(this).closest('.dowp-postmeta-repeater').fadeOut("fast", function () {
+        $(".rawadd-postmeta-repeater-wrap").on('click', '.rawadd-postmeta-repeater-close', function (event) {
+            $(this).closest('.rawadd-postmeta-repeater').fadeOut("fast", function () {
                 $(this).remove();
             })
         });
 
         // Add more button action
-        $(".dowp-postmeta-container .dowp-postmeta-repeater-addmore").on('click', 'button', function (event) {
+        $(".rawadd-postmeta-container .rawadd-postmeta-repeater-addmore").on('click', 'button', function (event) {
 
             // Num Data
-            var $wrapper = $(this).closest('.dowp-postmeta-repeater-wrap');
+            var $wrapper = $(this).closest('.rawadd-postmeta-repeater-wrap');
             var oldNum = $wrapper.data('num');
             var newNum = oldNum + 1;
             $wrapper.data('num', newNum);
 
             // Generate contents
-            var $repeaterContent = $wrapper.find(".dowp-postmeta-repeater.repeater-init");
+            var $repeaterContent = $wrapper.find(".rawadd-postmeta-repeater.repeater-init");
 
             var inputField = $wrapper.data('fieldname');
             ;
@@ -125,14 +125,14 @@
             var repeaterHtml = $repeaterContent[0].innerHTML.replace(replaceString, replaceWith);
 
             var newElement = document.createElement('table');
-            newElement.className = 'dowp-postmeta-repeater';
+            newElement.className = 'rawadd-postmeta-repeater';
             newElement.innerHTML = repeaterHtml;
 
             // Execute contents
-            $(this).closest('.dowp-postmeta-repeater-addmore').before(newElement);
+            $(this).closest('.rawadd-postmeta-repeater-addmore').before(newElement);
 
             // Execute Pickers
-            $(newElement).find(".dowp-metabox-picker").each(function () {
+            $(newElement).find(".rawadd-metabox-picker").each(function () {
                 executePickers($(this));
             });
 
@@ -140,27 +140,27 @@
         });
 
         // Enable Sortable
-        $(".dowp-postmeta-repeater-wrap").sortable({
-            items: '.dowp-postmeta-repeater',
+        $(".rawadd-postmeta-repeater-wrap").sortable({
+            items: '.rawadd-postmeta-repeater',
             cursor: "move"
         });
 
         // Image upload field
-        $("body").on('click', '.dowp_upload_image', function (event) {
+        $("body").on('click', '.rawadd_upload_image', function (event) {
             var btnClicked = $(this);
             var custom_uploader = wp.media({
                 multiple: false
             }).on("select", function () {
                 var attachment = custom_uploader.state().get("selection").first().toJSON();
-                btnClicked.closest(".dowp_metabox_image").find(".custom_upload_image").val(attachment.id).trigger('change');
-                btnClicked.closest(".dowp_metabox_image").find(".custom_preview_image").attr("src", attachment.url).show();
-                btnClicked.closest(".dowp_metabox_image").find(".dowp_remove_image_wrap").show();
+                btnClicked.closest(".rawadd_metabox_image").find(".custom_upload_image").val(attachment.id).trigger('change');
+                btnClicked.closest(".rawadd_metabox_image").find(".custom_preview_image").attr("src", attachment.url).show();
+                btnClicked.closest(".rawadd_metabox_image").find(".rawadd_remove_image_wrap").show();
 
             }).open();
         });
-        $("body").on('click', '.dowp_remove_image', function (event) {
+        $("body").on('click', '.rawadd_remove_image', function (event) {
             event.preventDefault();
-            remove_uploaded_image($(this).closest(".dowp_metabox_image"));
+            remove_uploaded_image($(this).closest(".rawadd_metabox_image"));
             return false;
         });
 
@@ -168,7 +168,7 @@
         var rtMetaGalleryFrame;
         var rtMetaGalleryBtn;
 
-        $("body").on('click', '.dowp_upload_gallery', function (event) {
+        $("body").on('click', '.rawadd_upload_gallery', function (event) {
             rtMetaGalleryBtn = $(this);
             if (rtMetaGalleryFrame) {
                 rtMetaGalleryFrame.open();
@@ -185,22 +185,22 @@
 
             rtMetaGalleryFrame.on("select", function () {
                 var selection = rtMetaGalleryFrame.state().get('selection');
-                var existing_ids = rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_upload_image").val();
+                var existing_ids = rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_upload_image").val();
                 var ids = [];
                 if(existing_ids) {
-                    ids = rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_upload_image").val().split(',');
+                    ids = rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_upload_image").val().split(',');
                 }
 
-                //rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_preview_images").html('');
+                //rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_preview_images").html('');
 
                 selection.map(function (attachment) {
                     attachment = attachment.toJSON();
                     ids.push(attachment.id);
-                    rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_preview_images").append("<img src=" + attachment.sizes.thumbnail.url + ">");
+                    rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_preview_images").append("<img src=" + attachment.sizes.thumbnail.url + ">");
                 });
 
-                rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_upload_image").val(ids);
-                rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".dowp_remove_gallery").show();
+                rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_upload_image").val(ids);
+                rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".rawadd_remove_gallery").show();
             });
 
             rtMetaGalleryFrame.open();
@@ -211,7 +211,7 @@
         /*
             rtMetaGalleryFrame.on('open', function (event) {
                 var selection = rtMetaGalleryFrame.state().get('selection');
-                var ids = rtMetaGalleryBtn.closest(".dowp_metabox_gallery").find(".custom_upload_image").val().split(',');
+                var ids = rtMetaGalleryBtn.closest(".rawadd_metabox_gallery").find(".custom_upload_image").val().split(',');
 
                 ids.forEach(function (id) {
                     var attachment = wp.media.attachment(id);
@@ -221,51 +221,51 @@
             });*/
 
 
-        $("body").on('click', '.dowp_remove_gallery', function (event) {
+        $("body").on('click', '.rawadd_remove_gallery', function (event) {
             event.preventDefault();
-            $(this).closest(".dowp_metabox_gallery").find(".custom_upload_image").val("");
-            $(this).closest(".dowp_metabox_gallery").find(".custom_preview_images").html('');
-            $(this).closest(".dowp_metabox_gallery").find(".dowp_remove_gallery").hide();
+            $(this).closest(".rawadd_metabox_gallery").find(".custom_upload_image").val("");
+            $(this).closest(".rawadd_metabox_gallery").find(".custom_preview_images").html('');
+            $(this).closest(".rawadd_metabox_gallery").find(".rawadd_remove_gallery").hide();
             return false;
         });
 
 
         // File upload field
-        $("body").on('click', '.dowp_upload_file', function (event) {
+        $("body").on('click', '.rawadd_upload_file', function (event) {
             var btnClicked = $(this);
             var custom_uploader = wp.media({
                 multiple: false
             }).on("select", function () {
                 var attachment = custom_uploader.state().get("selection").first().toJSON();
                 console.log(attachment);
-                btnClicked.closest(".dowp_metabox_file").find(".custom_upload_file").val(attachment.id);
-                btnClicked.closest(".dowp_metabox_file").find(".custom_preview_file").attr("href", attachment.url).html(attachment.title).show();
-                btnClicked.closest(".dowp_metabox_file").find(".dowp_remove_file_wrap").show();
+                btnClicked.closest(".rawadd_metabox_file").find(".custom_upload_file").val(attachment.id);
+                btnClicked.closest(".rawadd_metabox_file").find(".custom_preview_file").attr("href", attachment.url).html(attachment.title).show();
+                btnClicked.closest(".rawadd_metabox_file").find(".rawadd_remove_file_wrap").show();
             }).open();
 
         });
-        $("body").on('click', '.dowp_remove_file', function (event) {
+        $("body").on('click', '.rawadd_remove_file', function (event) {
             event.preventDefault();
-            $(this).closest(".dowp_metabox_file").find(".custom_upload_file").val("");
-            $(this).closest(".dowp_metabox_file").find(".custom_preview_file").attr("href", "#").html("").hide();
-            $(this).closest(".dowp_metabox_file").find(".dowp_remove_file_wrap").hide();
+            $(this).closest(".rawadd_metabox_file").find(".custom_upload_file").val("");
+            $(this).closest(".rawadd_metabox_file").find(".custom_preview_file").attr("href", "#").html("").hide();
+            $(this).closest(".rawadd_metabox_file").find(".rawadd_remove_file_wrap").hide();
             return false;
         });
     });
 
     function executePickers($item) {
-        if ($item.hasClass('dowp-metabox-colorpicker')) {
+        if ($item.hasClass('rawadd-metabox-colorpicker')) {
             $item.wpColorPicker();
-        } else if ($item.hasClass('dowp-metabox-datepicker')) {
+        } else if ($item.hasClass('rawadd-metabox-datepicker')) {
             var options = $.extend(
                 {},
                 $.datepicker.regional["en-US"],
                 {dateFormat: $item.data('format')}
             );
             $item.datepicker(options);
-        } else if ($item.hasClass('dowp-metabox-timepicker')) {
+        } else if ($item.hasClass('rawadd-metabox-timepicker')) {
             $item.timepicker();
-        } else if ($item.hasClass('dowp-metabox-timepicker-24')) {
+        } else if ($item.hasClass('rawadd-metabox-timepicker-24')) {
             $item.timepicker({'timeFormat': 'H:i'});
         }
     }
@@ -273,7 +273,7 @@
     function remove_uploaded_image($item) {
         $item.find(".custom_upload_image").val("").trigger('change');
         $item.find(".custom_preview_image").attr("src", "").hide();
-        $item.find(".dowp_remove_image_wrap").hide();
+        $item.find(".rawadd_remove_image_wrap").hide();
     }
 
     /* Taxonomy Fields adding items ajax fix */
@@ -299,7 +299,7 @@
             }
 
             // Image upload field
-            $("#addtag .dowp_metabox_image").each(function () {
+            $("#addtag .rawadd_metabox_image").each(function () {
                 remove_uploaded_image($(this));
             });
 
@@ -307,7 +307,7 @@
             $('#addtag input[type="number"]').val('');
 
             // Select
-            $('#addtag select.dowp-meta-field').each(function () {
+            $('#addtag select.rawadd-meta-field').each(function () {
                 var value = $(this).find('[selected="selected"]').val();
                 if (value) {
                     $(this).val(value);

@@ -30,9 +30,9 @@ class ProjectIsotope extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name      = esc_html__( 'Project Isotope', 'raw-addons' );
-		$this->dowp_base      = 'dowp-project-isotope';
-		$this->dowp_translate = array(
+		$this->rawadd_name      = esc_html__( 'Project Isotope', 'raw-addons' );
+		$this->rawadd_base      = 'rawadd-project-isotope';
+		$this->rawadd_translate = array(
 			'cols' => array(
 				'12' => esc_html__( '1 Col', 'raw-addons' ),
 				'6'  => esc_html__( '2 Col', 'raw-addons' ),
@@ -97,7 +97,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-item' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-project-default .project-item' => 'text-align: {{VALUE}};',
 				],
 				'separator' => 'before',
 			]
@@ -149,7 +149,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'label'       => esc_html__( 'Selects posts', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => Fns::posts_list( 'dowp-project' ),
+				'options'     => Fns::posts_list( 'rawadd-project' ),
 				'label_block' => true,
 				'multiple'    => true,
 				'condition'   => [
@@ -163,7 +163,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'label'       => esc_html__( 'Selects Category', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => Fns::taxonomies_list( 'dowp-project-category' ),
+				'options'     => Fns::taxonomies_list( 'rawadd-project-category' ),
 				'label_block' => true,
 				'multiple'    => true,
 				'condition'   => [
@@ -305,7 +305,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-thumbs' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-thumbs' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -377,7 +377,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab' => 'justify-content: {{VALUE}};',
 				],
 				'default'   => 'center',
 			]
@@ -388,7 +388,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'tab_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a',
 			]
 		);
 
@@ -399,7 +399,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -411,7 +411,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -435,7 +435,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -451,7 +451,7 @@ class ProjectIsotope extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a',
+				'selector'       => '{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a',
 			]
 		);
 
@@ -459,7 +459,7 @@ class ProjectIsotope extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'tab_border',
-				'selector' => '{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a',
 			]
 		);
 
@@ -479,7 +479,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -495,7 +495,7 @@ class ProjectIsotope extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a:hover',
+				'selector'       => '{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a:hover',
 			]
 		);
 
@@ -503,7 +503,7 @@ class ProjectIsotope extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'tab_hover_border',
-				'selector' => '{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab a:hover',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab a:hover',
 			]
 		);
 
@@ -526,7 +526,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab .case-cat-tab' => 'column-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab .case-cat-tab' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -545,7 +545,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .dowp-project-tab' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-project-default .rawadd-project-tab' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -578,7 +578,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Title Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .project-item .project-title',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .project-item .project-title',
 			]
 		);
 
@@ -588,7 +588,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Title Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -599,7 +599,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Title Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -618,7 +618,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -656,7 +656,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'cat_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .project-cat',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .project-cat',
 			]
 		);
 
@@ -666,7 +666,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-cat a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .project-cat a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -677,7 +677,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-cat a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .project-cat a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -698,7 +698,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'content_typo',
 				'label'    => esc_html__( 'Content Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .project-item .project-excerpt',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .project-item .project-excerpt',
 			]
 		);
 
@@ -708,7 +708,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Content Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-excerpt' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-excerpt' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -727,7 +727,7 @@ class ProjectIsotope extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .project-item .project-excerpt' => 'margin-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-project-default .project-item .project-excerpt' => 'margin-top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -778,7 +778,7 @@ class ProjectIsotope extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn' => 'border-radius: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
 		);
@@ -788,7 +788,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'button_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn',
 			]
 		);
 
@@ -799,7 +799,7 @@ class ProjectIsotope extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -823,8 +823,8 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn'      => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn-text' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -840,7 +840,7 @@ class ProjectIsotope extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn',
+				'selector'       => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn',
 			]
 		);
 
@@ -849,7 +849,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'button_box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn',
 			]
 		);
 
@@ -858,7 +858,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'button_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn',
 			]
 		);
 
@@ -878,8 +878,8 @@ class ProjectIsotope extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn:hover'           => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-project-default .raw_addons-button .btn:hover .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn:hover'           => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn:hover .btn-text' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -895,7 +895,7 @@ class ProjectIsotope extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn:hover',
+				'selector'       => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -904,7 +904,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'button_box_shadow_hover',
 				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -913,7 +913,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'name'     => 'button_border_hover',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-project-default .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-project-default .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -937,7 +937,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SELECT,
 				'label'   => esc_html__( 'Desktops: > 1199px', 'raw-addons' ),
-				'options' => $this->dowp_translate['cols'],
+				'options' => $this->rawadd_translate['cols'],
 				'default' => '4',
 			]
 		);
@@ -946,7 +946,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SELECT,
 				'label'   => esc_html__( 'Desktops: > 991px', 'raw-addons' ),
-				'options' => $this->dowp_translate['cols'],
+				'options' => $this->rawadd_translate['cols'],
 				'default' => '4',
 			]
 		);
@@ -955,7 +955,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SELECT,
 				'label'   => esc_html__( 'Tablets: > 767px', 'raw-addons' ),
-				'options' => $this->dowp_translate['cols'],
+				'options' => $this->rawadd_translate['cols'],
 				'default' => '6',
 			]
 		);
@@ -964,7 +964,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SELECT,
 				'label'   => esc_html__( 'Phones: < 768px', 'raw-addons' ),
-				'options' => $this->dowp_translate['cols'],
+				'options' => $this->rawadd_translate['cols'],
 				'default' => '6',
 			]
 		);
@@ -973,7 +973,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SELECT,
 				'label'   => esc_html__( 'Small Phones: < 480px', 'raw-addons' ),
-				'options' => $this->dowp_translate['cols'],
+				'options' => $this->rawadd_translate['cols'],
 				'default' => '12',
 			]
 		);

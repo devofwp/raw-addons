@@ -26,7 +26,7 @@ class RestApi {
 	 * @return void
 	 */
 	public function init_rest_routes() {
-		register_rest_route( 'dowp/v1', '/all-posts', [
+		register_rest_route( 'rawadd/v1', '/all-posts', [
 			'methods'  => 'GET',
 			'callback' => [ $this, 'get_all_posts_type' ],
 			'permission_callback' => function () {

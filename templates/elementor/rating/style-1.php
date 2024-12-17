@@ -11,8 +11,8 @@
 
 ?>
 
-<div class="dowp-rating-layout">
-	<div class="dowp-rating-box">
+<div class="rawadd-rating-layout">
+	<div class="rawadd-rating-box">
         <div class="rating-number"><?php echo esc_html( $number ); ?></div>
         <div class="rating-wrap">
             <ul class="item-rating">
@@ -22,7 +22,7 @@
                     } else {
                         $full = 'deactive';
                     }
-                    echo '<li class="has-rating"><i class="icon-dowp-star '.$full.'"></i></li>';
+                    echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
                 } ?>
             </ul>
             <span class="rating-label"><?php echo esc_html( $label ); ?></span>

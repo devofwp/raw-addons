@@ -68,7 +68,7 @@
         },
 
         newsTicker: function () {
-            $('.dowp-newsticker').each(function (e) {
+            $('.rawadd-newsticker').each(function (e) {
                 var element = $(this);
                 var data = element.data('newsticker');
                 if ($.fn.breakingNews) {
@@ -78,13 +78,13 @@
         },
 
         ajaxFilter: function () {
-            $('.dowp-post-ajax-filter').each(function () {
+            $('.rawadd-post-ajax-filter').each(function () {
                 var container = $(this),
-                    ajaxFilterItemWrap = container.find('.dowp-ajax-filter-tab'),
-                    ajaxFilterItem = container.find('.dowp-ajax-filter-tab a'),
+                    ajaxFilterItemWrap = container.find('.rawadd-ajax-filter-tab'),
+                    ajaxFilterItem = container.find('.rawadd-ajax-filter-tab a'),
                     previous = container.find('.filter-previous'),
                     next = container.find('.filter-next'),
-                    articleWrapper = container.find('.dowp-article-wrap'),
+                    articleWrapper = container.find('.rawadd-article-wrap'),
                     query = container.data('query'),
                     settings = container.data('settings'),
                     postPerPage = query.posts_per_page;
@@ -157,7 +157,7 @@
 
         ajaxFunc: function (data, articleWrapper, mode = '') {
 
-            data.action = 'dowp_ajax_filter';
+            data.action = 'rawadd_ajax_filter';
             data.nonce = RawObj.neuzinNonce;
 
             console.log(RawObj.ajaxURL)
@@ -176,7 +176,7 @@
                     }
 
                     articleWrapper.parent().removeClass('has-loader');
-                    articleWrapper.find('.dowp-post-card').not('.animate-up').each(function () {
+                    articleWrapper.find('.rawadd-post-card').not('.animate-up').each(function () {
                         var articleItem = $(this);
                         articleItem.addClass('animate-up');
                     });
@@ -195,23 +195,23 @@
 
             if ($('body').hasClass('has-sticky-header')) {
 
-                var stickyPlaceHolder = $("#dowp-sticky-placeholder");
+                var stickyPlaceHolder = $("#rawadd-sticky-placeholder");
                 var mainMenu = $(".main-header-section");
                 var menuParent = mainMenu.closest('.site-header');
                 var menuHeight = mainMenu.outerHeight() || 0;
-                var headerTopbar = $('.dowp-topbar').outerHeight() || 0;
+                var headerTopbar = $('.rawadd-topbar').outerHeight() || 0;
                 var targrtScroll = headerTopbar + menuHeight;
 
-                if ($('body').hasClass('dowp-header-2')) {
+                if ($('body').hasClass('rawadd-header-2')) {
                     targrtScroll = $(window).height() - menuHeight;
                 }
 
                 // Main Menu
                 if ($(window).scrollTop() > targrtScroll) {
-                    menuParent.addClass('dowp-sticky');
+                    menuParent.addClass('rawadd-sticky');
                     stickyPlaceHolder.height(menuHeight);
                 } else {
-                    menuParent.removeClass('dowp-sticky');
+                    menuParent.removeClass('rawadd-sticky');
                     stickyPlaceHolder.height(0);
 
                 }
@@ -221,10 +221,10 @@
                 var mobileTopHeight = $('#mobile-menu-sticky-placeholder');
 
                 if ($(window).scrollTop() > mobileMenu.outerHeight() + headerTopbar) {
-                    mobileMenu.addClass('dowp-sticky');
+                    mobileMenu.addClass('rawadd-sticky');
                     mobileTopHeight.height(mobileMenu.outerHeight());
                 } else {
-                    mobileMenu.removeClass('dowp-sticky');
+                    mobileMenu.removeClass('rawadd-sticky');
                     mobileTopHeight.height(0);
                 }
             }
@@ -232,9 +232,9 @@
 
         slickSlider: function () {
 
-            $('.dowp-news-ticker-wrapper').each(function () {
+            $('.rawadd-news-ticker-wrapper').each(function () {
                 var labelWidth = $(this).find('.label').outerWidth();
-                if (DOWPobj.isRtl) {
+                if (RawAddObj.isRtl) {
                     $(this).css({'paddingRight': (labelWidth + 15) + 'px'})
                 } else {
                     $(this).css({'paddingLeft': (labelWidth + 15) + 'px'})
@@ -313,7 +313,7 @@
         },
 
         magnificPopup: function () {
-            var yPopup = $(".dowp-popup-video");
+            var yPopup = $(".rawadd-popup-video");
 
             if (yPopup.length) {
                 yPopup.magnificPopup({
@@ -356,11 +356,11 @@
         },
 
         masonary: function () {
-            var gridIsoContainer = $(".dowp-masonry-grid");
+            var gridIsoContainer = $(".rawadd-masonry-grid");
             if (gridIsoContainer.length) {
                 var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
                     imageGallerIso.masonry({
-                        "columnWidth": ".dowp-post-card"
+                        "columnWidth": ".rawadd-post-card"
                     });
                 });
             }
@@ -369,10 +369,10 @@
 
         Isotope: function () {
             if (typeof $.fn.isotope == 'function') {
-                var $parent = $('.dowp-isotope-wrapper'),
+                var $parent = $('.rawadd-isotope-wrapper'),
                     $isotope;
-                var blogGallerIso = $(".dowp-isotope-content", $parent).imagesLoaded(function () {
-                    $isotope = $(".dowp-isotope-content", $parent).isotope({
+                var blogGallerIso = $(".rawadd-isotope-content", $parent).imagesLoaded(function () {
+                    $isotope = $(".rawadd-isotope-content", $parent).isotope({
                         filter: "*",
                         transitionDuration: "1s",
                         hiddenStyle: {
@@ -384,10 +384,10 @@
                             opacity: 1
                         }
                     });
-                    $('.dowp-isotope-tab a').on('click', function () {
-                        var $parent = $(this).closest('.dowp-isotope-wrapper'),
+                    $('.rawadd-isotope-tab a').on('click', function () {
+                        var $parent = $(this).closest('.rawadd-isotope-wrapper'),
                             selector = $(this).attr('data-filter');
-                        $parent.find('.dowp-isotope-tab .current').removeClass('current');
+                        $parent.find('.rawadd-isotope-tab .current').removeClass('current');
                         $(this).addClass('current');
                         $isotope.isotope({
                             filter: selector
@@ -396,7 +396,7 @@
                         return false;
                     });
 
-                    $(".hide-all .dowp-isotope-tab a").first().trigger('click');
+                    $(".hide-all .rawadd-isotope-tab a").first().trigger('click');
                 });
             }
         },
@@ -415,8 +415,8 @@
             var counterContainer = $('.counter');
             if (counterContainer.length) {
                 counterContainer.counterUp({
-                    delay: counterContainer.data('dowpsteps'),
-                    time: counterContainer.data('dowpspeed')
+                    delay: counterContainer.data('rawaddsteps'),
+                    time: counterContainer.data('rawaddspeed')
                 });
             }
         },
@@ -425,7 +425,7 @@
         pricingTab: function () {
             $(".pricing-switch-container").on("click", function () {
                 var $this = $(this);
-                var $wrapper = $this.closest('.dowp-pricing-tab');
+                var $wrapper = $this.closest('.rawadd-pricing-tab');
                 $wrapper.find(".pricing-switch")
                     .parents(".price-switch-box")
                     .toggleClass("price-switch-box--active");
@@ -436,14 +436,14 @@
 
         //mouse-parallax
         parallaxMouse: function () {
-            var parallaxWrapper = $(".dowp-image-parallax");
+            var parallaxWrapper = $(".rawadd-image-parallax");
             if (parallaxWrapper.length) {
                 var parallaxInstances = [];
-                $('.dowp-mouse-parallax').each(function (index) {
+                $('.rawadd-mouse-parallax').each(function (index) {
                     var $this = $(this);
-                    $this.attr('id', "dowp-parallax-instance-" + index);
+                    $this.attr('id', "rawadd-parallax-instance-" + index);
                     if ($(window).width() > 1199) {
-                        parallaxInstances[index] = new Parallax($("#dowp-parallax-instance-" + index).get(0), {});
+                        parallaxInstances[index] = new Parallax($("#rawadd-parallax-instance-" + index).get(0), {});
                     }
                 });
             }

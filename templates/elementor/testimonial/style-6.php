@@ -19,10 +19,10 @@
 use Elementor\Icons_Manager;
 
 ?>
-<div class="dowp-testimonial-marquee-two">
-    <div class="dowp-marquee <?php echo esc_attr( $marquee_direction_two );?>">
-        <div class="dowp-marquee-item">
-            <div class="dowp-testimonial-slider dowp-testimonial-<?php echo esc_attr( $layout ) ?>">
+<div class="rawadd-testimonial-marquee-two">
+    <div class="rawadd-marquee <?php echo esc_attr( $marquee_direction_two );?>">
+        <div class="rawadd-marquee-item">
+            <div class="rawadd-testimonial-slider rawadd-testimonial-<?php echo esc_attr( $layout ) ?>">
                 <?php foreach ( $items as $item ) { ?>
                     <div class="slider-item">
                         <?php if ( $quote_display ) { ?><span class="quote"><?php Icons_Manager::render_icon( $quote_icon ); ?></span><?php } ?>
@@ -35,11 +35,11 @@ use Elementor\Icons_Manager;
 				                        } else {
 					                        $full = 'deactive';
 				                        }
-				                        echo '<li class="has-rating"><i class="icon-dowp-star '.$full.'"></i></li>';
+				                        echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
 			                        } ?>
                                 </ul>
 	                        <?php } ?>
-                            <div class="dowp-content">
+                            <div class="rawadd-content">
                                 <span><?php echo esc_html( $item['content'] ); ?></span>
                             </div>
                             <div class="item-author-info">
@@ -49,9 +49,9 @@ use Elementor\Icons_Manager;
                                     echo "</div>";
                                 } ?>
                                 <div>
-                                    <<?php echo esc_attr( $title_tag ) ?> class="dowp-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
+                                    <<?php echo esc_attr( $title_tag ) ?> class="rawadd-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
                                     <?php if ( $item['designation'] && $designation_display ) { ?>
-                                        <div class="dowp-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
+                                        <div class="rawadd-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
                                     <?php } ?>
                                 </div>
                             </div>
@@ -61,8 +61,8 @@ use Elementor\Icons_Manager;
             </div>
         </div>
 
-        <div class="dowp-marquee-item">
-            <div class="dowp-testimonial-slider dowp-testimonial-<?php echo esc_attr( $layout ) ?>">
+        <div class="rawadd-marquee-item">
+            <div class="rawadd-testimonial-slider rawadd-testimonial-<?php echo esc_attr( $layout ) ?>">
                 <?php foreach ( $items as $item ) { ?>
                     <div class="slider-item">
 		                <?php if ( $quote_display ) { ?><span class="quote"><?php Icons_Manager::render_icon( $quote_icon ); ?></span><?php } ?>
@@ -75,11 +75,11 @@ use Elementor\Icons_Manager;
 						                } else {
 							                $full = 'deactive';
 						                }
-						                echo '<li class="has-rating"><i class="icon-dowp-star '.$full.'"></i></li>';
+						                echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
 					                } ?>
                                 </ul>
 			                <?php } ?>
-                            <div class="dowp-content">
+                            <div class="rawadd-content">
                                 <span><?php echo esc_html( $item['content'] ); ?></span>
                             </div>
                             <div class="item-author-info">
@@ -89,9 +89,9 @@ use Elementor\Icons_Manager;
 					                echo "</div>";
 				                } ?>
                                 <div>
-                                    <h3 class="dowp-title"><?php echo esc_html( $item['name'] ); ?></h3>
+                                    <h3 class="rawadd-title"><?php echo esc_html( $item['name'] ); ?></h3>
 					                <?php if ( $item['designation'] && $designation_display ) { ?>
-                                        <div class="dowp-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
+                                        <div class="rawadd-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
 					                <?php } ?>
                                 </div>
                             </div>

@@ -14,9 +14,9 @@
 use Elementor\Icons_Manager;
 
 ?>
-<div class="dowp-marquee-slider">
-    <div class="dowp-marquee <?php echo esc_attr( $marquee_direction );?>">
-        <div class="dowp-marquee-item">
+<div class="rawadd-marquee-slider">
+    <div class="rawadd-marquee <?php echo esc_attr( $marquee_direction );?>">
+        <div class="rawadd-marquee-item">
 	        <?php foreach ( $items as $item ) :
 			$attr = '';
 			if ( !empty( $item['url']['url'] ) ) {
@@ -44,7 +44,7 @@ use Elementor\Icons_Manager;
             </<?php echo esc_attr( $heading_tag ); ?>>
 		    <?php endforeach; ?>
         </div>
-        <div class="dowp-marquee-item">
+        <div class="rawadd-marquee-item">
             <?php foreach ( $items as $item ) :
             $attr = '';
             if ( !empty( $item['url']['url'] ) ) {

@@ -22,7 +22,7 @@ if ( empty( $button_text ) ) {
 	return;
 }
 ?>
-<div class="dowp-button ">
+<div class="rawadd-button ">
 	<a class="<?php echo esc_attr( $btn_class ) ?>" <?php Fns::link_attr( $link ); ?>>
 		<?php
 		echo esc_html( $button_text );

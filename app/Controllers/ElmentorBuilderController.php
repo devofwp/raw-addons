@@ -14,8 +14,8 @@ use RawAddons\Builder\Builder;
 class ElmentorBuilderController {
 	use SingletonTraits;
 
-	public $nonce_action = 'dowp_metabox_nonce';
-	public $nonce_field = 'dowp_metabox_nonce_secret';
+	public $nonce_action = 'rawadd_metabox_nonce';
+	public $nonce_field = 'rawadd_metabox_nonce_secret';
 
 	public static $post_type = 'elementor-raw_addons';
 
@@ -36,11 +36,11 @@ class ElmentorBuilderController {
 
 		if ( Builder::check_builder_visibility( 'header' ) ) {
 			add_action( 'get_header', [ $this, 'override_header' ] );
-			add_action( 'dowp_hf_header_markup', [ $this, 'hfe_render_header' ] );
+			add_action( 'rawadd_hf_header_markup', [ $this, 'hfe_render_header' ] );
 		}
 		if ( Builder::check_builder_visibility( 'footer' ) ) {
 			add_action( 'get_footer', [ $this, 'override_footer' ] );
-			add_action( 'dowp_hf_footer_markup', [ $this, 'hfe_render_footer' ] );
+			add_action( 'rawadd_hf_footer_markup', [ $this, 'hfe_render_footer' ] );
 		}
 	}
 
@@ -98,11 +98,11 @@ class ElmentorBuilderController {
 			return $post_id;
 		}
 
-		if ( ! isset( $_POST['dowp_el_builder_meta']['template_type'] ) ) {
+		if ( ! isset( $_POST['rawadd_el_builder_meta']['template_type'] ) ) {
 			return $post_id;
 		}
 
-		$template_type_request = $_POST['dowp_el_builder_meta']['template_type'];
+		$template_type_request = $_POST['rawadd_el_builder_meta']['template_type'];
 
 		if ( 'default' === $template_type_request ) {
 			self::unset_hf_default( 'header', $post_id );
@@ -120,8 +120,8 @@ class ElmentorBuilderController {
 
 	function save_hf_builder_ids( $type, $post_id ) {
 		//Swap header-footer builder key by $type
-		$header_key = $type == 'header' ? 'dowp_hf_header' : 'dowp_hf_footer';
-		$foote_keys = $type == 'header' ? 'dowp_hf_footer' : 'dowp_hf_header';
+		$header_key = $type == 'header' ? 'rawadd_hf_header' : 'rawadd_hf_footer';
+		$foote_keys = $type == 'header' ? 'rawadd_hf_footer' : 'rawadd_hf_header';
 
 		//get header-footer ids. It can change by depend on the $type
 		$footer_ids = get_option( $foote_keys );
@@ -155,7 +155,7 @@ class ElmentorBuilderController {
 	}
 
 	public function unset_hf_default( $type, $post_id ) {
-		$_key   = $type == 'header' ? 'dowp_hf_header' : 'dowp_hf_footer';
+		$_key   = $type == 'header' ? 'rawadd_hf_header' : 'rawadd_hf_footer';
 		$hf_ids = get_option( $_key );
 		//Check is the valued exist in footer template
 		if ( ! empty( $hf_ids ) ) {

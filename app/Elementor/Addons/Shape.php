@@ -29,13 +29,13 @@ class Shape extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Shape', 'raw-addons' );
-		$this->dowp_base = 'dowp-shape';
+		$this->rawadd_name = esc_html__( 'Shape', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-shape';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'dowp-parallex' ];
+		return [ 'rawadd-parallex' ];
 	}
 
 	/**
@@ -77,7 +77,7 @@ class Shape extends ElementorBase {
 				),
 				'default' => 'absolute',
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'position: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'position: {{VALUE}}',
 				],
 			]
 		);
@@ -111,7 +111,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -129,7 +129,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
 				],
 			]
 		);
@@ -147,7 +147,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -165,7 +165,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -188,7 +188,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'left: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -207,7 +207,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -232,7 +232,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Left Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape .shape1' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape .shape1' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -243,7 +243,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Right Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape .shape2' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape .shape2' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -265,7 +265,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
 				],
 			]
 		);
@@ -283,7 +283,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -301,7 +301,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -333,7 +333,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape-layout-2 li:nth-child(1)' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape-layout-2 li:nth-child(1)' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -356,7 +356,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape-layout-2 li:nth-child(1)' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape-layout-2 li:nth-child(1)' => 'left: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -385,7 +385,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape-layout-2 li:nth-child(2)' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape-layout-2 li:nth-child(2)' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -408,7 +408,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape-layout-2 li:nth-child(2)' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-blur-shape-layout-2 li:nth-child(2)' => 'right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -439,7 +439,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Left Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape .shape1' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape .shape1' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -450,7 +450,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Right Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape .shape2' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape .shape2' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -461,7 +461,7 @@ class Shape extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Shape Center Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape .shape3' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-blur-shape .shape3' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -483,7 +483,7 @@ class Shape extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
+					'{{WRAPPER}} .rawadd-blur-shape li' => 'filter: blur({{SIZE}}{{UNIT}})',
 				],
 			]
 		);

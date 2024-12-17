@@ -35,8 +35,8 @@ class InfoBox extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Info Box', 'raw-addons' );
-		$this->dowp_base = 'dowp-info-box';
+		$this->rawadd_name = esc_html__( 'Info Box', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-info-box';
 		parent::__construct( $data, $args );
 	}
 
@@ -62,7 +62,7 @@ class InfoBox extends ElementorBase {
 	 */
 	protected function info_box() {
 		$this->start_controls_section(
-			'dowp_info_box',
+			'rawadd_info_box',
 			[
 				'label' => esc_html__( 'Info Box', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -284,7 +284,7 @@ class InfoBox extends ElementorBase {
 					'icon_position' => [ 'left', 'right' ],
 				],
 				'selectors'    => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
 				],
 			]
 		);
@@ -317,7 +317,7 @@ class InfoBox extends ElementorBase {
 					'icon_position' => [ 'center', 'bottom' ],
 				],
 				'selectors'    => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
 				],
 			]
 		);
@@ -361,7 +361,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .service-box' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -388,7 +388,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'     => 'title_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .info-title',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .info-title',
 			]
 		);
 
@@ -400,7 +400,7 @@ class InfoBox extends ElementorBase {
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -411,8 +411,8 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .info-title'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-info-box-wrapper .info-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -423,8 +423,8 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper:hover .info-title'   => 'color: {{VALUE}} !important',
-					'{{WRAPPER}} .dowp-info-box-wrapper:hover .info-title a' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .info-title'   => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .info-title a' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -452,7 +452,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'     => 'content_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .content-holder p',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .content-holder p',
 			]
 		);
 
@@ -464,7 +464,7 @@ class InfoBox extends ElementorBase {
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .content-holder p' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .content-holder p' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -475,7 +475,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .content-holder' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .content-holder' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -486,7 +486,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper:hover .content-holder' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .content-holder' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -525,7 +525,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 
 			]
@@ -538,7 +538,7 @@ class InfoBox extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -557,7 +557,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .elementor-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
 		);
@@ -576,7 +576,7 @@ class InfoBox extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -599,7 +599,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -610,7 +610,7 @@ class InfoBox extends ElementorBase {
 				'name'     => 'icon_bg',
 				'label'    => __( 'Background', 'raw-addons' ),
 				'types'    => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .elementor-icon',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon',
 			]
 		);
 
@@ -619,7 +619,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'     => 'icon-border',
 				'label'    => __( 'Icon Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .elementor-icon',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon',
 			]
 		);
 
@@ -639,7 +639,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper:hover .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -650,7 +650,7 @@ class InfoBox extends ElementorBase {
 				'name'     => 'icon_bg_hover',
 				'label'    => __( 'Background:hover', 'raw-addons' ),
 				'types'    => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper:hover .elementor-icon',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon',
 			]
 		);
 
@@ -664,7 +664,7 @@ class InfoBox extends ElementorBase {
 						'dynamic' => [],
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-info-box-wrapper:hover .elementor-icon',
+				'selector'       => '{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon',
 			]
 		);
 
@@ -708,7 +708,7 @@ class InfoBox extends ElementorBase {
 					'{{WRAPPER}}.icon-position-right .icon-holder'            => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-left .icon-holder'             => 'margin-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-top .icon-holder'              => 'margin-bottom: {{SIZE}}{{UNIT}};',
-					'(mobile){{WRAPPER}} .dowp-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'(mobile){{WRAPPER}} .rawadd-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -726,8 +726,8 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder'               => 'width: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder .img-wrap img' => 'width: 100%;height:auto;',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder'               => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .img-wrap img' => 'width: 100%;height:auto;',
 				],
 			]
 		);
@@ -736,7 +736,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .dowp-info-box-wrapper .icon-holder img',
+				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img',
 				'separator' => 'before',
 			]
 		);
@@ -749,7 +749,7 @@ class InfoBox extends ElementorBase {
 				'size_units' => [ 'px' ],
 				'separator'  => 'after',
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder img' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -760,7 +760,7 @@ class InfoBox extends ElementorBase {
 				'label'        => esc_html__( 'Hover Animation', 'elementor' ),
 				'type'         => Controls_Manager::SELECT2,
 				'options'      => Fns::el_animation(),
-				'prefix_class' => 'dowp-animation-',
+				'prefix_class' => 'rawadd-animation-',
 			]
 		);
 
@@ -776,7 +776,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters',
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .icon-holder img',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img',
 			]
 		);
 
@@ -793,7 +793,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -814,7 +814,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .icon-holder img' => 'transition-duration: {{SIZE}}s',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'transition-duration: {{SIZE}}s',
 				],
 			]
 		);
@@ -831,7 +831,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters_hover',
-				'selector' => '{{WRAPPER}}:hover .dowp-info-box-wrapper .icon-holder img',
+				'selector' => '{{WRAPPER}}:hover .rawadd-info-box-wrapper .icon-holder img',
 			]
 		);
 
@@ -848,7 +848,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}}:hover .dowp-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}}:hover .rawadd-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -896,7 +896,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'     => 'readmore_btn_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-info-box-wrapper .readmore',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
 			]
 		);
 
@@ -910,7 +910,7 @@ class InfoBox extends ElementorBase {
 					'button_style' => 'btn',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -925,7 +925,7 @@ class InfoBox extends ElementorBase {
 					'button_style' => 'btn',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -982,7 +982,7 @@ class InfoBox extends ElementorBase {
 					'show_btn_icon' => 'yes',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'flex-direction: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'flex-direction: {{VALUE}}',
 				],
 			]
 		);
@@ -1001,7 +1001,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1027,7 +1027,7 @@ class InfoBox extends ElementorBase {
 					'size' => 16,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore .elementor-icon' => 'font-size:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore .elementor-icon' => 'font-size:{{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1053,7 +1053,7 @@ class InfoBox extends ElementorBase {
 					'size' => 0,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore :is(i, svg)' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore :is(i, svg)' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1080,7 +1080,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1091,7 +1091,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore :is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore :is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1102,7 +1102,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_style' => 'btn',
@@ -1115,7 +1115,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_shadow',
 				'label'     => __( 'Box Shadow', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .dowp-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1127,7 +1127,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_border',
 				'label'     => __( 'Border', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .dowp-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1150,7 +1150,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1161,7 +1161,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore:hover is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore:hover is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1172,7 +1172,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_style' => 'btn',
@@ -1185,7 +1185,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_shadow_h',
 				'label'     => __( 'Box Shadow:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .dowp-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1197,7 +1197,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_border_h',
 				'label'     => __( 'Border:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .dowp-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],

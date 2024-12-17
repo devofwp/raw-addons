@@ -33,19 +33,19 @@ class ElementorCore {
 
 	function add_elementor_section_background_controls( \Elementor\Element_Section $section ) {
 		$section->add_control(
-			'dowp_section_parallax',
+			'rawadd_section_parallax',
 			[
 				'label'        => __( 'Parallax', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_off'    => __( 'Off', 'raw-addons' ),
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'default'      => 'no',
-				'prefix_class' => 'dowp-parallax-bg-',
+				'prefix_class' => 'rawadd-parallax-bg-',
 			]
 		);
 
 		$section->add_control(
-			'dowp_parallax_speed',
+			'rawadd_parallax_speed',
 			[
 				'label'     => __( 'Speed', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
@@ -54,13 +54,13 @@ class ElementorCore {
 				'step'      => 0.1,
 				'default'   => 0.5,
 				'condition' => [
-					'dowp_section_parallax' => 'yes',
+					'rawadd_section_parallax' => 'yes',
 				],
 			]
 		);
 
 		$section->add_control(
-			'dowp_parallax_transition',
+			'rawadd_parallax_transition',
 			[
 				'label'        => __( 'Parallax Transition off?', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
@@ -68,9 +68,9 @@ class ElementorCore {
 				'label_on'     => __( 'Off', 'raw-addons' ),
 				'default'      => 'off',
 				'return_value' => 'off',
-				'prefix_class' => 'dowp-parallax-transition-',
+				'prefix_class' => 'rawadd-parallax-transition-',
 				'condition'    => [
-					'dowp_section_parallax' => 'yes',
+					'rawadd_section_parallax' => 'yes',
 				],
 			]
 		);
@@ -79,17 +79,17 @@ class ElementorCore {
 	// Render section background parallax
 	function render_elementor_section_parallax_background( \Elementor\Element_Base $element ) {
 		if ( 'section' === $element->get_name() ) {
-			if ( 'yes' === $element->get_settings_for_display( 'dowp_section_parallax' ) ) {
-				$dowp_background = $element->get_settings_for_display( 'background_image' );
-				if ( ! isset( $dowp_background ) ) {
+			if ( 'yes' === $element->get_settings_for_display( 'rawadd_section_parallax' ) ) {
+				$rawadd_background = $element->get_settings_for_display( 'background_image' );
+				if ( ! isset( $rawadd_background ) ) {
 					return;
 				}
-				$dowp_background_URL = $dowp_background['url'];
-				$data_speed        = $element->get_settings_for_display( 'dowp_parallax_speed' );
+				$rawadd_background_URL = $rawadd_background['url'];
+				$data_speed        = $element->get_settings_for_display( 'rawadd_parallax_speed' );
 
 				$element->add_render_attribute( '_wrapper', [
 					'data-speed'    => $data_speed,
-					'data-bg-image' => $dowp_background_URL,
+					'data-bg-image' => $rawadd_background_URL,
 				] );
 			}
 		}
@@ -275,7 +275,7 @@ class ElementorCore {
 					'right'    => __( 'Right', 'raw-addons' ),
 					'absolute' => __( 'Absolute Center', 'raw-addons' ),
 				],
-				'prefix_class' => 'dowp-testimonial-',
+				'prefix_class' => 'rawadd-testimonial-',
 			]
 		);
 
@@ -293,7 +293,7 @@ class ElementorCore {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.dowp-testimonial-absolute' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.rawadd-testimonial-absolute' => 'bottom: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'custom_testimonial_wrap_alignment' => 'absolute',

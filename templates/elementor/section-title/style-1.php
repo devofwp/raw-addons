@@ -4,10 +4,17 @@
  * @since   1.0
  * @version 1.0
  * top_sub_title
- * title
- * subtitle
- * bg_title
- * top_title_icon
+ * Here is the list of unique variables used:
+ *
+ * @var $bg_title
+ * @var $bg_title_style
+ * @var $sub_title
+ * @var $subtitle_icon_position
+ * @var $subtitle_icon
+ * @var $top_sub_title
+ * @var $title
+ * @var $main_title_tag
+ * @var $description
  *
  */
 
@@ -26,16 +33,16 @@ use RawAddons\Helper\Fns;
     <div class="title-inner-wrapper">
 
         <!--Top Sub Title-->
-		<?php if ( $top_sub_title ): ?>
+		<?php if ( $sub_title ): ?>
             <div class="top-sub-title-wrap">
                 <span class="top-sub-title">
                     <?php
-                    if ( in_array( $icon_position, [ 'both', 'left' ] ) ) {
-	                    Icons_Manager::render_icon( $top_title_icon, [ 'aria-hidden' => 'true' ] );
+                    if ( in_array( $subtitle_icon_position, [ 'both', 'left' ] ) ) {
+	                    Icons_Manager::render_icon( $subtitle_icon, [ 'aria-hidden' => 'true' ] );
                     }
                     echo esc_html( $top_sub_title );
-                    if ( in_array( $icon_position, [ 'both', 'right' ] ) ) {
-	                    Icons_Manager::render_icon( $top_title_icon, [ 'aria-hidden' => 'true' ] );
+                    if ( in_array( $subtitle_icon_position, [ 'both', 'right' ] ) ) {
+	                    Icons_Manager::render_icon( $subtitle_icon, [ 'aria-hidden' => 'true' ] );
                     }
                     ?>
                 </span>
@@ -44,11 +51,8 @@ use RawAddons\Helper\Fns;
 
         <!--Main Title-->
 		<?php if ( $title ): ?>
-        <?php Fns::heading($main_title_tag, 'start', 'main-title') ?>
-            <?php echo wp_kses_post( $title ); ?>
-
-    </<?php echo esc_attr( $main_title_tag ) ?>>
-    <?php endif; ?>
+            <?php Fns::allow_html_tag($title, $main_title_tag, 'main-title') ?>
+        <?php endif; ?>
 
     <!--Description-->
 	<?php if ( $description ): ?>

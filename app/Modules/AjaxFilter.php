@@ -46,11 +46,11 @@ class AjaxFilter {
 
 			<?php
 			if ( $data['section_title_visibility'] ) {
-				Fns::heading( $data['section_title_tag'], 'start', 'main-title' );
+				Fns::allow_html_tag( $data['section_title_tag'], 'start', 'main-title' );
 				Fns::el_link( $data['section_title_link'], 'start', '', true );
 				echo esc_html( $data['section_title'] );
 				Fns::el_link( $data['section_title_link'], 'end', '', true );
-				Fns::heading( $data['section_title_tag'], 'end' );
+				Fns::allow_html_tag( $data['section_title_tag'], 'end' );
 			}
 
 			$taxFilter = $data['filter_source'] ?? 'category';
@@ -72,7 +72,7 @@ class AjaxFilter {
 
 			$terms = get_terms( $termArgs );
 			?>
-            <nav class='dowp-ajax-filter-tab'>
+            <nav class='rawadd-ajax-filter-tab'>
 				<?php
 				if ( ! empty( $terms ) ) {
 					$totalPostFount = 0;
@@ -144,7 +144,7 @@ class AjaxFilter {
 	 */
 	public function next( $label = '' ) {
 		?>
-        <button class="dowp-ajax-nav-icon next filter-next" data-mode="html">
+        <button class="rawadd-ajax-nav-icon next filter-next" data-mode="html">
 			<?php
 			if ( $label ) {
 				echo esc_html( $label );
@@ -164,7 +164,7 @@ class AjaxFilter {
 	 */
 	public function previous( $label = '' ) {
 		?>
-        <button class="dowp-ajax-nav-icon previous filter-previous finish" data-mode="html">
+        <button class="rawadd-ajax-nav-icon previous filter-previous finish" data-mode="html">
 			<?php
 			if ( $label ) {
 				echo esc_html( $label );
@@ -185,7 +185,7 @@ class AjaxFilter {
 	public function load_more( $label = '' ) {
 		$label = $label ?? __( 'Read More', 'raw-addons' );
 		?>
-        <button class="dowp-ajax-nav-icon next filter-next loadmore-btn" data-mode="append">
+        <button class="rawadd-ajax-nav-icon next filter-next loadmore-btn" data-mode="append">
             <span><?php echo esc_html( $label ); ?></span>
 			<?php Svg::get_svg( 'load' ) ?>
         </button>
@@ -201,7 +201,7 @@ class AjaxFilter {
 	public function external_link( $link, $label = '' ) {
 		$label = $label ?? __( 'Read More Posts', 'raw-addons' );
 		?>
-        <a class="dowp-ajax-nav-icon loadmore-btn" <?php Fns::link_attr( $link ); ?>>
+        <a class="rawadd-ajax-nav-icon loadmore-btn" <?php Fns::link_attr( $link ); ?>>
             <span><?php echo esc_html( $label ); ?></span>
         </a>
 		<?php

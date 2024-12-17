@@ -21,14 +21,14 @@ class Thumbnail {
 	 */
 	public static function get_thumbnail( string $size = 'large', bool $single = false, bool $thumb_cat = false ) {
 		$post_id           = get_the_ID();
-		$post_format       = get_post_meta( $post_id, 'dowp_post_format', true );
-		$dowp_img_position = get_post_meta( $post_id, 'dowp_img_position', true );
+		$post_format       = get_post_meta( $post_id, 'rawadd_post_format', true );
+		$rawadd_img_position = get_post_meta( $post_id, 'rawadd_img_position', true );
 
 		$classes = Fns::class_list(
 			[
 				'thumbnail-' . ( $post_format ?: 'standard' ),
 				'post-' . ( $single ? 'single' : 'grid' ),
-				$dowp_img_position
+				$rawadd_img_position
 			]
 		);
 
@@ -66,7 +66,7 @@ class Thumbnail {
 	 */
 	public static function gallery_thumbnail() {
 		extract( self::$args );
-		$gallery_meta = get_post_meta( get_the_ID(), 'dowp_gallery', 'true' );
+		$gallery_meta = get_post_meta( get_the_ID(), 'rawadd_gallery', 'true' );
 		$gallery_ids  = explode( ',', $gallery_meta );
 		$thumb_id     = get_post_thumbnail_id( get_the_ID() );
 		if ( $thumb_id ) {
@@ -80,12 +80,12 @@ class Thumbnail {
 		}
 
 		$dataSlick = [
-			'autoplay'       => (bool) neuzin_option( 'dowp_blog_gallery_autoplay' ),
-			'arrows'         => (bool) neuzin_option( 'dowp_blog_gallery_arrows' ),
-			'dots'           => (bool) neuzin_option( 'dowp_blog_gallery_dots' ),
+			'autoplay'       => (bool) neuzin_option( 'rawadd_blog_gallery_autoplay' ),
+			'arrows'         => (bool) neuzin_option( 'rawadd_blog_gallery_arrows' ),
+			'dots'           => (bool) neuzin_option( 'rawadd_blog_gallery_dots' ),
 			'adaptiveHeight' => (bool) $single,
-			'infinite'       => (bool) neuzin_option( 'dowp_blog_gallery_infinite' ),
-			'fade'           => (bool) neuzin_option( 'dowp_blog_gallery_fade' ),
+			'infinite'       => (bool) neuzin_option( 'rawadd_blog_gallery_infinite' ),
+			'fade'           => (bool) neuzin_option( 'rawadd_blog_gallery_fade' ),
 		];
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
@@ -98,7 +98,7 @@ class Thumbnail {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
 				}
 				?>
-				<div class="raw-slick dowp-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+				<div class="raw-slick rawadd-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
 					<?php foreach ( $gallery_ids as $id ) : ?>
 						<div class="item">
 							<?php if ( ! $single ) : ?>
@@ -136,10 +136,10 @@ class Thumbnail {
 		extract( self::$args );
 
 		if ( 'video' === $post_format ) {
-			$media_url  = get_post_meta( get_the_ID(), 'dowp_video_url', 'true' );
+			$media_url  = get_post_meta( get_the_ID(), 'rawadd_video_url', 'true' );
 			$media_icon = 'play';
 		} else {
-			$media_url  = get_post_meta( get_the_ID(), 'dowp_audio_url', 'true' );
+			$media_url  = get_post_meta( get_the_ID(), 'rawadd_audio_url', 'true' );
 			$media_icon = 'audio';
 		}
 
@@ -156,7 +156,7 @@ class Thumbnail {
 				if ( has_post_thumbnail() && 'audio' !== $post_format ) {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] );
 					?>
-					<a class="dowp-popup-video" href="<?php echo esc_url( $media_url ); ?>">
+					<a class="rawadd-popup-video" href="<?php echo esc_url( $media_url ); ?>">
 						<?php Svg::get_svg( $media_icon ); ?>
 					</a>
 					<?php

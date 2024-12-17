@@ -31,8 +31,8 @@ class MenuIcons extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = __( 'Menu Icons', 'raw-addons' );
-		$this->dowp_base = 'dowp-menu-icons';
+		$this->rawadd_name = __( 'Menu Icons', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-menu-icons';
 		parent::__construct( $data, $args );
 	}
 
@@ -160,7 +160,7 @@ class MenuIcons extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'dowp-core' ),
+				'label' => __( 'Normal', 'rawadd-core' ),
 			]
 		);
 		$this->add_control(
@@ -190,7 +190,7 @@ class MenuIcons extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Background', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .menu-icon-wrapper li [class*=dowp-icon]' => 'background-color: {{VALUE}};border-color: {{VALUE}};',
+					'{{WRAPPER}} .menu-icon-wrapper li [class*=rawadd-icon]' => 'background-color: {{VALUE}};border-color: {{VALUE}};',
 				],
 			]
 		);
@@ -213,7 +213,7 @@ class MenuIcons extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'dowp-core' ),
+				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
 
@@ -246,7 +246,7 @@ class MenuIcons extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Background:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .menu-icon-wrapper li a:hover [class*=dowp-icon]' => 'background-color: {{VALUE}};border-color: {{VALUE}};',
+					'{{WRAPPER}} .menu-icon-wrapper li a:hover [class*=rawadd-icon]' => 'background-color: {{VALUE}};border-color: {{VALUE}};',
 				],
 			]
 		);

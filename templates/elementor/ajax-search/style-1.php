@@ -19,12 +19,12 @@ foreach ( $terms as $category ) {
 
 ?>
 
-<div class="dowp-hero-section-search">
-	<div class="dowp-search-box-container">
-		<form class="dowp-search-box-form d-flex justify-content-between align-items-center" role="search" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>">
+<div class="rawadd-hero-section-search">
+	<div class="rawadd-search-box-container">
+		<form class="rawadd-search-box-form d-flex justify-content-between align-items-center" role="search" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>">
 			<div class="search-box-text-field">
 				<div class="input-area d-flex align-items-center">
-					<div class="input-group-addon dowp-input-wrap flex-grow-1">
+					<div class="input-group-addon rawadd-input-wrap flex-grow-1">
 						<input type="text" class="search-box-input" name="s" id="searchInput" placeholder="<?php Fns::raw_kses( $placeholder, 'allow_title' ); ?>" autocomplete="off">
 						<span id="cleanText">x</span>
 					</div>
@@ -41,21 +41,21 @@ foreach ( $terms as $category ) {
 			<?php } ?>
 			<div class="search-box-submit">
 				<?php if ( $btn_display == 'yes' ) { ?>
-					<button class="search-btn coolBeans btn-dark dowp-search-box-btn" type="submit">
+					<button class="search-btn coolBeans btn-dark rawadd-search-box-btn" type="submit">
 						<?php echo esc_html( $button_text ); ?>
 					</button>
 				<?php } else { ?>
-					<button class="search-btn dowp-search-hide-text coolBeans btn-dark dowp-search-box-btn" type="submit"><i class="icon-dowp-filter-2"></i></button>
+					<button class="search-btn rawadd-search-hide-text coolBeans btn-dark rawadd-search-box-btn" type="submit"><i class="icon-rawadd-filter-2"></i></button>
 				<?php } ?>
 			</div>
-			<div id="dowp_datafetch" class="dowp-data-fetch"></div>
+			<div id="rawadd_datafetch" class="rawadd-data-fetch"></div>
 		</form>
 	</div>
-	<div class="dowp-search-text d-md-flex">
+	<div class="rawadd-search-text d-md-flex">
 		<span class="popular-label"><?php echo wp_kses_post( $popular_text ); ?></span>
-		<ul class="dowp-search-key dowp-addon-search">
-			<?php foreach ( $word_repeat as $dowp_word ) { ?>
-				<li class="keyword"><a href="#"><?php echo wp_kses_post( $dowp_word['searches_word'] ); ?></a></li>
+		<ul class="rawadd-search-key rawadd-addon-search">
+			<?php foreach ( $word_repeat as $rawadd_word ) { ?>
+				<li class="keyword"><a href="#"><?php echo wp_kses_post( $rawadd_word['searches_word'] ); ?></a></li>
 			<?php } ?>
 		</ul>
 	</div>

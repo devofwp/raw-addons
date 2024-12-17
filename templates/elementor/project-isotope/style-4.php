@@ -32,7 +32,7 @@ use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 
 $args = array(
-	'post_type'      	=> 'dowp-project',
+	'post_type'      	=> 'rawadd-project',
 	'posts_per_page' 	=> $post_limit,
 	'order' 			=> $post_ordering,
 	'orderby' 			=> $post_orderby,
@@ -42,7 +42,7 @@ if( !empty( $cat_id ) ){
 	if( $query_type == 'category'){
 		$args['tax_query'] = [
 			[
-				'taxonomy' => 'dowp-project-category',
+				'taxonomy' => 'rawadd-project-category',
 				'field' => 'term_id',
 				'terms' => $cat_id,
 			],
@@ -66,15 +66,15 @@ $query = new WP_Query( $args );
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 
 ?>
-<div class="dowp-project-default dowp-project-multi-layout-4 project-grid-<?php echo esc_attr( $layout );?> <?php if ( $all_button == 'hide' ) {?>hide-all<?php } ?> dowp-isotope-wrapper">
-    <div class="dowp-project-tab dowp-isotope-tab">
+<div class="rawadd-project-default rawadd-project-multi-layout-4 project-grid-<?php echo esc_attr( $layout );?> <?php if ( $all_button == 'hide' ) {?>hide-all<?php } ?> rawadd-isotope-wrapper">
+    <div class="rawadd-project-tab rawadd-isotope-tab">
         <div class="case-cat-tab <?php if ( $tab_separator_display == 'yes' ) { ?>separator<?php } ?>">
 			<?php if ( $all_button == 'show' ) { ?>
                 <a href="#" data-filter="*" class="current"><?php esc_html_e( 'See All', 'raw-addons' );?></a>
 			<?php } ?>
 			<?php
 			$terms = get_terms( array(
-				'taxonomy' => 'dowp-project-category',
+				'taxonomy' => 'rawadd-project-category',
 				'include'  => $cat_id,
 				'orderby' => 'include',
 			) );
@@ -86,7 +86,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 			?>
         </div>
     </div>
-    <div class="row <?php echo esc_attr( $item_space );?> dowp-isotope-content dowp-masonry-grid">
+    <div class="row <?php echo esc_attr( $item_space );?> rawadd-isotope-content rawadd-masonry-grid">
 		<?php if ( $query->have_posts() ) {
 			while ( $query->have_posts() ) {
 				$query->the_post();
@@ -100,7 +100,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 				$content = wp_trim_words( $content, $content_count, '' );
 				$content = "$content";
 
-                $item_terms = get_the_terms( get_the_ID(), 'dowp-project-category' );
+                $item_terms = get_the_terms( get_the_ID(), 'rawadd-project-category' );
                 $term_links = array();
                 $terms_of_item = '';
                 foreach ( $item_terms as $term ) {
@@ -108,7 +108,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
                 }
 
 				?>
-                <div class="<?php echo esc_attr( $col_class );?> dowp-post-card <?php echo esc_attr( $terms_of_item ); ?>">
+                <div class="<?php echo esc_attr( $col_class );?> rawadd-post-card <?php echo esc_attr( $terms_of_item ); ?>">
                     <div class="project-item">
                         <div class="project-thumbs <?php echo esc_attr( $grayscale_display );?>">
 	                        <?php raw_addons_post_thumbnail( esc_attr( $thumb_size ) ); ?>
@@ -119,10 +119,10 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 				                <?php if ( $category_display ) { ?>
                                     <span class="project-cat"><?php
 						                $i = 1;
-						                $term_lists = get_the_terms( get_the_ID(), 'dowp-project-category' );
+						                $term_lists = get_the_terms( get_the_ID(), 'rawadd-project-category' );
 						                if( $term_lists ) {
 							                foreach ( $term_lists as $term_list ){
-								                $link = get_term_link( $term_list->term_id, 'dowp-project-category' ); ?>
+								                $link = get_term_link( $term_list->term_id, 'rawadd-project-category' ); ?>
 								                <?php if ( $i > 1 ){ echo esc_html( ', ' ); } ?><a href="<?php echo esc_url( $link ); ?>">
 								                <?php echo esc_html( $term_list->name ); ?></a><?php $i++; } } ?></span>
 				                <?php } if ( $content_display == 'yes' ) { ?>

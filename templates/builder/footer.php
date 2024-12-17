@@ -13,7 +13,7 @@
 
 </div><!-- #content -->
 
-<?php do_action( 'dowp_hf_footer_markup' ); ?>
+<?php do_action( 'rawadd_hf_footer_markup' ); ?>
 
 </div><!-- #page -->
 

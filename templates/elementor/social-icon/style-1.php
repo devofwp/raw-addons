@@ -11,11 +11,11 @@
 
 use RawAddons\Helper\Fns;
 ?>
-<div class="dowp-social-icon">
+<div class="rawadd-social-icon">
 	<?php if ( $label ): ?>
 		<label><?php Fns::raw_kses( $label, 'allow_title' ); ?></label>
 	<?php endif; ?>
-	<div class="dowp-social-item">
+	<div class="rawadd-social-item">
 		<?php foreach ( $social_icon as $social_icons ):
 			$attr = '';
 			if ( ! empty( $social_icons['link']['url'] ) ) {

@@ -24,7 +24,7 @@
 
 <div id="page" class="site">
 
-	<?php do_action( 'dowp_hf_header_markup' ); ?>
+	<?php do_action( 'rawadd_hf_header_markup' ); ?>
 
     <div id="content" class="site-content">
 		<?php get_template_part( 'views/content', 'banner' ); ?>

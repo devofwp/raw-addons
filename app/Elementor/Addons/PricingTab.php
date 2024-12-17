@@ -30,8 +30,8 @@ class PricingTab extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Pricing Tab', 'raw-addons' );
-		$this->dowp_base = 'dowp-pricing-tab';
+		$this->rawadd_name = esc_html__( 'Pricing Tab', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-pricing-tab';
 		parent::__construct( $data, $args );
 	}
 
@@ -156,7 +156,7 @@ class PricingTab extends ElementorBase {
 		);
 
 		$this->start_controls_section(
-			'dowp_pricing_tab',
+			'rawadd_pricing_tab',
 			[
 				'label' => esc_html__( 'Pricing Tab', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -246,7 +246,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-box-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -268,7 +268,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'switch_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-pricing-tab .pack-name',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-tab .pack-name',
 			]
 		);
 
@@ -278,7 +278,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Switch Button Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-tab .pricing-switch-container .switch-button' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .pricing-switch-container .switch-button' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -297,7 +297,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-pricing-tab .price-switch-box' => 'margin-bottom: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .price-switch-box' => 'margin-bottom: {{SIZE}}{{UNIT}}',
 				],
 			]
 		);
@@ -319,7 +319,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .dowp-title',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .rawadd-title',
 			]
 		);
 
@@ -355,7 +355,7 @@ class PricingTab extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-price-tab-box .dowp-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .rawadd-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -377,7 +377,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .dowp-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .rawadd-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -397,7 +397,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .dowp-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .rawadd-title' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -423,7 +423,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'subtitle_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .sub-title',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .sub-title',
 			]
 		);
 
@@ -442,7 +442,7 @@ class PricingTab extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-price-tab-box .sub-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .sub-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -464,7 +464,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Sub Title Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .sub-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .sub-title' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -485,7 +485,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Sub Title Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .sub-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .sub-title' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -512,7 +512,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'is_featured_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .is-featured',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .is-featured',
 			]
 		);
 
@@ -533,7 +533,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .is-featured' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .is-featured' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -545,7 +545,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .is-featured' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .is-featured' => 'background-color: {{VALUE}}',
 
 				],
 			]
@@ -566,7 +566,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .is-featured' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .is-featured' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -578,7 +578,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .is-featured' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .is-featured' => 'background-color: {{VALUE}}',
 
 				],
 			]
@@ -612,7 +612,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'price_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .price-wrap .price',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .price-wrap .price',
 			]
 		);
 
@@ -633,7 +633,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Price Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .price-wrap .price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .price-wrap .price' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -654,7 +654,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Price Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .price-wrap .price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .price-wrap .price' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -678,7 +678,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'period_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .price-wrap .period',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .price-wrap .period',
 			]
 		);
 
@@ -699,7 +699,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Period Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .price-wrap .period' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .price-wrap .period' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -720,7 +720,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Period Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .price-wrap .period' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .price-wrap .period' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -756,7 +756,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Separator Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .price-wrap .seperator' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .price-wrap .seperator' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -777,7 +777,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Separator Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .price-wrap .seperator' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .price-wrap .seperator' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -805,7 +805,7 @@ class PricingTab extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box .price-wrap .seperator' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-price-tab-box .price-wrap .seperator' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -826,7 +826,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'feature_list_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .feature-lists',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .feature-lists',
 			]
 		);
 
@@ -845,7 +845,7 @@ class PricingTab extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .dowp-price-tab-box .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -867,7 +867,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .feature-lists li' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .feature-lists li' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -878,7 +878,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .feature-lists i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .feature-lists i' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -889,7 +889,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon BG Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .feature-lists i' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .feature-lists i' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -909,7 +909,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .feature-lists li' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .feature-lists li' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -921,7 +921,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .feature-lists i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .feature-lists i' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -932,7 +932,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon BG Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover .feature-lists i' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover .feature-lists i' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -984,7 +984,7 @@ class PricingTab extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn' => 'border-radius: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
 		);
@@ -994,7 +994,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'button_typography',
 				'label'    => esc_html__( 'Button Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn',
 			]
 		);
 
@@ -1005,7 +1005,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1028,7 +1028,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1051,7 +1051,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1075,8 +1075,8 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn'      => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn-text' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1092,7 +1092,7 @@ class PricingTab extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn',
+				'selector'       => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn',
 			]
 		);
 
@@ -1101,7 +1101,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'button_box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn',
 			]
 		);
 
@@ -1110,7 +1110,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'button_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn',
 			]
 		);
 
@@ -1130,8 +1130,8 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn:hover'           => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn:hover .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn:hover'           => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn:hover .btn-text' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1147,7 +1147,7 @@ class PricingTab extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn:hover',
+				'selector'       => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -1156,7 +1156,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'button_box_shadow_hover',
 				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -1165,7 +1165,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'button_border_hover',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box .raw_addons-button .btn:hover',
 			]
 		);
 
@@ -1198,7 +1198,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-price-tab-box' => 'min-height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1210,7 +1210,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1222,7 +1222,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1234,7 +1234,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-price-tab-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1255,7 +1255,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box',
 			]
 		);
 
@@ -1270,7 +1270,7 @@ class PricingTab extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-price-tab-box::before',
+				'selector'       => '{{WRAPPER}} .rawadd-price-tab-box::before',
 			]
 		);
 
@@ -1279,7 +1279,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'box_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box',
 			]
 		);
 
@@ -1301,7 +1301,7 @@ class PricingTab extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .rawadd-price-tab-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1320,7 +1320,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'box_shadow_hover',
 				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box:hover',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box:hover',
 			]
 		);
 
@@ -1335,7 +1335,7 @@ class PricingTab extends ElementorBase {
 						'label' => esc_html__( 'Background - Hover', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .dowp-price-tab-box::after',
+				'selector'       => '{{WRAPPER}} .rawadd-price-tab-box::after',
 			]
 		);
 
@@ -1344,7 +1344,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'box_border_hover',
 				'label'    => __( 'Border Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-price-tab-box:hover',
+				'selector' => '{{WRAPPER}} .rawadd-price-tab-box:hover',
 			]
 		);
 
@@ -1366,7 +1366,7 @@ class PricingTab extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-price-tab-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .rawadd-price-tab-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1389,7 +1389,7 @@ class PricingTab extends ElementorBase {
 			[
 				'name'     => 'note_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-pricing-tab .price-note',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-tab .price-note',
 			]
 		);
 
@@ -1399,7 +1399,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Note Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-tab .price-note' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .price-note' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -1411,7 +1411,7 @@ class PricingTab extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Note Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-pricing-tab .price-note' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .price-note' => 'background-color: {{VALUE}}',
 
 				],
 			]
@@ -1424,7 +1424,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-pricing-tab .price-note' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .price-note' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1436,7 +1436,7 @@ class PricingTab extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-pricing-tab .price-note' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-tab .price-note' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);

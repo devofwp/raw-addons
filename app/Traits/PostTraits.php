@@ -31,7 +31,7 @@ trait PostTraits {
 	protected function layout( $object ) {
 		// widget title
 		$object->start_controls_section(
-			'dowp_post_grid',
+			'rawadd_post_grid',
 			[
 				'label' => esc_html__( 'Post Grid', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -70,11 +70,11 @@ trait PostTraits {
 					'options'      => [
 						'preset-1'               => __( 'Preset 1', 'raw-addons' ),
 						'preset-2'               => __( 'Preset 2', 'raw-addons' ),
-						'preset-2 dowp-preset-3' => __( 'Preset 3', 'raw-addons' ),
+						'preset-2 rawadd-preset-3' => __( 'Preset 3', 'raw-addons' ),
 						'preset-4'               => __( 'Preset 4', 'raw-addons' ),
 					],
 					'default'      => 'preset-1',
-					'prefix_class' => 'dowp-',
+					'prefix_class' => 'rawadd-',
 					'render_type'  => 'template',
 					'condition'    => [
 						'layout!' => $conditional_presets
@@ -91,7 +91,7 @@ trait PostTraits {
 						'preset-1' => __( 'Preset 1', 'raw-addons' ),
 						'preset-2' => __( 'Preset 2', 'raw-addons' ),
 					],
-					'prefix_class' => 'dowp-',
+					'prefix_class' => 'rawadd-',
 					'default'      => 'preset-1',
 					'render_type'  => 'template',
 					'condition'    => [
@@ -391,7 +391,7 @@ trait PostTraits {
 					'filter-border'  => __( 'Border Style', 'raw-addons' ),
 				],
 				'default'      => 'default',
-				'prefix_class' => 'dowp-',
+				'prefix_class' => 'rawadd-',
 			]
 		);
 
@@ -593,7 +593,7 @@ trait PostTraits {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'load_btn_typography',
-				'selector' => '{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon',
+				'selector' => '{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon',
 			]
 		);
 
@@ -604,7 +604,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -615,7 +615,7 @@ trait PostTraits {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -629,7 +629,7 @@ trait PostTraits {
 		$object->start_controls_tab(
 			'load_post_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'dowp-core' ),
+				'label' => __( 'Normal', 'rawadd-core' ),
 			]
 		);
 
@@ -637,9 +637,9 @@ trait PostTraits {
 			'load_btn_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'dowp-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -648,9 +648,9 @@ trait PostTraits {
 			'load_btn_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background', 'dowp-core' ),
+				'label'     => esc_html__( 'Load More Background', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -659,9 +659,9 @@ trait PostTraits {
 			'load_btn_border',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'dowp-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon' => 'border-color: {{VALUE}}',
 				],
 			]
 		);
@@ -672,16 +672,16 @@ trait PostTraits {
 		$object->start_controls_tab(
 			'load_post_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'dowp-core' ),
+				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
 		$object->add_control(
 			'load_btn_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color:hover', 'dowp-core' ),
+				'label'     => esc_html__( 'Load Button Color:hover', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -690,9 +690,9 @@ trait PostTraits {
 			'load_btn_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background:hover', 'dowp-core' ),
+				'label'     => esc_html__( 'Load More Background:hover', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-post-ajax-filter .load-post-button .dowp-ajax-nav-icon:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-post-ajax-filter .load-post-button .rawadd-ajax-nav-icon:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}}',
 				],
 			]
 		);
@@ -854,16 +854,16 @@ trait PostTraits {
 		$object->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'dowp-core' ),
+				'label' => __( 'Normal', 'rawadd-core' ),
 			]
 		);
 		$object->add_control(
 			'video_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color', 'dowp-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -871,9 +871,9 @@ trait PostTraits {
 			'video_icon_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Background', 'dowp-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Background', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -899,7 +899,7 @@ trait PostTraits {
 		$object->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'dowp-core' ),
+				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
 
@@ -907,9 +907,9 @@ trait PostTraits {
 			'video_icon_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'dowp-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -917,9 +917,9 @@ trait PostTraits {
 			'video_icon_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'dowp-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'rawadd-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.dowp-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -1766,8 +1766,8 @@ trait PostTraits {
 			'flex_item_bg',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Background', 'dowp-core' ),
-				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'dowp-core' ),
+				'label'       => esc_html__( 'Flex Item Background', 'rawadd-core' ),
+				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'rawadd-core' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-bg: {{VALUE}}',
 				],
@@ -1778,8 +1778,8 @@ trait PostTraits {
 			'flex_item_border',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Border', 'dowp-core' ),
-				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'dowp-core' ),
+				'label'       => esc_html__( 'Flex Item Border', 'rawadd-core' ),
+				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'rawadd-core' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-border: {{VALUE}}',
 				],

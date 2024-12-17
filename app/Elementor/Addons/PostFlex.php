@@ -32,9 +32,9 @@ class PostFlex extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Post Flex', 'raw-addons' );
+		$this->rawadd_name = esc_html__( 'Post Flex', 'raw-addons' );
 		$this->prefix    = 'flex';
-		$this->dowp_base = 'dowp-post-' . $this->prefix;
+		$this->rawadd_base = 'rawadd-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
 
@@ -75,12 +75,12 @@ class PostFlex extends ElementorBase {
 		$args = Fns::query_args( $data );
 
 		$query         = new \WP_Query( $args );
-		$common_clsss  = 'raw-addons-post-card dowp-post-card';
+		$common_clsss  = 'raw-addons-post-card rawadd-post-card';
 		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $data['layout'];
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"dowp-post-card animate-up $different_cat",
+			"rawadd-post-card animate-up $different_cat",
 			$common_clsss,
 			$blog_style,
 		] );
@@ -91,7 +91,7 @@ class PostFlex extends ElementorBase {
 		$ajax_filter = AjaxFilter::instance( $data );
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
-		<div class="dowp-el-post-wrapper dowp-flex-wrapper-main dowp-post-ajax-filter blog-grid"
+		<div class="rawadd-el-post-wrapper rawadd-flex-wrapper-main rawadd-post-ajax-filter blog-grid"
 		     data-query='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $args ) ) ) ?>'
 		     data-settings='<?php Fns::html_all( htmlspecialchars( wp_json_encode( $sendData ) ) ) ?>'
 		>
@@ -101,9 +101,9 @@ class PostFlex extends ElementorBase {
 			?>
 
 			<?php if ( $query->have_posts() ) : ?>
-				<div class="dowp-article-main has-dowp-loader">
+				<div class="rawadd-article-main has-rawadd-loader">
 					<?php Fns::loader_spin(); ?>
-					<div class="row-grid dowp-article-wrap">
+					<div class="row-grid rawadd-article-wrap">
 						<?php $count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
 							$sendData['count']                = $count;

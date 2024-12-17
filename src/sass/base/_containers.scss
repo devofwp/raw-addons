@@ -1,8 +1,6 @@
 @use '../abstract' as *;
 .container,
 .container-fluid,
-.dowp-container,
-.dowp-container-fluid,
 .container-narrow {
 	box-sizing: border-box;
 	width: 100%;
@@ -13,7 +11,7 @@
 	@include clearfix;
 }
 
-.dowp-container-fluid,
+.container-fluid,
 .container-fluid {
 	max-width: 100%;
 }
@@ -27,7 +25,7 @@
 }
 
 @media (min-width: 1200px) {
-	.dowp-container,
+	.container,
 	.container {
 		max-width: $container_width;
 	}

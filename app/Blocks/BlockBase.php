@@ -17,8 +17,8 @@ abstract class BlockBase {
 
 	public function get_script_depends( $data ) {
 
-		wp_enqueue_script( 'dowp-tpg' );
-		wp_enqueue_script( 'dowp-block-pro' );
+		wp_enqueue_script( 'rawadd-tpg' );
+		wp_enqueue_script( 'rawadd-block-pro' );
 	}
 
 	/**

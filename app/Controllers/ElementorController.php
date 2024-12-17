@@ -57,11 +57,11 @@ class ElementorController {
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'editor_style' ] );
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
-		add_action( 'wp_ajax_dowp_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
-		add_action( 'wp_ajax_nopriv_dowp_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
+		add_action( 'wp_ajax_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
+		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
 		// Select2 ajax save data.
-		add_action( 'wp_ajax_dowp_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
-		add_action( 'wp_ajax_nopriv_dowp_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
+		add_action( 'wp_ajax_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
+		add_action( 'wp_ajax_nopriv_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
 //		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
 	}
 
@@ -186,8 +186,8 @@ class ElementorController {
 		// Append new icons
 		$fontello_icons = IconList::fontello();
 
-		$tabs['dowp-fontello-icons'] = [
-			'name'          => 'dowp-fontello-icons',
+		$tabs['rawadd-fontello-icons'] = [
+			'name'          => 'rawadd-fontello-icons',
 			'label'         => esc_html__( 'Fontello Icons', 'raw-addons' ),
 			'labelIcon'     => 'fab fa-elementor',
 			'prefix'        => '',

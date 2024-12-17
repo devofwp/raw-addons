@@ -30,8 +30,8 @@ class Marquee extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = esc_html__( 'Marquee', 'raw-addons' );
-		$this->dowp_base = 'dowp-marquee';
+		$this->rawadd_name = esc_html__( 'Marquee', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-marquee';
 		parent::__construct( $data, $args );
 	}
 
@@ -136,7 +136,7 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -148,7 +148,7 @@ class Marquee extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -161,7 +161,7 @@ class Marquee extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -172,7 +172,7 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::NUMBER,
 				'label'     => esc_html__( 'Transform Value', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider' => 'transform: rotate({{VALUE}}deg)',
+					'{{WRAPPER}} .rawadd-marquee-slider' => 'transform: rotate({{VALUE}}deg)',
 				],
 				'separator' => 'before',
 			]
@@ -196,7 +196,7 @@ class Marquee extends ElementorBase {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .dowp-marquee-slider' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-marquee-slider' => 'top: {{SIZE}}{{UNIT}};',
 				),
 			]
 		);
@@ -208,7 +208,7 @@ class Marquee extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-marquee-slider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-marquee-slider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -229,7 +229,7 @@ class Marquee extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Title Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .entry-title',
+				'selector' => '{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .entry-title',
 			]
 		);
 
@@ -239,8 +239,8 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Title Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .entry-title'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .entry-title'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .entry-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -251,7 +251,7 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Title Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .entry-title a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .entry-title a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -272,7 +272,7 @@ class Marquee extends ElementorBase {
 			[
 				'name'      => 'title_gradient',
 				'types'     => [ 'gradient' ],
-				'selector'  => '{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .title-gradient',
+				'selector'  => '{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .title-gradient',
 				'condition' => [
 					'gradient_display' => 'yes',
 				],
@@ -339,7 +339,7 @@ class Marquee extends ElementorBase {
 			[
 				'name'     => 'icon_typo',
 				'label'    => esc_html__( 'Icon Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder',
+				'selector' => '{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder',
 			]
 		);
 
@@ -357,8 +357,8 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder svg' => 'transform: scale({{SIZE}});',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder svg' => 'transform: scale({{SIZE}});',
 				],
 
 			]
@@ -370,8 +370,8 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Fill Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder'      => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -382,8 +382,8 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Stroke Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder path' => 'stroke: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder'      => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder path' => 'stroke: {{VALUE}}',
 				],
 			]
 		);
@@ -406,7 +406,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .dowp-marquee-slider .dowp-marquee-item .icon-holder' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-item .icon-holder' => 'width: {{SIZE}}{{UNIT}};',
 				],
 
 			]

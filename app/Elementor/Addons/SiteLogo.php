@@ -30,8 +30,8 @@ class SiteLogo extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->dowp_name = __( 'Site Logo', 'raw-addons' );
-		$this->dowp_base = 'dowp-site-logo';
+		$this->rawadd_name = __( 'Site Logo', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-site-logo';
 		parent::__construct( $data, $args );
 	}
 

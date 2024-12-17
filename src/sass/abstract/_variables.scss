@@ -2,7 +2,7 @@
 $columns: 12;
 $gutter: 32px;
 $spacing: 20;
-$container_width: var(--dowp-container-width);
+$container_width: var(--container-width);
 $dropdown_width: 230px;
 
 //Spacing
@@ -23,28 +23,28 @@ $breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
 
 //Colours
 
-$primary_color: var(--dowp-primary-color);
-$primary_dark: var(--dowp-primary-dark);
-$primary_light: var(--dowp-primary-light);
-$secondary_color: var(--dowp-secondary-color);
-$body_bg_color: var(--dowp-body-bg-color);
-$body_color: var(--dowp-body-color);
-$border_color: var(--dowp-border-color);
-$title_color: var(--dowp-title-color);
-$rating_color: var(--dowp-rating-color);
-$button_color: var(--dowp-button-color);
-$button_text_color: var(--dowp-button-text-color);
-$meta_color: var(--dowp-meta-color);
-$meta_light: var(--dowp-meta-light);
+$primary_color: var(--rawadd-primary-color);
+$primary_dark: var(--rawadd-primary-dark);
+$primary_light: var(--rawadd-primary-light);
+$secondary_color: var(--rawadd-secondary-color);
+$body_bg_color: var(--rawadd-body-bg-color);
+$body_color: var(--rawadd-body-color);
+$border_color: var(--rawadd-border-color);
+$title_color: var(--rawadd-title-color);
+$rating_color: var(--rawadd-rating-color);
+$button_color: var(--rawadd-button-color);
+$button_text_color: var(--rawadd-button-text-color);
+$meta_color: var(--rawadd-meta-color);
+$meta_light: var(--rawadd-meta-light);
 $footer_dark_color: #abb5c5;
-$gray10: var(--dowp-gray10);
-$gray20: var(--dowp-gray20);
+$gray10: var(--rawadd-gray10);
+$gray20: var(--rawadd-gray20);
 
-$body_rgb: var(--dowp-body-rgb);
-$title_rgb: var(--dowp-title-rgb);
-$primary_rgb: var(--dowp-primary-rgb);
-$secondary_rgb: var(--dowp-secondary-rgb);
-$category_color: var(--dowp-cat-color, $primary_color);
+$body_rgb: var(--rawadd-body-rgb);
+$title_rgb: var(--rawadd-title-rgb);
+$primary_rgb: var(--rawadd-primary-rgb);
+$secondary_rgb: var(--rawadd-secondary-rgb);
+$category_color: var(--rawadd-cat-color, $primary_color);
 
 $white_color: #FFFFFF;
 $black_color: #000000;
@@ -52,7 +52,7 @@ $meta_overlay_color: #CBCBCB;
 $footer_bg_color: #00081B;
 $footer_border_color: #323748;
 
-$base_fs: var(--dowp-body-fs, 15px);
+$base_fs: var(--rawadd-body-fs, 15px);
 
 // custom colours
 
@@ -87,13 +87,13 @@ $custom_gutter: 50px;
 
 //Header
 $dropdown_width: 230px;
-$transparent_menu_color: var(--dowp-tr-menu);
-$transparent_menu_hover: var(--dowp-tr-menu-hover);
+$transparent_menu_color: var(--rawadd-tr-menu);
+$transparent_menu_hover: var(--rawadd-tr-menu-hover);
 /*
 //Typography
-$base_fs: var(--dowp-body-fs, 15px);
+$base_fs: var(--rawadd-body-fs, 15px);
 */
 
-$base_font: var(--dowp-body-font, 'Urbanist'), sans-serif;
-$heading_font: var(--dowp-heading-font, 'Urbanist'), sans-serif;
-$menu_font: var(--dowp-menu-font, 'Urbanist'), sans-serif;
+$base_font: var(--rawadd-body-font, 'Urbanist'), sans-serif;
+$heading_font: var(--rawadd-heading-font, 'Urbanist'), sans-serif;
+$menu_font: var(--rawadd-menu-font, 'Urbanist'), sans-serif;
