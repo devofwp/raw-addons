@@ -51,6 +51,7 @@ class InfoBox extends ElementorBase {
 		$this->icon_settings();
 		$this->image_settings();
 		$this->title_settings();
+		$this->subtitle_settings();
 		$this->content_settings();
 		$this->button_settings();
 	}
@@ -146,7 +147,7 @@ class InfoBox extends ElementorBase {
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
-					'value'   => 'fas fa-angle-right',
+					'value'   => 'far fa-star',
 					'library' => 'fa-solid',
 				],
 				'condition'        => [
@@ -280,7 +281,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'prefix_class' => 'icon-position-',
-				'toggle'       => true,
+				'toggle'       => false,
 			]
 		);
 
@@ -313,39 +314,6 @@ class InfoBox extends ElementorBase {
 				],
 			]
 		);
-		$this->add_responsive_control(
-			'icon_v_align',
-			[
-				'label'        => __( 'Vertical Align', 'raw-addons' ),
-				'type'         => Controls_Manager::CHOOSE,
-				'options'      => [
-					'flex-start' => [
-						'title' => esc_html__( 'Start', 'elementor' ),
-						'icon'  => 'eicon-align-start-h',
-					],
-					'center'     => [
-						'title' => esc_html__( 'Center', 'elementor' ),
-						'icon'  => 'eicon-align-center-h',
-					],
-					'flex-end'   => [
-						'title' => esc_html__( 'End', 'elementor' ),
-						'icon'  => 'eicon-align-end-h',
-					],
-					'stretch'    => [
-						'title' => esc_html__( 'Stretch', 'elementor' ),
-						'icon'  => 'eicon-align-stretch-h',
-					],
-				],
-				'prefix_class' => 'icon-position-',
-				'toggle'       => true,
-				'condition'    => [
-					'icon_position' => [ 'center', 'bottom' ],
-				],
-				'selectors'    => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
-				],
-			]
-		);
 
 		$this->add_responsive_control(
 			'text_align',
@@ -372,9 +340,9 @@ class InfoBox extends ElementorBase {
 		);
 
 		$this->add_control(
-			'social_icon_size',
+			'social_icon_gap',
 			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'label'      => __( 'Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -457,7 +425,7 @@ class InfoBox extends ElementorBase {
 	}
 
 	/**
-	 * Subtitle settings
+	 * SubTitle Settings
 	 *
 	 * @return void
 	 */
@@ -482,7 +450,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'subtitle_spacing',
 			[
-				'label'              => __( 'Title Spacing', 'raw-addons' ),
+				'label'              => __( 'Spacing', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -499,14 +467,13 @@ class InfoBox extends ElementorBase {
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle a' => 'color: {{VALUE}}',
 				],
 			]
 		);
 
-
 		$this->end_controls_section();
 	}
+
 
 	/**
 	 * Content Settings
@@ -591,7 +558,7 @@ class InfoBox extends ElementorBase {
 			'icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon font size', 'raw-addons' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -604,6 +571,28 @@ class InfoBox extends ElementorBase {
 					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_holder_width',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Icon holder width', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 20,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'condition' => [
+					'icon_position' => ['left', 'right']
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'width: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
