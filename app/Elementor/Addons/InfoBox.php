@@ -99,6 +99,20 @@ class InfoBox extends ElementorBase {
 		);
 
 		$this->add_control(
+			'icon_shape',
+			[
+				'label'        => __( 'Icon Shape', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'default',
+				'options'      => [
+					'default' => __( 'Default', 'raw-addons' ),
+					'circle'  => __( 'Circle', 'raw-addons' ),
+				],
+				'prefix_class' => 'icon-shape-'
+			]
+		);
+
+		$this->add_control(
 			'image',
 			[
 				'label'     => __( 'Choose Image', 'raw-addons' ),
@@ -146,7 +160,18 @@ class InfoBox extends ElementorBase {
 			[
 				'label'       => esc_html__( 'Title', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => 'I am Info Text block',
+				'default'     => 'Enhance Customer Experience',
+				'label_block' => true,
+			]
+		);
+
+		$this->add_control(
+			'subtitle',
+			[
+				'label'       => esc_html__( 'Subtitle', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 2,
+				'default'     => 'Delivering Excellence, Every Step of the Way',
 				'label_block' => true,
 			]
 		);
@@ -156,7 +181,7 @@ class InfoBox extends ElementorBase {
 			[
 				'label'       => esc_html__( 'Content', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
-				'default'     => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.',
+				'default'     => 'Delight your customers with personalized experiences tailored to their unique needs. Build trust, loyalty, and long-lasting relationships through innovative engagement',
 				'label_block' => true,
 			]
 		);
@@ -327,7 +352,6 @@ class InfoBox extends ElementorBase {
 			[
 				'label'        => __( 'Alignment', 'raw-addons' ),
 				'type'         => Controls_Manager::CHOOSE,
-				'default'      => 'center',
 				'options'      => [
 					'left'   => [
 						'title' => __( 'Left', 'raw-addons' ),
@@ -428,6 +452,58 @@ class InfoBox extends ElementorBase {
 				],
 			]
 		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Subtitle settings
+	 *
+	 * @return void
+	 */
+	protected function subtitle_settings() {
+		$this->start_controls_section(
+			'subtitle_settings',
+			[
+				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'subtitle_typography',
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .subtitle',
+			]
+		);
+
+		$this->add_responsive_control(
+			'subtitle_spacing',
+			[
+				'label'              => __( 'Title Spacing', 'raw-addons' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'allowed_dimensions' => 'vertical',
+				'selectors'          => [
+					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle a' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
 
 		$this->end_controls_section();
 	}
@@ -623,6 +699,7 @@ class InfoBox extends ElementorBase {
 			]
 		);
 
+
 		$this->end_controls_tab();
 
 		// Hover Style
@@ -673,6 +750,27 @@ class InfoBox extends ElementorBase {
 		$this->end_controls_tabs();
 		// End Icon Style Tab.
 
+		$this->add_control(
+			'svg_stroke_enable',
+			[
+				'label'        => esc_html__( 'SVG Stroke Color', 'neuzin-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => false,
+				'return_value' => 'yes',
+				'prefix_class' => 'svg-stroke-',
+			]
+		);
+		$this->add_control(
+			'svg_fill_enable',
+			[
+				'label'        => esc_html__( 'SVG Fill Color', 'neuzin-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+				'prefix_class' => 'svg-fill-',
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -705,9 +803,9 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.icon-position-right .icon-holder'            => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.icon-position-left .icon-holder'             => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.icon-position-top .icon-holder'              => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.icon-position-right .icon-holder'              => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.icon-position-left .icon-holder'               => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.icon-position-top .icon-holder'                => 'margin-bottom: {{SIZE}}{{UNIT}};',
 					'(mobile){{WRAPPER}} .rawadd-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]

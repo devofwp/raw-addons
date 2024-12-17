@@ -25,7 +25,7 @@ foreach ( $terms as $category ) {
 			<div class="search-box-text-field">
 				<div class="input-area d-flex align-items-center">
 					<div class="input-group-addon rawadd-input-wrap flex-grow-1">
-						<input type="text" class="search-box-input" name="s" id="searchInput" placeholder="<?php Fns::raw_kses( $placeholder, 'allow_title' ); ?>" autocomplete="off">
+						<input type="text" class="search-box-input" name="s" id="searchInput" placeholder="<?php Fns::html( $placeholder, 'allow_title' ); ?>" autocomplete="off">
 						<span id="cleanText">x</span>
 					</div>
 				</div>

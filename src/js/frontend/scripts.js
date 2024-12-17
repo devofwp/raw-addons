@@ -13,8 +13,8 @@
             RawAddons.ajaxFilter();
             RawAddons.newsTicker();
             // RawAddons.readyFunctionality();
-            RawAddons.slickSlider();
-            RawAddons.magnificPopup();
+            RawAddons.slickSlider(); //TODO:Ok
+            RawAddons.magnificPopup(); //TODO:Ok
             // RawAddons.headerSticky();
             // RawAddons.menuDrawerOpen(offCanvas);
             // RawAddons.offcanvasMenuToggle(offCanvas);
@@ -28,7 +28,6 @@
             // RawAddons.menuOffset();
             // RawAddons.AjaxSearch();
             // RawAddons.wow();
-            RawAddons.magnificPopup();
             // RawAddons.hasAnimation();
             RawAddons.masonary();
             RawAddons.Isotope();
@@ -313,10 +312,10 @@
         },
 
         magnificPopup: function () {
-            var yPopup = $(".rawadd-popup-video");
+            var rawaddPopup = $(".rawadd-popup-video");
 
-            if (yPopup.length) {
-                yPopup.magnificPopup({
+            if (rawaddPopup.length) {
+                rawaddPopup.magnificPopup({
                     disableOn: 700,
                     type: 'iframe',
                     mainClass: 'mfp-fade',
@@ -412,7 +411,7 @@
 
         /* Counter */
         counterUp: function () {
-            var counterContainer = $('.counter');
+            var counterContainer = $('.rawadd-counter-trigger');
             if (counterContainer.length) {
                 counterContainer.counterUp({
                     delay: counterContainer.data('rawaddsteps'),

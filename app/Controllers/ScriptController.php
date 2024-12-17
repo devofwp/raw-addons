@@ -39,8 +39,29 @@ class ScriptController {
 
 		$scripts = [
 			[
-				'handle'  => 'raw-addons-slick',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.min.js',
+				'handle'  => 'waypoints',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/waypoints.min.js',
+				'deps'    => '',
+				'footer'  => true,
+				'enqueue' => true,
+			],
+			[
+				'handle'  => 'slick',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/slick.min.js',
+				'deps'    => '',
+				'footer'  => true,
+				'enqueue' => true,
+			],
+			[
+				'handle'  => 'magnific-popup',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/magnific-popup.min.js',
+				'deps'    => '',
+				'footer'  => true,
+				'enqueue' => true,
+			],
+			[
+				'handle'  => 'counterup',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/counterup.min.js',
 				'deps'    => '',
 				'footer'  => true,
 				'enqueue' => true,
@@ -73,7 +94,6 @@ class ScriptController {
 
 		//CSS load
 		if ( apply_filters( 'raw_addons_css_loading', true ) ) {
-			error_log( print_r( 'asdfasdf', true ) . "\n", 3, __DIR__ . '/log.txt' );
 			wp_enqueue_style( 'raw-main', RAW_ADDONS_BASE_URL . 'assets/css/style.css', '', self::get_version() );
 		}
 
