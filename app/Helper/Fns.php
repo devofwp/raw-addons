@@ -1313,6 +1313,42 @@ class Fns {
 	}
 
 
+	/**
+	 * Get user social information
+	 *
+	 * @param $social_links
+	 *
+	 * @return void
+	 */
+	public static function get_user_social_info( $social_links ) {
+		if ( count( $social_links ) < 1 && ! is_array( $social_links ) ) {
+			return;
+		}
+		?>
+        <ul class="team-social">
+            <li class="social-item">
+                <a href="#" class="social-hover-icon social-link">
+                    <i class="fas fa-share-alt"></i>
+                </a>
+                <ul class="team-social-dropdown">
+					<?php foreach ( $social_links as $icon ) : ?>
+
+                        <li class="social-item">
+                            <a
+                                    href="<?php echo esc_html( $icon['social_link'] ) ?>"
+                                    class="social-link" target="_blank"
+                                    title="<?php echo esc_html( $icon['social_title'] ) ?>">
+								<?php Icons_Manager::render_icon( $icon['social_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                            </a>
+                        </li>
+
+					<?php endforeach; ?>
+                </ul>
+            </li>
+        </ul>
+		<?php
+	}
+
 }
 
 

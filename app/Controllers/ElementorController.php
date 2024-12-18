@@ -39,6 +39,7 @@ use RawAddons\Elementor\Addons\AjaxSearch;
 use RawAddons\Elementor\Addons\Download;
 use RawAddons\Elementor\Addons\ListsItem;
 use RawAddons\Elementor\Addons\NewsTicker;
+use RawAddons\Elementor\Addons\Team;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -132,6 +133,7 @@ class ElementorController {
 			Download::class,
 			ListsItem::class,
 			NewsTicker::class,
+			Team::class,
 		];
 		foreach ( $widgets as $class ) {
 			Plugin::instance()->widgets_manager->register( new $class );

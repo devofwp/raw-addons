@@ -33,7 +33,6 @@
             RawAddons.Isotope();
             RawAddons.documentReady();
             RawAddons.button();
-
         },
 
         button: function () {
