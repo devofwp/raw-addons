@@ -247,7 +247,7 @@
                 var slickData = slickElement.data('slick');
                 var slickSlider;
                 slickElement.css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
-
+                console.log(slickData)
                 if (typeof $.fn.slick == 'function') {
 
                     if (slickData.adaptiveHeight) {

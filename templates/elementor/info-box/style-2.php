@@ -52,7 +52,7 @@ use Elementor\Icons_Manager;
         <div class="content-holder">
 			<?php if ( $title ) : ?>
                 <h3 class="info-title">
-	                <?php Fns::link_button( $link, $title ); ?>
+					<?php Fns::link_button( $link, $title ); ?>
                 </h3>
 			<?php endif; ?>
 
@@ -63,12 +63,13 @@ use Elementor\Icons_Manager;
         </div>
     </div>
 
+
+	<?php if ( ! empty( $content ) ) : ?>
+        <div class="text"><?php echo wp_kses_post( $content ); ?></div>
+	<?php endif; ?>
+
 	<?php if ( 'hide' !== $btn_visibility ) : ?>
         <footer class="info-footer <?php echo esc_attr( $btn_visibility ); ?>">
-
-			<?php if ( ! empty( $content ) ) : ?>
-                <div class="text"><?php echo wp_kses_post( $content ); ?></div>
-			<?php endif; ?>
 
 			<?php
 			if ( ! empty( $link['url'] ) ) :

@@ -185,11 +185,12 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function link_button( $link, $title = '' ) {
+	public static function link_button( $link, $title, $class = '' ) {
 		if ( ! empty( $link['url'] ) ) {
 			$attr = "href={$link['url']}";
 			$attr .= ! empty( $link['is_external'] ) ? " target=_blank" : '';
 			$attr .= ! empty( $link['nofollow'] ) ? " rel=nofollow" : '';
+			$attr .= $class ? " class={$class}" : '';
 
 			printf( "<a %s>%s</a>", $attr, $title );
 		} else {
@@ -520,8 +521,7 @@ class Fns {
 					'settings'   => [
 						'slidesToShow'   => $slider_column_md,
 						'slidesToScroll' => $slider_column_md,
-						'infinite'       => true,
-						'dots'           => true
+						'infinite'       => true
 					]
 				],
 				[

@@ -1,71 +1,53 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  RadiusTheme
  * @since   1.0
  * @version 1.0
- * @var $display_arrow              string
- * @var $display_pagination         string
- * @var $rating_display             string
- * @var $designation_display        string
- * @var $thumb_display              string
- * @var $layout                     string
- * @var $swiper_data                string
- * @var $items                      string
- * @var $quote_icon                 string
- * @var $quote_display              string
- * @var $title_tag                  string
- * @var $alignment                  string
- * @var $arrow_hover_visibility     string
  */
-use Elementor\Icons_Manager;
-?>
-<div class="rawadd-testimonial-slider rawadd-testimonial-<?php echo esc_attr( $layout ) ?>">
-    <div class="rawadd-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
-        <div class="swiper-wrapper">
-            <?php foreach ( $items as $item ): ?>
-                <div class="swiper-slide">
-                    <div class="slider-item <?php echo esc_attr( $alignment ) ?>">
-	                    <?php if ( $quote_display ) { ?><span class="quote"><?php Icons_Manager::render_icon( $quote_icon ); ?></span><?php } ?>
-                        <?php if ( $item['image']['id'] && $thumb_display ) {
-                            echo "<div class='testimonial-img'>";
-                            echo wp_get_attachment_image( $item['image']['id'], 'full' );
-                            echo "</div>";
-                        } ?>
-                        <div class="testimonial-content">
-                            <?php if ( $rating_display ) { ?>
-                                <ul class="item-rating">
-		                            <?php for ( $i=0; $i <=4 ; $i++ ) {
-			                            if ( $i < $item['rating'] ) {
-				                            $full = 'active';
-			                            } else {
-				                            $full = 'deactive';
-			                            }
-			                            echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
-		                            } ?>
-                                </ul>
-                            <?php } ?>
-                            <div class="rawadd-content">
-                                <span><?php echo esc_html( $item['content'] ); ?></span>
-                            </div>
-                            <<?php echo esc_attr( $title_tag ) ?> class="rawadd-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
 
-                            <?php if ( $item['designation'] && $designation_display ) { ?>
-                                <div class="rawadd-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
-                            <?php } ?>
+namespace radiustheme\HomListi_Core;
+
+?>
+<div class="rt-el-testimonial-carousel <?php echo esc_attr( $data['layout'] ) ?>">
+    <div class="slide-wrap">
+        <div class="testimonial-carousel">
+            <div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $data['slider_data'] ) ) ); ?>">
+				<?php foreach ( $data['items'] as $item ): ?>
+                    <div class="item slider-item">
+                        <div class="slick-inner">
+							<?php
+							if ( $item['image']['id'] ) {
+								echo "<div class='testimonial-img'>";
+								echo wp_get_attachment_image( $item['image']['id'], 'rdtheme-square' );
+								echo "</div>";
+							}
+							?>
+                            <div class="testimonial-content">
+								<?php if ( $data['rating'] ) : ?>
+                                    <div class="star-rating">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+								<?php endif; ?>
+                                <div class="rtin-content">
+                                    <span><?php echo esc_html( $item['content'] ); ?></span>
+                                </div>
+                                <h3 class="item-title"><?php echo esc_html( $item['name'] ); ?></h3>
+								<?php if ( $item['designation'] ): ?>
+                                    <div class="item-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
+								<?php endif; ?>
+                            </div>
                         </div>
                     </div>
+				<?php endforeach; ?>
+            </div>
+	        <?php if ( 'yes' == $data['arrows'] ) :
+		        ?>
+                <div class="navigation">
+                    <button class="slick-prev slick-arrow" aria-label="Previous" type="button"><?php echo esc_html( 'Previous' ) ?></button>
+                    <button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1"><?php echo esc_html( 'Next' ) ?></button>
                 </div>
-            <?php endforeach; ?>
+	        <?php endif; ?>
         </div>
 
-        <?php if ( $display_arrow == 'yes' ) { ?>
-            <div class="swiper-navigation">
-                <div class="swiper-button swiper-button-prev"><i class="icon-rawadd-left-arrow"></i></div>
-                <div class="swiper-button swiper-button-next"><i class="icon-rawadd-right-arrow"></i></div>
-            </div>
-        <?php } ?>
-        <?php if ( $display_pagination == 'yes' ) { ?>
-            <div class="swiper-pagination"></div>
-        <?php } ?>
     </div>
 </div>

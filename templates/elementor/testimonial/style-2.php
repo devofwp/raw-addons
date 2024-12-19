@@ -1,73 +1,69 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  RadiusTheme
  * @since   1.0
  * @version 1.0
- * @var $display_arrow              string
- * @var $display_pagination         string
- * @var $rating_display             string
- * @var $designation_display        string
- * @var $thumb_display              string
- * @var $layout                     string
- * @var $swiper_data                string
- * @var $items                      string
- * @var $quote_icon                 string
- * @var $quote_display              string
- * @var $title_tag                  string
- * @var $arrow_hover_visibility     string
+ * @image_size
  */
-use Elementor\Icons_Manager;
+
+namespace radiustheme\HomListi_Core;
+$slider_data = json_encode( $data['slider_data'] );
 ?>
-<div class="rawadd-testimonial-slider rawadd-testimonial-<?php echo esc_attr( $layout ) ?>">
-    <div class="rawadd-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
-        <div class="swiper-wrapper">
-			<?php foreach ( $items as $item ): ?>
-                <div class="swiper-slide">
-                    <div class="slider-item">
-	                    <?php if ( $quote_display ) { ?><span class="quote"><?php Icons_Manager::render_icon( $quote_icon ); ?></span><?php } ?>
-                        <div class="testimonial-content">
-							<?php if ( $rating_display ) { ?>
-                                <ul class="item-rating">
-									<?php for ( $i=0; $i <=4 ; $i++ ) {
-										if ( $i < $item['rating'] ) {
-											$full = 'active';
-										} else {
-											$full = 'deactive';
-										}
-										echo '<li class="has-rating"><i class="icon-rawadd-star '.$full.'"></i></li>';
-									} ?>
-                                </ul>
-							<?php } ?>
-                            <div class="rawadd-content">
-                                <span><?php echo esc_html( $item['content'] ); ?></span>
+<div class="rt-el-testimonial-carousel <?php echo esc_attr( $data['layout'] ) ?>">
+    <div class="slide-wrap">
+        <div class="testimonial-carousel slick-carousel swiper" data-slick="<?php echo esc_attr( $slider_data ); ?>">
+            <div class="swiper-wrapper">
+				<?php foreach ( $data['items'] as $item ):
+					if ( $item['image']['id'] ) {
+						$img_src = wp_get_attachment_image_src( $item['image']['id'], 'rdtheme-square' );
+						$img_url = $img_src[0];
+					} else {
+						$img_url = $item['image']['url'];
+					}
+					?>
+                    <div class="swiper-slide slider-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-5">
+                                <div class="testimonial-banner" style="background-image: url(<?php echo esc_url( $img_url ) ?>);"></div>
                             </div>
-                            <div class="item-author-info">
-	                            <?php if ( $item['image']['id'] && $thumb_display ) {
-		                            echo "<div class='testimonial-img'>";
-		                            echo wp_get_attachment_image( $item['image']['id'], 'full' );
-		                            echo "</div>";
-	                            } ?>
-                                <div>
-                                <<?php echo esc_attr( $title_tag ) ?> class="rawadd-title"><?php echo esc_html( $item['name'] ); ?></<?php echo esc_attr( $title_tag ) ?>>
-                                <?php if ( $item['designation'] && $designation_display ) { ?>
-                                    <div class="rawadd-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
-                                <?php } ?>
+                            <div class="col-md-7">
+                                <div class="testimonial-content">
+									<?php if ( $data['rating'] ) : ?>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                        </div>
+									<?php endif; ?>
+                                    <div class="rtin-content">
+                                        <span><?php echo esc_html( $item['content'] ); ?></span>
+                                    </div>
+                                    <h3 class="item-title"><?php echo esc_html( $item['name'] ); ?></h3>
+									<?php if ( $item['designation'] ): ?>
+                                        <div class="item-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
+									<?php endif; ?>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-			<?php endforeach; ?>
+				<?php endforeach; ?>
+            </div>
+			<?php if ( 'yes' == $data['dots'] ) : ?>
+                <div class="swiper-pagination"></div>
+			<?php endif; ?>
+
+
         </div>
 
-		<?php if ( $display_arrow == 'yes' ) { ?>
-            <div class="swiper-navigation">
-                <div class="swiper-button swiper-button-prev"><i class="icon-rawadd-left-arrow"></i></div>
-                <div class="swiper-button swiper-button-next"><i class="icon-rawadd-right-arrow"></i></div>
+		<?php if ( 'yes' == $data['arrows'] ) :
+			?>
+            <div class="elementor-swiper-button elementor-swiper-button-prev rt-prev">
+                <i class="eicon-chevron-left" aria-hidden="true"></i>
+                <span class="elementor-screen-only"><?php _e( 'Previous', 'homlisti-core' ); ?></span>
             </div>
-		<?php } ?>
-		<?php if ( $display_pagination == 'yes' ) { ?>
-            <div class="swiper-pagination"></div>
-		<?php } ?>
+            <div class="elementor-swiper-button elementor-swiper-button-next rt-next">
+                <i class="eicon-chevron-right" aria-hidden="true"></i>
+                <span class="elementor-screen-only"><?php _e( 'Next', 'homlisti-core' ); ?></span>
+            </div>
+		<?php endif; ?>
+
     </div>
 </div>

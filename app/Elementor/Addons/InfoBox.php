@@ -108,6 +108,7 @@ class InfoBox extends ElementorBase {
 				'options'      => [
 					'default' => __( 'Default', 'raw-addons' ),
 					'circle'  => __( 'Circle', 'raw-addons' ),
+					'square'  => __( 'Square', 'raw-addons' ),
 				],
 				'prefix_class' => 'icon-shape-'
 			]
@@ -358,6 +359,20 @@ class InfoBox extends ElementorBase {
 			]
 		);
 
+		$this->add_control(
+			'content_border_top_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Middle Border Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-info-box-wrapper.style-2 .service-box' => 'border-bottom-color: {{VALUE}}',
+				],
+				'condition' => [
+				    'layout' => 'style-2'
+				],
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -519,17 +534,6 @@ class InfoBox extends ElementorBase {
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-info-box-wrapper .content-holder' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'content_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .content-holder' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -961,6 +965,7 @@ class InfoBox extends ElementorBase {
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'btn_visibility!' => 'hide',
+					'link[url]!' => '',
 				],
 			]
 		);

@@ -60,7 +60,6 @@ $thumbnail_size = 'full';
 				<div class="subtitle"><?php echo wp_kses_post( $subtitle ); ?></div>
 			<?php endif; ?>
 
-
             <?php if ( ! empty( $content ) ) : ?>
 				<div class="text"><?php echo wp_kses_post( $content ); ?></div>
 			<?php endif; ?>

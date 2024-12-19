@@ -4,12 +4,12 @@
 =================================*/
 
 //Icon Shape define
-@mixin iconShapeCircle {
+@mixin onfoIconShape($radius:50%) {
 
     .elementor-icon {
         padding: 30px;
         background: $primary_color;
-        border-radius: 50%;
+        border-radius: $radius;
         color: $white_color;
         font-size: 30px;
     }
@@ -165,8 +165,8 @@
         }
     }
 
-    .text {
-        margin-bottom: 20px;
+    .text + .info-footer {
+        margin-top: 20px;
     }
 
     .readmore {
@@ -224,12 +224,15 @@
     }
 
     .icon-shape-default & {
-        @include iconShapeCircle;
+        @include onfoIconShape();
     }
 }
 
 .icon-shape-circle {
-    @include iconShapeCircle;
+    @include onfoIconShape();
+}
+.icon-shape-square {
+    @include onfoIconShape(6px);
 }
 
 .svg-stroke-yes :is(svg, svg *) {
