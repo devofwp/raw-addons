@@ -1,6 +1,6 @@
 //Grid
 $columns: 12;
-$gutter: 32px;
+$gutter: 30px;
 $spacing: 20;
 $container_width: var(--container-width);
 $dropdown_width: 230px;
@@ -31,7 +31,7 @@ $body_bg_color: var(--rawadd-body-bg-color);
 $body_color: var(--rawadd-body-color);
 $border_color: var(--rawadd-border-color);
 $title_color: var(--rawadd-title-color);
-$rating_color: var(--rawadd-rating-color);
+$rating_color: var(--rawadd-rating-color, #ffab00);
 $button_color: var(--rawadd-button-color);
 $button_text_color: var(--rawadd-button-text-color);
 $meta_color: var(--rawadd-meta-color);

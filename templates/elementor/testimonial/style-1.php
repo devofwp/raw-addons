@@ -3,51 +3,43 @@
  * @author  RadiusTheme
  * @since   1.0
  * @version 1.0
+ *
+ * @var $args;
  */
 
 namespace radiustheme\HomListi_Core;
 
+use RawAddons\Helper\Fns;
+$image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'thumbnail';
 ?>
-<div class="rt-el-testimonial-carousel <?php echo esc_attr( $data['layout'] ) ?>">
-    <div class="slide-wrap">
-        <div class="testimonial-carousel">
-            <div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $data['slider_data'] ) ) ); ?>">
-				<?php foreach ( $data['items'] as $item ): ?>
-                    <div class="item slider-item">
-                        <div class="slick-inner">
-							<?php
-							if ( $item['image']['id'] ) {
-								echo "<div class='testimonial-img'>";
-								echo wp_get_attachment_image( $item['image']['id'], 'rdtheme-square' );
-								echo "</div>";
-							}
-							?>
-                            <div class="testimonial-content">
-								<?php if ( $data['rating'] ) : ?>
-                                    <div class="star-rating">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                                    </div>
-								<?php endif; ?>
-                                <div class="rtin-content">
-                                    <span><?php echo esc_html( $item['content'] ); ?></span>
-                                </div>
-                                <h3 class="item-title"><?php echo esc_html( $item['name'] ); ?></h3>
-								<?php if ( $item['designation'] ): ?>
-                                    <div class="item-subtitle"><?php echo esc_html( $item['designation'] ); ?></div>
-								<?php endif; ?>
-                            </div>
-                        </div>
-                    </div>
-				<?php endforeach; ?>
-            </div>
-	        <?php if ( 'yes' == $data['arrows'] ) :
-		        ?>
-                <div class="navigation">
-                    <button class="slick-prev slick-arrow" aria-label="Previous" type="button"><?php echo esc_html( 'Previous' ) ?></button>
-                    <button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1"><?php echo esc_html( 'Next' ) ?></button>
-                </div>
-	        <?php endif; ?>
-        </div>
+<div class="item">
+    <div class="testimonial-inner-wrap">
+		<?php
+		if ( ! empty( $args['image']['id'] ) ) {
+			printf(
+				"<div class='testimonial-img'>%s</div>",
+				Fns::html( wp_get_attachment_image( $args['image']['id'], $image_size ), 'image', false )
+			);
+		}
+		?>
+        <div class="testimonial-content">
 
+			<?php if ( $args['rating'] ) : ?>
+                <div class="star-rating">★★★★★</div>
+			<?php endif; ?>
+
+            <div class="description">
+                <?php echo esc_html( $args['content'] ); ?>
+            </div>
+
+            <h3 class="item-title"><?php echo esc_html( $args['name'] ); ?></h3>
+
+			<?php if ( $args['designation'] ): ?>
+                <div class="designation">
+                    <span><?php echo esc_html( $args['designation'] ); ?></span>
+                </div>
+			<?php endif; ?>
+
+        </div>
     </div>
 </div>

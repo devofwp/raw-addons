@@ -50,6 +50,7 @@ trait SliderTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
+				'prefix_class' => 'slick-dots-',
 			]
 		);
 
@@ -60,6 +61,7 @@ trait SliderTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
+				'prefix_class' => 'slick-arrow-',
 			]
 		);
 
@@ -115,19 +117,21 @@ trait SliderTraits {
 		$object->add_control(
 			'autoplaySpeed',
 			[
-				'label'   => __( 'autoplaySpeed', 'neuzin-core' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 3000,
+				'label'     => __( 'autoplaySpeed', 'neuzin-core' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 3000,
+				'condition' => [
+					'autoplay' => 'yes',
+				]
 			]
 		);
 
 		$object->add_control(
 			'slider_style',
 			[
-				'label'     => __( 'Slider Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'classes'   => 'main-heading',
+				'label'   => __( 'Slider Style', 'raw-addons' ),
+				'type'    => Controls_Manager::HEADING,
+				'classes' => 'main-heading',
 			]
 		);
 
@@ -137,7 +141,6 @@ trait SliderTraits {
 			[
 				'label'     => __( 'Arrow Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
 				'condition' => [
 					'arrows' => 'yes'
 				]

@@ -59,7 +59,10 @@ class ElementorController {
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'wp_ajax_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
+		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [
+			$this,
+			'select2_ajax_posts_filter_autocomplete'
+		] );
 		// Select2 ajax save data.
 		add_action( 'wp_ajax_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
 		add_action( 'wp_ajax_nopriv_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
@@ -152,7 +155,7 @@ class ElementorController {
 		$editor_style .= '.elementor-panel .section-main-heading {background:#0c0d0e;pointer-events:none}';
 		$editor_style .= '.elementor-panel .section-main-heading .elementor-section-toggle {display:none}';
 		$editor_style .= '.elementor-panel .section-main-heading .elementor-panel-heading {color:#FFFFFF;height: 40px;text-transform: uppercase;}';
-		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading{background-color:#e4e6f0;padding-bottom: 12px;border-bottom:2px solid #ced1e0}';
+		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading{background-color: #e4e6f0;padding: 12px;margin-bottom: 15px;}';
 		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading .elementor-control-title {text-transform: uppercase;color:#000000 !important}';
 
 		wp_add_inline_style( 'elementor-editor', $editor_style );

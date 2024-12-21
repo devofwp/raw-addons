@@ -346,7 +346,7 @@ class Fns {
 	 */
 	public static function slider_list() {
 		$columns = [
-			''   => __( '-Select', 'raw-addons' ),
+			''   => __( '--Select--', 'raw-addons' ),
 			'1'  => __( '1 Columns', 'raw-addons' ),
 			'2'  => __( '2 Columns', 'raw-addons' ),
 			'3'  => __( '3 Columns', 'raw-addons' ),
@@ -482,14 +482,15 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function slick_args( $data ) {
+	public static function slick_args( $data, $default = '' ) {
 
-		$default = [ '4', '2', '1' ];
+		if ( ! $default ) {
+			$default = [ '4', '2', '1' ];
 
-		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
-			$default = [ '2', '2', '1' ];
+			if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
+				$default = [ '2', '2', '1' ];
+			}
 		}
-
 		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
 		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
 		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
@@ -713,6 +714,7 @@ class Fns {
 	public static function image_size_lists() {
 		global $_wp_additional_image_sizes;
 		$image_sizes = [
+			''          => __( '--Select--', 'raw-addons' ),
 			'full'      => __( 'Full', 'raw-addons' ),
 			'large'     => __( 'Large', 'raw-addons' ),
 			'medium'    => __( 'Medium', 'raw-addons' ),
@@ -1014,16 +1016,11 @@ class Fns {
 
 		// Context-specific tag adjustments
 		$tags_by_context = [
-			'plain'       => [
-				'a'    => [ 'href' => [] ],
-				'b'    => [],
-				'span' => [ 'class' => [] ],
-				'p'    => [ 'class' => [] ]
-			],
-			'social'      => [ 'a' => [ 'href' => [] ], 'b' => [] ],
-			'allow_link'  => array_merge( $base_tags, [ 'img' => $base_tags['img'] ] ),
-			'allow_title' => array_merge( $base_tags, [ 'strong' => [], 'br' => [] ] ),
-			'default'     => array_merge( $base_tags, [
+			'plain'   => $base_tags,
+			'link'    => [ 'a' => $base_tags['a'] ],
+			'image'   => [ 'img' => $base_tags['img'] ],
+			'title'   => $base_tags,
+			'default' => array_merge( $base_tags, [
 				'abbr'       => [ 'title' => [] ],
 				'blockquote' => [ 'cite' => [] ],
 				'code'       => [],
@@ -1310,6 +1307,24 @@ class Fns {
 		}
 
 		return $data['hide_images'] == 0 || $data['hide_images'] >= $count;
+	}
+
+	/**
+	 * Slick Navigation
+	 *
+	 * @return void
+	 */
+	public static function slick_nav_html() {
+		?>
+        <div class="navigation">
+            <button class="slick-prev slick-arrow" aria-label="Previous" type="button">
+				<?php echo esc_html( 'Previous' ) ?>
+            </button>
+            <button class="slick-next slick-arrow" aria-label="Next" type="button" tabindex="-1">
+				<?php echo esc_html( 'Next' ) ?>
+            </button>
+        </div>
+		<?php
 	}
 
 

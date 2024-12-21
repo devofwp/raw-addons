@@ -33,7 +33,7 @@ use RawAddons\Helper\Fns;
             <?php endif; ?>
         </div>
 
-        <p class="counter-label"><?php Fns::html( $title, 'allow_title' ); ?></p>
+        <p class="counter-label"><?php Fns::html( $title, 'title' ); ?></p>
 
 		<?php if ( $layout == 'layout-1' && $shape_display == 'yes' ) : ?>
             <span class="counter-blr-shape <?php echo esc_attr( $counter_shape ); ?>"></span>

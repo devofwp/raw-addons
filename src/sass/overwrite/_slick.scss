@@ -1,5 +1,5 @@
-
 @use '../abstract' as *;
+
 :root {
     --slickWidth: 46px;
 }
@@ -78,12 +78,12 @@
     }
 
     &.slick-prev {
-        left: 15px;
+        left: 0;
         transform: rotate(180deg);
     }
 
     &.slick-next {
-        right: 15px;
+        right: 0;
     }
 
     &::before {

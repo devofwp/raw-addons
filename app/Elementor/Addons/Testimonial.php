@@ -7,7 +7,10 @@
 
 namespace RawAddons\Elementor\Addons;
 
+use Elementor\Control_Box_Shadow;
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
@@ -37,7 +40,75 @@ class Testimonial extends ElementorBase {
 		parent::__construct( $data, $args );
 	}
 
+	/**
+	 * Register Controls
+	 *
+	 * @return void
+	 */
+	protected function register_controls() {
+		$this->general_settings();
+		$this->card_settings();
+		$this->image_settings();
+		$this->content_settings();
+		$this->slider_settings( $this );
+	}
 
+	/**
+	 * Render Content
+	 *
+	 * @return void
+	 */
+	protected function render() {
+		$data      = $this->get_settings();
+		$send_data = [
+			'thumbnail_visibility' => $data['thumbnail_visibility'],
+			'rating'               => $data['rating'],
+			'thumbnail_size'       => $data['thumbnail_size'],
+		];
+
+		$layout  = $data['layout'];
+		$presets = $data['presets'];
+		if ( 'preset-4' == $presets ) {
+			$presets .= ' preset-2 preset-3';
+		}
+		$wrapper_class = Fns::class_list( [ $layout, $presets ] );
+		$default_cols  = [ '4', '2', '1' ];
+
+		if ( 'style-2' === $layout ) {
+			$default_cols = [ '1', '1', '1' ];
+		}
+
+		?>
+        <div class="rawadd-testimonial <?php echo esc_attr( $wrapper_class ) ?>">
+            <div class="slider-wrap">
+                <div class="testimonial-carousel">
+                    <div class="raw-slick"
+                         data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data, $default_cols ) ) ) ); ?>">
+						<?php
+						foreach ( $data['items'] as $item ):
+							$item = array_merge( $item, $send_data );
+							Fns::get_template( "elementor/testimonial/{$layout}", [ 'args' => $item ] );
+						endforeach;
+						?>
+                    </div>
+
+					<?php
+					if ( 'yes' === $data['arrows'] ) {
+						Fns::slick_nav_html();
+					}
+					?>
+                </div>
+
+            </div>
+        </div>
+		<?php
+	}
+
+	/**
+	 * General Settings
+	 *
+	 * @return void
+	 */
 	protected function general_settings() {
 		$this->start_controls_section(
 			'sec_general',
@@ -47,18 +118,73 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
+		/*$this->add_control(
 			'layout',
 			[
 				'label'   => __( 'Style', 'homlisti-core' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'style-1',
 				'options' => [
-					'style-1' => __( 'Style # 01', 'homlisti-core' ),
-					'style-2' => __( 'Style # 02', 'homlisti-core' ),
-					'style-3' => __( 'Style # 03', 'homlisti-core' ),
-					'style-4' => __( 'Style # 04', 'homlisti-core' ),
+					'style-1' => __( 'Slider # 01', 'homlisti-core' ),
+					'style-2' => __( 'Slider # 02', 'homlisti-core' ),
+					'style-3' => __( 'Slider # 03', 'homlisti-core' ),
 				],
+			]
+		);*/
+
+		$this->add_control(
+			'layout',
+			[
+				'type'         => 'raw-addons-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
+				'options'      => [
+					'style-1'  => [
+						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-1.svg' ) ),
+					],
+					'style-2'  => [
+						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-1.svg' ) ),
+					],
+                    'style-3'  => [
+						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-1.svg' ) ),
+					],
+                ],
+				'default'      => 'style-1',
+				'render_type'  => 'template',
+			]
+		);
+
+
+		$this->add_control(
+			'presets',
+			[
+				'label'   => __( 'Preset', 'homlisti-core' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'preset-1',
+				'options' => [
+					'preset-1' => __( 'Preset # 01', 'homlisti-core' ),
+					'preset-2' => __( 'Preset # 02', 'homlisti-core' ),
+					'preset-3' => __( 'Preset # 03', 'homlisti-core' ),
+					'preset-4' => __( 'Preset # 04', 'homlisti-core' ),
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'slider_column',
+			[
+				'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
+				'type'           => Controls_Manager::SELECT,
+				'default'        => '',
+				'tablet_default' => '',
+				'mobile_default' => '',
+				'options'        => Fns::slider_list(),
+				'condition'      => [
+					'layout!' => [ 'style-2' ]
+				]
 			]
 		);
 
@@ -135,6 +261,53 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
+		$this->add_responsive_control(
+			'alignment',
+			[
+				'label'     => __( 'Alignment', 'raw-addons' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'left'   => [
+						'title' => __( 'Left', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => __( 'Center', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'right'  => [
+						'title' => __( 'Right', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'toggle'    => true,
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-testimonial' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'field_visibility',
+			[
+				'label'     => esc_html__( 'Fields Visibility', 'elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'thumbnail_visibility',
+			[
+				'label'        => __( 'Thumbnail Visibility', 'homlisti-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Show', 'homlisti-core' ),
+				'label_off'    => __( 'Hide', 'homlisti-core' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
 		$this->add_control(
 			'rating',
 			[
@@ -150,28 +323,28 @@ class Testimonial extends ElementorBase {
 		$this->end_controls_section();
 	}
 
-	protected function content_settings() {
+	protected function image_settings() {
 		$this->start_controls_section(
-			'content_style',
+			'image_style',
 			[
-				'label' => esc_html__( 'Content Style', 'homlisti-core' ),
+				'label' => esc_html__( 'Image Style', 'homlisti-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
-
 		$this->add_control(
-			'thumb_style_heading',
+			'thumbnail_size',
 			[
-				'label' => __( 'Thumb Style', 'homlisti-core' ),
-				'type'  => Controls_Manager::HEADING,
-				//				'separator' => 'before',
+				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => Fns::image_size_lists(),
 			]
 		);
 
 		$this->add_control(
-			'thumb_size',
+			'image_width',
 			[
-				'label'      => __( 'Thumb Size', 'homlisti-core' ),
+				'label'      => __( 'Custom Width', 'homlisti-core' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -182,8 +355,75 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .testimonial-img img' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-img img' => 'width: {{SIZE}}{{UNIT}};height:auto;',
 				],
+			]
+		);
+
+		$this->add_control(
+			'image_height',
+			[
+				'label'      => __( 'Custom Height', 'homlisti-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 50,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'body {{WRAPPER}} .rawadd-testimonial .testimonial-img img' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'img_radius',
+			[
+				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'image_box_shadow',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-img img',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'image_border',
+				'label'    => __( 'Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-img img',
+			]
+		);
+
+
+		$this->end_controls_section();
+
+	}
+
+	/**
+	 * Content Settings
+	 *
+	 * @return void
+	 */
+	protected function content_settings() {
+		$this->start_controls_section(
+			'content_style',
+			[
+				'label' => esc_html__( 'Content Style', 'homlisti-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -202,7 +442,7 @@ class Testimonial extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Name Typography', 'homlisti-core' ),
-				'selector' => '{{WRAPPER}} .slide-wrap .slider-item .item-title',
+				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .item-title',
 			]
 		);
 
@@ -212,7 +452,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Name Color', 'homlisti-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .slide-wrap .slider-item .item-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .item-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -230,8 +470,21 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'designation_typo',
-				'label'    => esc_html__( 'Designation', 'homlisti-core' ),
-				'selector' => '{{WRAPPER}} .slide-wrap .slider-item .item-subtitle',
+				'label'    => esc_html__( 'Designation Typo', 'homlisti-core' ),
+				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation',
+			]
+		);
+
+		$this->add_control(
+			'des_dots',
+			[
+				'label'        => __( 'Enable Dots?', 'homlisti-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Show', 'homlisti-core' ),
+				'label_off'    => __( 'Hide', 'homlisti-core' ),
+				'return_value' => 'yes',
+				'default'      => false,
+				'prefix_class' => 'is-dots-',
 			]
 		);
 
@@ -239,25 +492,13 @@ class Testimonial extends ElementorBase {
 			'designation_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Designation', 'homlisti-core' ),
+				'label'     => esc_html__( 'Designation Color', 'homlisti-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .slide-wrap .slider-item .item-subtitle' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation' => 'color: {{VALUE}}',
 				],
 			]
 		);
 
-		$this->add_control(
-			'des_dots',
-			[
-				'label'        => __( 'Before Dots', 'homlisti-core' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'homlisti-core' ),
-				'label_off'    => __( 'Hide', 'homlisti-core' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-				'prefix_class' => 'is-dots-',
-			]
-		);
 
 		$this->add_control(
 			'des_dots_color',
@@ -265,7 +506,7 @@ class Testimonial extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dots Color', 'homlisti-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .slide-wrap .slider-item .item-subtitle::before' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation span::before' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'des_dots' => 'yes',
@@ -274,9 +515,9 @@ class Testimonial extends ElementorBase {
 		);
 
 		$this->add_control(
-			'content_style_heading',
+			'desc_style_heading',
 			[
-				'label'     => __( 'Content Style', 'homlisti-core' ),
+				'label'     => __( 'Description Style', 'homlisti-core' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -286,8 +527,8 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typo',
-				'label'    => esc_html__( 'Content', 'homlisti-core' ),
-				'selector' => '{{WRAPPER}} .slide-wrap .slider-item .rtin-content',
+				'label'    => esc_html__( 'Description Typography', 'homlisti-core' ),
+				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .description',
 			]
 		);
 
@@ -295,59 +536,10 @@ class Testimonial extends ElementorBase {
 			'content_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Content', 'homlisti-core' ),
+				'label'     => esc_html__( 'Description Color', 'homlisti-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .slide-wrap .slider-item .rtin-content' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .description' => 'color: {{VALUE}}',
 				],
-			]
-		);
-
-		$this->add_control(
-			'quote_style_heading',
-			[
-				'label'     => __( 'Quote Icon Style', 'homlisti-core' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_control(
-			'quote_sign_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Quote Icon', 'homlisti-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .slide-wrap:after' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'layout' => 'style1',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Css_Filter::get_type(),
-			[
-				'name'      => 'css_filters',
-				'selector'  => '{{WRAPPER}} .rt-el-testimonial-carousel.style2 .rtin-content span::before, {{WRAPPER}} .rt-el-testimonial-carousel.style2 .rtin-content span::after',
-				'condition' => [
-					'layout' => 'style2',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name'           => 'quote_background',
-				'label'          => __( 'Quote Icon Background', 'homlisti-core' ),
-				'fields_options' => [
-					'background' => [
-						'label' => esc_html__( 'Quote Icon Background', 'homlisti-core' ),
-					],
-				],
-				'types'          => [ 'gradient' ],
-				'selector'       => '{{WRAPPER}} .rt-el-testimonial-carousel.style3 .slide-wrap:after',
 			]
 		);
 
@@ -367,9 +559,9 @@ class Testimonial extends ElementorBase {
 			'rating_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Content', 'homlisti-core' ),
+				'label'     => esc_html__( 'Rating Color', 'homlisti-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .star-rating i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .star-rating' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'rating' => 'yes',
@@ -380,14 +572,14 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating_size',
 			[
-				'label'     => __( 'Font Size', 'homlisti-core' ),
+				'label'     => __( 'Rating Size', 'homlisti-core' ),
 				'type'      => Controls_Manager::NUMBER,
 				'min'       => 10,
 				'max'       => 50,
 				'step'      => 1,
 				'default'   => 20,
 				'selectors' => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .star-rating i' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .star-rating' => 'font-size: {{VALUE}}px',
 				],
 				'condition' => [
 					'rating' => 'yes',
@@ -398,68 +590,121 @@ class Testimonial extends ElementorBase {
 		$this->end_controls_section();
 	}
 
-	protected function box_settings() {
+	/**
+	 * Box Settings
+	 *
+	 * @return void
+	 */
+	protected function card_settings() {
 		$this->start_controls_section(
-			'section_box',
+			'card_style',
 			[
-				'label' => __( 'Box', 'homlisti-core' ),
+				'label' => __( 'Card', 'homlisti-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
-		$this->add_control(
-			'box_style_normal_bg_color',
+		$this->add_responsive_control(
+			"card_radius",
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => __( 'Background Color', 'homlisti-core' ),
-				'separator' => '',
-				'selectors' => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .slide-wrap' => 'background-color: {{VALUE}};',
+				'label'      => __( "Item Radius", 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap" => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
-		$this->add_control(
-			'box_border_radius',
+		$this->add_responsive_control(
+			"card_padding",
 			[
-				'label'     => __( 'Border Radius', 'homlisti-core' ),
-				'type'      => Controls_Manager::SLIDER,
-				'default'   => [
-					'size' => 6,
-				],
-				'range'     => [
-					'px' => [
-						'min' => 0,
-						'max' => 200,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .rt-el-testimonial-carousel .slide-wrap' => 'border-radius: {{SIZE}}{{UNIT}}',
-				],
-				'condition' => [
-					'layout' => 'style1',
+				'label'      => __( "Card Padding", 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
+		// Start Icon Style Tab.
+		$this->start_controls_tabs(
+			'load_post_style_tabs'
+		);
+
+		// Normal Style.
+		$this->start_controls_tab(
+			'load_post_style_normal_tab',
+			[
+				'label' => __( 'Normal', 'rawadd-core' ),
+			]
+		);
+		$this->box_tab_style();
+
+		$this->end_controls_tab();
+
+		// Hover Style
+		$this->start_controls_tab(
+			'load_post_style_hover_tab',
+			[
+				'label' => __( 'Hover', 'rawadd-core' ),
+			]
+		);
+		$this->box_tab_style( 'hover' );
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+		// End Icon Style Tab.
 
 		$this->end_controls_section();
 	}
 
+	protected function box_tab_style( $context = '' ) {
+		$label = ( $context === 'hover' ) ? __( ":hover", "raw-addons" ) : '';
 
-	protected function register_controls() {
-		$this->general_settings();
-		$this->slider_settings( $this );
-		$this->content_settings();
-		$this->box_settings();
-	}
+		$this->add_control(
+			"item_color$context",
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => __( "Text Color$label", 'homlisti-core' ),
+				'separator' => '',
+				'selectors' => [
+					"{{WRAPPER}} .testimonial-inner-wrap$label .testimonial-content > *" => 'color: {{VALUE}};',
+				],
+			]
+		);
 
-	protected function render() {
-		$data = $this->get_settings();
+		$this->add_control(
+			"item_bg_color$context",
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => __( "Background Color$label", 'homlisti-core' ),
+				'separator' => '',
+				'selectors' => [
+					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap$label" => 'background-color: {{VALUE}};',
+				],
+			]
+		);
 
-		$data['slider_data'] = Fns::slick_args( $data );
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => "item_shadow$context",
+				'selector' => "{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap$label",
+			]
+		);
 
-		Fns::get_template( "elementor/testimonial/{$data['layout']}", [ 'data' => $data ] );
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => "item_border$context",
+				'label'    => __( 'Item Border', 'raw-addons' ),
+				'selector' => "{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap$label",
+			]
+		);
 	}
 
 }
+

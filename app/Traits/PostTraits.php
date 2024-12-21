@@ -675,6 +675,7 @@ trait PostTraits {
 				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
+
 		$object->add_control(
 			'load_btn_color_hover',
 			[

@@ -31,7 +31,7 @@ use RawAddons\Helper\Fns;
             <a class="download-link" download <?php Fns::link_attr( $item['link'] ) ?>>
                 <span class="text">
 	                <?php \Elementor\Icons_Manager::render_icon( $item['list_icon'] ) ; ?>
-	                <?php Fns::html( $item['title'], 'allow_title' );?>
+	                <?php Fns::html( $item['title'], 'title' );?>
                 </span>
                 <span class="icon"><i class="icon-rawadd-download"></i></span>
             </a>
