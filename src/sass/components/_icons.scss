@@ -1,0 +1,18 @@
+@use '../abstract' as *;
+[class*='rawadd-icon'] {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	font-size: $base_fs;
+}
+
+svg.e-font-icon-svg,
+[class*='rawadd-icon'] svg {
+	color: currentColor;
+	width: 1em;
+	height: 1em;
+}
+
+svg.e-font-icon-svg {
+	fill: currentColor;
+}

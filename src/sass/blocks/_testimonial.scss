@@ -83,6 +83,15 @@
         background: #565656;
     }
 
+    //Top arro css
+    .arrow-top-center &,
+    .arrow-top-left &,
+    .arrow-top-right & {
+        .testimonial-carousel {
+            padding-top: 60px;
+        }
+    }
+
 }
 
 /**
@@ -100,8 +109,6 @@
         }
 
         .testimonial-img img {
-            width: 76px;
-            height: 76px;
             border-radius: 50%;
         }
     }
@@ -124,4 +131,59 @@
  */
 .rawadd-testimonial {
 
+    //Style 2
+
+    &.style-2 {
+        .testimonial-img img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 5px solid #efefef;
+        }
+
+        &.preset-2 .testimonial-img img {
+            border-radius: 8px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        &.style-2 {
+            padding: 0 80px;
+        }
+        .slick-arrow-yes & .slider-wrap {
+            padding: 0 150px;
+        }
+    }
+
+    //Style 3
+    &.style-3 {
+
+
+        .testimonial-inner-wrap {
+            display: flex;
+            align-items: center;
+
+            @media (min-width: 600px){
+                flex-direction: row;
+
+                gap: 30px;
+                text-align: left;
+            }
+        }
+
+        .testimonial-img {
+            margin-bottom: 15px;
+            flex: 0 0 260px;
+            max-width: 320px;
+            @media (min-width: 600px){
+                flex: 0 0 200px;
+            }
+
+            @media (min-width: 992px){
+                flex: 0 0 320px;
+            }
+
+
+        }
+    }
 }

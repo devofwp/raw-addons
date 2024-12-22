@@ -10,10 +10,10 @@
 namespace radiustheme\HomListi_Core;
 
 use RawAddons\Helper\Fns;
-$image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'thumbnail';
+$image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'large';
 ?>
-<div class="item slider-item">
-    <div class="slick-inner">
+<div class="item">
+    <div class="testimonial-inner-wrap">
 		<?php
 		if ( ! empty( $args['image']['id'] ) ) {
 			printf(
@@ -35,7 +35,9 @@ $image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'thumbnail';
             <h3 class="item-title"><?php echo esc_html( $args['name'] ); ?></h3>
 
 			<?php if ( $args['designation'] ): ?>
-                <div class="designation"><?php echo esc_html( $args['designation'] ); ?></div>
+                <div class="designation">
+                    <span><?php echo esc_html( $args['designation'] ); ?></span>
+                </div>
 			<?php endif; ?>
 
         </div>

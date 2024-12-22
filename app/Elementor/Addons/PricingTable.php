@@ -41,6 +41,32 @@ class PricingTable extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$this->pricing_table();
+		$this->title_settings();
+		$this->price_settings();
+		$this->sub_title_settings();
+		$this->featured_settings();
+		$this->feature_list_settings();
+		$this->image_icon_settings();
+		$this->button_settings();
+	}
+
+	/**
+	 * Content Render
+	 *
+	 * @return void
+	 */
+	protected function render() {
+		$data = $this->get_settings();
+		Fns::get_template( "elementor/pricing-table/{$data['layout']}", $data );
+	}
+
+	/**
+	 * Pricing Table
+	 *
+	 * @return void
+	 */
+	protected function pricing_table() {
 		$this->start_controls_section(
 			'rawadd_pricing_table',
 			[
@@ -64,27 +90,15 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		$this->add_responsive_control(
-			'alignment',
+		$this->add_control(
+			'pricing_icon',
 			[
-				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => [
-					'left'   => [
-						'title' => esc_html__( 'Left', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => esc_html__( 'Center', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-center',
-					],
-					'right'  => [
-						'title' => esc_html__( 'Right', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-right',
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'text-align: {{VALUE}};',
+				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'type'             => Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'default'          => [
+					'value'   => 'fas fa-paper-plane',
+					'library' => 'fa-solid',
 				],
 			]
 		);
@@ -95,7 +109,6 @@ class PricingTable extends ElementorBase {
 				'label'       => esc_html__( 'Plan Name', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Standard',
-				'label_block' => false,
 			]
 		);
 
@@ -135,11 +148,21 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->add_control(
+			'price_icon',
+			[
+				'label'       => esc_html__( 'Price Icon', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '$',
+				'label_block' => false,
+			]
+		);
+
+		$this->add_control(
 			'price',
 			[
 				'label'       => esc_html__( 'Price', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => '$29.00',
+				'default'     => '29.00',
 				'label_block' => false,
 			]
 		);
@@ -149,7 +172,7 @@ class PricingTable extends ElementorBase {
 			[
 				'label'       => esc_html__( 'Period', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => 'billed per month',
+				'default'     => '/ billed per month',
 				'label_block' => false,
 			]
 		);
@@ -191,19 +214,17 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-
 		$repeater->add_control(
 			'list_icon',
 			[
-				'label'            => __( 'Icon', 'raw-addons' ),
-				'type'             => \Elementor\Controls_Manager::ICONS,
+				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
-				'skin'             => 'inline',
-				'label_block'      => false,
 				'default'          => [
-					'value'   => 'fas fa-check',
-					'library' => 'regular',
+					'value'   => 'fas fa-check-circle',
+					'library' => 'fa-solid',
 				],
+				'skin'             => 'inline',
 			]
 		);
 
@@ -242,23 +263,23 @@ class PricingTable extends ElementorBase {
 				'default'     => [
 					[
 						'faature_title' => __( 'Sync between pages', 'raw-addons' ),
-						'list_icon'     => 'fas fa-check',
+						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
 						'faature_title' => __( 'Powerful database store', 'raw-addons' ),
-						'list_icon'     => 'fas fa-check',
+						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
 						'faature_title' => __( 'Free / Pro Ads', 'raw-addons' ),
-						'list_icon'     => 'fas fa-check',
+						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
 						'faature_title' => __( 'Unlimited guests', 'raw-addons' ),
-						'list_icon'     => 'fas fa-check',
+						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
 						'faature_title' => __( 'Version history', 'raw-addons' ),
-						'list_icon'     => 'fas fa-check',
+						'list_icon'     => 'fas fa-check-circle',
 					],
 				],
 				'title_field' => '{{{ faature_title }}}',
@@ -275,54 +296,15 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'icon_type',
-			[
-				'label'   => __( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'none',
-				'options' => [
-					'icon'  => __( 'Icon', 'raw-addons' ),
-					'image' => __( 'Image', 'raw-addons' ),
-					'none'  => __( 'None', 'raw-addons' ),
-				],
-			]
-		);
-
-		$this->add_control(
-			'bgicon',
-			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
-				'type'             => Controls_Manager::ICONS,
-				'fa4compatibility' => 'icon',
-				'default'          => [
-					'value'   => 'fas fa-paper-plane',
-					'library' => 'fa-solid',
-				],
-				'condition'        => [
-					'icon_type' => [ 'icon' ],
-				],
-			]
-		);
-
-		$this->add_control(
-			'image',
-			[
-				'label'     => __( 'Choose Image', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::MEDIA,
-				'default'   => [
-					'url' => \Elementor\Utils::get_placeholder_image_src(),
-				],
-				'condition' => [
-					'icon_type' => [ 'image' ],
-				],
-			]
-		);
-
 		$this->end_controls_section();
+	}
 
-		// Title Settings
-		//==============================================================
+	/**
+	 * Title Settings
+	 *
+	 * @return void
+	 */
+	protected function title_settings() {
 		$this->start_controls_section(
 			'title_settings',
 			[
@@ -425,9 +407,14 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Price setting
-		//==============================================================
+	/**
+	 * Price Settings
+	 *
+	 * @return void
+	 */
+	protected function price_settings() {
 		$this->start_controls_section(
 			'price_settings',
 			[
@@ -649,9 +636,14 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->end_controls_section();
+	}
 
-		// Sub Title
-		//==============================================================
+	/**
+	 * Sub Title Settings
+	 *
+	 * @return void
+	 */
+	protected function sub_title_settings() {
 		$this->start_controls_section(
 			'sub_title_settings',
 			[
@@ -738,11 +730,16 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Is Featured Settings
-		//==============================================================
+	/**
+	 * Featured Settings
+	 *
+	 * @return void
+	 */
+	protected function featured_settings() {
 		$this->start_controls_section(
-			'is_featured_settings',
+			'featured_settings',
 			[
 				'label'     => esc_html__( 'Feature Badge Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
@@ -834,9 +831,14 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Feature List Style
-		//==============================================================
+	/**
+	 * Feature List Settings
+	 *
+	 * @return void
+	 */
+	protected function feature_list_settings() {
 		$this->start_controls_section(
 			'feature_list_settings',
 			[
@@ -959,9 +961,14 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Icon / Image Settings
-		//==============================================================
+	/**
+	 * Image Icon Settings
+	 *
+	 * @return void
+	 */
+	protected function image_icon_settings() {
 		$this->start_controls_section(
 			'image_icon_settings',
 			[
@@ -1125,9 +1132,14 @@ class PricingTable extends ElementorBase {
 		//End Icon Style Tab
 
 		$this->end_controls_section();
+	}
 
-		// Button More Settings
-		//==============================================================
+	/**
+	 * Button Settings
+	 *
+	 * @return void
+	 */
+	protected function button_settings() {
 		$this->start_controls_section(
 			'button_settings',
 			[
@@ -1357,9 +1369,14 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Box Settings
-		//==============================================================
+	/**
+	 * Box Settings
+	 *
+	 * @return void
+	 */
+	protected function box_settings() {
 		$this->start_controls_section(
 			'box_settings',
 			[
@@ -1560,15 +1577,5 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-	}
-
-	/**
-	 * Content Render
-	 *
-	 * @return void
-	 */
-	protected function render() {
-		$data = $this->get_settings();
-		Fns::get_template( "elementor/pricing-table/{$data['layout']}", $data );
 	}
 }

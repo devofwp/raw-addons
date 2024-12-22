@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Box_Shadow;
 
 trait SliderTraits {
 
@@ -261,6 +262,23 @@ trait SliderTraits {
 			]
 		);
 
+		$this->add_group_control(
+		    Group_Control_Box_Shadow::get_type(),
+		    [
+		        'name' => 'arrow_box_shadow',
+		        'selector' => '{{WRAPPER}} .navigation .slick-arrow',
+		    ]
+		);
+
+		$this->add_group_control(
+		    \Elementor\Group_Control_Border::get_type(),
+		    [
+		        'name'     => 'arrow_border',
+		        'label'    => __( 'Icon Border', 'raw-addons' ),
+		        'selector' => '{{WRAPPER}} .navigation .slick-arrow',
+		    ]
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -289,6 +307,23 @@ trait SliderTraits {
 				'selectors' => [
 					'{{WRAPPER}} .navigation .slick-arrow:hover' => 'background-color: {{VALUE}}',
 				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'arrow_box_shadow_hover',
+				'selector' => '{{WRAPPER}} .navigation .slick-arrow:hover',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'arrow_border_hover',
+				'label'    => __( 'Icon Border:hover', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .navigation .slick-arrow',
 			]
 		);
 
