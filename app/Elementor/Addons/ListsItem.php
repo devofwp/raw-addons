@@ -98,8 +98,8 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -111,7 +111,7 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
 				],
 			]
 		);

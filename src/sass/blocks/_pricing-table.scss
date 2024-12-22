@@ -1,36 +1,72 @@
 @use '../abstract' as *;
 // Start Pricing Table
 
-.rawadd-pricing-box-wrapper {
-    border: 1px solid $border_color;
+.rawadd-pricing-box {
+    border: 1px solid #e5e5e5;
     padding: 40px;
-    overflow: hidden;
     border-radius: 10px;
     transition: 0.4s ease-in-out;
     z-index: 0;
     position: relative;
+    overflow: hidden;
 
-    .is-featured {
-        background: $primary_color;
+    .featured-badge {
         position: absolute;
-        width: 200px;
+        top: 0;
+        background: $primary_color;
         text-align: center;
-        transform: rotate(41deg);
-        right: -58px;
-        height: 43px;
-        line-height: 43px;
-        top: 16px;
+        padding: .8rem 1rem;
+        line-height: 1;
         font-size: 12px;
         color: #ffff;
-        text-transform: uppercase;
         font-weight: bold;
         transition: 0.4s ease-in-out;
+    }
+
+    .badge-style-1 & .featured-badge {
+        left: 0;
+        transform-origin: left top;
+        transform: rotate(-90deg) translateX(-100%);
+    }
+
+    .badge-style-2 & .featured-badge {
+        right: -1px;
+        transform-origin: right top;
+        transform: rotate(90deg) translateX(100%);
+    }
+
+    .badge-style-3 & .featured-badge {
+        top: 16px;
+        left: -58px;
+        width: 200px;
+        transform: rotate(-45deg);
+    }
+
+    .badge-style-4 & .featured-badge {
+        top: 16px;
+        right: -58px;
+        width: 200px;
+        transform: rotate(45deg);
+    }
+
+    .badge-style-5 & {
+        overflow: initial;
+    }
+
+    .badge-style-5 & .featured-badge {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        border-radius: 30px;
+        padding: 16px 30px;
     }
 
     .pricing-header {
         display: flex;
         gap: 15px;
-        padding-bottom: 10px;
+        padding-bottom: 30px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #EFEFEF;
     }
 
     .plan-name {
@@ -42,8 +78,19 @@
         transition: 0.4s ease-in-out;
     }
 
-    .subtitle {
+    .icon-holder .elementor-icon {
+        margin-top: 5px;
+        font-size: 40px;
+    }
 
+    .icon-move-yes & .icon-holder {
+        position: absolute;
+    }
+
+    .footer-text {
+        margin-top: 15px;
+        font-size: 13px;
+        line-height: 1.6;
     }
 
     .price-wrap {
@@ -54,7 +101,7 @@
         gap: 4px;
         color: $meta_color;
 
-        .price-icon {
+        .currency {
             align-self: baseline;
             font-size: .7em;
         }
@@ -77,47 +124,164 @@
 
     .feature-lists {
         ul {
-            display: inline-block;
+            display: flex;
             list-style: none;
             padding: 0;
             margin: 0;
+            flex-direction: column;
 
             li {
                 text-align: left;
+                position: relative;
                 line-height: 1.4;
-                margin-bottom: 14px;
                 display: flex;
                 align-items: center;
                 transition: 0.4s ease-in-out;
+                gap: 8px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
 
-                i {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 26px;
-                    height: 26px;
-                    border-radius: 100%;
-                    margin-right: 7px;
-                    font-size: 10px;
-                    color: $primary_color;
-                    background-color: rgba($primary_rgb, 0.1);
-                    transition: 0.4s ease-in-out;
-                }
+            li:hover .info-box {
+                z-index: 99;
+                visibility: visible;
+                opacity: 1;
+            }
 
-                svg {
-                    width: 14px;
-                    height: 14px;
-                    margin-right: 10px;
-                }
+            .info-box {
+                position: absolute;
+                top: calc(100% + 1px);
+                left: 0;
+                z-index: -99;
+                visibility: hidden;
+                -webkit-box-sizing: border-box;
+                box-sizing: border-box;
+                padding: 15px 20px;
+                width: 250px;
+                border-radius: 5px;
+                background-color: #7a44f1;
+                color: #fff;
+                text-align: left;
+                font-size: .8rem;
+            }
+
+            .elementor-icon {
+                font-size: 15px;
             }
         }
     }
 
-    .hr-line {
-        margin: 15px 0;
-        height: 1px;
-        border: none;
-        background-color: #EFEFEF;
+    .list-border-yes & .feature-lists li:not(:last-child) {
+        border-bottom: 1px solid var(--pricing-list-border, #DDDDDD);
     }
 
+    .pricing-btn {
+        margin-top: 22px;
+    }
+
+}
+
+
+//Style
+.rawadd-pricing-box {
+    &.style-2 {
+
+    }
+}
+
+//Presets
+.rawadd-pricing-box {
+    &.preset-1 {
+        .pricing-btn {
+            display: block;
+        }
+
+        .feature-lists ul li {
+            padding: 7px 10px;
+            border: none !important;
+        }
+
+        .feature-lists ul li:nth-child(odd) {
+            background: rgb(213 223 239 / 34%);
+            border-radius: 5px;
+        }
+    }
+
+    &.preset-2 {
+        .icon-holder .elementor-icon {
+            padding: 20px;
+            background: #f1f1f1;
+            color: #555;
+            border-radius: 50%;
+        }
+    }
+
+    &.preset-3 {
+        .pricing-header {
+            background: $primary_color;
+            margin: -40px -40px 0 -40px;
+            padding: 40px;
+            color: $white_color;
+            border: none;
+
+            * {
+                color: inherit;
+            }
+        }
+
+        .price-wrap {
+            margin-top: 30px;
+        }
+
+        .hr-line {
+            display: none;
+        }
+
+        .featured-badge {
+            background: $white_color;
+            color: $primary_color;
+        }
+    }
+
+    &.preset-4 {
+        .pricing-header {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &.preset-5 {
+        .price-wrap {
+            justify-content: center;
+        }
+
+        .feature-lists {
+            ul li {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        footer {
+            text-align: center;
+        }
+    }
+
+    &.preset-6 {
+        background: #1b262c;
+        color: #DDD;
+        padding-top: 70px;
+        padding-bottom: 70px;
+        margin-top: -30px;
+
+        --rawadd-title-color: #e8e8e8;
+        --rawadd-meta-color: #afafaf;
+        --pricing-list-border: #ffffff38;
+
+        .hr-line {
+            background-color: #ffffff38;
+        }
+    }
 }

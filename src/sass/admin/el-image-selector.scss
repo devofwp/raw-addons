@@ -6,7 +6,12 @@
     margin-top: 5px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px 4px;
+    gap: 1px;
+    background: #d9d9d9;
+    border: 1px solid #d9d9d9;
+}
+.elementor-label-block .elementor-control-image-selector-wrapper .image-selector-inner {
+    background: #FFFFFF;
 }
 
 .elementor-control-image-selector-wrapper input[type=radio] {
@@ -14,8 +19,8 @@
 }
 
 .elementor-control-image-selector-wrapper .elementor-image-selector-label {
-    display: inline-block;
-    border: 2px solid rgba(164, 175, 184, 0.6);
+    display: flex;
+    border: 2px solid transparent;
     cursor: pointer;
     position: relative;
     background: #fff;
@@ -31,8 +36,9 @@
     vertical-align: middle;
 }
 
+.elementor-control-image-selector-wrapper .elementor-image-selector-label:hover,
 .elementor-control-image-selector-wrapper input:checked + .elementor-image-selector-label {
-    border-color: #93003c;
+    border-color: #df0a5f;
 }
 
 .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro {
@@ -177,5 +183,3 @@
         transform: translate3d(4px, 0, 0);
     }
 }
-
-/*# sourceMappingURL=elementor-image-selector.css.map*/

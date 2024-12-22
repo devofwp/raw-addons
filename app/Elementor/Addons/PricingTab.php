@@ -246,7 +246,7 @@ class PricingTab extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'text-align: {{VALUE}};',
 				],
 			]
 		);

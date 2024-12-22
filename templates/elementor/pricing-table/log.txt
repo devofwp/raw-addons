@@ -238,3 +238,195 @@ Array
     [library] => fa-solid
 )
 
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => fas fa-paper-plane
+    [library] => fa-solid
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+
+Array
+(
+    [value] => far fa-paper-plane
+    [library] => fa-regular
+)
+

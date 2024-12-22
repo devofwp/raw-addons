@@ -8,7 +8,11 @@
 namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
 
@@ -43,23 +47,16 @@ class PricingTable extends ElementorBase {
 	protected function register_controls() {
 		$this->pricing_table();
 		$this->title_settings();
-		$this->price_settings();
 		$this->sub_title_settings();
+		$this->price_settings();
 		$this->featured_settings();
 		$this->feature_list_settings();
-		$this->image_icon_settings();
+		$this->icon_settings();
 		$this->button_settings();
+		$this->box_settings();
+		$this->common_settings();
 	}
 
-	/**
-	 * Content Render
-	 *
-	 * @return void
-	 */
-	protected function render() {
-		$data = $this->get_settings();
-		Fns::get_template( "elementor/pricing-table/{$data['layout']}", $data );
-	}
 
 	/**
 	 * Pricing Table
@@ -78,15 +75,44 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'style-1',
-				'options' => [
-					'style-1' => __( 'Layout 1', 'raw-addons' ),
-					'style-2' => __( 'Layout 2', 'raw-addons' ),
-					'style-3' => __( 'Layout 3', 'raw-addons' ),
+				'type'         => 'raw-addons-image-select',
+				'label'        => esc_html__( 'Layout', 'raw-addons' ),
+				'options'      => [
+					'style-1' => [
+						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
+					],
+					'style-2' => [
+						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
+					],
+					'style-3' => [
+						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
+					],
 				],
+				'default'      => 'style-1',
+				'prefix_class' => '',
+				'render_type'  => 'template',
+			]
+		);
 
+		$this->add_control(
+			'presets',
+			[
+				'label'       => esc_html__( 'Presets', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'description' => esc_html__( 'You can add multiple presets for a layout.', 'raw-addons' ),
+				'options'     => [
+					'preset-1' => __( 'Odd-event List', 'raw-addons' ),
+					'preset-2' => __( 'Circle Icon', 'raw-addons' ),
+					'preset-3' => __( 'Header BG', 'raw-addons' ),
+					'preset-4' => __( 'Center header', 'raw-addons' ),
+					'preset-5' => __( 'Center Content', 'raw-addons' ),
+					'preset-6' => __( 'Background', 'raw-addons' ),
+				],
 			]
 		);
 
@@ -97,8 +123,8 @@ class PricingTable extends ElementorBase {
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
-					'value'   => 'fas fa-paper-plane',
-					'library' => 'fa-solid',
+					'value'   => 'far fa-paper-plane',
+					'library' => 'fa-regular',
 				],
 			]
 		);
@@ -106,21 +132,40 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Plan Name', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => 'Standard',
+				'label'   => esc_html__( 'Title', 'raw-addons' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => 'Standard',
 			]
 		);
 
 		$this->add_control(
-			'is_featured',
+			'enable_badge',
 			[
-				'label'        => __( 'Is Featured ?', 'raw-addons' ),
+				'label'        => __( 'Enable Badge?', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
-				'return_value' => 'is-featured',
+				'return_value' => 'yes',
 				'default'      => false,
+			]
+		);
+
+		$this->add_control(
+			'badge_style',
+			[
+				'label'        => esc_html__( 'Badge Style', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => '1',
+				'options'      => [
+					'1' => __( 'Vertical top left', 'raw-addons' ),
+					'2' => __( 'Vertical top right', 'raw-addons' ),
+					'3' => __( '45deg left top', 'raw-addons' ),
+					'4' => __( '45deg right top', 'raw-addons' ),
+					'5' => __( 'Top Center', 'raw-addons' ),
+
+				],
+				'prefix_class' => 'badge-style-',
+				'render_type'  => 'template'
 			]
 		);
 
@@ -148,9 +193,9 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->add_control(
-			'price_icon',
+			'currency_symbol',
 			[
-				'label'       => esc_html__( 'Price Icon', 'raw-addons' ),
+				'label'       => esc_html__( 'Currency Symbol', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '$',
 				'label_block' => false,
@@ -177,39 +222,23 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'btn_text',
-			[
-				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => 'Get Started',
-				'label_block' => false,
-			]
-		);
-
-		$this->add_control(
-			'link',
-			[
-				'label'         => __( 'Link', 'raw-addons' ),
-				'type'          => \Elementor\Controls_Manager::URL,
-				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
-				'show_external' => true,
-				'default'       => [
-					'url'         => '',
-					'is_external' => false,
-					'nofollow'    => false,
-				],
-			]
-		);
 
 		// Features
-		$repeater = new \Elementor\Repeater();
+		$repeater = new Repeater();
 
 		$repeater->add_control(
 			'faature_title', [
 				'label'       => __( 'Feature Title', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => __( 'List Title', 'raw-addons' ),
+				'label_block' => true,
+			]
+		);
+
+		$repeater->add_control(
+			'feature_info', [
+				'label'       => __( 'Infor Tooltip', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
 			]
 		);
@@ -235,8 +264,8 @@ class PricingTable extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -248,11 +277,19 @@ class PricingTable extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
 				],
 			]
 		);
 
+		$this->add_control(
+			'faature_list_title', [
+				'label'       => __( 'Feature List Title', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => __( 'Features', 'raw-addons' ),
+				'label_block' => true,
+			]
+		);
 
 		$this->add_control(
 			'list',
@@ -286,13 +323,38 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		$this->end_controls_section();
-
-		$this->start_controls_section(
-			'additional_settings',
+		$this->add_control(
+			'btn_text',
 			[
-				'label' => esc_html__( 'Additional Settings', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
+				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => 'Get Started',
+				'label_block' => false,
+			]
+		);
+
+		$this->add_control(
+			'info',
+			[
+				'label'       => esc_html__( 'Bottom Information', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '*It is a long established fact that a reader will be distracted by the readable',
+				'label_block' => false,
+			]
+		);
+
+		$this->add_control(
+			'link',
+			[
+				'label'         => __( 'Link', 'raw-addons' ),
+				'type'          => \Elementor\Controls_Manager::URL,
+				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
+				'show_external' => true,
+				'default'       => [
+					'url'         => '#',
+					'is_external' => false,
+					'nofollow'    => false,
+				],
 			]
 		);
 
@@ -318,7 +380,7 @@ class PricingTable extends ElementorBase {
 			[
 				'name'     => 'title_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .plan-name',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .plan-name',
 			]
 		);
 
@@ -342,19 +404,18 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'title_spacing',
 			[
-				'label'              => __( 'Title Spacing', 'raw-addons' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
+				'label'      => __( 'Title Spacing', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'default'    => [
 					'top'      => '',
 					'right'    => '',
 					'bottom'   => '',
 					'left'     => '',
 					'isLinked' => false,
 				],
-				'selectors'          => [
-					'{{WRAPPER}} .plan-name-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .plan-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -376,7 +437,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .plan-name' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .plan-name' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -396,7 +457,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .plan-name' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .plan-name' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -408,6 +469,64 @@ class PricingTable extends ElementorBase {
 
 		$this->end_controls_section();
 	}
+
+	/**
+	 * Sub Title Settings
+	 *
+	 * @return void
+	 */
+	protected function sub_title_settings() {
+		$this->start_controls_section(
+			'sub_title_settings',
+			[
+				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'subtitle_typography',
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .subtitle',
+			]
+		);
+
+		$this->add_responsive_control(
+			'subtitle_list_spacing',
+			[
+				'label'      => __( 'Spacing', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'default'    => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'subtitle_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Sub Title Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-pricing-box .subtitle' => 'color: {{VALUE}}',
+
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
 
 	/**
 	 * Price Settings
@@ -435,20 +554,37 @@ class PricingTable extends ElementorBase {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
+				'name'     => 'currency_typography',
+				'label'    => esc_html__( 'Currency Symbol Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .currency',
+			]
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
 				'name'     => 'price_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .price',
+				'label'    => esc_html__( 'Price Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .price',
+			]
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'period_typography',
+				'label'    => esc_html__( 'Period Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .period',
 			]
 		);
 
-		$this->start_controls_tabs(
-			'price_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'price_style_normal_tab',
+		$this->add_control(
+			'price_symbol_color',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Currency Symbol Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .currency' => 'color: {{VALUE}}',
+
+				],
 			]
 		);
 
@@ -458,63 +594,9 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Price Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .price' => 'color: {{VALUE}}',
 
 				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'price_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'price_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Price Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .price-wrap .price' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->add_control(
-			'period_heading',
-			[
-				'label'     => __( 'Period Options', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'period_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .period',
-			]
-		);
-
-		$this->start_controls_tabs(
-			'period_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'period_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -524,210 +606,12 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Period Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .period' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .period' => 'color: {{VALUE}}',
 
 				],
 			]
 		);
 
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'period_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'period_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Period Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .price-wrap .period' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->add_control(
-			'pricing_separator',
-			[
-				'label'     => __( 'Pricing Separator Options', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->start_controls_tabs(
-			'separator_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'separator_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'separator_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Separator Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .seperator' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'separator_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'separator_color_hover',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Separator Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .price-wrap .seperator' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->add_control(
-			'separator_size',
-			[
-				'label'      => __( 'Separator Size', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 1000,
-						'step' => 5,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => '',
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .price-wrap .seperator' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	/**
-	 * Sub Title Settings
-	 *
-	 * @return void
-	 */
-	protected function sub_title_settings() {
-		$this->start_controls_section(
-			'sub_title_settings',
-			[
-				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .subtitle',
-			]
-		);
-
-		$this->add_responsive_control(
-			'subtitle_list_spacing',
-			[
-				'label'              => __( 'Spacing', 'raw-addons' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
-					'top'      => '',
-					'right'    => '',
-					'bottom'   => '',
-					'left'     => '',
-					'isLinked' => false,
-				],
-				'selectors'          => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->start_controls_tabs(
-			'subtitle_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'subtitle_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'subtitle_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Sub Title Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .subtitle' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'subtitle_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'subtitle_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Sub Title Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .subtitle' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 	}
@@ -744,7 +628,7 @@ class PricingTable extends ElementorBase {
 				'label'     => esc_html__( 'Feature Badge Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'is_featured' => 'is-featured',
+					'is_featured' => 'yes',
 				],
 			]
 		);
@@ -752,20 +636,9 @@ class PricingTable extends ElementorBase {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'     => 'is_featured_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .is-featured',
-			]
-		);
-
-		$this->start_controls_tabs(
-			'is_featured_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'is_featured_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'name'      => 'is_featured_typography',
+				'label'     => esc_html__( 'Typography', 'raw-addons' ),
+				'selector'  => '{{WRAPPER}} .rawadd-pricing-box .featured-badge',
 			]
 		);
 
@@ -775,8 +648,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .is-featured' => 'color: {{VALUE}}',
-
+					'{{WRAPPER}} .rawadd-pricing-box .featured-badge' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -787,48 +659,10 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .is-featured' => 'background-color: {{VALUE}}',
-
+					'{{WRAPPER}} .rawadd-pricing-box .featured-badge' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'is_featured_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'is_featured_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .is-featured' => 'color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->add_control(
-			'is_featured_bg_color_hover',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color Hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .is-featured' => 'background-color: {{VALUE}}',
-
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 	}
@@ -852,7 +686,37 @@ class PricingTable extends ElementorBase {
 			[
 				'name'     => 'feature_list_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .feature-lists',
+			]
+		);
+
+		$this->add_responsive_control(
+			'feature_icon_size',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min' => 0,
+						'max' => 200,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists ul .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'border_enable',
+			[
+				'label'        => esc_html__( 'Enable Border', 'neuzin-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+				'prefix_class' => 'list-border-',
+				'render-type'  => 'template'
 			]
 		);
 
@@ -871,7 +735,7 @@ class PricingTable extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -893,9 +757,20 @@ class PricingTable extends ElementorBase {
 				'type'        => Controls_Manager::COLOR,
 				'label'       => esc_html__( 'Color', 'raw-addons' ),
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .list-item' => 'color: {{VALUE}}',
 				],
 				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
+			]
+		);
+		$this->add_control(
+			'feature_list_border',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Bottom Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-pricing-box' => '--pricing-list-border: {{VALUE}};',
+				],
+				'condition' => [ 'border_enable' => 'yes' ]
 			]
 		);
 
@@ -905,8 +780,8 @@ class PricingTable extends ElementorBase {
 				'type'        => Controls_Manager::COLOR,
 				'label'       => esc_html__( 'List Icon Color', 'raw-addons' ),
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists svg path' => 'fill: {{VALUE}}',
 				],
 				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
 			]
@@ -918,7 +793,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon BG Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .feature-lists i' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists .elementor-icon' => 'background-color: {{VALUE}}; padding: 5px;border-radius:50%;',
 				],
 			]
 		);
@@ -938,7 +813,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .feature-lists li .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists li .list-item' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -950,8 +825,8 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'List Icon Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .feature-lists i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .feature-lists svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -968,11 +843,11 @@ class PricingTable extends ElementorBase {
 	 *
 	 * @return void
 	 */
-	protected function image_icon_settings() {
+	protected function icon_settings() {
 		$this->start_controls_section(
-			'image_icon_settings',
+			'icon_settings',
 			[
-				'label' => esc_html__( 'Image / Icon Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -981,7 +856,7 @@ class PricingTable extends ElementorBase {
 			'icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image/Icon Size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -991,10 +866,45 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_padding',
+			[
+				'label'      => __( 'Icon Padding', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_radius',
+			[
+				'label'      => __( 'Icon Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'enable_icon_move',
+			[
+				'label'        => esc_html__( 'Move Icon?', 'neuzin-core' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => false,
+				'return_value' => 'yes',
+				'prefix_class' => 'icon-move-',
+				'render_type'  => 'template'
 			]
 		);
 
@@ -1012,9 +922,11 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'left: {{SIZE}}{{UNIT}};',
 				],
-
+				'condition'  => [
+					'enable_icon_move' => 'yes'
+				]
 			]
 		);
 
@@ -1032,9 +944,11 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'top: {{SIZE}}{{UNIT}};',
 				],
-
+				'condition'  => [
+					'enable_icon_move' => 'yes'
+				]
 			]
 		);
 
@@ -1056,7 +970,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'icon_type' => [ 'icon' ],
@@ -1064,11 +978,36 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'           => 'icon_background',
+				'label'          => __( 'Background', 'raw-addons' ),
+				'types'          => [ 'classic', 'gradient' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Background', 'raw-addons' ),
+					],
+				],
+				'exclude'        => [ 'image' ],
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'icon_border',
+				'label'    => __( 'Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon',
+			]
+		);
+
 		$this->add_responsive_control(
 			'icon_opacity',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image/Icon Opacity', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Opacity', 'raw-addons' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -1078,7 +1017,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .icon-holder' => 'Opacity: {{SIZE}};',
+					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'Opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -1099,7 +1038,7 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .icon-holder i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'icon_type' => [ 'icon' ],
@@ -1107,11 +1046,36 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'           => 'icon_background_hover',
+				'label'          => __( 'Background', 'raw-addons' ),
+				'types'          => [ 'classic', 'gradient' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Background:hover', 'raw-addons' ),
+					],
+				],
+				'exclude'        => [ 'image' ],
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'icon_border_hover',
+				'label'    => __( 'Icon Border:hover', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon',
+			]
+		);
+
 		$this->add_responsive_control(
 			'icon_opacity_hover',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image/Icon Opacity Hover', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Opacity Hover', 'raw-addons' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -1121,7 +1085,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover .icon-holder' => 'Opacity: {{SIZE}};',
+					'{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder' => 'Opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -1148,48 +1112,24 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'button_icon',
-			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
-				'type'             => \Elementor\Controls_Manager::ICONS,
-				'fa4compatibility' => 'icon',
-				'default'          => [
-					'value'   => 'fas fa-angle-right',
-					'library' => 'fa-solid',
-				],
-			]
-		);
-
-		$this->add_control(
-			'button_border_radius',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => '',
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn' => 'border-radius: {{SIZE}}{{UNIT}}',
-				],
-			]
-		);
-
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'button_typography',
 				'label'    => esc_html__( 'Button Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_border_radius',
+			[
+				'label'      => __( 'Button Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
 			]
 		);
 
@@ -1200,53 +1140,20 @@ class PricingTable extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
-		$this->add_responsive_control(
-			'button_width',
+		$this->add_control(
+			'button_icon',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Width', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 500,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn' => 'width: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'button_height',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Height', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 200,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn' => 'height: {{SIZE}}{{UNIT}};',
+				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'type'             => \Elementor\Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'default'          => [
+					'value'   => 'fas fa-angle-right',
+					'library' => 'fa-solid',
 				],
 			]
 		);
@@ -1270,14 +1177,13 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg',
 				'label'          => __( 'Background', 'raw-addons' ),
@@ -1287,25 +1193,25 @@ class PricingTable extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn',
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_box_shadow',
 				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
 			]
 		);
 
@@ -1325,14 +1231,13 @@ class PricingTable extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn:hover'           => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn:hover .btn-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_hover',
 				'label'          => __( 'Background', 'raw-addons' ),
@@ -1342,25 +1247,25 @@ class PricingTable extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn:hover',
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_box_shadow_hover',
 				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border_hover',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper .raw_addons-button .btn:hover',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
 			]
 		);
 
@@ -1370,6 +1275,7 @@ class PricingTable extends ElementorBase {
 
 		$this->end_controls_section();
 	}
+
 
 	/**
 	 * Box Settings
@@ -1399,7 +1305,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'min-height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1411,7 +1317,7 @@ class PricingTable extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1423,7 +1329,7 @@ class PricingTable extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1435,7 +1341,7 @@ class PricingTable extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1452,16 +1358,7 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => 'box_shadow',
-				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'           => 'box_bg',
 				'label'          => __( 'Background', 'raw-addons' ),
@@ -1471,16 +1368,25 @@ class PricingTable extends ElementorBase {
 						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box-wrapper::before',
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'box_shadow',
+				'label'    => __( 'Box Shadow', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
 			[
 				'name'     => 'box_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box',
 			]
 		);
 
@@ -1502,7 +1408,7 @@ class PricingTable extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .rawadd-pricing-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1517,16 +1423,7 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => 'box_shadow_hover',
-				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper:hover',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'           => 'box_bg_hover',
 				'label'          => __( 'Background Hover', 'raw-addons' ),
@@ -1536,16 +1433,25 @@ class PricingTable extends ElementorBase {
 						'label' => esc_html__( 'Background - Hover', 'raw-addons' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box-wrapper::after',
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box::after',
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'box_shadow_hover',
+				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
 			[
 				'name'     => 'box_border_hover',
 				'label'    => __( 'Border Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box-wrapper:hover',
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover',
 			]
 		);
 
@@ -1567,7 +1473,7 @@ class PricingTable extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box-wrapper:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .rawadd-pricing-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1577,5 +1483,114 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
+
+	/**
+	 * Common Settings
+	 *
+	 * @return void
+	 */
+	protected function common_settings() {
+		$this->start_controls_section(
+			'common_settings',
+			[
+				'label' => esc_html__( 'Common Settings', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'           => 'pricing_header_bg',
+				'label'          => __( 'Background', 'raw-addons' ),
+				'types'          => [ 'classic', 'gradient' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Pricing Header Background', 'raw-addons' ),
+					],
+				],
+				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-header',
+			]
+		);
+
+		$this->add_control(
+			'pricing_heading_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-header'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-header *' => 'color: inherit;',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'pricing_header_border',
+				'label'    => __( 'Pricing Header Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-header',
+			]
+		);
+
+		$this->add_responsive_control(
+			'pricing_header_padding',
+			[
+				'label'      => __( 'Pricing Header Padding', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'pricing_header_margin',
+			[
+				'label'      => __( 'Pricing Header Margin', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'pricing_header_radius',
+			[
+				'label'      => __( 'Pricing Header Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Content Render
+	 *
+	 * @return void
+	 */
+	protected function render() {
+		$data    = $this->get_settings();
+		$layout  = $data['layout'];
+		$presets = implode( ' ', (array) $data['presets'] );
+		?>
+        <div class="rawadd-pricing-box <?php echo esc_attr( Fns::class_list( [ $layout, $presets ] ) ) ?>">
+	        <?php if ( $data['enable_badge'] ) : ?>
+                <span class="featured-badge"><?php echo esc_html( $data['featured_text'] ) ?></span>
+	        <?php endif; ?>
+            <?php Fns::get_template( "elementor/pricing-table/{$layout}", $data ); ?>
+        </div>
+		<?php
 	}
 }

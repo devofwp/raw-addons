@@ -54,56 +54,6 @@ class Testimonial extends ElementorBase {
 	}
 
 	/**
-	 * Render Content
-	 *
-	 * @return void
-	 */
-	protected function render() {
-		$data      = $this->get_settings();
-		$send_data = [
-			'thumbnail_visibility' => $data['thumbnail_visibility'],
-			'rating'               => $data['rating'],
-			'thumbnail_size'       => $data['thumbnail_size'],
-		];
-
-		$layout  = $data['layout'];
-		$presets = $data['presets'];
-		if ( 'preset-4' == $presets ) {
-			$presets .= ' preset-2 preset-3';
-		}
-		$wrapper_class = Fns::class_list( [ $layout, $presets ] );
-		$default_cols  = [ '4', '2', '1' ];
-
-		if ( in_array( $layout, [ 'style-2', 'style-3' ] ) ) {
-			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;
-		}
-		?>
-        <div class="rawadd-testimonial <?php echo esc_attr( $wrapper_class ) ?>">
-            <div class="slider-wrap">
-                <div class="testimonial-carousel">
-                    <div class="raw-slick"
-                         data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data ) ) ) ); ?>">
-						<?php
-						foreach ( $data['items'] as $item ):
-							$item = array_merge( $item, $send_data );
-							Fns::get_template( "elementor/testimonial/{$layout}", [ 'args' => $item ] );
-						endforeach;
-						?>
-                    </div>
-
-					<?php
-					if ( 'yes' === $data['arrows'] ) {
-						Fns::slick_nav_html();
-					}
-					?>
-                </div>
-
-            </div>
-        </div>
-		<?php
-	}
-
-	/**
 	 * General Settings
 	 *
 	 * @return void
@@ -737,6 +687,56 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
+	}
+
+	/**
+	 * Render Content
+	 *
+	 * @return void
+	 */
+	protected function render() {
+		$data      = $this->get_settings();
+		$send_data = [
+			'thumbnail_visibility' => $data['thumbnail_visibility'],
+			'rating'               => $data['rating'],
+			'thumbnail_size'       => $data['thumbnail_size'],
+		];
+
+		$layout  = $data['layout'];
+		$presets = $data['presets'];
+		if ( 'preset-4' == $presets ) {
+			$presets .= ' preset-2 preset-3';
+		}
+		$wrapper_class = Fns::class_list( [ $layout, $presets ] );
+		$default_cols  = [ '4', '2', '1' ];
+
+		if ( in_array( $layout, [ 'style-2', 'style-3' ] ) ) {
+			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;
+		}
+		?>
+        <div class="rawadd-testimonial <?php echo esc_attr( $wrapper_class ) ?>">
+            <div class="slider-wrap">
+                <div class="testimonial-carousel">
+                    <div class="raw-slick"
+                         data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data ) ) ) ); ?>">
+						<?php
+						foreach ( $data['items'] as $item ):
+							$item = array_merge( $item, $send_data );
+							Fns::get_template( "elementor/testimonial/{$layout}", [ 'args' => $item ] );
+						endforeach;
+						?>
+                    </div>
+
+					<?php
+					if ( 'yes' === $data['arrows'] ) {
+						Fns::slick_nav_html();
+					}
+					?>
+                </div>
+
+            </div>
+        </div>
+		<?php
 	}
 
 }

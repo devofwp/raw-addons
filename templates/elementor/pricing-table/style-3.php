@@ -25,7 +25,7 @@ use Elementor\Icons_Manager;
 
 ?>
 
-<div class="rawadd-pricing-box-wrapper rawadd-pricing-<?php echo esc_attr( $layout ) ?> <?php echo esc_attr( $is_featured ) ?>">
+<div class="rawadd-pricing-box rawadd-pricing-<?php echo esc_attr( $layout ) ?> <?php echo esc_attr( $is_featured ) ?>">
 	<?php if ( $is_featured == 'is-featured' ) : ?>
 		<div class="is-featured">
 			<span><?php echo esc_html( $featured_text ) ?></span>
