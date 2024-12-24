@@ -66,7 +66,7 @@ class ElementorController {
 		// Select2 ajax save data.
 		add_action( 'wp_ajax_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
 		add_action( 'wp_ajax_nopriv_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
-//		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
+		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
 	}
 
 
@@ -189,18 +189,19 @@ class ElementorController {
 	 */
 	public function fontello_support( $tabs = [] ) {
 		// Append new icons
-		$fontello_icons = IconList::fontello();
 
-		$tabs['rawadd-fontello-icons'] = [
-			'name'          => 'rawadd-fontello-icons',
-			'label'         => esc_html__( 'Fontello Icons', 'raw-addons' ),
+		$tabs['rawadd-icons'] = [
+			'name'          => 'raw-icons',
+			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
 			'labelIcon'     => 'fab fa-elementor',
 			'prefix'        => '',
 			'displayPrefix' => '',
-			'url'           => raw_addons_get_file( '/assets/vendor/fontello.css' ),
-			'icons'         => array_keys( $fontello_icons ),
+			'url'           => RAW_ADDONS_BASE_URL . '/assets/css/raw-icons.css',
+			'icons'         => array_keys( IconList::raw_icons() ),
 			'ver'           => '1.0',
 		];
+
+		error_log( print_r( RAW_ADDONS_BASE_URL . 'assets/css/admin/raw-icons.css', true ) . "\n", 3, __DIR__ . '/log.txt' );
 
 		return $tabs;
 	}

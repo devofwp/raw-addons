@@ -28,7 +28,7 @@ use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
-
+<i class="raw-icon-home"></i>
 <header class="pricing-header">
 
     <div class="icon-holder">
