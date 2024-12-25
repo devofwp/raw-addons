@@ -70,7 +70,7 @@ class SectionTitle extends ElementorBase {
 				'label'       => esc_html__( 'Top Sub Title', 'rawadd-core' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'default'     => 'Why Choose Our Properties',
+				'default'     => 'Welcome to Neuzin',
 			]
 		);
 

@@ -75,7 +75,6 @@ class ScriptController {
 			]
 		];
 
-
 		if ( 'yes' === $asset_loading ) {
 			//Frontend js file (all in one)
 			wp_enqueue_script( 'raw-addons-main', RAW_ADDONS_BASE_URL . 'assets/js/frontend/frontend.min.js', [

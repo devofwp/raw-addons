@@ -52,7 +52,7 @@
     .article-inner-wrapper {
         position: relative;
 
-        .entry-content + .neuzin-post-meta {
+        .entry-content + .blog-post-meta {
             margin-top: 15px;
             margin-bottom: 15px;
         }
@@ -71,7 +71,7 @@
         z-index: 1;
     }
 
-    &.meta-style-default .neuzin-post-meta {
+    &.meta-style-default .blog-post-meta {
         ul li:not(:last-child):after {
             content: "-----";
             margin-left: 10px;

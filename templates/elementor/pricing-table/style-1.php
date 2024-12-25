@@ -28,13 +28,10 @@ use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
-<i class="raw-icon-home"></i>
 <header class="pricing-header">
-
     <div class="icon-holder">
         <div class="elementor-icon"><?php Icons_Manager::render_icon( $pricing_icon ); ?></div>
     </div>
-
 
     <div class="plan-info-wrap">
 		<?php Fns::allow_html_tag( $title, $title_tag, 'plan-name' ); ?>

@@ -27,12 +27,61 @@ class ElementorCore {
 		add_action( 'elementor/element/counter/section_counter/after_section_start', [ $this, 'custom_counter_control' ], 10, 2 );
 		add_action( 'elementor/element/button/section_style/after_section_start', [ $this, 'custom_button_control' ], 10, 2 );
 		add_action( 'elementor/element/testimonial/section_testimonial/before_section_end', [ $this, 'custom_testimonial_control' ], 10, 2 );
-		add_action( 'elementor/element/section/section_background/before_section_end', [ $this, 'add_elementor_section_background_controls' ] );
+		//add_action( 'elementor/element/section/section_background/before_section_end', [ $this, 'add_elementor_section_background_controls' ] );
 		add_action( 'elementor/frontend/section/before_render', [ $this, 'render_elementor_section_parallax_background' ] );
+
+		//Container Layout
+		//add_action( 'elementor/element/container/section_layout_container/before_section_end', [ $this, 'add_custom_control_to_container' ], 10, 2 );
+		add_action( 'elementor/element/container/section_background/before_section_end', [ $this, 'add_elementor_section_background_controls' ], 10, 2 );
+
+
+		//Run for all
+		//add_action( 'elementor/element/after_section_start', [$this, 'add_custom_control'], 10, 3 );
+
 	}
 
-	function add_elementor_section_background_controls( \Elementor\Element_Section $section ) {
-		$section->add_control(
+	public function add_custom_control_to_container( $element, $args ) {
+		// Add a new control at the end of the 'section_layout_container' section.
+		$element->add_control(
+			'custom_container_control',
+			[
+				'type'         => \Elementor\Controls_Manager::SELECT,
+				'label'        => esc_html__( 'Choose Border', 'textdomain' ),
+				'description'  => esc_html__( 'Add custom text for your container.', 'textdomain' ),
+				'default'      => esc_html__( 'Default Value', 'textdomain' ),
+				'options'      => [
+					''                    => __( '-Select-', 'raw-addons' ),
+					'vertical'            => __( 'Vertical Between', 'raw-addons' ),
+					'vertical-horizontal' => __( 'Vertical / Horizonta Between', 'raw-addons' ),
+				],
+				'prefix_class' => 'border-',
+				'render_type'  => 'template'
+			]
+		);
+	}
+
+
+	public function add_custom_control( $element, $section_id, $args ) {
+
+		if ( 'container' === $element->get_name() ) {
+			error_log( print_r( $section_id, true ) . "\n", 3, __DIR__ . '/log.txt' );
+		}
+		/*if ( 'container' === $element->get_name() && 'section_layout' === $section_id ) {
+
+			$element->add_control(
+				'custom_container_control2',
+				[
+					'type'        => \Elementor\Controls_Manager::TEXT,
+					'label'       => esc_html__( 'Custom Container Control', 'textdomain' ),
+					'description' => esc_html__( 'Add custom text for your container.', 'textdomain' ),
+					'default'     => esc_html__( 'Default Value', 'textdomain' ),
+				]
+			);
+		}*/
+	}
+
+	function add_elementor_section_background_controls( $element, $args ) {
+		$element->add_control(
 			'rawadd_section_parallax',
 			[
 				'label'        => __( 'Parallax', 'raw-addons' ),
@@ -44,7 +93,7 @@ class ElementorCore {
 			]
 		);
 
-		$section->add_control(
+		$element->add_control(
 			'rawadd_parallax_speed',
 			[
 				'label'     => __( 'Speed', 'raw-addons' ),
@@ -59,7 +108,7 @@ class ElementorCore {
 			]
 		);
 
-		$section->add_control(
+		$element->add_control(
 			'rawadd_parallax_transition',
 			[
 				'label'        => __( 'Parallax Transition off?', 'raw-addons' ),
@@ -85,7 +134,7 @@ class ElementorCore {
 					return;
 				}
 				$rawadd_background_URL = $rawadd_background['url'];
-				$data_speed        = $element->get_settings_for_display( 'rawadd_parallax_speed' );
+				$data_speed            = $element->get_settings_for_display( 'rawadd_parallax_speed' );
 
 				$element->add_render_attribute( '_wrapper', [
 					'data-speed'    => $data_speed,
@@ -132,8 +181,8 @@ class ElementorCore {
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'disable',
 				'options'      => [
-					'enable'        => __( 'Enable', 'raw-addons' ),
-					'disable'       => __( 'Disable', 'raw-addons' ),
+					'enable'  => __( 'Enable', 'raw-addons' ),
+					'disable' => __( 'Disable', 'raw-addons' ),
 				],
 				'prefix_class' => 'elementor-testimonial-quote-',
 				'separator'    => 'before',
@@ -145,7 +194,7 @@ class ElementorCore {
 			[
 				'name'           => 'testimonial_quote_image',
 				'label'          => __( 'Choose Quote Image', 'raw-addons' ),
-				'types'          => [ 'classic'],
+				'types'          => [ 'classic' ],
 				'fields_options' => [
 					'background' => [
 						'default' => 'classic',
@@ -153,7 +202,7 @@ class ElementorCore {
 					],
 				],
 				'exclude'        => [ 'color' ],
-				'condition' => [
+				'condition'      => [
 					'custom_testimonial_quote_visibility' => 'enable',
 				],
 				'selector'       => '{{WRAPPER}} .elementor-testimonial-wrapper',

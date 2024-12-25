@@ -51,8 +51,8 @@ class VideoIcon extends ElementorBase {
 	 */
 	protected function register_controls() {
 		$this->general_settings();
-		$this->image_settings();
 		$this->button_settings();
+		$this->image_settings();
 	}
 
 	/**
@@ -81,17 +81,6 @@ class VideoIcon extends ElementorBase {
 				'prefix_class' => 'ripple-',
 			]
 		);
-
-		/*$this->add_control(
-			'image',
-			[
-				'label'   => __( 'Choose Image', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::MEDIA,
-				'default' => [
-					'url' => \Elementor\Utils::get_placeholder_image_src(),
-				],
-			]
-		);*/
 
 
 		$this->add_control(

@@ -1,7 +1,7 @@
 @use '../../abstract' as *;
 /* Post Block
 ===================================*/
-.dowp-post-card {
+.blog-post-card {
     .article-inner-wrapper {
         position: relative;
 
@@ -74,14 +74,9 @@
     background: $meta_color;
     color: $white_color;
 
-    [class*=dowp-icon] {
-        font-size: inherit;
+    i {
+        font-size: 15px;
     }
-
-    svg {
-        color: currentColor;
-    }
-
     &:hover {
         border-color: $secondary_color;
         background-color: $secondary_color;

@@ -9,7 +9,7 @@
 	white-space: nowrap;
 	//@include transition_default();
 }
-.neuzin-post-meta {
+.blog-post-meta {
 	color: $title_color;
 	font-size: calc($base_fs - 1px);
 
@@ -35,7 +35,7 @@
 			visibility: hidden;
 		}
 
-		svg {
+		i {
 			margin-right: 6px;
 			font-size: calc($base_fs - 2px);
 			transform: translateY(1px);
@@ -239,6 +239,6 @@
 	}
 }
 
-.widget .neuzin-post-meta {
+.widget .blog-post-meta {
 	margin-bottom: 6px;
 }

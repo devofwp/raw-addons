@@ -9,6 +9,7 @@ namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Repeater;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
 
@@ -41,7 +42,7 @@ class PricingTab extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
-		$repeater = new \Elementor\Repeater();
+		$repeater = new Repeater();
 
 		/*Monthly*/
 		$repeater->add_control(

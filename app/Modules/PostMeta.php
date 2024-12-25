@@ -68,7 +68,7 @@ class PostMeta {
 		$meta_list = $args['include'] ?? array_keys( $_meta_data );
 
 		if ( $args['with_list'] ) {
-			$output .= '<div class="neuzin-post-meta ' . $args['class'] . '"><ul class="entry-meta">';
+			$output .= '<div class="blog-post-meta ' . $args['class'] . '"><ul class="entry-meta">';
 		}
 		foreach ( $meta_list as $key ) {
 			if ( empty( $_meta_data[ $key ] ) ) {

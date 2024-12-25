@@ -189,7 +189,6 @@ class ElementorController {
 	 */
 	public function fontello_support( $tabs = [] ) {
 		// Append new icons
-
 		$tabs['rawadd-icons'] = [
 			'name'          => 'raw-icons',
 			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
@@ -200,8 +199,6 @@ class ElementorController {
 			'icons'         => array_keys( IconList::raw_icons() ),
 			'ver'           => '1.0',
 		];
-
-		error_log( print_r( RAW_ADDONS_BASE_URL . 'assets/css/admin/raw-icons.css', true ) . "\n", 3, __DIR__ . '/log.txt' );
 
 		return $tabs;
 	}

@@ -112,6 +112,7 @@ class PricingTable extends ElementorBase {
 					'preset-4' => __( 'Center header', 'raw-addons' ),
 					'preset-5' => __( 'Center Content', 'raw-addons' ),
 					'preset-6' => __( 'Background', 'raw-addons' ),
+					'preset-7' => __( 'Add Shadow', 'raw-addons' ),
 				],
 			]
 		);

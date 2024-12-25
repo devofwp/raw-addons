@@ -14,12 +14,6 @@
 //Topbar Navigation
 @forward "parts/_header-topbar";
 
-// Sticky Menu CSS
-@forward "parts/_header-sticky";
-
-//Transparent Header
-@forward "parts/_header-transparent";
-
 @forward "parts/_header-icons";
 @forward "parts/_hamburg-menu";
 // Header Style
@@ -27,7 +21,7 @@
 $dropdown_top_bottom_margin: 10px;
 
 @media (min-width: 1025px) {
-	.dowp-mobile-logo,
+	.site-mobile-logo,
 	.light-logo,
 	.mobile-hamburg {
 		display: none;
@@ -46,12 +40,7 @@ $dropdown_top_bottom_margin: 10px;
 	}
 }
 
-@media (max-width: 1024px) {
-	.dowp-site-logo,
-	.desktop-hamburg {
-		display: none;
-	}
-}
+
 
 .main-header-section {
 	border-bottom: 1px solid rgba($black_color, 0.1);
@@ -67,7 +56,7 @@ $dropdown_top_bottom_margin: 10px;
 	font-size: 40px;
 	font-weight: bold;
 
-	.dowp-main-logo {
+	.site-main-logo {
 		max-height: 50px;
 		width: auto;
 	}
@@ -188,7 +177,7 @@ $dropdown_top_bottom_margin: 10px;
 			right: 0;
 			transform: translateY(-50%);
 
-			[class*=dowp-icon] {
+			[class*=raw-icon] {
 				font-size: 20px;
 			}
 
@@ -230,7 +219,7 @@ $dropdown_top_bottom_margin: 10px;
 		justify-content: center;
 	}
 
-	&.has-trheader .menu-icon-wrapper li a:hover [class*=dowp-icon] {
+	&.has-trheader .menu-icon-wrapper li a:hover [class*=raw-icon] {
 		color: $white_color !important;
 	}
 
@@ -242,7 +231,7 @@ $dropdown_top_bottom_margin: 10px;
 				content: none !important;
 			}
 
-			[class*=dowp-icon] {
+			[class*=raw-icon] {
 				height: 34px;
 				width: 34px;
 				border-radius: 5px;
@@ -256,7 +245,7 @@ $dropdown_top_bottom_margin: 10px;
 				}
 			}
 
-			a:hover [class*=dowp-icon] {
+			a:hover [class*=raw-icon] {
 				background: $primary_color;
 				color: $white_color;
 			}
@@ -280,7 +269,7 @@ $dropdown_top_bottom_margin: 10px;
 .neuzin-header-3 {
 	.menu-icon-wrapper {
 		li {
-			[class*=dowp-icon] {
+			[class*=raw-icon] {
 				border-radius: 50% !important;
 			}
 		}
@@ -293,11 +282,11 @@ $dropdown_top_bottom_margin: 10px;
 
 .neuzin-header-4 {
 	.menu-icon-wrapper {
-		li [class*=dowp-icon] {
+		li [class*=raw-icon] {
 			font-size: 16px;
 		}
 
-		li [class*=dowp-icon],
+		li [class*=raw-icon],
 		.btn {
 			color: $white_color;
 			background: $secondary_color linear-gradient(180deg, $primary_light 0%, $primary_color 100%);

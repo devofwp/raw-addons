@@ -3,15 +3,12 @@
  * @author  DevOfWP
  * @since   1.0
  * @version 1.0
- * top_sub_title
- * Here is the list of unique variables used:
  *
  * @var $bg_title
- * @var $bg_title_style
+ * @var $bg_title
  * @var $sub_title
  * @var $subtitle_icon_position
  * @var $subtitle_icon
- * @var $top_sub_title
  * @var $title
  * @var $main_title_tag
  * @var $description
@@ -25,7 +22,7 @@ use RawAddons\Helper\Fns;
 
     <!--Background Title-->
 	<?php if ( $bg_title ): ?>
-        <span class="background-title <?php echo esc_attr( $bg_title_style ) ?>">
+        <span class="background-title <?php echo esc_attr( $bg_title ) ?>">
             <?php echo esc_html( $bg_title ); ?>
         </span>
 	<?php endif; ?>
@@ -40,7 +37,7 @@ use RawAddons\Helper\Fns;
                     if ( in_array( $subtitle_icon_position, [ 'both', 'left' ] ) ) {
 	                    Icons_Manager::render_icon( $subtitle_icon, [ 'aria-hidden' => 'true' ] );
                     }
-                    echo esc_html( $top_sub_title );
+                    echo esc_html( $sub_title );
                     if ( in_array( $subtitle_icon_position, [ 'both', 'right' ] ) ) {
 	                    Icons_Manager::render_icon( $subtitle_icon, [ 'aria-hidden' => 'true' ] );
                     }

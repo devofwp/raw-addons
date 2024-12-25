@@ -41,8 +41,6 @@ Thumbs.db
 
 # Composer #
 ##########
-vendor
-!assets/js/vendor/
 composer.lock
 
 # JSHint #
@@ -76,7 +74,6 @@ mix-manifest.json
 
 # PhpStrom Project Files #
 .idea/
-library/vendors/composer
 assets/img/.DS_Store
 assets/sass/HTML
 assets/sass/Rails

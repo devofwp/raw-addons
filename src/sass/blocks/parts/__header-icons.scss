@@ -50,7 +50,7 @@
 		position: relative;
 	}
 
-	[class*=dowp-icon] svg {
+	[class*=raw-icon] svg {
 		font-size: 20px;
 		color: $title_color
 	}
@@ -68,7 +68,7 @@
 			}
 		}
 	}
-	li [class*=dowp-icon] {
+	li [class*=raw-icon] {
 		transition: 0.4s;
 	}
 

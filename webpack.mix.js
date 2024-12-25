@@ -56,7 +56,6 @@ mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
         require('rtlcss'),
     ])
 
-
 mix
     //Front-end
     .scripts('src/js/frontend/scripts.js', `assets/js/frontend/scripts${min}.js`)
@@ -81,7 +80,6 @@ if (mix.inProduction()) {
         'src/lib/slick.js',
         'src/lib/magnific-popup.js',
         'src/lib/counterup.js',
-        // 'src/lib/swiper.js',
         'src/js/frontend/scripts.js'
     ], 'assets/js/frontend/frontend.min.js');
 }
