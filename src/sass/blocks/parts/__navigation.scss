@@ -166,8 +166,9 @@
 		@include transition_default();
 	}
 
-	.caret svg {
+	.caret i {
 		transition: fill 0.4s;
+		display: block;
 	}
 
 	.dropdown-menu .caret {
@@ -177,7 +178,7 @@
 		transform: translateY(-50%);
 	}
 
-	.dropdown-menu .caret svg {
+	.dropdown-menu .caret i {
 		transform: rotate(-90deg) scale(.9);
 	}
 }

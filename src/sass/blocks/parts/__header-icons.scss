@@ -50,11 +50,12 @@
 		position: relative;
 	}
 
-	[class*=raw-icon] svg {
+	[class*=raw-icon] {
 		font-size: 20px;
 		color: $title_color
 	}
 
+	a:hover i,
 	a:hover svg {
 		color: $primary_color;
 	}

@@ -125,13 +125,9 @@
                 background: $primary_color;
             }
 
-            svg {
+            i {
                 margin-left: 4px;
-            }
-
-            svg, path {
-                fill: none;
-                stroke: currentColor;
+                color: currentColor;
             }
         }
 

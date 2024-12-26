@@ -143,7 +143,7 @@
         fill: $meta_color;
         font-size: 60px;
 
-        svg {
+        i {
             font-size: 1em;
         }
     }
@@ -235,12 +235,4 @@
 }
 .icon-shape-square {
     @include onfoIconShape(6px);
-}
-
-.svg-stroke-yes :is(svg, svg *) {
-    stroke: currentColor !important;
-}
-
-.svg-fill-yes :is(svg, svg *) {
-    fill: currentColor !important;
 }

@@ -19,7 +19,7 @@
 		}
 	}
 
-	svg {
+	i {
 		color: currentColor !important;
 	}
 
@@ -48,7 +48,7 @@
 			}
 		}
 
-		span svg {
+		span i {
 			//opacity: .5;
 			font-size: 13px;
 		}
@@ -119,11 +119,11 @@
 			color: $primary_color !important;
 		}
 
-		.neuzin-topbar-menu > li .dropdown-menu li a .caret svg {
+		.neuzin-topbar-menu > li .dropdown-menu li a .caret i {
 			transform: rotate(-90deg) scale(0.8);
 		}
 
-		.neuzin-topbar-menu > li > a .caret svg {
+		.neuzin-topbar-menu > li > a .caret i {
 			transform: scale(0.8);
 		}
 	}
