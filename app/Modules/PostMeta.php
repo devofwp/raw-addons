@@ -75,8 +75,7 @@ class PostMeta {
 				continue;
 			}
 			$meta  = $_meta_data[ $key ];
-			$icons = Svg::get_svg( $key, false );
-
+			$icons = self::get_icon( $key );
 			if ( $args['with_avatar'] && 'author' === $key ) {
 				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', 'Avater Image' );
 			}
@@ -162,7 +161,7 @@ class PostMeta {
 
 		foreach ( $terms as $term ) {
 			$meta_color      = get_term_meta( $term->term_id, 'rawadd_category_color', true );
-			$color_pref = Fns::isColorDark($meta_color) ? 'dark-bg' : 'bright-bg';
+			$color_pref      = Fns::isColorDark( $meta_color ) ? 'dark-bg' : 'bright-bg';
 			$meta_color_code = $meta_color ? '--rawadd-cat-color:#' . ltrim( $meta_color, '#' ) : '';
 			$has_bg          = $meta_color ? "has-bg $color_pref" : '';
 			$link            = get_term_link( $term, $taxonomy );
@@ -193,5 +192,25 @@ class PostMeta {
 			'sp',
 			__( ', ', 'neuzin' )
 		);
+	}
+
+	public static function get_icon( $icon ) {
+		switch ( $icon ) {
+			case 'author':
+				return "<i class='raw-icon-user'></i>";
+			case 'date' :
+				return "<i class='raw-icon-calendar'></i>";
+			case 'category' :
+				return "<i class='raw-icon-folder'></i>";
+			case 'tag' :
+				return "<i class='raw-icon-tags'></i>";
+			case 'view' :
+				return "<i class='raw-icon-eye'></i>";
+			case 'reading' :
+				return "<i class='raw-icon-signal-alt-1'></i>";
+			default:
+				return "<i class='raw-icon-{$icon}'></i>";
+		}
+
 	}
 }

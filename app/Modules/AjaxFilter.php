@@ -149,7 +149,7 @@ class AjaxFilter {
 			if ( $label ) {
 				echo esc_html( $label );
 			} else {
-				Svg::get_svg( 'chevron-right' );
+				echo "<i class='raw-icon-angle-right'></i>";
 			}
 			?>
         </button>
@@ -169,7 +169,7 @@ class AjaxFilter {
 			if ( $label ) {
 				echo esc_html( $label );
 			} else {
-				Svg::get_svg( 'chevron-right' );
+				echo "<i class='raw-icon-angle-right'></i>";
 			}
 			?>
         </button>
@@ -187,7 +187,7 @@ class AjaxFilter {
 		?>
         <button class="rawadd-ajax-nav-icon next filter-next loadmore-btn" data-mode="append">
             <span><?php echo esc_html( $label ); ?></span>
-			<?php Svg::get_svg( 'load' ) ?>
+            <i class='raw-icon-refresh'></i>
         </button>
 		<?php
 	}

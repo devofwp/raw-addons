@@ -1114,7 +1114,7 @@ class Fns {
 				if ( ! empty( $btn_icon['value'] ) ) {
 					Icons_Manager::render_icon( $btn_icon );
 				} else {
-					Svg::get_svg( 'arrow-right' );
+					echo "<i class='raw-icon-arrow-right'></i>";
 				}
 			}
 			?>

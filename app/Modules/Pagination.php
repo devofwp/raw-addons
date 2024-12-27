@@ -35,8 +35,8 @@ class Pagination {
 		}
 		echo '<div class="' . neuzin_option( 'rawadd_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
 
-		$previous_text = Svg::get_svg( 'arrow-right', false, '180' );
-		$next_text     = Svg::get_svg( 'arrow-right', false );
+		$previous_text = "<i class='raw-icon-arrow-left'></i>";
+		$next_text     = "<i class='raw-icon-arrow-right'></i>";
 		/**    Previous Post Link */
 		if ( get_previous_posts_link() ) {
 			printf( '<li>%s</li>' . "\n", get_previous_posts_link( $previous_text ) );

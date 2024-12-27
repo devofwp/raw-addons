@@ -157,7 +157,7 @@ class Thumbnail {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'blog-post-image' ] );
 					?>
 					<a class="rawadd-popup-video" href="<?php echo esc_url( $media_url ); ?>">
-						<?php Svg::get_svg( $media_icon ); ?>
+						<i class="raw-icon-video-camera-alt"></i>
 					</a>
 					<?php
 				} else {
@@ -241,7 +241,7 @@ class Thumbnail {
 		if ( wp_get_attachment_caption( $image_id ) ) :
 			?>
 			<figcaption class="wp-caption-text">
-				<?php Svg::get_svg( 'camera' ); ?>
+				<i class="raw-icon-camera"></i>
 				<span><?php neuzin_html( wp_get_attachment_caption( $image_id ) ); ?></span>
 			</figcaption>
 		<?php

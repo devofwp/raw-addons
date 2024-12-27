@@ -3,9 +3,6 @@ button {
 	@include transition_default();
 	cursor: pointer;
 }
-i {
-	transition: 0.4s;
-}
 .btn {
 	display: inline-flex;
 	align-items: center;

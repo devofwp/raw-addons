@@ -27,7 +27,7 @@ if ( ! empty( $video_image['url'] ) ) {
             if( ! empty($button_icon['value']) ){
 	            Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] );
             } else {
-	            Svg::get_svg( 'play' );
+	            echo "<i class='raw-icon-play'></i>";
             }
             ?>
             <span class="ripple-circle"></span>
