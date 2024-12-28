@@ -4,7 +4,7 @@
 =================================*/
 
 //Icon Shape define
-@mixin onfoIconShape($radius:50%) {
+@mixin infoIconShape($radius:50%) {
 
     .elementor-icon {
         padding: 30px;
@@ -226,13 +226,43 @@
     }
 
     .icon-shape-default & {
-        @include onfoIconShape();
+        @include infoIconShape();
+    }
+}
+
+//Style 3
+
+.rawadd-info-box-wrapper.style-3 {
+    box-shadow: 0 0 60px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+
+    .text {
+        padding: 38px 30px 70px;
+        background: $primary_color;
+        color: $white_color;
+        font-size: 1.4em;
+        line-height: 1.4;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        box-shadow: 0 3px 7px 0 rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        background: $white_color;
+        border-radius: 50%;
+        margin-top: -45px;
+    }
+    .icon-holder {
+        margin-bottom: 24px;
+    }
+    .content-holder {
+        padding: 0 30px 30px;
     }
 }
 
 .icon-shape-circle {
-    @include onfoIconShape();
+    @include infoIconShape();
 }
 .icon-shape-square {
-    @include onfoIconShape(6px);
+    @include infoIconShape(6px);
 }

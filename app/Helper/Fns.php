@@ -1343,7 +1343,7 @@ class Fns {
         <ul class="team-social">
             <li class="social-item">
                 <a href="#" class="social-hover-icon social-link">
-                    <i class="fas fa-share-alt"></i>
+                    <i class="raw-icon-share"></i>
                 </a>
                 <ul class="team-social-dropdown">
 					<?php foreach ( $social_links as $icon ) : ?>

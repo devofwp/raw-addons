@@ -99,7 +99,6 @@ class SectionTitle extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Background Title', 'rawadd-core' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Lorem Ipsum',
 			]
 		);
 

@@ -13,12 +13,6 @@ use Elementor\Group_Control_Image_Size;
     <div class="team-block">
         <div class="item-img">
 			<?php echo Group_Control_Image_Size::get_attachment_image_html( $data, 'thumbnail', 'image' ); ?>
-
-			<?php if ( $data['listing_number'] ) : ?>
-                <div class="category-box">
-                    <div class="item-category"><?php echo esc_html( $data['listing_number'] ) ?></div>
-                </div>
-			<?php endif; ?>
         </div>
         <div class="item-content">
             <div class="item-title">

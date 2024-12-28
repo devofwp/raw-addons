@@ -20,12 +20,6 @@ use RawAddons\Helper\Fns;
 				Fns::get_user_social_info( $data['social_icon_list'] );
 			}
 			?>
-
-			<?php if ( $data['listing_number'] ) : ?>
-                <div class="category-box">
-                    <div class="item-category"><?php echo esc_html( $data['listing_number'] ) ?></div>
-                </div>
-			<?php endif; ?>
         </div>
 
         <div class="item-content">

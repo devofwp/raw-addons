@@ -24,6 +24,7 @@
 	}
 
 	@media(max-width: 650px) {
+		.topbar-contact .address,
 		#topbar-menu > div {
 			display: none;
 		}
@@ -32,9 +33,15 @@
 		}
 	}
 
+	.topbar-row {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
 	.topbar-contact {
 		display: flex;
 		gap: 25px;
+
 		> div {
 			display: inline-flex;
 			gap: 10px;
@@ -42,15 +49,16 @@
 			align-items: center;
 			line-height: 1.5;
 		}
+
+		span i {
+			font-size: 13px;
+		}
+
 		@media (max-width: 992px){
+			gap: 15px;
 			> span.address {
 				display: none;
 			}
-		}
-
-		span i {
-			//opacity: .5;
-			font-size: 13px;
 		}
 
 	}

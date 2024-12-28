@@ -138,38 +138,6 @@
     background-color: $secondary_color;
 }
 
-.rawadd-team-wrapper .category-box {
-    position: absolute;
-    bottom: 15px;
-    left: 20px;
-}
-
-.rawadd-team-wrapper .category-box .item-category {
-    background-color: #fff;
-    padding: 9px 20px;
-    display: inline-block;
-    border: none;
-    border-radius: 4px;
-    color: $primary_color;
-    font-size: 14px;
-    font-weight: 500;
-    position: relative;
-    line-height: 1;
-}
-
-.rawadd-team-wrapper .category-box .item-category:after {
-    content: "";
-    height: 5px;
-    width: 5px;
-    background: $primary_color;
-    position: absolute;
-    top: 50%;
-    left: 10px;
-    border: none;
-    border-radius: 50%;
-    margin-top: -3px;
-}
-
 .rawadd-team-wrapper .item-content .item-title h3 {
     font-size: 20px;
     font-weight: 600;
@@ -307,15 +275,6 @@
 .rawadd-team-wrapper.style-2 .team-block .item-img a,
 .rawadd-team-wrapper.style-2 .team-block .item-img a img {
     width: 100%;
-}
-
-.rawadd-team-wrapper.style-2 .category-box .item-category {
-    background-color: $primary_color;
-    color: #fff;
-}
-
-.rawadd-team-wrapper.style-2 .category-box .item-category:after {
-    background-color: #ffffff;
 }
 
 .rawadd-team-wrapper.style-2 .item-content .item-contact .item-phn-no {

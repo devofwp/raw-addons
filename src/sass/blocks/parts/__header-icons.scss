@@ -95,6 +95,10 @@
 		&::after {
 			content: none;
 		}
+
+		@media (max-width: 560px){
+			display: none;
+		}
 	}
 
 	.has-separator li {

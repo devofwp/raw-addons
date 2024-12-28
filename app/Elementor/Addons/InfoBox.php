@@ -496,11 +496,11 @@ class InfoBox extends ElementorBase {
 	 * @return void
 	 */
 	protected function content_settings() {
-		// Content Title.
+		// Text Title.
 		$this->start_controls_section(
-			'content_settings',
+			'text_settings',
 			[
-				'label' => esc_html__( 'Content Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Text Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -510,19 +510,19 @@ class InfoBox extends ElementorBase {
 			[
 				'name'     => 'content_typography',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .content-holder p',
+				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .text',
 			]
 		);
 
 		$this->add_responsive_control(
 			'content_spacing',
 			[
-				'label'              => __( 'Content Spacing', 'raw-addons' ),
+				'label'              => __( 'Text Spacing', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .content-holder p' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -533,7 +533,18 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .content-holder' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'color: {{VALUE}} !important',
+				],
+			]
+		);
+
+		$this->add_control(
+			'content_bg',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Background', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'background-color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -742,27 +753,6 @@ class InfoBox extends ElementorBase {
 
 		$this->end_controls_tabs();
 		// End Icon Style Tab.
-
-		$this->add_control(
-			'svg_stroke_enable',
-			[
-				'label'        => esc_html__( 'SVG Stroke Color', 'neuzin-core' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => false,
-				'return_value' => 'yes',
-				'prefix_class' => 'svg-stroke-',
-			]
-		);
-		$this->add_control(
-			'svg_fill_enable',
-			[
-				'label'        => esc_html__( 'SVG Fill Color', 'neuzin-core' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-				'prefix_class' => 'svg-fill-',
-			]
-		);
 
 		$this->end_controls_section();
 	}

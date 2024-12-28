@@ -126,17 +126,6 @@ class Team extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'listing_number',
-			[
-				'label'       => __( 'Over Thumb label', 'homlisti-core' ),
-				'type'        => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. 08 Listing', 'homlisti-core' ),
-				'default'     => __( '08 Listing', 'homlisti-core' ),
-			]
-		);
-
-
 		$repeater = new \Elementor\Repeater();
 
 		$repeater->add_control(
@@ -154,7 +143,7 @@ class Team extends ElementorBase {
 				'type'    => \Elementor\Controls_Manager::ICONS,
 				'default' => [
 					'value'   => 'fab fa-facebook-f',
-					'library' => 'solid',
+					'library' => 'fa-brands',
 				],
 			]
 		);
@@ -179,7 +168,7 @@ class Team extends ElementorBase {
 						'social_title' => __( 'Facebook', 'homlisti-core' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-facebook-f',
-							'library' => 'solid',
+							'library' => 'fa-brands',
 						],
 						'social_link'  => '#',
 					],
@@ -187,7 +176,7 @@ class Team extends ElementorBase {
 						'social_title' => __( 'Twitter', 'homlisti-core' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-x-twitter',
-							'library' => 'solid',
+							'library' => 'fa-brands',
 						],
 						'social_link'  => '#',
 					],
@@ -195,7 +184,7 @@ class Team extends ElementorBase {
 						'social_title' => __( 'linkedin', 'homlisti-core' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-linkedin-in',
-							'library' => 'solid',
+							'library' => 'fa-brands',
 						],
 						'social_link'  => '#',
 					],
@@ -350,61 +339,6 @@ class Team extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-team-wrapper .item-content .item-contact .item-icon' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-
-
-		// Thumb Meta Style
-		//=====================================================================
-		$this->start_controls_section(
-			'thumb_meta_style',
-			[
-				'label' => __( 'Thumb Meta Style', 'homlisti-core' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-			]
-		);
-
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name'     => 'thumb_meta_typography',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .item-category',
-			]
-		);
-
-		$this->add_control(
-			'thumb_meta_color',
-			[
-				'label'     => __( 'Thumb Meta Color', 'homlisti-core' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .item-category' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'thumb_meta_bg',
-			[
-				'label'     => __( 'Thumb Meta Background', 'homlisti-core' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .item-category' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'thumb_meta_dot_color',
-			[
-				'label'     => __( 'Thumb Meta Dot color', 'homlisti-core' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .category-box .item-category:after' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

@@ -122,8 +122,14 @@
             cursor: pointer;
             color: $button_color;
             background: $primary_color;
+            opacity: .8;
             border-radius: 50%;
             z-index: 1;
+
+            &:hover {
+                opacity: 1;
+                transform: scale(1.1);
+            }
         }
     }
 }

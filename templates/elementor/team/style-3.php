@@ -28,12 +28,6 @@ use Elementor\Group_Control_Image_Size;
 						<?php echo ! empty( $data['agency_url'] ) ? '</a>' : null ?>
                     </h4>
 				<?php endif; ?>
-
-	            <?php if ( $data['listing_number'] ) : ?>
-                    <div class="listing-count">
-                        <?php echo esc_html( $data['listing_number'] ) ?>
-                    </div>
-	            <?php endif; ?>
             </div>
 
 			<?php if ( $data['team_phone'] ) : ?>
