@@ -35,7 +35,7 @@ class Testimonial extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Testimonial', 'homlisti-core' );
+		$this->rawadd_name = esc_html__( 'Testimonial', 'raw-addons' );
 		$this->rawadd_base = 'rawadd-testimonial';
 		parent::__construct( $data, $args );
 	}
@@ -62,7 +62,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'homlisti-core' ),
+				'label' => esc_html__( 'General', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -96,14 +96,14 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'presets',
 			[
-				'label'   => __( 'Preset', 'homlisti-core' ),
+				'label'   => __( 'Preset', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'preset-1',
 				'options' => [
-					'preset-1' => __( 'Preset # 01', 'homlisti-core' ),
-					'preset-2' => __( 'Preset # 02', 'homlisti-core' ),
-					'preset-3' => __( 'Preset # 03', 'homlisti-core' ),
-					'preset-4' => __( 'Preset # 04', 'homlisti-core' ),
+					'preset-1' => __( 'Preset # 01', 'raw-addons' ),
+					'preset-2' => __( 'Preset # 02', 'raw-addons' ),
+					'preset-3' => __( 'Preset # 03', 'raw-addons' ),
+					'preset-4' => __( 'Preset # 04', 'raw-addons' ),
 				],
 			]
 		);
@@ -129,7 +129,7 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'image',
 			[
-				'label'   => __( 'Choose Image', 'homlisti-core' ),
+				'label'   => __( 'Choose Image', 'raw-addons' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [
 					'url' => Utils::get_placeholder_image_src(),
@@ -140,9 +140,9 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'name',
 			[
-				'label'       => __( 'Name', 'homlisti-core' ),
+				'label'       => __( 'Name', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Name', 'homlisti-core' ),
+				'default'     => __( 'Enter Name', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
@@ -150,9 +150,9 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'designation',
 			[
-				'label'       => __( 'Designation', 'homlisti-core' ),
+				'label'       => __( 'Designation', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Designation', 'homlisti-core' ),
+				'default'     => __( 'Enter Designation', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
@@ -160,35 +160,35 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'content',
 			[
-				'label'   => __( 'Content', 'homlisti-core' ),
+				'label'   => __( 'Content', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXTAREA,
-				'default' => __( 'Enter Designation', 'homlisti-core' ),
+				'default' => __( 'Enter Designation', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'items',
 			[
-				'label'       => __( 'Testimonial List', 'homlisti-core' ),
+				'label'       => __( 'Testimonial List', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'name'        => __( 'Maria Zokatti', 'homlisti-core' ),
-						'designation' => __( 'CEO, PSDBOSS', 'homlisti-core' ),
+						'name'        => __( 'Maria Zokatti', 'raw-addons' ),
+						'designation' => __( 'CEO, PSDBOSS', 'raw-addons' ),
 						'content'     => __( 'Engage with our professional real estate agents sell Following buy or rent your home.Get emails directly to your area reach inbox and manage the lead with.',
-							'homlisti-core' ),
+							'raw-addons' ),
 					],
 					[
-						'name'        => __( 'John Doe', 'homlisti-core' ),
-						'designation' => __( 'WordPress Developer', 'homlisti-core' ),
+						'name'        => __( 'John Doe', 'raw-addons' ),
+						'designation' => __( 'WordPress Developer', 'raw-addons' ),
 						'content'     => __( 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a',
-							'homlisti-core' ),
+							'raw-addons' ),
 					],
 					[
-						'name'        => __( 'Kent Odeldan', 'homlisti-core' ),
-						'designation' => __( 'Web Designer', 'homlisti-core' ),
-						'content'     => __( 'Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a', 'homlisti-core' ),
+						'name'        => __( 'Kent Odeldan', 'raw-addons' ),
+						'designation' => __( 'Web Designer', 'raw-addons' ),
+						'content'     => __( 'Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a', 'raw-addons' ),
 					],
 
 				],
@@ -234,10 +234,10 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'thumbnail_visibility',
 			[
-				'label'        => __( 'Thumbnail Visibility', 'homlisti-core' ),
+				'label'        => __( 'Thumbnail Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'homlisti-core' ),
-				'label_off'    => __( 'Hide', 'homlisti-core' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -246,10 +246,10 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating',
 			[
-				'label'        => __( 'Rating', 'homlisti-core' ),
+				'label'        => __( 'Rating', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'homlisti-core' ),
-				'label_off'    => __( 'Hide', 'homlisti-core' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -262,7 +262,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'image_style',
 			[
-				'label' => esc_html__( 'Image Style', 'homlisti-core' ),
+				'label' => esc_html__( 'Image Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -279,7 +279,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'image_width',
 			[
-				'label'      => __( 'Custom Width', 'homlisti-core' ),
+				'label'      => __( 'Custom Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -298,7 +298,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'image_height',
 			[
-				'label'      => __( 'Custom Height', 'homlisti-core' ),
+				'label'      => __( 'Custom Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -357,7 +357,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'content_style',
 			[
-				'label' => esc_html__( 'Content Style', 'homlisti-core' ),
+				'label' => esc_html__( 'Content Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -366,7 +366,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'name_style_heading',
 			[
-				'label'     => __( 'Name Style', 'homlisti-core' ),
+				'label'     => __( 'Name Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -376,7 +376,7 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Name Typography', 'homlisti-core' ),
+				'label'    => esc_html__( 'Name Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .item-title',
 			]
 		);
@@ -385,7 +385,7 @@ class Testimonial extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Name Color', 'homlisti-core' ),
+				'label'     => esc_html__( 'Name Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .item-title' => 'color: {{VALUE}}',
 				],
@@ -395,7 +395,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'designation_style_heading',
 			[
-				'label'     => __( 'Designation Style', 'homlisti-core' ),
+				'label'     => __( 'Designation Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -405,7 +405,7 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'designation_typo',
-				'label'    => esc_html__( 'Designation Typo', 'homlisti-core' ),
+				'label'    => esc_html__( 'Designation Typo', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation',
 			]
 		);
@@ -413,10 +413,10 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'des_dots',
 			[
-				'label'        => __( 'Enable Dots?', 'homlisti-core' ),
+				'label'        => __( 'Enable Dots?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'homlisti-core' ),
-				'label_off'    => __( 'Hide', 'homlisti-core' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => false,
 				'prefix_class' => 'is-dots-',
@@ -427,7 +427,7 @@ class Testimonial extends ElementorBase {
 			'designation_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Designation Color', 'homlisti-core' ),
+				'label'     => esc_html__( 'Designation Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation' => 'color: {{VALUE}}',
 				],
@@ -439,7 +439,7 @@ class Testimonial extends ElementorBase {
 			'des_dots_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Color', 'homlisti-core' ),
+				'label'     => esc_html__( 'Dots Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .designation span::before' => 'background-color: {{VALUE}}',
 				],
@@ -452,7 +452,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'desc_style_heading',
 			[
-				'label'     => __( 'Description Style', 'homlisti-core' ),
+				'label'     => __( 'Description Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -462,7 +462,7 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typo',
-				'label'    => esc_html__( 'Description Typography', 'homlisti-core' ),
+				'label'    => esc_html__( 'Description Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-testimonial .testimonial-content .description',
 			]
 		);
@@ -471,7 +471,7 @@ class Testimonial extends ElementorBase {
 			'content_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Description Color', 'homlisti-core' ),
+				'label'     => esc_html__( 'Description Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .description' => 'color: {{VALUE}}',
 				],
@@ -481,7 +481,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating_style_heading',
 			[
-				'label'     => __( 'Rating Style', 'homlisti-core' ),
+				'label'     => __( 'Rating Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -494,7 +494,7 @@ class Testimonial extends ElementorBase {
 			'rating_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Rating Color', 'homlisti-core' ),
+				'label'     => esc_html__( 'Rating Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-testimonial .testimonial-content .star-rating' => 'color: {{VALUE}}',
 				],
@@ -507,7 +507,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating_size',
 			[
-				'label'     => __( 'Rating Size', 'homlisti-core' ),
+				'label'     => __( 'Rating Size', 'raw-addons' ),
 				'type'      => Controls_Manager::NUMBER,
 				'min'       => 10,
 				'max'       => 50,
@@ -534,7 +534,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'common_style',
 			[
-				'label' => __( 'Common', 'homlisti-core' ),
+				'label' => __( 'Common', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -650,7 +650,7 @@ class Testimonial extends ElementorBase {
 			"item_color$context",
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Text Color$label", 'homlisti-core' ),
+				'label'     => __( "Text Color$label", 'raw-addons' ),
 				'separator' => '',
 				'selectors' => [
 					"{{WRAPPER}} .testimonial-inner-wrap$label .testimonial-content > *" => 'color: {{VALUE}};',
@@ -662,7 +662,7 @@ class Testimonial extends ElementorBase {
 			"item_bg_color$context",
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Background Color$label", 'homlisti-core' ),
+				'label'     => __( "Background Color$label", 'raw-addons' ),
 				'separator' => '',
 				'selectors' => [
 					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap$label" => 'background-color: {{VALUE}};',

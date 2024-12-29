@@ -1341,7 +1341,7 @@ class Fns {
 		}
 		?>
         <ul class="team-social">
-            <li class="social-item">
+            <li class="social-item-wrap">
                 <a href="#" class="social-hover-icon social-link">
                     <i class="raw-icon-share"></i>
                 </a>
@@ -1349,11 +1349,13 @@ class Fns {
 					<?php foreach ( $social_links as $icon ) : ?>
 
                         <li class="social-item">
-                            <a
-                                    href="<?php echo esc_html( $icon['social_link'] ) ?>"
-                                    class="social-link" target="_blank"
-                                    title="<?php echo esc_html( $icon['social_title'] ) ?>">
-								<?php Icons_Manager::render_icon( $icon['social_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                            <a href="<?php echo esc_html( $icon['social_link'] ) ?>"
+                               class="social-link" target="_blank"
+                               title="<?php echo esc_html( $icon['social_title'] ) ?>">
+
+                                <span class="elementor-icon">
+								    <?php Icons_Manager::render_icon( $icon['social_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                </span>
                             </a>
                         </li>
 
