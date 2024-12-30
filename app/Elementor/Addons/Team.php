@@ -576,6 +576,21 @@ class Team extends ElementorBase {
 		);
 
 		$this->add_control(
+			'social_icon_style',
+			[
+				'label'        => esc_html__( 'Social Icon Style', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'circle',
+				'options'      => [
+					'default' => __( 'Default', 'raw-addons' ),
+					'circle'  => __( 'Circle', 'raw-addons' ),
+				],
+				'prefix_class' => 'social-style-',
+				'render_type'  => 'template'
+			]
+		);
+
+		$this->add_control(
 			'social_icon_pos',
 			[
 				'label'        => esc_html__( 'Social Icon Position', 'raw-addons' ),
@@ -590,64 +605,54 @@ class Team extends ElementorBase {
 				'render_type'  => 'template'
 			]
 		);
-
-		$this->add_control(
-			'social_icon_style',
+		$this->add_responsive_control(
+			'icon_x_pos',
 			[
-				'label'        => esc_html__( 'Social Icon Style', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT,
-				'default'      => 'circle',
-				'options'      => [
-					'default'   => __( 'Default', 'raw-addons' ),
-					'circle' => __( 'Circle', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Horizontal Offset', 'raw-addons' ),
+				'size_units' => [ '%', 'px' ],
+				'range'      => [
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 0,
+						'max' => 1000,
+					],
 				],
-				'prefix_class' => 'social-style-',
-				'render_type'  => 'template'
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'left: {{SIZE}}{{UNIT}}!important;',
+				],
+				'condition'  => [
+					'social_icon_pos' => [ 'top-right', 'top-left' ]
+				]
 			]
 		);
 
 		$this->add_responsive_control(
-		    'icon_x_pos',
-		    [
-		        'type'    => Controls_Manager::SLIDER,
-		        'label'   => esc_html__( 'Horizontal Offset', 'raw-addons' ),
-		        'size_units' => [ '%', 'px' ],
-		        'range' => [
-		            '%' => [
-		                'min' => 0,
-		                'max' => 100,
-		            ],
-		            'px' => [
-		                'min' => 0,
-		                'max' => 1000,
-		            ],
-		        ],
-		        'selectors' => [
-		            '{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'left: {{SIZE}}{{UNIT}}!important;',
-		        ],
-		    ]
-		);
-
-		$this->add_responsive_control(
-		    'icon_y_pos',
-		    [
-		        'type'    => Controls_Manager::SLIDER,
-		        'label'   => esc_html__( 'Vertical Offset', 'raw-addons' ),
-		        'size_units' => [ '%', 'px' ],
-		        'range' => [
-		            '%' => [
-		                'min' => 0,
-		                'max' => 100,
-		            ],
-		            'px' => [
-		                'min' => 0,
-		                'max' => 1000,
-		            ],
-		        ],
-		        'selectors' => [
-		            '{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'top: {{SIZE}}{{UNIT}}!important;',
-		        ],
-		    ]
+			'icon_y_pos',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Vertical Offset', 'raw-addons' ),
+				'size_units' => [ '%', 'px' ],
+				'range'      => [
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 0,
+						'max' => 1000,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'top: {{SIZE}}{{UNIT}}!important;',
+				],
+				'condition'  => [
+					'social_icon_pos' => [ 'top-right', 'top-left' ]
+				]
+			]
 		);
 
 
@@ -692,7 +697,8 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .social-item .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-name:after'          => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -703,7 +709,7 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link' => 'background-color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -723,7 +729,7 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Color Hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .social-link:hover .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -734,7 +740,7 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Background Hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown  .social-link:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social  .social-link:hover' => 'background-color: {{VALUE}} !important',
 				],
 			]
 		);

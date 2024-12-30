@@ -20,9 +20,9 @@
         img {
             width: 100%;
             transition: 0.4s;
-            min-width: 237px;
-            height: auto;
             display: block;
+            height: 100%;
+            object-fit: cover;
         }
 
         &:hover img {
@@ -133,27 +133,21 @@
 
         .team-social-dropdown {
             gap: 15px;
+        }
 
-            .social-link {
+        .social-link {
+            color: $title_color;
+            font-size: 14px;
 
-
-                color: $title_color;
-                font-size: 14px;
-
-                .elementor-icon {
-                    font-size: 12px;
-                }
-
-                &:hover {
-                    color: $primary_color;
-                }
-
-                .elementor-icon {
-                    color: currentColor;
-                }
+            &:hover {
+                color: $primary_color;
             }
         }
 
+        .elementor-icon {
+            font-size: 12px;
+            color: currentColor;
+        }
     }
 
 
@@ -173,6 +167,7 @@
 
             &:hover {
                 background-color: $primary_color;
+                color: $white_color
             }
         }
     }
@@ -315,21 +310,25 @@
         padding: 15px;
         box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.1);
     }
-   .team-name {
-       font-size: 15px;
-       &:after {
-           content: " / ";
-           margin: 0 10px;
-           color: $primary_color;
-       }
-   }
+
+    .team-name {
+        font-size: 15px;
+
+        &:after {
+            content: " / ";
+            margin: 0 10px;
+            color: $primary_color;
+        }
+    }
 
     .team-contact {
         margin-bottom: 10px;
     }
+
     .team-social {
         margin: 0;
     }
+
     .team-title-section {
         display: flex;
         flex-wrap: nowrap;
@@ -341,6 +340,7 @@
 
         > * {
             line-height: 1;
+            margin: 0;
         }
 
         .team-desig {
