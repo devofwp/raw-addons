@@ -20,7 +20,7 @@ class AdminController {
 	use SingletonTraits;
 
 	public function __construct() {
-		add_action( 'admin_menu', [ __CLASS__, 'job_application_menu' ] );
+		add_action( 'admin_menu', [ __CLASS__, 'settings_menu' ] );
 		add_action( 'in_admin_header',
 			function () {
 				$screen = get_current_screen();
@@ -31,7 +31,7 @@ class AdminController {
 			}, 1000 );
 	}
 
-	public static function job_application_menu() {
+	public static function settings_menu() {
 		add_menu_page(
 			'Raw Addons',
 			'Raw Addons',

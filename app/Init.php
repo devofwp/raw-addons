@@ -79,7 +79,7 @@ final class Init {
 	 * @return string
 	 */
 	public function has_pro() {
-		return class_exists( 'RawAddonsPro\\Init' );
+		return class_exists( 'RawAddonsPro\\app' );
 	}
 
 }
