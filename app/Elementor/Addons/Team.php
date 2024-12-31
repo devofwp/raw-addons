@@ -584,6 +584,7 @@ class Team extends ElementorBase {
 				'options'      => [
 					'default' => __( 'Default', 'raw-addons' ),
 					'circle'  => __( 'Circle', 'raw-addons' ),
+					'square'  => __( 'Square', 'raw-addons' ),
 				],
 				'prefix_class' => 'social-style-',
 				'render_type'  => 'template'
@@ -697,8 +698,8 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link' => 'color: {{VALUE}} !important',
-					'{{WRAPPER}} .rawadd-team-wrapper .team-name:after'          => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-name:after'                   => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -709,8 +710,11 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link' => 'background-color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link' => 'background-color: {{VALUE}} !important',
 				],
+				'condition'    => [
+				    'social_icon_style!' => 'default'
+				]
 			]
 		);
 
@@ -729,7 +733,7 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Color Hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social .social-link:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -740,8 +744,11 @@ class Team extends ElementorBase {
 				'label'     => __( 'Social Icon Background Hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social  .social-link:hover' => 'background-color: {{VALUE}} !important',
+					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown  .social-link:hover' => 'background-color: {{VALUE}} !important',
 				],
+				'condition'    => [
+					'social_icon_style!' => 'default'
+				]
 			]
 		);
 

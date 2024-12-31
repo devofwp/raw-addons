@@ -21,25 +21,25 @@ class SettingsController {
 
 	public function __construct() {
 		add_action( 'wp_ajax_raw_settings_update_action', [ $this, 'update_options' ] );
+		add_action( 'wp_ajax_raw_settings_fetch_action', [ $this, 'fetch_options' ] );
 	}
 
 
-	public function update_options(): void {
+	public static function fetch_options() {
+		$options_val = get_option( 'raw_addons_options' );
+		wp_send_json_success( (object) $options_val );
+	}
 
+	public function update_options(): void {
 		if ( ! wp_verify_nonce( $_REQUEST['nonce'], rawAddons()->nonceText ) || ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( esc_html__( "Session error !!", "classified-listing" ) );
 		}
 
 		$rawOptions = ! empty( $_POST['options'] ) ? $_POST['options'] : '';
 		$rawOptions = is_array( $rawOptions ) ? $rawOptions : [];
-		$options    = [];
-		if ( ! empty( $rawOptions['active'] ) ) {
-			$options['active'] = 1;
-		}
 
-		//update_option( 'raw_addons_options', $options );
-
-		wp_send_json_success( (object) $options );
+		update_option( 'raw_addons_options', $rawOptions );
+		wp_send_json_success( $rawOptions );
 	}
 
 }

@@ -3,43 +3,50 @@ import React, {useEffect, useState} from "react";
 import {Tabs} from 'antd';
 import {toast} from "sonner";
 
-const GeneralSettings = () => {
-    return (
-        <div>
-            This is General Settings
-        </div>
-    )
-}
+import GeneralSettings from './tab/GeneralSettings'
 
 
-const initialItems = [
-    {
-        label: 'General Settings',
-        children: <GeneralSettings/>,
-        key: '1',
-    },
-    {
-        label: 'Tab 2',
-        children: 'Content of Tab 2',
-        key: '2',
-    },
-    {
-        label: 'Tab 3',
-        children: 'Content of Tab 3',
-        key: '3',
-        closable: false,
-    },
-];
 const Settings = () => {
-    const [activeKey, setActiveKey] = useState(initialItems[0].key);
-    const [loading, setLoading] = useState(false);
-    const [options, setOptions] = useState(null);
-
     const opt = {
-        'one': "One",
-        'two': "Two",
-        three: "Three"
+        'primary_color': "#FF0000",
+        'secondary_color': "#000000",
     }
+
+    const [activeKey, setActiveKey] = useState(1);
+    const [loading, setLoading] = useState(false);
+    const [options, setOptions] = useState(opt);
+
+
+
+    useEffect(()=> {
+        jQuery.ajax({
+            method: "post",
+            url: rawParams.ajaxurl,
+            data: {
+                nonce: rawParams.nonce,
+                action: "raw_settings_fetch_action",
+            },
+            beforeSend: function () {
+                setLoading(true);
+            },
+            success: function (res) {
+                if (res.success && res.data) {
+                    setOptions(res.data);
+                } else {
+                    toast.error(res.data);
+                }
+            },
+            error: function (res) {
+                console.log(res.responseText);
+                toast.error(res.responseText);
+            },
+            complete: () => {
+                setLoading(false);
+            }
+        });
+
+        console.log(options)
+    }, []);
     const updateOptions = () => {
 
         jQuery.ajax({
@@ -47,7 +54,7 @@ const Settings = () => {
             url: rawParams.ajaxurl,
             data: {
                 nonce: rawParams.nonce,
-                options: opt,
+                options: options,
                 action: "raw_settings_update_action",
             },
             beforeSend: function () {
@@ -80,7 +87,24 @@ const Settings = () => {
                 tabPosition="left"
                 onChange={onChange}
                 activeKey={activeKey}
-                items={initialItems}
+                items={[
+                    {
+                        label: 'General Settings',
+                        children: <GeneralSettings options={options} setOptions={setOptions}/>,
+                        key: '1',
+                    },
+                    {
+                        label: 'Tab 2',
+                        children: 'Content of Tab 2',
+                        key: '2',
+                    },
+                    {
+                        label: 'Tab 3',
+                        children: 'Content of Tab 3',
+                        key: '3',
+                        closable: false,
+                    },
+                ]}
             />
 
             <Button
