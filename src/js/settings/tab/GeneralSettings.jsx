@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import {ColorPicker} from "antd";
+import {TabPanel} from "@wordpress/components";
 
 const GeneralSettings = ({options, setOptions}) => {
 

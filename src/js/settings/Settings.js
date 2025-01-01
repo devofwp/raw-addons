@@ -2,7 +2,7 @@ import {Button, Checkbox, Space, Spin, Switch} from "antd";
 import React, {useEffect, useState} from "react";
 import {Tabs} from 'antd';
 import {toast} from "sonner";
-
+import {TabPanel} from "@wordpress/components";
 import GeneralSettings from './tab/GeneralSettings'
 
 
@@ -83,34 +83,42 @@ const Settings = () => {
 
     return (
         <>
-            <Tabs
-                tabPosition="left"
-                onChange={onChange}
-                activeKey={activeKey}
-                items={[
-                    {
-                        label: 'General Settings',
-                        children: <GeneralSettings options={options} setOptions={setOptions}/>,
-                        key: '1',
-                    },
-                    {
-                        label: 'Tab 2',
-                        children: 'Content of Tab 2',
-                        key: '2',
-                    },
-                    {
-                        label: 'Tab 3',
-                        children: 'Content of Tab 3',
-                        key: '3',
-                        closable: false,
-                    },
-                ]}
-            />
 
-            <Button
-                onClick={updateOptions}
-                type="primary"
-            >Primary Button</Button>
+            <TabPanel className="rttpg-tab-panel" activeClass="active-tab" tabs={[
+                {name: "content", title: "Content", className: "rttpg-tab-btn content"},
+                {name: "settings", title: "Settings", className: "rttpg-tab-btn settings"},
+                {name: "styles", title: "Styles", className: "rttpg-tab-btn styles"}
+            ]}
+            >
+                {(tab) => (
+                    <div className="rttpg-tab-content">
+
+                        {/* Content Tab*/}
+                        {tab.name === "content" && (
+                            <>
+                                <div>Content Tab</div>
+                            </>
+                        )}
+
+                        {/* Settings Tab*/}
+                        {tab.name === "settings" && (
+                            <>
+                                <GeneralSettings options={options} setOptions={setOptions}/>
+                            </>
+                        )}
+
+                        {/* Style Tab*/}
+                        {tab.name === "styles" && (
+                            <>
+                                <GeneralSettings options={options} setOptions={setOptions}/>
+                            </>
+                        )}
+                    </div>
+                )}
+            </TabPanel>
+
+
+
         </>
     );
 };
