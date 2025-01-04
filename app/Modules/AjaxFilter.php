@@ -46,11 +46,12 @@ class AjaxFilter {
 
 			<?php
 			if ( $data['section_title_visibility'] ) {
-				Fns::allow_html_tag( $data['section_title_tag'], 'start', 'main-title' );
-				Fns::el_link( $data['section_title_link'], 'start', '', true );
-				echo esc_html( $data['section_title'] );
-				Fns::el_link( $data['section_title_link'], 'end', '', true );
-				Fns::allow_html_tag( $data['section_title_tag'], 'end' );
+
+				Fns::allow_html_tag( $data['section_title'], $data['section_title_tag'],  'main-title', $data['section_title_link'] );
+//				Fns::el_link( $data['section_title_link'], 'start', '', true );
+//				echo esc_html( $data['section_title'] );
+//				Fns::el_link( $data['section_title_link'], 'end', '', true );
+//				Fns::allow_html_tag( $data['section_title_tag'], 'end' );
 			}
 
 			$taxFilter = $data['filter_source'] ?? 'category';
@@ -169,7 +170,7 @@ class AjaxFilter {
 			if ( $label ) {
 				echo esc_html( $label );
 			} else {
-				echo "<i class='raw-icon-angle-right'></i>";
+				echo "<i class='raw-icon-angle-left'></i>";
 			}
 			?>
         </button>

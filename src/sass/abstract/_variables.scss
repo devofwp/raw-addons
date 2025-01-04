@@ -2,8 +2,8 @@
 $columns: 12;
 $gutter: 30px;
 $spacing: 20;
-$container_width: var(--container-width);
-$dropdown_width: 230px;
+$container_width: var(--rawadd-container-width, 1280px);
+
 
 //Spacing
 $paddings: ('pt': 'padding-top', 'pr': 'padding-right', 'pb': 'padding-bottom', 'pl': 'padding-left');
@@ -24,76 +24,20 @@ $breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
 //Colours
 
 $primary_color: var(--rawadd-primary-color);
+$secondary_color: var(--rawadd-secondary-color);
 $primary_dark: var(--rawadd-primary-dark);
 $primary_light: var(--rawadd-primary-light);
-$secondary_color: var(--rawadd-secondary-color);
-$body_bg_color: var(--rawadd-body-bg-color);
-$body_color: var(--rawadd-body-color);
-$border_color: var(--rawadd-border-color);
-$title_color: var(--rawadd-title-color);
-$rating_color: var(--rawadd-rating-color, #ffab00);
-$button_color: var(--rawadd-button-color);
-$button_text_color: var(--rawadd-button-text-color);
-$meta_color: var(--rawadd-meta-color);
-$meta_light: var(--rawadd-meta-light);
-$footer_dark_color: #abb5c5;
-$gray10: var(--rawadd-gray10);
-$gray20: var(--rawadd-gray20);
 
-$body_rgb: var(--rawadd-body-rgb);
-$title_rgb: var(--rawadd-title-rgb);
-$primary_rgb: var(--rawadd-primary-rgb);
-$secondary_rgb: var(--rawadd-secondary-rgb);
-$category_color: var(--rawadd-cat-color, $primary_color);
+$border_color: var(--rawadd-border-color, #e7e7e7);
+$title_color: var(--rawadd-title-color, #111111);
+$rating_color: var(--rawadd-rating-color, #ffab00);
+$meta_color: var(--rawadd-meta-color, #47494c);
+$meta_light: var(--rawadd-meta-light, #d3d9e1);
+$gray10: var(--rawadd-gray10, #f8f8f8);
 
 $white_color: #FFFFFF;
 $black_color: #000000;
+
 $meta_overlay_color: #CBCBCB;
 $footer_bg_color: #00081B;
 $footer_border_color: #323748;
-
-$base_fs: var(--rawadd-body-fs, 15px);
-
-// custom colours
-
-$colors: (
-	'primary': $primary_color,
-	'secondary': $secondary_color,
-	'body': $body_color,
-	'title': $title_color,
-	'meta': $meta_color,
-	'grey1': $gray10,
-	'grey2': $gray20,
-	'white': $white_color,
-	'black': $black_color,
-);
-
-
-//Animations
-$time: 320ms;
-$time_slow: 700ms;
-
-$swing: cubic-bezier(0.55, 0, 0.1, 1);
-$swift: cubic-bezier(0.4, 0, 0.2, 1);
-$ease: ease;
-
-//nav drawer width
-$nav_drawer_width: 350px;
-
-
-//Custom Layout
-$sidebar_width: 320px;
-$custom_gutter: 50px;
-
-//Header
-$dropdown_width: 230px;
-$transparent_menu_color: var(--rawadd-tr-menu);
-$transparent_menu_hover: var(--rawadd-tr-menu-hover);
-/*
-//Typography
-$base_fs: var(--rawadd-body-fs, 15px);
-*/
-
-$base_font: var(--rawadd-body-font, 'Urbanist'), sans-serif;
-$heading_font: var(--rawadd-heading-font, 'Urbanist'), sans-serif;
-$menu_font: var(--rawadd-menu-font, 'Urbanist'), sans-serif;

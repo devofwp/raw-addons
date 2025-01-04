@@ -15,7 +15,6 @@
 
     .pack-name {
         display: inline-block;
-        font-size: $base_fs;
         color: $meta_color;
         font-weight: 600;
         text-transform: capitalize;
@@ -130,7 +129,7 @@
     }
 
     &::before {
-        background-color: $body_bg_color;
+        background-color: #565656;
     }
 
     &::after {
@@ -212,9 +211,10 @@
                     border-radius: 100%;
                     margin-right: 10px;
                     font-size: 10px;
-                    color: $primary_color;
-                    background-color: rgba($primary_rgb, 0.1);
+                    color: $white_color;
+                    background-color: $primary_color;
                     transition: 0.4s ease-in-out;
+                    opacity: .8;
                 }
             }
         }

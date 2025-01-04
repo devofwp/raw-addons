@@ -9,14 +9,14 @@
 	}
 }
 
-@mixin make-col-offset($size, $columns: $grid-columns) {
+@mixin make-col-offset($size, $columns) {
 	margin-left: math.percentage(calc($size / $columns));
 }
 
-@mixin make-col-push($size, $columns: $grid-columns) {
+@mixin make-col-push($size, $columns) {
 	left: if($size > 0, math.percentage(calc($size / $columns)), auto);
 }
 
-@mixin make-col-pull($size, $columns: $grid-columns) {
+@mixin make-col-pull($size, $columns) {
 	right: if($size > 0, math.percentage(calc($size / $columns)), auto);
 }

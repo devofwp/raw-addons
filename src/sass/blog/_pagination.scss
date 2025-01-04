@@ -13,7 +13,7 @@
 		&.active {
 			a {
 				background-color: $primary_color;
-				color: $button_color;
+				color: $white_color;
 			}
 		}
 	}
@@ -30,7 +30,7 @@
 		border-radius: 50%;
 		&:hover {
 			background-color: $primary_color;
-			color: $button_color;
+			color: $white_color;
 		}
 	}
 }

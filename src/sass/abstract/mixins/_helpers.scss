@@ -37,3 +37,15 @@
 	-webkit-line-clamp: $lines;
 	-webkit-box-orient: vertical;
 }
+
+@mixin transition_default($allowItem : all) {
+	-webkit-transition: $allowItem 320ms ease;
+	-moz-transition: $allowItem 320ms ease;
+	-ms-transition: $allowItem 320ms ease;
+	-o-transition: $allowItem 320ms ease;
+	transition: $allowItem 320ms ease;
+}
+@mixin font_size($size, $line: 28px) {
+	font-size: $size;
+	line-height: $line;
+}

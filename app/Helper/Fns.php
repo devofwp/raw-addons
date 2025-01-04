@@ -203,16 +203,20 @@ class Fns {
 	 *
 	 * @param $link
 	 *
-	 * @return void
+	 * @return string
 	 */
 
-	public static function link_attr( $link ) {
+	public static function link_attr( $link, $echo = true ) {
 		if ( empty( $link['url'] ) ) {
-			return;
+			return '';
 		}
+
 		$attr = "href={$link['url']}";
 		$attr .= ! empty( $link['is_external'] ) ? " target=_blank" : '';
 		$attr .= ! empty( $link['nofollow'] ) ? " rel=nofollow" : '';
+		if ( ! $echo ) {
+			return esc_attr( $attr );
+		}
 		echo esc_attr( $attr );
 	}
 
@@ -225,7 +229,7 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function allow_html_tag( $content, $tag = 'h2', $class = '' ) {
+	public static function allow_html_tag( $content, $tag = 'h2', $class = '', $link = null ) {
 		if ( ! $content ) {
 			return;
 		}
@@ -243,13 +247,26 @@ class Fns {
 
 		$title_tag = in_array( strtolower( $tag ), $allowed_tags, true ) ? $tag : 'div';
 
-		printf(
-			'<%s class="%s">%s</%s>',
-			esc_attr( $title_tag ),
-			esc_attr( $class ),
-			self::html( $content, 'plain', false ),
-			esc_attr( $title_tag )
-		);
+		if ( null !== $link ) {
+			printf(
+				'<%1$s class="%2$s"><a %3$s>%4$s</a></%5$s>',
+				esc_attr( $title_tag ),
+				esc_attr( $class ),
+				self::link_attr( $link, false ),
+				self::html( $content, 'plain', false ),
+				esc_attr( $title_tag )
+			);
+
+		} else {
+			printf(
+				'<%s class="%s">%s</%s>',
+				esc_attr( $title_tag ),
+				esc_attr( $class ),
+				self::html( $content, 'plain', false ),
+				esc_attr( $title_tag )
+			);
+		}
+
 	}
 
 	/**
