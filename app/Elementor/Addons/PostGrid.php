@@ -33,7 +33,7 @@ class PostGrid extends ElementorBase {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Post Grid', 'raw-addons' );
-		$this->prefix    = 'grid';
+		$this->prefix      = 'grid';
 		$this->rawadd_base = 'rawadd-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
