@@ -112,7 +112,7 @@ class ElementorController {
 
 //		Projects::class,
 //				ProjectIsotope::class,
-		$widgets = [
+		$widgets = apply_filters( 'raw_addons_elemetor_widgets', [
 			SectionTitle::class,
 			Button::class,
 			Shape::class,
@@ -137,7 +137,7 @@ class ElementorController {
 			ListsItem::class,
 			NewsTicker::class,
 			Team::class,
-		];
+		] );
 		foreach ( $widgets as $class ) {
 			Plugin::instance()->widgets_manager->register( new $class );
 		}
