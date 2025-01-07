@@ -1123,7 +1123,7 @@ class Fns {
 
 	public static function read_more( $readmore_text, $show_btn_icon, $btn_icon ) {
 		?>
-        <a class="btn rawadd-read-more" href="<?php the_permalink(); ?>">
+        <a class="btn post-read-more" href="<?php the_permalink(); ?>">
 			<?php
 			echo esc_html( $readmore_text );
 

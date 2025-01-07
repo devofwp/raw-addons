@@ -1,0 +1,54 @@
+@use '../abstract' as *;
+button {
+    @include transition_default();
+    cursor: pointer;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    line-height: 1;
+    @include transition_default();
+
+    &:active {
+        box-shadow: none;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &.btn-xl {
+        $xl_size: calc(1rem + 8px);
+        padding: calc(1rem + 8px) calc(1rem + 16px);
+        @include font_size($xl_size, $xl_size);
+    }
+
+    &.btn-lg {
+        $lg_size: calc(1rem + 2px);
+        padding: calc(1rem + 2px) calc(1rem + 8px);
+        @include font_size($lg_size, $lg_size);
+    }
+
+    &.btn-sm {
+        $lg_size: calc(1rem - 3px);
+        padding: calc(1rem - 4px) calc(1rem + 4px);
+        @include font_size($lg_size, $lg_size);
+    }
+
+    &.btn-xs {
+        $lg_size: calc(1rem - 6px);
+        padding: calc(1rem - 5px) calc(1rem + 2px);
+        @include font_size($lg_size, $lg_size);
+    }
+
+}
