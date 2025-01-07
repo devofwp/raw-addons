@@ -30,7 +30,7 @@
     }
 
     &.blog-grid .post-thumbnail-wrap + .entry-wrapper {
-        padding: 30px 0 0;
+        padding: 20px 0 0;
     }
 
     //Post Title
@@ -63,11 +63,11 @@
 
 //Read more button style
 .post-read-more {
-    border-radius: 3px;
+    border-radius: 6px;
     display: inline-flex;
     justify-content: center;
     gap: 10px;
-    padding: 11px 15px;
+    padding: 10px 15px;
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
