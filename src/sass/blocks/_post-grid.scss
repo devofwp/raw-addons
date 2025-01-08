@@ -3,3 +3,7 @@
 @forward "./parts/_blog-list";
 @forward "./parts/_blog-flex";
 @forward "./parts/_blog-hover";
+
+.separate-cat-yes .blog-post-meta .category {
+    display: none !important;
+}

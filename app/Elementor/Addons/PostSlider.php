@@ -70,11 +70,11 @@ class PostSlider extends ElementorBase {
 		$data = $this->get_settings();
 
 		$layout        = $data['layout'];
-		$common_class  = 'raw-addons-post-card rawadd-post-card';
+		$common_class  = 'raw-addons-post-card blog-post-card';
 		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
-			"rawadd-post-card $different_cat",
+			"blog-post-card $different_cat",
 			$common_class,
 			Fns::layout_prefix( $layout ),
 		] );

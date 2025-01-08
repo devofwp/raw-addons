@@ -92,25 +92,6 @@
     padding-left: 12px;
 }
 
-.elementor-control.dowp-pro-field > .elementor-control-content::after {
-    content: "PRO";
-    font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
-    position: absolute;
-    top: 6px;
-    left: -35px;
-    color: #fff;
-    z-index: 100;
-    width: 100px;
-    height: 20px;
-    line-height: 20px;
-    text-align: center;
-    background: #93003c;
-    font-weight: 500;
-    -webkit-transform: rotate(-45deg);
-    transform: rotate(-45deg);
-    font-size: 10px;
-}
-
 .elementor-control .elementor-repeater-fields .dowp-pro-field > .elementor-control-content::after {
     top: 5px;
     left: -45px;
@@ -120,19 +101,18 @@
     content: "PRO";
     font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
     position: absolute;
-    top: 2px;
-    left: -40px;
     color: #fff;
     z-index: 100;
-    width: 100px;
     height: 15px;
     line-height: 15px;
     text-align: center;
     background: #93003c;
     font-weight: 500;
-    -webkit-transform: rotate(-45deg);
-    transform: rotate(-45deg);
     font-size: 9px;
+    padding: 0 5px;
+    border-radius: 3px;
+    right: 0;
+    top: 0;
 }
 
 .dowp-pro-field.is-pro::after, .dowp-pro.is-pro {

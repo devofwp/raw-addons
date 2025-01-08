@@ -92,9 +92,9 @@ class ScriptController {
 		}
 
 		//CSS load
-		if ( apply_filters( 'raw_addons_css_loading', true ) && ! rawAddons()->has_pro() ) {
-			wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . 'assets/css/style.css', '', self::get_version() );
-		}
+		//if ( apply_filters( 'raw_addons_css_loading', true ) && ! rawAddons()->has_pro() ) {}
+		wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . 'assets/css/style.css', '', self::get_version() );
+
 
 		//Localize Script for 'raw-addons-main' js
 		wp_localize_script(

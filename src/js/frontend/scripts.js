@@ -174,7 +174,7 @@
                     }
 
                     articleWrapper.parent().removeClass('has-loader');
-                    articleWrapper.find('.rawadd-post-card').not('.animate-up').each(function () {
+                    articleWrapper.find('.blog-post-card').not('.animate-up').each(function () {
                         var articleItem = $(this);
                         articleItem.addClass('animate-up');
                     });
@@ -358,7 +358,7 @@
             if (gridIsoContainer.length) {
                 var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
                     imageGallerIso.masonry({
-                        "columnWidth": ".rawadd-post-card"
+                        "columnWidth": ".blog-post-card"
                     });
                 });
             }

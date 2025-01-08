@@ -389,8 +389,8 @@ class Fns {
 	public static function grid_column( $data ) {
 		$default = [ '4', '6', '12' ];
 
-		if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
-			$default = [ '6', '6', '12' ];
+		if ( in_array( $data['layout'], [ 'list-1', 'list-2', 'list-3' ] ) ) {
+			$default = [ '12', '12', '12' ];
 		}
 
 		$grid_column_lg = ! empty( $data['grid_column'] ) ? $data['grid_column'] : $default[0];

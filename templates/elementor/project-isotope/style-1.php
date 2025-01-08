@@ -109,7 +109,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 		}
 
 		?>
-		<div class="<?php echo esc_attr( $col_class );?> rawadd-post-card <?php echo esc_attr( $terms_of_item ); ?>">
+		<div class="<?php echo esc_attr( $col_class );?> blog-post-card <?php echo esc_attr( $terms_of_item ); ?>">
 			<div class="project-item">
 				<div class="project-thumbs <?php if( empty( $button_display ) ) { ?>shape-hidden<?php } ?> <?php echo esc_attr( $grayscale_display );?>">
 					<?php raw_addons_post_thumbnail( esc_attr( $thumb_size ) ); ?>

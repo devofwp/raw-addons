@@ -119,7 +119,7 @@ $query = new WP_Query( $args );
                 }
 
 				?>
-                <div class="col-lg-<?php echo esc_attr($cols) ?> rawadd-post-card <?php echo esc_attr( $terms_of_item ); ?>">
+                <div class="col-lg-<?php echo esc_attr($cols) ?> blog-post-card <?php echo esc_attr( $terms_of_item ); ?>">
                     <div class="project-item">
                         <div class="project-thumbs <?php echo esc_attr( $grayscale_display );?>">
 			                <?php raw_addons_post_thumbnail( esc_attr( $thumb_size ) ); ?>

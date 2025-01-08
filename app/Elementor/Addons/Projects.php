@@ -1082,7 +1082,7 @@ class Projects extends ElementorBase {
 		$blog_style   = 'blog-' . $data['layout'];
 		$masonry      = false ? 'masonry-item' : '';
 		$post_classes = Fns::class_list( [
-			'rawadd-post-card',
+			'blog-post-card',
 			$common_class,
 			$blog_style,
 			$masonry,

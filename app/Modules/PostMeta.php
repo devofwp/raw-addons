@@ -18,7 +18,7 @@ class PostMeta {
 	 */
 	public static function get_meta( $post_tyle = 'post', $args = [] ) {
 
-		if ( 'rawadd-project' === $post_tyle ) {
+		/*if ( 'rawadd-project' === $post_tyle ) {
 			$meta_list       = neuzin_option( 'rawadd_project_meta', '', true );
 			$category_source = self::posted_in( 'rawadd-project-category' );
 			$tag_source      = false;
@@ -26,11 +26,12 @@ class PostMeta {
 			$meta_list       = neuzin_option( 'rawadd_service_meta', '', true );
 			$category_source = self::posted_in( 'rawadd-service-category' );
 			$tag_source      = false;
-		} else {
-			$meta_list       = neuzin_option( 'rawadd_blog_meta', '', true );
-			$category_source = self::posted_in();
-			$tag_source      = self::posted_in( 'post_tag' );
-		}
+		} else {}*/
+
+		$meta_list       = neuzin_option( 'rawadd_blog_meta', '', true );
+		$category_source = self::posted_in();
+		$tag_source      = self::posted_in( 'post_tag' );
+
 
 		$default_args = [
 			'with_list'     => true,
@@ -207,7 +208,7 @@ class PostMeta {
 			case 'view' :
 				return "<i class='raw-icon-eye'></i>";
 			case 'reading' :
-				return "<i class='raw-icon-signal-alt-1'></i>";
+				return "<i class='raw-icon-signal-alt'></i>";
 			default:
 				return "<i class='raw-icon-{$icon}'></i>";
 		}
