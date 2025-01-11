@@ -67,6 +67,20 @@ class ScriptController {
 				'enqueue' => true,
 			],
 			[
+				'handle'  => 'enllax',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/enllax.min.js',
+				'deps'    => '',
+				'footer'  => true,
+				'enqueue' => true,
+			],
+			[
+				'handle'  => 'smooth-scroll',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/smooth-scroll.min.js',
+				'deps'    => '',
+				'footer'  => true,
+				'enqueue' => true,
+			],
+			[
 				'handle'  => 'raw-addons-main',
 				'src'     => RAW_ADDONS_BASE_URL . "assets/js/frontend/scripts{$min_suffix}.js",
 				'deps'    => [ 'jquery', 'imagesloaded' ],
@@ -93,7 +107,7 @@ class ScriptController {
 
 		//CSS load
 		if ( ! rawAddons()->has_pro() ) {
-			wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . 'assets/css/style.css', '', self::get_version() );
+			wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . "assets/css/{$min_suffix}style.css", '', self::get_version() );
 		}
 
 		//Localize Script for 'raw-addons-main' js

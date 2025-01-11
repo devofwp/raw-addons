@@ -36,22 +36,18 @@ class AjaxFilter {
 	 * @return void
 	 */
 	public function ajax_filter() {
-		$data          = $this->data;
-		$section_title = '';
-		if ( $data['section_title_visibility'] ) {
-			$section_title = 'section-title-wrapper';
+		$data = $this->data;
+
+		if ( ! $data['ajax_filter'] ) {
+			return;
 		}
+		$has_section_title = $data['section_title_visibility'] ? 'section-title-wrapper' : '';
 		?>
-        <div class="ajax-filter-wrapper <?php echo esc_attr( $section_title ); ?>">
+        <div class="ajax-filter-wrapper <?php echo esc_attr( $has_section_title ); ?>">
 
 			<?php
-			if ( $data['section_title_visibility'] ) {
-
-				Fns::allow_html_tag( $data['section_title'], $data['section_title_tag'],  'main-title', $data['section_title_link'] );
-//				Fns::el_link( $data['section_title_link'], 'start', '', true );
-//				echo esc_html( $data['section_title'] );
-//				Fns::el_link( $data['section_title_link'], 'end', '', true );
-//				Fns::allow_html_tag( $data['section_title_tag'], 'end' );
+			if ( $has_section_title ) {
+				Fns::allow_html_tag( $data['section_title'], $data['section_title_tag'], 'main-title', $data['section_title_link'] );
 			}
 
 			$taxFilter = $data['filter_source'] ?? 'category';
@@ -104,15 +100,27 @@ class AjaxFilter {
 					}
 				}
 				?>
-                <a data-term="all" data-total="<?php echo esc_attr( $totalPostFount ); ?>" class="filter-item active" href="#">
-					<?php echo esc_html__( 'All', 'raw_addons' ); ?>
-					<?php echo esc_html( $totalPostFount ) ?>
-                </a>
-				<?php Fns::html_all( $filterMarkup ) ?>
-
-				<?php $this->previous(); ?>
-				<?php $this->next(); ?>
+                <div class="filter-items-wrap">
+                    <a data-term="all" data-total="<?php echo esc_attr( $totalPostFount ); ?>" class="filter-item active" href="#">
+						<?php echo esc_html__( 'All', 'raw_addons' ); ?>
+						<?php echo esc_html( $totalPostFount ) ?>
+                    </a>
+					<?php Fns::html_all( $filterMarkup ) ?>
+                </div>
+                <div class="filter-control-wrap">
+					<?php $this->previous(); ?>
+					<?php $this->next(); ?>
+                    <div class="dropdown">
+                        <ul>
+                            <li>
+                                <i class="raw-icon-menu-dots-vertical"></i>
+                                <div id="filter-drowdown"></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </nav>
+
         </div>
 		<?php
 	}

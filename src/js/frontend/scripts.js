@@ -33,6 +33,76 @@
             RawAddons.Isotope();
             RawAddons.documentReady();
             RawAddons.button();
+            RawAddons.enllax();
+            RawAddons.filterMenuUpdate(true, true);
+        },
+
+        filterMenuUpdate: function (shrink = true, checkResize = false) {
+
+
+            var wrapper = $(".ajax-filter-wrapper");
+            var mainTitle = wrapper.find(".main-title");
+            var navWrap = wrapper.find(".rawadd-ajax-filter-tab");
+            var dropDown = wrapper.find("#filter-drowdown");
+
+            var wrapperWidth = wrapper.innerWidth();
+            var navWrapWidth = navWrap.innerWidth();
+
+            var $itemMoveToDropdown = navWrap.find("a").first();
+            var $itemMoveToNav = dropDown.find("a").first();
+
+
+            navWrap.css({'opacity': 1});
+
+            var wrapperAvalableWidth = wrapperWidth - mainTitle.innerWidth();
+
+            if (dropDown.children().length > 0) {
+                navWrap.addClass("has-dropdown-items");
+            } else {
+                navWrap.removeClass("has-dropdown-items");
+            }
+
+            var extraSpace = 20;
+            if (!shrink) {
+                extraSpace = dropDown.find("a").first().innerWidth() + 10;
+            }
+
+            var shouldResize = true;
+
+            if (wrapperAvalableWidth <= navWrapWidth + extraSpace) {
+
+                if (shrink) {
+                    dropDown.append($itemMoveToDropdown);
+                    navWrap.trigger('change')
+
+                    var navUpdatedWidth = wrapper.find(".rawadd-ajax-filter-tab").innerWidth() + extraSpace;
+
+                    if (wrapperAvalableWidth <= navUpdatedWidth) {
+                        $(window).trigger('resize');
+                    }
+                }
+
+
+
+
+            } else {
+                console.log('else condition')
+                shouldResize = false;
+                if (!shrink) {
+                    navWrap.prepend($itemMoveToNav);
+                }
+            }
+
+            // if (shouldResize && checkResize) {
+            //     $(window).trigger('resize');
+            //     console.log(count++)
+            // }
+
+
+        },
+
+        enllax: function () {
+            $('.rawadd-parallax-bg-yes').enllax();
         },
 
         button: function () {
@@ -109,9 +179,7 @@
                     data.catId = ajaxFilterItemWrap.find('a.active').data('term');
                     query.paged = page;
                     var total = ajaxFilterItemWrap.find('a.active').data('total');
-
                     currentItem.next().removeClass('finish')
-
                     RawAddons.ajaxFunc(data, articleWrapper, mode)
                 })
 
@@ -492,15 +560,29 @@
 
     $(document).on('load', () => {
         RawAddons.menuOffset();
+        RawAddons.filterMenuUpdate(true, true);
     })
 
     $(window).on('scroll', (event) => {
         RawAddons.headerSticky(event);
         RawAddons.backTopTopScroll(event);
     });
-
+    var previousWidth = window.innerWidth;
     $(window).on('resize', () => {
         RawAddons.menuOffset();
+
+
+        const currentWidth = window.innerWidth;
+
+        if (currentWidth < previousWidth) {
+            RawAddons.filterMenuUpdate();
+        } else if (currentWidth > previousWidth) {
+            RawAddons.filterMenuUpdate(false);
+
+        }
+
+        // Update the previous width
+        previousWidth = currentWidth;
     });
 
     $(window).on('elementor/frontend/init', () => {

@@ -47,11 +47,6 @@ class PostGrid extends ElementorBase {
 		//Layout
 		$this->layout( $this );
 
-		//Global
-		$this->section_title( $this );
-		$this->ajax_filter( $this );
-		$this->load_more( $this );
-
 		//Post Content
 		$this->thumbnail_settings( $this );
 		$this->title_settings( $this );
@@ -59,6 +54,10 @@ class PostGrid extends ElementorBase {
 		$this->meta_settings( $this );
 		$this->separate_category( $this );
 		$this->readmore_settings( $this );
+		//Global
+		$this->section_title( $this );
+		$this->ajax_filter( $this );
+		$this->load_more( $this );
 		$this->post_card_settings( $this );
 	}
 

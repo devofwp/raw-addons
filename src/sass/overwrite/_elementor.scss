@@ -1,3 +1,12 @@
 .elementor-icon svg {
     fill: currentColor;
 }
+
+.rawadd-parallax-type-background {
+    transition: background 0s !important;
+}
+
+.rawadd-parallax-type-foreground {
+    transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1) !important;
+}
+

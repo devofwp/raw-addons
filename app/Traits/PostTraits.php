@@ -192,6 +192,15 @@ trait PostTraits {
 			]
 		);
 
+		$object->add_control(
+			'ajax_filter',
+			[
+				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
+			]
+		);
 
 		$object->add_control(
 			'section_title_visibility',
@@ -199,17 +208,10 @@ trait PostTraits {
 				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'default'      => 'yes',
-			]
-		);
-
-		$object->add_control(
-			'ajax_filter',
-			[
-				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => 'yes',
+				'default'      => false,
+				'condition'    => [
+					'ajax_filter' => 'yes',
+				]
 			]
 		);
 
@@ -219,7 +221,7 @@ trait PostTraits {
 				'label'        => esc_html__( 'Load More', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'default'      => 'yes',
+				'default'      => false,
 				'separator'    => 'after',
 			]
 		);
@@ -301,6 +303,16 @@ trait PostTraits {
 	 * @return void
 	 */
 	protected function section_title( $object ) {
+
+		$object->start_controls_section(
+			'post_global_section_heading',
+			[
+				'label'   => __( 'Global Settings', 'raw-addons' ),
+				'tab'     => Controls_Manager::TAB_STYLE,
+				'classes' => 'section-main-heading'
+			]
+		);
+		$object->end_controls_section();
 
 		$object->start_controls_section(
 			'section_title_settings',
@@ -389,8 +401,9 @@ trait PostTraits {
 				'label'        => __( 'Filter Style', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'filter-default' => __( 'Categories', 'raw-addons' ),
-					'filter-border'  => __( 'Border Style', 'raw-addons' ),
+					'filter-default'    => __( 'Default Text', 'raw-addons' ),
+					'filter-border'     => __( 'Border Style', 'raw-addons' ),
+					'filter-background' => __( 'Backgrounded Style', 'raw-addons' ),
 				],
 				'default'      => 'default',
 				'prefix_class' => 'rawadd-',
@@ -411,11 +424,11 @@ trait PostTraits {
 		);
 
 		$object->add_responsive_control(
-			'icon_v_align',
+			'filter_v_align',
 			[
-				'label'        => __( 'Vertical Align', 'raw-addons' ),
-				'type'         => Controls_Manager::CHOOSE,
-				'options'      => [
+				'label'     => __( 'Vertical Align', 'raw-addons' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
 					'row'                            => [
 						'title' => esc_html__( 'Start', 'elementor' ),
 						'icon'  => 'eicon-align-start-h',
@@ -429,14 +442,44 @@ trait PostTraits {
 						'icon'  => 'eicon-align-end-h',
 					],
 				],
-				'prefix_class' => 'icon-position-',
-				'toggle'       => true,
-				'selectors'    => [
+				'toggle'    => true,
+				'condition' => [
+					'section_title_visibility' => 'yes'
+				],
+				'selectors' => [
 					'{{WRAPPER}} .ajax-filter-wrapper' => 'flex-direction: {{VALUE}}',
 				],
 			]
 		);
 
+		$object->add_responsive_control(
+			'filter_alignment',
+			[
+				'label'     => __( 'Alignment', 'raw-addons' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'left'   => [
+						'title' => __( 'Left', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => __( 'Center', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'right'  => [
+						'title' => __( 'Right', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'condition' => [
+					'section_title_visibility!' => 'yes'
+				],
+				'selectors' => [
+					'{{WRAPPER}} .ajax-filter-wrapper' => 'text-align: {{VALUE}};',
+				],
+				'separator' => 'before',
+			]
+		);
 
 		$object->add_control(
 			'total_item',
@@ -716,16 +759,6 @@ trait PostTraits {
 	 * @return void
 	 */
 	protected function thumbnail_settings( $object ) {
-
-		$object->start_controls_section(
-			'post_content_section_heading',
-			[
-				'label'   => __( 'Post Content', 'raw-addons' ),
-				'tab'     => Controls_Manager::TAB_STYLE,
-				'classes' => 'section-main-heading'
-			]
-		);
-		$object->end_controls_section();
 
 		$object->start_controls_section(
 			'thumbnail_style',

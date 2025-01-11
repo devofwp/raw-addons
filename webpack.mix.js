@@ -67,6 +67,8 @@ mix
     .scripts('src/lib/swiper.js', `assets/js/lib/swiper.min.js`)
     .scripts('src/lib/magnific-popup.js', `assets/js/lib/magnific-popup.min.js`)
     .scripts('src/lib/counterup.js', `assets/js/lib/counterup.min.js`)
+    .scripts('src/lib/enllax.js', `assets/js/lib/enllax.min.js`)
+    .scripts('src/lib/smooth-scroll.js', `assets/js/lib/smooth-scroll.min.js`)
 
     //Lib admin
     .scripts('src/lib/rawadd-color-picker.js', `assets/js/lib/rawadd-color-picker.js`)
@@ -80,6 +82,8 @@ if (mix.inProduction()) {
         'src/lib/slick.js',
         'src/lib/magnific-popup.js',
         'src/lib/counterup.js',
+        'src/lib/enllax.js',
+        'src/lib/smooth-scroll.js',
         'src/js/frontend/scripts.js'
     ], 'assets/js/frontend/frontend.min.js');
 }
