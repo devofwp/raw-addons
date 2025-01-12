@@ -18,8 +18,7 @@
     "lint:js": "wp-scripts lint-js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
-    "build": "wp-scripts build --entry ./src/js/blocks/main.js --output-path=assets/blocks",
-    "start": "wp-scripts start --entry ./src/js/blocks/main.js --output-path=assets/blocks"
+    "build": "wp-scripts build --entry ./src/js/blocks/main.js --output-path=assets/blocks"
   },
   "dependencies": {
     "@wordpress/api-fetch": "^6.9.0",

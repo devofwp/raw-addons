@@ -91,16 +91,16 @@ class ElementorCore {
 				'size_units' => [ 'px' ],
 				'default'    => [
 					'unit' => 'px',
-					'size' => -0.5,
+					'size' => - 0.5,
 				],
 				'range'      => [
 					'px' => [
-						'min'  => -5,
+						'min'  => - 5,
 						'max'  => 5,
 						'step' => 0.1,
 					],
 				],
-				'condition' => [
+				'condition'  => [
 					'rawadd_section_parallax' => 'yes',
 				],
 			]
@@ -129,13 +129,19 @@ class ElementorCore {
 	function render_parallax_background( $element ) {
 		$settings = $element->get_settings();
 
-		$rawadd_parallax_direction = $settings['rawadd_parallax_direction']['size'] ?? '';
+		$is_paralax_enable = $settings['rawadd_section_parallax'] ?? '';
 
-		if ( $rawadd_parallax_direction ) {
-			$element->add_render_attribute( '_wrapper', 'data-enllax-ratio', $rawadd_parallax_direction );
-		}
-		if ( $element->get_settings( 'wawadd_parallax_type' ) ) {
-			$element->add_render_attribute( '_wrapper', 'data-enllax-type', $settings['wawadd_parallax_type'] );
+		if ( 'yes' === $is_paralax_enable ) {
+			$rawadd_parallax_direction = $settings['rawadd_parallax_direction']['size'] ?? '';
+
+			if ( $rawadd_parallax_direction ) {
+				$element->add_render_attribute( '_wrapper', 'data-enllax-ratio', $rawadd_parallax_direction );
+			}
+
+			if ( $element->get_settings( 'wawadd_parallax_type' ) ) {
+				$element->add_render_attribute( '_wrapper', 'data-enllax-type', $settings['wawadd_parallax_type'] );
+			}
+
 		}
 
 	}

@@ -39,7 +39,6 @@
 
         filterMenuUpdate: function (shrink = true, checkResize = false) {
 
-
             var wrapper = $(".ajax-filter-wrapper");
             var mainTitle = wrapper.find(".main-title");
             var navWrap = wrapper.find(".rawadd-ajax-filter-tab");
@@ -70,21 +69,14 @@
             var shouldResize = true;
 
             if (wrapperAvalableWidth <= navWrapWidth + extraSpace) {
-
                 if (shrink) {
                     dropDown.append($itemMoveToDropdown);
                     navWrap.trigger('change')
-
                     var navUpdatedWidth = wrapper.find(".rawadd-ajax-filter-tab").innerWidth() + extraSpace;
-
                     if (wrapperAvalableWidth <= navUpdatedWidth) {
                         $(window).trigger('resize');
                     }
                 }
-
-
-
-
             } else {
                 console.log('else condition')
                 shouldResize = false;
@@ -92,12 +84,6 @@
                     navWrap.prepend($itemMoveToNav);
                 }
             }
-
-            // if (shouldResize && checkResize) {
-            //     $(window).trigger('resize');
-            //     console.log(count++)
-            // }
-
 
         },
 
