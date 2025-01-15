@@ -7,6 +7,7 @@
 
 namespace RawAddons\Controllers\Admin;
 
+use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,7 +45,8 @@ class AdminController {
 	}
 
 	public static function raw_addone_settings() {
-		echo "<div id='raw-settings'></div>";
+//		echo "<div id='raw-settings'></div>";
+		include_once RAW_ADDONS_BASE_DIR . '/views/settings.php';
 	}
 
 }
