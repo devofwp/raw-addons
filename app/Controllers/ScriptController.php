@@ -8,14 +8,16 @@ use RawAddons\Traits\SingletonTraits;
  * Enqueue.
  */
 class ScriptController {
+
 	use SingletonTraits;
 
 	/**
 	 * register default hooks and actions for WordPress
+	 *
 	 * @return
 	 */
 	public function __construct() {
-		add_action( 'wp_head', [ $this, 'enqueue_scripts' ], 99 );
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ], 1 );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ], 99 );
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_scripts' ], 999 );
 		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'load_styles_and_scripts' ] );
@@ -28,11 +30,11 @@ class ScriptController {
 
 	/**
 	 * Enqueue Scripts
+	 *
 	 * @return void
 	 */
 	public function enqueue_scripts() {
-
-		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
+		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', TRUE );
 
 		$asset_loading = 'no';// get_options( 'raw_addons_assets_loading' );
 		$min_suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
@@ -42,59 +44,60 @@ class ScriptController {
 				'handle'  => 'waypoints',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/waypoints.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
 			[
 				'handle'  => 'slick',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/slick.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
 			[
 				'handle'  => 'magnific-popup',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/magnific-popup.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
 			[
 				'handle'  => 'counterup',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/counterup.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
 			[
 				'handle'  => 'enllax',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/enllax.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
 			[
 				'handle'  => 'smooth-scroll',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/smooth-scroll.min.js',
 				'deps'    => '',
-				'footer'  => true,
-				'enqueue' => true,
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
 			],
+
 			[
 				'handle'  => 'raw-addons-main',
 				'src'     => RAW_ADDONS_BASE_URL . "assets/js/frontend/scripts{$min_suffix}.js",
 				'deps'    => [ 'jquery', 'imagesloaded' ],
-				'footer'  => true,
-				'enqueue' => true,
-			]
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
+			],
 		];
 
 		if ( 'yes' === $asset_loading ) {
 			//Frontend js file (all in one)
 			wp_enqueue_script( 'raw-addons-main', RAW_ADDONS_BASE_URL . 'assets/js/frontend/frontend.min.js', [
 				'jquery',
-				'imagesloaded'
-			], self::get_version(), true );
+				'imagesloaded',
+			], self::get_version(), TRUE );
 		} else {
 			//All JS register and enqueue
 			foreach ( $scripts as $script ) {
@@ -122,13 +125,11 @@ class ScriptController {
 				'nonce'   => wp_create_nonce( rawAddons()->nonceText ),
 			]
 		);
-
 	}
 
 	public static function after_enqueue_scripts() {
-		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
-
-//		self::main_scripts();
+		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', NULL, self::get_version(), TRUE );
+		//self::main_scripts();
 	}
 
 	/**
@@ -137,6 +138,18 @@ class ScriptController {
 	 * @return void
 	 */
 	public static function load_styles_and_scripts( $screen ) {
+
+
+
+		/*wp_localize_script(
+			'rtrb-admin-block-settings',
+			'rtrbAdminSettings',
+			array(
+				'all_blocks' => BlockLists::get_all_rtrb_blocks(),
+				'ajax_url'   => admin_url( 'admin-ajax.php' ),
+				'nonce'      => wp_create_nonce( 'rtrb-save-admin-settings' ),
+			)
+		);*/
 
 		//Load Settings assets
 		if ( 'toplevel_page_raw-addons' == $screen ) {
@@ -152,22 +165,30 @@ class ScriptController {
 					'wp-element',
 					'wp-i18n',
 					'jquery',
-					'wp-util'
+					'wp-util',
 				],
-				null,
-				true
+				NULL,
+				TRUE
+			);
+
+			wp_enqueue_script(
+				'rtrb-admin-settings',
+				RAW_ADDONS_BASE_URL . 'assets/js/admin/rtrb-admin-settings.js',
+				[ 'jquery' ],
+				self::get_version(),
+				TRUE
 			);
 
 			$rawParams = apply_filters(
 				'raw_localize_settings_params',
 				[
-					'isAdmin' => is_admin(),
-					'hasPro'  => rawAddons()->has_pro(),
-					'options' => [],
-					'ajaxurl' => esc_url( admin_url( 'admin-ajax.php' ) ),
-					'nonceId' => rawAddons()->nonceId,
-					'nonce'   => wp_create_nonce( rawAddons()->nonceText ),
-					'all_blocks' => self::get_all_rtrb_blocks()
+					'isAdmin'    => is_admin(),
+					'hasPro'     => rawAddons()->has_pro(),
+					'options'    => [],
+					'ajaxurl'    => esc_url( admin_url( 'admin-ajax.php' ) ),
+					'nonceId'    => rawAddons()->nonceId,
+					'nonce'      => wp_create_nonce( rawAddons()->nonceText ),
+					'all_blocks' => self::get_all_rtrb_blocks(),
 				]
 			);
 
@@ -177,11 +198,10 @@ class ScriptController {
 				'raw-settings',
 				RAW_ADDONS_BASE_URL . 'assets/css/admin/settings.css',
 				'',
-				null
+				NULL
 			);
 		}
 	}
-
 
 	public static function load_meta_scripts() {
 		wp_enqueue_style( 'wp-color-picker' );
@@ -220,195 +240,196 @@ class ScriptController {
 		if ( count( self::get_rtrb_blocks() ) > count( $all_blocks ) ) {
 			return array_merge( self::get_rtrb_blocks(), $all_blocks );
 		}
+
 		return $all_blocks;
 	}
 
 	public static function get_rtrb_blocks() {
 		$default_blocks = [
-			'accordion'            => [
+			'accordion'        => [
 				'label'      => __( 'Accordion', 'radius-blocks' ),
 				'value'      => 'accordion',
 				'visibility' => 'true',
 			],
-			'advanced_heading'     => [
+			'advanced_heading' => [
 				'label'      => __( 'Advanced Heading', 'radius-blocks' ),
 				'value'      => 'advanced_heading',
 				'visibility' => 'true',
 			],
-			'button'               => [
+			'button'           => [
 				'label'      => __( 'Button', 'radius-blocks' ),
 				'value'      => 'button',
 				'visibility' => 'true',
 			],
-			'call_to_action'       => [
+			'call_to_action'   => [
 				'label'      => __( 'Call To Action', 'radius-blocks' ),
 				'value'      => 'call_to_action',
 				'visibility' => 'true',
 			],
 
-			'countdown'            => [
+			'countdown' => [
 				'label'      => __( 'Countdown', 'radius-blocks' ),
 				'value'      => 'countdown',
 				'visibility' => 'true',
 			],
 
-			'counter'              => [
+			'counter' => [
 				'label'      => __( 'Counter', 'radius-blocks' ),
 				'value'      => 'counter',
 				'visibility' => 'true',
 			],
 
-			'dual_button'          => [
+			'dual_button' => [
 				'label'      => __( 'Dual Button', 'radius-blocks' ),
 				'value'      => 'dual_button',
 				'visibility' => 'true',
 			],
 
-			'faq'                  => [
+			'faq' => [
 				'label'      => __( 'FAQ', 'radius-blocks' ),
 				'value'      => 'faq',
 				'visibility' => 'true',
 			],
 
-			'flipbox'              => [
+			'flipbox' => [
 				'label'      => __( 'Flipbox', 'radius-blocks' ),
 				'value'      => 'flipbox',
 				'visibility' => 'true',
 			],
 
-			'gradient_heading'     => [
+			'gradient_heading' => [
 				'label'      => __( 'Gradient Heading', 'radius-blocks' ),
 				'value'      => 'gradient_heading',
 				'visibility' => 'true',
 			],
 
-			'iconbox'              => [
+			'iconbox' => [
 				'label'      => __( 'Icon Box', 'radius-blocks' ),
 				'value'      => 'iconbox',
 				'visibility' => 'true',
 			],
 
-			'notice'               => [
+			'notice' => [
 				'label'      => __( 'Notice', 'radius-blocks' ),
 				'value'      => 'notice',
 				'visibility' => 'true',
 			],
 
-			'image_comparison'     => [
+			'image_comparison' => [
 				'label'      => __( 'Image Comparison', 'radius-blocks' ),
 				'value'      => 'image_comparison',
 				'visibility' => 'true',
 			],
 
-			'image_gallery'        => [
+			'image_gallery' => [
 				'label'      => __( 'Image Gallery', 'radius-blocks' ),
 				'value'      => 'image_gallery',
 				'visibility' => 'true',
 			],
 
-			'infobox'              => [
+			'infobox' => [
 				'label'      => __( 'Infobox', 'radius-blocks' ),
 				'value'      => 'infobox',
 				'visibility' => 'true',
 			],
 
-			'logo_grid'            => [
+			'logo_grid'     => [
 				'label'      => __( 'Logo Grid', 'radius-blocks' ),
 				'value'      => 'logo_grid',
 				'visibility' => 'true',
 			],
-			'post_grid'            => [
+			'post_grid'     => [
 				'label'      => __( 'Post Grid', 'radius-blocks' ),
 				'value'      => 'post_grid',
 				'visibility' => 'true',
 			],
-			'post_list'            => [
+			'post_list'     => [
 				'label'      => __( 'Post List', 'radius-blocks' ),
 				'value'      => 'post_list',
 				'visibility' => 'true',
 			],
-			'pricing_table'        => [
+			'pricing_table' => [
 				'label'      => __( 'Pricing Table', 'radius-blocks' ),
 				'value'      => 'pricing_table',
 				'visibility' => 'true',
 			],
-			'row'                  => [
+			'row'           => [
 				'label'      => __( 'Row', 'radius-blocks' ),
 				'value'      => 'row',
 				'visibility' => 'true',
 			],
-			'team'                 => [
+			'team'          => [
 				'label'      => __( 'Team Member', 'radius-blocks' ),
 				'value'      => 'team',
 				'visibility' => 'true',
 			],
-			'testimonial'          => [
+			'testimonial'   => [
 				'label'      => __( 'Testimonial', 'radius-blocks' ),
 				'value'      => 'testimonial',
 				'visibility' => 'true',
 			],
 
-			'wrapper'              => [
+			'wrapper' => [
 				'label'      => __( 'Wrapper', 'radius-blocks' ),
 				'value'      => 'wrapper',
 				'visibility' => 'true',
 			],
 
-			'social_icons'         => [
+			'social_icons' => [
 				'label'      => __( 'Social Icons', 'radius-blocks' ),
 				'value'      => 'social_icons',
 				'visibility' => 'true',
 			],
 
-			'advanced_image'       => [
+			'advanced_image' => [
 				'label'      => __( 'Advanced Image', 'radius-blocks' ),
 				'value'      => 'advanced_image',
 				'visibility' => 'true',
 			],
 
-			'icon_list'            => [
+			'icon_list' => [
 				'label'      => __( 'Icon List', 'radius-blocks' ),
 				'value'      => 'icon_list',
 				'visibility' => 'true',
 			],
 
-			'advanced_tab'         => [
+			'advanced_tab' => [
 				'label'      => __( 'Advanced Tab', 'radius-blocks' ),
 				'value'      => 'advanced_tab',
 				'visibility' => 'true',
 			],
 
-			'progress_bar'         => [
+			'progress_bar' => [
 				'label'      => __( 'Progress Bar', 'radius-blocks' ),
 				'value'      => 'progress_bar',
 				'visibility' => 'true',
 			],
 
-			'advanced_video'       => [
+			'advanced_video' => [
 				'label'      => __( 'Advanced Video', 'radius-blocks' ),
 				'value'      => 'advanced_video',
 				'visibility' => 'true',
 			],
 
-			'search'               => [
+			'search' => [
 				'label'      => __( 'Search', 'radius-blocks' ),
 				'value'      => 'search',
 				'visibility' => 'true',
 			],
 
-			'header_info'          => [
+			'header_info' => [
 				'label'      => __( 'Header Info', 'radius-blocks' ),
 				'value'      => 'header_info',
 				'visibility' => 'true',
 			],
 
-			'advanced_navigation'  => [
+			'advanced_navigation' => [
 				'label'      => __( 'Advanced Navigation', 'radius-blocks' ),
 				'value'      => 'advanced_navigation',
 				'visibility' => 'true',
 			],
 
-			'copyright'            => [
+			'copyright' => [
 				'label'      => __( 'Copyright Text', 'radius-blocks' ),
 				'value'      => 'copyright',
 				'visibility' => 'true',
@@ -483,6 +504,7 @@ class ScriptController {
 
 		$pro_blocks    = apply_filters( 'rtrb_blocks_pro', [] );
 		$merged_blocks = array_merge( $default_blocks, $pro_blocks );
+
 		return $merged_blocks;
 	}
 

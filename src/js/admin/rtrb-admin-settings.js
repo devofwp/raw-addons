@@ -20,16 +20,18 @@
         },
 
         saveSettings: function (e) {
+
             e.preventDefault()
+
             $.ajax({
-                url: rtrbAdminSettings.ajax_url,
+                url: rtrbAdminSettings.ajaxurl,
                 type: 'post',
                 data: {
                     action: 'rtrb_save_block_settings',
                     _wpnonce: rtrbAdminSettings.nonce,
                     all_blocks: rtrbAdminSettings.all_blocks,
                 },
-                success: function () {
+                success: function (data) {
                     swal({
                         text: 'Successfully saved!',
                         icon: 'success',
