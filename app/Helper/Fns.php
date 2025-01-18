@@ -637,50 +637,6 @@ class Fns {
 	}
 
 	/**
-	 * Contact markup render
-	 *
-	 * @param $instance
-	 *
-	 * @return false|string
-	 */
-	public static function contact_render( $instance ) {
-		ob_start();
-		?>
-        <div class="raw_addons-contact-widget-wrapper">
-            <ul>
-				<?php if ( ! empty( $instance['address'] ) ) : ?>
-                    <li>
-                        <p><?php echo esc_html( $instance['address'] ); ?></p>
-                    </li>
-				<?php endif; ?>
-
-				<?php if ( ! empty( $instance['phone'] ) ) : ?>
-                    <li class="phone-no"><p><a target="_blank"
-                                               href="tel:<?php echo esc_attr( $instance['phone'] ); ?>"><?php echo esc_html( $instance['phone'] ); ?></a>
-                        </p>
-                    </li>
-				<?php endif; ?>
-
-				<?php if ( ! empty( $instance['mail'] ) ) : ?>
-                    <li><p><a target="_blank"
-                              href="mailto:<?php echo esc_html( $instance['mail'] ); ?>"><?php echo esc_html( $instance['mail'] ); ?></a>
-                        </p>
-                    </li>
-				<?php endif; ?>
-
-				<?php if ( ! empty( $instance['website'] ) ) : ?>
-                    <li><p><a target="_blank"
-                              href="<?php echo esc_url( $instance['website'] ); ?>"><?php echo esc_html( $instance['website'] ); ?></a>
-                        </p>
-                    </li>
-				<?php endif; ?>
-            </ul>
-        </div>
-		<?php
-		return ob_get_clean();
-	}
-
-	/**
 	 * Get posts list by post type
 	 *
 	 * @param $post_type

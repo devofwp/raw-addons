@@ -1,8 +1,6 @@
 @use '../abstract' as *;
-@forward "./parts/_blog-grid";
-@forward "./parts/_blog-list";
-@forward "./parts/_blog-flex";
-@forward "./parts/_blog-hover";
+@forward "./blogs/_blog-grid";
+@forward "./blogs/_blog-flex";
 
 .separate-cat-yes .blog-post-meta .category {
     display: none !important;

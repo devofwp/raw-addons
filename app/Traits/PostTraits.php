@@ -844,8 +844,35 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
+				'condition' => [
+					'layout!' => [ 'flex-2' ]
+				]
 			]
 		);
+
+		if ( 'flex' == $object->prefix ) {
+			$object->add_responsive_control(
+				'big_image_height',
+				[
+					'label'      => __( 'Big Image Height Ratio', 'raw-addons' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px' ],
+					'range'      => [
+						'px' => [
+							'min'  => 1,
+							'max'  => 20,
+							'step' => .01,
+						],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .has-big-image .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
+					],
+					'condition' => [
+						'layout!' => [ 'flex-2' ]
+					]
+				]
+			);
+		}
 
 		$object->add_responsive_control(
 			'image_width',
@@ -1888,47 +1915,47 @@ trait PostTraits {
 			'flex-4'  => [
 				'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-4.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-5'  => [
 				'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-5.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-6'  => [
 				'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-6.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-7'  => [
 				'title'  => esc_html__( 'Layout 7', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-8'  => [
 				'title'  => esc_html__( 'Layout 8', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-8.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-9'  => [
 				'title'  => esc_html__( 'Layout 9', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-9.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-10' => [
 				'title'  => esc_html__( 'Layout 10', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-10.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-11' => [
 				'title'  => esc_html__( 'Layout 11', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-11.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'flex-12' => [
 				'title'  => esc_html__( 'Layout 12', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-12.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 		];
 	}
@@ -1948,12 +1975,12 @@ trait PostTraits {
 			'grid-2'  => [
 				'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/grid-2.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'grid-3'  => [
 				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'hover-1' => [
 				'title' => esc_html__( 'Layout 4', 'raw-addons' ),
@@ -1962,12 +1989,12 @@ trait PostTraits {
 			'hover-2' => [
 				'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/hover-2.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'hover-3' => [
 				'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/hover-3.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'list-1'  => [
 				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
@@ -1976,12 +2003,12 @@ trait PostTraits {
 			'list-2'  => [
 				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/list-2.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 			'list-3'  => [
 				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/list-3.svg' ) ),
-				'is_pro' => true
+				'is_pro' => ! rawAddons()->has_pro()
 			],
 		];
 	}

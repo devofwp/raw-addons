@@ -17,7 +17,6 @@ class FilterHooks {
 	public function __construct() {
 		//Add user contact info
 		add_filter( 'user_contactmethods', [ __CLASS__, 'rawadd_user_extra_contact_info' ] );
-		add_filter( 'the_password_form', [ __CLASS__, 'rawadd_post_password_form' ] );
 	}
 
 	/* User Contact Info */
@@ -34,21 +33,6 @@ class FilterHooks {
 		$contactmethods['rawadd_whatsapp']  = __( 'Whatsapp', 'raw-addons' );
 
 		return $contactmethods;
-	}
-
-	/*
-	 * change post password from
-	 */
-	public static function rawadd_post_password_form() {
-		global $post;
-		$label  = 'pwbox-' . ( empty( $post->ID ) ? rand() : $post->ID );
-		$output = '<form action="' . esc_url( home_url( 'wp-login.php?action=postpass', 'login_post' ) ) . '" class="post-password-form" method="post">
-		<p>' . __( 'This content is password protected. To view it please enter your password below:' ) . '</p>
-		<p><label for="' . $label . '"><span class="pass-label">' . __( 'Password:' ) . ' </span><input name="post_password" id="' . $label
-		          . '" type="password" size="20" /> <input type="submit" name="Submit" value="' . esc_attr_x( 'Enter', 'post password form' ) . '" /></label></p></form>
-		';
-
-		return $output;
 	}
 
 }

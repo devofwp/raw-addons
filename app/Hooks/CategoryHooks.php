@@ -49,7 +49,7 @@ class CategoryHooks {
 	public function colorpicker_field_add_new_category( $taxonomy ) {
 		?>
 		<div class="form-field term-colorpicker-wrap">
-			<label for="term-colorpicker"><?php esc_html_e( 'Category Color - The Post Grid', 'raw-addons' ); ?></label>
+			<label for="term-colorpicker"><?php esc_html_e( 'Category Color - Raw Addons', 'raw-addons' ); ?></label>
 			<input name="<?php echo esc_attr( $this->category_meta_key ); ?>" value="" class="rawadd-color"
 				   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
 			<p><?php esc_html_e( 'Category color [RawAddons]', 'raw-addons' ); ?></p>
@@ -77,13 +77,13 @@ class CategoryHooks {
 		?>
 		<tr class="form-field term-colorpicker-wrap">
 			<th scope="row"><label
-						for="term-colorpicker"><?php esc_html_e( 'Category Color - The Post Grid', 'raw-addons' ); ?></label>
+						for="term-colorpicker"><?php esc_html_e( 'Category Color - Raw Addons', 'raw-addons' ); ?></label>
 			</th>
 			<td>
 				<input name="<?php echo esc_attr( $this->category_meta_key ); ?>"
 					   value="<?php echo esc_attr( $color ); ?>" class="rawadd-color"
 					   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
-				<p class="description"><?php esc_html_e( 'Please add category color for The Post Grid plugins\'s Layout', 'raw-addons' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Please add category color for Raw Addons plugins\'s Layout', 'raw-addons' ); ?></p>
 			</td>
 		</tr>
 
@@ -159,7 +159,7 @@ class CategoryHooks {
 			if ( ! $value ) {
 				$value = '';
 			}
-			$out = sprintf( '<span title="' . esc_attr( 'The Post Grid Category Color' ) . '" class="term-meta-color-block" style="background:#%s;width:30px;height:30px;display: block;border-radius:100px;" ></span>', esc_attr( $value ) );
+			$out = sprintf( '<span title="' . esc_attr( 'Raw Addons Category Color' ) . '" class="term-meta-color-block" style="background:#%s;width:30px;height:30px;display: block;border-radius:100px;" ></span>', esc_attr( $value ) );
 		}
 
 		if ( $this->category_thumb_meta_key === $column ) {
