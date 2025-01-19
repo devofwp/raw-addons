@@ -408,16 +408,17 @@
         },
 
         masonary: function () {
-            var gridIsoContainer = $(".rawadd-masonry-grid");
-            if (gridIsoContainer.length) {
-                var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
-                    imageGallerIso.masonry({
-                        "columnWidth": ".blog-post-card"
+            if (typeof $.fn.masonry === 'function') {
+                var gridIsoContainer = $(".rawadd-masonry-grid");
+                if (gridIsoContainer.length) {
+                    var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
+                        imageGallerIso.masonry({
+                            "columnWidth": ".blog-post-card"
+                        });
                     });
-                });
+                }
             }
         },
-
 
         Isotope: function () {
             if (typeof $.fn.isotope == 'function') {

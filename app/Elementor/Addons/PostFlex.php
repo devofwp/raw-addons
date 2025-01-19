@@ -48,11 +48,6 @@ class PostFlex extends ElementorBase {
 		//Layout
 		$this->layout( $this );
 
-		//Global
-		$this->section_title( $this );
-		$this->ajax_filter( $this );
-		$this->load_more( $this );
-
 		//Post Content
 		$this->thumbnail_settings( $this );
 		$this->title_settings( $this );
@@ -60,6 +55,11 @@ class PostFlex extends ElementorBase {
 		$this->meta_settings( $this );
 		$this->separate_category( $this );
 		$this->readmore_settings( $this );
+
+		//Global
+		$this->section_title( $this );
+		$this->ajax_filter( $this );
+		$this->load_more( $this );
 		$this->post_card_settings( $this );
 	}
 
@@ -85,9 +85,8 @@ class PostFlex extends ElementorBase {
 			$blog_style,
 		] );
 
-		$data['template'] = 'post-flex';
-
 		$sendData    = Fns::post_layout_data( $data, $post_classes );
+		$sendData['template'] = 'post-flex';
 		$ajax_filter = AjaxFilter::instance( $data );
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>

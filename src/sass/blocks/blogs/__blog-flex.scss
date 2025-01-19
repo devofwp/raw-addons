@@ -47,6 +47,13 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         margin-bottom: 12px;
     }
 
+    .is-overlay-layout,
+    .flex-list-layout {
+        .post-thumbnail-wrap {
+            margin-bottom: 0;
+        }
+    }
+
     //Overlay Style
     .blog-post-card.is-overlay-layout {
 

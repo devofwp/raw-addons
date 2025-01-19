@@ -47,10 +47,6 @@ class PostSlider extends ElementorBase {
 		//Layout
 		$this->layout( $this );
 
-		//Global
-		$this->section_title( $this );
-		$this->slider_settings( $this );
-
 		//Post Content
 		$this->thumbnail_settings( $this );
 		$this->title_settings( $this );
@@ -58,6 +54,10 @@ class PostSlider extends ElementorBase {
 		$this->meta_settings( $this );
 		$this->separate_category( $this );
 		$this->readmore_settings( $this );
+
+		//Global
+		$this->section_title( $this );
+		$this->slider_settings( $this );
 		$this->post_card_settings( $this );
 	}
 

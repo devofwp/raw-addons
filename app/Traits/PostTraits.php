@@ -845,7 +845,7 @@ trait PostTraits {
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
 				'condition' => [
-					'layout!' => [ 'flex-2' ]
+					'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
 				]
 			]
 		);
@@ -868,7 +868,7 @@ trait PostTraits {
 						'{{WRAPPER}} .has-big-image .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 					],
 					'condition' => [
-						'layout!' => [ 'flex-2' ]
+						'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
 					]
 				]
 			);
