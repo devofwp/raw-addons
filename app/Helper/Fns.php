@@ -23,6 +23,8 @@ class Fns {
 	 */
 	public static function locate_template( $template_name, $template_path = '', $default_path = '' ) {
 		$template_name = $template_name . ".php";
+
+        error_log(print_r($template_path, true)."\n\n", 3, __DIR__.'/log.txt');
 		if ( ! $template_path ) {
 			$template_path = 'raw-addons/';
 		}

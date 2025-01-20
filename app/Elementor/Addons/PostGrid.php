@@ -7,6 +7,7 @@
 
 namespace RawAddons\Elementor\Addons;
 
+use Elementor\Plugin;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Modules\AjaxFilter;
@@ -61,6 +62,15 @@ class PostGrid extends ElementorBase {
 		$this->post_card_settings( $this );
 	}
 
+//	public function get_script_depends() {
+//		$scripts = [];
+//		array_push( $scripts, 'imagesloaded' );
+//		array_push( $scripts, 'rt-tpg' );
+//		array_push( $scripts, 'rttpg-block-pro' );
+//
+//		return $scripts;
+//	}
+
 
 	/**
 	 * Content Render
@@ -70,15 +80,21 @@ class PostGrid extends ElementorBase {
 	protected function render() {
 		$data = $this->get_settings();
 
-		$layout        = $data['layout'];
-		$common_class  = 'raw-addons-post-card blog-post-card';
-		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		$main_wrapper_class = '';
+		$layout             = $data['layout'];
+		$is_masonry         = $data['masonry_layout'];
+		$common_class       = 'raw-addons-post-card blog-post-card';
+		$common_class       .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		if ( ! Plugin::$instance->editor->is_edit_mode() ) {
+			$common_class       .= $is_masonry ? 'blog-post-card' : '';
+			$main_wrapper_class = $is_masonry ? 'rawadd-masonry-grid' : '';
+		}
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
 			"blog-post-card animate-up $different_cat",
 			$common_class,
 			Fns::layout_prefix( $layout ),
-			Fns::grid_column( $data )
+			Fns::grid_column( $data ),
 		] );
 		$sendData      = Fns::post_layout_data( $data, $post_classes );
 
@@ -86,6 +102,15 @@ class PostGrid extends ElementorBase {
 
 		$args  = Fns::query_args( $data );
 		$query = new \WP_Query( $args );
+
+		if ( $is_masonry ) {
+			wp_enqueue_script( 'jquery-masonry' );
+		}
+		$default_path = null;
+		if ( ! in_array( $layout, [ 'grid-1', 'hover-1', 'list-1' ] ) ) {
+			$default_path = untrailingslashit( RAW_ADDONS_PRO_BASE_DIR ) . '/templates/';
+		}
+
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
         <div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"
@@ -101,14 +126,14 @@ class PostGrid extends ElementorBase {
 			<?php if ( $query->have_posts() ) : ?>
                 <div class="rawadd-article-main has-rawadd-loader">
 					<?php Fns::loader_spin() ?>
-                    <div class="row rawadd-article-wrap">
+                    <div class="row rawadd-article-wrap <?php echo esc_attr( $main_wrapper_class ); ?>">
 						<?php
 						$count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
 							$sendData['count']                = $count;
 							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count ); ?>
                             <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
-								<?php Fns::get_template( "elementor/post-grid/{$sendData['layout']}", $sendData ); ?>
+								<?php Fns::get_template( "elementor/post-grid/{$sendData['layout']}", $sendData, '', $default_path ); ?>
                             </article>
 							<?php
 							$count ++;

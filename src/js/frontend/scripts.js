@@ -407,16 +407,32 @@
             });
         },
 
+        //Old Style
+        // masonary: function () {
+        //     if (typeof $.fn.masonry === 'function') {
+        //         var gridIsoContainer = $(".rawadd-masonry-grid");
+        //         if (gridIsoContainer.length) {
+        //             var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
+        //                 imageGallerIso.masonry({
+        //                     "columnWidth": ".blog-post-card"
+        //                 });
+        //             });
+        //         }
+        //     }
+        // },
+
         masonary: function () {
             if (typeof $.fn.masonry === 'function') {
-                var gridIsoContainer = $(".rawadd-masonry-grid");
-                if (gridIsoContainer.length) {
-                    var imageGallerIso = gridIsoContainer.imagesLoaded(function () {
-                        imageGallerIso.masonry({
-                            "columnWidth": ".blog-post-card"
-                        });
-                    });
-                }
+                var masonryGrid = $('.rawadd-masonry-grid').masonry({
+                    itemSelector: '.blog-post-card',
+                    columnWidth: '.blog-post-card',
+                    percentPosition: true
+                });
+
+                // Trigger layout after images load
+                masonryGrid.imagesLoaded().progress(function () {
+                    masonryGrid.masonry('layout');
+                });
             }
         },
 

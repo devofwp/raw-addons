@@ -186,46 +186,11 @@ trait PostTraits {
 		$object->add_control(
 			'field_visibility',
 			[
-				'label'     => __( 'Field Visibility', 'raw-addons' ),
+				'label'     => __( 'Visibility', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
-
-		$object->add_control(
-			'ajax_filter',
-			[
-				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => false,
-			]
-		);
-
-		$object->add_control(
-			'section_title_visibility',
-			[
-				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => false,
-				'condition'    => [
-					'ajax_filter' => 'yes',
-				]
-			]
-		);
-
-		$object->add_control(
-			'load_more',
-			[
-				'label'        => esc_html__( 'Load More', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => false,
-				'separator'    => 'after',
-			]
-		);
-
 
 		$object->add_control(
 			'thumbnail_visibility',
@@ -276,6 +241,64 @@ trait PostTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
+			]
+		);
+
+
+		$object->add_control(
+			'features_heading',
+			[
+				'label'     => __( 'Features', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$object->add_control(
+			'ajax_filter',
+			[
+				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
+			]
+		);
+
+		$object->add_control(
+			'section_title_visibility',
+			[
+				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
+				'condition'    => [
+					'ajax_filter' => 'yes',
+				]
+			]
+		);
+
+		$object->add_control(
+			'load_more',
+			[
+				'label'        => esc_html__( 'Load More', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
+			]
+		);
+
+		$object->add_control(
+			'masonry_layout',
+			[
+				'label'        => esc_html__( 'Masonry Layout', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => false,
+				'separator'    => 'after',
+				'description'  => esc_html__( 'Masonry works only for front-end', 'raw-addons' ),
+				'condition'    => [
+					'layout' => [ 'grid-1', 'grid-2', 'grid-3' ]
+				]
 			]
 		);
 
@@ -844,7 +867,7 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
-				'condition' => [
+				'condition'  => [
 					'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
 				]
 			]
@@ -867,7 +890,7 @@ trait PostTraits {
 					'selectors'  => [
 						'{{WRAPPER}} .has-big-image .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 					],
-					'condition' => [
+					'condition'  => [
 						'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
 					]
 				]

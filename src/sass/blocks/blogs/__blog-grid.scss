@@ -10,7 +10,9 @@
         }
     }
 
-
+    &.blog-grid .post-thumbnail-wrap {
+        margin-bottom: 20px;
+    }
 
     .excerpt-one-line & .entry-content,
     .title-one-line & .entry-title a {
