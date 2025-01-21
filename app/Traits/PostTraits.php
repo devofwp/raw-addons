@@ -1993,7 +1993,6 @@ trait PostTraits {
 			'grid-1'  => [
 				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-1.svg' ) ),
-
 			],
 			'grid-2'  => [
 				'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
