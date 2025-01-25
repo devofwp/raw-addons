@@ -10,6 +10,11 @@
     background: #d9d9d9;
     border: 1px solid #d9d9d9;
 }
+
+.raw-addons-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+}
+
 .elementor-label-block .elementor-control-image-selector-wrapper .image-selector-inner {
     background: #FFFFFF;
 }

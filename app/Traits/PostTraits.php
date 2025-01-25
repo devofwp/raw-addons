@@ -294,25 +294,12 @@ trait PostTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
-				'separator'    => 'after',
 				'description'  => esc_html__( 'Masonry works only for front-end', 'raw-addons' ),
 				'condition'    => [
 					'layout' => [ 'grid-1', 'grid-2', 'grid-3' ]
 				]
 			]
 		);
-
-
-		$object->add_control(
-			'query_settings',
-			[
-				'label'     => __( 'Query Settings', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->query( $object );
 
 		$object->end_controls_section();
 	}

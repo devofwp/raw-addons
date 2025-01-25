@@ -40,7 +40,7 @@ Start MailChim Style
 }
 
 .rawadd-mailchimp-wrap input[type="submit"]:hover {
-	background: var(--rawadd-primary-color);
+	background: $primary_color;
 }
 
 .rawadd-mailchimp-wrap .rawadd-animation-btn {
@@ -81,7 +81,7 @@ Start MailChim Style
 	margin-bottom: 10px;
 	padding: 5px 15px;
 	height: 52px;
-	border: 1px solid var(--rawadd-primary-color);
+	border: 1px solid $primary_color;
 }
 
 .site-footer .rawadd-mailchimp-wrap .rawadd-animation-btn,

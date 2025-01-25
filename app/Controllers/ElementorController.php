@@ -59,10 +59,7 @@ class ElementorController {
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'wp_ajax_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [
-			$this,
-			'select2_ajax_posts_filter_autocomplete'
-		] );
+		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
 		// Select2 ajax save data.
 		add_action( 'wp_ajax_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
 		add_action( 'wp_ajax_nopriv_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
@@ -79,8 +76,8 @@ class ElementorController {
 		$version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : RAW_ADDONS;
 
 		wp_enqueue_script(
-			'raw_addons-editor-script',
-			Fns::get_assets_url( 'js/elementor/rawSelect2.js' ),
+			'rawadd-editor-script',
+			Fns::get_assets_url( 'js/admin/el-editor.js' ),
 			[
 				'jquery',
 				'elementor-editor',

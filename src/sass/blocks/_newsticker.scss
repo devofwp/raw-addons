@@ -1,340 +1,281 @@
 @use '../abstract' as *;
+
 .rawadd-breaking-news-ticker {
-	display: block;
-	width: 100%;
-	background: #FFF;
-	height: 40px;
-	box-sizing: border-box;
-	position: relative;
-	line-height: 40px;
-	overflow: hidden;
-	border-radius: 2px;
-	text-align: auto;
-	font-size: 14px;
-	border: none;
+    display: block;
+    width: 100%;
+    background: #FFF;
+    height: 29px;
+    line-height: 29px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    text-align: left;
+    font-size: 14px;
+    border: none;
 
-	&.bn-fixed-top {
-		position: fixed;
-		left: 0;
-		right: 0;
-		top: 0;
-	}
+    &.bn-fixed-top {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+    }
 
-	&.bn-fixed-bottom {
-		position: fixed;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
+    &.bn-fixed-bottom {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
 
-	.bn-label {
-		left: 0;
-		top: 0;
-		bottom: 0;
-		height: 100%;
-		position: absolute;
-		background-color: #ce2525;
-		text-align: center;
-		color: #FFF;
-		font-weight: bold;
-		z-index: 3;
-		padding: 0 15px;
-		white-space: nowrap;
-	}
+    .bn-label {
+        left: 0;
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        position: absolute;
+        background-color: #222222;
+        text-align: center;
+        color: #FFF;
+        font-weight: normal;
+        z-index: 3;
+        padding: 0 15px;
+        white-space: nowrap;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+        font-size: .9em;
+        transition: 0.4s;
+        cursor: default;
+        column-gap: 8px;
 
-	.bn-news {
-		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		height: 100%;
-		right: 0;
-		overflow: hidden;
-	}
+        &:hover {
+            background-color: $primary_color;
+        }
 
-	.bn-news ul {
-		display: block;
-		height: 100%;
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		left: 0;
-		bottom: 0;
-		width: 100%;
-		position: absolute;
-	}
+        .breaking-title {
+            padding-top: 2px;
+        }
+    }
 
-	.bn-news ul li {
-		white-space: nowrap;
-		overflow: hidden !important;
-		text-overflow: ellipsis;
-		text-decoration: none;
-		-webkit-transition: color .2s linear;
-		-moz-transition: color .2s linear;
-		-o-transition: color .2s linear;
-		transition: color .2s linear;
-		position: absolute;
-		width: 100%;
-		display: none;
-		color: #333;
-	}
+    .bn-news {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        right: 0;
+        overflow: hidden;
+    }
 
-	.bn-news ul li a {
-		white-space: nowrap;
-		text-overflow: ellipsis;
-		text-decoration: none;
-		padding: 0 10px;
-		color: #333;
-		position: relative;
-		display: block;
-		overflow: hidden;
-	}
+    .bn-news ul {
+        display: block;
+        height: 100%;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        position: absolute;
+    }
 
-	.bn-news ul li a:hover {
-		color: #069;
-	}
+    .bn-news ul li {
+        white-space: nowrap;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+        text-decoration: none;
+        -webkit-transition: color .2s linear;
+        -moz-transition: color .2s linear;
+        -o-transition: color .2s linear;
+        transition: color .2s linear;
+        position: absolute;
+        width: 100%;
+        display: none;
+        color: #333;
+    }
 
-	.bn-loader-text {
-		padding: 0 10px;
-	}
+    .bn-news ul li a {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-decoration: none;
+        padding: 0 10px;
+        color: #333;
+        position: relative;
+        display: block;
+        overflow: hidden;
+    }
 
-	.bn-seperator {
-		display: inline-block;
-		float: left;
-		margin-right: 15px;
-		width: 30px;
-		height: 40px;
-		background-position: center;
-		background-size: contain;
-		background-repeat: no-repeat;
-		position: relative;
-	}
+    .bn-news ul li a:hover {
+        color: #069;
+    }
 
-	.bn-seperator.bn-news-dot {
-		margin-right: 0;
-	}
+    .bn-loader-text {
+        padding: 0 10px;
+    }
 
-	.bn-seperator.bn-news-dot:after {
-		content: '';
-		position: absolute;
-		width: 8px;
-		height: 8px;
-		background: #333;
-		border-radius: 50%;
-		top: 50%;
-		margin-top: -4px;
-		left: 50%;
-		margin-left: -4px;
-	}
+    .bn-seperator {
+        display: inline-block;
+        float: left;
+        margin-right: 15px;
+        width: 30px;
+        height: 40px;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        position: relative;
+    }
 
-	.bn-prefix {
-		color: #d65d7a;
-		margin-right: 15px;
-		padding-left: 10px;
-	}
+    .bn-seperator.bn-news-dot {
+        margin-right: 0;
+    }
 
-	.bn-positive {
-		color: #0b8457;
-		font-weight: bold;
-	}
+    .bn-seperator.bn-news-dot:after {
+        content: '';
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #333;
+        border-radius: 50%;
+        top: 50%;
+        margin-top: -4px;
+        left: 50%;
+        margin-left: -4px;
+    }
 
-	.bn-negative {
-		color: #dc2f2f;
-		font-weight: bold;
-	}
+    .bn-prefix {
+        color: #d65d7a;
+        margin-right: 15px;
+        padding-left: 10px;
+    }
 
-	.bn-controls {
-		width: auto;
-		right: 0;
-		top: 0;
-		bottom: 0;
-		height: 100%;
-		display: flex;
-		gap: 1px;
-		position: absolute;
-		-webkit-touch-callout: none;
-		-webkit-user-select: none;
-		-khtml-user-select: none;
-		-moz-user-select: none;
-		-ms-user-select: none;
-		user-select: none;
-		border-radius: 30px;
-		overflow: hidden;
+    .bn-positive {
+        color: #0b8457;
+        font-weight: bold;
+    }
 
-		button {
-			color: #999999;
-			flex: 1 0 33%;
-			height: 100%;
-			cursor: pointer;
-			border: none;
-			text-align: center;
-			background-color: #f6f6f6;
-			outline: none;
-			padding: 0;
-			width: 40px;
-			display: flex;
-			justify-content: center;
-			align-items: center;
+    .bn-negative {
+        color: #dc2f2f;
+        font-weight: bold;
+    }
 
-			&:hover {
-				background-color: #EEE;
-			}
+    .bn-controls {
+        right: 0;
+        bottom: 0;
+        top: 0;
+        display: flex;
+        gap: 3px;
+        position: absolute;
+        overflow: hidden;
+        height: 100%;
+        align-items: center;
 
-		}
-	}
+        button {
+            color: #222;
+            flex: 1;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            background-color: #f6f6f6;
+            outline: none;
+            padding: 0;
+            width: 30px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
 
-	//Arrow Button
-	.bn-arrow {
-		margin: 0;
-		display: inline-block;
-		height: 8px;
-		position: relative;
-		width: 8px;
+            &:hover {
+                background-color: $primary_color;
+                color: $white_color;
+            }
 
-		&:after {
-			border-bottom-style: solid;
-			border-bottom-width: 2px;
-			border-right-style: solid;
-			border-right-width: 2px;
-			content: '';
-			display: inline-block;
-			height: 8px;
-			left: 0;
-			position: absolute;
-			top: 0;
-			width: 8px;
-		}
+        }
+    }
 
-		&.bn-next {
-			-moz-transform: rotate(315deg);
-			-ms-transform: rotate(315deg);
-			-webkit-transform: rotate(315deg);
-			transform: rotate(315deg);
-			left: -3px;
-		}
+    //Arrow Button
+    .bn-arrow {
+        display: flex;
+    }
 
-		&.bn-prev {
-			-moz-transform: rotate(135deg);
-			-ms-transform: rotate(135deg);
-			-webkit-transform: rotate(135deg);
-			transform: rotate(135deg);
-			left: 3px;
-		}
+    //Play button
 
-		&::after {
-			border-color: currentColor;
-		}
+    .bn-action i {
+        display: none;
+    }
 
-		&::before {
-			background-color: currentColor;
-		}
-	}
+    .bn-play {
+        i.play-icon {
+            display: block;
+        }
+    }
 
 
-	//Play button
-	.bn-play {
-		position: relative;
-		background: currentColor;
-		width: 0;
-		height: 12px;
-		display: inline-block;
-		margin-left: -5px;
+    .bn-pause {
+        i.pause-icon {
+            display: block;
+        }
+    }
 
-		&:after {
-			left: 100%;
-			top: 50%;
-			border: solid transparent;
-			content: " ";
-			height: 0;
-			width: 0;
-			position: absolute;
-			pointer-events: none;
-			border-color: rgba(136, 183, 213, 0);
-			border-left-color: currentColor;
-			border-width: 6px;
-			margin-top: -6px;
-		}
-	}
-
-
-	.bn-pause {
-		position: relative;
-		width: 0;
-		height: 12px;
-		display: inline-block;
-		left: -1px;
-
-		&::before {
-			position: absolute;
-			content: "";
-			width: 2px;
-			height: 100%;
-			left: 3px;
-			background-color: currentColor;
-		}
-
-		&::after {
-			position: absolute;
-			content: "";
-			width: 2px;
-			height: 100%;
-			left: -3px;
-			background-color: currentColor;
-		}
-	}
+    .elementor-icon {
+        font-size: 1em;
+    }
 }
 
 .bn-direction-rtl {
-	direction: rtl;
+    direction: rtl;
 
-	.bn-label {
-		left: auto;
-		right: 0;
-	}
+    .bn-label {
+        left: auto;
+        right: 0;
+    }
 
-	.bn-controls {
-		right: auto;
-		left: 0;
-		button {
-			border-radius: 0;
-			border-left: none;
-			border-right: solid 1px #EEE;
-		}
-	}
+    .bn-controls {
+        right: auto;
+        left: 0;
 
-	.bn-seperator {
-		margin-left: 15px;
-		margin-right: 0;
-		float: right;
-	}
+        button {
+            border-radius: 0;
+            border-left: none;
+            border-right: solid 1px #EEE;
+        }
+    }
 
-	.bn-prefix {
-		margin-left: 15px;
-		margin-right: 0;
-		padding-left: 0;
-		padding-right: 10px;
-	}
+    .bn-seperator {
+        margin-left: 15px;
+        margin-right: 0;
+        float: right;
+    }
+
+    .bn-prefix {
+        margin-left: 15px;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 10px;
+    }
 }
 
 
 .bn-effect-scroll {
-	.bn-news ul {
-		display: block;
-		width: 100%;
-		position: relative;
-	}
+    .bn-news ul {
+        display: block;
+        width: 100%;
+        position: relative;
+    }
 
-	.bn-news ul li {
-		position: relative;
-		width: auto;
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-	}
+    .bn-news ul li {
+        position: relative;
+        width: auto;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-	&.bn-direction-rtl .bn-news ul li {
-		float: right;
-	}
+    &.bn-direction-rtl .bn-news ul li {
+        float: right;
+    }
 }
 
 

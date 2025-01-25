@@ -51,7 +51,10 @@ mix.sass('src/sass/style.scss', `assets/css/style${min}.css`).sass('src/sass/set
 
 //Front-end
 mix.scripts('src/js/frontend/scripts.js', `assets/js/frontend/scripts${min}.js`)
+
+//Admin js
 mix.scripts('src/js/admin/admin.js', `assets/js/admin/admin${min}.js`)
+mix.scripts('src/js/admin/el-editor.js', `assets/js/admin/el-editor.js`)
 
 //Lib frontend
 mix.scripts('src/lib/waypoints.js', `assets/js/lib/waypoints.min.js`)
@@ -61,6 +64,7 @@ mix.scripts('src/lib/magnific-popup.js', `assets/js/lib/magnific-popup.min.js`)
 mix.scripts('src/lib/counterup.js', `assets/js/lib/counterup.min.js`)
 mix.scripts('src/lib/enllax.js', `assets/js/lib/enllax.min.js`)
 mix.scripts('src/lib/smooth-scroll.js', `assets/js/lib/smooth-scroll.min.js`)
+mix.scripts('src/lib/newsticker.js', `assets/js/lib/newsticker.min.js`)
 
 //Lib admin
 mix.scripts('src/lib/rawadd-color-picker.js', `assets/js/lib/rawadd-color-picker.js`)
@@ -68,6 +72,7 @@ mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`
 mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
 mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
 mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
+
 //Settings js
 // mix.scripts('src/lib/sweetalert.js', `assets/js/lib/sweetalert.js`)
 // mix.scripts('src/js/admin/rtrb-admin-settings.js', 'assets/js/admin/rtrb-admin-settings.js')
@@ -84,6 +89,7 @@ if (mix.inProduction()) {
         'src/lib/magnific-popup.js',
         'src/lib/counterup.js',
         'src/lib/enllax.js',
+        'src/lib/newsticker.js',
         'src/lib/smooth-scroll.js',
         'src/js/frontend/scripts.js',
     ], 'assets/js/frontend/frontend.min.js')

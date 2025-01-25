@@ -14,6 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 trait QueryTraits {
 	protected function query( $object ) {
+
+		$object->start_controls_section(
+			'query_section',
+			[
+				'label' => esc_html__( 'Query', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
 		$object->add_control(
 			'post_limit',
 			[
@@ -135,5 +144,7 @@ trait QueryTraits {
 				],
 			]
 		);
+
+		$object->end_controls_section();
 	}
 }

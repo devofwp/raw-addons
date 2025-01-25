@@ -47,7 +47,7 @@ class PostFlex extends ElementorBase {
 	protected function register_controls() {
 		//Layout
 		$this->layout( $this );
-
+		$this->query( $this );
 		//Post Content
 		$this->thumbnail_settings( $this );
 		$this->title_settings( $this );

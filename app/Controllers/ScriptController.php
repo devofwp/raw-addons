@@ -76,13 +76,19 @@ class ScriptController {
 				'enqueue' => TRUE,
 			],
 			[
+				'handle'  => 'newsticker',
+				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/newsticker.min.js',
+				'deps'    => '',
+				'footer'  => TRUE,
+				'enqueue' => TRUE,
+			],
+			[
 				'handle'  => 'smooth-scroll',
 				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/smooth-scroll.min.js',
 				'deps'    => '',
 				'footer'  => TRUE,
 				'enqueue' => TRUE,
 			],
-
 			[
 				'handle'  => 'raw-addons-main',
 				'src'     => RAW_ADDONS_BASE_URL . "assets/js/frontend/scripts{$min_suffix}.js",

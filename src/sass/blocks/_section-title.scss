@@ -51,17 +51,15 @@ Section Title
 .section-title-wrapper .top-sub-title {
 	font-size: 15px;
 	line-height: 25px;
-	display: flex;
 	align-items: center;
 	margin-bottom: 10px;
 	font-family: var(--rawadd-heading-font);
 	text-transform: uppercase;
-	color: var(--rawadd-primary-color);
+	color: $primary_color;
 	font-weight: 500;
 	letter-spacing: 1.1px;
 	gap:5px;
 	display: flex;
-	gap: 5px;
 }
 
 .section-title-wrapper .top-sub-title i {

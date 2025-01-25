@@ -28,9 +28,9 @@ class Select2AjaxControl extends Base_Data_Control {
 	}
 
 	public function enqueue() {
-		wp_enqueue_script( 'raw_addons-editor-script' );
+		wp_enqueue_script( 'rawadd-editor-script' );
 		wp_localize_script(
-			'raw_addons-editor-script',
+			'rawadd-editor-script',
 			'rawaddSelect2Obj',
 			[
 				'ajaxurl'     => esc_url( admin_url( 'admin-ajax.php' ) ),

@@ -95,12 +95,11 @@
 		}
 
 		ul li:not(.category, .tag) {
-			color: var(--rawadd-primary-color);
+			color: $primary_color;
 			border: 1px solid $border_color;
 			border-radius: 6px;
 			min-height: 32px;
 			padding: 0 12px;
-			color: $primary_color;
 
 			a {
 				color: $primary_color;

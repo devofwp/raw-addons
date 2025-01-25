@@ -48,6 +48,15 @@ class NewsTicker extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$this->general_settings();
+		$this->query( $this );
+		$this->breaking_title();
+		$this->post_title();
+		$this->newsticker_controls();
+		$this->wrapper_controls();
+	}
+
+	protected function general_settings() {
 		$this->start_controls_section(
 			'sec_general',
 			[
@@ -57,11 +66,45 @@ class NewsTicker extends ElementorBase {
 		);
 
 		$this->add_control(
+			'layout',
+			[
+				'type'         => 'raw-addons-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
+				'options'      => [
+					'1' => [
+						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/newsticker-1.svg' ) ),
+					],
+					'2' => [
+						'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-2.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'3' => [
+						'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-2.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'4' => [
+						'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-1.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+				],
+				'classes'      => 'raw-addons-col-2',
+				'default'      => '1',
+				'prefix_class' => 'style-',
+				'render_type'  => 'template',
+			]
+		);
+
+		$this->add_control(
 			'breaking_title',
 			[
 				'label'   => esc_html__( 'Breaking Title', 'neeon-core' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Breaking', 'neeon-core' ),
+				'default' => esc_html__( 'Breaking News', 'neeon-core' ),
 			]
 		);
 
@@ -88,20 +131,6 @@ class NewsTicker extends ElementorBase {
 					'fade'        => esc_html__( 'Fade', 'neeon-core' ),
 				],
 				'default' => 'slide-left',
-			]
-		);
-
-		$this->add_control(
-			'separator_icon',
-			[
-				'label'            => __( 'Separator Icon', 'raw-addons' ),
-				'type'             => Controls_Manager::ICONS,
-				'fa4compatibility' => 'icon',
-				'skin'             => 'inline',
-				'label_block'      => false,
-				'condition'        => [
-					'effect' => 'scroll',
-				],
 			]
 		);
 
@@ -143,6 +172,9 @@ class NewsTicker extends ElementorBase {
 				'label_on'     => esc_html__( 'Custom', 'textdomain' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
+				'condition' => [
+					'position' => ['fixed-top', 'fixed-bottom']
+				]
 			]
 		);
 
@@ -188,7 +220,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'right_pos',
 			[
-				'label'      => __( 'Top', 'raw-addons' ),
+				'label'      => __( 'Right', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -205,7 +237,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'bottom_pos',
 			[
-				'label'      => __( 'Top', 'raw-addons' ),
+				'label'      => __( 'Bottom', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -224,40 +256,15 @@ class NewsTicker extends ElementorBase {
 
 
 		$this->add_control(
-			'themeColor',
-			[
-				'type'  => Controls_Manager::COLOR,
-				'label' => esc_html__( 'Theme Color', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'fontSize',
-			[
-				'type'        => Controls_Manager::NUMBER,
-				'label'       => esc_html__( 'Font Size', 'raw-addons' ),
-				'placeholder' => 16,
-				'min'         => 10,
-			]
-		);
-
-		$this->add_control(
 			'height',
 			[
 				'type'        => Controls_Manager::NUMBER,
 				'label'       => esc_html__( 'Height', 'raw-addons' ),
 				'placeholder' => 20,
-				'min'         => 20,
-			]
-		);
-
-		$this->add_control(
-			'borderWidth',
-			[
-				'type'        => Controls_Manager::NUMBER,
-				'label'       => esc_html__( 'Border Width', 'raw-addons' ),
-				'description' => esc_html__( 'Enter 0 for none', 'raw-addons' ),
-				'placeholder' => 1,
+				'min'         => 16,
+				'selectors'   => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'height: {{VALUE}}px;',
+				]
 			]
 		);
 
@@ -265,31 +272,27 @@ class NewsTicker extends ElementorBase {
 			'controls_visibility',
 			[
 				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label'     => esc_html__( 'Controls Visibility', 'raw-addons' ),
+				'label'     => esc_html__( 'Controls Button Visibility', 'raw-addons' ),
 				'label_on'  => esc_html__( 'On', 'raw-addons' ),
 				'label_off' => esc_html__( 'Off', 'raw-addons' ),
 				'default'   => 'yes',
 			]
 		);
 
-
 		$this->add_control(
-			'query',
+			'pause_visibility',
 			[
-				'label' => esc_html__( 'Query', 'neeon-core' ),
-				'type'  => Controls_Manager::HEADING,
+				'type'      => \Elementor\Controls_Manager::SWITCHER,
+				'label'     => esc_html__( 'Pause Button Visibility', 'raw-addons' ),
+				'label_on'  => esc_html__( 'On', 'raw-addons' ),
+				'label_off' => esc_html__( 'Off', 'raw-addons' ),
+				'default'   => 'yes',
+				'condition' => [
+					'controls_visibility' => 'yes',
+				]
 			]
 		);
-
-		$this->query( $this );
-
-
 		$this->end_controls_section();
-
-		$this->breaking_title();
-		$this->post_title();
-		$this->newsticker_controls();
-		$this->wrapper_controls();
 	}
 
 	protected function breaking_title() {
@@ -298,7 +301,6 @@ class NewsTicker extends ElementorBase {
 			[
 				'label' => __( 'Breaking Title', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-
 			]
 		);
 
@@ -356,6 +358,91 @@ class NewsTicker extends ElementorBase {
 				],
 			]
 		);
+
+
+		$this->add_control(
+			'breaking_title_icon_heading',
+			[
+				'type'  => Controls_Manager::HEADING,
+				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'breaking_icon',
+			[
+				'label'            => __( 'Breaking Icon', 'raw-addons' ),
+				'type'             => Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'skin'             => 'inline',
+				'label_block'      => false,
+			]
+		);
+
+		$this->add_control(
+			'breaking_icon_post',
+			[
+				'label'        => __( 'Icon Position', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SELECT,
+				'default'      => 'left',
+				'options'      => [
+					'left'  => esc_html__( 'Left', 'raw-addons' ),
+					'right' => esc_html__( 'Right', 'raw-addons' ),
+					'both'  => esc_html__( 'Both', 'raw-addons' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'breaking_icon_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'color: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'breaking_icon_size',
+			[
+				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 5,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'breaking_tune',
+			[
+				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => -10,
+						'max'  => 10,
+						'step' => 0.1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
+				],
+			]
+		);
+
+
 		$this->end_controls_section();
 	}
 
@@ -396,6 +483,55 @@ class NewsTicker extends ElementorBase {
 				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news a:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'post_title_icon_heading',
+			[
+				'type'  => Controls_Manager::HEADING,
+				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'post_title_icon',
+			[
+				'label'            => __( 'Post Title Icon', 'raw-addons' ),
+				'type'             => Controls_Manager::ICONS,
+				'fa4compatibility' => 'icon',
+				'skin'             => 'inline',
+				'label_block'      => false,
+			]
+		);
+
+		$this->add_control(
+			'post_title_icon_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news .elementor-icon' => 'color: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'post_title_size',
+			[
+				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 5,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -548,29 +684,30 @@ class NewsTicker extends ElementorBase {
 	 * @return void
 	 */
 	protected function render() {
-		$data       = $this->get_settings();
-		$args       = Fns::query_args( $data );
-		$query      = new \WP_Query( $args );
-		$ticker_obj = [
-			'position'    => $data['position'] ?? '',
-			'direction'   => $data['direction'] ?? '',
-			'effect'      => $data['effect'] ?? '',
-			'themeColor'  => $data['themeColor'] ?? '',
-			'borderWidth' => $data['borderWidth'] ?? '',
+		$data     = $this->get_settings();
+		$args     = Fns::query_args( $data );
+		$query    = new \WP_Query( $args );
+		$layout   = $data['layout'] ?? '1';
+		$sendData = [
+			'breaking_title'      => $data['breaking_title'],
+			'breaking_icon'       => $data['breaking_icon'],
+			'post_title_icon'     => $data['post_title_icon'],
+			'controls_visibility' => $data['controls_visibility'],
+			'pause_visibility'    => $data['pause_visibility'],
+			'breaking_icon_post'    => $data['breaking_icon_post'],
 		];
 
-		if ( $data['height'] > 20 ) {
-			$ticker_obj['height'] = $data['height'];
-		}
+		$ticker_obj = [
+			'position'  => $data['position'] ?? '',
+			'direction' => $data['direction'] ?? '',
+			'effect'    => $data['effect'] ?? '',
+			'height'    => $data['height'] > 20 ? $data['height'] : 30
+		];
 
-		if ( $data['fontSize'] > 10 ) {
-			$ticker_obj['fontSize'] = $data['fontSize'];
-		}
+		$sendData['ticker_obj'] = $ticker_obj;
+		$sendData['query']      = $query;
 
-		$data['ticker_obj'] = $ticker_obj;
-		$data['query']      = $query;
-
-		Fns::get_template( "elementor/news-ticker/style-1", $data );
+		Fns::get_template( "elementor/news-ticker/style-1", $sendData );
 	}
 
 }

@@ -576,7 +576,6 @@ class Fns {
 		$args = [
 			'post_type'           => 'post',
 			'ignore_sticky_posts' => 1,
-
 			'post_status' => 'publish',
 		];
 
@@ -631,7 +630,7 @@ class Fns {
 			$args['post__not_in'] = $data['exclude'];
 		}
 
-		if ( $data['offset'] ) {
+		if ( ! empty( $data['offset'] ) ) {
 			$args['offset'] = $data['offset'];
 		}
 
