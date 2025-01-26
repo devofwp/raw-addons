@@ -83,18 +83,38 @@ class NewsTicker extends ElementorBase {
 					],
 					'3' => [
 						'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-2.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-3.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'4' => [
 						'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-1.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-4.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'5' => [
+						'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-5.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'6' => [
+						'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-6.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'7' => [
+						'title'  => esc_html__( 'Layout 7', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-7.svg' ) ),
+						'is_pro' => ! rawAddons()->has_pro()
+					],
+					'8' => [
+						'title'  => esc_html__( 'Layout 8', 'raw-addons' ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-7.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 				],
 				'classes'      => 'raw-addons-col-2',
 				'default'      => '1',
-				'prefix_class' => 'style-',
+				'prefix_class' => 'ticker-style-',
 				'render_type'  => 'template',
 			]
 		);
@@ -135,20 +155,6 @@ class NewsTicker extends ElementorBase {
 		);
 
 		$this->add_control(
-			'direction',
-			[
-				'label'   => esc_html__( 'Direction', 'neeon-core' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					''    => esc_html__( '-Select-', 'neeon-core' ),
-					'ltr' => esc_html__( 'LTR', 'neeon-core' ),
-					'rtl' => esc_html__( 'RTL', 'neeon-core' ),
-				],
-				'default' => '',
-			]
-		);
-
-		$this->add_control(
 			'position',
 			[
 				'label'   => esc_html__( 'Position', 'neeon-core' ),
@@ -172,8 +178,8 @@ class NewsTicker extends ElementorBase {
 				'label_on'     => esc_html__( 'Custom', 'textdomain' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'condition' => [
-					'position' => ['fixed-top', 'fixed-bottom']
+				'condition'    => [
+					'position' => [ 'fixed-top', 'fixed-bottom' ]
 				]
 			]
 		);
@@ -262,6 +268,7 @@ class NewsTicker extends ElementorBase {
 				'label'       => esc_html__( 'Height', 'raw-addons' ),
 				'placeholder' => 20,
 				'min'         => 16,
+				'render_type' => 'template',
 				'selectors'   => [
 					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'height: {{VALUE}}px;',
 				]
@@ -292,6 +299,29 @@ class NewsTicker extends ElementorBase {
 				]
 			]
 		);
+
+		$this->add_control(
+		    'ticker_primary_color',
+		    [
+		        'type'      => Controls_Manager::COLOR,
+		        'label'     => esc_html__( 'Primary Color', 'neuzin-core' ),
+		        'selectors' => [
+		            'body {{WRAPPER}} .rawadd-breaking-news-ticker' => '--ticker-primary-color: {{VALUE}};',
+		        ],
+		    ]
+		);
+
+		$this->add_control(
+		    'ticker_secondary_color',
+		    [
+		        'type'      => Controls_Manager::COLOR,
+		        'label'     => esc_html__( 'Secondary Color', 'neuzin-core' ),
+		        'selectors' => [
+		            'body {{WRAPPER}} .rawadd-breaking-news-ticker' => '--ticker-secondary-color: {{VALUE}};',
+		        ],
+		    ]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -309,7 +339,7 @@ class NewsTicker extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label',
+				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label',
 			]
 		);
 
@@ -320,7 +350,7 @@ class NewsTicker extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -332,7 +362,7 @@ class NewsTicker extends ElementorBase {
 				'allowed_dimensions' => 'horizontal',
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -343,7 +373,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -354,11 +384,29 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label' => 'background-color: {{VALUE}} !important;',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'background-color: {{VALUE}} !important;',
 				],
 			]
 		);
 
+		$this->add_responsive_control(
+			'breaking_title_tune',
+			[
+				'label'      => __( 'Title Offset Y', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => - 10,
+						'max'  => 10,
+						'step' => 0.1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'transform: translateY({{SIZE}}px);',
+				],
+			]
+		);
 
 		$this->add_control(
 			'breaking_title_icon_heading',
@@ -376,20 +424,27 @@ class NewsTicker extends ElementorBase {
 				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',
 				'label_block'      => false,
+				'default'          => [
+					'value'   => 'fas fa-bolt',
+					'library' => 'fa-solid',
+				],
 			]
 		);
 
 		$this->add_control(
 			'breaking_icon_post',
 			[
-				'label'        => __( 'Icon Position', 'raw-addons' ),
-				'type'         => \Elementor\Controls_Manager::SELECT,
-				'default'      => 'left',
-				'options'      => [
+				'label'     => __( 'Icon Position', 'raw-addons' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'left',
+				'options'   => [
 					'left'  => esc_html__( 'Left', 'raw-addons' ),
 					'right' => esc_html__( 'Right', 'raw-addons' ),
 					'both'  => esc_html__( 'Both', 'raw-addons' ),
 				],
+				'condition' => [
+					'breaking_icon[value]!' => '',
+				]
 			]
 		);
 
@@ -397,10 +452,13 @@ class NewsTicker extends ElementorBase {
 			'breaking_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'color: {{VALUE}} !important;',
 				],
+				'condition' => [
+					'breaking_icon[value]!' => '',
+				]
 			]
 		);
 
@@ -418,27 +476,33 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
+				'condition'  => [
+					'breaking_icon[value]!' => '',
+				]
 			]
 		);
 
 		$this->add_responsive_control(
-			'breaking_tune',
+			'breaking_icon_tune',
 			[
 				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
-						'min'  => -10,
+						'min'  => - 10,
 						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
 				],
+				'condition'  => [
+					'breaking_icon[value]!' => '',
+				]
 			]
 		);
 
@@ -461,7 +525,7 @@ class NewsTicker extends ElementorBase {
 			[
 				'name'     => 'post_title_typo',
 				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news a',
+				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a',
 			]
 		);
 
@@ -471,7 +535,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -482,11 +546,28 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
-
+		$this->add_responsive_control(
+			'post_title_tune',
+			[
+				'label'      => __( 'Title Offset Y', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => - 10,
+						'max'  => 10,
+						'step' => 0.1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a' => 'transform: translateY({{SIZE}}px);',
+				],
+			]
+		);
 		$this->add_control(
 			'post_title_icon_heading',
 			[
@@ -500,9 +581,13 @@ class NewsTicker extends ElementorBase {
 			[
 				'label'            => __( 'Post Title Icon', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
-				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',
 				'label_block'      => false,
+				'fa4compatibility' => 'icon',
+				'default'          => [
+					'value'   => 'far fa-dot-circle',
+					'library' => 'fa-regular',
+				],
 			]
 		);
 
@@ -512,8 +597,11 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news .elementor-icon' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'color: {{VALUE}} !important;',
 				],
+				'condition' => [
+					'post_title_icon[value]!' => '',
+				]
 			]
 		);
 
@@ -531,7 +619,53 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-news .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+				'condition'  => [
+					'post_title_icon[value]!' => '',
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'title_icon_tune',
+			[
+				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => - 10,
+						'max'  => 10,
+						'step' => 0.1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'transform: translateY({{SIZE}}px);',
+				],
+				'condition'  => [
+					'post_title_icon[value]!' => '',
+				]
+			]
+		);
+
+
+		$this->add_control(
+			'title_spacing',
+			[
+				'label'              => __( 'Icon Spacing', 'neuzin-core' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'selectors'          => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'allowed_dimensions' => 'horizontal',
+				'default'            => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
 				],
 			]
 		);
@@ -539,25 +673,118 @@ class NewsTicker extends ElementorBase {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Controls
+	 *
+	 * @return void
+	 */
 	protected function newsticker_controls() {
 		$this->start_controls_section(
 			'controls_settings',
 			[
 				'label' => __( 'Controls', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-
 			]
 		);
 
 
 		$this->add_responsive_control(
-			'button_radius',
+			'Controls_wrap_radius',
 			[
-				'label'      => __( 'Radius', 'raw-addons' ),
+				'label'      => __( 'Controls Wrapper Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-controls' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_radius',
+			[
+				'label'      => __( 'Controls Button Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_width',
+			[
+				'label'      => __( 'Button Width', 'neuzin-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 10,
+						'max'  => 80,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'width:{{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_height',
+			[
+				'label'      => __( 'Button Height', 'neuzin-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 1,
+						'max'  => 60,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'height:{{SIZE}}{{UNIT}};max-height:100%;',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'btn_wrapper_position',
+			[
+				'label'      => __( 'Button Horizontal Position', 'neuzin-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 200,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => '--raadd-ticker-pos:{{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+
+		$this->add_responsive_control(
+			'button_gap',
+			[
+				'label'      => __( 'Button Gap', 'neuzin-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 30,
+						'step' => 0.5,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => 'gap:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -579,7 +806,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-controls button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -590,7 +817,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-controls button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -611,7 +838,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-controls button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -622,7 +849,7 @@ class NewsTicker extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .bn-controls button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -670,7 +897,7 @@ class NewsTicker extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+					'body {{WRAPPER}} .rawadd-breaking-news-ticker' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
 				],
 			]
 		);
@@ -694,14 +921,22 @@ class NewsTicker extends ElementorBase {
 			'post_title_icon'     => $data['post_title_icon'],
 			'controls_visibility' => $data['controls_visibility'],
 			'pause_visibility'    => $data['pause_visibility'],
-			'breaking_icon_post'    => $data['breaking_icon_post'],
+			'breaking_icon_post'  => $data['breaking_icon_post'],
 		];
 
+		$height_calculation = 40;
+		if ( ! empty( $data['height'] ) && $data['height'] > 20 ) {
+			$height_calculation = $data['height'];
+		} elseif ( '1' == $layout ) {
+			$height_calculation = 30;
+		}  elseif ( '8' == $layout ) {
+			$height_calculation = 60;
+		}
 		$ticker_obj = [
 			'position'  => $data['position'] ?? '',
-			'direction' => $data['direction'] ?? '',
+			'direction' => is_rtl() ? 'rtl' : 'ltr',
 			'effect'    => $data['effect'] ?? '',
-			'height'    => $data['height'] > 20 ? $data['height'] : 30
+			'height'    => intval( $height_calculation )
 		];
 
 		$sendData['ticker_obj'] = $ticker_obj;

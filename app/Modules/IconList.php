@@ -56,7 +56,7 @@ class IconList {
 			"raw-icon-biking-mountain"           => "biking-mountain",
 			"raw-icon-bird"                      => "bird",
 			"raw-icon-bolt"                      => "bolt",
-			"raw-icon-bolt-thin"                 => "bolt-thin",
+			"raw-icon-bolt-circle"               => "bolt-circle",
 			"raw-icon-book-alt"                  => "book-alt",
 			"raw-icon-bookmark"                  => "bookmark",
 			"raw-icon-books"                     => "books",

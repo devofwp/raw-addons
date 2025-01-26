@@ -15,52 +15,57 @@
  */
 
 use Elementor\Icons_Manager;
+
 ?>
 <?php if ( $query->have_posts() ) : ?>
     <div class="rawadd-breaking-news-ticker rawadd-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
 		<?php if ( $breaking_title ) : ?>
-            <div class="bn-label">
-	            <?php
-	            if ( ! empty( $breaking_icon['value'] ) && in_array($breaking_icon_post, [ 'left', 'both' ]) ) {
-		            echo "<span class='elementor-icon'>";
-		            Icons_Manager::render_icon( $breaking_icon );
-                    echo "</span>";
-	            }
-	            ?>
+            <div class="ticker-label">
+				<?php
+				if ( ! empty( $breaking_icon['value'] ) && in_array( $breaking_icon_post, [ 'left', 'both' ] ) ) {
+					echo "<span class='elementor-icon'>";
+					Icons_Manager::render_icon( $breaking_icon );
+					echo "</span>";
+				}
+				?>
                 <span class="breaking-title"><?php echo esc_html( $breaking_title ); ?></span>
-	            <?php
-	            if ( ! empty( $breaking_icon['value'] ) && in_array($breaking_icon_post, [ 'right', 'both' ]) ) {
-		            echo "<span class='elementor-icon'>";
-		            Icons_Manager::render_icon( $breaking_icon );
-		            echo "</span>";
-	            }
-	            ?>
+				<?php
+				if ( ! empty( $breaking_icon['value'] ) && in_array( $breaking_icon_post, [ 'right', 'both' ] ) ) {
+					echo "<span class='elementor-icon'>";
+					Icons_Manager::render_icon( $breaking_icon );
+					echo "</span>";
+				}
+				?>
             </div>
 		<?php endif; ?>
-        <div class="bn-news">
+        <div class="ticker-news">
             <ul>
 				<?php while ( $query->have_posts() ) : $query->the_post(); ?>
                     <li>
-	                    <?php
-	                    if ( ! empty( $post_title_icon['value'] ) ) {
-		                    echo "<span class='elementor-icon'>";
-		                    Icons_Manager::render_icon( $post_title_icon );
-		                    echo "</span>";
-	                    }
-	                    ?>
-                        <a href="<?php the_permalink(); ?>"><?php the_title() ?></a>
-
+                        <a href="<?php the_permalink(); ?>">
+							<?php
+							if ( ! empty( $post_title_icon['value'] ) ) {
+								echo "<span class='elementor-icon'>";
+								Icons_Manager::render_icon( $post_title_icon );
+								echo "</span>";
+							}
+							?>
+                            <span class="title"><?php the_title() ?></span>
+                        </a>
                     </li>
 				<?php endwhile; ?>
             </ul>
         </div>
-		<?php if ( $controls_visibility ) : ?>
-            <div class="bn-controls">
-                <button><span class="bn-arrow bn-prev"><i class="raw-icon-angle-left"></i></span></button>
+		<?php if ( $controls_visibility ) :
+			$left = is_rtl() ? 'right' : 'left';
+			$right = is_rtl() ? 'left' : 'right';
+			?>
+            <div class="ticker-controls">
+                <button class="ticker-arrow"><span class="bn-prev"><i class="raw-icon-angle-<?php echo esc_attr($left) ?>"></i></span></button>
 				<?php if ( $pause_visibility ) : ?>
-                    <button><span class="bn-action"><i class="raw-icon-pause-thin pause-icon"></i><i class="raw-icon-play play-icon"></i></span></button>
+                    <button class="ticker-pause"><span class="ticker-action"><i class="raw-icon-pause-thin pause-icon"></i><i class="raw-icon-play play-icon"></i></span></button>
 				<?php endif; ?>
-                <button><span class="bn-arrow bn-next"><i class="raw-icon-angle-right"></i></span></button>
+                <button class="ticker-arrow"><span class="bn-next"><i class="raw-icon-angle-<?php echo esc_attr($right) ?>"></i></span></button>
             </div>
 		<?php endif; ?>
     </div>

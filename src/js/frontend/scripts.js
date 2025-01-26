@@ -124,6 +124,7 @@
         newsTicker: function () {
             $('.rawadd-newsticker').each(function (e) {
                 var element = $(this);
+                element.css('opacity','1')
                 var data = element.data('newsticker');
                 if ($.fn.breakingNews) {
                     element.breakingNews(data);
