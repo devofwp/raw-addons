@@ -27,6 +27,8 @@
 .elementor-control-image-selector-wrapper .elementor-image-selector-label {
     display: flex;
     border: 2px solid transparent;
+    outline: 0.5px solid transparent;
+    outline-offset: -3px;
     cursor: pointer;
     position: relative;
     background: #fff;
@@ -45,6 +47,7 @@
 .elementor-control-image-selector-wrapper .elementor-image-selector-label:hover,
 .elementor-control-image-selector-wrapper input:checked + .elementor-image-selector-label {
     border-color: #df0a5f;
+    outline-color: #FFF;
 }
 
 .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro {

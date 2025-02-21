@@ -92,11 +92,10 @@
         },
 
         button: function () {
-            const $rippleBtn = $("#ripple");
-            let $ripples = $("<span></span>");
+            const $rippleBtn = $(".rawadd-btn-ripple .rawadd-btn");
+            let $ripples = $("<span class='ripple'></span>");
             let clearTimeoutId;
 
-// If you want this effect on a click event instead of mouseover, replace "mouseover" with "click"
             $rippleBtn.on("mouseover", function (e) {
                 let x = e.clientX - $(this).offset().left;
                 let y = e.clientY - $(this).offset().top;

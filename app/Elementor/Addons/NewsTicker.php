@@ -74,41 +74,41 @@ class NewsTicker extends ElementorBase {
 				'options'      => [
 					'1' => [
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/newsticker-1.svg' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-1.svg' ) ),
 					],
 					'2' => [
 						'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-2.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-2.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'3' => [
 						'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-3.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-3.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'4' => [
 						'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-4.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-4.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'5' => [
 						'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-5.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-5.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'6' => [
 						'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-6.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-6.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'7' => [
 						'title'  => esc_html__( 'Layout 7', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-7.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-7.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 					'8' => [
 						'title'  => esc_html__( 'Layout 8', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/newsticker-7.svg' ) ),
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-7.svg' ) ),
 						'is_pro' => ! rawAddons()->has_pro()
 					],
 				],

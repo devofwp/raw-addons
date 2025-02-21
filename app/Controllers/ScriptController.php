@@ -34,67 +34,60 @@ class ScriptController {
 	 * @return void
 	 */
 	public function enqueue_scripts() {
-		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', TRUE );
+		$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 
 		$asset_loading = 'no';// get_options( 'raw_addons_assets_loading' );
 		$min_suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
 		$scripts = [
 			[
-				'handle'  => 'waypoints',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/waypoints.min.js',
-				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
-			],
-			[
 				'handle'  => 'slick',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/slick.min.js',
+				'src'     => RAW_ADDONS_BASE_URL . "assets/lib/slick/slick{$min_suffix}.js",
 				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
 			[
 				'handle'  => 'magnific-popup',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/magnific-popup.min.js',
+				'src'     => RAW_ADDONS_BASE_URL . "assets/lib/magnific-popup/jquery.magnific-popup{$min_suffix}.js",
 				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
-			[
-				'handle'  => 'counterup',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/counterup.min.js',
-				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
-			],
+//			[
+//				'handle'  => 'counterup',
+//				'src'     => RAW_ADDONS_BASE_URL . "assets/js/lib/counterup{$min_suffix}.js",
+//				'deps'    => '',
+//				'footer'  => true,
+//				'enqueue' => true,
+//			],
 			[
 				'handle'  => 'enllax',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/enllax.min.js',
+				'src'     => RAW_ADDONS_BASE_URL . "assets/lib/enllax/jquery.enllax{$min_suffix}.js",
 				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
 			[
 				'handle'  => 'newsticker',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/newsticker.min.js',
+				'src'     => RAW_ADDONS_BASE_URL . "assets/lib/newsticker/newsticker.min.js",
 				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
 			[
 				'handle'  => 'smooth-scroll',
-				'src'     => RAW_ADDONS_BASE_URL . 'assets/js/lib/smooth-scroll.min.js',
+				'src'     => RAW_ADDONS_BASE_URL . "assets/lib/smooth-scroll/smooth-scroll{$min_suffix}.js",
 				'deps'    => '',
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
 			[
 				'handle'  => 'raw-addons-main',
 				'src'     => RAW_ADDONS_BASE_URL . "assets/js/frontend/scripts{$min_suffix}.js",
 				'deps'    => [ 'jquery', 'imagesloaded' ],
-				'footer'  => TRUE,
-				'enqueue' => TRUE,
+				'footer'  => true,
+				'enqueue' => true,
 			],
 		];
 
@@ -103,7 +96,7 @@ class ScriptController {
 			wp_enqueue_script( 'raw-addons-main', RAW_ADDONS_BASE_URL . 'assets/js/frontend/frontend.min.js', [
 				'jquery',
 				'imagesloaded',
-			], self::get_version(), TRUE );
+			], self::get_version(), true );
 		} else {
 			//All JS register and enqueue
 			foreach ( $scripts as $script ) {
@@ -134,7 +127,7 @@ class ScriptController {
 	}
 
 	public static function after_enqueue_scripts() {
-		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', NULL, self::get_version(), TRUE );
+		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
 		//self::main_scripts();
 	}
 
@@ -144,7 +137,6 @@ class ScriptController {
 	 * @return void
 	 */
 	public static function load_styles_and_scripts( $screen ) {
-
 
 
 		/*wp_localize_script(
@@ -173,8 +165,8 @@ class ScriptController {
 					'jquery',
 					'wp-util',
 				],
-				NULL,
-				TRUE
+				null,
+				true
 			);
 
 			wp_enqueue_script(
@@ -182,7 +174,7 @@ class ScriptController {
 				RAW_ADDONS_BASE_URL . 'assets/js/admin/rtrb-admin-settings.js',
 				[ 'jquery' ],
 				self::get_version(),
-				TRUE
+				true
 			);
 
 			$rawParams = apply_filters(
@@ -204,7 +196,7 @@ class ScriptController {
 				'raw-settings',
 				RAW_ADDONS_BASE_URL . 'assets/css/admin/settings.css',
 				'',
-				NULL
+				null
 			);
 		}
 	}
@@ -216,9 +208,9 @@ class ScriptController {
 		wp_enqueue_script( 'wp-color-picker' );
 		wp_enqueue_media();
 
-		wp_enqueue_script( 'jquery-ui-datepicker' );
-		wp_enqueue_script( 'jquery-timepicker', RAW_ADDONS_BASE_URL . 'assets/js/lib/jquery.timepicker.js', [ 'jquery' ], self::get_version() );
-		wp_enqueue_script( 'select2', RAW_ADDONS_BASE_URL . 'assets/js/lib/select2.min.js', [ 'jquery' ], self::get_version() );
+	//	wp_enqueue_script( 'jquery-ui-datepicker' );
+	//	wp_enqueue_script( 'jquery-timepicker', RAW_ADDONS_BASE_URL . 'assets/js/lib/jquery.timepicker.js', [ 'jquery' ], self::get_version() );
+	//	wp_enqueue_script( 'select2', RAW_ADDONS_BASE_URL . 'assets/lib/select2/select2.min.js', [ 'jquery' ], self::get_version() );
 
 		wp_enqueue_script(
 			'raw-admin-script',
