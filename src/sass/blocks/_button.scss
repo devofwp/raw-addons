@@ -68,6 +68,56 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 }
 
+
+/** General Style
+ *****************/
+
+.icon-move-x-yes .rawadd-btn:hover :is(i, svg) {
+    transform: translateX(8px);
+}
+
+[dir="rtl"] .icon-move-x-yes .rawadd-btn:hover :is(i, svg) {
+    transform: translateX(-8px);
+}
+
+/** Animation
+ *****************/
+@keyframes borderAnimation1 {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes borderAnimation2 {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes borderAnimation3 {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes borderAnimation4 {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
 /* Button Ripple
  ***************************/
 .rawadd-btn-default .rawadd-btn {
@@ -526,7 +576,6 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         color: $buttonPrimary;
     }
 
-
     .rawadd-btn-link {
         position: relative;
 
@@ -564,7 +613,6 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 
     .rawadd-btn {
-
         &:before,
         &:after {
             position: absolute;
@@ -679,10 +727,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /* slide-cricle button
  ***************************/
 .rawadd-btn-slide-cricle {
-
-
     .rawadd-btn {
-
         background: none;
         border: 1px solid $buttonPrimary;
         overflow: hidden;
@@ -712,64 +757,5 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 }
 
 
-/* testttttttttttttt button
- ***************************/
-.rawadd-btn-testttttttttttttttttt {
-    .rawadd-btn-link {
-
-    }
-
-    .rawadd-btn {
-    }
-}
-
-/** General Style
- *****************/
-
-.icon-move-x-yes .rawadd-btn:hover :is(i, svg) {
-    transform: translateX(8px);
-}
-
-[dir="rtl"] .icon-move-x-yes .rawadd-btn:hover :is(i, svg) {
-    transform: translateX(-8px);
-}
-
-/** Animation
- *****************/
-@keyframes borderAnimation1 {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(100%);
-    }
-}
-
-@keyframes borderAnimation2 {
-    0% {
-        transform: translateY(-100%);
-    }
-    100% {
-        transform: translateY(100%);
-    }
-}
-
-@keyframes borderAnimation3 {
-    0% {
-        transform: translateX(100%);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
-}
-
-@keyframes borderAnimation4 {
-    0% {
-        transform: translateY(100%);
-    }
-    100% {
-        transform: translateY(-100%);
-    }
-}
 
 

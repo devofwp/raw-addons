@@ -140,7 +140,7 @@ class Button extends ElementorBase {
 					],
 
 				],
-				'classes'      => 'raw-addons-col-2',
+				'classes'      => 'raw-addons-col-3',
 				'default'      => 'default',
 				'prefix_class' => 'rawadd-btn-',
 				'render_type'  => 'template',
@@ -179,7 +179,7 @@ class Button extends ElementorBase {
 				'prefix_class' => 'animi-dir-',
 				'render_type'  => 'template',
 				'condition'    => [
-					'layout' => ['open-close', 'slide-border'],
+					'layout' => ['open-close', 'slide-border' ],
 				]
 			]
 		);

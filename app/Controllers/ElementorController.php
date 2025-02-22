@@ -15,6 +15,7 @@ use RawAddons\Traits\SingletonTraits;
 use RawAddons\Elementor\Core\ElementorCore;
 use RawAddons\Modules\IconList;
 use RawAddons\Elementor\Addons\SectionTitle;
+use RawAddons\Elementor\Addons\Slider;
 use RawAddons\Elementor\Addons\Button;
 use RawAddons\Elementor\Addons\Shape;
 use RawAddons\Elementor\Addons\InfoBox;
@@ -27,8 +28,6 @@ use RawAddons\Elementor\Addons\PricingTab;
 use RawAddons\Elementor\Addons\PostGrid;
 use RawAddons\Elementor\Addons\PostFlex;
 use RawAddons\Elementor\Addons\PostSlider;
-use RawAddons\Elementor\Addons\Projects;
-use RawAddons\Elementor\Addons\ProjectIsotope;
 use RawAddons\Elementor\Addons\VideoIcon;
 use RawAddons\Elementor\Addons\SocialIcon;
 use RawAddons\Elementor\Addons\ContactInfo;
@@ -112,6 +111,7 @@ class ElementorController {
 		$widgets = apply_filters( 'raw_addons_elemetor_widgets', [
 			SectionTitle::class,
 			Button::class,
+			Slider::class,
 			Shape::class,
 			Counter::class,
 			Marquee::class,
