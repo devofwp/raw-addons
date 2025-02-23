@@ -692,7 +692,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 600,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -704,7 +704,7 @@ class Slider_BackUp extends ElementorBase {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px'],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -852,7 +852,7 @@ class Slider_BackUp extends ElementorBase {
 			[
 				'name' => 'title_typography',
 				'label' => __('Typography', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2',
 			]
 		);
 
@@ -863,7 +863,7 @@ class Slider_BackUp extends ElementorBase {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#ffffff',
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -874,7 +874,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Title Color - 2', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2 span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2 span' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -897,7 +897,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 15,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -919,7 +919,7 @@ class Slider_BackUp extends ElementorBase {
 			[
 				'name' => 'subtitle_typography',
 				'label' => __('Typography', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap h4',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4',
 			]
 		);
 
@@ -929,7 +929,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Sub Title Color', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -952,7 +952,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 15,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1204,7 +1204,7 @@ class Slider_BackUp extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1224,7 +1224,7 @@ class Slider_BackUp extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1244,7 +1244,7 @@ class Slider_BackUp extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1269,7 +1269,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Color', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1283,7 +1283,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Background Color', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1296,7 +1296,7 @@ class Slider_BackUp extends ElementorBase {
 			[
 				'name' => 'border',
 				'label' => __('Arrow Border', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button',
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
 				],
@@ -1318,7 +1318,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Color', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1332,7 +1332,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Background Color', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
 				],
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
@@ -1345,7 +1345,7 @@ class Slider_BackUp extends ElementorBase {
 			[
 				'name' => 'border_hover',
 				'label' => __('Arrow Border', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover',
 				'condition' => [
 					'navigation' => ['arrows', 'both'],
 				],
@@ -1468,9 +1468,9 @@ class Slider_BackUp extends ElementorBase {
 		}
 
 		?>
-        <div class="rt-main-slider-wrapper">
-            <div class="rt-slider-wrapper swiper-container rt-swiper-slider <?php echo esc_attr( $data['arrow_visibility'] ) ?>" data-option="<?php echo esc_js( $slider_option ); ?>">
-                <div class="rt-slider swiper-wrapper">
+        <div class="rawadd-main-slider-wrapper">
+            <div class="rawadd-slider-wrapper swiper-container rawadd-swiper-slider <?php echo esc_attr( $data['arrow_visibility'] ) ?>" data-option="<?php echo esc_js( $slider_option ); ?>">
+                <div class="rawadd-slider swiper-wrapper">
 					<?php if ( $data['sliders'] ) :
 						foreach ( $data['sliders'] as $slide ) :
 							$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
@@ -1525,7 +1525,7 @@ class Slider_BackUp extends ElementorBase {
                                         <div class="row">
                                             <div class="col-md-12">
 												<?php if ( $slide['slider_title'] ) : ?>
-                                                    <div class="slider-title-wrap rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                    <div class="slider-title-wrap rawadd-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
                                                         <h2 style="<?php echo esc_attr( $title_paralax_delay ) ?>" <?php echo( $title_x_paralax . $title_y_paralax . $title_paralax_scale
 														                                                                       . $title_paralax_opacity . $title_paralax_duration ) ?>>
 															<?php echo $slide['slider_title'] ?>
@@ -1534,7 +1534,7 @@ class Slider_BackUp extends ElementorBase {
 												<?php endif; ?>
 
 												<?php if ( $slide['slider_subtitle'] ) : ?>
-                                                    <div class="slider-subtitle-wrap rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                    <div class="slider-subtitle-wrap rawadd-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
                                                         <h4 style="<?php echo esc_attr( $subtitle_paralax_delay ) ?>" <?php echo( $subtitle_x_paralax . $subtitle_y_paralax
 														                                                                          . $subtitle_paralax_scale . $subtitle_paralax_opacity
 														                                                                          . $subtitle_paralax_duration ) ?>><?php echo $slide['slider_subtitle'] ?></h4>
@@ -1542,7 +1542,7 @@ class Slider_BackUp extends ElementorBase {
 												<?php endif; ?>
 
 												<?php if ( $data['button_text'] ) : ?>
-                                                    <div class="slider-button rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                    <div class="slider-button rawadd-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
                                                         <div class="slider-btn" style="<?php echo esc_attr( $btn_paralax_delay ) ?>" <?php echo( $btn_x_paralax . $btn_y_paralax
 														                                                                                         . $btn_paralax_scale . $btn_paralax_opacity
 														                                                                                         . $btn_paralax_duration ) ?>>

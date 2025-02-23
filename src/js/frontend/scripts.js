@@ -20,7 +20,7 @@
             RawAddons.preLoader();
             RawAddons.ProgressBar();
             RawAddons.masonary();
-            RawAddons.Isotope();
+            RawAddons.isotope();
             RawAddons.documentReady();
             RawAddons.button();
             RawAddons.enllax();
@@ -68,7 +68,6 @@
                     }
                 }
             } else {
-                console.log('else condition')
                 shouldResize = false;
                 if (!shrink) {
                     navWrap.prepend($itemMoveToNav);
@@ -202,7 +201,6 @@
             data.action = 'rawadd_ajax_filter';
             data.nonce = RawObj.neuzinNonce;
 
-            console.log(RawObj.ajaxURL)
             $.ajax({
                 url: RawObj.ajaxURL,
                 type: 'post',
@@ -253,7 +251,7 @@
                 var slickData = slickElement.data('slick');
                 var slickSlider;
                 slickElement.css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
-                console.log(slickData)
+
                 if (typeof $.fn.slick == 'function') {
 
                     if (slickData.adaptiveHeight) {
@@ -346,7 +344,7 @@
             }
         },
 
-        Isotope: function () {
+        isotope: function () {
             if (typeof $.fn.isotope == 'function') {
                 var $parent = $('.rawadd-isotope-wrapper'),
                     $isotope;
@@ -381,46 +379,93 @@
         },
 
 
-        async slider() {
-            $('.rt-swiper-slider').each(function () {
+        slider: function () {
+
+            $('.rawadd-swiper-slider').each(function () {
                 var swiperElement = $(this);
-                var settings = swiperElement.data('option');
-                var autoplayconditon = settings['auto'];
+                var swiperConfig = swiperElement.data('option');
+
                 var $pagination = swiperElement.find('.swiper-pagination')[0];
                 var $next = swiperElement.find('.elementor-swiper-button-next')[0];
                 var $prev = swiperElement.find('.elementor-swiper-button-prev')[0];
-                var swiperConfig = {
-                    autoplay: autoplayconditon,
-                    autoplayTimeout: settings['autoplay']['delay'],
-                    speed: settings['speed'],
-                    loop: settings['loop'],
-                    pauseOnMouseEnter: true,
-                    slidesPerView: settings['slidesPerView'],
-                    spaceBetween: settings['spaceBetween'],
-                    pagination: {
+
+
+                setTimeout(() => {
+
+
+                    function currentItemModify() {
+                        var swiper = this;
+                        setTimeout(function () {
+
+                            // Ensure we remove the 'animated' class from all slides first
+                            $(swiper.slides).each(function () {
+                                var $slide = $(this);
+                                var $animatioinTarget = $slide.find('.has-animation');
+                                var $animationName = $animatioinTarget.data('animation');
+                                if ($slide.hasClass('swiper-slide-active')) {
+                                    $animatioinTarget.addClass('animated ' + $animationName);
+                                } else {
+                                    $animatioinTarget.removeClass('animated ' + $animationName);
+                                }
+                            });
+
+                        }, 100)
+                        // This refers to the Swiper instance
+
+
+                    }
+
+
+                    // autoplayTimeout: 1000,
+                    /*  var swiperConfig_old = {
+                          effect:'fade',
+                          autoplay: true,
+
+                          speed: 300,
+                          loop: true,
+                          pauseOnMouseEnter: true,
+                          slidesPerView: 1,
+                          spaceBetween: 0,
+
+                          navigation: {
+                              nextEl: $next,
+                              prevEl: $prev,
+                          },
+                          on: {
+                              init: currentItemModify,          // Do on init
+                              slideChange: currentItemModify    // Do on slide change
+                          }
+                      }*/
+
+                    swiperConfig.pagination = {
                         el: $pagination,
                         clickable: true,
                         type: 'bullets',
-                    },
-                    navigation: {
+                    }
+                    swiperConfig.navigation = {
                         nextEl: $next,
                         prevEl: $prev,
-                    },
-                }
-                var TickerSwiper = null;
-                //var swiper = new Swiper( this, swiperConfig);
-                setTimeout(() => {
+                    }
+                    swiperConfig.on = {
+                        init: currentItemModify,          // Do on init
+                        slideChange: currentItemModify    // Do on slide change
+                    }
+
+                    var TickerSwiper = null;
+
                     if ('undefined' === typeof Swiper) {
-                        var asyncSwiper = elementorFrontend.utils.swiper
+                        var asyncSwiper = elementorFrontend.utils.swiper;
                         new asyncSwiper(swiperElement[0], swiperConfig).then((newSwiperInstance) => {
-                            TickerSwiper = newSwiperInstance
+                            TickerSwiper = newSwiperInstance;
                         })
                     } else {
-                        TickerSwiper = new Swiper(swiperElement[0], swiperConfig)
+                        TickerSwiper = new Swiper(swiperElement[0], swiperConfig);
                     }
-                }, 0)
+                }, 0);
             });
         },
+
+
         /* Counter */
         counterUp: function () {
             var counterContainer = $('.rawadd-counter-trigger');

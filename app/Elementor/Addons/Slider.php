@@ -70,7 +70,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_rt_slider',
 			[
-				'label' => __('RT Slider', 'gymedge-core'),
+				'label' => __( 'RT Slider', 'gymedge-core' ),
 			]
 		);
 
@@ -79,8 +79,8 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label' => __('Slider Image', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::MEDIA,
+				'label'   => __( 'Slider Image', 'gymedge-core' ),
+				'type'    => \Elementor\Controls_Manager::MEDIA,
 				'default' => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
 				],
@@ -90,40 +90,40 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title',
 			[
-				'label' => __('Title', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::TEXTAREA,
-				'default' => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
+				'label'       => __( 'Title', 'gymedge-core' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'default'     => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
 				'label_block' => true,
-				'rows' => 2,
+				'rows'        => 2,
 			]
 		);
 
 		$repeater->add_control(
 			'slider_subtitle',
 			[
-				'label' => __('Subtitle', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::TEXTAREA,
-				'default' => __('Trust The Grounds Guys professionals to take care of your <br> commercial or residential grounds', 'gymedge-core'),
+				'label'       => __( 'Subtitle', 'gymedge-core' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'default'     => __( 'Trust The Grounds Guys professionals to take care of your <br> commercial or residential grounds', 'gymedge-core' ),
 				'label_block' => true,
-				'rows' => 4,
+				'rows'        => 4,
 			]
 		);
 
 		$repeater->add_control(
 			'slider_link',
 			[
-				'label' => __('Slider Link', 'gymedge-core'),
-				'type' => Controls_Manager::URL,
-				'placeholder' => __('https://your-link.com', 'gymedge-core'),
-				'show_label' => false,
+				'label'       => __( 'Slider Link', 'gymedge-core' ),
+				'type'        => Controls_Manager::URL,
+				'placeholder' => __( 'https://your-link.com', 'gymedge-core' ),
+				'show_label'  => false,
 			]
 		);
 
 		$repeater->add_control(
 			'slider_animation',
 			[
-				'label' => __('Additional Settings', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::HEADING,
+				'label'     => __( 'Additional Settings', 'gymedge-core' ),
+				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
@@ -131,12 +131,12 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_bg_animation',
 			[
-				'label' => __('Background Animation', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::SELECT,
+				'label'   => __( 'Background Animation', 'gymedge-core' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'zoom-in',
 				'options' => [
-					'zoom-in' => __('Zoom In', 'gymedge-core'),
-					'zoom-out' => __('Zoom Out', 'gymedge-core'),
+					'zoom-in'  => __( 'Zoom In', 'gymedge-core' ),
+					'zoom-out' => __( 'Zoom Out', 'gymedge-core' ),
 				],
 			]
 		);
@@ -146,149 +146,60 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title_popover_toggle',
 			[
-				'label' => __('Title Animation', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off' => __('Default', 'gymedge-core'),
-				'label_on' => __('Custom', 'gymedge-core'),
+				'label'        => __( 'Title Animation', 'gymedge-core' ),
+				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
+				'label_off'    => __( 'Default', 'gymedge-core' ),
+				'label_on'     => __( 'Custom', 'gymedge-core' ),
 				'return_value' => 'yes',
 			]
 		);
 		$repeater->start_popover();
 
 		$repeater->add_control(
-			'title_x_paralax',
+			'title_animation',
 			[
-				'label' => __('Title Paralax X Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => -300,
-						'max' => 300,
-						'step' => 5,
-					],
+				'label'              => esc_html__( 'Animation Style', 'elementor' ),
+				'type'               => Controls_Manager::ANIMATION,
+				'frontend_available' => true,
+				'render_type'        => 'template',
+			]
+		);
+
+		$repeater->add_control(
+			'title_animation_duration',
+			[
+				'label'       => esc_html__( 'Animation Duration', 'neeon-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
+					'1.25' => esc_html__( 'Normal', 'neeon-core' ),
+					'0.75' => esc_html__( 'Fast', 'neeon-core' ),
+					'2'    => esc_html__( 'Slow', 'neeon-core' ),
 				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 0,
+				'default'     => '1.25',
+				'condition'   => [
+					'title_animation!' => '',
 				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemXPos: {{SIZE}}{{UNIT}}'
+				'render_type' => 'template',
+				'selectors'   => [
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-duration: {{VALUE}}s'
 				],
 			]
 		);
 
 		$repeater->add_control(
-			'title_y_paralax',
+			'title_animation_delay',
 			[
-				'label' => __('Title Paralax Y Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => -300,
-						'max' => 300,
-						'step' => 5,
-					],
+				'label'       => esc_html__( 'Animation Delay', 'elementor' ) . ' (ms)',
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => '',
+				'min'         => 0,
+				'step'        => 100,
+				'condition'   => [
+					'title_animation!' => '',
 				],
-				'default' => [
-					'unit' => 'px',
-					'size' => -200,
-				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemYPos: {{SIZE}}{{UNIT}}'
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'title_paralax_scale',
-			[
-				'label' => __('Title Paralax Scale', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 1,
-						'max' => 5,
-						'step' => .1,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 1,
-				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemScale: {{SIZE}}{{UNIT}}'
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'title_paralax_opacity',
-			[
-				'label' => __('Title Paralax Opcaity', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 1,
-						'step' => .1,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemOpacity: {{SIZE}}{{UNIT}}'
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'title_paralax_duration',
-			[
-				'label' => __('Title Paralax Duration', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 100,
-						'max' => 5000,
-						'step' => 100,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 800,
-				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemDuratioin: {{SIZE}}{{UNIT}}'
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'title_paralax_delay',
-			[
-				'label' => __('Title Paralax Delay', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 100,
-						'max' => 2000,
-						'step' => 100,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 300,
-				],
-				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemDelay: {{SIZE}}{{UNIT}}'
+				'render_type' => 'template',
+				'selectors'   => [
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-delay: {{VALUE}}ms'
 				],
 			]
 		);
@@ -300,10 +211,10 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_subtitle_popover_toggle',
 			[
-				'label' => __('Subtitle Animation', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off' => __('Default', 'gymedge-core'),
-				'label_on' => __('Custom', 'gymedge-core'),
+				'label'        => __( 'Subtitle Animation', 'gymedge-core' ),
+				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
+				'label_off'    => __( 'Default', 'gymedge-core' ),
+				'label_on'     => __( 'Custom', 'gymedge-core' ),
 				'return_value' => 'yes',
 			]
 		);
@@ -312,19 +223,19 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_x_paralax',
 			[
-				'label' => __('Sub Title Paralax X Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Sub Title Paralax X Axix', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => -300,
-						'max' => 300,
+						'min'  => - 300,
+						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
-					'size' => -200,
+					'size' => - 200,
 				],
 			]
 		);
@@ -332,17 +243,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_y_paralax',
 			[
-				'label' => __('Title Paralax Y Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Y Axix', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => -300,
-						'max' => 300,
+						'min'  => - 300,
+						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 0,
 				],
@@ -352,17 +263,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_paralax_scale',
 			[
-				'label' => __('Title Paralax Scale', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Scale', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 1,
-						'max' => 5,
+						'min'  => 1,
+						'max'  => 5,
 						'step' => .1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 1,
 				],
@@ -372,17 +283,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_paralax_opacity',
 			[
-				'label' => __('Title Paralax Opcaity', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Opcaity', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 1,
+						'min'  => 0,
+						'max'  => 1,
 						'step' => .1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 0,
 				],
@@ -392,17 +303,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_paralax_duration',
 			[
-				'label' => __('Title Paralax Duration', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Duration', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 100,
-						'max' => 5000,
+						'min'  => 100,
+						'max'  => 5000,
 						'step' => 100,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 800,
 				],
@@ -412,17 +323,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'subtitle_paralax_delay',
 			[
-				'label' => __('Sub Title Paralax Delay', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Sub Title Paralax Delay', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 100,
-						'max' => 5000,
+						'min'  => 100,
+						'max'  => 5000,
 						'step' => 100,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 500,
 				],
@@ -435,10 +346,10 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_button_popover_toggle',
 			[
-				'label' => __('Button Animation', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off' => __('Default', 'gymedge-core'),
-				'label_on' => __('Custom', 'gymedge-core'),
+				'label'        => __( 'Button Animation', 'gymedge-core' ),
+				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
+				'label_off'    => __( 'Default', 'gymedge-core' ),
+				'label_on'     => __( 'Custom', 'gymedge-core' ),
 				'return_value' => 'yes',
 			]
 		);
@@ -447,17 +358,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_x_paralax',
 			[
-				'label' => __('Title Paralax X Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax X Axix', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => -300,
-						'max' => 300,
+						'min'  => - 300,
+						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 0,
 				],
@@ -467,17 +378,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_y_paralax',
 			[
-				'label' => __('Title Paralax Y Axix', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Y Axix', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => -300,
-						'max' => 300,
+						'min'  => - 300,
+						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 200,
 				],
@@ -487,17 +398,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_paralax_scale',
 			[
-				'label' => __('Title Paralax Scale', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Scale', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 1,
-						'max' => 5,
+						'min'  => 1,
+						'max'  => 5,
 						'step' => .1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 1,
 				],
@@ -507,17 +418,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_paralax_opacity',
 			[
-				'label' => __('Title Paralax Opcaity', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Opcaity', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 1,
+						'min'  => 0,
+						'max'  => 1,
 						'step' => .1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 0,
 				],
@@ -527,17 +438,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_paralax_duration',
 			[
-				'label' => __('Title Paralax Duration', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Title Paralax Duration', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 100,
-						'max' => 5000,
+						'min'  => 100,
+						'max'  => 5000,
 						'step' => 100,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 800,
 				],
@@ -547,17 +458,17 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'btn_paralax_delay',
 			[
-				'label' => __('Button Paralax Delay', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Button Paralax Delay', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 100,
-						'max' => 5000,
+						'min'  => 100,
+						'max'  => 5000,
 						'step' => 100,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 700,
 				],
@@ -576,23 +487,23 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'text_align',
 			[
-				'label' => __('Alignment', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => __('Left', 'gymedge-core'),
-						'icon' => 'fa fa-align-left',
+				'label'     => __( 'Alignment', 'gymedge-core' ),
+				'type'      => \Elementor\Controls_Manager::CHOOSE,
+				'options'   => [
+					'left'   => [
+						'title' => __( 'Left', 'gymedge-core' ),
+						'icon'  => 'fa fa-align-left',
 					],
 					'center' => [
-						'title' => __('Center', 'gymedge-core'),
-						'icon' => 'fa fa-align-center',
+						'title' => __( 'Center', 'gymedge-core' ),
+						'icon'  => 'fa fa-align-center',
 					],
-					'right' => [
-						'title' => __('Right', 'gymedge-core'),
-						'icon' => 'fa fa-align-right',
+					'right'  => [
+						'title' => __( 'Right', 'gymedge-core' ),
+						'icon'  => 'fa fa-align-right',
 					],
 				],
-				'default' => 'center',
+				'default'   => 'center',
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper' => 'text-align: {{VALUE}};',
 				],
@@ -602,9 +513,9 @@ class Slider extends ElementorBase {
 		$repeater->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
 			[
-				'name' => 'overlay_bg',
-				'label' => __('Overlay', 'gymedge-core'),
-				'types' => ['classic', 'gradient', 'video'],
+				'name'     => 'overlay_bg',
+				'label'    => __( 'Overlay', 'gymedge-core' ),
+				'types'    => [ 'classic', 'gradient', 'video' ],
 				'selector' => '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .bg::before',
 			]
 		);
@@ -612,30 +523,43 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'sliders',
 			[
-				'label' => __('Slider Items', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::REPEATER,
-				'fields' => $repeater->get_controls(),
-				'default' => [
+				'label'       => __( 'Slider Items', 'gymedge-core' ),
+				'type'        => \Elementor\Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => [
 					[
-						'slider_title' => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
-						'slider_subtitle' => __('Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core'),
+						'slider_title'    => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
+						'slider_subtitle' => __( 'Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core' ),
 					],
 					[
-						'slider_title' => 'YOUR <span>BODY</span> YOUR <span>PRIDE</span>',
-						'slider_subtitle' => __('Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core'),
+						'slider_title'    => 'YOUR <span>BODY</span> YOUR <span>PRIDE</span>',
+						'slider_subtitle' => __( 'Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core' ),
 					],
 				],
 				'title_field' => '{{{ slider_title }}}',
 			]
 		);
 
+		$this->add_control(
+			'animation_overflow',
+			[
+				'label'   => __( 'Animation Overflow', 'gymedge-core' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'hidden',
+				'options' => [
+					'hidden' => __( 'Hidden', 'gymedge-core' ),
+					'none'   => __( 'None', 'gymedge-core' ),
+				],
+			]
+		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Image_Size::get_type(),
 			[
-				'name' => 'thumbnail',
-				'default' => 'full',
+				'name'      => 'thumbnail',
+				'default'   => 'full',
 				'separator' => 'before',
-				'exclude' => [
+				'exclude'   => [
 					'custom',
 				],
 			]
@@ -655,21 +579,21 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_additional_options',
 			[
-				'label' => __('Additional Options', 'gymedge-core'),
+				'label' => __( 'Additional Options', 'gymedge-core' ),
 			]
 		);
 
 		$this->add_control(
 			'navigation',
 			[
-				'label' => __('Navigation', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
+				'label'   => __( 'Navigation', 'gymedge-core' ),
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'arrows',
 				'options' => [
-					'both' => __('Arrows and Dots', 'gymedge-core'),
-					'arrows' => __('Arrows', 'gymedge-core'),
-					'dots' => __('Dots', 'gymedge-core'),
-					'none' => __('None', 'gymedge-core'),
+					'both'   => __( 'Arrows and Dots', 'gymedge-core' ),
+					'arrows' => __( 'Arrows', 'gymedge-core' ),
+					'dots'   => __( 'Dots', 'gymedge-core' ),
+					'none'   => __( 'None', 'gymedge-core' ),
 				],
 			]
 		);
@@ -677,13 +601,13 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_height',
 			[
-				'label' => __('Slider Height', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', 'vh'],
-				'range' => [
+				'label'      => __( 'Slider Height', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'vh' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 1000,
+						'min'  => 0,
+						'max'  => 1000,
 						'step' => 5,
 					],
 					'vh' => [
@@ -691,12 +615,12 @@ class Slider extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 600,
 				],
-				'selectors' => [
-					'{{WRAPPER}} .rt-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};',
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -704,11 +628,11 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_padding',
 			[
-				'label' => __('Slider Padding', 'gymedge-core'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				'label'      => __( 'Slider Padding', 'gymedge-core' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -716,25 +640,43 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'effect',
 			[
-				'label' => __('Effect', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
+				'label'   => __( 'Effect', 'gymedge-core' ),
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'slide',
 				'options' => [
-					'slide' => __('Slide', 'gymedge-core'),
-					'fade' => __('Fade', 'gymedge-core'),
+					'slide' => __( 'Slide', 'gymedge-core' ),
+					'fade'  => __( 'Fade', 'gymedge-core' ),
 				],
+			]
+		);
+
+		$this->add_control(
+			'slidesPerView',
+			[
+				'label'   => __( 'slidesPerView', 'neuzin-core' ),
+				'type'    => Controls_Manager::NUMBER,
+				'default' => 1,
+			]
+		);
+
+		$this->add_control(
+			'spaceBetween',
+			[
+				'label'   => __( 'spaceBetween', 'neuzin-core' ),
+				'type'    => Controls_Manager::NUMBER,
+				'default' => 0,
 			]
 		);
 
 		$this->add_control(
 			'direction',
 			[
-				'label' => __('Direction', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'horizontal',
-				'options' => [
-					'horizontal' => __('Horizontal', 'gymedge-core'),
-					'vertical' => __('Vertical', 'gymedge-core'),
+				'label'     => __( 'Direction', 'gymedge-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'horizontal',
+				'options'   => [
+					'horizontal' => __( 'Horizontal', 'gymedge-core' ),
+					'vertical'   => __( 'Vertical', 'gymedge-core' ),
 				],
 				'condition' => [
 					'effect' => 'slide',
@@ -745,12 +687,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay',
 			[
-				'label' => __('Autoplay', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
+				'label'   => __( 'Autoplay', 'gymedge-core' ),
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __('Yes', 'gymedge-core'),
-					'no' => __('No', 'gymedge-core'),
+					'yes' => __( 'Yes', 'gymedge-core' ),
+					'no'  => __( 'No', 'gymedge-core' ),
 				],
 
 			]
@@ -759,14 +701,14 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_hover',
 			[
-				'label' => __('Pause on Hover', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'yes',
-				'options' => [
-					'yes' => __('Yes', 'gymedge-core'),
-					'no' => __('No', 'gymedge-core'),
+				'label'       => __( 'Pause on Hover', 'gymedge-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'yes',
+				'options'     => [
+					'yes' => __( 'Yes', 'gymedge-core' ),
+					'no'  => __( 'No', 'gymedge-core' ),
 				],
-				'condition' => [
+				'condition'   => [
 					'autoplay' => 'yes',
 				],
 				'render_type' => 'none',
@@ -776,12 +718,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_interaction',
 			[
-				'label' => __('Pause on Interaction', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'yes',
-				'options' => [
-					'yes' => __('Yes', 'gymedge-core'),
-					'no' => __('No', 'gymedge-core'),
+				'label'     => __( 'Pause on Interaction', 'gymedge-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'yes',
+				'options'   => [
+					'yes' => __( 'Yes', 'gymedge-core' ),
+					'no'  => __( 'No', 'gymedge-core' ),
 				],
 				'condition' => [
 					'autoplay' => 'yes',
@@ -792,10 +734,10 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label' => __('Autoplay Speed', 'gymedge-core'),
-				'type' => Controls_Manager::NUMBER,
-				'default' => 5000,
-				'condition' => [
+				'label'       => __( 'Autoplay Speed', 'gymedge-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 5000,
+				'condition'   => [
 					'autoplay' => 'yes',
 				],
 				'render_type' => 'none',
@@ -806,12 +748,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'infinite',
 			[
-				'label' => __('Infinite Loop', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
+				'label'   => __( 'Infinite Loop', 'gymedge-core' ),
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __('Yes', 'gymedge-core'),
-					'no' => __('No', 'gymedge-core'),
+					'yes' => __( 'Yes', 'gymedge-core' ),
+					'no'  => __( 'No', 'gymedge-core' ),
 				],
 			]
 		);
@@ -819,55 +761,43 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'label' => __('Animation Speed', 'gymedge-core'),
-				'type' => Controls_Manager::NUMBER,
-				'default' => 500,
+				'label'       => __( 'Animation Speed', 'gymedge-core' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 500,
 				'render_type' => 'none',
 			]
 		);
 
-		$this->add_control(
-			'animation_overflow',
-			[
-				'label' => __('Animation Overflow', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'hidden',
-				'options' => [
-					'hidden' => __('Hidden', 'gymedge-core'),
-					'none' => __('None', 'gymedge-core'),
-				],
-			]
-		);
 
 		$this->end_controls_section();
 	}
 
-	protected function title_style(){
+	protected function title_style() {
 		$this->start_controls_section(
 			'title_style',
 			[
-				'label' => __('Title Settings', 'gymedge-core'),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'label' => __( 'Title Settings', 'gymedge-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
-				'name' => 'title_typography',
-				'label' => __('Typography', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2',
+				'name'     => 'title_typography',
+				'label'    => __( 'Typography', 'gymedge-core' ),
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2',
 			]
 		);
 
 		$this->add_control(
 			'title_color',
 			[
-				'label' => __('Title Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
-				'default' => '#ffffff',
+				'label'     => __( 'Title Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -875,10 +805,10 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'title_color_2',
 			[
-				'label' => __('Title Color - 2', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Title Color - 2', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap h2 span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2 span' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -886,54 +816,54 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'title_margin_bottom',
 			[
-				'label' => __('Margin Bottom', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Margin Bottom', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 100,
+						'min'  => 0,
+						'max'  => 100,
 						'step' => 1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 15,
 				],
-				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
 
 		$this->end_controls_section();
-    }
+	}
 
-	protected function subtitle_style(){
+	protected function subtitle_style() {
 		$this->start_controls_section(
 			'subtitle_style',
 			[
-				'label' => __('Sub Title Settings', 'gymedge-core'),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'label' => __( 'Sub Title Settings', 'gymedge-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
-				'name' => 'subtitle_typography',
-				'label' => __('Typography', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap h4',
+				'name'     => 'subtitle_typography',
+				'label'    => __( 'Typography', 'gymedge-core' ),
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4',
 			]
 		);
 
 		$this->add_control(
 			'subtitle_color',
 			[
-				'label' => __('Sub Title Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Sub Title Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -941,22 +871,22 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'subtitle_margin_bottom',
 			[
-				'label' => __('Margin Bottom', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Margin Bottom', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 100,
+						'min'  => 0,
+						'max'  => 100,
 						'step' => 1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 15,
 				],
-				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .slider-subtitle-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -965,21 +895,21 @@ class Slider extends ElementorBase {
 
 	}
 
-	protected function button_settings(){
+	protected function button_settings() {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__('Button Settings', 'gymedge-core'),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'label' => esc_html__( 'Button Settings', 'gymedge-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_control(
 			'button_text',
 			[
-				'label' => __('Button Text', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::TEXT,
-				'default' => __('JOIN WITH US', 'gymedge-core'),
+				'label'   => __( 'Button Text', 'gymedge-core' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'default' => __( 'JOIN WITH US', 'gymedge-core' ),
 			]
 		);
 
@@ -992,15 +922,15 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'btn_style_normal_tab',
 			[
-				'label' => __('Normal', 'gymedge-core'),
+				'label' => __( 'Normal', 'gymedge-core' ),
 			]
 		);
 
 		$this->add_control(
 			'btn_color',
 			[
-				'type' => Controls_Manager::COLOR,
-				'label' => esc_html__('Color', 'gymedge-core'),
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'gymedge-core' ),
 				'selectors' => [
 					'{{WRAPPER}} .slider-dark-button' => 'color: {{VALUE}} !important',
 				],
@@ -1010,8 +940,8 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'btn_bg',
 			[
-				'type' => Controls_Manager::COLOR,
-				'label' => esc_html__('Background', 'gymedge-core'),
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background', 'gymedge-core' ),
 				'selectors' => [
 					'{{WRAPPER}} .slider-dark-button' => 'background-color: {{VALUE}}',
 				],
@@ -1021,8 +951,8 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'btn_border',
-				'label' => __('Border', 'gymedge-core'),
+				'name'     => 'btn_border',
+				'label'    => __( 'Border', 'gymedge-core' ),
 				'selector' => '{{WRAPPER}} .slider-dark-button',
 			]
 		);
@@ -1033,15 +963,15 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'btn_style_hover_tab',
 			[
-				'label' => __('Hover', 'gymedge-core'),
+				'label' => __( 'Hover', 'gymedge-core' ),
 			]
 		);
 
 		$this->add_control(
 			'btn_hover_color',
 			[
-				'type' => Controls_Manager::COLOR,
-				'label' => esc_html__('Color Hover', 'gymedge-core'),
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color Hover', 'gymedge-core' ),
 				'selectors' => [
 					'{{WRAPPER}} .slider-dark-button:hover, {{WRAPPER}} .slider-dark-button:before' => 'color: {{VALUE}} !important',
 				],
@@ -1051,8 +981,8 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'btn_bg_hover',
 			[
-				'type' => Controls_Manager::COLOR,
-				'label' => esc_html__('Background on Hover', 'gymedge-core'),
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background on Hover', 'gymedge-core' ),
 				'selectors' => [
 					'{{WRAPPER}} .slider-dark-button:hover' => 'background-color: {{VALUE}}',
 				],
@@ -1062,8 +992,8 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'btn_border_hover',
-				'label' => __('Border', 'gymedge-core'),
+				'name'     => 'btn_border_hover',
+				'label'    => __( 'Border', 'gymedge-core' ),
 				'selector' => '{{WRAPPER}} .slider-dark-button:hover',
 			]
 		);
@@ -1076,22 +1006,22 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'readmore_border_radius',
 			[
-				'type' => Controls_Manager::SLIDER,
-				'label' => esc_html__('Border Radius', 'gymedge-core'),
-				'size_units' => ['px'],
-				'range' => [
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Border Radius', 'gymedge-core' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 0,
-						'max' => 100,
+						'min'  => 0,
+						'max'  => 100,
 						'step' => 1,
 					],
 				],
-				'default' => [
+				'default'    => [
 					'unit' => 'px',
 					'size' => 30,
 				],
-				'separator' => 'before',
-				'selectors' => [
+				'separator'  => 'before',
+				'selectors'  => [
 					'{{WRAPPER}} .slider-dark-button' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
@@ -1100,8 +1030,8 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name' => 'readmore_btn_typography',
-				'label' => esc_html__('Typography', 'gymedge-core'),
+				'name'     => 'readmore_btn_typography',
+				'label'    => esc_html__( 'Typography', 'gymedge-core' ),
 				'selector' => '{{WRAPPER}} .slider-dark-button',
 			]
 		);
@@ -1109,26 +1039,26 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'readmore_padding_spacing',
 			[
-				'label' => __('Read More Padding', 'gymedge-core'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
+				'label'      => __( 'Read More Padding', 'gymedge-core' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
 					'{{WRAPPER}} .slider-dark-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
 		$this->end_controls_section();
-    }
+	}
 
-	protected function slider_style(){
+	protected function slider_style() {
 		$this->start_controls_section(
 			'slider_style',
 			[
-				'label' => __('Carousel Settings', 'gymedge-core'),
-				'tab' => Controls_Manager::TAB_STYLE,
+				'label'     => __( 'Carousel Settings', 'gymedge-core' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'navigation' => ['arrows', 'dots', 'both'],
+					'navigation' => [ 'arrows', 'dots', 'both' ],
 				],
 			]
 		);
@@ -1136,11 +1066,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_arrows',
 			[
-				'label' => __('Arrows', 'gymedge-core'),
-				'type' => Controls_Manager::HEADING,
+				'label'     => __( 'Arrows', 'gymedge-core' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1148,15 +1078,15 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrow_visibility',
 			[
-				'label' => __('Arrow Visibility', 'gymedge-core'),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'default' => 'solid',
-				'options' => [
-					'' => __('Always Visible', 'gymedge-core'),
-					'visible-on-hover' => __('Visible on hover', 'gymedge-core'),
+				'label'     => __( 'Arrow Visibility', 'gymedge-core' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'solid',
+				'options'   => [
+					''                 => __( 'Always Visible', 'gymedge-core' ),
+					'visible-on-hover' => __( 'Visible on hover', 'gymedge-core' ),
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1164,34 +1094,22 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrow_position',
 			[
-				'label' => __('Arrow Position', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
+				'label'      => __( 'Arrow Position', 'gymedge-core' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
 					'px' => [
-						'min' => 10,
-						'max' => 300,
+						'min'  => - 300,
+						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 100,
-				],
-				'tablet_default' => [
-					'unit' => 'px',
-					'size' => 50,
-				],
-				'mobile_default' => [
-					'unit' => 'px',
-					'size' => 10,
-				],
-				'selectors' => [
+				'selectors'  => [
 					'{{WRAPPER}} .elementor-swiper-button-prev' => 'left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-swiper-button-next' => 'right: {{SIZE}}{{UNIT}};',
 				],
-				'condition' => [
-					'navigation' => ['arrows', 'both'],
+				'condition'  => [
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1199,19 +1117,19 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_size',
 			[
-				'label' => __('Font Size', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => __( 'Font Size', 'gymedge-core' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
 						'min' => 15,
 						'max' => 60,
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1219,19 +1137,19 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_width_height',
 			[
-				'label' => __('Width / Height', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => __( 'Width / Height', 'gymedge-core' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
 						'min' => 30,
 						'max' => 100,
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1239,19 +1157,19 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_radius',
 			[
-				'label' => __('Border Radius', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => __( 'Border Radius', 'gymedge-core' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
 						'min' => 0,
 						'max' => 100,
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1263,20 +1181,20 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'arrow_style_normal_tab',
 			[
-				'label' => __('Normal', 'gymedge-core'),
+				'label' => __( 'Normal', 'gymedge-core' ),
 			]
 		);
 
 		$this->add_control(
 			'arrows_color',
 			[
-				'label' => __('Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1284,13 +1202,13 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color',
 			[
-				'label' => __('Background Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Background Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1298,11 +1216,11 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'border',
-				'label' => __('Arrow Border', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button',
+				'name'      => 'border',
+				'label'     => __( 'Arrow Border', 'gymedge-core' ),
+				'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button',
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1312,20 +1230,20 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'arrow_style_hover_tab',
 			[
-				'label' => __('Hover', 'gymedge-core'),
+				'label' => __( 'Hover', 'gymedge-core' ),
 			]
 		);
 
 		$this->add_control(
 			'arrows_color_hover',
 			[
-				'label' => __('Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1333,13 +1251,13 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color_hover',
 			[
-				'label' => __('Background Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Background Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
 				],
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1347,11 +1265,11 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'border_hover',
-				'label' => __('Arrow Border', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rt-slider-wrapper .elementor-swiper-button:hover',
+				'name'      => 'border_hover',
+				'label'     => __( 'Arrow Border', 'gymedge-core' ),
+				'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover',
 				'condition' => [
-					'navigation' => ['arrows', 'both'],
+					'navigation' => [ 'arrows', 'both' ],
 				],
 			]
 		);
@@ -1363,11 +1281,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_dots',
 			[
-				'label' => __('Dots', 'gymedge-core'),
-				'type' => Controls_Manager::HEADING,
+				'label'     => __( 'Dots', 'gymedge-core' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'navigation' => ['dots', 'both'],
+					'navigation' => [ 'dots', 'both' ],
 				],
 			]
 		);
@@ -1375,16 +1293,16 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_position',
 			[
-				'label' => __('Position', 'gymedge-core'),
-				'type' => Controls_Manager::SELECT,
-				'default' => 'outside',
-				'options' => [
-					'outside' => __('Outside', 'gymedge-core'),
-					'inside' => __('Inside', 'gymedge-core'),
+				'label'        => __( 'Position', 'gymedge-core' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'outside',
+				'options'      => [
+					'outside' => __( 'Outside', 'gymedge-core' ),
+					'inside'  => __( 'Inside', 'gymedge-core' ),
 				],
 				'prefix_class' => 'elementor-pagination-position-',
-				'condition' => [
-					'navigation' => ['dots', 'both'],
+				'condition'    => [
+					'navigation' => [ 'dots', 'both' ],
 				],
 			]
 		);
@@ -1392,9 +1310,9 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_size',
 			[
-				'label' => __('Size', 'gymedge-core'),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
+				'label'     => __( 'Size', 'gymedge-core' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => [
 					'px' => [
 						'min' => 5,
 						'max' => 25,
@@ -1404,7 +1322,7 @@ class Slider extends ElementorBase {
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-					'navigation' => ['dots', 'both'],
+					'navigation' => [ 'dots', 'both' ],
 				],
 			]
 		);
@@ -1412,35 +1330,34 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_color',
 			[
-				'label' => __('Color', 'gymedge-core'),
-				'type' => Controls_Manager::COLOR,
+				'label'     => __( 'Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'background: {{VALUE}};',
 				],
 				'condition' => [
-					'navigation' => ['dots', 'both'],
+					'navigation' => [ 'dots', 'both' ],
 				],
 			]
 		);
 
 		$this->end_controls_section();
-    }
-
+	}
 
 
 	protected function render() {
 		$data                = $this->get_settings();
-		$data['swiper_data'] = [
+
+        /*$data['swiper_data'] = [
 			'effect'              => $data['effect'], //'slide' | 'fade' | 'cube' | 'coverflow' | 'flip'
 			'fadeEffect'          => [ 'crossFade' => true ],
 			'direction'           => $data['direction'],
 			'loop'                => $data['infinite'] == 'yes' ? true : false,
 			'speed'               => $data['speed'],
-			'slidesPerView'       => 1,
+			'slidesPerView'       => 2,
 			'spaceBetween'        => 0,
 			'slideToClickedSlide' => true,
 			'allowTouchMove'      => true,
-			'parallax'            => true,
 			'loopedSlides'        => 50,
 			'navigation'          => [
 				'nextEl' => '.elementor-swiper-button-prev',
@@ -1451,12 +1368,36 @@ class Slider extends ElementorBase {
 				'clickable' => true,
 				'type'      => 'bullets',
 			],
+		];*/
+
+		$data['swiper_data'] = [
+			'effect'            => $data['effect'], //'slide' | 'fade' | 'cube' | 'coverflow' | 'flip'
+			'speed'             => intval( $data['speed'] ),
+			'loop'              => $data['infinite'] == 'yes',
+			'pauseOnMouseEnter' => true,
+			'slidesPerView'     => $data['slidesPerView'],
+			'spaceBetween'      => $data['spaceBetween'],
+
 		];
+
+//		'pagination'        => [
+//			'el'        => '.swiper-pagination',
+//			'clickable' => true,
+//			'type'      => 'bullets',
+//		],
+//			'navigation'        => [
+//			'nextEl' => '.elementor-swiper-button-prev',
+//			'prevEl' => '.elementor-swiper-button-next',
+//		],
+//		'on'                => [
+//			'init'        => 'currentItemModify',
+//			'slideChange' => 'currentItemModify'
+//		]
 
 		if ( 'yes' == $data['autoplay'] ) {
 			$data['swiper_data']['autoplay'] = [
 				'delay'             => $data['autoplay_speed'],
-				'pauseOnMouseEnter' => $data['pause_on_hover'] == 'yes' ? true : false,
+				'pauseOnMouseEnter' => $data['pause_on_hover'] == 'yes',
 				// 'disableOnInteraction' => $data['pause_on_interaction'] == 'yes' ? true : false,
 			];
 		}
@@ -1472,9 +1413,9 @@ class Slider extends ElementorBase {
 		}
 
 		?>
-        <div class="rt-main-slider-wrapper">
-            <div class="rt-slider-wrapper swiper-container rt-swiper-slider <?php echo esc_attr( $data['arrow_visibility'] ) ?>" data-option="<?php echo esc_js( $slider_option ); ?>">
-                <div class="rt-slider swiper-wrapper">
+        <div class="rawadd-main-slider-wrapper">
+            <div class="rawadd-slider-wrapper swiper-container rawadd-swiper-slider <?php echo esc_attr( $data['arrow_visibility'] ) ?>" data-option="<?php echo esc_js( $slider_option ); ?>">
+                <div class="rawadd-slider swiper-wrapper">
 					<?php if ( $data['sliders'] ) :
 						foreach ( $data['sliders'] as $slide ) :
 							$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
@@ -1485,31 +1426,6 @@ class Slider extends ElementorBase {
 							$target   = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
 							$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
 							$btn_link = $slide['slider_link']['url'] ?: '#';
-
-							/*// Title Animatin
-							$title_x_paralax        = $slide["title_x_paralax"]["size"] ? ' data-swiper-parallax-x="' . $slide["title_x_paralax"]["size"] . '"' : '';
-							$title_y_paralax        = $slide["title_y_paralax"]["size"] ? ' data-swiper-parallax-y="' . $slide["title_y_paralax"]["size"] . '"' : '';
-							$title_paralax_scale    = $slide["title_paralax_scale"]["size"] ? ' data-swiper-parallax-scale="' . $slide["title_paralax_scale"]["size"] . '"' : '';
-							$title_paralax_opacity  = ' data-swiper-parallax-opacity="' . $slide["title_paralax_opacity"]["size"] . '"';
-							$title_paralax_duration = $slide["title_paralax_duration"]["size"] ? ' data-swiper-parallax-duration="' . $slide["title_paralax_duration"]["size"] . '"' : '';
-							$title_paralax_delay    = $slide["title_paralax_delay"]["size"] ? 'transition-delay:' . $slide["title_paralax_delay"]["size"] . 'ms' : '';
-
-							// Subtitle Animatin
-							$subtitle_x_paralax        = $slide["subtitle_x_paralax"]["size"] ? ' data-swiper-parallax-x="' . $slide["subtitle_x_paralax"]["size"] . '"' : '';
-							$subtitle_y_paralax        = $slide["subtitle_y_paralax"]["size"] ? ' data-swiper-parallax-y="' . $slide["subtitle_y_paralax"]["size"] . '"' : '';
-							$subtitle_paralax_scale    = $slide["subtitle_paralax_scale"]["size"] ? ' data-swiper-parallax-scale="' . $slide["subtitle_paralax_scale"]["size"] . '"' : '';
-							$subtitle_paralax_opacity  = ' data-swiper-parallax-opacity="' . $slide["subtitle_paralax_opacity"]["size"] . '"';
-							$subtitle_paralax_duration = $slide["subtitle_paralax_duration"]["size"] ? ' data-swiper-parallax-duration="' . $slide["subtitle_paralax_duration"]["size"]
-							                                                                           . '"' : '';
-							$subtitle_paralax_delay    = $slide["subtitle_paralax_delay"]["size"] ? 'transition-delay:' . $slide["subtitle_paralax_delay"]["size"] . 'ms' : '';
-
-							// Button Animatin
-							$btn_x_paralax        = $slide["btn_x_paralax"]["size"] ? ' data-swiper-parallax-x="' . $slide["btn_x_paralax"]["size"] . '"' : '';
-							$btn_y_paralax        = $slide["btn_y_paralax"]["size"] ? ' data-swiper-parallax-y="' . $slide["btn_y_paralax"]["size"] . '"' : '';
-							$btn_paralax_scale    = $slide["btn_paralax_scale"]["size"] ? ' data-swiper-parallax-scale="' . $slide["btn_paralax_scale"]["size"] . '"' : '';
-							$btn_paralax_opacity  = ' data-swiper-parallax-opacity="' . $slide["btn_paralax_opacity"]["size"] . '"';
-							$btn_paralax_duration = $slide["btn_paralax_duration"]["size"] ? ' data-swiper-parallax-duration="' . $slide["btn_paralax_duration"]["size"] . '"' : '';
-							$btn_paralax_delay    = $slide["btn_paralax_delay"]["size"] ? 'transition-delay:' . $slide["btn_paralax_delay"]["size"] . 'ms' : '';*/
 
 							// BG Animation
 							$slider_zoomin = $slider_zoomout = '';
@@ -1528,27 +1444,32 @@ class Slider extends ElementorBase {
                                     <div class="container">
                                         <div class="row">
                                             <div class="col-md-12">
-												<?php if ( $slide['slider_title'] ) : ?>
-                                                    <div class="slider-title-wrap rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <h2 class="slider-title">
-															<?php echo $slide['slider_title'] ?>
+												<?php if ( $slide['slider_title'] ) :
+													$title_animation = ! empty( $slide['title_animation'] ) ? 'has-animation' : '';
+													?>
+                                                    <div class="slider-title-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                        <h2 class="slider-title slider-content-item <?php echo esc_attr( $title_animation ); ?>" data-animation="<?php echo esc_attr( $slide['title_animation'] ); ?>">
+															<?php echo $slide['slider_title'];
+															/*$strSplit = str_split( wp_strip_all_tags( $slide['slider_title'] ) );
+															foreach ( $strSplit as $c ) {
+
+															}*/
+															?>
                                                         </h2>
                                                     </div>
 												<?php endif; ?>
 
 												<?php if ( $slide['slider_subtitle'] ) : ?>
-                                                    <div class="slider-subtitle-wrap rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <h4 class="slider-subtitle"><?php echo $slide['slider_subtitle'] ?></h4>
+                                                    <div class="slider-subtitle-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                        <h4 class="slider-subtitle slider-content-item"><?php echo $slide['slider_subtitle'] ?></h4>
                                                     </div>
 												<?php endif; ?>
 
 												<?php if ( $data['button_text'] ) : ?>
-                                                    <div class="slider-button rt-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <div class="slider-btn-wrap">
-                                                            <a href="<?php echo esc_url( $btn_link ) ?>" class="slider-button" <?php echo $target . $nofollow; ?>>
-                                                                <span><?php echo esc_html( $data['button_text'] ) ?></span>
-                                                            </a>
-                                                        </div>
+                                                    <div class="slider-button-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                        <a class="slider-button slider-content-item" href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
+                                                            <span><?php echo esc_html( $data['button_text'] ) ?></span>
+                                                        </a>
                                                     </div>
 												<?php endif; ?>
                                             </div>
