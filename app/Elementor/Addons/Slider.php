@@ -42,7 +42,6 @@ class Slider extends ElementorBase {
 		return [ 'carousel', 'slider' ];
 	}
 
-
 	public function get_style_depends() {
 		return [ 'swiper' ];
 	}
@@ -155,325 +154,9 @@ class Slider extends ElementorBase {
 		);
 		$repeater->start_popover();
 
-		$repeater->add_control(
-			'title_animation',
-			[
-				'label'              => esc_html__( 'Animation Style', 'elementor' ),
-				'type'               => Controls_Manager::ANIMATION,
-				'frontend_available' => true,
-				'render_type'        => 'template',
-			]
-		);
+        $this->animation_settings($repeater, 'Title');
 
-		$repeater->add_control(
-			'title_animation_duration',
-			[
-				'label'       => esc_html__( 'Animation Duration', 'neeon-core' ),
-				'type'        => Controls_Manager::SELECT,
-				'options'     => [
-					'1.25' => esc_html__( 'Normal', 'neeon-core' ),
-					'0.75' => esc_html__( 'Fast', 'neeon-core' ),
-					'2'    => esc_html__( 'Slow', 'neeon-core' ),
-				],
-				'default'     => '1.25',
-				'condition'   => [
-					'title_animation!' => '',
-				],
-				'render_type' => 'template',
-				'selectors'   => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-duration: {{VALUE}}s'
-				],
-			]
-		);
 
-		$repeater->add_control(
-			'title_animation_delay',
-			[
-				'label'       => esc_html__( 'Animation Delay', 'elementor' ) . ' (ms)',
-				'type'        => Controls_Manager::NUMBER,
-				'default'     => '',
-				'min'         => 0,
-				'step'        => 100,
-				'condition'   => [
-					'title_animation!' => '',
-				],
-				'render_type' => 'template',
-				'selectors'   => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-delay: {{VALUE}}ms'
-				],
-			]
-		);
-
-		$repeater->end_popover();
-
-		//SubTitle Animation
-
-		$repeater->add_control(
-			'slider_subtitle_popover_toggle',
-			[
-				'label'        => __( 'Subtitle Animation', 'gymedge-core' ),
-				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => __( 'Default', 'gymedge-core' ),
-				'label_on'     => __( 'Custom', 'gymedge-core' ),
-				'return_value' => 'yes',
-			]
-		);
-		$repeater->start_popover();
-
-		$repeater->add_control(
-			'subtitle_x_paralax',
-			[
-				'label'      => __( 'Sub Title Paralax X Axix', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 5,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => - 200,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'subtitle_y_paralax',
-			[
-				'label'      => __( 'Title Paralax Y Axix', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 5,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'subtitle_paralax_scale',
-			[
-				'label'      => __( 'Title Paralax Scale', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 1,
-						'max'  => 5,
-						'step' => .1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 1,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'subtitle_paralax_opacity',
-			[
-				'label'      => __( 'Title Paralax Opcaity', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 1,
-						'step' => .1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'subtitle_paralax_duration',
-			[
-				'label'      => __( 'Title Paralax Duration', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 100,
-						'max'  => 5000,
-						'step' => 100,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 800,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'subtitle_paralax_delay',
-			[
-				'label'      => __( 'Sub Title Paralax Delay', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 100,
-						'max'  => 5000,
-						'step' => 100,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 500,
-				],
-			]
-		);
-
-		$repeater->end_popover();
-
-		// Button Animation
-		$repeater->add_control(
-			'slider_button_popover_toggle',
-			[
-				'label'        => __( 'Button Animation', 'gymedge-core' ),
-				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => __( 'Default', 'gymedge-core' ),
-				'label_on'     => __( 'Custom', 'gymedge-core' ),
-				'return_value' => 'yes',
-			]
-		);
-		$repeater->start_popover();
-
-		$repeater->add_control(
-			'btn_x_paralax',
-			[
-				'label'      => __( 'Title Paralax X Axix', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 5,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'btn_y_paralax',
-			[
-				'label'      => __( 'Title Paralax Y Axix', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 5,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 200,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'btn_paralax_scale',
-			[
-				'label'      => __( 'Title Paralax Scale', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 1,
-						'max'  => 5,
-						'step' => .1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 1,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'btn_paralax_opacity',
-			[
-				'label'      => __( 'Title Paralax Opcaity', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 1,
-						'step' => .1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 0,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'btn_paralax_duration',
-			[
-				'label'      => __( 'Title Paralax Duration', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 100,
-						'max'  => 5000,
-						'step' => 100,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 800,
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'btn_paralax_delay',
-			[
-				'label'      => __( 'Button Paralax Delay', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 100,
-						'max'  => 5000,
-						'step' => 100,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 700,
-				],
-			]
-		);
 
 		$repeater->end_popover();
 
@@ -566,9 +249,7 @@ class Slider extends ElementorBase {
 		);
 
 		$this->end_controls_section();
-
 	}
-
 
 	/**
 	 * Button Settings
@@ -768,7 +449,6 @@ class Slider extends ElementorBase {
 			]
 		);
 
-
 		$this->end_controls_section();
 	}
 
@@ -892,7 +572,6 @@ class Slider extends ElementorBase {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function button_settings() {
@@ -1344,11 +1023,66 @@ class Slider extends ElementorBase {
 		$this->end_controls_section();
 	}
 
+    protected function animation_settings($context, $title = "Title") {
+        $id = strtolower(str_replace(' ', '_', $title));
+	    $context->add_control(
+		    'animi_'.$id,
+		    [
+			    'label'              => sprintf( esc_html__( '%s Animation', 'neeon-core' ), $title ),
+			    'type'               => Controls_Manager::ANIMATION,
+			    'frontend_available' => true,
+			    'render_type'        => 'template',
+		    ]
+	    );
+
+	    $context->add_control(
+		    'duration_'.$id,
+		    [
+			    'label'   =>sprintf( esc_html__( '%s Animation Speed', 'neeon-core' ), $title ),
+			    'type'    => Controls_Manager::SELECT,
+			    'options' => [
+				    '1.25' => esc_html__( 'Default (1.25s)', 'neeon-core' ),
+				    '0.5'  => esc_html__( 'Faster (0.5s)', 'neeon-core' ),
+				    '0.75' => esc_html__( 'Fast (0.75s)', 'neeon-core' ),
+				    '1.5'  => esc_html__( 'Slow (1.5s)', 'neeon-core' ),
+				    '2'    => esc_html__( 'Slower (2s)', 'neeon-core' ),
+				    '3'    => esc_html__( 'Very Slow (3s)', 'neeon-core' ),
+			    ],
+
+			    'default'     => '1.25',
+			    'condition'   => [
+				    'title_animation!' => '',
+			    ],
+			    'render_type' => 'template',
+			    'selectors'   => [
+				    '{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-duration: {{VALUE}}s',
+			    ],
+		    ]
+	    );
+
+	    $context->add_control(
+		    'delay'.$id,
+		    [
+			    'label'       => sprintf( esc_html__( '%s Animation Delay', 'neeon-core' ), $title ) . ' (ms)',
+			    'type'        => Controls_Manager::NUMBER,
+			    'default'     => '',
+			    'min'         => 0,
+			    'step'        => 100,
+			    'condition'   => [
+				    'title_animation!' => '',
+			    ],
+			    'render_type' => 'template',
+			    'selectors'   => [
+				    '{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-delay: {{VALUE}}ms',
+			    ],
+		    ]
+	    );
+    }
 
 	protected function render() {
-		$data                = $this->get_settings();
+		$data = $this->get_settings();
 
-        /*$data['swiper_data'] = [
+		/*$data['swiper_data'] = [
 			'effect'              => $data['effect'], //'slide' | 'fade' | 'cube' | 'coverflow' | 'flip'
 			'fadeEffect'          => [ 'crossFade' => true ],
 			'direction'           => $data['direction'],
@@ -1380,19 +1114,19 @@ class Slider extends ElementorBase {
 
 		];
 
-//		'pagination'        => [
-//			'el'        => '.swiper-pagination',
-//			'clickable' => true,
-//			'type'      => 'bullets',
-//		],
-//			'navigation'        => [
-//			'nextEl' => '.elementor-swiper-button-prev',
-//			'prevEl' => '.elementor-swiper-button-next',
-//		],
-//		'on'                => [
-//			'init'        => 'currentItemModify',
-//			'slideChange' => 'currentItemModify'
-//		]
+		//		'pagination'        => [
+		//			'el'        => '.swiper-pagination',
+		//			'clickable' => true,
+		//			'type'      => 'bullets',
+		//		],
+		//			'navigation'        => [
+		//			'nextEl' => '.elementor-swiper-button-prev',
+		//			'prevEl' => '.elementor-swiper-button-next',
+		//		],
+		//		'on'                => [
+		//			'init'        => 'currentItemModify',
+		//			'slideChange' => 'currentItemModify'
+		//		]
 
 		if ( 'yes' == $data['autoplay'] ) {
 			$data['swiper_data']['autoplay'] = [
