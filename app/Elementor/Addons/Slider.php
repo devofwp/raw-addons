@@ -136,6 +136,7 @@ class Slider extends ElementorBase {
 				'options' => [
 					'zoom-in'  => __( 'Zoom In', 'gymedge-core' ),
 					'zoom-out' => __( 'Zoom Out', 'gymedge-core' ),
+					''         => __( 'None', 'gymedge-core' ),
 				],
 			]
 		);
@@ -145,17 +146,19 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title_popover_toggle',
 			[
-				'label'        => __( 'Title Animation', 'gymedge-core' ),
+				'label'        => __( 'Animation Settings', 'gymedge-core' ),
 				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
 				'label_off'    => __( 'Default', 'gymedge-core' ),
 				'label_on'     => __( 'Custom', 'gymedge-core' ),
 				'return_value' => 'yes',
+				'classes'      => 'should-inline-popover',
 			]
 		);
 		$repeater->start_popover();
 
-        $this->animation_settings($repeater, 'Title');
-
+		$this->animation_settings( $repeater, 'Title' );
+		$this->animation_settings( $repeater, 'Sub Title', 400 );
+		$this->animation_settings( $repeater, 'Button', 800 );
 
 
 		$repeater->end_popover();
@@ -239,10 +242,9 @@ class Slider extends ElementorBase {
 		$this->add_group_control(
 			\Elementor\Group_Control_Image_Size::get_type(),
 			[
-				'name'      => 'thumbnail',
-				'default'   => 'full',
-				'separator' => 'before',
-				'exclude'   => [
+				'name'    => 'thumbnail',
+				'default' => 'full',
+				'exclude' => [
 					'custom',
 				],
 			]
@@ -533,7 +535,7 @@ class Slider extends ElementorBase {
 			[
 				'name'     => 'subtitle_typography',
 				'label'    => __( 'Typography', 'gymedge-core' ),
-				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap h4',
 			]
 		);
 
@@ -543,7 +545,7 @@ class Slider extends ElementorBase {
 				'label'     => __( 'Sub Title Color', 'gymedge-core' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap h4' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -566,7 +568,7 @@ class Slider extends ElementorBase {
 					'size' => 15,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-subtitle-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1023,61 +1025,67 @@ class Slider extends ElementorBase {
 		$this->end_controls_section();
 	}
 
-    protected function animation_settings($context, $title = "Title") {
-        $id = strtolower(str_replace(' ', '_', $title));
-	    $context->add_control(
-		    'animi_'.$id,
-		    [
-			    'label'              => sprintf( esc_html__( '%s Animation', 'neeon-core' ), $title ),
-			    'type'               => Controls_Manager::ANIMATION,
-			    'frontend_available' => true,
-			    'render_type'        => 'template',
-		    ]
-	    );
+	protected function animation_settings( $context, $title, $delay = '0' ) {
+		$id    = strtolower( str_replace( ' ', '_', $title ) );
+		$class = '.slider_' . $id;
 
-	    $context->add_control(
-		    'duration_'.$id,
-		    [
-			    'label'   =>sprintf( esc_html__( '%s Animation Speed', 'neeon-core' ), $title ),
-			    'type'    => Controls_Manager::SELECT,
-			    'options' => [
-				    '1.25' => esc_html__( 'Default (1.25s)', 'neeon-core' ),
-				    '0.5'  => esc_html__( 'Faster (0.5s)', 'neeon-core' ),
-				    '0.75' => esc_html__( 'Fast (0.75s)', 'neeon-core' ),
-				    '1.5'  => esc_html__( 'Slow (1.5s)', 'neeon-core' ),
-				    '2'    => esc_html__( 'Slower (2s)', 'neeon-core' ),
-				    '3'    => esc_html__( 'Very Slow (3s)', 'neeon-core' ),
-			    ],
+        error_log(print_r($class, true)."\n\n", 3, __DIR__.'/log.txt');
+		$context->add_control(
+			'title_of_' . $id,
+			[
+				'label' => sprintf( esc_html__( '%s Animation', 'neeon-core' ), $title ),
+				'type'  => Controls_Manager::HEADING,
 
-			    'default'     => '1.25',
-			    'condition'   => [
-				    'title_animation!' => '',
-			    ],
-			    'render_type' => 'template',
-			    'selectors'   => [
-				    '{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-duration: {{VALUE}}s',
-			    ],
-		    ]
-	    );
+			]
+		);
 
-	    $context->add_control(
-		    'delay'.$id,
-		    [
-			    'label'       => sprintf( esc_html__( '%s Animation Delay', 'neeon-core' ), $title ) . ' (ms)',
-			    'type'        => Controls_Manager::NUMBER,
-			    'default'     => '',
-			    'min'         => 0,
-			    'step'        => 100,
-			    'condition'   => [
-				    'title_animation!' => '',
-			    ],
-			    'render_type' => 'template',
-			    'selectors'   => [
-				    '{{WRAPPER}} {{CURRENT_ITEM}} .slider-title' => 'animation-delay: {{VALUE}}ms',
-			    ],
-		    ]
-	    );
-    }
+		$context->add_control(
+			'animi_' . $id,
+			[
+				'label'              => sprintf( esc_html__( 'Choose Animation', 'neeon-core' ), $title ),
+				'type'               => Controls_Manager::ANIMATION,
+				'frontend_available' => true,
+				'render_type'        => 'template',
+				'default'        => 'fadeInUp',
+			]
+		);
+
+		$context->add_control(
+			'duration_' . $id,
+			[
+				'label'       => esc_html__( 'Animation Speed', 'neeon-core' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
+					'1.25' => esc_html__( 'Default (1.25s)', 'neeon-core' ),
+					'0.5'  => esc_html__( 'Faster (0.5s)', 'neeon-core' ),
+					'0.75' => esc_html__( 'Fast (0.75s)', 'neeon-core' ),
+					'1.5'  => esc_html__( 'Slow (1.5s)', 'neeon-core' ),
+					'2'    => esc_html__( 'Slower (2s)', 'neeon-core' ),
+					'3'    => esc_html__( 'Very Slow (3s)', 'neeon-core' ),
+				],
+				'render_type' => 'template',
+				'default'     => '1.25',
+				'selectors'   => [
+					"{{WRAPPER}} {{CURRENT_ITEM}} $class" => 'animation-duration: {{VALUE}}s',
+				],
+			]
+		);
+
+		$context->add_control(
+			'delay' . $id,
+			[
+				'label'       => esc_html__( 'Animation Delay', 'neeon-core' ) . ' (ms)',
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => $delay,
+				'min'         => 0,
+				'step'        => 100,
+				'render_type' => 'template',
+				'selectors'   => [
+					"{{WRAPPER}} {{CURRENT_ITEM}} $class" => 'animation-delay: {{VALUE}}ms',
+				],
+			]
+		);
+	}
 
 	protected function render() {
 		$data = $this->get_settings();
@@ -1161,47 +1169,43 @@ class Slider extends ElementorBase {
 							$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
 							$btn_link = $slide['slider_link']['url'] ?: '#';
 
-							// BG Animation
-							$slider_zoomin = $slider_zoomout = '';
-							if ( $slide['slider_bg_animation'] == 'zoom-in' ) {
-								$slider_zoomin = 'data-swiper-parallax-scale="1.1" data-swiper-parallax-duration="1500"';
-							} elseif ( $slide['slider_bg_animation'] == 'zoom-out' ) {
-								$slider_zoomout = 'zoom-out';
-							}
 
+							// BG Animation
 							?>
                             <div class="swiper-slide elementor-repeater-item-<?php echo esc_attr( $slide['_id'] ) ?>">
 
                                 <div class="slider-inner-wrapper">
-                                    <div class="bg <?php echo esc_attr( $slider_zoomout ); ?>" <?php echo $slider_zoomin ?> style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
+                                    <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>" style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
 
                                     <div class="container">
                                         <div class="row">
                                             <div class="col-md-12">
 												<?php if ( $slide['slider_title'] ) :
-													$title_animation = ! empty( $slide['title_animation'] ) ? 'has-animation' : '';
+													$title_animation = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
+													$sub_title_animation = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
+													$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 													?>
                                                     <div class="slider-title-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <h2 class="slider-title slider-content-item <?php echo esc_attr( $title_animation ); ?>" data-animation="<?php echo esc_attr( $slide['title_animation'] ); ?>">
-															<?php echo $slide['slider_title'];
-															/*$strSplit = str_split( wp_strip_all_tags( $slide['slider_title'] ) );
-															foreach ( $strSplit as $c ) {
-
-															}*/
-															?>
+                                                        <h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
+                                                            data-animation="<?php echo esc_attr( $slide['animi_title'] ); ?>">
+															<?php echo $slide['slider_title']; ?>
                                                         </h2>
                                                     </div>
 												<?php endif; ?>
 
 												<?php if ( $slide['slider_subtitle'] ) : ?>
-                                                    <div class="slider-subtitle-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <h4 class="slider-subtitle slider-content-item"><?php echo $slide['slider_subtitle'] ?></h4>
+                                                    <div class="slider-sub-title-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                        <h4 class="slider_sub_title slider-content-item <?php echo esc_attr($sub_title_animation)?>"
+                                                            data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
+                                                            <?php echo $slide['slider_subtitle'] ?></h4>
                                                     </div>
 												<?php endif; ?>
 
 												<?php if ( $data['button_text'] ) : ?>
                                                     <div class="slider-button-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <a class="slider-button slider-content-item" href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
+                                                        <a class="slider_button slider-content-item <?php echo esc_attr($btn_animation)?>"
+                                                           data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
+                                                           href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
                                                             <span><?php echo esc_html( $data['button_text'] ) ?></span>
                                                         </a>
                                                     </div>

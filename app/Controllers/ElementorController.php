@@ -50,13 +50,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ElementorController {
 	use SingletonTraits;
 
+	private $version = null;
 	public function __construct() {
+		$this->version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : RAW_ADDONS;
 		ElementorCore::instance();
 		add_action( 'elementor/widgets/register', [ $this, 'register_widget' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'widget_category' ] );
+		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'editor_style' ] );
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
-		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'wp_ajax_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
 		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
 		// Select2 ajax save data.
@@ -65,6 +67,13 @@ class ElementorController {
 		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
 	}
 
+	/**
+	 * Elementor Editor Style
+	 * @return void
+	 */
+	public function editor_style() {
+		wp_enqueue_style( 'rawadd-el-editor', Fns::get_assets_url( 'css/admin/el-editor.css' ), null, $this->version );
+	}
 
 	/**
 	 * Editor JS.
@@ -72,7 +81,6 @@ class ElementorController {
 	 * @return void
 	 */
 	public function editor_scripts() {
-		$version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : RAW_ADDONS;
 
 		wp_enqueue_script(
 			'rawadd-editor-script',
@@ -82,7 +90,7 @@ class ElementorController {
 				'elementor-editor',
 				'jquery-elementor-select2',
 			],
-			$version,
+			$this->version,
 			true
 		);
 	}
@@ -140,23 +148,6 @@ class ElementorController {
 		}
 	}
 
-	/**
-	 * Elementor Editor Style
-	 * @return void
-	 */
-	public function editor_style() {
-		$icon         = Fns::get_assets_url( 'images/icon.png' );
-		$editor_style = '.elementor-element .icon .rdtheme-el-custom{content: url(' . $icon . ');width: 28px;}';
-		$editor_style .= '.elementor-panel .select2-container {min-width: 100px !important; min-height: 30px !important;}';
-		$editor_style .= '.elementor-panel .elementor-control-type-heading .elementor-control-title {color: #93013d !important}';
-		$editor_style .= '.elementor-panel .section-main-heading {background:#0c0d0e;pointer-events:none}';
-		$editor_style .= '.elementor-panel .section-main-heading .elementor-section-toggle {display:none}';
-		$editor_style .= '.elementor-panel .section-main-heading .elementor-panel-heading {color:#FFFFFF;height: 40px;text-transform: uppercase;}';
-		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading{background-color: #e4e6f0;padding: 12px;margin-bottom: 15px;}';
-		$editor_style .= '.elementor-control.elementor-control-type-heading.main-heading .elementor-control-title {text-transform: uppercase;color:#000000 !important}';
-
-		wp_add_inline_style( 'elementor-editor', $editor_style );
-	}
 
 	/**
 	 * Register Elementor category

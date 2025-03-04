@@ -50,21 +50,27 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
                 height: 100%;
                 pointer-events: none;
             }
+
+            &.zoom-out {
+                transform: scale(1.2);
+            }
         }
+
     }
 
     .swiper-slide-active {
         z-index: 10;
 
         .slider-inner-wrapper {
+            .bg.zoom-in,
             .bg.zoom-out {
-                transform: scale(1.1);
-                transition-delay: 0.1s;
+                transform: scale(1);
             }
+
         }
     }
 
-    .slider-title {
+    .slider_title {
         span {
             color: $sliderPrimary;
         }
@@ -80,14 +86,14 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         display: inline-block;
     }
 
-    .slider-subtitle {
+    .slider_sub_title {
         font-size: 20px;
         line-height: 28px;
         color: $white_color;
         margin-bottom: 25px;
     }
 
-    .slider-button {
+    .slider_button {
         display: inline-block;
         font-weight: 600;
         font-style: normal;
@@ -212,7 +218,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
             line-height: 55px;
         }
 
-        .slider-subtitle-wrap h4 {
+        .slider_sub_title-wrap h4 {
             font-size: 18px;
             line-height: 25px;
         }
@@ -236,7 +242,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
             }
         }
 
-        .slider-subtitle-wrap {
+        .slider_sub_title-wrap {
             h4 {
                 font-size: 15px;
                 line-height: 24px;

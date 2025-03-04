@@ -1,0 +1,52 @@
+.elementor-element .icon .rdtheme-el-custom {
+    content: url('../../../assets/images/icon.png');
+    width: 28px;
+}
+
+.elementor-panel .select2-container {
+    min-width: 100px !important;
+    min-height: 30px !important;
+}
+
+.elementor-panel .elementor-control-type-heading .elementor-control-title {
+    color: #93013d !important;
+}
+
+.elementor-panel .section-main-heading {
+    background: #0c0d0e;
+    pointer-events: none;
+}
+
+.elementor-panel .section-main-heading .elementor-section-toggle {
+    display: none;
+}
+
+.elementor-panel .section-main-heading .elementor-panel-heading {
+    color: #FFFFFF;
+    height: 40px;
+    text-transform: uppercase;
+}
+
+.elementor-control.elementor-control-type-heading.main-heading {
+    background-color: #e4e6f0;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+lementor-controls-popover .elementor-control.elementor-control-type-heading.main-heading {
+    background: #efefef;
+    padding-top: 10px;
+    padding-bottom: 9px;
+}
+
+.elementor-control.elementor-control-type-heading.main-heading .elementor-control-title {
+    text-transform: uppercase;
+    color: #000000 !important;
+}
+
+.elementor-control.should-inline-popover + .elementor-controls-popover {
+    position: static !important;
+    box-shadow: 0 0 9px #efefef;
+    border: 1px solid #dddd;
+    margin-bottom: 12px;
+}
