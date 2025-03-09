@@ -54,8 +54,9 @@ class Slider extends ElementorBase {
 	protected function register_controls() {
 		$this->general_settings();
 		$this->slider_settings();
-		$this->title_style();
 		$this->subtitle_style();
+		$this->title_style();
+		$this->description_style();
 		$this->button_settings();
 		$this->slider_style();
 	}
@@ -87,22 +88,34 @@ class Slider extends ElementorBase {
 		);
 
 		$repeater->add_control(
+			'slider_subtitle',
+			[
+				'label'       => __( 'Subtitle', 'gymedge-core' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'gymedge-core' ),
+				'label_block' => true,
+				'rows'        => 4,
+			]
+		);
+
+		$repeater->add_control(
 			'slider_title',
 			[
 				'label'       => __( 'Title', 'gymedge-core' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
-				'default'     => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
+				'default'     => 'Discover the latest <span>fashion trends</span>',
 				'label_block' => true,
 				'rows'        => 2,
 			]
 		);
 
+
 		$repeater->add_control(
-			'slider_subtitle',
+			'slider_description',
 			[
-				'label'       => __( 'Subtitle', 'gymedge-core' ),
+				'label'       => __( 'Description', 'gymedge-core' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
-				'default'     => __( 'Trust The Grounds Guys professionals to take care of your <br> commercial or residential grounds', 'gymedge-core' ),
+				'default'     => __( 'Explore our newest collection with stylish designs, premium quality, and unbeatable prices. Shop now and redefine your look today!', 'gymedge-core' ),
 				'label_block' => true,
 				'rows'        => 4,
 			]
@@ -111,7 +124,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_link',
 			[
-				'label'       => __( 'Slider Link', 'gymedge-core' ),
+				'label'       => __( 'Button Link', 'gymedge-core' ),
 				'type'        => Controls_Manager::URL,
 				'placeholder' => __( 'https://your-link.com', 'gymedge-core' ),
 				'show_label'  => false,
@@ -156,9 +169,10 @@ class Slider extends ElementorBase {
 		);
 		$repeater->start_popover();
 
-		$this->animation_settings( $repeater, 'Title' );
-		$this->animation_settings( $repeater, 'Sub Title', 400 );
-		$this->animation_settings( $repeater, 'Button', 800 );
+		$this->animation_settings( $repeater, 'Sub Title', 300 );
+		$this->animation_settings( $repeater, 'Title', 500 );
+		$this->animation_settings( $repeater, 'Description', 700 );
+		$this->animation_settings( $repeater, 'Button', 900 );
 
 
 		$repeater->end_popover();
@@ -177,19 +191,19 @@ class Slider extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'gymedge-core' ),
-						'icon'  => 'fa fa-align-left',
+						'title' => esc_html__( 'Left', 'elementor' ),
+						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
 						'title' => __( 'Center', 'gymedge-core' ),
-						'icon'  => 'fa fa-align-center',
+						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'gymedge-core' ),
-						'icon'  => 'fa fa-align-right',
+						'title' => esc_html__( 'Right', 'elementor' ),
+						'icon'  => 'eicon-text-align-right',
 					],
 				],
-				'default'   => 'center',
+				'default'   => 'left',
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper' => 'text-align: {{VALUE}};',
 				],
@@ -214,12 +228,14 @@ class Slider extends ElementorBase {
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'slider_title'    => 'BUILD <span>YOUR</span> BODY <span>STRONG</span>',
-						'slider_subtitle' => __( 'Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core' ),
+						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'gymedge-core' ),
+						'slider_title'       => 'Discover the latest <span>fashion trends</span>',
+						'slider_description' => 'Explore our newest collection with stylish designs, premium quality, and unbeatable prices. Shop now and redefine your look today!',
 					],
 					[
-						'slider_title'    => 'YOUR <span>BODY</span> YOUR <span>PRIDE</span>',
-						'slider_subtitle' => __( 'Ready to change your physique, but can\'t work out in the gym?', 'gymedge-core' ),
+						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'gymedge-core' ),
+						'slider_title'       => 'Explore the great <span>outdoors today</span>',
+						'slider_description' => 'Get ready for your next adventure with durable, weather-resistant, and stylish gear. Discover top-quality equipment built for explorers.',
 					],
 				],
 				'title_field' => '{{{ slider_title }}}',
@@ -229,12 +245,15 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'animation_overflow',
 			[
-				'label'   => __( 'Animation Overflow', 'gymedge-core' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'hidden',
-				'options' => [
-					'hidden' => __( 'Hidden', 'gymedge-core' ),
-					'none'   => __( 'None', 'gymedge-core' ),
+				'label'     => __( 'Animation Overflow', 'gymedge-core' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'inherit',
+				'options'   => [
+					'hidden'  => __( 'Hidden', 'gymedge-core' ),
+					'inherit' => __( 'None', 'gymedge-core' ),
+				],
+				'selectors' => [
+					"{{WRAPPER}} .rawadd-animate-wrap" => 'overflow: {{VALUE}}',
 				],
 			]
 		);
@@ -550,28 +569,75 @@ class Slider extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'subtitle_margin_bottom',
+        $this->add_responsive_control(
+			'subtitle_spacing',
 			[
-				'label'      => __( 'Margin Bottom', 'gymedge-core' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
+				'label'              => __( 'Spacing', 'raw-addons' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => [ 'px' ],
+				'selectors'          => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 15,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				'default'            => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
 				],
 			]
 		);
+
+		$this->end_controls_section();
+	}
+
+    protected function description_style() {
+		$this->start_controls_section(
+			'description_style',
+			[
+				'label' => __( 'Description Settings', 'gymedge-core' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name'     => 'description_typography',
+				'label'    => __( 'Typography', 'gymedge-core' ),
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider_description',
+			]
+		);
+
+		$this->add_control(
+			'description_color',
+			[
+				'label'     => __( 'Description Color', 'gymedge-core' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider_description' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+	    $this->add_responsive_control(
+		    'description_spacing',
+		    [
+			    'label'              => __( 'Spacing', 'raw-addons' ),
+			    'type'               => Controls_Manager::DIMENSIONS,
+			    'size_units'         => [ 'px' ],
+			    'selectors'          => [
+				    '{{WRAPPER}} .rawadd-slider-wrapper .slider-description-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+			    ],
+			    'default'            => [
+				    'top'      => '',
+				    'right'    => '',
+				    'bottom'   => '',
+				    'left'     => '',
+				    'isLinked' => false,
+			    ],
+		    ]
+	    );
 
 		$this->end_controls_section();
 	}
@@ -585,12 +651,13 @@ class Slider extends ElementorBase {
 			]
 		);
 
+
 		$this->add_control(
 			'button_text',
 			[
 				'label'   => __( 'Button Text', 'gymedge-core' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( 'JOIN WITH US', 'gymedge-core' ),
+				'default' => __( 'Get In Touch', 'gymedge-core' ),
 			]
 		);
 
@@ -1029,7 +1096,6 @@ class Slider extends ElementorBase {
 		$id    = strtolower( str_replace( ' ', '_', $title ) );
 		$class = '.slider_' . $id;
 
-        error_log(print_r($class, true)."\n\n", 3, __DIR__.'/log.txt');
 		$context->add_control(
 			'title_of_' . $id,
 			[
@@ -1046,7 +1112,7 @@ class Slider extends ElementorBase {
 				'type'               => Controls_Manager::ANIMATION,
 				'frontend_available' => true,
 				'render_type'        => 'template',
-				'default'        => 'fadeInUp',
+				'default'            => 'fadeInUp',
 			]
 		);
 
@@ -1149,10 +1215,6 @@ class Slider extends ElementorBase {
 
 		$slides_count       = count( $data['sliders'] );
 		$slider_option      = json_encode( $data['swiper_data'] );
-		$animation_overflow = '';
-		if ( 'hidden' == $data['animation_overflow'] ) {
-			$animation_overflow = "overflow:hidden;";
-		}
 
 		?>
         <div class="rawadd-main-slider-wrapper">
@@ -1169,6 +1231,10 @@ class Slider extends ElementorBase {
 							$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
 							$btn_link = $slide['slider_link']['url'] ?: '#';
 
+							$title_animation       = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
+							$sub_title_animation   = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
+							$description_animation = ! empty( $slide['animi_description'] ) ? 'has-animation' : '';
+							$btn_animation         = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 
 							// BG Animation
 							?>
@@ -1180,12 +1246,19 @@ class Slider extends ElementorBase {
                                     <div class="container">
                                         <div class="row">
                                             <div class="col-md-12">
+
+												<?php if ( $slide['slider_subtitle'] ) : ?>
+                                                    <div class="slider-sub-title-wrap rawadd-animate-wrap">
+                                                        <p class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ) ?>"
+                                                           data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
+															<?php echo $slide['slider_subtitle'] ?></p>
+                                                    </div>
+												<?php endif; ?>
+
+
 												<?php if ( $slide['slider_title'] ) :
-													$title_animation = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
-													$sub_title_animation = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
-													$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 													?>
-                                                    <div class="slider-title-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                    <div class="slider-title-wrap rawadd-animate-wrap">
                                                         <h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
                                                             data-animation="<?php echo esc_attr( $slide['animi_title'] ); ?>">
 															<?php echo $slide['slider_title']; ?>
@@ -1193,17 +1266,17 @@ class Slider extends ElementorBase {
                                                     </div>
 												<?php endif; ?>
 
-												<?php if ( $slide['slider_subtitle'] ) : ?>
-                                                    <div class="slider-sub-title-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <h4 class="slider_sub_title slider-content-item <?php echo esc_attr($sub_title_animation)?>"
-                                                            data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
-                                                            <?php echo $slide['slider_subtitle'] ?></h4>
+												<?php if ( $slide['slider_description'] ) : ?>
+                                                    <div class="slider-description-wrap rawadd-animate-wrap">
+                                                        <p class="slider_description slider-content-item <?php echo esc_attr( $description_animation ) ?>"
+                                                           data-animation="<?php echo esc_attr( $slide['animi_description'] ); ?>">
+															<?php echo $slide['slider_description'] ?></p>
                                                     </div>
 												<?php endif; ?>
 
 												<?php if ( $data['button_text'] ) : ?>
-                                                    <div class="slider-button-wrap rawadd-animate-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
-                                                        <a class="slider_button slider-content-item <?php echo esc_attr($btn_animation)?>"
+                                                    <div class="slider-button-wrap rawadd-animate-wrap">
+                                                        <a class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ) ?>"
                                                            data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
                                                            href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
                                                             <span><?php echo esc_html( $data['button_text'] ) ?></span>
