@@ -16,6 +16,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 .rawadd-btn {
     position: relative;
     display: inline-flex;
+    column-gap: 10px;
     align-items: center;
     justify-content: center;
     font-size: 15px;
@@ -37,11 +38,6 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
     :is(i, svg) {
         transition: transform 0.4s ease-in;
-        margin-left: 10px;
-    }
-
-    [dir='rtl'] & {
-        margin-right: 10px;
     }
 
     &.btn-size-xs {
@@ -472,9 +468,6 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /* Outline button
  ***************************/
 .rawadd-btn-outline {
-    .rawadd-btn-link {
-
-    }
 
     .rawadd-btn {
         background: none;
@@ -485,6 +478,54 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
         &:hover {
             outline-color: $buttonPrimary;
+        }
+    }
+}
+
+/* Creative button
+ ***************************/
+.rawadd-btn-creative {
+
+    .rawadd-btn {
+        padding: 7px 7px 7px 30px;
+        min-height: 50px;
+        background: rgba(0, 0, 0, .1);
+        color: $white_color;
+        border-radius: 30px;
+        overflow: hidden;
+
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            background: $buttonSecondary;
+            z-index: -1;
+            transform: translateX(-105%);
+            transition: all .4s cubic-bezier(.42,0,.58,1)
+        }
+
+        &:hover {
+            color: $white_color;
+            &::before {
+                transform: translateX(0);
+            }
+        }
+
+
+        :is(i, svg) {
+            background: $buttonPrimary;
+            border-radius: 50%;
+            font-size: 20px;
+            color: $white_color;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 }
@@ -732,6 +773,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         border: 1px solid $buttonPrimary;
         overflow: hidden;
         color: $buttonPrimary;
+
         &:before {
             content: "";
             position: absolute;
@@ -748,6 +790,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
         &:hover {
             color: $white_color;
+
             &::before {
                 top: -100%;
                 color: $white_color;

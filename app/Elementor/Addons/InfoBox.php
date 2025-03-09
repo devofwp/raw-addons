@@ -8,6 +8,8 @@
 namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
+use Elementor\Embed;
+use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Css_Filter;
@@ -56,6 +58,47 @@ class InfoBox extends ElementorBase {
 		$this->button_settings();
 	}
 
+
+	protected function render_video_background() {
+		$settings = $this->get_settings_for_display();
+
+
+		//error_log( print_r( $settings, true ) . "\n\n", 3, __DIR__ . '/log.txt' );
+		if ( 'video' !== $settings['background_background'] ) {
+			return;
+		}
+
+		if ( ! $settings['background_video_link'] ) {
+			return;
+		}
+		?>
+
+		<?php
+		$video_tag_attributes = 'autoplay muted playsinline';
+
+		if ( 'yes' !== $settings['background_play_once'] ) {
+			$video_tag_attributes .= ' loop';
+		}
+		?>
+<!--        <iframe-->
+<!--                class="elementor-background-video-hosted"-->
+<!--               src="--><?php //echo esc_url( $settings['background_video_link'] ) ?><!--"-->
+<!--                frameborder="0"-->
+<!--                allow="autoplay; encrypted-media"-->
+<!--                allowfullscreen-->
+<!--        ></iframe>-->
+
+        <iframe
+                class="elementor-background-video-hosted"
+                src="https://www.youtube.com/embed/MLpWrANjFbI?autoplay=1&mute=1&loop=1&playlist=MLpWrANjFbI&controls=0&showinfo=0&modestbranding=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen>
+        </iframe>
+
+        <?php
+	}
+
 	/**
 	 * Info Box Content
 	 *
@@ -67,6 +110,22 @@ class InfoBox extends ElementorBase {
 			[
 				'label' => esc_html__( 'Info Box', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+//		'selector'       => '{{WRAPPER}} .rawadd-info-box-wrapper',
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'           => 'background',
+				'label'          => esc_html__( 'Overlay Background', 'the-post-grid' ),
+				'types'          => [ 'classic', 'gradient', 'video' ],
+				'selector'       => '{{WRAPPER}} .rawadd-info-box-wrapper',
+				'fields_options' => [
+					'background' => [
+						'frontend_available' => true,
+					],
+				],
 			]
 		);
 
@@ -368,7 +427,7 @@ class InfoBox extends ElementorBase {
 					'{{WRAPPER}} .rawadd-info-box-wrapper.style-2 .service-box' => 'border-bottom-color: {{VALUE}}',
 				],
 				'condition' => [
-				    'layout' => 'style-2'
+					'layout' => 'style-2'
 				],
 			]
 		);
@@ -481,7 +540,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -602,8 +661,8 @@ class InfoBox extends ElementorBase {
 						'step' => 1,
 					],
 				],
-				'condition' => [
-					'icon_position' => ['left', 'right']
+				'condition'  => [
+					'icon_position' => [ 'left', 'right' ]
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'width: {{SIZE}}{{UNIT}};',
@@ -955,7 +1014,7 @@ class InfoBox extends ElementorBase {
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'btn_visibility!' => 'hide',
-					'link[url]!' => '',
+					'link[url]!'      => '',
 				],
 			]
 		);
@@ -1301,6 +1360,7 @@ class InfoBox extends ElementorBase {
 	 */
 	protected function render() {
 		$data = $this->get_settings();
+		$this->render_video_background();
 		Fns::get_template( "elementor/info-box/{$data['layout']}", $data );
 	}
 }

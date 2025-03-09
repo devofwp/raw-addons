@@ -14,6 +14,8 @@ use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
+use RawAddons\Traits\ButtonTraits;
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,6 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Button Class
  */
 class Slider extends ElementorBase {
+	use ButtonTraits;
 
 	/**
 	 * Class Constructor
@@ -35,6 +38,7 @@ class Slider extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Slider', 'raw-addons' );
 		$this->rawadd_base = 'rawadd-slider';
+		$this->Button      = new Button();
 		parent::__construct( $data, $args );
 	}
 
@@ -68,9 +72,9 @@ class Slider extends ElementorBase {
 	 */
 	protected function general_settings() {
 		$this->start_controls_section(
-			'section_rt_slider',
+			'section_general_slider',
 			[
-				'label' => __( 'RT Slider', 'gymedge-core' ),
+				'label' => __( 'Slider', 'gymedge-core' ),
 			]
 		);
 
@@ -103,7 +107,7 @@ class Slider extends ElementorBase {
 			[
 				'label'       => __( 'Title', 'gymedge-core' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
-				'default'     => 'Discover the latest <span>fashion trends</span>',
+				'default'     => 'Discover the latest <br><span>fashion trends</span>',
 				'label_block' => true,
 				'rows'        => 2,
 			]
@@ -115,7 +119,7 @@ class Slider extends ElementorBase {
 			[
 				'label'       => __( 'Description', 'gymedge-core' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
-				'default'     => __( 'Explore our newest collection with stylish designs, premium quality, and unbeatable prices. Shop now and redefine your look today!', 'gymedge-core' ),
+				'default'     => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 				'label_block' => true,
 				'rows'        => 4,
 			]
@@ -211,14 +215,27 @@ class Slider extends ElementorBase {
 		);
 
 		$repeater->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
-				'name'     => 'overlay_bg',
-				'label'    => __( 'Overlay', 'gymedge-core' ),
-				'types'    => [ 'classic', 'gradient', 'video' ],
-				'selector' => '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .bg::before',
+				'name'           => 'overlay_bg',
+				'label'          => esc_html__( 'Overlay Background', 'the-post-grid' ),
+				'types'          => [ 'classic', 'gradient', 'video' ],
+				'selector'       => '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .overlay',
+//				'exclude'        => [ 'image' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Background', 'the-post-grid' ),
+					],
+					'color'      => [
+						'label' => 'Background Color',
+					],
+					'color_b'    => [
+						'label' => 'Background Color 2',
+					],
+				],
 			]
 		);
+
 
 		$this->add_control(
 			'sliders',
@@ -229,13 +246,13 @@ class Slider extends ElementorBase {
 				'default'     => [
 					[
 						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'gymedge-core' ),
-						'slider_title'       => 'Discover the latest <span>fashion trends</span>',
-						'slider_description' => 'Explore our newest collection with stylish designs, premium quality, and unbeatable prices. Shop now and redefine your look today!',
+						'slider_title'       => 'Discover the latest <br><span>fashion trends</span>',
+						'slider_description' => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 					],
 					[
 						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'gymedge-core' ),
-						'slider_title'       => 'Explore the great <span>outdoors today</span>',
-						'slider_description' => 'Get ready for your next adventure with durable, weather-resistant, and stylish gear. Discover top-quality equipment built for explorers.',
+						'slider_title'       => 'Explore the great <br><span>outdoors today</span>',
+						'slider_description' => 'Get ready for your next adventure with durable, weather-resistant, and stylish gear. <br>Discover top-quality equipment built for explorers.',
 					],
 				],
 				'title_field' => '{{{ slider_title }}}',
@@ -273,7 +290,7 @@ class Slider extends ElementorBase {
 	}
 
 	/**
-	 * Button Settings
+	 * Additional Options
 	 *
 	 * @return void
 	 */
@@ -569,16 +586,16 @@ class Slider extends ElementorBase {
 			]
 		);
 
-        $this->add_responsive_control(
+		$this->add_responsive_control(
 			'subtitle_spacing',
 			[
-				'label'              => __( 'Spacing', 'raw-addons' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'selectors'          => [
+				'label'      => __( 'Spacing', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .slider-sub-title-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-				'default'            => [
+				'default'    => [
 					'top'      => '',
 					'right'    => '',
 					'bottom'   => '',
@@ -591,7 +608,7 @@ class Slider extends ElementorBase {
 		$this->end_controls_section();
 	}
 
-    protected function description_style() {
+	protected function description_style() {
 		$this->start_controls_section(
 			'description_style',
 			[
@@ -620,28 +637,33 @@ class Slider extends ElementorBase {
 			]
 		);
 
-	    $this->add_responsive_control(
-		    'description_spacing',
-		    [
-			    'label'              => __( 'Spacing', 'raw-addons' ),
-			    'type'               => Controls_Manager::DIMENSIONS,
-			    'size_units'         => [ 'px' ],
-			    'selectors'          => [
-				    '{{WRAPPER}} .rawadd-slider-wrapper .slider-description-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-			    ],
-			    'default'            => [
-				    'top'      => '',
-				    'right'    => '',
-				    'bottom'   => '',
-				    'left'     => '',
-				    'isLinked' => false,
-			    ],
-		    ]
-	    );
+		$this->add_responsive_control(
+			'description_spacing',
+			[
+				'label'      => __( 'Spacing', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider-description-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+				'default'    => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
+				],
+			]
+		);
 
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Button Settings
+	 *
+	 * @return void
+	 */
 	protected function button_settings() {
 		$this->start_controls_section(
 			'button_settings',
@@ -651,150 +673,25 @@ class Slider extends ElementorBase {
 			]
 		);
 
-
+		$this->traits_btn_layout( $this );
 		$this->add_control(
-			'button_text',
+			'button_style',
 			[
-				'label'   => __( 'Button Text', 'gymedge-core' ),
-				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => __( 'Get In Touch', 'gymedge-core' ),
+				'label'     => __( 'Button Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before'
 			]
 		);
-
-		//Start button Style Tab
-		$this->start_controls_tabs(
-			'btn_style_tabs'
-		);
-
-		//Normal Style
-		$this->start_controls_tab(
-			'btn_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'gymedge-core' ),
-			]
-		);
-
+		$this->traits_btn_settings( $this );
 		$this->add_control(
-			'btn_color',
+			'button_icon_style',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'gymedge-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .slider-dark-button' => 'color: {{VALUE}} !important',
-				],
+				'label'     => __( 'Icon Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before'
 			]
 		);
-
-		$this->add_control(
-			'btn_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background', 'gymedge-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .slider-dark-button' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name'     => 'btn_border',
-				'label'    => __( 'Border', 'gymedge-core' ),
-				'selector' => '{{WRAPPER}} .slider-dark-button',
-			]
-		);
-
-		$this->end_controls_tab();
-
-		//Hover Style
-		$this->start_controls_tab(
-			'btn_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'gymedge-core' ),
-			]
-		);
-
-		$this->add_control(
-			'btn_hover_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'gymedge-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .slider-dark-button:hover, {{WRAPPER}} .slider-dark-button:before' => 'color: {{VALUE}} !important',
-				],
-			]
-		);
-
-		$this->add_control(
-			'btn_bg_hover',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background on Hover', 'gymedge-core' ),
-				'selectors' => [
-					'{{WRAPPER}} .slider-dark-button:hover' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name'     => 'btn_border_hover',
-				'label'    => __( 'Border', 'gymedge-core' ),
-				'selector' => '{{WRAPPER}} .slider-dark-button:hover',
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-		//End btn Style Tab
-
-		$this->add_control(
-			'readmore_border_radius',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Border Radius', 'gymedge-core' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 30,
-				],
-				'separator'  => 'before',
-				'selectors'  => [
-					'{{WRAPPER}} .slider-dark-button' => 'border-radius: {{SIZE}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'readmore_btn_typography',
-				'label'    => esc_html__( 'Typography', 'gymedge-core' ),
-				'selector' => '{{WRAPPER}} .slider-dark-button',
-			]
-		);
-
-		$this->add_responsive_control(
-			'readmore_padding_spacing',
-			[
-				'label'      => __( 'Read More Padding', 'gymedge-core' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .slider-dark-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
+		$this->traits_btn_icon_settings( $this );
 
 		$this->end_controls_section();
 	}
@@ -828,9 +725,9 @@ class Slider extends ElementorBase {
 			[
 				'label'     => __( 'Arrow Visibility', 'gymedge-core' ),
 				'type'      => \Elementor\Controls_Manager::SELECT,
-				'default'   => 'solid',
+				'default'   => 'visible-always',
 				'options'   => [
-					''                 => __( 'Always Visible', 'gymedge-core' ),
+					'visible-always'   => __( 'Always Visible', 'gymedge-core' ),
 					'visible-on-hover' => __( 'Visible on hover', 'gymedge-core' ),
 				],
 				'condition' => [
@@ -1130,7 +1027,7 @@ class Slider extends ElementorBase {
 					'3'    => esc_html__( 'Very Slow (3s)', 'neeon-core' ),
 				],
 				'render_type' => 'template',
-				'default'     => '1.25',
+				'default'     => '0.5',
 				'selectors'   => [
 					"{{WRAPPER}} {{CURRENT_ITEM}} $class" => 'animation-duration: {{VALUE}}s',
 				],
@@ -1213,8 +1110,8 @@ class Slider extends ElementorBase {
 		$show_dots   = ( in_array( $data['navigation'], [ 'dots', 'both' ] ) );
 		$show_arrows = ( in_array( $data['navigation'], [ 'arrows', 'both' ] ) );
 
-		$slides_count       = count( $data['sliders'] );
-		$slider_option      = json_encode( $data['swiper_data'] );
+		$slides_count  = count( $data['sliders'] );
+		$slider_option = json_encode( $data['swiper_data'] );
 
 		?>
         <div class="rawadd-main-slider-wrapper">
@@ -1241,6 +1138,7 @@ class Slider extends ElementorBase {
                             <div class="swiper-slide elementor-repeater-item-<?php echo esc_attr( $slide['_id'] ) ?>">
 
                                 <div class="slider-inner-wrapper">
+                                    <div class="overlay"></div>
                                     <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>" style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
 
                                     <div class="container">
@@ -1276,11 +1174,11 @@ class Slider extends ElementorBase {
 
 												<?php if ( $data['button_text'] ) : ?>
                                                     <div class="slider-button-wrap rawadd-animate-wrap">
-                                                        <a class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ) ?>"
-                                                           data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
-                                                           href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
-                                                            <span><?php echo esc_html( $data['button_text'] ) ?></span>
-                                                        </a>
+                                                        <div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ) ?>"
+                                                             data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
+                                                             href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
+															<?php $this->traits_btn_render( $data ); ?>
+                                                        </div>
                                                     </div>
 												<?php endif; ?>
                                             </div>
