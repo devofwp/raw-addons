@@ -1,464 +1,114 @@
 video
+image
+2889
+767
+2889
+767
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
+)
 
 Array
 (
-    [title] => Enhance Customer Experience
-    [subtitle] => Delivering Excellence, Every Step of the Way
-    [content] => Delight your customers with personalized experiences tailored to their unique needs. Build trust, loyalty, and long-lasting relationships through innovative engagement
-    [read_more_btn] => 
-    [background_background] => video
-    [background_video_link] => https://www.youtube.com/watch?v=MLpWrANjFbI
-    [background_video_start] => 10
-    [background_color] => 
-    [background_color_b] => 
-    [background_image] => 
-    [background_video_end] => 
-    [background_play_once] => 
-    [background_play_on_mobile] => 
-    [background_privacy_mode] => 
-    [background_slideshow_gallery] => 
-    [background_slideshow_loop] => 
-    [background_slideshow_slide_duration] => 
-    [background_slideshow_slide_transition] => 
-    [background_slideshow_transition_duration] => 
-    [background_slideshow_lazyload] => 
-    [background_slideshow_ken_burns] => 
-    [background_slideshow_ken_burns_zoom_direction] => 
-    [layout] => style-1
-    [icon_type] => icon
-    [icon_shape] => default
-    [image] => 
-    [thumbnail_size] => 
-    [info_icon] => Array
-        (
-            [value] => far fa-star
-            [library] => fa-solid
-        )
-
-    [link] => Array
-        (
-            [url] => 
-            [is_external] => 1
-            [nofollow] => 1
-            [custom_attributes] => 
-        )
-
-    [btn_visibility] => 
-    [icon_position] => center
-    [icon_position_tablet] => 
-    [icon_position_mobile] => 
-    [icon_h_align] => 
-    [icon_h_align_tablet] => 
-    [icon_h_align_mobile] => 
-    [text_align] => 
-    [text_align_tablet] => 
-    [text_align_mobile] => 
-    [icon_bg_color] => 
-    [icon_bg_color_b] => 
-    [icon_bg_image] => 
-    [icon_bg_video_link] => 
-    [icon_bg_video_start] => 
-    [icon_bg_video_end] => 
-    [icon_bg_play_once] => 
-    [icon_bg_play_on_mobile] => 
-    [icon_bg_privacy_mode] => 
-    [icon_bg_slideshow_gallery] => 
-    [icon_bg_slideshow_loop] => 
-    [icon_bg_slideshow_slide_duration] => 
-    [icon_bg_slideshow_slide_transition] => 
-    [icon_bg_slideshow_transition_duration] => 
-    [icon_bg_slideshow_lazyload] => 
-    [icon_bg_slideshow_ken_burns] => 
-    [icon_bg_slideshow_ken_burns_zoom_direction] => 
-    [icon_bg_hover_color] => 
-    [icon_bg_hover_color_b] => 
-    [icon_bg_hover_image] => 
-    [icon_bg_hover_video_link] => 
-    [icon_bg_hover_video_start] => 
-    [icon_bg_hover_video_end] => 
-    [icon_bg_hover_play_once] => 
-    [icon_bg_hover_play_on_mobile] => 
-    [icon_bg_hover_privacy_mode] => 
-    [icon_bg_hover_slideshow_gallery] => 
-    [icon_bg_hover_slideshow_loop] => 
-    [icon_bg_hover_slideshow_slide_duration] => 
-    [icon_bg_hover_slideshow_slide_transition] => 
-    [icon_bg_hover_slideshow_transition_duration] => 
-    [icon_bg_hover_slideshow_lazyload] => 
-    [icon_bg_hover_slideshow_ken_burns] => 
-    [icon_bg_hover_slideshow_ken_burns_zoom_direction] => 
-    [hover_animation] => 
-    [button_style] => 
-    [show_btn_icon] => 
-    [button_icon] => 
-    [_title] => 
-    [_element_width] => 
-    [_element_width_tablet] => 
-    [_element_width_mobile] => 
-    [_position] => 
-    [_element_id] => 
-    [_css_classes] => 
-    [_element_cache] => 
-    [rawadd_section_parallax] => no
-    [wawadd_parallax_type] => 
-    [rawadd_parallax_direction] => 
-    [_animation] => 
-    [_animation_tablet] => 
-    [_animation_mobile] => 
-    [animation_duration] => 
-    [_animation_delay] => 
-    [_transform_rotate_popover] => 
-    [_transform_rotateZ_effect] => 
-    [_transform_rotateZ_effect_tablet] => 
-    [_transform_rotateZ_effect_mobile] => 
-    [_transform_rotate_3d] => 
-    [_transform_rotateX_effect] => 
-    [_transform_rotateX_effect_tablet] => 
-    [_transform_rotateX_effect_mobile] => 
-    [_transform_rotateY_effect] => 
-    [_transform_rotateY_effect_tablet] => 
-    [_transform_rotateY_effect_mobile] => 
-    [_transform_perspective_effect] => 
-    [_transform_perspective_effect_tablet] => 
-    [_transform_perspective_effect_mobile] => 
-    [_transform_translate_popover] => 
-    [_transform_translateX_effect] => 
-    [_transform_translateX_effect_tablet] => 
-    [_transform_translateX_effect_mobile] => 
-    [_transform_translateY_effect] => 
-    [_transform_translateY_effect_tablet] => 
-    [_transform_translateY_effect_mobile] => 
-    [_transform_scale_popover] => 
-    [_transform_keep_proportions] => yes
-    [_transform_scale_effect] => 
-    [_transform_scale_effect_tablet] => 
-    [_transform_scale_effect_mobile] => 
-    [_transform_scaleX_effect] => 
-    [_transform_scaleX_effect_tablet] => 
-    [_transform_scaleX_effect_mobile] => 
-    [_transform_scaleY_effect] => 
-    [_transform_scaleY_effect_tablet] => 
-    [_transform_scaleY_effect_mobile] => 
-    [_transform_skew_popover] => 
-    [_transform_skewX_effect] => 
-    [_transform_skewX_effect_tablet] => 
-    [_transform_skewX_effect_mobile] => 
-    [_transform_skewY_effect] => 
-    [_transform_skewY_effect_tablet] => 
-    [_transform_skewY_effect_mobile] => 
-    [_transform_flipX_effect] => 
-    [_transform_flipY_effect] => 
-    [_transform_rotate_popover_hover] => 
-    [_transform_rotateZ_effect_hover] => 
-    [_transform_rotateZ_effect_hover_tablet] => 
-    [_transform_rotateZ_effect_hover_mobile] => 
-    [_transform_rotate_3d_hover] => 
-    [_transform_rotateX_effect_hover] => 
-    [_transform_rotateX_effect_hover_tablet] => 
-    [_transform_rotateX_effect_hover_mobile] => 
-    [_transform_rotateY_effect_hover] => 
-    [_transform_rotateY_effect_hover_tablet] => 
-    [_transform_rotateY_effect_hover_mobile] => 
-    [_transform_perspective_effect_hover] => 
-    [_transform_perspective_effect_hover_tablet] => 
-    [_transform_perspective_effect_hover_mobile] => 
-    [_transform_translate_popover_hover] => 
-    [_transform_translateX_effect_hover] => 
-    [_transform_translateX_effect_hover_tablet] => 
-    [_transform_translateX_effect_hover_mobile] => 
-    [_transform_translateY_effect_hover] => 
-    [_transform_translateY_effect_hover_tablet] => 
-    [_transform_translateY_effect_hover_mobile] => 
-    [_transform_scale_popover_hover] => 
-    [_transform_keep_proportions_hover] => yes
-    [_transform_scale_effect_hover] => 
-    [_transform_scale_effect_hover_tablet] => 
-    [_transform_scale_effect_hover_mobile] => 
-    [_transform_scaleX_effect_hover] => 
-    [_transform_scaleX_effect_hover_tablet] => 
-    [_transform_scaleX_effect_hover_mobile] => 
-    [_transform_scaleY_effect_hover] => 
-    [_transform_scaleY_effect_hover_tablet] => 
-    [_transform_scaleY_effect_hover_mobile] => 
-    [_transform_skew_popover_hover] => 
-    [_transform_skewX_effect_hover] => 
-    [_transform_skewX_effect_hover_tablet] => 
-    [_transform_skewX_effect_hover_mobile] => 
-    [_transform_skewY_effect_hover] => 
-    [_transform_skewY_effect_hover_tablet] => 
-    [_transform_skewY_effect_hover_mobile] => 
-    [_transform_flipX_effect_hover] => 
-    [_transform_flipY_effect_hover] => 
-    [_background_color] => 
-    [_background_color_b] => 
-    [_background_image] => 
-    [_background_video_link] => 
-    [_background_video_start] => 
-    [_background_video_end] => 
-    [_background_play_once] => 
-    [_background_play_on_mobile] => 
-    [_background_privacy_mode] => 
-    [_background_slideshow_gallery] => 
-    [_background_slideshow_loop] => 
-    [_background_slideshow_slide_duration] => 
-    [_background_slideshow_slide_transition] => 
-    [_background_slideshow_transition_duration] => 
-    [_background_slideshow_lazyload] => 
-    [_background_slideshow_ken_burns] => 
-    [_background_slideshow_ken_burns_zoom_direction] => 
-    [_background_hover_color] => 
-    [_background_hover_color_b] => 
-    [_background_hover_image] => 
-    [_background_hover_video_link] => 
-    [_background_hover_video_start] => 
-    [_background_hover_video_end] => 
-    [_background_hover_play_once] => 
-    [_background_hover_play_on_mobile] => 
-    [_background_hover_privacy_mode] => 
-    [_background_hover_slideshow_gallery] => 
-    [_background_hover_slideshow_loop] => 
-    [_background_hover_slideshow_slide_duration] => 
-    [_background_hover_slideshow_slide_transition] => 
-    [_background_hover_slideshow_transition_duration] => 
-    [_background_hover_slideshow_lazyload] => 
-    [_background_hover_slideshow_ken_burns] => 
-    [_background_hover_slideshow_ken_burns_zoom_direction] => 
-    [_mask_switch] => 
-    [_mask_notice] => 
-    [hide_desktop] => 
-    [hide_tablet] => 
-    [hide_mobile] => 
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
 )
-
 
 Array
 (
-    [title] => Enhance Customer Experience
-    [subtitle] => Delivering Excellence, Every Step of the Way
-    [content] => Delight your customers with personalized experiences tailored to their unique needs. Build trust, loyalty, and long-lasting relationships through innovative engagement
-    [read_more_btn] => 
-    [background_background] => video
-    [background_video_link] => https://www.youtube.com/watch?v=MLpWrANjFbI
-    [background_video_start] => 10
-    [background_color] => 
-    [background_color_b] => 
-    [background_image] => 
-    [background_video_end] => 
-    [background_play_once] => 
-    [background_play_on_mobile] => 
-    [background_privacy_mode] => 
-    [background_slideshow_gallery] => 
-    [background_slideshow_loop] => 
-    [background_slideshow_slide_duration] => 
-    [background_slideshow_slide_transition] => 
-    [background_slideshow_transition_duration] => 
-    [background_slideshow_lazyload] => 
-    [background_slideshow_ken_burns] => 
-    [background_slideshow_ken_burns_zoom_direction] => 
-    [layout] => style-1
-    [icon_type] => icon
-    [icon_shape] => default
-    [image] => 
-    [thumbnail_size] => 
-    [info_icon] => Array
-        (
-            [value] => far fa-star
-            [library] => fa-solid
-        )
-
-    [link] => Array
-        (
-            [url] => 
-            [is_external] => 1
-            [nofollow] => 1
-            [custom_attributes] => 
-        )
-
-    [btn_visibility] => 
-    [icon_position] => center
-    [icon_position_tablet] => 
-    [icon_position_mobile] => 
-    [icon_h_align] => 
-    [icon_h_align_tablet] => 
-    [icon_h_align_mobile] => 
-    [text_align] => 
-    [text_align_tablet] => 
-    [text_align_mobile] => 
-    [icon_bg_color] => 
-    [icon_bg_color_b] => 
-    [icon_bg_image] => 
-    [icon_bg_video_link] => 
-    [icon_bg_video_start] => 
-    [icon_bg_video_end] => 
-    [icon_bg_play_once] => 
-    [icon_bg_play_on_mobile] => 
-    [icon_bg_privacy_mode] => 
-    [icon_bg_slideshow_gallery] => 
-    [icon_bg_slideshow_loop] => 
-    [icon_bg_slideshow_slide_duration] => 
-    [icon_bg_slideshow_slide_transition] => 
-    [icon_bg_slideshow_transition_duration] => 
-    [icon_bg_slideshow_lazyload] => 
-    [icon_bg_slideshow_ken_burns] => 
-    [icon_bg_slideshow_ken_burns_zoom_direction] => 
-    [icon_bg_hover_color] => 
-    [icon_bg_hover_color_b] => 
-    [icon_bg_hover_image] => 
-    [icon_bg_hover_video_link] => 
-    [icon_bg_hover_video_start] => 
-    [icon_bg_hover_video_end] => 
-    [icon_bg_hover_play_once] => 
-    [icon_bg_hover_play_on_mobile] => 
-    [icon_bg_hover_privacy_mode] => 
-    [icon_bg_hover_slideshow_gallery] => 
-    [icon_bg_hover_slideshow_loop] => 
-    [icon_bg_hover_slideshow_slide_duration] => 
-    [icon_bg_hover_slideshow_slide_transition] => 
-    [icon_bg_hover_slideshow_transition_duration] => 
-    [icon_bg_hover_slideshow_lazyload] => 
-    [icon_bg_hover_slideshow_ken_burns] => 
-    [icon_bg_hover_slideshow_ken_burns_zoom_direction] => 
-    [hover_animation] => 
-    [button_style] => 
-    [show_btn_icon] => 
-    [button_icon] => 
-    [_title] => 
-    [_element_width] => 
-    [_element_width_tablet] => 
-    [_element_width_mobile] => 
-    [_position] => 
-    [_element_id] => 
-    [_css_classes] => 
-    [_element_cache] => 
-    [rawadd_section_parallax] => no
-    [wawadd_parallax_type] => 
-    [rawadd_parallax_direction] => 
-    [_animation] => 
-    [_animation_tablet] => 
-    [_animation_mobile] => 
-    [animation_duration] => 
-    [_animation_delay] => 
-    [_transform_rotate_popover] => 
-    [_transform_rotateZ_effect] => 
-    [_transform_rotateZ_effect_tablet] => 
-    [_transform_rotateZ_effect_mobile] => 
-    [_transform_rotate_3d] => 
-    [_transform_rotateX_effect] => 
-    [_transform_rotateX_effect_tablet] => 
-    [_transform_rotateX_effect_mobile] => 
-    [_transform_rotateY_effect] => 
-    [_transform_rotateY_effect_tablet] => 
-    [_transform_rotateY_effect_mobile] => 
-    [_transform_perspective_effect] => 
-    [_transform_perspective_effect_tablet] => 
-    [_transform_perspective_effect_mobile] => 
-    [_transform_translate_popover] => 
-    [_transform_translateX_effect] => 
-    [_transform_translateX_effect_tablet] => 
-    [_transform_translateX_effect_mobile] => 
-    [_transform_translateY_effect] => 
-    [_transform_translateY_effect_tablet] => 
-    [_transform_translateY_effect_mobile] => 
-    [_transform_scale_popover] => 
-    [_transform_keep_proportions] => yes
-    [_transform_scale_effect] => 
-    [_transform_scale_effect_tablet] => 
-    [_transform_scale_effect_mobile] => 
-    [_transform_scaleX_effect] => 
-    [_transform_scaleX_effect_tablet] => 
-    [_transform_scaleX_effect_mobile] => 
-    [_transform_scaleY_effect] => 
-    [_transform_scaleY_effect_tablet] => 
-    [_transform_scaleY_effect_mobile] => 
-    [_transform_skew_popover] => 
-    [_transform_skewX_effect] => 
-    [_transform_skewX_effect_tablet] => 
-    [_transform_skewX_effect_mobile] => 
-    [_transform_skewY_effect] => 
-    [_transform_skewY_effect_tablet] => 
-    [_transform_skewY_effect_mobile] => 
-    [_transform_flipX_effect] => 
-    [_transform_flipY_effect] => 
-    [_transform_rotate_popover_hover] => 
-    [_transform_rotateZ_effect_hover] => 
-    [_transform_rotateZ_effect_hover_tablet] => 
-    [_transform_rotateZ_effect_hover_mobile] => 
-    [_transform_rotate_3d_hover] => 
-    [_transform_rotateX_effect_hover] => 
-    [_transform_rotateX_effect_hover_tablet] => 
-    [_transform_rotateX_effect_hover_mobile] => 
-    [_transform_rotateY_effect_hover] => 
-    [_transform_rotateY_effect_hover_tablet] => 
-    [_transform_rotateY_effect_hover_mobile] => 
-    [_transform_perspective_effect_hover] => 
-    [_transform_perspective_effect_hover_tablet] => 
-    [_transform_perspective_effect_hover_mobile] => 
-    [_transform_translate_popover_hover] => 
-    [_transform_translateX_effect_hover] => 
-    [_transform_translateX_effect_hover_tablet] => 
-    [_transform_translateX_effect_hover_mobile] => 
-    [_transform_translateY_effect_hover] => 
-    [_transform_translateY_effect_hover_tablet] => 
-    [_transform_translateY_effect_hover_mobile] => 
-    [_transform_scale_popover_hover] => 
-    [_transform_keep_proportions_hover] => yes
-    [_transform_scale_effect_hover] => 
-    [_transform_scale_effect_hover_tablet] => 
-    [_transform_scale_effect_hover_mobile] => 
-    [_transform_scaleX_effect_hover] => 
-    [_transform_scaleX_effect_hover_tablet] => 
-    [_transform_scaleX_effect_hover_mobile] => 
-    [_transform_scaleY_effect_hover] => 
-    [_transform_scaleY_effect_hover_tablet] => 
-    [_transform_scaleY_effect_hover_mobile] => 
-    [_transform_skew_popover_hover] => 
-    [_transform_skewX_effect_hover] => 
-    [_transform_skewX_effect_hover_tablet] => 
-    [_transform_skewX_effect_hover_mobile] => 
-    [_transform_skewY_effect_hover] => 
-    [_transform_skewY_effect_hover_tablet] => 
-    [_transform_skewY_effect_hover_mobile] => 
-    [_transform_flipX_effect_hover] => 
-    [_transform_flipY_effect_hover] => 
-    [_background_color] => 
-    [_background_color_b] => 
-    [_background_image] => 
-    [_background_video_link] => 
-    [_background_video_start] => 
-    [_background_video_end] => 
-    [_background_play_once] => 
-    [_background_play_on_mobile] => 
-    [_background_privacy_mode] => 
-    [_background_slideshow_gallery] => 
-    [_background_slideshow_loop] => 
-    [_background_slideshow_slide_duration] => 
-    [_background_slideshow_slide_transition] => 
-    [_background_slideshow_transition_duration] => 
-    [_background_slideshow_lazyload] => 
-    [_background_slideshow_ken_burns] => 
-    [_background_slideshow_ken_burns_zoom_direction] => 
-    [_background_hover_color] => 
-    [_background_hover_color_b] => 
-    [_background_hover_image] => 
-    [_background_hover_video_link] => 
-    [_background_hover_video_start] => 
-    [_background_hover_video_end] => 
-    [_background_hover_play_once] => 
-    [_background_hover_play_on_mobile] => 
-    [_background_hover_privacy_mode] => 
-    [_background_hover_slideshow_gallery] => 
-    [_background_hover_slideshow_loop] => 
-    [_background_hover_slideshow_slide_duration] => 
-    [_background_hover_slideshow_slide_transition] => 
-    [_background_hover_slideshow_transition_duration] => 
-    [_background_hover_slideshow_lazyload] => 
-    [_background_hover_slideshow_ken_burns] => 
-    [_background_hover_slideshow_ken_burns_zoom_direction] => 
-    [_mask_switch] => 
-    [_mask_notice] => 
-    [hide_desktop] => 
-    [hide_tablet] => 
-    [hide_mobile] => 
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
 )
 
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2025/04/video.mp4
+    [id] => 2889
+    [size] => 
+    [alt] => 
+    [source] => library
+)
+
+Array
+(
+    [url] => http://quixa.local/wp-content/uploads/2008/06/windmill.jpg
+    [id] => 767
+    [size] => 
+    [alt] => Windmill
+    [source] => library
+)
 

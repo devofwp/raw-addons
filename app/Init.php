@@ -68,7 +68,6 @@ final class Init {
 			Controllers\ElementorController::instance();
 			Controllers\ElmentorBuilderController::instance();
 		}
-
 	}
 
 	public function load_textdomain() {

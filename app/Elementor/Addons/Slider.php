@@ -16,7 +16,6 @@ use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\ButtonTraits;
 
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -25,6 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Button Class
  */
 class Slider extends ElementorBase {
+
 	use ButtonTraits;
 
 	/**
@@ -83,7 +83,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label'   => __( 'Slider Image', 'gymedge-core' ),
+				'label'   => __( 'Upload Image', 'gymedge-core' ),
 				'type'    => \Elementor\Controls_Manager::MEDIA,
 				'default' => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
@@ -112,7 +112,6 @@ class Slider extends ElementorBase {
 				'rows'        => 2,
 			]
 		);
-
 
 		$repeater->add_control(
 			'slider_description',
@@ -178,7 +177,6 @@ class Slider extends ElementorBase {
 		$this->animation_settings( $repeater, 'Description', 700 );
 		$this->animation_settings( $repeater, 'Button', 900 );
 
-
 		$repeater->end_popover();
 
 		$repeater->add_control(
@@ -221,7 +219,7 @@ class Slider extends ElementorBase {
 				'label'          => esc_html__( 'Overlay Background', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient', 'video' ],
 				'selector'       => '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .overlay',
-//				'exclude'        => [ 'image' ],
+				//				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
 						'label' => esc_html__( 'Background', 'the-post-grid' ),
@@ -235,7 +233,6 @@ class Slider extends ElementorBase {
 				],
 			]
 		);
-
 
 		$this->add_control(
 			'sliders',
@@ -679,7 +676,7 @@ class Slider extends ElementorBase {
 			[
 				'label'     => __( 'Button Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			]
 		);
 		$this->traits_btn_settings( $this );
@@ -688,7 +685,7 @@ class Slider extends ElementorBase {
 			[
 				'label'     => __( 'Icon Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			]
 		);
 		$this->traits_btn_icon_settings( $this );
@@ -1119,12 +1116,8 @@ class Slider extends ElementorBase {
                 <div class="rawadd-slider swiper-wrapper">
 					<?php if ( $data['sliders'] ) :
 						foreach ( $data['sliders'] as $slide ) :
-							$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
-							if ( ! $image ) {
-								$image = $slide['slider_image']['url'];
-							}
 
-							$target   = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
+							$target = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
 							$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
 							$btn_link = $slide['slider_link']['url'] ?: '#';
 
@@ -1139,11 +1132,10 @@ class Slider extends ElementorBase {
 
                                 <div class="slider-inner-wrapper">
                                     <div class="overlay"></div>
-                                    <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>" style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
-
+									<?php $this->slider_image_video( $slide, $data ) ?>
                                     <div class="container">
                                         <div class="row">
-                                            <div class="col-md-12">
+                                            <div class="col-md-6 col-offset-md-6">
 
 												<?php if ( $slide['slider_subtitle'] ) : ?>
                                                     <div class="slider-sub-title-wrap rawadd-animate-wrap">
@@ -1212,6 +1204,33 @@ class Slider extends ElementorBase {
             </div>
         </div>
 		<?php
+	}
+
+	protected function slider_image_video( $slide, $data ) {
+		$media = $slide['slider_image']; // This is the array you logged
+		if ( isset( $media['id'] ) ) {
+			$mime_type = get_post_mime_type( $media['id'] );
+
+			if ( strpos( $mime_type, 'image/' ) === 0 ) {
+				$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
+				if ( ! $image ) {
+					$image = $slide['slider_image']['url'];
+				}
+				?>
+                <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>"
+                     style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
+				<?php
+			} elseif ( strpos( $mime_type, 'video/' ) === 0 ) {
+				$video = $slide['slider_image']['url'] ?? '';
+				?>
+                <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>">
+                    <video autoplay muted loop class="slider-video">
+                        <source src="<?php echo esc_url( $video ) ?>" type="video/mp4">
+                    </video>
+                </div>
+				<?php
+			}
+		}
 	}
 
 }
