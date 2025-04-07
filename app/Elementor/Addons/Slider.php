@@ -143,16 +143,46 @@ class Slider extends ElementorBase {
 			]
 		);
 
-		$repeater->add_control(
-			'slider_bg_animation',
+		$repeater->add_responsive_control(
+			'slider_container_width',
 			[
-				'label'   => __( 'Background Animation', 'gymedge-core' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'zoom-in',
-				'options' => [
-					'zoom-in'  => __( 'Zoom In', 'gymedge-core' ),
-					'zoom-out' => __( 'Zoom Out', 'gymedge-core' ),
-					''         => __( 'None', 'gymedge-core' ),
+				'label'      => __( 'Container Max Width', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range' => [
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 0,
+						'max' => 3400,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .slider-inner-wrapper .container' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$repeater->add_responsive_control(
+			'slider_content_width',
+			[
+				'label'      => __( 'Content Max Width', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range' => [
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 0,
+						'max' => 3400,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .slider-inner-wrapper .slider-content-wrap' => 'max-width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -171,7 +201,19 @@ class Slider extends ElementorBase {
 			]
 		);
 		$repeater->start_popover();
-
+		$repeater->add_control(
+			'slider_bg_animation',
+			[
+				'label'   => __( 'Background Animation', 'gymedge-core' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'zoom-in',
+				'options' => [
+					'zoom-in'  => __( 'Zoom In', 'gymedge-core' ),
+					'zoom-out' => __( 'Zoom Out', 'gymedge-core' ),
+					''         => __( 'None', 'gymedge-core' ),
+				],
+			]
+		);
 		$this->animation_settings( $repeater, 'Sub Title', 300 );
 		$this->animation_settings( $repeater, 'Title', 500 );
 		$this->animation_settings( $repeater, 'Description', 700 );
@@ -189,7 +231,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'text_align',
 			[
-				'label'     => __( 'Alignment', 'gymedge-core' ),
+				'label'     => __( 'Text Align', 'gymedge-core' ),
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
@@ -208,6 +250,58 @@ class Slider extends ElementorBase {
 				'default'   => 'left',
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
+
+		$repeater->add_responsive_control(
+			'islider_h_align',
+			[
+				'label'        => __( 'Horizontal Align', 'raw-addons' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'options'      => [
+					'flex-start' => [
+						'title' => esc_html__( 'Start', 'elementor' ),
+						'icon'  => 'eicon-align-start-h',
+					],
+					'center'     => [
+						'title' => esc_html__( 'Center', 'elementor' ),
+						'icon'  => 'eicon-align-center-h',
+					],
+					'flex-end'   => [
+						'title' => esc_html__( 'End', 'elementor' ),
+						'icon'  => 'eicon-align-end-h',
+					],
+				],
+				'toggle'       => true,
+				'selectors'    => [
+					'{{WRAPPER}} {{CURRENT_ITEM}} .container .row' => 'justify-content: {{VALUE}}',
+				],
+			]
+		);
+
+		$repeater->add_responsive_control(
+			'slider_v_align',
+			[
+				'label'        => __( 'Vertical Align', 'raw-addons' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'options'      => [
+					'flex-start' => [
+						'title' => esc_html__( 'Start', 'elementor' ),
+						'icon'  => 'eicon-align-start-v',
+					],
+					'center'     => [
+						'title' => esc_html__( 'Center', 'elementor' ),
+						'icon'  => 'eicon-align-center-v',
+					],
+					'flex-end'   => [
+						'title' => esc_html__( 'End', 'elementor' ),
+						'icon'  => 'eicon-align-end-v',
+					],
+				],
+				'toggle'       => true,
+				'selectors'    => [
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper' => 'justify-content: {{VALUE}}',
 				],
 			]
 		);
@@ -1135,7 +1229,7 @@ class Slider extends ElementorBase {
 									<?php $this->slider_image_video( $slide, $data ) ?>
                                     <div class="container">
                                         <div class="row">
-                                            <div class="col-md-6 col-offset-md-6">
+                                            <div class="col-md-12 slider-content-wrap">
 
 												<?php if ( $slide['slider_subtitle'] ) : ?>
                                                     <div class="slider-sub-title-wrap rawadd-animate-wrap">
