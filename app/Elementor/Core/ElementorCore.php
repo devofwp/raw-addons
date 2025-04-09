@@ -28,9 +28,22 @@ class ElementorCore {
 		add_action( 'elementor/element/container/section_layout/after_section_end', [ $this, 'add_elementor_section_background_controls' ], 1 );
 		add_action( 'elementor/element/section/section_advanced/after_section_end', [ $this, 'add_elementor_section_background_controls' ], 1 );
 		add_action( 'elementor/element/common/_section_style/after_section_end', [ $this, 'add_elementor_section_background_controls' ], 1 );
+
+		add_filter('elementor/controls/animations/additional_animations', [$this, 'custom_additional_animations']);
 	}
 
-	function add_elementor_section_background_controls( $element ) {
+	public function custom_additional_animations($animation) {
+
+		$animation['Custom'] = [
+
+				'translateInLeft' => 'Translate In Left',
+				'translateInRight' => 'Translate In Right',
+
+		];
+		return $animation;
+	}
+
+	public function add_elementor_section_background_controls( $element ) {
 		$element->start_controls_section(
 			'rawadd_section_parallax_background',
 			[
@@ -126,7 +139,7 @@ class ElementorCore {
 	}
 
 	// Render section background parallax
-	function render_parallax_background( $element ) {
+	public function render_parallax_background( $element ) {
 		$settings = $element->get_settings();
 
 		$is_paralax_enable = $settings['rawadd_section_parallax'] ?? '';

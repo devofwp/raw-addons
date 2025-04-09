@@ -122,16 +122,16 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'breaking_title',
 			[
-				'label'   => esc_html__( 'Breaking Title', 'neeon-core' ),
+				'label'   => esc_html__( 'Breaking Title', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Breaking News', 'neeon-core' ),
+				'default' => esc_html__( 'Breaking News', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'ticker_settings',
 			[
-				'label' => esc_html__( 'Ticker Settings', 'neeon-core' ),
+				'label' => esc_html__( 'Ticker Settings', 'raw-addons' ),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -139,16 +139,16 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'effect',
 			[
-				'label'   => esc_html__( 'Effect', 'neeon-core' ),
+				'label'   => esc_html__( 'Effect', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'slide-left'  => esc_html__( 'Slide Left', 'neeon-core' ),
-					'slide-down'  => esc_html__( 'Slide Down', 'neeon-core' ),
-					'slide-up'    => esc_html__( 'Slide Up', 'neeon-core' ),
-					'slide-right' => esc_html__( 'Slide Right', 'neeon-core' ),
-					'typography'  => esc_html__( 'Typography', 'neeon-core' ),
-					'scroll'      => esc_html__( 'Scroll', 'neeon-core' ),
-					'fade'        => esc_html__( 'Fade', 'neeon-core' ),
+					'slide-left'  => esc_html__( 'Slide Left', 'raw-addons' ),
+					'slide-down'  => esc_html__( 'Slide Down', 'raw-addons' ),
+					'slide-up'    => esc_html__( 'Slide Up', 'raw-addons' ),
+					'slide-right' => esc_html__( 'Slide Right', 'raw-addons' ),
+					'typography'  => esc_html__( 'Typography', 'raw-addons' ),
+					'scroll'      => esc_html__( 'Scroll', 'raw-addons' ),
+					'fade'        => esc_html__( 'Fade', 'raw-addons' ),
 				],
 				'default' => 'slide-left',
 			]
@@ -157,12 +157,12 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'position',
 			[
-				'label'   => esc_html__( 'Position', 'neeon-core' ),
+				'label'   => esc_html__( 'Position', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					''             => esc_html__( 'Default', 'neeon-core' ),
-					'fixed-top'    => esc_html__( 'Fixed Top', 'neeon-core' ),
-					'fixed-bottom' => esc_html__( 'Fixed Bottom', 'neeon-core' ),
+					''             => esc_html__( 'Default', 'raw-addons' ),
+					'fixed-top'    => esc_html__( 'Fixed Top', 'raw-addons' ),
+					'fixed-bottom' => esc_html__( 'Fixed Bottom', 'raw-addons' ),
 				],
 				'default' => '',
 			]

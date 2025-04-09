@@ -169,7 +169,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 0,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemXPos: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemXPos: {{VALUE}}'
 				],
 			]
 		);
@@ -192,7 +192,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => -200,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemYPos: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemYPos: {{VALUE}}'
 				],
 			]
 		);
@@ -215,7 +215,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 1,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemScale: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemScale: {{VALUE}}'
 				],
 			]
 		);
@@ -238,7 +238,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 0,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemOpacity: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemOpacity: {{VALUE}}'
 				],
 			]
 		);
@@ -261,7 +261,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 800,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemDuratioin: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemDuratioin: {{VALUE}}'
 				],
 			]
 		);
@@ -284,7 +284,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 300,
 				],
 				'selectors' => [
-					'{{WRAPPER}} {{CURRENT_ITEM}} .slider-title-wrap' => '--itemDelay: {{VALUE}}'
+					'{{WRAPPER}} {{CURRENT_ITEM}} .slider_title_wrap' => '--itemDelay: {{VALUE}}'
 				],
 			]
 		);
@@ -852,7 +852,7 @@ class Slider_BackUp extends ElementorBase {
 			[
 				'name' => 'title_typography',
 				'label' => __('Typography', 'gymedge-core'),
-				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2',
+				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap h2',
 			]
 		);
 
@@ -863,7 +863,7 @@ class Slider_BackUp extends ElementorBase {
 				'type' => Controls_Manager::COLOR,
 				'default' => '#ffffff',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap h2' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -874,7 +874,7 @@ class Slider_BackUp extends ElementorBase {
 				'label' => __('Title Color - 2', 'gymedge-core'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap h2 span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap h2 span' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -897,7 +897,7 @@ class Slider_BackUp extends ElementorBase {
 					'size' => 15,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-slider-wrapper .slider-title-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1525,7 +1525,7 @@ class Slider_BackUp extends ElementorBase {
                                         <div class="row">
                                             <div class="col-md-12">
 												<?php if ( $slide['slider_title'] ) : ?>
-                                                    <div class="slider-title-wrap rawadd-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
+                                                    <div class="slider_title_wrap rawadd-slider-content-wrap" style="<?php echo esc_attr( $animation_overflow ); ?>">
                                                         <h2 style="<?php echo esc_attr( $title_paralax_delay ) ?>" <?php echo( $title_x_paralax . $title_y_paralax . $title_paralax_scale
 														                                                                       . $title_paralax_opacity . $title_paralax_duration ) ?>>
 															<?php echo $slide['slider_title'] ?>

@@ -118,13 +118,13 @@ trait ButtonTraits {
 		$object->add_control(
 			'slide_direction',
 			[
-				'label'        => esc_html__( 'Slide Direction', 'neeon-core' ),
+				'label'        => esc_html__( 'Slide Direction', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'to-top'    => esc_html__( 'To top', 'neeon-core' ),
-					'to-bottom' => esc_html__( 'To bottom', 'neeon-core' ),
-					'to-right'  => esc_html__( 'To right', 'neeon-core' ),
-					'to-left'   => esc_html__( 'To left', 'neeon-core' ),
+					'to-top'    => esc_html__( 'To top', 'raw-addons' ),
+					'to-bottom' => esc_html__( 'To bottom', 'raw-addons' ),
+					'to-right'  => esc_html__( 'To right', 'raw-addons' ),
+					'to-left'   => esc_html__( 'To left', 'raw-addons' ),
 				],
 				'default'      => 'to-top',
 				'prefix_class' => 'slide-',
@@ -137,11 +137,11 @@ trait ButtonTraits {
 		$object->add_control(
 			'animi_direction',
 			[
-				'label'        => esc_html__( 'Direction', 'neeon-core' ),
+				'label'        => esc_html__( 'Direction', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'horizontal' => esc_html__( 'Horizontal', 'neeon-core' ),
-					'vertical'   => esc_html__( 'Vertical', 'neeon-core' ),
+					'horizontal' => esc_html__( 'Horizontal', 'raw-addons' ),
+					'vertical'   => esc_html__( 'Vertical', 'raw-addons' ),
 				],
 				'default'      => 'horizontal',
 				'prefix_class' => 'animi-dir-',
@@ -201,7 +201,7 @@ trait ButtonTraits {
 		$object->add_control(
 			'btn_size',
 			[
-				'label'   => esc_html__( 'Size', 'neeon-core' ),
+				'label'   => esc_html__( 'Size', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'md',
 				'options' => [

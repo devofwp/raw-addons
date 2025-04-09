@@ -1610,12 +1610,12 @@ trait PostTraits {
 		$object->add_control(
 			'readmore_btn_style',
 			[
-				'label'        => esc_html__( 'Style', 'neeon-core' ),
+				'label'        => esc_html__( 'Style', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'btn-default' => esc_html__( 'Default', 'neeon-core' ),
-					'btn-primary' => esc_html__( 'Primary', 'neeon-core' ),
-					'btn-text'    => esc_html__( 'Text Button', 'neeon-core' ),
+					'btn-default' => esc_html__( 'Default', 'raw-addons' ),
+					'btn-primary' => esc_html__( 'Primary', 'raw-addons' ),
+					'btn-text'    => esc_html__( 'Text Button', 'raw-addons' ),
 				],
 				'default'      => 'btn-default',
 				'prefix_class' => 'more-'

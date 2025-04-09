@@ -400,13 +400,18 @@
                             // Ensure we remove the 'animated' class from all slides first
                             $(swiper.slides).each(function () {
                                 var $slide = $(this);
-                                var $animatioinTarget = $slide.find('.has-animation');
-                                var $animationName = $animatioinTarget.data('animation');
-                                if ($slide.hasClass('swiper-slide-active')) {
-                                    $animatioinTarget.addClass('animated ' + $animationName);
-                                } else {
-                                    $animatioinTarget.removeClass('animated ' + $animationName);
-                                }
+                                var $animationTargets = $slide.find('.has-animation');
+
+                                $animationTargets.each(function () {
+                                    var $el = $(this);
+                                    var animationName = $el.data('animation');
+
+                                    if ($slide.hasClass('swiper-slide-active')) {
+                                        $el.addClass('animated ' + animationName);
+                                    } else {
+                                        $el.removeClass('animated ' + animationName);
+                                    }
+                                });
                             });
 
                         }, 100)

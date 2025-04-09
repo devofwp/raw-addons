@@ -151,14 +151,14 @@ trait SliderTraits {
 		$this->add_control(
 			'arrow_position',
 			[
-				'label'        => esc_html__( 'Arrow Position', 'neeon-core' ),
+				'label'        => esc_html__( 'Arrow Position', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'default'    => esc_html__( 'Center Inside', 'neeon-core' ),
-					'outside'    => esc_html__( 'Center Outside', 'neeon-core' ),
-					'top-left'   => esc_html__( 'Top Left', 'neeon-core' ),
-					'top-center' => esc_html__( 'Top Center', 'neeon-core' ),
-					'top-right'  => esc_html__( 'Top Right', 'neeon-core' ),
+					'default'    => esc_html__( 'Center Inside', 'raw-addons' ),
+					'outside'    => esc_html__( 'Center Outside', 'raw-addons' ),
+					'top-left'   => esc_html__( 'Top Left', 'raw-addons' ),
+					'top-center' => esc_html__( 'Top Center', 'raw-addons' ),
+					'top-right'  => esc_html__( 'Top Right', 'raw-addons' ),
 				],
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
@@ -172,11 +172,11 @@ trait SliderTraits {
 		$this->add_control(
 			'arrow_show_on_hover',
 			[
-				'label'        => esc_html__( 'Arrow Show On', 'neeon-core' ),
+				'label'        => esc_html__( 'Arrow Show On', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'show-on-hover' => esc_html__( 'Show on Hover', 'neeon-core' ),
-					'show-always'   => esc_html__( 'Always Show', 'neeon-core' ),
+					'show-on-hover' => esc_html__( 'Show on Hover', 'raw-addons' ),
+					'show-always'   => esc_html__( 'Always Show', 'raw-addons' ),
 				],
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
