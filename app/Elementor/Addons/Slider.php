@@ -1254,7 +1254,10 @@ class Slider extends ElementorBase {
                                                     </div>
 												<?php endif; ?>
 
-												<?php if ( $slide['slider_title'] ) :?>
+												<?php
+                                                $this->slider_title_render($slide);
+
+                                                if ( $slide['slider_title'] ) :?>
                                                     <div class="slider_title_wrap rawadd-animate-wrap">
 														<?php if ( $slide['animation_apply_title'] == 'default' ) : ?>
                                                             <h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
