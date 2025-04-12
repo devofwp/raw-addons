@@ -14,6 +14,7 @@ use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 use RawAddons\Elementor\Core\ElementorCore;
 use RawAddons\Modules\IconList;
+use RawAddons\Elementor\Addons\Test;
 use RawAddons\Elementor\Addons\SectionTitle;
 use RawAddons\Elementor\Addons\Slider;
 use RawAddons\Elementor\Addons\Button;
@@ -142,6 +143,7 @@ class ElementorController {
 			ListsItem::class,
 			NewsTicker::class,
 			Team::class,
+//			Test::class,
 		] );
 		foreach ( $widgets as $class ) {
 			Plugin::instance()->widgets_manager->register( new $class );

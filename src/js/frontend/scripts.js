@@ -25,6 +25,39 @@
             RawAddons.button();
             RawAddons.enllax();
             RawAddons.filterMenuUpdate(true, true);
+
+            RawAddons.video()
+        },
+
+        video: function(){
+            console.log('asdfasdfasdf')
+
+
+
+                console.log('asdfasdf')
+
+                // Check if videos are loading properly
+                // const iframes = document.querySelectorAll('.rawadd-bg-video');
+                // iframes.forEach(iframe => {
+                //     console.log(iframe)
+                //     // Add a load event listener to check if iframe loaded
+                //     iframe.addEventListener('load', function() {
+                //         console.log('Video iframe loaded successfully');
+                //         // If loaded, we can hide the fallback
+                //         const fallback = this.closest('.video-container').querySelector('.fallback-background');
+                //         if (fallback) {
+                //             fallback.style.opacity = '0';
+                //         }
+                //     });
+                //
+                //     // Add an error event listener
+                //     iframe.addEventListener('error', function() {
+                //         console.log('Video iframe failed to load');
+                //         // Keep the fallback visible if there's an error
+                //     });
+                // });
+
+
         },
 
         filterMenuUpdate: function (shrink = true, checkResize = false) {

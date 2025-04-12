@@ -1346,7 +1346,6 @@ class Slider extends ElementorBase {
 
 		return $result;
 	}
-
 	protected function slider_title_render( $slide ) {
 		$title_animation = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
 		if ( $slide['slider_title'] ) :?>
