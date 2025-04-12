@@ -33,7 +33,7 @@
     margin-bottom: 15px;
 }
 
-lementor-controls-popover .elementor-control.elementor-control-type-heading.main-heading {
+.elementor-controls-popover .elementor-control.elementor-control-type-heading.main-heading {
     background: #efefef;
     padding-top: 10px;
     padding-bottom: 9px;
@@ -49,4 +49,8 @@ lementor-controls-popover .elementor-control.elementor-control-type-heading.main
     box-shadow: 0 0 9px #efefef;
     border: 1px solid #dddd;
     margin-bottom: 12px;
+}
+
+.elementor-control-type-animation .select2-container{
+    min-width: 136px !important;
 }

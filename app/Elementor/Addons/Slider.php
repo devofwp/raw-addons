@@ -83,9 +83,10 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label'   => __( 'Upload Image', 'gymedge-core' ),
-				'type'    => \Elementor\Controls_Manager::MEDIA,
-				'default' => [
+				'label'      => __( 'Upload Image', 'gymedge-core' ),
+				'type'       => \Elementor\Controls_Manager::MEDIA,
+				'media_type' => [ 'image', 'video' ],
+				'default'    => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
 				],
 			]
@@ -1087,40 +1088,42 @@ class Slider extends ElementorBase {
 		$context->add_control(
 			'title_of_' . $id,
 			[
-				'label' => sprintf( esc_html__( '%s Animation', 'raw-addons' ), $title ),
-				'type'  => Controls_Manager::HEADING,
-
+				'label'     => sprintf( esc_html__( '%s Animation', 'raw-addons' ), $title ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
 			]
 		);
 
-		$context->add_control(
-			'animation_apply_' . $id,
-			[
-				'label'   => esc_html__( 'Animation Apply to', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'character' => esc_html__( 'Each Character of ', 'raw-addons' ) . $title,
-					'default'   => esc_html( $title ),
-				],
-				'default' => 'default',
-			]
-		);
+		if ( 'Button' !== $title ) {
+			$context->add_control(
+				'split_words_' . $id,
+				[
+					'label'        => esc_html__( 'Split words', 'raw-addons' ),
+					'type'         => \Elementor\Controls_Manager::SWITCHER,
+					'label_on'     => __( 'On', 'raw-addons' ),
+					'label_off'    => __( 'Off', 'raw-addons' ),
+					'default'      => false,
+					'return_value' => 'yes',
+				]
+			);
+		}
 
 		$context->add_control(
 			'animi_' . $id,
 			[
-				'label'              => sprintf( esc_html__( 'Choose Animation', 'raw-addons' ), $title ),
+				'label'              => sprintf( esc_html__( 'Animation', 'raw-addons' ), $title ),
 				'type'               => Controls_Manager::ANIMATION,
 				'frontend_available' => true,
 				'render_type'        => 'template',
 				'default'            => 'fadeInUp',
+				'label_block'        => false,
 			]
 		);
 
 		$context->add_control(
 			'duration_' . $id,
 			[
-				'label'       => esc_html__( 'Animation Speed', 'raw-addons' ),
+				'label'       => esc_html__( 'Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
 					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
@@ -1143,7 +1146,7 @@ class Slider extends ElementorBase {
 		$context->add_control(
 			'delay' . $id,
 			[
-				'label'       => esc_html__( 'Animation Delay', 'raw-addons' ) . ' (ms)',
+				'label'       => esc_html__( 'Delay', 'raw-addons' ) . ' (ms)',
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => $delay,
 				'min'         => 0,
@@ -1151,7 +1154,7 @@ class Slider extends ElementorBase {
 				'render_type' => 'template',
 				'selectors'   => [
 					"{{WRAPPER}} {{CURRENT_ITEM}} $class" => 'animation-delay: {{VALUE}}ms',
-				],
+				]
 			]
 		);
 	}
@@ -1226,11 +1229,6 @@ class Slider extends ElementorBase {
 					<?php if ( $data['sliders'] ) :
 						foreach ( $data['sliders'] as $slide ) :
 
-							$target = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
-							$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
-							$btn_link = $slide['slider_link']['url'] ?: '#';
-							$description_animation = ! empty( $slide['animi_description'] ) ? 'has-animation' : '';
-							$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 
 							// BG Animation
 							?>
@@ -1238,31 +1236,16 @@ class Slider extends ElementorBase {
 
                                 <div class="slider-inner-wrapper">
                                     <div class="overlay"></div>
+
 									<?php $this->slider_image_video( $slide, $data ) ?>
+
                                     <div class="container">
                                         <div class="row">
                                             <div class="col-md-12 slider-content-wrap">
-
 												<?php $this->slider_subtitle( $slide ); ?>
 												<?php $this->slider_title_render( $slide ); ?>
-
-												<?php if ( $slide['slider_description'] ) : ?>
-                                                    <div class="slider_description_wrap rawadd-animate-wrap">
-                                                        <p class="slider_description slider-content-item <?php echo esc_attr( $description_animation ) ?>"
-                                                           data-animation="<?php echo esc_attr( $slide['animi_description'] ); ?>">
-															<?php echo $slide['slider_description'] ?></p>
-                                                    </div>
-												<?php endif; ?>
-
-												<?php if ( $data['button_text'] ) : ?>
-                                                    <div class="slider_button_wrap rawadd-animate-wrap">
-                                                        <div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ) ?>"
-                                                             data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
-                                                             href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
-															<?php $this->traits_btn_render( $data ); ?>
-                                                        </div>
-                                                    </div>
-												<?php endif; ?>
+												<?php $this->slider_description( $slide ); ?>
+												<?php $this->slider_button( $slide, $data ); ?>
                                             </div>
                                         </div>
 
@@ -1301,16 +1284,7 @@ class Slider extends ElementorBase {
 		if ( isset( $media['id'] ) ) {
 			$mime_type = get_post_mime_type( $media['id'] );
 
-			if ( strpos( $mime_type, 'image/' ) === 0 ) {
-				$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
-				if ( ! $image ) {
-					$image = $slide['slider_image']['url'];
-				}
-				?>
-                <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>"
-                     style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
-				<?php
-			} elseif ( strpos( $mime_type, 'video/' ) === 0 ) {
+			if ( strpos( $mime_type, 'video/' ) === 0 ) {
 				$video = $slide['slider_image']['url'] ?? '';
 				?>
                 <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>">
@@ -1319,38 +1293,57 @@ class Slider extends ElementorBase {
                     </video>
                 </div>
 				<?php
-			}
-		}
-	}
-
-	function custom_split_with_space_after( $str ) {
-		$chars  = mb_str_split( $str );
-		$result = [];
-		$temp   = '';
-
-		foreach ( $chars as $char ) {
-			if ( $char === ' ' ) {
-				$temp .= $char;
 			} else {
-				if ( $temp !== '' ) {
-					$result[] = $temp;
-					$temp     = '';
+				$image = wp_get_attachment_image_url( $slide['slider_image']['id'], $data['thumbnail_size'] );
+				if ( ! $image ) {
+					$image = $slide['slider_image']['url'];
 				}
-				$temp = $char;
+				?>
+                <div class="bg <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>"
+                     style="background-image:url(<?php echo esc_url( $image ) ?>)"></div>
+				<?php
 			}
 		}
-
-		if ( $temp !== '' ) {
-			$result[] = $temp;
-		}
-
-		return $result;
 	}
+
+	protected function slider_subtitle( $slide ) {
+		$sub_title_animation = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
+
+		if ( $slide['slider_subtitle'] ) : ?>
+            <div class="slider_sub_title_wrap rawadd-animate-wrap">
+				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
+                    <div class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ) ?>"
+                         data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
+						<?php echo $slide['slider_subtitle'] ?></div>
+				<?php else : ?>
+                    <div class="slider_sub_title">
+						<?php
+						$sub_title      = wp_strip_all_tags( $slide['slider_subtitle'] );
+						$animi_duration = $slide['duration_sub_title'];
+						$split_subtitle = $this->custom_split_with_space_after( $sub_title );
+						$total_split    = $animi_duration / count( $split_subtitle );
+
+						foreach ( $split_subtitle as $i => $char ) {
+							printf(
+								"<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>",
+								esc_attr( $sub_title_animation ),
+								esc_attr( $slide['animi_sub_title'] ),
+								esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
+								str_replace( ' ', '&nbsp;', esc_html( $char ) )
+							);
+						}
+						?>
+                    </div>
+				<?php endif ?>
+            </div>
+		<?php endif;
+	}
+
 	protected function slider_title_render( $slide ) {
 		$title_animation = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
 		if ( $slide['slider_title'] ) :?>
             <div class="slider_title_wrap rawadd-animate-wrap">
-				<?php if ( $slide['animation_apply_title'] == 'default' ) : ?>
+				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
                     <h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
                         data-animation="<?php echo esc_attr( $slide['animi_title'] ); ?>">
 						<?php echo $slide['slider_title']; ?>
@@ -1379,35 +1372,54 @@ class Slider extends ElementorBase {
 		<?php endif;
 	}
 
-	protected function slider_subtitle( $slide ) {
-		$sub_title_animation = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
+	protected function slider_description( $slide ) {
+		$description_animation = ! empty( $slide['animi_description'] ) ? 'has-animation' : '';
 
-		if ( $slide['slider_subtitle'] ) : ?>
-            <div class="slider_sub_title_wrap rawadd-animate-wrap">
-				<?php if ( $slide['animation_apply_title'] == 'default' ) : ?>
-                    <div class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ) ?>"
-                       data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
-						<?php echo $slide['slider_subtitle'] ?></div>
+		if ( $slide['slider_description'] ) : ?>
+            <div class="slider_description_wrap rawadd-animate-wrap">
+
+				<?php if ( $slide['split_words_description'] !== 'yes' ) : ?>
+                    <div class="slider_description slider-content-item <?php echo esc_attr( $description_animation ) ?>"
+                         data-animation="<?php echo esc_attr( $slide['animi_description'] ); ?>">
+						<?php echo $slide['slider_description'] ?></div>
+
 				<?php else : ?>
-                    <div class="slider_sub_title">
-	                    <?php
-	                    $title          = wp_strip_all_tags( $slide['slider_title'] );
-	                    $animi_duration = $slide['duration_title'];
-	                    $split_title    = $this->custom_split_with_space_after( $title );
-	                    $total_split    = $animi_duration / count( $split_title );
+                    <div class="slider_description">
+						<?php
+						$description       = wp_strip_all_tags( $slide['slider_description'] );
+						$animi_duration    = $slide['duration_description'];
+						$split_description = $this->custom_split_with_space_after( $description );
+						$total_split       = $animi_duration / count( $split_description );
 
-	                    foreach ( $split_title as $i => $char ) {
-		                    printf(
-			                    "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>",
-			                    esc_attr( $sub_title_animation ),
-			                    esc_attr( $slide['animi_sub_title'] ),
-			                    esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
-			                    str_replace( ' ', '&nbsp;', esc_html( $char ) )
-		                    );
-	                    }
-	                    ?>
+						foreach ( $split_description as $i => $char ) {
+							printf(
+								"<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>",
+								esc_attr( $description_animation ),
+								esc_attr( $slide['animi_description'] ),
+								esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
+								str_replace( ' ', '&nbsp;', esc_html( $char ) )
+							);
+						}
+						?>
                     </div>
 				<?php endif ?>
+            </div>
+		<?php endif;
+	}
+
+	protected function slider_button( $slide, $data ) {
+		$target   = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
+		$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
+		$btn_link = $slide['slider_link']['url'] ?: '#';
+
+		$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
+		if ( $data['button_text'] ) : ?>
+            <div class="slider_button_wrap rawadd-animate-wrap">
+                <div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ) ?>"
+                     data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
+                     href="<?php echo esc_url( $btn_link ) ?>" <?php echo $target . $nofollow; ?>>
+					<?php $this->traits_btn_render( $data ); ?>
+                </div>
             </div>
 		<?php endif;
 	}

@@ -178,15 +178,14 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         display: flex;
         justify-content: center;
         align-items: center;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgb(0 0 0 / 52%);
         color: #ffffff;
         border-radius: 50%;
         font-size: 16px;
         transition: 0.3s ease;
 
         &:hover {
-            background: rgba(255, 255, 255, 1);
-            color: $primary_color;
+            background: $primary_color;
         }
 
         .elementor-screen-only {
@@ -321,24 +320,28 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
 //Keyframes animation
 .translateInRight {
-    animation: translateInRight 0.4s forwards;
+    animation-name: translateInRight;
 }
 .translateInLeft {
-    animation: translateInLeft 0.4s forwards;
+    animation-name: translateInLeft;
 }
 @keyframes translateInRight {
     0% {
-        transform: translate3d(484.439px, 0, 0) rotate(88.3298deg) rotateY(44.1649deg)
+        transform: translate3d(484.439px, 0, 0) rotate(88.3298deg) rotateY(44.1649deg);
+        opacity: 0;
     }
     100% {
-        transform: none
+        transform: none;
+        opacity: 1;
     }
 }
 @keyframes translateInLeft {
     0% {
-        transform: translate3d(-484.439px, 0, 0) rotate(-88.3298deg) rotateY(-44.1649deg)
+        transform: translate3d(-484.439px, 0, 0) rotate(-88.3298deg) rotateY(-44.1649deg);
+         opacity: 0;
     }
     100% {
-        transform: none
+        transform: none;
+          opacity: 1;
     }
 }

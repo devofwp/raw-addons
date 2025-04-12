@@ -1,115 +1,118 @@
 @use '../abstract' as *;
+
 /*===============================
 Section Title
 ================================*/
 .elementor-section-wrap {
-	overflow: hidden;
+    overflow: hidden;
 }
 
 .section-title-wrapper {
-	position: relative;
-	margin-bottom: 40px;
+    position: relative;
+    margin-bottom: 40px;
+
+
+    .title-inner-wrapper {
+        position: relative;
+        z-index: 2;
+    }
+
+    .background-title {
+        position: absolute;
+        top: -30px;
+        left: 0;
+        width: 100%;
+        opacity: 0.1;
+        display: inline-block;
+        font-family: cursive, sans-serif;
+        font-size: 100px;
+        line-height: 130px;
+        color: var(--rawadd-primary-light2);
+        pointer-events: none;
+        word-break: break-all;
+        font-weight: bold;
+    }
+
+    @media (max-width: 767px) {
+        .background-title {
+            font-size: 80px;
+        }
+    }
+
+    .background-title.outline {
+        -webkit-text-stroke-color: #e5e8f0;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .top-sub-title-wrap {
+        display: inline-block;
+    }
+
+    .top-sub-title {
+        font-size: 15px;
+        line-height: 25px;
+        align-items: center;
+        margin-bottom: 10px;
+        font-family: var(--rawadd-heading-font);
+        text-transform: uppercase;
+        color: $primary_color;
+        font-weight: 500;
+        letter-spacing: 1.1px;
+        gap: 5px;
+        display: flex;
+    }
+
+    .top-sub-title i {
+        font-size: 7px;
+        margin-right: 5px;
+    }
+
+    .main-title {
+        font-size: 28px;
+        color: #212121;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .description {
+        font-size: 16px;
+        color: #70778a;
+        line-height: 1.5;
+    }
+
+    .description p {
+        margin-bottom: 0;
+    }
+
+    .description ul {
+        padding-top: 15px;
+    }
+
+    .description ul li {
+        margin-bottom: 10px;
+    }
+
+    .description ul li {
+        color: #212121;
+    }
+
+    a.title-link-button {
+        z-index: 11;
+        position: absolute;
+    }
+
+    @media (max-width: 574px) {
+        .description br,
+        .main-title br {
+            display: none;
+        }
+
+        .description p {
+            display: inline;
+        }
+    }
 }
 
-.section-title-wrapper .title-inner-wrapper {
-	position: relative;
-	z-index: 2;
-}
-
-.section-title-wrapper .background-title {
-	position: absolute;
-	top: -30px;
-	left: 0;
-	width: 100%;
-	opacity: 0.1;
-	display: inline-block;
-	font-family: cursive, sans-serif;
-	font-size: 100px;
-	line-height: 130px;
-	color: var(--rawadd-primary-light2);
-	pointer-events: none;
-	word-break: break-all;
-	font-weight: bold;
-}
-
-@media (max-width: 767px) {
-	.section-title-wrapper .background-title {
-		font-size: 80px;
-	}
-}
-
-.section-title-wrapper .background-title.outline {
-	-webkit-text-stroke-color: #e5e8f0;
-	-webkit-text-fill-color: transparent;
-	-webkit-text-stroke-width: 1px;
-}
-
-.section-title-wrapper .top-sub-title-wrap {
-	display: inline-block;
-}
-
-.section-title-wrapper .top-sub-title {
-	font-size: 15px;
-	line-height: 25px;
-	align-items: center;
-	margin-bottom: 10px;
-	font-family: var(--rawadd-heading-font);
-	text-transform: uppercase;
-	color: $primary_color;
-	font-weight: 500;
-	letter-spacing: 1.1px;
-	gap:5px;
-	display: flex;
-}
-
-.section-title-wrapper .top-sub-title i {
-	font-size: 7px;
-	margin-right: 5px;
-}
-
-.section-title-wrapper .main-title {
-	font-size: 28px;
-	color: #212121;
-	font-weight: 700;
-	line-height: 1.2;
-}
-
-.section-title-wrapper .description {
-	font-size: 16px;
-	color: #70778a;
-	line-height: 1.5;
-}
-
-.section-title-wrapper .description p {
-	margin-bottom: 0;
-}
-
-.section-title-wrapper .description ul {
-	padding-top: 15px;
-}
-
-.section-title-wrapper .description ul li {
-	margin-bottom: 10px;
-}
-
-.section-title-wrapper .description ul li {
-	color: #212121;
-}
-
-.section-title-wrapper a.title-link-button {
-	z-index: 11;
-	position: absolute;
-}
-
-@media (max-width: 574px) {
-	.section-title-wrapper .description br,
-	.section-title-wrapper .main-title br {
-		display: none;
-	}
-
-	.section-title-wrapper .description p {
-		display: inline;
-	}
-}
 
 /* End Section Title */

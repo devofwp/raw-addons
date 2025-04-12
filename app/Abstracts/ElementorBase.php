@@ -43,4 +43,28 @@ abstract class ElementorBase extends Widget_Base {
 	public function get_categories() {
 		return [ $this->rawadd_category ];
 	}
+
+	function custom_split_with_space_after( $str ) {
+		$chars  = mb_str_split( $str );
+		$result = [];
+		$temp   = '';
+
+		foreach ( $chars as $char ) {
+			if ( $char === ' ' ) {
+				$temp .= $char;
+			} else {
+				if ( $temp !== '' ) {
+					$result[] = $temp;
+					$temp     = '';
+				}
+				$temp = $char;
+			}
+		}
+
+		if ( $temp !== '' ) {
+			$result[] = $temp;
+		}
+
+		return $result;
+	}
 }
