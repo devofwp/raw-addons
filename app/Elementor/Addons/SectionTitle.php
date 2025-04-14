@@ -11,6 +11,7 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Text_Shadow;
+use Elementor\Icons_Manager;
 use Elementor\Plugin;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
@@ -46,8 +47,8 @@ class SectionTitle extends ElementorBase {
 	protected function register_controls() {
 		$this->general_settings();
 		$this->common_settings();
-		$this->main_title_settings();
 		$this->subtitle_settings();
+		$this->main_title_settings();
 		$this->description_settings();
 		$this->background_title_settings();
 	}
@@ -263,7 +264,7 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->animation_settings( 'main_title', '.main-title' );
+		$this->animation_settings( 'main_title', '.main-title', '500' );
 
 		$this->end_controls_section();
 	}
@@ -424,6 +425,8 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
+		$this->animation_settings( 'subtitle', '.top-sub-title-wrap', '300' );
+
 		$this->end_controls_section();
 	}
 
@@ -479,6 +482,8 @@ class SectionTitle extends ElementorBase {
 				],
 			]
 		);
+
+		$this->animation_settings( 'description', '.description', '700' );
 
 		$this->end_controls_section();
 	}
@@ -590,7 +595,7 @@ class SectionTitle extends ElementorBase {
 			]
 		);
 
-		$this->animation_settings( 'bg_title', '.background-title' );
+		$this->animation_settings( 'bg_title', '.background-title', '100' );
 		$this->end_controls_section();
 	}
 
@@ -629,7 +634,8 @@ class SectionTitle extends ElementorBase {
 				'return_value' => 'yes',
 				'condition'    => [
 					$id . '_enable_animation' => 'yes',
-				]
+				],
+                'description' => esc_html__( 'Animation apply for each character. Any HTML markup wont work if you enable this feature.', 'raw-addons' ),
 			]
 		);
 
@@ -735,38 +741,172 @@ class SectionTitle extends ElementorBase {
 		<?php
 	}
 
+	protected function sub_title_render( $data ) {
+		if ( ! $data['sub_title'] ) {
+			return;
+		}
+		$enable_animation = $data['subtitle_enable_animation'] === 'yes';
+		$split_title      = $data['subtitle_split'] === 'yes';
+		$invisible        = $data['el_invisible'];
+		$attribute        = $splitAttribute = $classes = '';
+		if ( 'yes' === $data['subtitle_enable_animation'] ) {
+			$classes         = Fns::class_list( [ $invisible ] );
+			$_animation_json = wp_json_encode( [ '_animation' => $data['subtitle_animation'] ] );
+			$attribute       .= " data-settings={$_animation_json}";
+			$attribute       .= " data-element_type=widget";
+		}
+
+		if ( $data['subtitle_split'] === 'yes' ) {
+			$splitAttribute = $attribute;
+			$attribute      = $classes = '';
+		}
+		?>
+        <div class="top-sub-title-wrap elementor-element <?php echo esc_attr( $classes ) ?>" <?php echo esc_attr( $attribute ) ?>>
+                <span class="top-sub-title">
+                    <?php
+                    if ( $enable_animation && $split_title ) {
+	                    $description       = wp_strip_all_tags( $data['sub_title'] );
+	                    $animi_duration    = $data['subtitle_duration'];
+	                    $split_description = $this->custom_split_with_space_after( $description );
+	                    $total_split       = $animi_duration / count( $split_description );
+
+	                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'left' ] ) ) {
+		                    Icons_Manager::render_icon( $data['subtitle_icon'],
+			                    [
+				                    'class'             => "elementor-element $invisible",
+				                    'data-settings'     => $_animation_json,
+				                    'aria-hidden'       => 'true',
+				                    'data-element_type' => 'widget'
+			                    ]
+		                    );
+	                    }
+
+	                    foreach ( $split_description as $i => $char ) {
+		                    printf(
+			                    "<div class='elementor-element %s' %s style='display:inline-block; %s'>%s</div>",
+			                    esc_attr( $invisible ),
+			                    esc_attr( $splitAttribute ),
+			                    esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
+			                    str_replace( ' ', '&nbsp;', esc_html( $char ) )
+		                    );
+	                    }
+
+	                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'right' ] ) ) {
+		                    Icons_Manager::render_icon( $data['subtitle_icon'],
+			                    [
+				                    'class'             => "elementor-element $invisible",
+				                    'data-settings'     => $_animation_json,
+				                    'aria-hidden'       => 'true',
+				                    'data-element_type' => 'widget',
+				                    'style'             => 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms'
+			                    ]
+		                    );
+	                    }
+                    } else {
+	                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'left' ] ) ) {
+		                    Icons_Manager::render_icon( $data['subtitle_icon'], [ 'aria-hidden' => 'true' ] );
+	                    }
+	                    echo esc_html( $data['sub_title'] );
+	                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'right' ] ) ) {
+		                    Icons_Manager::render_icon( $data['subtitle_icon'], [ 'aria-hidden' => 'true' ] );
+	                    }
+                    }
+
+
+                    ?>
+                </span>
+        </div>
+		<?php
+	}
+
+	protected function description_render( $data ) {
+		if ( ! $data['description'] ) {
+			return;
+		}
+		$enable_animation = $data['description_enable_animation'] === 'yes';
+		$split_title      = $data['description_split'] === 'yes';
+
+		$invisible = $data['el_invisible'];
+		$attribute = $splitAttribute = $classes = '';
+		if ( 'yes' === $data['description_enable_animation'] ) {
+			$classes         = Fns::class_list( [ $invisible ] );
+			$_animation_json = wp_json_encode( [ '_animation' => $data['description_animation'] ] );
+			$attribute       .= " data-settings={$_animation_json}";
+			$attribute       .= " data-element_type=widget";
+		}
+
+		if ( $data['description_split'] === 'yes' ) {
+			$splitAttribute = $attribute;
+			$attribute      = $classes = '';
+		}
+		?>
+        <div class="description elementor-element <?php echo esc_attr( $classes ) ?>" <?php echo esc_attr( $attribute ) ?>>
+			<?php
+			if ( $enable_animation && $split_title ) {
+				$description       = wp_strip_all_tags( $data['description'] );
+				$animi_duration    = $data['description_duration'];
+				$split_description = $this->custom_split_with_space_after( $description );
+				$total_split       = $animi_duration / count( $split_description );
+				foreach ( $split_description as $i => $char ) {
+					printf(
+						"<div class='elementor-element %s' %s style='display:inline-block; %s'>%s</div>",
+						esc_attr( $invisible ),
+						esc_attr( $splitAttribute ),
+						esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
+						str_replace( ' ', '&nbsp;', esc_html( $char ) )
+					);
+				}
+			} else {
+				echo wp_kses_post( $data['description'] );
+			}
+			?>
+        </div>
+		<?php
+	}
+
 	protected function bg_title_render( $data ) {
 		if ( ! $data['bg_title'] ) {
 			return;
 		}
-		$animation_settings = wp_json_encode( [ '_animation' => $data['bg_title_animation'] ] );
-		$enable_animation   = $data['bg_title_enable_animation'] === 'yes';
-		$el_invisible       = esc_attr( $data['el_invisible'] );
-		?>
-		<?php if ( $data['bg_title_split'] !== 'yes' ) { ?>
-            <span class="background-title elementor-element <?php echo esc_attr( $data['el_invisible'] ) ?>" data-settings="<?php echo esc_attr( $animation_settings ) ?>" data-element_type="widget">
-                <?php echo esc_html( $data['bg_title'] ); ?>
-            </span>
-		<?php } else { ?>
-            <span class="background-title">
-			<?php
-			$description       = wp_strip_all_tags( $data['bg_title'] );
-			$animi_duration    = $data['bg_title_duration'];
-			$split_description = $this->custom_split_with_space_after( $description );
-			$total_split       = $animi_duration / count( $split_description );
+		$enable_animation = $data['bg_title_enable_animation'] === 'yes';
+		$split_title      = $data['bg_title_split'] === 'yes';
+		$attribute        = $splitAttribute = $classes = '';
+		if ( 'yes' === $data['bg_title_enable_animation'] ) {
+			$classes         = Fns::class_list( [ $data['el_invisible'] ] );
+			$_animation_json = wp_json_encode( [ '_animation' => $data['bg_title_animation'] ] );
+			$attribute       .= " data-settings={$_animation_json}";
+			$attribute       .= " data-element_type=widget";
+		}
 
-			foreach ( $split_description as $i => $char ) {
-				printf(
-					"<div class='elementor-element %s' data-element_type='widget' data-settings='%s' style='display:inline-block; %s'>%s</div>",
-					esc_attr( $data['el_invisible'] ),
-					esc_attr( $animation_settings ),
-					esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
-					str_replace( ' ', '&nbsp;', esc_html( $char ) )
-				);
+		if ( $data['bg_title_split'] === 'yes' ) {
+			$splitAttribute = $attribute;
+			$attribute      = $classes = '';
+		}
+		?>
+
+        <div class="background-title elementor-element <?php echo esc_attr( $classes ) ?>" <?php echo esc_attr( $attribute ) ?>>
+			<?php
+			if ( $enable_animation && $split_title ) {
+				$description       = wp_strip_all_tags( $data['bg_title'] );
+				$animi_duration    = $data['bg_title_duration'];
+				$split_description = $this->custom_split_with_space_after( $description );
+				$total_split       = $animi_duration / count( $split_description );
+
+				foreach ( $split_description as $i => $char ) {
+					printf(
+						"<div class='elementor-element %s' %s style='display:inline-block; %s'>%s</div>",
+						esc_attr( $data['el_invisible'] ),
+						esc_attr( $splitAttribute ),
+						esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
+						str_replace( ' ', '&nbsp;', esc_html( $char ) )
+					);
+				}
+			} else {
+				echo esc_html( $data['bg_title'] );
 			}
 			?>
-			  </span>
-		<?php }
+        </div>
+		<?php
 	}
 
 	/**
@@ -787,29 +927,13 @@ class SectionTitle extends ElementorBase {
             <div class="title-inner-wrapper">
 
                 <!--Top Sub Title-->
-				<?php if ( $data['sub_title'] ): ?>
-                    <div class="top-sub-title-wrap">
-                <span class="top-sub-title">
-                    <?php
-                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'left' ] ) ) {
-	                    Icons_Manager::render_icon( $data['subtitle_icon'], [ 'aria-hidden' => 'true' ] );
-                    }
-                    echo esc_html( $data['sub_title'] );
-                    if ( in_array( $data['subtitle_icon_position'], [ 'both', 'right' ] ) ) {
-	                    Icons_Manager::render_icon( $data['subtitle_icon'], [ 'aria-hidden' => 'true' ] );
-                    }
-                    ?>
-                </span>
-                    </div>
-				<?php endif; ?>
+				<?php $this->sub_title_render( $data ) ?>
 
                 <!--Main Title-->
 				<?php $this->main_title_render( $data ); ?>
 
                 <!--Description-->
-				<?php if ( $data['description'] ): ?>
-                    <div class="description"><?php echo wp_kses_post( $data['description'] ); ?></div>
-				<?php endif; ?>
+				<?php $this->description_render( $data ); ?>
             </div>
         </div>
 		<?php

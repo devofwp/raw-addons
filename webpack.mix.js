@@ -109,11 +109,10 @@ if (process.env.npm_config_package) {
         let includes = [
             'app',
             'assets',
-            'assets',
+            'languages',
             'templates',
             'vendor',
-            'app',
-            'wpml-config.xml',
+            'views',
             'index.php',
             `${package_slug}.php`,
         ]

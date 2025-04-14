@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-01-26 05:16+0000\n"
+"POT-Creation-Date: 2025-04-14 11:08+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,11 +14,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/ElementorController.php:171
+#: ../app/Controllers/ElementorController.php:164
 msgid "Raw Addons"
 msgstr ""
 
-#: ../app/Controllers/ElementorController.php:191
+#: ../app/Controllers/ElementorController.php:184
 msgid "Raw Icons"
 msgstr ""
 
@@ -218,7 +218,7 @@ msgstr ""
 msgid "Category Image"
 msgstr ""
 
-#: ../app/Hooks/CategoryHooks.php:143, ../app/Traits/PostTraits.php:1531, ../app/Elementor/Addons/AjaxSearch.php:150, ../app/Elementor/Addons/AjaxSearch.php:320, ../app/Elementor/Addons/AjaxSearch.php:372, ../app/Elementor/Addons/Button.php:226, ../app/Elementor/Addons/Button.php:278, ../app/Elementor/Addons/ContactInfo.php:184, ../app/Elementor/Addons/Counter.php:296, ../app/Elementor/Addons/Download.php:135, ../app/Elementor/Addons/Download.php:196, ../app/Elementor/Addons/InfoBox.php:419, ../app/Elementor/Addons/InfoBox.php:482, ../app/Elementor/Addons/InfoBox.php:534, ../app/Elementor/Addons/InfoBox.php:680, ../app/Elementor/Addons/InfoBox.php:1163, ../app/Elementor/Addons/ListsItem.php:209, ../app/Elementor/Addons/ListsItem.php:297, ../app/Elementor/Addons/MenuIcons.php:338, ../app/Elementor/Addons/MenuIcons.php:390, ../app/Elementor/Addons/NewsTicker.php:331, ../app/Elementor/Addons/NewsTicker.php:390, ../app/Elementor/Addons/NewsTicker.php:471, ../app/Elementor/Addons/NewsTicker.php:701, ../app/Elementor/Addons/PricingTab.php:379, ../app/Elementor/Addons/PricingTab.php:535, ../app/Elementor/Addons/PricingTab.php:869, ../app/Elementor/Addons/PricingTab.php:1077, ../app/Elementor/Addons/PricingTable.php:439, ../app/Elementor/Addons/PricingTable.php:650, ../app/Elementor/Addons/PricingTable.php:759, ../app/Elementor/Addons/PricingTable.php:972, ../app/Elementor/Addons/PricingTable.php:1179, ../app/Elementor/Addons/PricingTable.php:1522, ../app/Elementor/Addons/ProjectIsotope.php:436, ../app/Elementor/Addons/ProjectIsotope.php:480, ../app/Elementor/Addons/ProjectIsotope.php:667, ../app/Elementor/Addons/ProjectIsotope.php:824, ../app/Elementor/Addons/SocialIcon.php:244, ../app/Elementor/Addons/SocialIcon.php:380, ../app/Elementor/Addons/SocialIcon.php:420
+#: ../app/Hooks/CategoryHooks.php:143, ../app/Traits/ButtonTraits.php:533, ../app/Traits/PostTraits.php:1531, ../app/Elementor/Addons/AjaxSearch.php:150, ../app/Elementor/Addons/AjaxSearch.php:320, ../app/Elementor/Addons/AjaxSearch.php:372, ../app/Elementor/Addons/ContactInfo.php:184, ../app/Elementor/Addons/Counter.php:296, ../app/Elementor/Addons/Download.php:135, ../app/Elementor/Addons/Download.php:196, ../app/Elementor/Addons/InfoBox.php:421, ../app/Elementor/Addons/InfoBox.php:484, ../app/Elementor/Addons/InfoBox.php:536, ../app/Elementor/Addons/InfoBox.php:682, ../app/Elementor/Addons/InfoBox.php:1165, ../app/Elementor/Addons/ListsItem.php:209, ../app/Elementor/Addons/ListsItem.php:297, ../app/Elementor/Addons/MenuIcons.php:338, ../app/Elementor/Addons/MenuIcons.php:390, ../app/Elementor/Addons/NewsTicker.php:374, ../app/Elementor/Addons/NewsTicker.php:455, ../app/Elementor/Addons/NewsTicker.php:536, ../app/Elementor/Addons/NewsTicker.php:807, ../app/Elementor/Addons/PricingTab.php:379, ../app/Elementor/Addons/PricingTab.php:535, ../app/Elementor/Addons/PricingTab.php:869, ../app/Elementor/Addons/PricingTab.php:1077, ../app/Elementor/Addons/PricingTable.php:439, ../app/Elementor/Addons/PricingTable.php:650, ../app/Elementor/Addons/PricingTable.php:759, ../app/Elementor/Addons/PricingTable.php:972, ../app/Elementor/Addons/PricingTable.php:1179, ../app/Elementor/Addons/PricingTable.php:1522, ../app/Elementor/Addons/ProjectIsotope.php:436, ../app/Elementor/Addons/ProjectIsotope.php:480, ../app/Elementor/Addons/ProjectIsotope.php:667, ../app/Elementor/Addons/ProjectIsotope.php:824, ../app/Elementor/Addons/SocialIcon.php:244, ../app/Elementor/Addons/SocialIcon.php:380, ../app/Elementor/Addons/SocialIcon.php:420
 msgid "Color"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 msgid "Whatsapp"
 msgstr ""
 
-#: ../app/Modules/AjaxFilter.php:195, ../app/Traits/PostTraits.php:1630, ../app/Elementor/Addons/Projects.php:770
+#: ../app/Modules/AjaxFilter.php:195, ../app/Traits/ButtonTraits.php:161, ../app/Traits/PostTraits.php:1630, ../app/Elementor/Addons/Projects.php:770
 msgid "Read More"
 msgstr ""
 
@@ -274,16 +274,196 @@ msgstr ""
 msgid "Read More Posts"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:36, ../app/Elementor/Addons/PostGrid.php:36
-msgid "Post Grid"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:54, ../app/Elementor/Addons/NewsTicker.php:72, ../app/Elementor/Addons/Testimonial.php:74
+#: ../app/Traits/ButtonTraits.php:35, ../app/Traits/PostTraits.php:54, ../app/Elementor/Addons/NewsTicker.php:72, ../app/Elementor/Addons/Testimonial.php:74
 msgid "Choose Layout"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:55, ../app/Elementor/Addons/NewsTicker.php:73, ../app/Elementor/Addons/Testimonial.php:75
+#: ../app/Traits/ButtonTraits.php:36, ../app/Traits/PostTraits.php:55, ../app/Elementor/Addons/NewsTicker.php:73, ../app/Elementor/Addons/Testimonial.php:75
 msgid "Choose layout"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:39
+msgid "Default Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:43
+msgid "Ripple Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:48
+msgid "Gradient Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:53
+msgid "Liquid Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:58
+msgid "Snake Border Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:63
+msgid "Open Close Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:69
+msgid "Outline Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:75
+msgid "Creative Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:81
+msgid "Slide Border"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:87
+msgid "Fill Border"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:93
+msgid "Slide Background"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:99
+msgid "Slide Circle"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:105
+msgid "Slide Text Button"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:121
+msgid "Slide Direction"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:124
+msgid "To top"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:125
+msgid "To bottom"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:126
+msgid "To right"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:127
+msgid "To left"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:140, ../app/Elementor/Addons/SiteMenu.php:84, ../app/Elementor/Addons/SocialIcon.php:180
+msgid "Direction"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:143
+msgid "Horizontal"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:144
+msgid "Vertical"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:158, ../app/Traits/PostTraits.php:1628, ../app/Elementor/Addons/AjaxSearch.php:102, ../app/Elementor/Addons/InfoBox.php:233, ../app/Elementor/Addons/PricingTab.php:146, ../app/Elementor/Addons/PricingTable.php:330, ../app/Elementor/Addons/Projects.php:768, ../app/Elementor/Addons/VideoIcon.php:100
+msgid "Button Text"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:171
+msgid "Button Text 2"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:174
+msgid "Click!"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:187, ../app/Traits/PostTraits.php:623
+msgid "Button Link"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:190, ../app/Traits/PostTraits.php:369, ../app/Traits/PostTraits.php:625, ../app/Elementor/Addons/Download.php:69, ../app/Elementor/Addons/InfoBox.php:198, ../app/Elementor/Addons/ListsItem.php:70, ../app/Elementor/Addons/Marquee.php:69, ../app/Elementor/Addons/PricingTable.php:352, ../app/Elementor/Addons/SocialIcon.php:69
+msgid "https://your-link.com"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:204
+msgid "Size"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:281
+msgid "Button Primary Color"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:291
+msgid "Button Secondary Color"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:311, ../app/Elementor/Addons/AjaxSearch.php:240, ../app/Elementor/Addons/InfoBox.php:399, ../app/Elementor/Addons/InfoBox.php:462, ../app/Elementor/Addons/InfoBox.php:514, ../app/Elementor/Addons/InfoBox.php:982, ../app/Elementor/Addons/NewsTicker.php:149, ../app/Elementor/Addons/NewsTicker.php:341, ../app/Elementor/Addons/NewsTicker.php:527, ../app/Elementor/Addons/PricingTab.php:615, ../app/Elementor/Addons/PricingTab.php:681, ../app/Elementor/Addons/PricingTab.php:829, ../app/Elementor/Addons/PricingTable.php:383, ../app/Elementor/Addons/PricingTable.php:492, ../app/Elementor/Addons/PricingTable.php:641, ../app/Elementor/Addons/PricingTable.php:689, ../app/Elementor/Addons/ProjectIsotope.php:790
+msgid "Typography"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:319, ../app/Traits/PostTraits.php:658, ../app/Traits/PostTraits.php:1498, ../app/Traits/PostTraits.php:1865, ../app/Elementor/Addons/AjaxSearch.php:194, ../app/Elementor/Addons/AjaxSearch.php:519, ../app/Elementor/Addons/Download.php:258, ../app/Elementor/Addons/ListsItem.php:417, ../app/Elementor/Addons/Marquee.php:147, ../app/Elementor/Addons/MenuIcons.php:287, ../app/Elementor/Addons/PricingTab.php:1424, ../app/Elementor/Addons/ProjectIsotope.php:398, ../app/Elementor/Addons/ProjectIsotope.php:798, ../app/Elementor/Addons/Projects.php:992
+msgid "Padding"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:331, ../app/Traits/PostTraits.php:669, ../app/Elementor/Addons/AjaxSearch.php:207, ../app/Elementor/Addons/AjaxSearch.php:248, ../app/Elementor/Addons/Download.php:271, ../app/Elementor/Addons/ListsItem.php:429, ../app/Elementor/Addons/Marquee.php:160, ../app/Elementor/Addons/MenuIcons.php:305, ../app/Elementor/Addons/NewsTicker.php:349, ../app/Elementor/Addons/NewsTicker.php:896, ../app/Elementor/Addons/PricingTab.php:1436, ../app/Elementor/Addons/ProjectIsotope.php:410, ../app/Elementor/Addons/ProjectIsotope.php:767, ../app/Elementor/Addons/Team.php:833, ../app/Elementor/Addons/VideoIcon.php:197
+msgid "Radius"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:393, ../app/Traits/PostTraits.php:1109, ../app/Traits/PostTraits.php:1307, ../app/Traits/PostTraits.php:1523, ../app/Traits/PostTraits.php:1716, ../app/Elementor/Addons/AjaxSearch.php:313, ../app/Elementor/Addons/InfoBox.php:675, ../app/Elementor/Addons/InfoBox.php:1157, ../app/Elementor/Addons/ListsItem.php:201, ../app/Elementor/Addons/ListsItem.php:357, ../app/Elementor/Addons/MenuIcons.php:331, ../app/Elementor/Addons/NewsTicker.php:799, ../app/Elementor/Addons/PricingTab.php:371, ../app/Elementor/Addons/PricingTab.php:458, ../app/Elementor/Addons/PricingTab.php:527, ../app/Elementor/Addons/PricingTab.php:627, ../app/Elementor/Addons/PricingTab.php:693, ../app/Elementor/Addons/PricingTab.php:750, ../app/Elementor/Addons/PricingTab.php:861, ../app/Elementor/Addons/PricingTab.php:1069, ../app/Elementor/Addons/PricingTab.php:1250, ../app/Elementor/Addons/PricingTable.php:431, ../app/Elementor/Addons/PricingTable.php:751, ../app/Elementor/Addons/PricingTable.php:965, ../app/Elementor/Addons/PricingTable.php:1171, ../app/Elementor/Addons/PricingTable.php:1357, ../app/Elementor/Addons/ProjectIsotope.php:428, ../app/Elementor/Addons/ProjectIsotope.php:816, ../app/Elementor/Addons/Projects.php:502, ../app/Elementor/Addons/Projects.php:687, ../app/Elementor/Addons/Projects.php:878, ../app/Elementor/Addons/SiteMenu.php:171, ../app/Elementor/Addons/SocialIcon.php:372, ../app/Elementor/Addons/Team.php:691, ../app/Elementor/Addons/VideoIcon.php:293
+msgid "Normal"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:400, ../app/Traits/PostTraits.php:1723, ../app/Elementor/Addons/Projects.php:885, ../app/Elementor/Addons/VideoIcon.php:407
+msgid "Text Color"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:411
+msgid "Text 2 Color"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:427, ../app/Traits/ButtonTraits.php:432, ../app/Traits/ButtonTraits.php:446, ../app/Traits/ButtonTraits.php:451, ../app/Traits/ButtonTraits.php:544, ../app/Traits/ButtonTraits.php:549, ../app/Traits/ButtonTraits.php:562, ../app/Traits/ButtonTraits.php:567, ../app/Traits/PostTraits.php:1551, ../app/Elementor/Addons/AjaxSearch.php:331, ../app/Elementor/Addons/AjaxSearch.php:335, ../app/Elementor/Addons/AjaxSearch.php:383, ../app/Elementor/Addons/AjaxSearch.php:387, ../app/Elementor/Addons/InfoBox.php:693, ../app/Elementor/Addons/InfoBox.php:1187, ../app/Elementor/Addons/MenuIcons.php:349, ../app/Elementor/Addons/MenuIcons.php:353, ../app/Elementor/Addons/MenuIcons.php:401, ../app/Elementor/Addons/MenuIcons.php:405, ../app/Elementor/Addons/NewsTicker.php:385, ../app/Elementor/Addons/NewsTicker.php:878, ../app/Elementor/Addons/PricingTab.php:1089, ../app/Elementor/Addons/PricingTab.php:1093, ../app/Elementor/Addons/PricingTab.php:1144, ../app/Elementor/Addons/PricingTab.php:1148, ../app/Elementor/Addons/PricingTab.php:1267, ../app/Elementor/Addons/PricingTab.php:1271, ../app/Elementor/Addons/PricingTable.php:114, ../app/Elementor/Addons/PricingTable.php:986, ../app/Elementor/Addons/PricingTable.php:990, ../app/Elementor/Addons/PricingTable.php:1054, ../app/Elementor/Addons/PricingTable.php:1190, ../app/Elementor/Addons/PricingTable.php:1194, ../app/Elementor/Addons/PricingTable.php:1244, ../app/Elementor/Addons/PricingTable.php:1248, ../app/Elementor/Addons/PricingTable.php:1365, ../app/Elementor/Addons/PricingTable.php:1369, ../app/Elementor/Addons/PricingTable.php:1507, ../app/Elementor/Addons/ProjectIsotope.php:447, ../app/Elementor/Addons/ProjectIsotope.php:451, ../app/Elementor/Addons/ProjectIsotope.php:491, ../app/Elementor/Addons/ProjectIsotope.php:495, ../app/Elementor/Addons/ProjectIsotope.php:836, ../app/Elementor/Addons/ProjectIsotope.php:840, ../app/Elementor/Addons/ProjectIsotope.php:891, ../app/Elementor/Addons/ProjectIsotope.php:895, ../app/Elementor/Addons/Team.php:809, ../app/Elementor/Addons/Team.php:813, ../app/Elementor/Addons/Testimonial.php:619, ../app/Elementor/Addons/VideoIcon.php:210, ../app/Elementor/Core/ElementorCore.php:74, ../app/Elementor/Core/ElementorCore.php:236
+msgid "Background"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:465
+msgid "Wave Color"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:515, ../app/Traits/ButtonTraits.php:589, ../app/Traits/PostTraits.php:1878, ../app/Elementor/Addons/AjaxSearch.php:354, ../app/Elementor/Addons/AjaxSearch.php:406, ../app/Elementor/Addons/InfoBox.php:1201, ../app/Elementor/Addons/MenuIcons.php:372, ../app/Elementor/Addons/MenuIcons.php:424, ../app/Elementor/Addons/PricingTab.php:1104, ../app/Elementor/Addons/PricingTab.php:1258, ../app/Elementor/Addons/PricingTable.php:1205, ../app/Elementor/Addons/PricingTable.php:1380, ../app/Elementor/Addons/ProjectIsotope.php:851, ../app/Elementor/Addons/Projects.php:1005
+msgid "Box Shadow"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:525, ../app/Traits/PostTraits.php:1129, ../app/Traits/PostTraits.php:1339, ../app/Traits/PostTraits.php:1564, ../app/Traits/PostTraits.php:1758, ../app/Elementor/Addons/AjaxSearch.php:364, ../app/Elementor/Addons/InfoBox.php:715, ../app/Elementor/Addons/InfoBox.php:1227, ../app/Elementor/Addons/ListsItem.php:221, ../app/Elementor/Addons/ListsItem.php:386, ../app/Elementor/Addons/MenuIcons.php:382, ../app/Elementor/Addons/NewsTicker.php:831, ../app/Elementor/Addons/PricingTab.php:391, ../app/Elementor/Addons/PricingTab.php:479, ../app/Elementor/Addons/PricingTab.php:560, ../app/Elementor/Addons/PricingTab.php:648, ../app/Elementor/Addons/PricingTab.php:714, ../app/Elementor/Addons/PricingTab.php:771, ../app/Elementor/Addons/PricingTab.php:903, ../app/Elementor/Addons/PricingTab.php:1124, ../app/Elementor/Addons/PricingTab.php:1315, ../app/Elementor/Addons/PricingTable.php:451, ../app/Elementor/Addons/PricingTable.php:807, ../app/Elementor/Addons/PricingTable.php:1032, ../app/Elementor/Addons/PricingTable.php:1225, ../app/Elementor/Addons/PricingTable.php:1422, ../app/Elementor/Addons/ProjectIsotope.php:472, ../app/Elementor/Addons/ProjectIsotope.php:871, ../app/Elementor/Addons/Projects.php:522, ../app/Elementor/Addons/Projects.php:719, ../app/Elementor/Addons/Projects.php:920, ../app/Elementor/Addons/SiteMenu.php:211, ../app/Elementor/Addons/SocialIcon.php:412, ../app/Elementor/Addons/Team.php:726, ../app/Elementor/Addons/VideoIcon.php:324
+msgid "Hover"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:621, ../app/Elementor/Addons/InfoBox.php:265, ../app/Elementor/Addons/NewsTicker.php:437
+msgid "Icon Position"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:625, ../app/Traits/PostTraits.php:167, ../app/Traits/PostTraits.php:472, ../app/Traits/PostTraits.php:1443, ../app/Elementor/Addons/ContactInfo.php:135, ../app/Elementor/Addons/Counter.php:142, ../app/Elementor/Addons/InfoBox.php:270, ../app/Elementor/Addons/InfoBox.php:328, ../app/Elementor/Addons/MenuIcons.php:124, ../app/Elementor/Addons/NewsTicker.php:193, ../app/Elementor/Addons/NewsTicker.php:441, ../app/Elementor/Addons/PricingTab.php:237, ../app/Elementor/Addons/ProjectIsotope.php:87, ../app/Elementor/Addons/ProjectIsotope.php:367, ../app/Elementor/Addons/Projects.php:127, ../app/Elementor/Addons/Rating.php:94, ../app/Elementor/Addons/SiteLogo.php:94, ../app/Elementor/Addons/SiteMenu.php:117, ../app/Elementor/Addons/SocialIcon.php:107, ../app/Elementor/Addons/SocialIcon.php:213, ../app/Elementor/Addons/Team.php:780, ../app/Elementor/Addons/Testimonial.php:206, ../app/Elementor/Addons/VideoIcon.php:115, ../app/Elementor/Core/ElementorCore.php:252
+msgid "Left"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:626, ../app/Traits/PostTraits.php:175, ../app/Traits/PostTraits.php:480, ../app/Traits/PostTraits.php:1451, ../app/Elementor/Addons/ContactInfo.php:143, ../app/Elementor/Addons/Counter.php:150, ../app/Elementor/Addons/InfoBox.php:278, ../app/Elementor/Addons/InfoBox.php:336, ../app/Elementor/Addons/MenuIcons.php:132, ../app/Elementor/Addons/NewsTicker.php:229, ../app/Elementor/Addons/NewsTicker.php:442, ../app/Elementor/Addons/PricingTab.php:245, ../app/Elementor/Addons/ProjectIsotope.php:95, ../app/Elementor/Addons/ProjectIsotope.php:375, ../app/Elementor/Addons/Projects.php:135, ../app/Elementor/Addons/Rating.php:102, ../app/Elementor/Addons/SiteLogo.php:102, ../app/Elementor/Addons/SiteMenu.php:125, ../app/Elementor/Addons/SocialIcon.php:115, ../app/Elementor/Addons/SocialIcon.php:221, ../app/Elementor/Addons/Team.php:788, ../app/Elementor/Addons/Testimonial.php:214, ../app/Elementor/Addons/VideoIcon.php:123, ../app/Elementor/Core/ElementorCore.php:260
+msgid "Right"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:627, ../app/Elementor/Addons/NewsTicker.php:443
+msgid "Both"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:639, ../app/Elementor/Addons/InfoBox.php:1099, ../app/Elementor/Addons/NewsTicker.php:468, ../app/Elementor/Addons/NewsTicker.php:611, ../app/Elementor/Addons/PricingTable.php:698, ../app/Elementor/Addons/PricingTable.php:860, ../app/Elementor/Addons/Team.php:663
+msgid "Icon Size"
+msgstr ""
+
+#: ../app/Traits/ButtonTraits.php:691, ../app/Traits/PostTraits.php:1734, ../app/Elementor/Addons/InfoBox.php:1176, ../app/Elementor/Addons/ListsItem.php:97, ../app/Elementor/Addons/MenuIcons.php:170, ../app/Elementor/Addons/NewsTicker.php:598, ../app/Elementor/Addons/PricingTable.php:264, ../app/Elementor/Addons/Projects.php:896, ../app/Elementor/Addons/SocialIcon.php:75
+msgid "Icon Color"
+msgstr ""
+
+#: ../app/Traits/PostTraits.php:36, ../app/Elementor/Addons/PostGrid.php:36
+msgid "Post Grid"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:68, ../app/Traits/PostTraits.php:88, ../app/Elementor/Addons/PricingTable.php:103
@@ -330,20 +510,12 @@ msgstr ""
 msgid "Slider Column"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:163, ../app/Traits/PostTraits.php:468, ../app/Traits/PostTraits.php:1439, ../app/Elementor/Addons/Button.php:98, ../app/Elementor/Addons/ContactInfo.php:131, ../app/Elementor/Addons/Counter.php:138, ../app/Elementor/Addons/InfoBox.php:322, ../app/Elementor/Addons/MenuIcons.php:120, ../app/Elementor/Addons/PricingTab.php:233, ../app/Elementor/Addons/ProjectIsotope.php:83, ../app/Elementor/Addons/ProjectIsotope.php:363, ../app/Elementor/Addons/Projects.php:123, ../app/Elementor/Addons/Rating.php:90, ../app/Elementor/Addons/SiteLogo.php:90, ../app/Elementor/Addons/SiteMenu.php:113, ../app/Elementor/Addons/SocialIcon.php:103, ../app/Elementor/Addons/SocialIcon.php:209, ../app/Elementor/Addons/Team.php:776, ../app/Elementor/Addons/Testimonial.php:202, ../app/Elementor/Addons/VideoIcon.php:111, ../app/Elementor/Core/ElementorCore.php:235
+#: ../app/Traits/PostTraits.php:163, ../app/Traits/PostTraits.php:468, ../app/Traits/PostTraits.php:1439, ../app/Elementor/Addons/ContactInfo.php:131, ../app/Elementor/Addons/Counter.php:138, ../app/Elementor/Addons/InfoBox.php:324, ../app/Elementor/Addons/MenuIcons.php:120, ../app/Elementor/Addons/PricingTab.php:233, ../app/Elementor/Addons/ProjectIsotope.php:83, ../app/Elementor/Addons/ProjectIsotope.php:363, ../app/Elementor/Addons/Projects.php:123, ../app/Elementor/Addons/Rating.php:90, ../app/Elementor/Addons/SiteLogo.php:90, ../app/Elementor/Addons/SiteMenu.php:113, ../app/Elementor/Addons/SocialIcon.php:103, ../app/Elementor/Addons/SocialIcon.php:209, ../app/Elementor/Addons/Team.php:776, ../app/Elementor/Addons/Testimonial.php:202, ../app/Elementor/Addons/VideoIcon.php:111, ../app/Elementor/Core/ElementorCore.php:248
 msgid "Alignment"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:167, ../app/Traits/PostTraits.php:472, ../app/Traits/PostTraits.php:1443, ../app/Elementor/Addons/Button.php:102, ../app/Elementor/Addons/ContactInfo.php:135, ../app/Elementor/Addons/Counter.php:142, ../app/Elementor/Addons/InfoBox.php:268, ../app/Elementor/Addons/InfoBox.php:326, ../app/Elementor/Addons/MenuIcons.php:124, ../app/Elementor/Addons/NewsTicker.php:173, ../app/Elementor/Addons/NewsTicker.php:376, ../app/Elementor/Addons/PricingTab.php:237, ../app/Elementor/Addons/ProjectIsotope.php:87, ../app/Elementor/Addons/ProjectIsotope.php:367, ../app/Elementor/Addons/Projects.php:127, ../app/Elementor/Addons/Rating.php:94, ../app/Elementor/Addons/SiteLogo.php:94, ../app/Elementor/Addons/SiteMenu.php:117, ../app/Elementor/Addons/SocialIcon.php:107, ../app/Elementor/Addons/SocialIcon.php:213, ../app/Elementor/Addons/Team.php:780, ../app/Elementor/Addons/Testimonial.php:206, ../app/Elementor/Addons/VideoIcon.php:115, ../app/Elementor/Core/ElementorCore.php:239
-msgid "Left"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:171, ../app/Traits/PostTraits.php:476, ../app/Traits/PostTraits.php:1425, ../app/Traits/PostTraits.php:1447, ../app/Elementor/Addons/Button.php:106, ../app/Elementor/Addons/ContactInfo.php:139, ../app/Elementor/Addons/Counter.php:146, ../app/Elementor/Addons/InfoBox.php:330, ../app/Elementor/Addons/MenuIcons.php:128, ../app/Elementor/Addons/PricingTab.php:241, ../app/Elementor/Addons/ProjectIsotope.php:91, ../app/Elementor/Addons/ProjectIsotope.php:371, ../app/Elementor/Addons/Projects.php:131, ../app/Elementor/Addons/Rating.php:98, ../app/Elementor/Addons/SiteLogo.php:98, ../app/Elementor/Addons/SiteMenu.php:121, ../app/Elementor/Addons/SocialIcon.php:111, ../app/Elementor/Addons/SocialIcon.php:217, ../app/Elementor/Addons/Team.php:784, ../app/Elementor/Addons/Testimonial.php:210, ../app/Elementor/Addons/VideoIcon.php:119, ../app/Elementor/Core/ElementorCore.php:243
+#: ../app/Traits/PostTraits.php:171, ../app/Traits/PostTraits.php:476, ../app/Traits/PostTraits.php:1425, ../app/Traits/PostTraits.php:1447, ../app/Elementor/Addons/ContactInfo.php:139, ../app/Elementor/Addons/Counter.php:146, ../app/Elementor/Addons/InfoBox.php:332, ../app/Elementor/Addons/MenuIcons.php:128, ../app/Elementor/Addons/PricingTab.php:241, ../app/Elementor/Addons/ProjectIsotope.php:91, ../app/Elementor/Addons/ProjectIsotope.php:371, ../app/Elementor/Addons/Projects.php:131, ../app/Elementor/Addons/Rating.php:98, ../app/Elementor/Addons/SiteLogo.php:98, ../app/Elementor/Addons/SiteMenu.php:121, ../app/Elementor/Addons/SocialIcon.php:111, ../app/Elementor/Addons/SocialIcon.php:217, ../app/Elementor/Addons/Team.php:784, ../app/Elementor/Addons/Testimonial.php:210, ../app/Elementor/Addons/VideoIcon.php:119, ../app/Elementor/Core/ElementorCore.php:256
 msgid "Center"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:175, ../app/Traits/PostTraits.php:480, ../app/Traits/PostTraits.php:1451, ../app/Elementor/Addons/Button.php:110, ../app/Elementor/Addons/ContactInfo.php:143, ../app/Elementor/Addons/Counter.php:150, ../app/Elementor/Addons/InfoBox.php:276, ../app/Elementor/Addons/InfoBox.php:334, ../app/Elementor/Addons/MenuIcons.php:132, ../app/Elementor/Addons/NewsTicker.php:209, ../app/Elementor/Addons/NewsTicker.php:377, ../app/Elementor/Addons/PricingTab.php:245, ../app/Elementor/Addons/ProjectIsotope.php:95, ../app/Elementor/Addons/ProjectIsotope.php:375, ../app/Elementor/Addons/Projects.php:135, ../app/Elementor/Addons/Rating.php:102, ../app/Elementor/Addons/SiteLogo.php:102, ../app/Elementor/Addons/SiteMenu.php:125, ../app/Elementor/Addons/SocialIcon.php:115, ../app/Elementor/Addons/SocialIcon.php:221, ../app/Elementor/Addons/Team.php:788, ../app/Elementor/Addons/Testimonial.php:214, ../app/Elementor/Addons/VideoIcon.php:123, ../app/Elementor/Core/ElementorCore.php:247
-msgid "Right"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:189
@@ -398,7 +570,7 @@ msgstr ""
 msgid "Global Settings"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:330, ../app/Elementor/Addons/SectionTitle.php:35
+#: ../app/Traits/PostTraits.php:330, ../app/Elementor/Addons/SectionTitle.php:37
 msgid "Section Title"
 msgstr ""
 
@@ -438,12 +610,8 @@ msgstr ""
 msgid "H6"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:367, ../app/Elementor/Addons/Download.php:67, ../app/Elementor/Addons/InfoBox.php:194, ../app/Elementor/Addons/ListsItem.php:68, ../app/Elementor/Addons/PricingTable.php:350
+#: ../app/Traits/PostTraits.php:367, ../app/Elementor/Addons/Download.php:67, ../app/Elementor/Addons/InfoBox.php:196, ../app/Elementor/Addons/ListsItem.php:68, ../app/Elementor/Addons/PricingTable.php:350
 msgid "Link"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:369, ../app/Traits/PostTraits.php:625, ../app/Elementor/Addons/Button.php:83, ../app/Elementor/Addons/Download.php:69, ../app/Elementor/Addons/InfoBox.php:196, ../app/Elementor/Addons/ListsItem.php:70, ../app/Elementor/Addons/Marquee.php:69, ../app/Elementor/Addons/PricingTable.php:352, ../app/Elementor/Addons/SocialIcon.php:69
-msgid "https://your-link.com"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:411
@@ -474,7 +642,7 @@ msgstr ""
 msgid "Post Tags"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:439
+#: ../app/Traits/PostTraits.php:439, ../app/Elementor/Addons/Slider.php:287
 msgid "Vertical Align"
 msgstr ""
 
@@ -486,11 +654,11 @@ msgstr ""
 msgid "Show Post Count"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:508, ../app/Traits/PostTraits.php:1693, ../app/Elementor/Addons/InfoBox.php:1030, ../app/Elementor/Addons/ListsItem.php:257, ../app/Elementor/Addons/Marquee.php:264, ../app/Elementor/Addons/ProjectIsotope.php:181, ../app/Elementor/Addons/Projects.php:833, ../app/Elementor/Addons/Testimonial.php:239, ../app/Elementor/Addons/Testimonial.php:251, ../app/Elementor/Addons/Testimonial.php:418
+#: ../app/Traits/PostTraits.php:508, ../app/Traits/PostTraits.php:1693, ../app/Elementor/Addons/InfoBox.php:1032, ../app/Elementor/Addons/ListsItem.php:257, ../app/Elementor/Addons/Marquee.php:264, ../app/Elementor/Addons/ProjectIsotope.php:181, ../app/Elementor/Addons/Projects.php:833, ../app/Elementor/Addons/Testimonial.php:239, ../app/Elementor/Addons/Testimonial.php:251, ../app/Elementor/Addons/Testimonial.php:418
 msgid "Show"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:509, ../app/Traits/PostTraits.php:1694, ../app/Elementor/Addons/InfoBox.php:217, ../app/Elementor/Addons/InfoBox.php:1031, ../app/Elementor/Addons/ListsItem.php:258, ../app/Elementor/Addons/Marquee.php:265, ../app/Elementor/Addons/ProjectIsotope.php:182, ../app/Elementor/Addons/Projects.php:834, ../app/Elementor/Addons/Testimonial.php:240, ../app/Elementor/Addons/Testimonial.php:252, ../app/Elementor/Addons/Testimonial.php:419
+#: ../app/Traits/PostTraits.php:509, ../app/Traits/PostTraits.php:1694, ../app/Elementor/Addons/InfoBox.php:219, ../app/Elementor/Addons/InfoBox.php:1033, ../app/Elementor/Addons/ListsItem.php:258, ../app/Elementor/Addons/Marquee.php:265, ../app/Elementor/Addons/ProjectIsotope.php:182, ../app/Elementor/Addons/Projects.php:834, ../app/Elementor/Addons/Testimonial.php:240, ../app/Elementor/Addons/Testimonial.php:252, ../app/Elementor/Addons/Testimonial.php:419
 msgid "Hide"
 msgstr ""
 
@@ -498,7 +666,7 @@ msgstr ""
 msgid "Nav Icon"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:573, ../app/Elementor/Addons/Button.php:56, ../app/Elementor/Addons/InfoBox.php:971, ../app/Elementor/Addons/MenuIcons.php:267
+#: ../app/Traits/PostTraits.php:573, ../app/Elementor/Addons/InfoBox.php:973, ../app/Elementor/Addons/MenuIcons.php:267, ../app/Elementor/Addons/Slider.php:772
 msgid "Button Style"
 msgstr ""
 
@@ -526,20 +694,8 @@ msgstr ""
 msgid "Load More Label"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:623, ../app/Elementor/Addons/Button.php:81
-msgid "Button Link"
-msgstr ""
-
 #: ../app/Traits/PostTraits.php:641
 msgid "Load More Style"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:658, ../app/Traits/PostTraits.php:1498, ../app/Traits/PostTraits.php:1865, ../app/Elementor/Addons/AjaxSearch.php:194, ../app/Elementor/Addons/AjaxSearch.php:519, ../app/Elementor/Addons/Button.php:143, ../app/Elementor/Addons/Download.php:258, ../app/Elementor/Addons/ListsItem.php:417, ../app/Elementor/Addons/Marquee.php:147, ../app/Elementor/Addons/MenuIcons.php:287, ../app/Elementor/Addons/PricingTab.php:1424, ../app/Elementor/Addons/ProjectIsotope.php:398, ../app/Elementor/Addons/ProjectIsotope.php:798, ../app/Elementor/Addons/Projects.php:992
-msgid "Padding"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:669, ../app/Elementor/Addons/AjaxSearch.php:207, ../app/Elementor/Addons/AjaxSearch.php:248, ../app/Elementor/Addons/Button.php:154, ../app/Elementor/Addons/Download.php:271, ../app/Elementor/Addons/ListsItem.php:429, ../app/Elementor/Addons/Marquee.php:160, ../app/Elementor/Addons/MenuIcons.php:305, ../app/Elementor/Addons/NewsTicker.php:306, ../app/Elementor/Addons/NewsTicker.php:790, ../app/Elementor/Addons/PricingTab.php:1436, ../app/Elementor/Addons/ProjectIsotope.php:410, ../app/Elementor/Addons/ProjectIsotope.php:767, ../app/Elementor/Addons/Team.php:833, ../app/Elementor/Addons/VideoIcon.php:197
-msgid "Radius"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:776, ../app/Elementor/Addons/Projects.php:338
@@ -646,20 +802,12 @@ msgstr ""
 msgid "Three line"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1085, ../app/Elementor/Addons/ContactInfo.php:203, ../app/Elementor/Addons/Download.php:156, ../app/Elementor/Addons/InfoBox.php:405, ../app/Elementor/Addons/PricingTab.php:347, ../app/Elementor/Addons/PricingTable.php:408, ../app/Elementor/Addons/Projects.php:478
+#: ../app/Traits/PostTraits.php:1085, ../app/Elementor/Addons/ContactInfo.php:203, ../app/Elementor/Addons/Download.php:156, ../app/Elementor/Addons/InfoBox.php:407, ../app/Elementor/Addons/PricingTab.php:347, ../app/Elementor/Addons/PricingTable.php:408, ../app/Elementor/Addons/Projects.php:478
 msgid "Title Spacing"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:1109, ../app/Traits/PostTraits.php:1307, ../app/Traits/PostTraits.php:1523, ../app/Traits/PostTraits.php:1716, ../app/Elementor/Addons/AjaxSearch.php:313, ../app/Elementor/Addons/Button.php:219, ../app/Elementor/Addons/InfoBox.php:673, ../app/Elementor/Addons/InfoBox.php:1155, ../app/Elementor/Addons/ListsItem.php:201, ../app/Elementor/Addons/ListsItem.php:357, ../app/Elementor/Addons/MenuIcons.php:331, ../app/Elementor/Addons/NewsTicker.php:693, ../app/Elementor/Addons/PricingTab.php:371, ../app/Elementor/Addons/PricingTab.php:458, ../app/Elementor/Addons/PricingTab.php:527, ../app/Elementor/Addons/PricingTab.php:627, ../app/Elementor/Addons/PricingTab.php:693, ../app/Elementor/Addons/PricingTab.php:750, ../app/Elementor/Addons/PricingTab.php:861, ../app/Elementor/Addons/PricingTab.php:1069, ../app/Elementor/Addons/PricingTab.php:1250, ../app/Elementor/Addons/PricingTable.php:431, ../app/Elementor/Addons/PricingTable.php:751, ../app/Elementor/Addons/PricingTable.php:965, ../app/Elementor/Addons/PricingTable.php:1171, ../app/Elementor/Addons/PricingTable.php:1357, ../app/Elementor/Addons/ProjectIsotope.php:428, ../app/Elementor/Addons/ProjectIsotope.php:816, ../app/Elementor/Addons/Projects.php:502, ../app/Elementor/Addons/Projects.php:687, ../app/Elementor/Addons/Projects.php:878, ../app/Elementor/Addons/SiteMenu.php:171, ../app/Elementor/Addons/SocialIcon.php:372, ../app/Elementor/Addons/Team.php:691, ../app/Elementor/Addons/VideoIcon.php:293
-msgid "Normal"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:1116, ../app/Elementor/Addons/ListsItem.php:110, ../app/Elementor/Addons/Marquee.php:240, ../app/Elementor/Addons/PricingTable.php:277, ../app/Elementor/Addons/ProjectIsotope.php:589, ../app/Elementor/Addons/Projects.php:509
 msgid "Title Color"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:1129, ../app/Traits/PostTraits.php:1339, ../app/Traits/PostTraits.php:1564, ../app/Traits/PostTraits.php:1758, ../app/Elementor/Addons/AjaxSearch.php:364, ../app/Elementor/Addons/Button.php:270, ../app/Elementor/Addons/InfoBox.php:713, ../app/Elementor/Addons/InfoBox.php:1225, ../app/Elementor/Addons/ListsItem.php:221, ../app/Elementor/Addons/ListsItem.php:386, ../app/Elementor/Addons/MenuIcons.php:382, ../app/Elementor/Addons/NewsTicker.php:725, ../app/Elementor/Addons/PricingTab.php:391, ../app/Elementor/Addons/PricingTab.php:479, ../app/Elementor/Addons/PricingTab.php:560, ../app/Elementor/Addons/PricingTab.php:648, ../app/Elementor/Addons/PricingTab.php:714, ../app/Elementor/Addons/PricingTab.php:771, ../app/Elementor/Addons/PricingTab.php:903, ../app/Elementor/Addons/PricingTab.php:1124, ../app/Elementor/Addons/PricingTab.php:1315, ../app/Elementor/Addons/PricingTable.php:451, ../app/Elementor/Addons/PricingTable.php:807, ../app/Elementor/Addons/PricingTable.php:1032, ../app/Elementor/Addons/PricingTable.php:1225, ../app/Elementor/Addons/PricingTable.php:1422, ../app/Elementor/Addons/ProjectIsotope.php:472, ../app/Elementor/Addons/ProjectIsotope.php:871, ../app/Elementor/Addons/Projects.php:522, ../app/Elementor/Addons/Projects.php:719, ../app/Elementor/Addons/Projects.php:920, ../app/Elementor/Addons/SiteMenu.php:211, ../app/Elementor/Addons/SocialIcon.php:412, ../app/Elementor/Addons/Team.php:726, ../app/Elementor/Addons/VideoIcon.php:324
-msgid "Hover"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:1136, ../app/Elementor/Addons/Marquee.php:252, ../app/Elementor/Addons/ProjectIsotope.php:600, ../app/Elementor/Addons/Projects.php:529
@@ -702,7 +850,7 @@ msgstr ""
 msgid "Author Avatar"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1295, ../app/Traits/PostTraits.php:1511, ../app/Traits/PostTraits.php:1887, ../app/Elementor/Addons/InfoBox.php:1211, ../app/Elementor/Addons/ListsItem.php:376, ../app/Elementor/Addons/ListsItem.php:405, ../app/Elementor/Addons/PricingTab.php:1113, ../app/Elementor/Addons/PricingTab.php:1168, ../app/Elementor/Addons/PricingTab.php:1282, ../app/Elementor/Addons/PricingTable.php:1214, ../app/Elementor/Addons/PricingTable.php:1268, ../app/Elementor/Addons/PricingTable.php:1389, ../app/Elementor/Addons/ProjectIsotope.php:860, ../app/Elementor/Addons/ProjectIsotope.php:915, ../app/Elementor/Addons/Projects.php:1014, ../app/Elementor/Addons/SocialIcon.php:402, ../app/Elementor/Addons/SocialIcon.php:442
+#: ../app/Traits/PostTraits.php:1295, ../app/Traits/PostTraits.php:1511, ../app/Traits/PostTraits.php:1887, ../app/Elementor/Addons/InfoBox.php:1213, ../app/Elementor/Addons/ListsItem.php:376, ../app/Elementor/Addons/ListsItem.php:405, ../app/Elementor/Addons/PricingTab.php:1113, ../app/Elementor/Addons/PricingTab.php:1168, ../app/Elementor/Addons/PricingTab.php:1282, ../app/Elementor/Addons/PricingTable.php:1214, ../app/Elementor/Addons/PricingTable.php:1268, ../app/Elementor/Addons/PricingTable.php:1389, ../app/Elementor/Addons/ProjectIsotope.php:860, ../app/Elementor/Addons/ProjectIsotope.php:915, ../app/Elementor/Addons/Projects.php:1014, ../app/Elementor/Addons/SocialIcon.php:402, ../app/Elementor/Addons/SocialIcon.php:442
 msgid "Border"
 msgstr ""
 
@@ -766,10 +914,6 @@ msgstr ""
 msgid "Link Color"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1551, ../app/Elementor/Addons/AjaxSearch.php:331, ../app/Elementor/Addons/AjaxSearch.php:335, ../app/Elementor/Addons/AjaxSearch.php:383, ../app/Elementor/Addons/AjaxSearch.php:387, ../app/Elementor/Addons/Button.php:237, ../app/Elementor/Addons/Button.php:241, ../app/Elementor/Addons/Button.php:289, ../app/Elementor/Addons/Button.php:293, ../app/Elementor/Addons/InfoBox.php:691, ../app/Elementor/Addons/InfoBox.php:1185, ../app/Elementor/Addons/MenuIcons.php:349, ../app/Elementor/Addons/MenuIcons.php:353, ../app/Elementor/Addons/MenuIcons.php:401, ../app/Elementor/Addons/MenuIcons.php:405, ../app/Elementor/Addons/NewsTicker.php:342, ../app/Elementor/Addons/NewsTicker.php:772, ../app/Elementor/Addons/PricingTab.php:1089, ../app/Elementor/Addons/PricingTab.php:1093, ../app/Elementor/Addons/PricingTab.php:1144, ../app/Elementor/Addons/PricingTab.php:1148, ../app/Elementor/Addons/PricingTab.php:1267, ../app/Elementor/Addons/PricingTab.php:1271, ../app/Elementor/Addons/PricingTable.php:114, ../app/Elementor/Addons/PricingTable.php:986, ../app/Elementor/Addons/PricingTable.php:990, ../app/Elementor/Addons/PricingTable.php:1054, ../app/Elementor/Addons/PricingTable.php:1190, ../app/Elementor/Addons/PricingTable.php:1194, ../app/Elementor/Addons/PricingTable.php:1244, ../app/Elementor/Addons/PricingTable.php:1248, ../app/Elementor/Addons/PricingTable.php:1365, ../app/Elementor/Addons/PricingTable.php:1369, ../app/Elementor/Addons/PricingTable.php:1507, ../app/Elementor/Addons/ProjectIsotope.php:447, ../app/Elementor/Addons/ProjectIsotope.php:451, ../app/Elementor/Addons/ProjectIsotope.php:491, ../app/Elementor/Addons/ProjectIsotope.php:495, ../app/Elementor/Addons/ProjectIsotope.php:836, ../app/Elementor/Addons/ProjectIsotope.php:840, ../app/Elementor/Addons/ProjectIsotope.php:891, ../app/Elementor/Addons/ProjectIsotope.php:895, ../app/Elementor/Addons/Team.php:809, ../app/Elementor/Addons/Team.php:813, ../app/Elementor/Addons/Testimonial.php:619, ../app/Elementor/Addons/VideoIcon.php:210, ../app/Elementor/Core/ElementorCore.php:61, ../app/Elementor/Core/ElementorCore.php:223
-msgid "Background"
-msgstr ""
-
 #: ../app/Traits/PostTraits.php:1572
 msgid "Link Color:hover"
 msgstr ""
@@ -778,8 +922,20 @@ msgstr ""
 msgid "Read More Style"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1628, ../app/Elementor/Addons/AjaxSearch.php:102, ../app/Elementor/Addons/Button.php:71, ../app/Elementor/Addons/InfoBox.php:231, ../app/Elementor/Addons/PricingTab.php:146, ../app/Elementor/Addons/PricingTable.php:330, ../app/Elementor/Addons/Projects.php:768, ../app/Elementor/Addons/VideoIcon.php:100
-msgid "Button Text"
+#: ../app/Traits/PostTraits.php:1613, ../app/Elementor/Addons/InfoBox.php:78, ../app/Elementor/Addons/Projects.php:76, ../app/Elementor/Addons/Team.php:63, ../app/Elementor/Addons/VideoIcon.php:74
+msgid "Style"
+msgstr ""
+
+#: ../app/Traits/PostTraits.php:1616, ../app/Elementor/Addons/InfoBox.php:111, ../app/Elementor/Addons/NewsTicker.php:163, ../app/Elementor/Addons/ProjectIsotope.php:342, ../app/Elementor/Addons/SiteLogo.php:58, ../app/Elementor/Addons/SiteMenu.php:70, ../app/Elementor/Addons/Team.php:585, ../app/Elementor/Addons/Team.php:601, ../app/Elementor/Core/ElementorCore.php:201
+msgid "Default"
+msgstr ""
+
+#: ../app/Traits/PostTraits.php:1617
+msgid "Primary"
+msgstr ""
+
+#: ../app/Traits/PostTraits.php:1618
+msgid "Text Button"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:1631, ../app/Elementor/Addons/Projects.php:771
@@ -794,7 +950,7 @@ msgstr ""
 msgid "Button Padding"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1691, ../app/Elementor/Addons/InfoBox.php:1028, ../app/Elementor/Addons/Projects.php:831
+#: ../app/Traits/PostTraits.php:1691, ../app/Elementor/Addons/InfoBox.php:1030, ../app/Elementor/Addons/Projects.php:831
 msgid "Show Button Icon"
 msgstr ""
 
@@ -802,15 +958,7 @@ msgstr ""
 msgid "Button Icon"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1723, ../app/Elementor/Addons/Projects.php:885, ../app/Elementor/Addons/VideoIcon.php:407
-msgid "Text Color"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:1734, ../app/Elementor/Addons/Button.php:373, ../app/Elementor/Addons/InfoBox.php:1174, ../app/Elementor/Addons/ListsItem.php:97, ../app/Elementor/Addons/MenuIcons.php:170, ../app/Elementor/Addons/NewsTicker.php:512, ../app/Elementor/Addons/PricingTable.php:264, ../app/Elementor/Addons/Projects.php:896, ../app/Elementor/Addons/SocialIcon.php:75
-msgid "Icon Color"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:1745, ../app/Elementor/Addons/AjaxSearch.php:161, ../app/Elementor/Addons/Download.php:229, ../app/Elementor/Addons/ListsItem.php:365, ../app/Elementor/Addons/Marquee.php:137, ../app/Elementor/Addons/NewsTicker.php:712, ../app/Elementor/Addons/PricingTab.php:547, ../app/Elementor/Addons/PricingTable.php:661, ../app/Elementor/Addons/Projects.php:907, ../app/Elementor/Addons/SocialIcon.php:391, ../app/Elementor/Addons/SocialIcon.php:431, ../app/Elementor/Addons/Team.php:336
+#: ../app/Traits/PostTraits.php:1745, ../app/Elementor/Addons/AjaxSearch.php:161, ../app/Elementor/Addons/Download.php:229, ../app/Elementor/Addons/ListsItem.php:365, ../app/Elementor/Addons/Marquee.php:137, ../app/Elementor/Addons/NewsTicker.php:818, ../app/Elementor/Addons/PricingTab.php:547, ../app/Elementor/Addons/PricingTable.php:661, ../app/Elementor/Addons/Projects.php:907, ../app/Elementor/Addons/SocialIcon.php:391, ../app/Elementor/Addons/SocialIcon.php:431, ../app/Elementor/Addons/Team.php:336
 msgid "Background Color"
 msgstr ""
 
@@ -822,16 +970,12 @@ msgstr ""
 msgid "Icon Color:hover"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1787, ../app/Elementor/Addons/NewsTicker.php:744, ../app/Elementor/Addons/Projects.php:949, ../app/Elementor/Addons/Team.php:382
+#: ../app/Traits/PostTraits.php:1787, ../app/Elementor/Addons/NewsTicker.php:850, ../app/Elementor/Addons/Projects.php:949, ../app/Elementor/Addons/Team.php:382
 msgid "Background Color:hover"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:1813, ../app/Elementor/Addons/Projects.php:975
 msgid "Post Card Style"
-msgstr ""
-
-#: ../app/Traits/PostTraits.php:1878, ../app/Elementor/Addons/AjaxSearch.php:354, ../app/Elementor/Addons/AjaxSearch.php:406, ../app/Elementor/Addons/Button.php:260, ../app/Elementor/Addons/Button.php:312, ../app/Elementor/Addons/InfoBox.php:1199, ../app/Elementor/Addons/MenuIcons.php:372, ../app/Elementor/Addons/MenuIcons.php:424, ../app/Elementor/Addons/PricingTab.php:1104, ../app/Elementor/Addons/PricingTab.php:1258, ../app/Elementor/Addons/PricingTable.php:1205, ../app/Elementor/Addons/PricingTable.php:1380, ../app/Elementor/Addons/ProjectIsotope.php:851, ../app/Elementor/Addons/Projects.php:1005
-msgid "Box Shadow"
 msgstr ""
 
 #: ../app/Traits/PostTraits.php:1914, ../app/Traits/PostTraits.php:1981, ../app/Elementor/Addons/NewsTicker.php:76, ../app/Elementor/Addons/PricingTable.php:82, ../app/Elementor/Addons/Testimonial.php:78
@@ -850,19 +994,19 @@ msgstr ""
 msgid "Layout 4"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1931, ../app/Traits/PostTraits.php:1999
+#: ../app/Traits/PostTraits.php:1931, ../app/Traits/PostTraits.php:1999, ../app/Elementor/Addons/NewsTicker.php:95
 msgid "Layout 5"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1936, ../app/Traits/PostTraits.php:2004
+#: ../app/Traits/PostTraits.php:1936, ../app/Traits/PostTraits.php:2004, ../app/Elementor/Addons/NewsTicker.php:100
 msgid "Layout 6"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1941
+#: ../app/Traits/PostTraits.php:1941, ../app/Elementor/Addons/NewsTicker.php:105
 msgid "Layout 7"
 msgstr ""
 
-#: ../app/Traits/PostTraits.php:1946
+#: ../app/Traits/PostTraits.php:1946, ../app/Elementor/Addons/NewsTicker.php:110
 msgid "Layout 8"
 msgstr ""
 
@@ -958,7 +1102,7 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: ../app/Traits/QueryTraits.php:123, ../app/Elementor/Addons/ContactInfo.php:71, ../app/Elementor/Addons/ContactInfo.php:104, ../app/Elementor/Addons/Counter.php:87, ../app/Elementor/Addons/Download.php:58, ../app/Elementor/Addons/InfoBox.php:163, ../app/Elementor/Addons/Marquee.php:57, ../app/Elementor/Addons/PricingTab.php:51, ../app/Elementor/Addons/PricingTable.php:136, ../app/Elementor/Addons/Projects.php:296, ../app/Elementor/Addons/Rating.php:80, ../app/Elementor/Addons/Team.php:178
+#: ../app/Traits/QueryTraits.php:123, ../app/Elementor/Addons/ContactInfo.php:71, ../app/Elementor/Addons/ContactInfo.php:104, ../app/Elementor/Addons/Counter.php:87, ../app/Elementor/Addons/Download.php:58, ../app/Elementor/Addons/InfoBox.php:165, ../app/Elementor/Addons/Marquee.php:57, ../app/Elementor/Addons/PricingTab.php:51, ../app/Elementor/Addons/PricingTable.php:136, ../app/Elementor/Addons/Projects.php:296, ../app/Elementor/Addons/Rating.php:80, ../app/Elementor/Addons/Team.php:178
 msgid "Title"
 msgstr ""
 
@@ -1014,15 +1158,51 @@ msgstr ""
 msgid "Arrow Style"
 msgstr ""
 
+#: ../app/Traits/SliderTraits.php:154
+msgid "Arrow Position"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:157
+msgid "Center Inside"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:158
+msgid "Center Outside"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:159, ../app/Elementor/Addons/Team.php:603
+msgid "Top Left"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:160, ../app/Elementor/Addons/PricingTable.php:165
+msgid "Top Center"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:161, ../app/Elementor/Addons/Team.php:602
+msgid "Top Right"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:175
+msgid "Arrow Show On"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:178, ../app/Elementor/Addons/InfoBox.php:221
+msgid "Show on Hover"
+msgstr ""
+
+#: ../app/Traits/SliderTraits.php:179, ../app/Elementor/Addons/InfoBox.php:220
+msgid "Always Show"
+msgstr ""
+
 #: ../app/Traits/SliderTraits.php:194, ../app/Elementor/Addons/SiteMenu.php:309
 msgid "Arrow Size"
 msgstr ""
 
-#: ../app/Traits/SliderTraits.php:277, ../app/Elementor/Addons/InfoBox.php:701, ../app/Elementor/Addons/PricingTable.php:1002, ../app/Elementor/Addons/Testimonial.php:341
+#: ../app/Traits/SliderTraits.php:277, ../app/Elementor/Addons/InfoBox.php:703, ../app/Elementor/Addons/PricingTable.php:1002, ../app/Elementor/Addons/Testimonial.php:341
 msgid "Icon Border"
 msgstr ""
 
-#: ../app/Traits/SliderTraits.php:325, ../app/Elementor/Addons/InfoBox.php:742, ../app/Elementor/Addons/PricingTable.php:1070
+#: ../app/Traits/SliderTraits.php:325, ../app/Elementor/Addons/InfoBox.php:744, ../app/Elementor/Addons/PricingTable.php:1070
 msgid "Icon Border:hover"
 msgstr ""
 
@@ -1038,7 +1218,7 @@ msgstr ""
 msgid "Ajax Search"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:62, ../app/Elementor/Addons/Button.php:48, ../app/Elementor/Addons/Counter.php:64, ../app/Elementor/Addons/Download.php:48, ../app/Elementor/Addons/Marquee.php:47, ../app/Elementor/Addons/MenuIcons.php:48, ../app/Elementor/Addons/NewsTicker.php:63, ../app/Elementor/Addons/ProjectIsotope.php:57, ../app/Elementor/Addons/Rating.php:47, ../app/Elementor/Addons/Shape.php:50, ../app/Elementor/Addons/SiteLogo.php:47, ../app/Elementor/Addons/SiteMenu.php:47, ../app/Elementor/Addons/Testimonial.php:65, ../app/Elementor/Addons/VideoIcon.php:66
+#: ../app/Elementor/Addons/AjaxSearch.php:62, ../app/Elementor/Addons/Button.php:56, ../app/Elementor/Addons/Counter.php:64, ../app/Elementor/Addons/Download.php:48, ../app/Elementor/Addons/Marquee.php:47, ../app/Elementor/Addons/MenuIcons.php:48, ../app/Elementor/Addons/NewsTicker.php:63, ../app/Elementor/Addons/ProjectIsotope.php:57, ../app/Elementor/Addons/Rating.php:47, ../app/Elementor/Addons/Shape.php:50, ../app/Elementor/Addons/SiteLogo.php:47, ../app/Elementor/Addons/SiteMenu.php:47, ../app/Elementor/Addons/Testimonial.php:65, ../app/Elementor/Addons/VideoIcon.php:66
 msgid "General"
 msgstr ""
 
@@ -1054,11 +1234,11 @@ msgstr ""
 msgid "Category Display"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:81, ../app/Elementor/Addons/AjaxSearch.php:92, ../app/Elementor/Addons/MenuIcons.php:58, ../app/Elementor/Addons/MenuIcons.php:68, ../app/Elementor/Addons/MenuIcons.php:78, ../app/Elementor/Addons/MenuIcons.php:88, ../app/Elementor/Addons/MenuIcons.php:110, ../app/Elementor/Addons/NewsTicker.php:263, ../app/Elementor/Addons/NewsTicker.php:274, ../app/Elementor/Addons/PricingTab.php:213, ../app/Elementor/Addons/ProjectIsotope.php:231, ../app/Elementor/Addons/ProjectIsotope.php:243, ../app/Elementor/Addons/ProjectIsotope.php:285, ../app/Elementor/Addons/ProjectIsotope.php:328, ../app/Elementor/Addons/ProjectIsotope.php:558, ../app/Elementor/Core/ElementorCore.php:47
+#: ../app/Elementor/Addons/AjaxSearch.php:81, ../app/Elementor/Addons/AjaxSearch.php:92, ../app/Elementor/Addons/MenuIcons.php:58, ../app/Elementor/Addons/MenuIcons.php:68, ../app/Elementor/Addons/MenuIcons.php:78, ../app/Elementor/Addons/MenuIcons.php:88, ../app/Elementor/Addons/MenuIcons.php:110, ../app/Elementor/Addons/NewsTicker.php:283, ../app/Elementor/Addons/NewsTicker.php:294, ../app/Elementor/Addons/PricingTab.php:213, ../app/Elementor/Addons/ProjectIsotope.php:231, ../app/Elementor/Addons/ProjectIsotope.php:243, ../app/Elementor/Addons/ProjectIsotope.php:285, ../app/Elementor/Addons/ProjectIsotope.php:328, ../app/Elementor/Addons/ProjectIsotope.php:558, ../app/Elementor/Addons/SectionTitle.php:631, ../app/Elementor/Addons/Slider.php:1103, ../app/Elementor/Core/ElementorCore.php:60
 msgid "On"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:82, ../app/Elementor/Addons/AjaxSearch.php:93, ../app/Elementor/Addons/MenuIcons.php:59, ../app/Elementor/Addons/MenuIcons.php:69, ../app/Elementor/Addons/MenuIcons.php:79, ../app/Elementor/Addons/MenuIcons.php:89, ../app/Elementor/Addons/MenuIcons.php:111, ../app/Elementor/Addons/NewsTicker.php:264, ../app/Elementor/Addons/NewsTicker.php:275, ../app/Elementor/Addons/PricingTab.php:214, ../app/Elementor/Addons/ProjectIsotope.php:232, ../app/Elementor/Addons/ProjectIsotope.php:244, ../app/Elementor/Addons/ProjectIsotope.php:286, ../app/Elementor/Addons/ProjectIsotope.php:329, ../app/Elementor/Addons/ProjectIsotope.php:559, ../app/Elementor/Core/ElementorCore.php:46
+#: ../app/Elementor/Addons/AjaxSearch.php:82, ../app/Elementor/Addons/AjaxSearch.php:93, ../app/Elementor/Addons/MenuIcons.php:59, ../app/Elementor/Addons/MenuIcons.php:69, ../app/Elementor/Addons/MenuIcons.php:79, ../app/Elementor/Addons/MenuIcons.php:89, ../app/Elementor/Addons/MenuIcons.php:111, ../app/Elementor/Addons/NewsTicker.php:284, ../app/Elementor/Addons/NewsTicker.php:295, ../app/Elementor/Addons/PricingTab.php:214, ../app/Elementor/Addons/ProjectIsotope.php:232, ../app/Elementor/Addons/ProjectIsotope.php:244, ../app/Elementor/Addons/ProjectIsotope.php:286, ../app/Elementor/Addons/ProjectIsotope.php:329, ../app/Elementor/Addons/ProjectIsotope.php:559, ../app/Elementor/Addons/SectionTitle.php:632, ../app/Elementor/Addons/Slider.php:1104, ../app/Elementor/Core/ElementorCore.php:59
 msgid "Off"
 msgstr ""
 
@@ -1086,19 +1266,15 @@ msgstr ""
 msgid "Input Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:173, ../app/Elementor/Addons/AjaxSearch.php:286, ../app/Elementor/Addons/Button.php:192, ../app/Elementor/Addons/NewsTicker.php:248, ../app/Elementor/Addons/PricingTab.php:1042
+#: ../app/Elementor/Addons/AjaxSearch.php:173, ../app/Elementor/Addons/AjaxSearch.php:286, ../app/Elementor/Addons/NewsTicker.php:268, ../app/Elementor/Addons/PricingTab.php:1042
 msgid "Height"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:231, ../app/Elementor/Addons/Button.php:126, ../app/Elementor/Addons/InfoBox.php:954, ../app/Elementor/Addons/PricingTab.php:952, ../app/Elementor/Addons/PricingTable.php:1111, ../app/Elementor/Addons/ProjectIsotope.php:742
+#: ../app/Elementor/Addons/AjaxSearch.php:231, ../app/Elementor/Addons/Button.php:69, ../app/Elementor/Addons/InfoBox.php:956, ../app/Elementor/Addons/PricingTab.php:952, ../app/Elementor/Addons/PricingTable.php:1111, ../app/Elementor/Addons/ProjectIsotope.php:742
 msgid "Button Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/AjaxSearch.php:240, ../app/Elementor/Addons/Button.php:135, ../app/Elementor/Addons/InfoBox.php:397, ../app/Elementor/Addons/InfoBox.php:460, ../app/Elementor/Addons/InfoBox.php:512, ../app/Elementor/Addons/InfoBox.php:980, ../app/Elementor/Addons/NewsTicker.php:298, ../app/Elementor/Addons/NewsTicker.php:462, ../app/Elementor/Addons/PricingTab.php:615, ../app/Elementor/Addons/PricingTab.php:681, ../app/Elementor/Addons/PricingTab.php:829, ../app/Elementor/Addons/PricingTable.php:383, ../app/Elementor/Addons/PricingTable.php:492, ../app/Elementor/Addons/PricingTable.php:641, ../app/Elementor/Addons/PricingTable.php:689, ../app/Elementor/Addons/ProjectIsotope.php:790
-msgid "Typography"
-msgstr ""
-
-#: ../app/Elementor/Addons/AjaxSearch.php:263, ../app/Elementor/Addons/Button.php:169, ../app/Elementor/Addons/PricingTab.php:1019
+#: ../app/Elementor/Addons/AjaxSearch.php:263, ../app/Elementor/Addons/PricingTab.php:1019
 msgid "Width"
 msgstr ""
 
@@ -1142,36 +1318,12 @@ msgstr ""
 msgid "Popular Search Item BG Color"
 msgstr ""
 
-#: ../app/Elementor/Addons/Button.php:33, ../app/Elementor/Addons/MenuIcons.php:86
+#: ../app/Elementor/Addons/Button.php:39, ../app/Elementor/Addons/MenuIcons.php:86
 msgid "Button"
 msgstr ""
 
-#: ../app/Elementor/Addons/Button.php:59
-msgid "Button 1"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:60
-msgid "Button 2"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:61
-msgid "Button 3"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:62
-msgid "Button 4"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:327, ../app/Elementor/Addons/Download.php:178, ../app/Elementor/Addons/InfoBox.php:564, ../app/Elementor/Addons/ListsItem.php:247, ../app/Elementor/Addons/NewsTicker.php:354, ../app/Elementor/Addons/NewsTicker.php:493, ../app/Elementor/Addons/PricingTable.php:851
+#: ../app/Elementor/Addons/Button.php:82, ../app/Elementor/Addons/Download.php:178, ../app/Elementor/Addons/InfoBox.php:566, ../app/Elementor/Addons/ListsItem.php:247, ../app/Elementor/Addons/NewsTicker.php:415, ../app/Elementor/Addons/NewsTicker.php:575, ../app/Elementor/Addons/PricingTable.php:851
 msgid "Icon Settings"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:335, ../app/Elementor/Addons/InfoBox.php:147, ../app/Elementor/Addons/Marquee.php:310, ../app/Elementor/Addons/PricingTab.php:960, ../app/Elementor/Addons/PricingTable.php:123, ../app/Elementor/Addons/PricingTable.php:250, ../app/Elementor/Addons/PricingTable.php:1152, ../app/Elementor/Addons/ProjectIsotope.php:753, ../app/Elementor/Addons/Projects.php:843, ../app/Elementor/Addons/VideoIcon.php:281
-msgid "Choose Icon"
-msgstr ""
-
-#: ../app/Elementor/Addons/Button.php:348, ../app/Elementor/Addons/InfoBox.php:1097, ../app/Elementor/Addons/NewsTicker.php:403, ../app/Elementor/Addons/NewsTicker.php:525, ../app/Elementor/Addons/PricingTable.php:698, ../app/Elementor/Addons/PricingTable.php:860, ../app/Elementor/Addons/Team.php:663
-msgid "Icon Size"
 msgstr ""
 
 #: ../app/Elementor/Addons/ContactInfo.php:34
@@ -1202,7 +1354,7 @@ msgstr ""
 msgid "2 list type available here. (default list is normal text list)"
 msgstr ""
 
-#: ../app/Elementor/Addons/ContactInfo.php:82, ../app/Elementor/Addons/Download.php:85, ../app/Elementor/Addons/InfoBox.php:96, ../app/Elementor/Addons/ListsItem.php:84, ../app/Elementor/Addons/Marquee.php:300, ../app/Elementor/Addons/SocialIcon.php:54, ../app/Elementor/Addons/Team.php:187
+#: ../app/Elementor/Addons/ContactInfo.php:82, ../app/Elementor/Addons/Download.php:85, ../app/Elementor/Addons/InfoBox.php:98, ../app/Elementor/Addons/ListsItem.php:84, ../app/Elementor/Addons/Marquee.php:300, ../app/Elementor/Addons/SocialIcon.php:54, ../app/Elementor/Addons/Team.php:187
 msgid "Icon"
 msgstr ""
 
@@ -1230,7 +1382,7 @@ msgstr ""
 msgid "info@example.com"
 msgstr ""
 
-#: ../app/Elementor/Addons/ContactInfo.php:175, ../app/Elementor/Addons/Download.php:117, ../app/Elementor/Addons/InfoBox.php:388, ../app/Elementor/Addons/ListsItem.php:180, ../app/Elementor/Addons/PricingTab.php:313, ../app/Elementor/Addons/PricingTable.php:374
+#: ../app/Elementor/Addons/ContactInfo.php:175, ../app/Elementor/Addons/Download.php:117, ../app/Elementor/Addons/InfoBox.php:390, ../app/Elementor/Addons/ListsItem.php:180, ../app/Elementor/Addons/PricingTab.php:313, ../app/Elementor/Addons/PricingTable.php:374
 msgid "Title Settings"
 msgstr ""
 
@@ -1358,7 +1510,7 @@ msgstr ""
 msgid "Counter steps eg. 10"
 msgstr ""
 
-#: ../app/Elementor/Addons/Counter.php:174, ../app/Elementor/Core/ElementorCore.php:184
+#: ../app/Elementor/Addons/Counter.php:174, ../app/Elementor/Core/ElementorCore.php:197
 msgid "Counter Style"
 msgstr ""
 
@@ -1366,7 +1518,7 @@ msgstr ""
 msgid "Stroke Color"
 msgstr ""
 
-#: ../app/Elementor/Addons/Counter.php:216, ../app/Elementor/Addons/InfoBox.php:346, ../app/Elementor/Addons/ListsItem.php:331, ../app/Elementor/Addons/SocialIcon.php:255
+#: ../app/Elementor/Addons/Counter.php:216, ../app/Elementor/Addons/InfoBox.php:348, ../app/Elementor/Addons/ListsItem.php:331, ../app/Elementor/Addons/SocialIcon.php:255
 msgid "Gap"
 msgstr ""
 
@@ -1378,7 +1530,7 @@ msgstr ""
 msgid "Counter Background"
 msgstr ""
 
-#: ../app/Elementor/Addons/Counter.php:306, ../app/Elementor/Addons/InfoBox.php:468, ../app/Elementor/Addons/PricingTab.php:434, ../app/Elementor/Addons/PricingTab.php:837, ../app/Elementor/Addons/PricingTable.php:500, ../app/Elementor/Addons/PricingTable.php:727
+#: ../app/Elementor/Addons/Counter.php:306, ../app/Elementor/Addons/InfoBox.php:470, ../app/Elementor/Addons/PricingTab.php:434, ../app/Elementor/Addons/PricingTab.php:837, ../app/Elementor/Addons/PricingTable.php:500, ../app/Elementor/Addons/PricingTable.php:727, ../app/Elementor/Addons/Slider.php:684, ../app/Elementor/Addons/Slider.php:735
 msgid "Spacing"
 msgstr ""
 
@@ -1394,11 +1546,11 @@ msgstr ""
 msgid "Add as many items as you want"
 msgstr ""
 
-#: ../app/Elementor/Addons/Download.php:146, ../app/Elementor/Addons/Download.php:207, ../app/Elementor/Addons/InfoBox.php:431, ../app/Elementor/Addons/ListsItem.php:229, ../app/Elementor/Addons/ListsItem.php:308, ../app/Elementor/Addons/PricingTab.php:399, ../app/Elementor/Addons/PricingTable.php:459, ../app/Elementor/Addons/ProjectIsotope.php:678
+#: ../app/Elementor/Addons/Download.php:146, ../app/Elementor/Addons/Download.php:207, ../app/Elementor/Addons/InfoBox.php:433, ../app/Elementor/Addons/ListsItem.php:229, ../app/Elementor/Addons/ListsItem.php:308, ../app/Elementor/Addons/PricingTab.php:399, ../app/Elementor/Addons/PricingTable.php:459, ../app/Elementor/Addons/ProjectIsotope.php:678
 msgid "Hover Color"
 msgstr ""
 
-#: ../app/Elementor/Addons/Download.php:220, ../app/Elementor/Addons/InfoBox.php:255, ../app/Elementor/Addons/ListsItem.php:321, ../app/Elementor/Addons/PricingTab.php:1183, ../app/Elementor/Addons/PricingTable.php:1290, ../app/Elementor/Addons/Team.php:767
+#: ../app/Elementor/Addons/Download.php:220, ../app/Elementor/Addons/InfoBox.php:257, ../app/Elementor/Addons/ListsItem.php:321, ../app/Elementor/Addons/PricingTab.php:1183, ../app/Elementor/Addons/PricingTable.php:1290, ../app/Elementor/Addons/Team.php:767
 msgid "Box Settings"
 msgstr ""
 
@@ -1410,183 +1562,167 @@ msgstr ""
 msgid "Item Spacing"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:38, ../app/Elementor/Addons/InfoBox.php:68
+#: ../app/Elementor/Addons/InfoBox.php:40, ../app/Elementor/Addons/InfoBox.php:70
 msgid "Info Box"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:76, ../app/Elementor/Addons/Projects.php:76, ../app/Elementor/Addons/Team.php:63, ../app/Elementor/Addons/VideoIcon.php:74
-msgid "Style"
-msgstr ""
-
-#: ../app/Elementor/Addons/InfoBox.php:80, ../app/Elementor/Addons/Team.php:67
+#: ../app/Elementor/Addons/InfoBox.php:82, ../app/Elementor/Addons/Team.php:67
 msgid "Style 1"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:81, ../app/Elementor/Addons/Team.php:68
+#: ../app/Elementor/Addons/InfoBox.php:83, ../app/Elementor/Addons/Team.php:68
 msgid "Style 2"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:82, ../app/Elementor/Addons/Team.php:69
+#: ../app/Elementor/Addons/InfoBox.php:84, ../app/Elementor/Addons/Team.php:69
 msgid "Style 3"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:83, ../app/Elementor/Addons/Team.php:70
+#: ../app/Elementor/Addons/InfoBox.php:85, ../app/Elementor/Addons/Team.php:70
 msgid "Style 4"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:92, ../app/Elementor/Addons/Marquee.php:296
+#: ../app/Elementor/Addons/InfoBox.php:94, ../app/Elementor/Addons/Marquee.php:296
 msgid "Icon Type"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:97, ../app/Elementor/Addons/Marquee.php:301
+#: ../app/Elementor/Addons/InfoBox.php:99, ../app/Elementor/Addons/Marquee.php:301
 msgid "Image"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:105
+#: ../app/Elementor/Addons/InfoBox.php:107
 msgid "Icon Shape"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:109, ../app/Elementor/Addons/ProjectIsotope.php:342, ../app/Elementor/Addons/SiteLogo.php:58, ../app/Elementor/Addons/SiteMenu.php:70, ../app/Elementor/Addons/Team.php:585, ../app/Elementor/Addons/Team.php:601, ../app/Elementor/Core/ElementorCore.php:188
-msgid "Default"
-msgstr ""
-
-#: ../app/Elementor/Addons/InfoBox.php:110, ../app/Elementor/Addons/Team.php:586
+#: ../app/Elementor/Addons/InfoBox.php:112, ../app/Elementor/Addons/Team.php:586
 msgid "Circle"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:111, ../app/Elementor/Addons/Team.php:587
+#: ../app/Elementor/Addons/InfoBox.php:113, ../app/Elementor/Addons/Team.php:587
 msgid "Square"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:120, ../app/Elementor/Addons/Marquee.php:326, ../app/Elementor/Addons/Testimonial.php:132, ../app/Elementor/Addons/VideoIcon.php:154
+#: ../app/Elementor/Addons/InfoBox.php:122, ../app/Elementor/Addons/Marquee.php:326, ../app/Elementor/Addons/Testimonial.php:132, ../app/Elementor/Addons/VideoIcon.php:154
 msgid "Choose Image"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:173, ../app/Elementor/Addons/PricingTab.php:70, ../app/Elementor/Addons/PricingTable.php:189
+#: ../app/Elementor/Addons/InfoBox.php:149, ../app/Elementor/Addons/Marquee.php:310, ../app/Elementor/Addons/PricingTab.php:960, ../app/Elementor/Addons/PricingTable.php:123, ../app/Elementor/Addons/PricingTable.php:250, ../app/Elementor/Addons/PricingTable.php:1152, ../app/Elementor/Addons/ProjectIsotope.php:753, ../app/Elementor/Addons/Projects.php:843, ../app/Elementor/Addons/VideoIcon.php:281
+msgid "Choose Icon"
+msgstr ""
+
+#: ../app/Elementor/Addons/InfoBox.php:175, ../app/Elementor/Addons/PricingTab.php:70, ../app/Elementor/Addons/PricingTable.php:189
 msgid "Subtitle"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:184, ../app/Elementor/Addons/PricingTab.php:154, ../app/Elementor/Addons/Testimonial.php:163
+#: ../app/Elementor/Addons/InfoBox.php:186, ../app/Elementor/Addons/PricingTab.php:154, ../app/Elementor/Addons/Testimonial.php:163
 msgid "Content"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:212
+#: ../app/Elementor/Addons/InfoBox.php:214
 msgid "Button Visibility"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:218
-msgid "Always Show"
-msgstr ""
-
-#: ../app/Elementor/Addons/InfoBox.php:219
-msgid "Show on Hover"
-msgstr ""
-
-#: ../app/Elementor/Addons/InfoBox.php:263, ../app/Elementor/Addons/NewsTicker.php:372
-msgid "Icon Position"
-msgstr ""
-
-#: ../app/Elementor/Addons/InfoBox.php:272, ../app/Elementor/Addons/NewsTicker.php:191
+#: ../app/Elementor/Addons/InfoBox.php:274, ../app/Elementor/Addons/NewsTicker.php:211
 msgid "Top"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:280, ../app/Elementor/Addons/NewsTicker.php:226
+#: ../app/Elementor/Addons/InfoBox.php:282, ../app/Elementor/Addons/NewsTicker.php:246
 msgid "Bottom"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:292
+#: ../app/Elementor/Addons/InfoBox.php:294, ../app/Elementor/Addons/Slider.php:261
 msgid "Horizontal Align"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:366
+#: ../app/Elementor/Addons/InfoBox.php:368
 msgid "Middle Border Color"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:451, ../app/Elementor/Addons/PricingTab.php:417, ../app/Elementor/Addons/PricingTable.php:483
+#: ../app/Elementor/Addons/InfoBox.php:453, ../app/Elementor/Addons/PricingTab.php:417, ../app/Elementor/Addons/PricingTable.php:483
 msgid "Sub Title Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:503
+#: ../app/Elementor/Addons/InfoBox.php:505
 msgid "Text Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:520
+#: ../app/Elementor/Addons/InfoBox.php:522
 msgid "Text Spacing"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:545
+#: ../app/Elementor/Addons/InfoBox.php:547
 msgid "Text Background"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:576
+#: ../app/Elementor/Addons/InfoBox.php:578
 msgid "Icon font size"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:596
+#: ../app/Elementor/Addons/InfoBox.php:598
 msgid "Icon holder width"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:617, ../app/Elementor/Addons/PricingTable.php:879
+#: ../app/Elementor/Addons/InfoBox.php:619, ../app/Elementor/Addons/PricingTable.php:879
 msgid "Icon Padding"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:630
+#: ../app/Elementor/Addons/InfoBox.php:632
 msgid "Border Radius (If needed)"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:648
+#: ../app/Elementor/Addons/InfoBox.php:650
 msgid "Icon Spacing"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:721, ../app/Elementor/Addons/NewsTicker.php:482, ../app/Elementor/Addons/NewsTicker.php:733
+#: ../app/Elementor/Addons/InfoBox.php:723, ../app/Elementor/Addons/NewsTicker.php:547, ../app/Elementor/Addons/NewsTicker.php:839
 msgid "Color:hover"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:732, ../app/Elementor/Addons/InfoBox.php:1255, ../app/Elementor/Addons/PricingTable.php:1058
+#: ../app/Elementor/Addons/InfoBox.php:734, ../app/Elementor/Addons/InfoBox.php:1257, ../app/Elementor/Addons/PricingTable.php:1058
 msgid "Background:hover"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:769, ../app/Elementor/Addons/Team.php:249
+#: ../app/Elementor/Addons/InfoBox.php:771, ../app/Elementor/Addons/Team.php:249
 msgid "Image Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:970
+#: ../app/Elementor/Addons/InfoBox.php:972
 msgid "Link Style"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:988, ../app/Elementor/Addons/InfoBox.php:1003
+#: ../app/Elementor/Addons/InfoBox.php:990, ../app/Elementor/Addons/InfoBox.php:1005
 msgid "Read More Padding"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1019
+#: ../app/Elementor/Addons/InfoBox.php:1021
 msgid "Button Icon Settings"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1056
+#: ../app/Elementor/Addons/InfoBox.php:1058
 msgid "Icon Positioin"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1075, ../app/Elementor/Addons/ListsItem.php:276
+#: ../app/Elementor/Addons/InfoBox.php:1077, ../app/Elementor/Addons/ListsItem.php:276
 msgid "Icon Gap"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1123
+#: ../app/Elementor/Addons/InfoBox.php:1125
 msgid "Icon Y Position"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1233, ../app/Elementor/Addons/PricingTab.php:568, ../app/Elementor/Addons/PricingTab.php:911, ../app/Elementor/Addons/PricingTab.php:1132, ../app/Elementor/Addons/PricingTable.php:815, ../app/Elementor/Addons/PricingTable.php:1040, ../app/Elementor/Addons/PricingTable.php:1233, ../app/Elementor/Addons/ProjectIsotope.php:879
+#: ../app/Elementor/Addons/InfoBox.php:1235, ../app/Elementor/Addons/PricingTab.php:568, ../app/Elementor/Addons/PricingTab.php:911, ../app/Elementor/Addons/PricingTab.php:1132, ../app/Elementor/Addons/PricingTable.php:815, ../app/Elementor/Addons/PricingTable.php:1040, ../app/Elementor/Addons/PricingTable.php:1233, ../app/Elementor/Addons/ProjectIsotope.php:879
 msgid "Color Hover"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1244
+#: ../app/Elementor/Addons/InfoBox.php:1246
 msgid "Icon Color Hover"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1269
+#: ../app/Elementor/Addons/InfoBox.php:1271
 msgid "Box Shadow:hover"
 msgstr ""
 
-#: ../app/Elementor/Addons/InfoBox.php:1281
+#: ../app/Elementor/Addons/InfoBox.php:1283
 msgid "Border:hover"
 msgstr ""
 
@@ -1670,7 +1806,7 @@ msgstr ""
 msgid "Gradient Display"
 msgstr ""
 
-#: ../app/Elementor/Addons/Marquee.php:288
+#: ../app/Elementor/Addons/Marquee.php:288, ../app/Elementor/Addons/Slider.php:781
 msgid "Icon Style"
 msgstr ""
 
@@ -1738,55 +1874,103 @@ msgstr ""
 msgid "News Ticker"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:262
-msgid "Controls Button Visibility"
-msgstr ""
-
-#: ../app/Elementor/Addons/NewsTicker.php:273
-msgid "Pause Button Visibility"
-msgstr ""
-
-#: ../app/Elementor/Addons/NewsTicker.php:289
+#: ../app/Elementor/Addons/NewsTicker.php:125, ../app/Elementor/Addons/NewsTicker.php:332
 msgid "Breaking Title"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:317
+#: ../app/Elementor/Addons/NewsTicker.php:127
+msgid "Breaking News"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:134
+msgid "Ticker Settings"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:142
+msgid "Effect"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:145
+msgid "Slide Left"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:146
+msgid "Slide Down"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:147
+msgid "Slide Up"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:148
+msgid "Slide Right"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:150
+msgid "Scroll"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:151
+msgid "Fade"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:160, ../app/Elementor/Addons/Shape.php:73
+msgid "Position"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:164
+msgid "Fixed Top"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:165
+msgid "Fixed Bottom"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:282
+msgid "Controls Button Visibility"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:293
+msgid "Pause Button Visibility"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:360
 msgid "padding"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:361
+#: ../app/Elementor/Addons/NewsTicker.php:395, ../app/Elementor/Addons/NewsTicker.php:556
+msgid "Title Offset Y"
+msgstr ""
+
+#: ../app/Elementor/Addons/NewsTicker.php:422
 msgid "Breaking Icon"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:378
-msgid "Both"
-msgstr ""
-
-#: ../app/Elementor/Addons/NewsTicker.php:425, ../app/Elementor/Addons/NewsTicker.php:547
+#: ../app/Elementor/Addons/NewsTicker.php:490, ../app/Elementor/Addons/NewsTicker.php:633
 msgid "Icon Offset Y"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:452
+#: ../app/Elementor/Addons/NewsTicker.php:517
 msgid "Post Title"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:500
+#: ../app/Elementor/Addons/NewsTicker.php:582
 msgid "Post Title Icon"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:599
+#: ../app/Elementor/Addons/NewsTicker.php:685
 msgid "Controls"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:608
+#: ../app/Elementor/Addons/NewsTicker.php:694
 msgid "Controls Wrapper Radius"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:620
+#: ../app/Elementor/Addons/NewsTicker.php:706
 msgid "Controls Button Radius"
 msgstr ""
 
-#: ../app/Elementor/Addons/NewsTicker.php:762
+#: ../app/Elementor/Addons/NewsTicker.php:868
 msgid "Wrapper"
 msgstr ""
 
@@ -1810,11 +1994,11 @@ msgstr ""
 msgid "Is Subtitle ?"
 msgstr ""
 
-#: ../app/Elementor/Addons/PricingTab.php:61, ../app/Elementor/Addons/PricingTab.php:84, ../app/Elementor/Addons/PricingTable.php:147
+#: ../app/Elementor/Addons/PricingTab.php:61, ../app/Elementor/Addons/PricingTab.php:84, ../app/Elementor/Addons/PricingTable.php:147, ../app/Elementor/Addons/SectionTitle.php:618
 msgid "Yes"
 msgstr ""
 
-#: ../app/Elementor/Addons/PricingTab.php:62, ../app/Elementor/Addons/PricingTab.php:85, ../app/Elementor/Addons/PricingTable.php:148
+#: ../app/Elementor/Addons/PricingTab.php:62, ../app/Elementor/Addons/PricingTab.php:85, ../app/Elementor/Addons/PricingTable.php:148, ../app/Elementor/Addons/SectionTitle.php:619
 msgid "No"
 msgstr ""
 
@@ -2100,10 +2284,6 @@ msgstr ""
 
 #: ../app/Elementor/Addons/PricingTable.php:164
 msgid "45deg right top"
-msgstr ""
-
-#: ../app/Elementor/Addons/PricingTable.php:165
-msgid "Top Center"
 msgstr ""
 
 #: ../app/Elementor/Addons/PricingTable.php:199
@@ -2638,16 +2818,76 @@ msgstr ""
 msgid "Label Space"
 msgstr ""
 
-#: ../app/Elementor/Addons/SectionTitle.php:325
+#: ../app/Elementor/Addons/SectionTitle.php:328
 msgid "Icon Setting"
 msgstr ""
 
-#: ../app/Elementor/Addons/SectionTitle.php:377
+#: ../app/Elementor/Addons/SectionTitle.php:380
 msgid "Icon Size (px)"
 msgstr ""
 
-#: ../app/Elementor/Addons/SectionTitle.php:396
+#: ../app/Elementor/Addons/SectionTitle.php:399
 msgid "Icon Gap (px)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:607
+msgid "Animation Settings"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:616
+msgid "Enable Animation"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:629, ../app/Elementor/Addons/Slider.php:1101
+msgid "Split words"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:638
+msgid "Animation apply for each character. Any HTML markup wont work if you enable this feature."
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:646, ../app/Elementor/Addons/Slider.php:1114
+msgid "Animation"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:661, ../app/Elementor/Addons/Slider.php:1126
+msgid "Speed"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:664, ../app/Elementor/Addons/Slider.php:1129
+msgid "Default (1250ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:665, ../app/Elementor/Addons/Slider.php:1130
+msgid "Faster (500ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:666, ../app/Elementor/Addons/Slider.php:1131
+msgid "Fast (750ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:667, ../app/Elementor/Addons/Slider.php:1132
+msgid "Slow (1500ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:668, ../app/Elementor/Addons/Slider.php:1133
+msgid "Slower (2000ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:669, ../app/Elementor/Addons/Slider.php:1134
+msgid "Very Slow (3000ms)"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:670, ../app/Elementor/Addons/Slider.php:1135
+msgid "3000ms"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:671, ../app/Elementor/Addons/Slider.php:1136
+msgid "5000ms"
+msgstr ""
+
+#: ../app/Elementor/Addons/SectionTitle.php:687, ../app/Elementor/Addons/Slider.php:1149
+msgid "Delay"
 msgstr ""
 
 #: ../app/Elementor/Addons/Shape.php:32
@@ -2656,10 +2896,6 @@ msgstr ""
 
 #: ../app/Elementor/Addons/Shape.php:58
 msgid "Shape Layout"
-msgstr ""
-
-#: ../app/Elementor/Addons/Shape.php:73
-msgid "Position"
 msgstr ""
 
 #: ../app/Elementor/Addons/Shape.php:75
@@ -2790,10 +3026,6 @@ msgstr ""
 msgid "Flex Inline"
 msgstr ""
 
-#: ../app/Elementor/Addons/SiteMenu.php:84, ../app/Elementor/Addons/SocialIcon.php:180
-msgid "Direction"
-msgstr ""
-
 #: ../app/Elementor/Addons/SiteMenu.php:88, ../app/Elementor/Addons/SocialIcon.php:184
 msgid "Column"
 msgstr ""
@@ -2860,6 +3092,22 @@ msgstr ""
 
 #: ../app/Elementor/Addons/SiteMenu.php:290
 msgid "Dropdown Width"
+msgstr ""
+
+#: ../app/Elementor/Addons/Slider.php:39, ../app/Elementor/Addons/Slider_BackUp.php:32
+msgid "Slider"
+msgstr ""
+
+#: ../app/Elementor/Addons/Slider.php:150
+msgid "Container Max Width"
+msgstr ""
+
+#: ../app/Elementor/Addons/Slider.php:172
+msgid "Content Max Width"
+msgstr ""
+
+#: ../app/Elementor/Addons/Slider.php:1091
+msgid "%s Animation"
 msgstr ""
 
 #: ../app/Elementor/Addons/SocialIcon.php:30, ../app/Elementor/Addons/SocialIcon.php:129
@@ -3038,14 +3286,6 @@ msgstr ""
 msgid "Social Icon Position"
 msgstr ""
 
-#: ../app/Elementor/Addons/Team.php:602
-msgid "Top Right"
-msgstr ""
-
-#: ../app/Elementor/Addons/Team.php:603
-msgid "Top Left"
-msgstr ""
-
 #: ../app/Elementor/Addons/Team.php:613
 msgid "Horizontal Offset"
 msgstr ""
@@ -3072,6 +3312,10 @@ msgstr ""
 
 #: ../app/Elementor/Addons/Team.php:825
 msgid "Card Border"
+msgstr ""
+
+#: ../app/Elementor/Addons/Test.php:39, ../app/Elementor/Addons/Test.php:49
+msgid "Test Box"
 msgstr ""
 
 #: ../app/Elementor/Addons/Testimonial.php:38
@@ -3306,43 +3550,43 @@ msgstr ""
 msgid "Please Select"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:44
+#: ../app/Elementor/Core/ElementorCore.php:57
 msgid "Parallax"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:57
+#: ../app/Elementor/Core/ElementorCore.php:70
 msgid "Parallax Type"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:62
+#: ../app/Elementor/Core/ElementorCore.php:75
 msgid "Foreground"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:89
+#: ../app/Elementor/Core/ElementorCore.php:102
 msgid "Parallax Direction"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:153
+#: ../app/Elementor/Core/ElementorCore.php:166
 msgid "Animation Button"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:157
+#: ../app/Elementor/Core/ElementorCore.php:170
 msgid "Enable"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:158
+#: ../app/Elementor/Core/ElementorCore.php:171
 msgid "Disable"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:167
+#: ../app/Elementor/Core/ElementorCore.php:180
 msgid "Hover Animation Color"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:189
+#: ../app/Elementor/Core/ElementorCore.php:202
 msgid "Circle BG"
 msgstr ""
 
-#: ../app/Elementor/Core/ElementorCore.php:198
+#: ../app/Elementor/Core/ElementorCore.php:211
 msgid "BG Width"
 msgstr ""
 
