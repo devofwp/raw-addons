@@ -9,15 +9,15 @@
  * @var $thumbnail_visibility
  * @var $thumbnail_size
  * @var $content_limit
- * @var $separate_cat_visibility
+ * @var $separate_meta_visibility
  * @var $meta_visibility
  * @var $meta_author
  * @var $excerpt_visibility
  * @var $readmore_visibility
  * @var $readmore_text
  * @var $show_btn_icon
- * @var $separate_cat
- * @var $thumbnail_cat
+ * @var $separate_meta
+ * @var $thumbnail_meta
  * @var $separate_meta_position
  */
 
@@ -33,15 +33,15 @@ use Elementor\Icons_Manager;
 
 	<?php
 	if ( $thumbnail_visibility ) {
-		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_cat );
+		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_meta );
 	}
 	?>
 
     <div class="entry-wrapper">
         <header class="entry-header">
 			<?php
-			if ( $separate_cat_visibility && 'above-title' === $separate_meta_position ) {
-				Fns::separate_meta( 'post', $separate_cat );
+			if ( $separate_meta_visibility && 'above-title' === $separate_meta_position ) {
+				Fns::separate_meta( 'post', $separate_meta );
 			}
 			?>
 

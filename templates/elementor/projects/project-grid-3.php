@@ -8,7 +8,7 @@
  * @var $thumbnail_visibility
  * @var $thumbnail_size
  * @var $content_limit
- * @var $separate_cat_visibility
+ * @var $separate_meta_visibility
  * @var $meta_visibility
  * @var $meta_author
  * @var $excerpt_visibility
@@ -35,7 +35,7 @@ use Elementor\Icons_Manager;
 	<div class="entry-wrapper">
 		<header class="entry-header">
 			<?php
-			if ( $separate_cat_visibility ) {
+			if ( $separate_meta_visibility ) {
 				Fns::separate_meta();
 				$force_exclude = true;
 			}

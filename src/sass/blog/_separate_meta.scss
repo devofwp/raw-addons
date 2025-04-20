@@ -1,12 +1,12 @@
 @use '../abstract' as *;
 //Meta Above Title
 .separate-meta {
-	margin-bottom: 10px;
+	margin-bottom: .7em;
 	margin-left: -2px;
 	margin-right: -2px;
 	display: inline-block;
 
-	.post-thumbnail & {
+	.post-thumbnail-wrap & {
 		position: absolute;
 		z-index: 10;
 	}
@@ -17,8 +17,13 @@
 		margin-left: 3px;
 	}
 
-	.category-links a,
-	.meta-inner:not(.category) {
+	.meta-inner a {
+		margin: 0;
+	}
+
+
+	.meta-inner:not(.category),
+	.meta-inner.category a {
 		color: $title_color;
 		border: 1px solid $border_color;
 		background: $white_color;
@@ -30,7 +35,6 @@
 		align-items: center;
 		position: relative;
 		margin: 2px 2px 2px 2px;
-
 
 		.prefix {
 			margin-right: 8px;
@@ -74,12 +78,12 @@
 
 	.cat-different-color & .category-links {
 		a.has-bg {
-			background: var(--rawadd-cat-color) !important;
-			border-color: var(--rawadd-cat-color) !important;
-			color: $white_color !important;
+			background: var(--rawadd-cat-color);
+			border-color: var(--rawadd-cat-color);
+			color: $white_color;
 
 			&.bright-bg {
-				color: $black_color !important;
+				color: $black_color;
 			}
 		}
 	}
@@ -103,20 +107,20 @@
 }
 
 $separate_meta_offset: 12px;
-
-.thumb-meta-top .post-thumbnail .separate-meta {
+//Thumb Position Left
+.thumb-meta-top .post-thumbnail-wrap .separate-meta {
 	left: $separate_meta_offset;
 	top: $separate_meta_offset;
 	width: calc(100% - ($separate_meta_offset * 2))
 }
 
-.thumb-meta-bottom .post-thumbnail .separate-meta {
+.thumb-meta-bottom .post-thumbnail-wrap .separate-meta {
 	left: $separate_meta_offset;
 	bottom: $separate_meta_offset;
 	width: calc(100% - ($separate_meta_offset * 2))
 }
 
-.thumb-meta-center .post-thumbnail .separate-meta {
+.thumb-meta-center .post-thumbnail-wrap .separate-meta {
 	top: 50%;
 	left: $separate_meta_offset;
 	transform: translateY(-50%);

@@ -223,7 +223,7 @@ trait PostTraits {
 		);
 
 		$object->add_control(
-			'separate_cat_visibility',
+			'separate_meta_visibility',
 			[
 				'label'        => esc_html__( 'Separate Category Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
@@ -854,9 +854,6 @@ trait PostTraits {
 				'selectors'  => [
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
-				'condition'  => [
-					'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
-				]
 			]
 		);
 
@@ -1120,6 +1117,16 @@ trait PostTraits {
 				],
 			]
 		);
+		$object->add_control(
+			'title_bg_color',
+			[
+				'label'     => __( 'Title Background', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'background-color: {{VALUE}};padding-left: 8px;padding-right:8px;display:inline!important ;box-decoration-break: clone;',
+				],
+			]
+		);
 
 		$object->end_controls_tab();
 
@@ -1133,10 +1140,21 @@ trait PostTraits {
 		$object->add_control(
 			'title_hover_color',
 			[
-				'label'     => __( 'Title Hover Color', 'raw-addons' ),
+				'label'     => __( 'Title Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+				],
+			]
+		);
+
+		$object->add_control(
+			'title_bg_color_hover',
+			[
+				'label'     => __( 'Title Background:hover', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -1360,28 +1378,27 @@ trait PostTraits {
 
 
 	/**
-	 * Separate Category
+	 * Separate Meta
 	 *
 	 * @param $object
 	 *
 	 * @return void
 	 */
-	protected function separate_category( $object ) {
-
+	protected function separate_meta_settings( $object ) {
 
 		$object->start_controls_section(
-			'separate_cat_style',
+			'separate_meta_style',
 			[
-				'label'     => __( 'Separate Category', 'raw-addons' ),
+				'label'     => __( 'Separate Meta', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'separate_cat_visibility' => 'yes'
+					'separate_meta_visibility' => 'yes'
 				]
 			]
 		);
 
 		$object->add_control(
-			'separate_cat',
+			'separate_meta',
 			[
 				'label'       => __( 'Choose Meta', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
@@ -1415,48 +1432,54 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_control(
+		$object->add_responsive_control(
 			'thumb_meta_position',
 			[
-				'label'        => __( 'Thumb meta position', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT,
+				'label'        => __( 'Vertical Align', 'raw-addons' ),
+				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
-					'top'    => __( 'top', 'raw-addons' ),
-					'center' => __( 'Center', 'raw-addons' ),
-					'bottom' => __( 'bottom', 'raw-addons' ),
+					'top'    => [
+						'title' => __( 'Left', 'raw-addons' ),
+						'icon'  => 'eicon-justify-start-v',
+					],
+					'center' => [
+						'title' => __( 'Center', 'raw-addons' ),
+						'icon'  => 'eicon-justify-center-v',
+					],
+					'bottom' => [
+						'title' => __( 'Right', 'raw-addons' ),
+						'icon'  => 'eicon-justify-end-v',
+					],
 				],
-				'condition'    => [
-					'separate_meta_position' => 'in-thumb'
-				],
-				'prefix_class' => 'thumb-meta-',
 				'default'      => 'top',
+				'prefix_class' => 'thumb-meta-',
+				'render_type'  => 'template',
 			]
 		);
 
 		$object->add_responsive_control(
 			'separate_meta_alignment',
 			[
-				'label'     => __( 'Alignment', 'raw-addons' ),
+				'label'     => __( 'Horizontal Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
 						'title' => __( 'Left', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-left',
+						'icon'  => 'eicon-justify-start-h',
 					],
 					'center' => [
 						'title' => __( 'Center', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-center',
+						'icon'  => 'eicon-justify-center-h',
 					],
 					'right'  => [
 						'title' => __( 'Right', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-right',
+						'icon'  => 'eicon-justify-end-h',
 					],
 				],
 				'default'   => 'left',
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'text-align: {{VALUE}};',
 				],
-				'separator' => 'before',
 			]
 		);
 
@@ -1474,11 +1497,19 @@ trait PostTraits {
 				'label'      => __( 'Margin', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
+				'default'    => [
+					'top'      => '',
+					'right'    => '',
+					'bottom'   => '',
+					'left'     => '',
+					'isLinked' => false,
+				],
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
+
 
 		$object->add_control(
 			'above_cat_radius',
@@ -1509,7 +1540,7 @@ trait PostTraits {
 			[
 				'name'     => 'separate_meta_border',
 				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:not(.category), {{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner.category a',
 			]
 		);
 
@@ -1531,16 +1562,7 @@ trait PostTraits {
 				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'color: {{VALUE}}',
-				],
-			]
-		);
-		$object->add_control(
-			'separate_cat_link_color',
-			[
-				'label'     => __( 'Link Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner'   => 'color: {{VALUE}}',
 					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner a' => 'color: {{VALUE}}',
 				],
 			]
@@ -1551,7 +1573,7 @@ trait PostTraits {
 				'label'     => __( 'Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .separate-meta .category-links a, {{WRAPPER}} .separate-meta .meta-inner:not(.category)' => 'background-color: {{VALUE}};border-color:{{VALUE}}',
+					'{{WRAPPER}} .separate-meta .category-links a, {{WRAPPER}} .separate-meta .meta-inner:not(.category)' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1572,7 +1594,17 @@ trait PostTraits {
 				'label'     => __( 'Link Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:hover a' => 'color: {{VALUE}}',
+				],
+			]
+		);
+		$object->add_control(
+			'separate_cat_bg_h',
+			[
+				'label'     => __( 'Background:hover', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1965,6 +1997,11 @@ trait PostTraits {
 			'flex-12' => [
 				'title'  => esc_html__( 'Layout 12', 'raw-addons' ),
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-12.svg' ) ),
+				'is_pro' => ! rawAddons()->has_pro()
+			],
+			'flex-13' => [
+				'title'  => esc_html__( 'Layout 13', 'raw-addons' ),
+				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
 				'is_pro' => ! rawAddons()->has_pro()
 			],
 		];

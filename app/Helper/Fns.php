@@ -21,26 +21,27 @@ class Fns {
 	 *
 	 * @return mixed|void
 	 */
-	public static function locate_template( $template_name, $template_path = '', $default_path = '' ) {
+	public static function locate_template( $template_name, $template_path = '', $default_path = '', $pro_check = false ) {
 		$template_name = $template_name . ".php";
 
-        error_log(print_r($template_path, true)."\n\n", 3, __DIR__.'/log.txt');
 		if ( ! $template_path ) {
-			$template_path = 'raw-addons/';
+			$template_path = $pro_check ? 'raw-addons-pro' : 'raw-addons';
 		}
 
 		if ( ! $default_path ) {
-			$default_path = untrailingslashit( RAW_ADDONS_BASE_DIR ) . '/templates/';
+			$default_path = untrailingslashit( $pro_check ? RAW_ADDONS_PRO_BASE_DIR : RAW_ADDONS_BASE_DIR ) . '/templates/';
 		}
 
 		$template_files = trailingslashit( $template_path ) . $template_name;
 
+
 		$template = locate_template( apply_filters( 'rawadd_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
 
-		// Get default template/.
+
 		if ( ! $template ) {
 			$template = trailingslashit( $default_path ) . $template_name;
 		}
+
 
 		return apply_filters( 'rawadd_locate_template', $template, $template_name );
 	}
@@ -53,18 +54,18 @@ class Fns {
 	 * @param string $template_path Template path. (default: '').
 	 * @param string $default_path Default path. (default: '').
 	 */
-	public static function get_template( $template_name, $args = null, $template_path = '', $default_path = '' ) {
+	public static function get_template( $template_name, $args = null, $pro_check = false, $template_path = '', $default_path = '' ) {
 
 		if ( ! empty( $args ) && is_array( $args ) ) {
 			extract( $args ); // @codingStandardsIgnoreLine
 		}
 
-		$located = self::locate_template( $template_name, $template_path, $default_path );
+		$located = self::locate_template( $template_name, $template_path, $default_path, $pro_check );
 
 
 		if ( ! file_exists( $located ) ) {
 			// translators: %s template
-			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'classified-listing' ), '<code>' . $located . '</code>' ), '1.0' );
+			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'raw-addons' ), '<code>' . $located . '</code>' ), '1.0' );
 
 			return;
 		}
@@ -576,7 +577,7 @@ class Fns {
 		$args = [
 			'post_type'           => 'post',
 			'ignore_sticky_posts' => 1,
-			'post_status' => 'publish',
+			'post_status'         => 'publish',
 		];
 
 		if ( $data['post_limit'] ) {
@@ -734,6 +735,7 @@ class Fns {
 				$classes = $count === 1 ? 'has-big-image' : '';
 				$classes .= in_array( $count, [ 1, 2, 3, 4, 5 ] ) ? ' is-overlay-layout' : '';
 				break;
+
 			case 'flex-8':
 				$classes = $count === 1 ? 'has-big-image' : '';
 				$classes .= in_array( $count, [ 1, 2, 3 ] ) ? ' is-overlay-layout' : '';
@@ -746,6 +748,10 @@ class Fns {
 			case 'flex-11':
 				$classes = $count === 1 ? 'has-big-image' : '';
 				$classes .= ' flex-list-layout';
+				break;
+			case 'flex-13':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 1, 2, 3, 4, 5, 6, 7 ] ) ? ' is-overlay-layout' : '';
 				break;
 			default:
 				$classes = '';
@@ -1237,28 +1243,28 @@ class Fns {
 	 */
 	public static function post_layout_data( $data, $post_classes = '' ) {
 		return [
-			'template'                => 'post-grid',
-			'layout'                  => $data['layout'],
-			'title_tag'               => $data['title_tag'],
-			'filter_source'           => $data['filter_source'] ?? '',
-			'post_limit'              => $data['post_limit'],
-			'meta_list'               => $data['meta_list'],
-			'thumbnail_visibility'    => $data['thumbnail_visibility'],
-			'thumbnail_size'          => $data['thumbnail_size'],
-			'content_limit'           => $data['content_limit'],
-			'separate_cat_visibility' => $data['separate_cat_visibility'],
-			'meta_visibility'         => $data['meta_visibility'],
-			'meta_author'             => $data['meta_author'],
-			'excerpt_visibility'      => $data['excerpt_visibility'],
-			'readmore_visibility'     => $data['readmore_visibility'],
-			'readmore_text'           => $data['readmore_text'],
-			'show_btn_icon'           => $data['show_btn_icon'],
-			'btn_icon'                => $data['btn_icon'] ?? '',
-			'separate_cat'            => $data['separate_cat'],
-			'separate_meta_position'  => $data['separate_meta_position'],
-			'hide_images'             => $data['hide_images'] ?? '',
-			'post_class'              => $post_classes,
-			'thumbnail_cat'           => ( $data['separate_cat_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_cat'] : '',
+			'template'                 => 'post-grid',
+			'layout'                   => $data['layout'],
+			'title_tag'                => $data['title_tag'],
+			'filter_source'            => $data['filter_source'] ?? '',
+			'post_limit'               => $data['post_limit'],
+			'meta_list'                => $data['meta_list'],
+			'thumbnail_visibility'     => $data['thumbnail_visibility'],
+			'thumbnail_size'           => $data['thumbnail_size'],
+			'content_limit'            => $data['content_limit'],
+			'separate_meta_visibility' => $data['separate_meta_visibility'],
+			'meta_visibility'          => $data['meta_visibility'],
+			'meta_author'              => $data['meta_author'],
+			'excerpt_visibility'       => $data['excerpt_visibility'],
+			'readmore_visibility'      => $data['readmore_visibility'],
+			'readmore_text'            => $data['readmore_text'],
+			'show_btn_icon'            => $data['show_btn_icon'],
+			'btn_icon'                 => $data['btn_icon'] ?? '',
+			'separate_meta'            => $data['separate_meta'],
+			'separate_meta_position'   => $data['separate_meta_position'],
+			'hide_images'              => $data['hide_images'] ?? '',
+			'post_class'               => $post_classes,
+			'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
 		];
 	}
 

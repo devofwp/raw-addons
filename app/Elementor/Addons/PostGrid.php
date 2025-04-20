@@ -53,7 +53,7 @@ class PostGrid extends ElementorBase {
 		$this->title_settings( $this );
 		$this->excerpt_settings( $this );
 		$this->meta_settings( $this );
-		$this->separate_category( $this );
+		$this->separate_meta_settings( $this );
 		$this->readmore_settings( $this );
 		//Global
 		$this->section_title( $this );
@@ -84,7 +84,7 @@ class PostGrid extends ElementorBase {
 		$layout             = $data['layout'];
 		$is_masonry         = $data['masonry_layout'];
 		$common_class       = 'raw-addons-post-card blog-post-card';
-		$common_class       .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		$common_class       .= $data['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		if ( ! Plugin::$instance->editor->is_edit_mode() ) {
 			$common_class       .= $is_masonry ? 'blog-post-card' : '';
 			$main_wrapper_class = $is_masonry ? 'rawadd-masonry-grid' : '';

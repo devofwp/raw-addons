@@ -55,7 +55,7 @@ class PostSliderSwiper extends ElementorBase {
 		$this->title_settings( $this );
 		$this->excerpt_settings( $this );
 		$this->meta_settings( $this );
-		$this->separate_category( $this );
+		$this->separate_meta_settings( $this );
 		$this->readmore_settings( $this );
 		$this->post_card_settings( $this );
 	}
@@ -73,7 +73,7 @@ class PostSliderSwiper extends ElementorBase {
 
 		$layout        = $data['layout'];
 		$common_clsss  = 'raw-addons-post-card blog-post-card';
-		$common_clsss  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		$common_clsss  .= $data['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $layout;
 		$blog_style    .= strpos( $layout, "list" ) !== false ? ' blog-list' : ' blog-grid';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';

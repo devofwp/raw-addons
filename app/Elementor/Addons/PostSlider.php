@@ -52,7 +52,7 @@ class PostSlider extends ElementorBase {
 		$this->title_settings( $this );
 		$this->excerpt_settings( $this );
 		$this->meta_settings( $this );
-		$this->separate_category( $this );
+		$this->separate_meta_settings( $this );
 		$this->readmore_settings( $this );
 
 		//Global
@@ -71,7 +71,7 @@ class PostSlider extends ElementorBase {
 
 		$layout        = $data['layout'];
 		$common_class  = 'raw-addons-post-card blog-post-card';
-		$common_class  .= $data['separate_cat_visibility'] ? ' is-above-meta' : ' no-above-meta';
+		$common_class  .= $data['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$different_cat = $data['different_cat_color'] ? 'cat-different-color' : '';
 		$post_classes  = Fns::class_list( [
 			"blog-post-card $different_cat",

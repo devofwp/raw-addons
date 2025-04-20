@@ -50,7 +50,7 @@ class SettingsController {
 
 	public function update_options(): void {
 		if ( ! wp_verify_nonce( $_REQUEST['nonce'], rawAddons()->nonceText ) || ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( esc_html__( "Session error !!", "classified-listing" ) );
+			wp_send_json_error( esc_html__( "Session error !!", "raw-addons" ) );
 		}
 
 		$rawOptions = ! empty( $_POST['options'] ) ? $_POST['options'] : '';
