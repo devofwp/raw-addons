@@ -39,6 +39,7 @@ use RawAddons\Elementor\Addons\AjaxSearch;
 use RawAddons\Elementor\Addons\Download;
 use RawAddons\Elementor\Addons\ListsItem;
 use RawAddons\Elementor\Addons\NewsTicker;
+use RawAddons\Elementor\Addons\CategoryBlock;
 use RawAddons\Elementor\Addons\Team;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -132,6 +133,7 @@ class ElementorController {
 			PostGrid::class,
 			PostFlex::class,
 			PostSlider::class,
+			CategoryBlock::class,
 			VideoIcon::class,
 			SocialIcon::class,
 			ContactInfo::class,

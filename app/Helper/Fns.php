@@ -34,14 +34,11 @@ class Fns {
 
 		$template_files = trailingslashit( $template_path ) . $template_name;
 
-
 		$template = locate_template( apply_filters( 'rawadd_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
-
 
 		if ( ! $template ) {
 			$template = trailingslashit( $default_path ) . $template_name;
 		}
-
 
 		return apply_filters( 'rawadd_locate_template', $template, $template_name );
 	}
@@ -55,13 +52,11 @@ class Fns {
 	 * @param string $default_path Default path. (default: '').
 	 */
 	public static function get_template( $template_name, $args = null, $pro_check = false, $template_path = '', $default_path = '' ) {
-
 		if ( ! empty( $args ) && is_array( $args ) ) {
 			extract( $args ); // @codingStandardsIgnoreLine
 		}
 
 		$located = self::locate_template( $template_name, $template_path, $default_path, $pro_check );
-
 
 		if ( ! file_exists( $located ) ) {
 			// translators: %s template
@@ -82,6 +77,7 @@ class Fns {
 
 	/**
 	 * Get Asset URL
+	 *
 	 * @return string
 	 */
 	public static function get_assets_url( $path = null ) {
@@ -101,6 +97,7 @@ class Fns {
 
 	/**
 	 * Get all Post Type
+	 *
 	 * @return array
 	 */
 	public static function get_post_types( $exc = '' ) {
@@ -119,7 +116,7 @@ class Fns {
 			'elementor_library',
 			'tpg_builder',
 			'e-landing-page',
-			'elementor-raw_addons'
+			'elementor-raw_addons',
 		];
 		if ( $exc ) {
 			$exclude = array_merge( $exclude, $exc );
@@ -132,9 +129,9 @@ class Fns {
 		return $post_types;
 	}
 
-
 	/**
 	 * Get Nav menu list
+	 *
 	 * @return array
 	 */
 	public static function nav_menu_list() {
@@ -157,7 +154,6 @@ class Fns {
 	 * @return void
 	 */
 	public static function el_link( $link, $context = 'start', $class = 'rawadd-link', $empty_check = false ) {
-
 		if ( $empty_check && empty( $link['url'] ) ) {
 			return;
 		}
@@ -178,7 +174,6 @@ class Fns {
 		if ( 'end' === $context ) {
 			echo '</a>';
 		}
-
 	}
 
 	/**
@@ -259,7 +254,6 @@ class Fns {
 				self::html( $content, 'plain', false ),
 				esc_attr( $title_tag )
 			);
-
 		} else {
 			printf(
 				'<%s class="%s">%s</%s>',
@@ -269,7 +263,6 @@ class Fns {
 				esc_attr( $title_tag )
 			);
 		}
-
 	}
 
 	/**
@@ -358,7 +351,6 @@ class Fns {
 		return apply_filters( 'raw_addons_gird_columns', $columns );
 	}
 
-
 	/**
 	 * Grid Columns
 	 *
@@ -425,7 +417,6 @@ class Fns {
 	 * @return array
 	 */
 	public static function swiper_args( $data, $uid ) {
-
 		$default = [ '4', '2', '1' ];
 
 		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
@@ -464,7 +455,6 @@ class Fns {
 			],
 		];
 
-
 		if ( 'yes' === $data['v_direction'] ) {
 			$swiper_options['direction'] = 'vertical';
 		}
@@ -491,8 +481,6 @@ class Fns {
 		}
 
 		return apply_filters( 'raw_addons_swiper_args', $swiper_options );
-
-
 	}
 
 	/**
@@ -503,7 +491,6 @@ class Fns {
 	 * @return array
 	 */
 	public static function slick_args( $data, $default = '' ) {
-
 		if ( ! $default ) {
 			$default = [ '4', '2', '1' ];
 
@@ -542,29 +529,26 @@ class Fns {
 					'settings'   => [
 						'slidesToShow'   => $slider_column_md,
 						'slidesToScroll' => $slider_column_md,
-						'infinite'       => true
-					]
+						'infinite'       => true,
+					],
 				],
 				[
 					'breakpoint' => 768,
 					'settings'   => [
 						'slidesToShow'   => $slider_column_sm,
-						'slidesToScroll' => $slider_column_sm
-					]
+						'slidesToScroll' => $slider_column_sm,
+					],
 				],
 				[
 					'breakpoint' => 480,
 					'settings'   => [
 						'slidesToShow'   => $slider_column_sm,
-						'slidesToScroll' => $slider_column_sm
-					]
-				]
-			]
+						'slidesToScroll' => $slider_column_sm,
+					],
+				],
+			],
 		];
-
-
 	}
-
 
 	/**
 	 * Post Query Arguments
@@ -588,7 +572,6 @@ class Fns {
 			}
 		}
 
-
 		if ( ! empty( $data['category'] ) || ! empty( $data['post_tag'] ) ) {
 			$args['tax_query']['relation'] = $data['tax_relation'];
 
@@ -607,7 +590,6 @@ class Fns {
 					'terms'    => $data['post_tag'],
 				];
 			}
-
 		}
 
 		if ( ! empty( $data['tags'] ) ) {
@@ -621,7 +603,6 @@ class Fns {
 		if ( ! empty( $data['order'] ) ) {
 			$args['order'] = $data['order'];
 		}
-
 
 		if ( ! empty( $data['post_id'] ) ) {
 			$args['post__in'] = $data['post_id'];
@@ -648,7 +629,7 @@ class Fns {
 	public static function posts_list( $post_type = 'post' ) {
 		$posts = get_posts( [
 			'numberposts' => - 1,
-			'post_type'   => $post_type
+			'post_type'   => $post_type,
 		] );
 
 		$categories = [];
@@ -668,7 +649,7 @@ class Fns {
 	 */
 	public static function taxonomies_list( $taxonomy = 'category' ) {
 		$categories = get_categories( [
-			'taxonomy' => $taxonomy
+			'taxonomy' => $taxonomy,
 		] );
 
 		$category_dropdown = [];
@@ -758,7 +739,6 @@ class Fns {
 				break;
 		}
 
-
 		return ' ' . $classes;
 	}
 
@@ -782,18 +762,17 @@ class Fns {
 	}
 
 	public static function html_old( $html, $context = '', $echo = true ) {
-
 		if ( 'plain' === $context ) {
 			$tags = [
 				'a'    => [ 'href' => [] ],
 				'b'    => [],
 				'span' => [ 'class' => [] ],
-				'p'    => [ 'class' => [] ]
+				'p'    => [ 'class' => [] ],
 			];
 		} elseif ( 'social' === $context ) {
 			$tags = [
 				'a' => [ 'href' => [] ],
-				'b' => []
+				'b' => [],
 			];
 		} elseif ( 'allow_link' === $context ) {
 			$tags = [
@@ -812,7 +791,7 @@ class Fns {
 					'srcset' => [],
 					'width'  => [],
 				],
-				'b'   => []
+				'b'   => [],
 			];
 		} elseif ( 'allow_title' === $context ) {
 			$tags = [
@@ -970,7 +949,6 @@ class Fns {
 		} else {
 			return wp_kses( $html, $tags );
 		}
-
 	}
 
 	/**
@@ -1031,7 +1009,7 @@ class Fns {
 					'allowFullScreen'       => [],
 					'webkitallowfullscreen' => [],
 					'mozallowfullscreen'    => [],
-					'loading'               => []
+					'loading'               => [],
 				],
 			] ),
 		];
@@ -1050,6 +1028,7 @@ class Fns {
 
 	/**
 	 * Blog Meta Style
+	 *
 	 * @return array
 	 */
 	public static function blog_meta_list() {
@@ -1076,7 +1055,6 @@ class Fns {
 			?>
         </div>
 		<?php
-
 	}
 
 	public static function entry_content( $limit = '' ) {
@@ -1101,7 +1079,6 @@ class Fns {
         </a>
 		<?php
 	}
-
 
 	/**
 	 * Post reading time calculate
@@ -1137,9 +1114,7 @@ class Fns {
 		return $text . $suffix;
 	}
 
-
 	public static function post_views_count( $text = '', $post_id = 0 ) {
-
 		if ( empty( $post_id ) ) {
 			$post_id = get_the_ID();
 		}
@@ -1155,7 +1130,7 @@ class Fns {
 			} elseif ( $view_count > 5 ) {
 				$views_class = 'rising';
 			}
-		} else if ( $view_count == '' ) {
+		} elseif ( $view_count == '' ) {
 			$view_count = 0;
 		} else {
 			$view_count = 0;
@@ -1232,7 +1207,6 @@ class Fns {
 		return "rgba($r, $g, $b, $alpha)";
 	}
 
-
 	/**
 	 * Post Layout Data
 	 *
@@ -1277,7 +1251,6 @@ class Fns {
 	 * @return bool
 	 */
 	public static function thumbnail_visibility( $data, $count ) {
-
 		if ( ! $data['thumbnail_visibility'] ) {
 			return false;
 		}
@@ -1306,7 +1279,6 @@ class Fns {
         </div>
 		<?php
 	}
-
 
 	/**
 	 * Get user social information
@@ -1344,6 +1316,31 @@ class Fns {
             </li>
         </ul>
 		<?php
+	}
+
+	/**
+	 * Get Term By ID
+	 *
+	 * @param $cat
+	 *
+	 * @return array
+	 */
+	public static function get_categories_by_id( $cat = 'category' ) {
+		$terms = get_terms(
+			[
+				'taxonomy'   => $cat,
+				'hide_empty' => true,
+			]
+		);
+
+		$options = [];
+		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$options[ $term->term_id ] = $term->name;
+			}
+		}
+
+		return $options;
 	}
 
 }
