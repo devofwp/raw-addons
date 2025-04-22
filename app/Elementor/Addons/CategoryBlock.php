@@ -63,15 +63,15 @@ class CategoryBlock extends ElementorBase {
 				'options'      => [
 					'style-1'  => [
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
 					],
 					'style-2'  => [
 						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
 					],
 					'style-3'  => [
 						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
 					],
 				],
 				'default'      => 'style-1',
@@ -79,6 +79,23 @@ class CategoryBlock extends ElementorBase {
 				'render_type'  => 'template',
 			]
 		);
+
+        $this->add_control(
+            'preset',
+            [
+                'label'        => esc_html__( 'Presets', 'neeon-core' ),
+                'type'         => Controls_Manager::SELECT,
+                'options'      => [
+                    '' => esc_html__( '-select-', 'neeon-core' ),
+                    'title-bottom' => esc_html__( 'Title Bottom', 'neeon-core' ),
+                    'show-always'   => esc_html__( 'Always Show', 'neeon-core' ),
+                ],
+                'default' => '',
+                'prefix_class' => 'presets-',
+            ]
+        );
+
+        //presets-title-bottom
 
 		$this->add_responsive_control(
 			'grid_column',
@@ -138,8 +155,8 @@ class CategoryBlock extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rt-row'                 => 'margin-left: -{{SIZE}}px;margin-right: -{{SIZE}}px',
-					'{{WRAPPER}} .rt-row > .cat-item-col' => 'padding-left: {{SIZE}}px;padding-right: {{SIZE}}px; padding-bottom: calc({{SIZE}}px * 2)',
+					'{{WRAPPER}} .row'                 => 'margin-left: -{{SIZE}}px;margin-right: -{{SIZE}}px',
+					'{{WRAPPER}} .row > .cat-item-col' => 'padding-left: {{SIZE}}px;padding-right: {{SIZE}}px; padding-bottom: calc({{SIZE}}px * 2)',
 				],
 			]
 		);
@@ -768,7 +785,7 @@ class CategoryBlock extends ElementorBase {
 
 		$uniqueId        = $data['uniqueId'] ?? null;
 		$uniqueClass     = 'rttpg-block-postgrid rttpg-block-wrapper rttpg-block-' . $uniqueId;
-		$dynamic_classes = 'style-3' == $data['layout'] ? ' style-2' : '';
+		$dynamic_classes = 'style-2' == $data['layout'] ? ' style-1' : '';
 		?>
         <div class="<?php echo esc_attr( $uniqueClass ); ?>">
             <div class="tpg-category-block-wrapper clearfix <?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
