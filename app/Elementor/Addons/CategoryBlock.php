@@ -61,15 +61,15 @@ class CategoryBlock extends ElementorBase {
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => [
-					'style-1'  => [
+					'style-1' => [
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
 					],
-					'style-2'  => [
+					'style-2' => [
 						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
 					],
-					'style-3'  => [
+					'style-3' => [
 						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
 					],
@@ -80,22 +80,22 @@ class CategoryBlock extends ElementorBase {
 			]
 		);
 
-        $this->add_control(
-            'preset',
-            [
-                'label'        => esc_html__( 'Presets', 'neeon-core' ),
-                'type'         => Controls_Manager::SELECT,
-                'options'      => [
-                    '' => esc_html__( '-select-', 'neeon-core' ),
-                    'title-bottom' => esc_html__( 'Title Bottom', 'neeon-core' ),
-                    'show-always'   => esc_html__( 'Always Show', 'neeon-core' ),
-                ],
-                'default' => '',
-                'prefix_class' => 'presets-',
-            ]
-        );
+		$this->add_control(
+			'preset',
+			[
+				'label'        => esc_html__( 'Presets', 'neeon-core' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					''             => esc_html__( '-select-', 'neeon-core' ),
+					'title-bottom' => esc_html__( 'Title Bottom', 'neeon-core' ),
+					'show-always'  => esc_html__( 'Always Show', 'neeon-core' ),
+				],
+				'default'      => '',
+				'prefix_class' => 'presets-',
+			]
+		);
 
-        //presets-title-bottom
+		//presets-title-bottom
 
 		$this->add_responsive_control(
 			'grid_column',
@@ -783,26 +783,27 @@ class CategoryBlock extends ElementorBase {
 			);
 		}
 
-		$uniqueId        = $data['uniqueId'] ?? null;
-		$uniqueClass     = 'rttpg-block-postgrid rttpg-block-wrapper rttpg-block-' . $uniqueId;
+		$grid_column_desktop = '0' !== $data['grid_column'] ? $data['grid_column'] : '24';
+		$grid_column_tab     = ! empty( $data['grid_column_tablet'] ) ? $data['grid_column_tablet'] : '4';
+		$grid_column_mobile  = ! empty( $data['grid_column_mobile'] ) ? $data['grid_column_mobile'] : '6';
+		$col_class           = "col-md-{$grid_column_desktop} col-sm-{$grid_column_tab} col-xs-{$grid_column_mobile}";
+
 		$dynamic_classes = 'style-2' == $data['layout'] ? ' style-1' : '';
 		?>
-        <div class="<?php echo esc_attr( $uniqueClass ); ?>">
+
             <div class="tpg-category-block-wrapper clearfix <?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
 				<?php if ( is_array( $categories ) ) { ?>
                 <div class="row">
 					<?php
-					$sendData                       = [];
-					$sendData['layout']             = $data['layout'];
-					$sendData['image_size']         = $data['image_size'];
-					$sendData['img_visibility']     = $data['img_visibility'];
-					$sendData['count_position']     = $data['count_position'];
-					$sendData['show_bracket']       = $data['show_bracket'];
-					$sendData['cat_tag']            = $data['cat_tag'];
-					$sendData['count_visibility']   = $data['count_visibility'];
-					$sendData['grid_column']        = $data['grid_column'] ?? '0';
-					$sendData['grid_column_tablet'] = $data['grid_column_tablet'] ?? '0';
-					$sendData['grid_column_mobile'] = $data['grid_column_mobile'] ?? '0';
+					$sendData                     = [];
+					$sendData['layout']           = $data['layout'];
+					$sendData['image_size']       = $data['image_size'] ?? 'thumbnail';
+					$sendData['img_visibility']   = $data['img_visibility'];
+					$sendData['count_position']   = $data['count_position'];
+					$sendData['show_bracket']     = $data['show_bracket'];
+					$sendData['cat_tag']          = $data['cat_tag'];
+					$sendData['count_visibility'] = $data['count_visibility'];
+					$sendData['grid_column']      = $col_class;
 
 					$count = 1;
 
@@ -810,10 +811,18 @@ class CategoryBlock extends ElementorBase {
 						if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
 							break;
 						}
-						$sendData['cat'] = $cat;
+						$cat_bg    = get_term_meta( $cat, 'rawadd_category_color', true );
+						$cat_thumb = get_term_meta( $cat, 'rawadd_category_thumb', true );
+
+						$sendData['cat']            = $cat;
+						$sendData['cat_background'] = $cat_bg ? '#' . $cat_bg : '#565656';
+						$sendData['cat_image']      = $cat_thumb;
+						$sendData['term']           = get_term( $cat );
+
+
 						//Fns::tpg_template( $sendData );
 
-						Fns::get_template( "elementor/category-block/{$sendData['layout']}", ['data'=>$sendData] );
+						Fns::get_template( "elementor/category-block/{$sendData['layout']}", $sendData );
 						$count ++;
 					}
 					?>
@@ -826,7 +835,7 @@ class CategoryBlock extends ElementorBase {
 				<?php
 			}
 			?>
-        </div>
+
 		<?php
 	}
 

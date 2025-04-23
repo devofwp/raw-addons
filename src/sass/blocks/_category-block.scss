@@ -22,6 +22,7 @@
         overflow: hidden;
         background: #efefef;
         transition: 0.4s;
+        border-radius: 5px;
     }
 
     .cat-thumb .overlay {
@@ -37,6 +38,11 @@
 
     .cat-thumb img {
         transition: 0.6s;
+        display: block;
+        width:100%;
+        height: 100%;
+        aspect-ratio: 10 / 8;
+        object-fit: cover;
     }
 
     .cat-thumb:hover img {
@@ -66,13 +72,26 @@
     }
 
     .category-name {
-        font-size: 18px;
-        font-weight: normal;
-        margin: 5px;
+        margin: 15px 0 0;
 
         a {
-            color: #111111;
+            color: #FFFFFF;
+            display: block;
+            background: var(--cat-bg, #efefef);
+            padding: 3px 15px;
+            border-radius: 30px;
+            font-size: 15px;
+            line-height: 25px;
+
+            &:hover {
+                color: #FFFFFF;
+            }
         }
+
+        a.rawadd-hover::before {
+            border-radius: 30px;
+        }
+
 
         a i {
             display: inline-block;
@@ -86,27 +105,6 @@
     }
 
 
-    &.style-1 {
-
-
-        .cat-thumb {
-            height: 150px;
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center center;
-            }
-        }
-    }
-
-    &.style-2 {
-        .category-name {
-
-            justify-content: space-between;
-        }
-    }
 
 
     &.style-3 .cat-thumb {
@@ -137,23 +135,4 @@
     }
 
 
-}
-
-.presets-title-bottom {
-    .category-name {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        margin: 0;
-        left: 0;
-        width: 100%;
-        justify-content: center;
-        display: flex;
-        padding: 0 20px;
-        box-sizing: border-box;
-
-        a {
-            color: #ffffff;
-        }
-    }
 }

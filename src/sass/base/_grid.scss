@@ -93,21 +93,21 @@ $breakpoint-counter: 0;
 	}
 }
 
-.col-20,
-.col-sm-20 {
+.col-24,
+.col-sm-24 {
 	max-width: 20%;
 	flex: 0 0 20%;
 }
 
 @media (min-width: 992px) {
-	.col-md-20 {
+	.col-md-24 {
 		max-width: 20%;
 		flex: 0 0 20%;
 	}
 }
 
 @media (min-width: 1240px) {
-	.col-lg-20 {
+	.col-lg-24 {
 		max-width: 20%;
 		flex: 0 0 20%;
 	}
