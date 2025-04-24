@@ -2004,6 +2004,11 @@ trait PostTraits {
 				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
 				'is_pro' => ! rawAddons()->has_pro()
 			],
+			'flex-14' => [
+				'title'  => esc_html__( 'Layout 14', 'raw-addons' ),
+				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
+				'is_pro' => ! rawAddons()->has_pro()
+			],
 		];
 	}
 

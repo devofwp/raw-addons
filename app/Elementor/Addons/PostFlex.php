@@ -104,7 +104,7 @@ class PostFlex extends ElementorBase {
 			<?php if ( $query->have_posts() ) : ?>
                 <div class="rawadd-article-main has-rawadd-loader">
 					<?php Fns::loader_spin(); ?>
-                    <div class="row-grid rawadd-article-wrap">
+                    <div class="row-grid rawadd-article-wrap clearfix">
 						<?php $count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
 							$sendData['count']                = $count;

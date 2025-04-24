@@ -717,6 +717,10 @@ class Fns {
 				$classes .= in_array( $count, [ 1, 2, 3, 4, 5 ] ) ? ' is-overlay-layout' : '';
 				break;
 
+			case 'flex-14':
+				$classes = $count === 1 ? 'has-big-image' : '';
+				$classes .= in_array( $count, [ 1, 2, 3, 4 ] ) ? ' is-overlay-layout' : '';
+				break;
 			case 'flex-8':
 				$classes = $count === 1 ? 'has-big-image' : '';
 				$classes .= in_array( $count, [ 1, 2, 3 ] ) ? ' is-overlay-layout' : '';

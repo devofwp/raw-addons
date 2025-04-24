@@ -37,6 +37,9 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
     .row-grid {
         grid-template-rows: auto;
+        @media (max-width: 767px) {
+            display: block;
+        }
     }
 
     .blog-post-card .entry-title {
