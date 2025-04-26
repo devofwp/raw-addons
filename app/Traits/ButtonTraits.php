@@ -116,6 +116,25 @@ trait ButtonTraits {
 		);
 
 		$object->add_control(
+			'ripple_animation',
+			[
+				'label'        => esc_html__( 'Ripple Animation', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					''                   => esc_html__( '-Select-', 'raw-addons' ),
+					'ripple-hover-pulse' => esc_html__( 'Ripple Hover Pulse', 'raw-addons' ),
+					'ripple-bordered'    => esc_html__( 'Ripple Bordered', 'raw-addons' ),
+				],
+				'default'      => '',
+				'prefix_class' => '',
+				'render_type'  => 'template',
+				'condition'    => [
+					'layout' => [ 'default' ],
+				]
+			]
+		);
+
+		$object->add_control(
 			'slide_direction',
 			[
 				'label'        => esc_html__( 'Slide Direction', 'raw-addons' ),
@@ -737,7 +756,7 @@ trait ButtonTraits {
 		$layout       = $data['layout'];
 		$button_text  = $data['button_text'];
 		$button_text2 = $data['button_text2'] ?? null;
-		$btn_class    = "rawadd-btn";
+		$btn_class    = "rawadd-btn btn-target-animation";
 
 		if ( ! empty( $data['btn_size'] ) ) {
 			$btn_class .= " btn-size-" . $data['btn_size'];

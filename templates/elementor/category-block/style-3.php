@@ -2,45 +2,56 @@
 /**
  * Grid Layout Template - 1
  *
- * @author  devofwp
+ * @author  devofWP
  * @since   1.0
  * @version 1.0
  */
 
+
+use RawAddons\Helper\Fns;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$cat        = $data['cat'];
-$cat_info   = get_term( $cat );
-$cat_thumb  = get_term_meta( $cat, 'rawadd_category_thumb', true );
-$image_size = $data['image_size'] ?? 'thumbnail';
 
-$grid_column_desktop = '0' !== $data['grid_column'] ? $data['grid_column'] : '24';
-$grid_column_tab     = '0' !== $data['grid_column_tablet'] ? $data['grid_column_tablet'] : '4';
-$grid_column_mobile  = '0' !== $data['grid_column_mobile'] ? $data['grid_column_mobile'] : '6';
-$col_class           = "col-md-{$grid_column_desktop} col-sm-{$grid_column_tab} col-xs-{$grid_column_mobile}";
 ?>
 
-<div class="cat-item-col <?php echo esc_attr( $col_class ) ?>">
-
+<div class="cat-item-col <?php echo esc_attr( $grid_column ) ?>" style="<?php echo esc_attr( $cat_background ) ?>">
     <div class="card-inner-wrapper">
+        <!-- Image -->
         <div class="cat-thumb">
-            <a class="cat-link" href="<?php echo esc_url( get_term_link( $cat_info ) ) ?>">
-				<?php if ( $data['img_visibility'] === 'yes' ) {
-					echo wp_get_attachment_image( $cat_thumb, $image_size, null, [ 'class' => 'category-image' ] );
-				} ?>
-                <span class="overlay"></span>
-            </a>
-			<?php if ( $data['count_position'] == 'thumb' ) : ?>
-                <span class="count count-thumb"><?php echo $data['show_bracket'] == 'yes' ? esc_html( '(' ) : '' ?><?php echo esc_html( $cat_info->count ) ?><?php echo $data['show_bracket'] == 'yes' ? esc_html( ')' ) : '' ?></span>
-			<?php endif; ?>
+			<?php if ( $img_visibility === 'yes' ) {
+				echo wp_get_attachment_image( $cat_image, $image_size, null, [ 'class' => 'category-image' ] );
+			} ?>
+            <span class="overlay"></span>
         </div>
-        <<?php echo esc_attr( $data['cat_tag'] ) ?> class="category-name">
-        <a href="<?php echo esc_url( get_term_link( $cat_info ) ) ?>"><?php echo esc_html( $cat_info->name ) ?></a>
-		<?php if ( $data['count_position'] == 'title' ) : ?>
-            <span class="count count-title"><?php echo $data['show_bracket'] == 'yes' ? esc_html( '(' ) : '' ?><?php echo esc_html( $cat_info->count ) ?><?php echo $data['show_bracket'] == 'yes' ? esc_html( ')' ) : '' ?></span>
-		<?php endif; ?>
-    </<?php echo esc_attr( $data['cat_tag'] ) ?>>
-</div>
+
+        <!-- Category Name -->
+		<?php printf( "<%s class='category-name'>", esc_attr( $cat_tag ) ) ?>
+        <a href="<?php echo esc_url( get_term_link( $term ) ) ?>"
+           class="rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
+
+                <span class="category">
+                    <?php echo esc_html( $term->name ) ?>
+                </span>
+
+			<?php if ( $count_visibility === 'yes' ) : ?>
+				<?php
+				$open_bracket  = $show_bracket === 'yes' ? "<span class='bracket'>(</span>" : "";
+				$close_bracket = $show_bracket === 'yes' ? "<span class='bracket'>)</span>" : '';
+				?>
+                <span class="count count-label">
+                        <?php Fns::html( $open_bracket . $term->count . $close_bracket ); ?>
+
+                        <?php
+                        if ( $count_prefix ) {
+	                        printf( "<span class='count-prefix'>%s</span>", esc_html( $count_prefix ) );
+                        }
+                        ?>
+                    </span>
+			<?php endif; ?>
+        </a>
+		<?php printf( "</%s>", esc_attr( $cat_tag ) ) ?>
+    </div>
 </div>
 

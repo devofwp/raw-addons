@@ -10,7 +10,9 @@
 	padding-left: calc($gutter / 2);
 	@include clearfix;
 }
-
+.clearfix {
+	@include clearfix;
+}
 .container-fluid,
 .container-fluid {
 	max-width: 100%;

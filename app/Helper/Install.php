@@ -9,7 +9,7 @@ class Install {
 	}
 
 	public static function deactivate() {
-		update_option( 'tpg_flush_rewrite_rules', 0 );
+		update_option( 'rawadd_flush_rewrite_rules', 0 );
 		self::clean_cron_jobs();
 	}
 

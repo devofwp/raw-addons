@@ -2,7 +2,7 @@
 /**
  * Meta Controller Class.
  *
- * @package RT_TPG_PRO
+ * @package RT_rawadd_PRO
  */
 
 namespace RawAddons\Hooks;

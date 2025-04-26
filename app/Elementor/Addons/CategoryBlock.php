@@ -46,10 +46,23 @@ class CategoryBlock extends ElementorBase {
 	 * @return void
 	 */
 	protected function register_controls() {
+		$this->category_content();
+		$this->category_style();
+		$this->image_style();
+		$this->count_style();
+		$this->card_style();
+	}
+
+	/**
+	 * Category Content
+	 *
+	 * @return void
+	 */
+	protected function category_content() {
 		$this->start_controls_section(
-			'tpg_acf_section',
+			'rawadd_category_section',
 			[
-				'label' => esc_html__( 'TPG Advance Custom Field', 'the-post-grid' ),
+				'label' => esc_html__( 'Category Block', 'the-post-grid' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -73,6 +86,18 @@ class CategoryBlock extends ElementorBase {
 						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
 					],
+					'style-4' => [
+						'title' => esc_html__( 'Layout 4', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
+					],
+					'style-5' => [
+						'title' => esc_html__( 'Layout 5', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
+					],
+					'style-6' => [
+						'title' => esc_html__( 'Layout 6', 'raw-addons' ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
+					],
 				],
 				'default'      => 'style-1',
 				'prefix_class' => 'blog-',
@@ -81,19 +106,20 @@ class CategoryBlock extends ElementorBase {
 		);
 
 		$this->add_control(
-			'preset',
+			'attribute',
 			[
-				'label'        => esc_html__( 'Presets', 'neeon-core' ),
-				'type'         => Controls_Manager::SELECT,
-				'options'      => [
-					''             => esc_html__( '-select-', 'neeon-core' ),
-					'title-bottom' => esc_html__( 'Title Bottom', 'neeon-core' ),
-					'show-always'  => esc_html__( 'Always Show', 'neeon-core' ),
+				'label'       => esc_html__( 'Attribute', 'neeon-core' ),
+				'description' => esc_html__( 'You can add multiple attributes.', 'neeon-core' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'options'     => [
+					'attribute-title-bg' => esc_html__( 'Title Background', 'neeon-core' ),
+					'attribute-count-bg' => esc_html__( 'Count Background', 'neeon-core' ),
 				],
-				'default'      => '',
-				'prefix_class' => 'presets-',
 			]
 		);
+
 
 		//presets-title-bottom
 
@@ -187,9 +213,46 @@ class CategoryBlock extends ElementorBase {
 			]
 		);
 
-		$this->end_controls_section();
+		$this->add_control(
+			'field_visibility',
+			[
+				'label'     => __( 'Field Visibility', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before'
+			]
+		);
 
-		// Category Style
+		$this->add_control(
+			'img_visibility',
+			[
+				'label'        => esc_html__( 'Image Visibility', 'the-post-grid' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'the-post-grid' ),
+				'label_off'    => esc_html__( 'Hide', 'the-post-grid' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
+			'count_visibility',
+			[
+				'label'        => esc_html__( 'Count Label Visibility', 'the-post-grid' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'the-post-grid' ),
+				'label_off'    => esc_html__( 'Hide', 'the-post-grid' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Category Style
+	 * @return void
+	 */
+	protected function category_style() {
 		$this->start_controls_section(
 			'category_style',
 			[
@@ -211,6 +274,23 @@ class CategoryBlock extends ElementorBase {
 					'h4' => esc_html__( 'H4', 'the-post-grid' ),
 					'h5' => esc_html__( 'H5', 'the-post-grid' ),
 					'h6' => esc_html__( 'H6', 'the-post-grid' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'cat_hover_style',
+			[
+				'label'       => esc_html__( 'Hover Style', 'the-post-grid' ),
+				'description' => esc_html__( 'This is particularly useful when applying a background to the category name.', 'the-post-grid' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => [
+					''              => esc_html__( '-Select-', 'the-post-grid' ),
+					'left-to-right' => esc_html__( 'left-to-right', 'the-post-grid' ),
+					'right-to-left' => esc_html__( 'right-to-left', 'the-post-grid' ),
+					'top-to-bottom' => esc_html__( 'top-to-bottom', 'the-post-grid' ),
+					'bottom-to-top' => esc_html__( 'bottom-to-top', 'the-post-grid' ),
 				],
 			]
 		);
@@ -249,7 +329,7 @@ class CategoryBlock extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .category-name' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .category-name a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -274,6 +354,23 @@ class CategoryBlock extends ElementorBase {
 			]
 		);
 
+		$this->add_control(
+			'category_bg',
+			[
+				'label'     => esc_html__( 'Category Color', 'the-post-grid' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a' => 'background-color: {{VALUE}}' ],
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'cat_border',
+				'label'    => __( 'Category Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper .category-name a',
+			]
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -286,9 +383,27 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_color_hover',
 			[
-				'label'     => esc_html__( 'Category Color - Hover', 'the-post-grid' ),
+				'label'     => esc_html__( 'Category Color:hover', 'the-post-grid' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover' => 'color: {{VALUE}}' ],
+			]
+		);
+
+		$this->add_control(
+			'category_bg_hover',
+			[
+				'label'     => esc_html__( 'Category Background:hove', 'the-post-grid' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover' => 'background-color: {{VALUE}}' ],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'cat_border_hover',
+				'label'    => __( 'Category Border:hover', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover',
 			]
 		);
 
@@ -296,25 +411,23 @@ class CategoryBlock extends ElementorBase {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
+	}
 
-		// Image Style
+	/**
+	 * Category Image
+	 *
+	 * @return void
+	 */
+	protected function image_style() {
+
 		$this->start_controls_section(
 			'image_style',
 			[
-				'label' => esc_html__( 'Image', 'the-post-grid' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'img_visibility',
-			[
-				'label'        => esc_html__( 'Count Visibility', 'the-post-grid' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'the-post-grid' ),
-				'label_off'    => esc_html__( 'Hide', 'the-post-grid' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
+				'label'     => esc_html__( 'Image', 'the-post-grid' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'img_visibility' => 'yes',
+				]
 			]
 		);
 
@@ -373,7 +486,7 @@ class CategoryBlock extends ElementorBase {
 				'label'              => esc_html__( 'Border Radius', 'the-post-grid' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%' ],
-				'selectors'          => [ '{{WRAPPER}} .cat-thumb .cat-link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'          => [ '{{WRAPPER}} .cat-thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 				'allowed_dimensions' => 'all',
 			]
 		);
@@ -394,7 +507,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'img_border',
 				'label'    => esc_html__( 'Image Border', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .cat-thumb .cat-link',
+				'selector' => '{{WRAPPER}} .cat-thumb',
 			]
 		);
 
@@ -402,9 +515,9 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'cat_thumb_bg',
-				'label'          => esc_html__( 'Image Overlay', 'the-post-grid' ),
+				'label'          => esc_html__( 'Overlay', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .cat-thumb .cat-link .overlay',
+				'selector'       => '{{WRAPPER}} .cat-thumb .overlay',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -433,8 +546,8 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'img_border_hover',
-				'label'    => esc_html__( 'Image Border - Hover', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .cat-thumb:hover .cat-link',
+				'label'    => esc_html__( 'Image Border:hover', 'the-post-grid' ),
+				'selector' => '{{WRAPPER}} .cat-thumb:hover',
 			]
 		);
 
@@ -444,11 +557,11 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'cat_thumb_bg_hover',
 				'label'          => esc_html__( 'Image Overlay - Hover', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .cat-thumb:hover .cat-link .overlay',
+				'selector'       => '{{WRAPPER}} .cat-thumb:hover .overlay',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Image Overlay - Hover', 'the-post-grid' ),
+						'label' => esc_html__( 'Image Overlay:hover', 'the-post-grid' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -463,25 +576,22 @@ class CategoryBlock extends ElementorBase {
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
 		$this->end_controls_section();
+	}
 
-		// Count Style
+	/**
+	 * Category Count Style
+	 *
+	 * @return void
+	 */
+	protected function count_style() {
 		$this->start_controls_section(
 			'count_style',
 			[
-				'label' => esc_html__( 'Count', 'the-post-grid' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'count_visibility',
-			[
-				'label'        => esc_html__( 'Count Visibility', 'the-post-grid' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'the-post-grid' ),
-				'label_off'    => esc_html__( 'Hide', 'the-post-grid' ),
-				'return_value' => 'yes',
-				'default'      => 'no',
+				'label'     => esc_html__( 'Count Label', 'the-post-grid' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'count_visibility' => 'yes',
+				]
 			]
 		);
 
@@ -494,6 +604,15 @@ class CategoryBlock extends ElementorBase {
 				'label_off'    => esc_html__( 'Hide', 'the-post-grid' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
+			]
+		);
+
+		$this->add_control(
+			'count_prefix',
+			[
+				'label'       => esc_html__( 'Show Prefix', 'the-post-grid' ),
+				'description' => esc_html__( 'Enter post-type name. ex. 5 Posts', 'the-post-grid' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
 			]
 		);
 
@@ -646,8 +765,13 @@ class CategoryBlock extends ElementorBase {
 		);
 
 		$this->end_controls_section();
+	}
 
-		// Count Style
+	/**
+	 * Card Style
+	 * @return void
+	 */
+	protected function card_style() {
 		$this->start_controls_section(
 			'card_style',
 			[
@@ -662,7 +786,7 @@ class CategoryBlock extends ElementorBase {
 				'label'      => esc_html__( 'Card Padding', 'the-post-grid' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .card-inner-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 
@@ -672,7 +796,7 @@ class CategoryBlock extends ElementorBase {
 				'label'              => esc_html__( 'Border Radius', 'the-post-grid' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ '%', 'px' ],
-				'selectors'          => [ '{{WRAPPER}} .card-inner-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'          => [ '{{WRAPPER}} .tpg-category-block-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 				'allowed_dimensions' => 'all',
 			]
 		);
@@ -693,7 +817,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'card_border',
 				'label'    => esc_html__( 'Border', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .card-inner-wrapper',
+				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper',
 			]
 		);
 
@@ -703,7 +827,7 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'card_background',
 				'label'          => esc_html__( 'Background', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .card-inner-wrapper',
+				'selector'       => '{{WRAPPER}} .tpg-category-block-wrapper',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -733,7 +857,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'card_border_hover',
 				'label'    => esc_html__( 'Border - Hover', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .card-inner-wrapper:hover',
+				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper:hover',
 			]
 		);
 
@@ -743,7 +867,7 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'card_background_hover',
 				'label'          => esc_html__( 'Background Hover', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .card-inner-wrapper:hover',
+				'selector'       => '{{WRAPPER}} .tpg-category-block-wrapper:hover',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -786,55 +910,58 @@ class CategoryBlock extends ElementorBase {
 		$grid_column_desktop = '0' !== $data['grid_column'] ? $data['grid_column'] : '24';
 		$grid_column_tab     = ! empty( $data['grid_column_tablet'] ) ? $data['grid_column_tablet'] : '4';
 		$grid_column_mobile  = ! empty( $data['grid_column_mobile'] ) ? $data['grid_column_mobile'] : '6';
-		$col_class           = "col-md-{$grid_column_desktop} col-sm-{$grid_column_tab} col-xs-{$grid_column_mobile}";
+		$col_class           = "col-md-{$grid_column_desktop} col-sm-{$grid_column_tab} col-xs-{$grid_column_mobile} clearfix";
 
 		$dynamic_classes = 'style-2' == $data['layout'] ? ' style-1' : '';
+		$dynamic_classes .= Fns::class_list( $data['attribute'] )
 		?>
 
-            <div class="tpg-category-block-wrapper clearfix <?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
-				<?php if ( is_array( $categories ) ) { ?>
-                <div class="row">
-					<?php
-					$sendData                     = [];
-					$sendData['layout']           = $data['layout'];
-					$sendData['image_size']       = $data['image_size'] ?? 'thumbnail';
-					$sendData['img_visibility']   = $data['img_visibility'];
-					$sendData['count_position']   = $data['count_position'];
-					$sendData['show_bracket']     = $data['show_bracket'];
-					$sendData['cat_tag']          = $data['cat_tag'];
-					$sendData['count_visibility'] = $data['count_visibility'];
-					$sendData['grid_column']      = $col_class;
+    <div class="tpg-category-block-wrapper clearfix rawadd-cat-<?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
+		<?php if ( is_array( $categories ) ) { ?>
+            <div class="row">
+				<?php
+				$sendData                     = [];
+				$sendData['layout']           = $data['layout'];
+				$sendData['image_size']       = $data['image_size'] ?? 'thumbnail';
+				$sendData['img_visibility']   = $data['img_visibility'];
+				$sendData['count_position']   = $data['count_position'];
+				$sendData['show_bracket']     = $data['show_bracket'];
+				$sendData['cat_tag']          = $data['cat_tag'];
+				$sendData['count_prefix']     = $data['count_prefix'];
+				$sendData['count_visibility'] = $data['count_visibility'];
+				$sendData['cat_hover_style']  = $data['cat_hover_style'];
+				$sendData['grid_column']      = $col_class;
 
-					$count = 1;
+				$count = 1;
 
-					foreach ( $categories as $cat ) {
-						if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
-							break;
-						}
-						$cat_bg    = get_term_meta( $cat, 'rawadd_category_color', true );
-						$cat_thumb = get_term_meta( $cat, 'rawadd_category_thumb', true );
-
-						$sendData['cat']            = $cat;
-						$sendData['cat_background'] = $cat_bg ? '#' . $cat_bg : '#565656';
-						$sendData['cat_image']      = $cat_thumb;
-						$sendData['term']           = get_term( $cat );
-
-
-						//Fns::tpg_template( $sendData );
-
-						Fns::get_template( "elementor/category-block/{$sendData['layout']}", $sendData );
-						$count ++;
+				foreach ( $categories as $cat ) {
+					if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
+						break;
 					}
-					?>
-                </div>
+					$cat_bg    = get_term_meta( $cat, 'rawadd_category_color', true );
+					$cat_thumb = get_term_meta( $cat, 'rawadd_category_thumb', true );
+
+					$sendData['cat']            = $cat;
+					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';
+					$sendData['cat_image']      = $cat_thumb;
+					$sendData['term']           = get_term( $cat );
+
+
+					//Fns::rawadd_template( $sendData );
+
+					Fns::get_template( "elementor/category-block/{$sendData['layout']}", $sendData );
+					$count ++;
+				}
+				?>
+            </div>
             </div>
 			<?php
-			} else {
-				?>
-                <p style="padding: 30px;background: #d1ecf1;"><?php echo esc_html__( 'Please choose few categories from the category lists.', 'the-post-grid' ); ?></p>
-				<?php
-			}
+		} else {
 			?>
+            <p style="padding: 30px;background: #d1ecf1;"><?php echo esc_html__( 'Please choose few categories from the category lists.', 'the-post-grid' ); ?></p>
+			<?php
+		}
+		?>
 
 		<?php
 	}

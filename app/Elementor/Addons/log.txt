@@ -1,24 +1,7 @@
-col-md-24 col-sm-4 col-xs-6
+Array
+(
+    [0] => title-background
+    [1] => count-background
+)
 
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
-
-col-md-24 col-sm-4 col-xs-6
 

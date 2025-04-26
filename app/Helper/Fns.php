@@ -91,7 +91,7 @@ class Fns {
 	 *
 	 * @return string
 	 */
-	public static function class_list( $clsses ): string {
+	public static function class_list( $clsses ) {
 		return trim( implode( ' ', $clsses ) );
 	}
 
@@ -114,7 +114,7 @@ class Fns {
 			'revision',
 			'nav_menu_item',
 			'elementor_library',
-			'tpg_builder',
+			'rawadd_builder',
 			'e-landing-page',
 			'elementor-raw_addons',
 		];

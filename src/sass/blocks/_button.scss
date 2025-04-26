@@ -114,6 +114,62 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 }
 
+/* Hover pulse
+ ***************************/
+.ripple-hover-pulse .rawadd-btn {
+    background: $buttonPrimary;
+    color: $white_color;
+
+    &:before {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        content: "";
+        position: absolute;
+        border-radius: var(--btnBorderRadius, 4px);
+        animation-duration: 1s;
+        -webkit-animation-duration: 1s;
+        border: 1px solid $buttonPrimary;
+    }
+    &:hover {
+        background: $buttonSecondary;
+        color: $white_color;
+
+        &:before {
+            border-color: $buttonSecondary;
+            -webkit-animation-name: hvr-ripple-out;
+            animation-name: hvr-ripple-out;
+        }
+    }
+}
+.ripple-bordered .btn-target-animation.rawadd-btn {
+    &:before, &:after {
+        border-radius: var(--btnBorderRadius, 4px);
+        border: 1px solid $buttonPrimary;
+    }
+}
+
+/* Ripple Out */
+@-webkit-keyframes hvr-ripple-out {
+    100% {
+        top: -12px;
+        right: -12px;
+        bottom: -12px;
+        left: -12px;
+        opacity: 0;
+    }
+}
+@keyframes hvr-ripple-out {
+    100% {
+        top: -12px;
+        right: -12px;
+        bottom: -12px;
+        left: -12px;
+        opacity: 0;
+    }
+}
+
 /* Button Ripple
  ***************************/
 .rawadd-btn-default .rawadd-btn {
@@ -692,7 +748,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
             position: absolute;
             background: $buttonPrimary;
             z-index: -1;
-            transition: all 0.3s ease;
+            transition: all 0.6s cubic-bezier(.52,1.64,.37,.66);
         }
 
         &:hover {

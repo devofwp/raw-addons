@@ -69,7 +69,7 @@ class GridLayout extends BlockBase {
 		</div>
 		<?php
 
-		do_action( 'tpg_elementor_script' );
+		do_action( 'rawadd_elementor_script' );
 
 		return ob_get_clean();
 	}
