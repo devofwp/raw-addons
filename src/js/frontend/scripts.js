@@ -27,35 +27,9 @@
             RawAddons.filterMenuUpdate(true, true);
 
             RawAddons.video();
-
-            RawAddons.mouseEffect()
         },
 
-        mouseEffect: function(){
-            if($(".rivax-mouse-cursor").length) {
 
-                $(document).on('mousemove', function(e) {
-                    var mouseX = e.clientX;
-                    var mouseY = e.clientY;
-
-                    $(".rivax-mouse-cursor").addClass('visible' );
-                    $(".rivax-mouse-cursor").css('transform', "translate(" + mouseX + "px, " + mouseY + "px)" );
-                });
-
-                $(document).on('mouseleave', function() {
-                    $(".rivax-mouse-cursor").removeClass('visible' );
-                });
-
-                var hoverSelectors = 'a, .popup-search-opener, .offcanvas-opener, .offcanvas-close, .popup-search-close, .toc-header-collapse, .dark-mode-switcher,' +
-                    ' .comments-compact-btn, .footer-canvas-menu-btn, button, input[type="button"], input[type="reset"], input[type="submit"]';
-
-                $('body').on('mouseenter', hoverSelectors, function() {
-                    $(".rivax-mouse-cursor").addClass('hovered' );
-                }).on('mouseleave', hoverSelectors, function() {
-                    $(".rivax-mouse-cursor").removeClass('hovered' );
-                });
-            }
-        },
         video: function(){
             console.log('asdfasdfasdf')
 

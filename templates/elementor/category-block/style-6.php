@@ -29,18 +29,19 @@ if ( ! defined( 'ABSPATH' ) ) {
         <!-- Category Name -->
 		<?php printf( "<%s class='category-name'>", esc_attr( $cat_tag ) ) ?>
         <a href="<?php echo esc_url( get_term_link( $term ) ) ?>"
-           class="rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
+           class="cat-link rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
 
                 <span class="category">
                     <?php echo esc_html( $term->name ) ?>
                 </span>
+        </a>
 
-			<?php if ( $count_visibility === 'yes' ) : ?>
-				<?php
-				$open_bracket  = $show_bracket === 'yes' ? "<span class='bracket'>(</span>" : "";
-				$close_bracket = $show_bracket === 'yes' ? "<span class='bracket'>)</span>" : '';
-				?>
-                <span class="count count-label">
+	    <?php if ( $count_visibility === 'yes' ) : ?>
+		    <?php
+		    $open_bracket  = $show_bracket === 'yes' ? "<span class='bracket'>(</span>" : "";
+		    $close_bracket = $show_bracket === 'yes' ? "<span class='bracket'>)</span>" : '';
+		    ?>
+            <span class="count count-label">
                         <?php Fns::html( $open_bracket . $term->count . $close_bracket ); ?>
 
                         <?php
@@ -49,8 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         }
                         ?>
                     </span>
-			<?php endif; ?>
-        </a>
+	    <?php endif; ?>
 		<?php printf( "</%s>", esc_attr( $cat_tag ) ) ?>
     </div>
 </div>

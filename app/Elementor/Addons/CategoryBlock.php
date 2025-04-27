@@ -10,6 +10,7 @@ namespace RawAddons\Elementor\Addons;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
@@ -76,27 +77,27 @@ class CategoryBlock extends ElementorBase {
 				'options'      => [
 					'style-1' => [
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-1.svg' ) ),
 					],
 					'style-2' => [
 						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-2.svg' ) ),
 					],
 					'style-3' => [
 						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-3.svg' ) ),
 					],
 					'style-4' => [
 						'title' => esc_html__( 'Layout 4', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-2.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-4.svg' ) ),
 					],
 					'style-5' => [
 						'title' => esc_html__( 'Layout 5', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-3.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-5.svg' ) ),
 					],
 					'style-6' => [
 						'title' => esc_html__( 'Layout 6', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-block-1.png' ) ),
+						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-6.svg' ) ),
 					],
 				],
 				'default'      => 'style-1',
@@ -106,21 +107,52 @@ class CategoryBlock extends ElementorBase {
 		);
 
 		$this->add_control(
-			'attribute',
+			'presets',
 			[
-				'label'       => esc_html__( 'Attribute', 'neeon-core' ),
-				'description' => esc_html__( 'You can add multiple attributes.', 'neeon-core' ),
+				'label'       => esc_html__( 'Presets', 'raw-addons' ),
+				'description' => esc_html__( 'You can add multiple presets; however, some presets may not be compatible with certain layouts.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
 				'options'     => [
-					'attribute-title-bg' => esc_html__( 'Title Background', 'neeon-core' ),
-					'attribute-count-bg' => esc_html__( 'Count Background', 'neeon-core' ),
+					'presets-title-bg'         => esc_html__( 'Add cat background', 'raw-addons' ),
+					'presets-count-bg'         => esc_html__( 'Add count background', 'raw-addons' ),
+					'presets-title-img-bottom' => esc_html__( 'Cat bottom of image', 'raw-addons' ),
+					'presets-title-img-center' => esc_html__( 'Cat center of image ', 'raw-addons' ),
+					'presets-overlay-flat'     => esc_html__( 'Add flat overlay', 'raw-addons' ),
+					'presets-overlay-gradient' => esc_html__( 'Add gradient overlay', 'raw-addons' ),
 				],
 			]
 		);
 
+        $this->add_responsive_control(
+            'cat_custom_bottom',
+            [
+                'label'      => __( 'Title Bottom', 'neuzin-core' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 300,
+                        'step' => .5,
+                    ],
+                ],
+                'condition' => [
+                    'presets' => 'presets-title-img-bottom',
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .card-inner-wrapper .category-name' => 'bottom:{{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
+		$this->add_control(
+			'layout_divider',
+			[
+				'type' => \Elementor\Controls_Manager::DIVIDER,
+			]
+		);
 		//presets-title-bottom
 
 		$this->add_responsive_control(
@@ -307,18 +339,10 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_spacing',
 			[
-				'label'              => esc_html__( 'Category Spacing', 'the-post-grid' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'selectors'          => [ '{{WRAPPER}} .category-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
-					'top'      => '',
-					'right'    => '',
-					'bottom'   => '',
-					'left'     => '',
-					'isLinked' => false,
-				],
+				'label'      => esc_html__( 'Category Margin', 'the-post-grid' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px' ],
+				'selectors'  => [ '{{WRAPPER}} .category-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 
@@ -616,6 +640,30 @@ class CategoryBlock extends ElementorBase {
 			]
 		);
 
+		$this->add_responsive_control(
+			'count_position',
+			[
+				'label'       => esc_html__( 'Label Position', 'the-post-grid' ),
+				'description' => esc_html__( 'Enter custom position. Eg. 23px 4px auto auto.', 'the-post-grid' ),
+				'type'        => Controls_Manager::DIMENSIONS,
+				'size_units'  => [ 'custom', 'px' ],
+				'condition'   => [
+					'layout' => 'style-5',
+				],
+				'default'     => [
+					'top'      => '23px',
+					'right'    => '3px',
+					'bottom'   => 'auto',
+					'left'     => 'auto',
+					'unit'     => 'custom',
+					'isLinked' => false,
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .count' => 'top:{{TOP}}{{UNIT}};right:{{RIGHT}}{{UNIT}};bottom:{{BOTTOM}}{{UNIT}};left:{{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
@@ -625,104 +673,6 @@ class CategoryBlock extends ElementorBase {
 			]
 		);
 
-		$this->add_control(
-			'count_position',
-			[
-				'label'   => esc_html__( 'Count Position', 'the-post-grid' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'thumb',
-				'options' => [
-					'thumb' => esc_html__( 'With Image', 'the-post-grid' ),
-					'title' => esc_html__( 'With Title', 'the-post-grid' ),
-				],
-			]
-		);
-
-		$this->add_control(
-			'count_absolute_position',
-			[
-				'label'        => esc_html__( 'Change Count Position', 'the-post-grid' ),
-				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => esc_html__( 'Default', 'the-post-grid' ),
-				'label_on'     => esc_html__( 'Custom', 'the-post-grid' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-				'condition'    => [ 'count_position' => [ 'thumb' ] ],
-			]
-		);
-
-		$this->start_popover();
-
-		$this->add_responsive_control(
-			'count_left_pos',
-			[
-				'label'      => esc_html__( 'Left Position', 'the-post-grid' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper .count-thumb' => 'left: {{SIZE}}px;right:auto;' ],
-
-			]
-		);
-		$this->add_responsive_control(
-			'count_top_pos',
-			[
-				'label'      => esc_html__( 'Top Position', 'the-post-grid' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper .count-thumb' => 'top: {{SIZE}}px;bottom:auto;' ],
-
-			]
-		);
-		$this->add_responsive_control(
-			'count_right_pos',
-			[
-				'label'      => esc_html__( 'Right Position', 'the-post-grid' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper .count-thumb' => 'right: {{SIZE}}px;left:auto;' ],
-
-			]
-		);
-		$this->add_responsive_control(
-			'count_bottom_pos',
-			[
-				'label'      => esc_html__( 'Bottom Position', 'the-post-grid' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => - 300,
-						'max'  => 300,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper .count-thumb' => 'bottom: {{SIZE}}px;top:auto;' ],
-
-			]
-		);
-
-		$this->end_popover();
 
 		$this->add_responsive_control(
 			'count_padding',
@@ -786,7 +736,7 @@ class CategoryBlock extends ElementorBase {
 				'label'      => esc_html__( 'Card Padding', 'the-post-grid' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .tpg-category-block-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .card-inner-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 
@@ -796,7 +746,7 @@ class CategoryBlock extends ElementorBase {
 				'label'              => esc_html__( 'Border Radius', 'the-post-grid' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ '%', 'px' ],
-				'selectors'          => [ '{{WRAPPER}} .tpg-category-block-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'          => [ '{{WRAPPER}} .card-inner-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow: hidden;' ],
 				'allowed_dimensions' => 'all',
 			]
 		);
@@ -817,7 +767,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'card_border',
 				'label'    => esc_html__( 'Border', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper',
+				'selector' => '{{WRAPPER}} .card-inner-wrapper',
 			]
 		);
 
@@ -827,7 +777,7 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'card_background',
 				'label'          => esc_html__( 'Background', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .tpg-category-block-wrapper',
+				'selector'       => '{{WRAPPER}} .card-inner-wrapper',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -840,6 +790,14 @@ class CategoryBlock extends ElementorBase {
 						'label' => 'Background Color 2',
 					],
 				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'category_wrap_box_shadow',
+				'selector' => '{{WRAPPER}} .card-inner-wrapper',
 			]
 		);
 
@@ -857,7 +815,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'card_border_hover',
 				'label'    => esc_html__( 'Border - Hover', 'the-post-grid' ),
-				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper:hover',
+				'selector' => '{{WRAPPER}} .card-inner-wrapper:hover',
 			]
 		);
 
@@ -867,7 +825,7 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'card_background_hover',
 				'label'          => esc_html__( 'Background Hover', 'the-post-grid' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .tpg-category-block-wrapper:hover',
+				'selector'       => '{{WRAPPER}} .card-inner-wrapper:hover',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -880,6 +838,14 @@ class CategoryBlock extends ElementorBase {
 						'label' => 'Background Color 2',
 					],
 				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'category_wrap_box_shadow:hover',
+				'selector' => '{{WRAPPER}} .card-inner-wrapper:hover',
 			]
 		);
 
@@ -912,8 +878,9 @@ class CategoryBlock extends ElementorBase {
 		$grid_column_mobile  = ! empty( $data['grid_column_mobile'] ) ? $data['grid_column_mobile'] : '6';
 		$col_class           = "col-md-{$grid_column_desktop} col-sm-{$grid_column_tab} col-xs-{$grid_column_mobile} clearfix";
 
-		$dynamic_classes = 'style-2' == $data['layout'] ? ' style-1' : '';
-		$dynamic_classes .= Fns::class_list( $data['attribute'] )
+		$dynamic_classes = '';
+//		$dynamic_classes = 'style-2' == $data['layout'] ? ' style-1' : '';
+		$dynamic_classes .= ' ' . Fns::class_list( (array) $data['presets'] )
 		?>
 
     <div class="tpg-category-block-wrapper clearfix rawadd-cat-<?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
@@ -924,7 +891,6 @@ class CategoryBlock extends ElementorBase {
 				$sendData['layout']           = $data['layout'];
 				$sendData['image_size']       = $data['image_size'] ?? 'thumbnail';
 				$sendData['img_visibility']   = $data['img_visibility'];
-				$sendData['count_position']   = $data['count_position'];
 				$sendData['show_bracket']     = $data['show_bracket'];
 				$sendData['cat_tag']          = $data['cat_tag'];
 				$sendData['count_prefix']     = $data['count_prefix'];

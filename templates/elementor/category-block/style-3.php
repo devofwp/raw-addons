@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <!-- Category Name -->
 		<?php printf( "<%s class='category-name'>", esc_attr( $cat_tag ) ) ?>
         <a href="<?php echo esc_url( get_term_link( $term ) ) ?>"
-           class="rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
+           class="cat-link rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
 
                 <span class="category">
                     <?php echo esc_html( $term->name ) ?>
