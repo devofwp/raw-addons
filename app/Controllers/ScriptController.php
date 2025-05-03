@@ -60,6 +60,12 @@ class ScriptController {
 				'footer' => true,
 			],
 			[
+				'handle' => 'particles',
+				'src'    => RAW_ADDONS_BASE_URL . "assets/lib/particles/particles{$this->min_suffix}.js",
+				'deps'   => '',
+				'footer' => true,
+			],
+			[
 				'handle' => 'newsticker',
 				'src'    => RAW_ADDONS_BASE_URL . "assets/lib/newsticker/newsticker.min.js",
 				'deps'   => '',

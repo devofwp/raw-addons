@@ -41,6 +41,7 @@ use RawAddons\Elementor\Addons\ListsItem;
 use RawAddons\Elementor\Addons\NewsTicker;
 use RawAddons\Elementor\Addons\CategoryBlock;
 use RawAddons\Elementor\Addons\Team;
+use RawAddons\Elementor\Addons\Particals;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -145,6 +146,7 @@ class ElementorController {
 			ListsItem::class,
 			NewsTicker::class,
 			Team::class,
+			Particals::class,
 //			Test::class,
 		] );
 		foreach ( $widgets as $class ) {
