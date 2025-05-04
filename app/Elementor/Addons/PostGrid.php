@@ -106,11 +106,11 @@ class PostGrid extends ElementorBase {
 		if ( $is_masonry ) {
 			wp_enqueue_script( 'jquery-masonry' );
 		}
-		$default_path = null;
-		if ( ! in_array( $layout, [ 'grid-1', 'hover-1', 'list-1' ] ) ) {
-			$default_path = untrailingslashit( RAW_ADDONS_PRO_BASE_DIR ) . '/templates/';
-		}
-
+//		$default_path = null;
+//		if ( ! in_array( $layout, [ 'grid-1', 'hover-1', 'list-1' ] ) ) {
+//			$default_path = untrailingslashit( RAW_ADDONS_PRO_BASE_DIR ) . '/templates/';
+//		}
+		$is_pro_layout = ! in_array( $layout, [ 'grid-1', 'hover-1', 'list-1' ] );
 		do_action( 'raw_addon_before_post_grid', $sendData );
 		?>
         <div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"
@@ -133,7 +133,7 @@ class PostGrid extends ElementorBase {
 							$sendData['count']                = $count;
 							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count ); ?>
                             <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
-								<?php Fns::get_template( "elementor/post-grid/{$sendData['layout']}", $sendData, '', $default_path ); ?>
+								<?php Fns::get_template( "elementor/post-grid/{$sendData['layout']}", $sendData, $is_pro_layout ); ?>
                             </article>
 							<?php
 							$count ++;

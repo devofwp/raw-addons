@@ -6,14 +6,14 @@
  * Ajax Search
  */
 
-namespace RawAddons\Hooks;
-use RawAddons\Traits\SingletonTraits;
+namespace RawAddons\Ajax;
 use RawAddons\Helper\Fns;
+use RawAddons\Traits\SingletonTraits;
 
 /**
  * AjaxSearch Class
  */
-class AjaxHooks {
+class Ajax {
 
 	use SingletonTraits;
 

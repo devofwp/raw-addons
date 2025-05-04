@@ -408,7 +408,6 @@ class Particals extends ElementorBase {
 		}
 
 		// 2. Particle color
-        error_log(print_r($settings['particles_color'], true)."\n\n", 3, __DIR__.'/log.txt');
 		if ( ! empty( $settings['particles_color'] ) ) {
 			$colorList                                         = wp_list_pluck( $settings['particles_color'], 'list_color' );
 			$particles_settings['particles']['color']['value'] = $colorList;
@@ -424,16 +423,12 @@ class Particals extends ElementorBase {
 			$particles_settings['particles']['size']['value'] = (float) $settings['particles_size']['size'];
 		}
 
-
 		// 6. Particle movement speed
 		if ( isset( $settings['particles_speed']['size'] ) ) {
 			$particles_settings['particles']['move']['speed'] = (float) $settings['particles_speed']['size'];
 		}
 
-
 		return $particles_settings;
-
-
 	}
 
 	protected function render() {

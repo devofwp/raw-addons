@@ -690,7 +690,7 @@
         // with skill bar
         ProgressBar: function () {
             var counter = true;
-            $(".counter-appear").appear();
+            // $(".counter-appear").appear();
             $(".counter-appear").on("appear", function () {
                 if (counter) {
                     // with skill bar

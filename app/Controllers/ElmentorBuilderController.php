@@ -16,7 +16,6 @@ class ElmentorBuilderController {
 
 	public $nonce_action = 'rawadd_metabox_nonce';
 	public $nonce_field = 'rawadd_metabox_nonce_secret';
-
 	public static $post_type = 'elementor-raw_addons';
 
 	/**

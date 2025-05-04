@@ -33,7 +33,7 @@ trait PostTraits {
 		$object->start_controls_section(
 			'rawadd_post_grid',
 			[
-				'label' => esc_html__( 'Post Grid', 'raw-addons' ),
+				'label' => esc_html__( 'Layouts', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -182,6 +182,36 @@ trait PostTraits {
 				],
 			]
 		);
+
+
+		$this->add_responsive_control(
+			'list_v_alignment',
+			[
+				'label'     => esc_html__( 'Vertical Align', 'elementor' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'flex-start' => [
+						'title' => esc_html__( 'Start', 'elementor' ),
+						'icon'  => 'eicon-v-align-top',
+					],
+					'center'     => [
+						'title' => esc_html__( 'Center', 'elementor' ),
+						'icon'  => 'eicon-v-align-middle',
+					],
+					'flex-end'   => [
+						'title' => esc_html__( 'End', 'elementor' ),
+						'icon'  => 'eicon-v-align-bottom',
+					],
+				],
+				'condition' => [
+					'layout' => [ 'list-1', 'list-2', 'list-3' ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .blog-post-card .article-inner-wrapper' => 'align-items: {{VALUE}}',
+				],
+			]
+		);
+
 
 		$object->add_control(
 			'field_visibility',
@@ -815,6 +845,20 @@ trait PostTraits {
 				]
 			);
 		}
+
+		$object->add_control(
+			'thumb_hover_effect',
+			[
+				'label'        => __( 'Thumb Hover Effect', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					'zoon-in'  => __( 'Zoon In', 'raw-addons' ),
+					'zoon-out' => __( 'Zoon Out', 'raw-addons' ),
+				],
+				'prefix_class' => 'img-hover-',
+				'default'      => '',
+			]
+		);
 
 		$object->add_responsive_control(
 			'image_gap_list',
