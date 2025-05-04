@@ -190,11 +190,14 @@ class Thumbnail {
 				<?php endif; ?>
 				<?php edit_post_link( 'Edit' ); ?>
             </figure><!-- .post-thumbnail -->
+
+	        <?php
+	        if ( $single ) {
+		        self::thumb_description();
+	        }
+            ?>
         </div>
 		<?php
-		if ( $single ) {
-			self::thumb_description();
-		}
 	}
 
 	/**
@@ -228,11 +231,13 @@ class Thumbnail {
 			<?php endif; ?>
 				<?php edit_post_link( 'Edit' ); ?>
             </figure><!-- .post-thumbnail -->
+            <?php
+            if ( $single ) {
+	            self::thumb_description();
+            }
+            ?>
         </div>
 		<?php
-		if ( $single ) {
-			self::thumb_description();
-		}
 	}
 
 

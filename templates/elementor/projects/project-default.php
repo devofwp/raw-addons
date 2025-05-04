@@ -36,7 +36,7 @@ $force_exclude = false;
 
 	<div class="entry-wrapper">
 		<header class="entry-header">
-			<?php Fns::post_title_with_tag( $title_tag ); ?>
+			<?php Fns::print_title_with_tag( $title_tag ); ?>
 		</header>
 		<?php
 

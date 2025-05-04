@@ -42,7 +42,7 @@ use Elementor\Icons_Manager;
 			}
 			?>
 
-			<?php Fns::post_title_with_tag( $title_tag ); ?>
+			<?php Fns::print_title_with_tag( $title_tag ); ?>
 		</header>
 
 		<?php

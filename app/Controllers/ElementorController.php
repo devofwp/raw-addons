@@ -45,8 +45,6 @@ class ElementorController {
 			'SectionTitle',
 			'Button',
 			'Slider',
-			'Shape',
-			'Counter',
 			'Marquee',
 			'Rating',
 			'InfoBox',

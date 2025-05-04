@@ -22,7 +22,7 @@ use RawAddons\Modules\Thumbnail;
 				Fns::separate_meta('rawadd-project');
 				?>
 
-				<?php Fns::post_title_with_tag( $title_tag ); ?>
+				<?php Fns::print_title_with_tag( $title_tag ); ?>
 			</header>
 
 			<?php if ( raw_addons_option( 'rawadd_meta_visibility' ) ) {

@@ -273,7 +273,7 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function post_title_with_tag( $title_tag, $class = 'entry-title default-max-width' ) {
+	public static function print_title_with_tag( $title_tag, $content='', $class = 'entry-title default-max-width' ) {
 		$title = sprintf( "<a href='%s'>%s</a>", get_permalink(), get_the_title() );
 		Fns::allow_html_tag( $title, $title_tag, 'entry-title default-max-width' );
 	}

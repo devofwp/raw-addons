@@ -9,11 +9,7 @@ namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
-use Elementor\Group_Control_Border;
-use Elementor\Group_Control_Typography;
-use Elementor\Icons_Manager;
 use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
 use RawAddons\Traits\ButtonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -74,7 +70,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_general_slider',
 			[
-				'label' => __( 'Slider', 'gymedge-core' ),
+				'label' => __( 'Slider', 'raw-addons' ),
 			]
 		);
 
@@ -83,7 +79,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label'      => __( 'Upload Image', 'gymedge-core' ),
+				'label'      => __( 'Upload Image', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::MEDIA,
 				'media_type' => [ 'image', 'video' ],
 				'default'    => [
@@ -95,9 +91,9 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_subtitle',
 			[
-				'label'       => __( 'Subtitle', 'gymedge-core' ),
+				'label'       => __( 'Subtitle', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'gymedge-core' ),
+				'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'raw-addons' ),
 				'label_block' => true,
 				'rows'        => 4,
 			]
@@ -106,7 +102,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title',
 			[
-				'label'       => __( 'Title', 'gymedge-core' ),
+				'label'       => __( 'Title', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'default'     => 'Discover the latest <br><span>fashion trends</span>',
 				'label_block' => true,
@@ -117,7 +113,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_description',
 			[
-				'label'       => __( 'Description', 'gymedge-core' ),
+				'label'       => __( 'Description', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXTAREA,
 				'default'     => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 				'label_block' => true,
@@ -128,9 +124,9 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_link',
 			[
-				'label'       => __( 'Button Link', 'gymedge-core' ),
+				'label'       => __( 'Button Link', 'raw-addons' ),
 				'type'        => Controls_Manager::URL,
-				'placeholder' => __( 'https://your-link.com', 'gymedge-core' ),
+				'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
 				'show_label'  => false,
 			]
 		);
@@ -138,7 +134,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_animation',
 			[
-				'label'     => __( 'Additional Settings', 'gymedge-core' ),
+				'label'     => __( 'Additional Settings', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -193,10 +189,10 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title_popover_toggle',
 			[
-				'label'        => __( 'Animation Settings', 'gymedge-core' ),
+				'label'        => __( 'Animation Settings', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => __( 'Default', 'gymedge-core' ),
-				'label_on'     => __( 'Custom', 'gymedge-core' ),
+				'label_off'    => __( 'Default', 'raw-addons' ),
+				'label_on'     => __( 'Custom', 'raw-addons' ),
 				'return_value' => 'yes',
 				'classes'      => 'should-inline-popover',
 			]
@@ -205,13 +201,13 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_bg_animation',
 			[
-				'label'   => __( 'Background Animation', 'gymedge-core' ),
+				'label'   => __( 'Background Animation', 'raw-addons' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'zoom-in',
 				'options' => [
-					'zoom-in'  => __( 'Zoom In', 'gymedge-core' ),
-					'zoom-out' => __( 'Zoom Out', 'gymedge-core' ),
-					''         => __( 'None', 'gymedge-core' ),
+					'zoom-in'  => __( 'Zoom In', 'raw-addons' ),
+					'zoom-out' => __( 'Zoom Out', 'raw-addons' ),
+					''         => __( 'None', 'raw-addons' ),
 				],
 			]
 		);
@@ -232,7 +228,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'text_align',
 			[
-				'label'     => __( 'Text Align', 'gymedge-core' ),
+				'label'     => __( 'Text Align', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
@@ -240,7 +236,7 @@ class Slider extends ElementorBase {
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'gymedge-core' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
@@ -332,17 +328,17 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'sliders',
 			[
-				'label'       => __( 'Slider Items', 'gymedge-core' ),
+				'label'       => __( 'Slider Items', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'gymedge-core' ),
+						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'raw-addons' ),
 						'slider_title'       => 'Discover the latest <br><span>fashion trends</span>',
 						'slider_description' => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 					],
 					[
-						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'gymedge-core' ),
+						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'raw-addons' ),
 						'slider_title'       => 'Explore the great <br><span>outdoors today</span>',
 						'slider_description' => 'Get ready for your next adventure with durable, weather-resistant, and stylish gear. <br>Discover top-quality equipment built for explorers.',
 					],
@@ -354,12 +350,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'animation_overflow',
 			[
-				'label'     => __( 'Animation Overflow', 'gymedge-core' ),
+				'label'     => __( 'Animation Overflow', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'inherit',
 				'options'   => [
-					'hidden'  => __( 'Hidden', 'gymedge-core' ),
-					'inherit' => __( 'None', 'gymedge-core' ),
+					'hidden'  => __( 'Hidden', 'raw-addons' ),
+					'inherit' => __( 'None', 'raw-addons' ),
 				],
 				'selectors' => [
 					"{{WRAPPER}} .rawadd-animate-wrap" => 'overflow: {{VALUE}}',
@@ -390,21 +386,21 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_additional_options',
 			[
-				'label' => __( 'Additional Options', 'gymedge-core' ),
+				'label' => __( 'Additional Options', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'navigation',
 			[
-				'label'   => __( 'Navigation', 'gymedge-core' ),
+				'label'   => __( 'Navigation', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'arrows',
 				'options' => [
-					'both'   => __( 'Arrows and Dots', 'gymedge-core' ),
-					'arrows' => __( 'Arrows', 'gymedge-core' ),
-					'dots'   => __( 'Dots', 'gymedge-core' ),
-					'none'   => __( 'None', 'gymedge-core' ),
+					'both'   => __( 'Arrows and Dots', 'raw-addons' ),
+					'arrows' => __( 'Arrows', 'raw-addons' ),
+					'dots'   => __( 'Dots', 'raw-addons' ),
+					'none'   => __( 'None', 'raw-addons' ),
 				],
 			]
 		);
@@ -412,7 +408,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_height',
 			[
-				'label'      => __( 'Slider Height', 'gymedge-core' ),
+				'label'      => __( 'Slider Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
 				'range'      => [
@@ -439,7 +435,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_padding',
 			[
-				'label'      => __( 'Slider Padding', 'gymedge-core' ),
+				'label'      => __( 'Slider Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -451,12 +447,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'effect',
 			[
-				'label'   => __( 'Effect', 'gymedge-core' ),
+				'label'   => __( 'Effect', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'slide',
 				'options' => [
-					'slide' => __( 'Slide', 'gymedge-core' ),
-					'fade'  => __( 'Fade', 'gymedge-core' ),
+					'slide' => __( 'Slide', 'raw-addons' ),
+					'fade'  => __( 'Fade', 'raw-addons' ),
 				],
 			]
 		);
@@ -482,12 +478,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'direction',
 			[
-				'label'     => __( 'Direction', 'gymedge-core' ),
+				'label'     => __( 'Direction', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'horizontal',
 				'options'   => [
-					'horizontal' => __( 'Horizontal', 'gymedge-core' ),
-					'vertical'   => __( 'Vertical', 'gymedge-core' ),
+					'horizontal' => __( 'Horizontal', 'raw-addons' ),
+					'vertical'   => __( 'Vertical', 'raw-addons' ),
 				],
 				'condition' => [
 					'effect' => 'slide',
@@ -498,12 +494,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'   => __( 'Autoplay', 'gymedge-core' ),
+				'label'   => __( 'Autoplay', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __( 'Yes', 'gymedge-core' ),
-					'no'  => __( 'No', 'gymedge-core' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 
 			]
@@ -512,12 +508,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_hover',
 			[
-				'label'       => __( 'Pause on Hover', 'gymedge-core' ),
+				'label'       => __( 'Pause on Hover', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'yes',
 				'options'     => [
-					'yes' => __( 'Yes', 'gymedge-core' ),
-					'no'  => __( 'No', 'gymedge-core' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 				'condition'   => [
 					'autoplay' => 'yes',
@@ -529,12 +525,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_interaction',
 			[
-				'label'     => __( 'Pause on Interaction', 'gymedge-core' ),
+				'label'     => __( 'Pause on Interaction', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'yes',
 				'options'   => [
-					'yes' => __( 'Yes', 'gymedge-core' ),
-					'no'  => __( 'No', 'gymedge-core' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 				'condition' => [
 					'autoplay' => 'yes',
@@ -545,7 +541,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'       => __( 'Autoplay Speed', 'gymedge-core' ),
+				'label'       => __( 'Autoplay Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 5000,
 				'condition'   => [
@@ -559,12 +555,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'infinite',
 			[
-				'label'   => __( 'Infinite Loop', 'gymedge-core' ),
+				'label'   => __( 'Infinite Loop', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __( 'Yes', 'gymedge-core' ),
-					'no'  => __( 'No', 'gymedge-core' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 			]
 		);
@@ -572,7 +568,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'label'       => __( 'Animation Speed', 'gymedge-core' ),
+				'label'       => __( 'Animation Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 500,
 				'render_type' => 'none',
@@ -586,7 +582,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'title_style',
 			[
-				'label' => __( 'Title Settings', 'gymedge-core' ),
+				'label' => __( 'Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -595,7 +591,7 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => __( 'Typography', 'gymedge-core' ),
+				'label'    => __( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap h2',
 			]
 		);
@@ -603,7 +599,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => __( 'Title Color', 'gymedge-core' ),
+				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => [
@@ -615,7 +611,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'title_color_2',
 			[
-				'label'     => __( 'Title Color - 2', 'gymedge-core' ),
+				'label'     => __( 'Title Color - 2', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .slider_title_wrap h2 span' => 'color: {{VALUE}};',
@@ -626,7 +622,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'title_margin_bottom',
 			[
-				'label'      => __( 'Margin Bottom', 'gymedge-core' ),
+				'label'      => __( 'Margin Bottom', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -653,7 +649,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'subtitle_style',
 			[
-				'label' => __( 'Sub Title Settings', 'gymedge-core' ),
+				'label' => __( 'Sub Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -662,7 +658,7 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => __( 'Typography', 'gymedge-core' ),
+				'label'    => __( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider_sub_title_wrap h4',
 			]
 		);
@@ -670,7 +666,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'subtitle_color',
 			[
-				'label'     => __( 'Sub Title Color', 'gymedge-core' ),
+				'label'     => __( 'Sub Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .slider_sub_title_wrap h4' => 'color: {{VALUE}};',
@@ -704,7 +700,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'description_style',
 			[
-				'label' => __( 'Description Settings', 'gymedge-core' ),
+				'label' => __( 'Description Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -713,7 +709,7 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typography',
-				'label'    => __( 'Typography', 'gymedge-core' ),
+				'label'    => __( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .rawadd-slider-wrapper .slider_description',
 			]
 		);
@@ -721,7 +717,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'description_color',
 			[
-				'label'     => __( 'Description Color', 'gymedge-core' ),
+				'label'     => __( 'Description Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .slider_description' => 'color: {{VALUE}};',
@@ -760,7 +756,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__( 'Button Settings', 'gymedge-core' ),
+				'label' => esc_html__( 'Button Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -792,7 +788,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'slider_style',
 			[
-				'label'     => __( 'Carousel Settings', 'gymedge-core' ),
+				'label'     => __( 'Carousel Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'navigation' => [ 'arrows', 'dots', 'both' ],
@@ -803,7 +799,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_arrows',
 			[
-				'label'     => __( 'Arrows', 'gymedge-core' ),
+				'label'     => __( 'Arrows', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -815,12 +811,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrow_visibility',
 			[
-				'label'     => __( 'Arrow Visibility', 'gymedge-core' ),
+				'label'     => __( 'Arrow Visibility', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::SELECT,
 				'default'   => 'visible-always',
 				'options'   => [
-					'visible-always'   => __( 'Always Visible', 'gymedge-core' ),
-					'visible-on-hover' => __( 'Visible on hover', 'gymedge-core' ),
+					'visible-always'   => __( 'Always Visible', 'raw-addons' ),
+					'visible-on-hover' => __( 'Visible on hover', 'raw-addons' ),
 				],
 				'condition' => [
 					'navigation' => [ 'arrows', 'both' ],
@@ -831,7 +827,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrow_position',
 			[
-				'label'      => __( 'Arrow Position', 'gymedge-core' ),
+				'label'      => __( 'Arrow Position', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -854,7 +850,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_size',
 			[
-				'label'     => __( 'Font Size', 'gymedge-core' ),
+				'label'     => __( 'Font Size', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -874,7 +870,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_width_height',
 			[
-				'label'     => __( 'Width / Height', 'gymedge-core' ),
+				'label'     => __( 'Width / Height', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -894,7 +890,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_radius',
 			[
-				'label'     => __( 'Border Radius', 'gymedge-core' ),
+				'label'     => __( 'Border Radius', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -918,14 +914,14 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'arrow_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'gymedge-core' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'arrows_color',
 			[
-				'label'     => __( 'Color', 'gymedge-core' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};',
@@ -939,7 +935,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color',
 			[
-				'label'     => __( 'Background Color', 'gymedge-core' ),
+				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};',
@@ -954,7 +950,7 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'      => 'border',
-				'label'     => __( 'Arrow Border', 'gymedge-core' ),
+				'label'     => __( 'Arrow Border', 'raw-addons' ),
 				'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button',
 				'condition' => [
 					'navigation' => [ 'arrows', 'both' ],
@@ -967,14 +963,14 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'arrow_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'gymedge-core' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'arrows_color_hover',
 			[
-				'label'     => __( 'Color', 'gymedge-core' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};',
@@ -988,7 +984,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color_hover',
 			[
-				'label'     => __( 'Background Color', 'gymedge-core' ),
+				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
@@ -1003,7 +999,7 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'      => 'border_hover',
-				'label'     => __( 'Arrow Border', 'gymedge-core' ),
+				'label'     => __( 'Arrow Border', 'raw-addons' ),
 				'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover',
 				'condition' => [
 					'navigation' => [ 'arrows', 'both' ],
@@ -1018,7 +1014,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_dots',
 			[
-				'label'     => __( 'Dots', 'gymedge-core' ),
+				'label'     => __( 'Dots', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -1030,12 +1026,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_position',
 			[
-				'label'        => __( 'Position', 'gymedge-core' ),
+				'label'        => __( 'Position', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'outside',
 				'options'      => [
-					'outside' => __( 'Outside', 'gymedge-core' ),
-					'inside'  => __( 'Inside', 'gymedge-core' ),
+					'outside' => __( 'Outside', 'raw-addons' ),
+					'inside'  => __( 'Inside', 'raw-addons' ),
 				],
 				'prefix_class' => 'elementor-pagination-position-',
 				'condition'    => [
@@ -1047,7 +1043,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_size',
 			[
-				'label'     => __( 'Size', 'gymedge-core' ),
+				'label'     => __( 'Size', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1067,7 +1063,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_color',
 			[
-				'label'     => __( 'Color', 'gymedge-core' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .swiper-pagination-bullet' => 'background: {{VALUE}};',

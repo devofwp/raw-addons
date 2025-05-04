@@ -1,63 +1,81 @@
 @use '../abstract' as *;
 // Marquee slider
 .rawadd-marquee-slider {
-	position: relative;
-	.rawadd-marquee {
-		width: 100%;
-		overflow: hidden;
-		white-space: nowrap;
-		background-color: #00030C;
-		padding: 20px;
-		line-height: 1;
-		&.marquee-left {
-			.rawadd-marquee-item {
-				display: inline-block;
-				will-change: transform;
-				animation: marquee_left 40s linear infinite;
-			}
-		}
-		&.marquee-right {
-			.rawadd-marquee-item {
-				display: inline-block;
-				will-change: transform;
-				animation: marquee_right 40s linear infinite;
-			}
-		}
-		&:hover {
-			.rawadd-marquee-item {
-				animation-play-state: paused;
-			}
-		}
-	}
+    --marqueBg: #00030C;
+    --titleColor: #{$white_color};
+    --titleHover: #{$primary_color};
+    --iconSize: 22px;
+    position: relative;
 
-	.rawadd-marquee-item {
-		.entry-title {
-			display: inline-flex;
-			align-items: center;
-			font-size: 24px;
-			font-weight: 700;
-			line-height: 1.4;
-			position: relative;
-			margin-bottom: 0;
-			text-transform: uppercase;
-			color: $white_color;
-			a {
-				color: $white_color;
-				&:hover {
-					color: $primary_color;
-				}
-			}
-		}
-		.title-gradient {
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-		.icon-holder {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 120px;
-			text-align: center;
-		}
-	}
+    .rawadd-marquee {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        background-color: var(--marqueBg);
+        padding: 20px;
+        line-height: 1;
+
+        &.marquee-left {
+            .rawadd-marquee-item {
+                display: inline-block;
+                will-change: transform;
+                animation: marquee_left 40s linear infinite;
+            }
+        }
+
+        &.marquee-right {
+            .rawadd-marquee-item {
+                display: inline-block;
+                will-change: transform;
+                animation: marquee_right 40s linear infinite;
+            }
+        }
+
+        &:hover {
+            .rawadd-marquee-item {
+                animation-play-state: paused;
+            }
+        }
+    }
+
+    .rawadd-marquee-item {
+        .entry-title {
+            display: inline-flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.4;
+            position: relative;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            color: var(--titleColor);
+
+            a {
+                color: var(--titleColor);
+
+                &:hover {
+                    color: var(--titleHover);
+                }
+            }
+        }
+
+        .title-gradient {
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .icon-holder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            text-align: center;
+            font-size: var(--iconSize);
+
+            svg {
+                width: 1em;
+                height: 1em;
+            }
+        }
+    }
 }

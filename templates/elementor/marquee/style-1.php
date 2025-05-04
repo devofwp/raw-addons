@@ -3,76 +3,49 @@
  * @author  DevofWP
  * @since   1.0
  * @version 1.0
- * @var $heading_tag                string
- * @var $marquee_direction          string
- * @var $icon_type                  string
- * @var $bgicon                     string
- * @var $image                      string
- * @var $items                      string
- * @var $gradient_display           string
+ * @var $heading_tag
+ * @var $marquee_direction
+ * @var $icon_type
+ * @var $marquee_icon
+ * @var $image
+ * @var $items
+ * @var $gradient_display
  */
+
 use Elementor\Icons_Manager;
+use RawAddons\Helper\Fns;
 
 ?>
 <div class="rawadd-marquee-slider">
-    <div class="rawadd-marquee <?php echo esc_attr( $marquee_direction );?>">
+    <div class="rawadd-marquee <?php echo esc_attr( $marquee_direction ); ?>">
+		<?php for ( $i = 1;
+		$i <= 2;
+		$i ++ ){ ?>
+	    <?php ; ?>
         <div class="rawadd-marquee-item">
-	        <?php foreach ( $items as $item ) :
+			<?php foreach ( $items as $item ) :
+
 			$attr = '';
-			if ( !empty( $item['url']['url'] ) ) {
-				$attr  = 'href="' . $item['url']['url'] . '"';
-				$attr .= !empty( $item['url']['is_external'] ) ? ' target="_blank"' : '';
-				$attr .= !empty( $item['url']['nofollow'] ) ? ' rel="nofollow"' : '';
+			if ( ! empty( $item['link']['url'] ) ) {
+				$attr  = 'href="' . $item['link']['url'] . '"';
+				$attr  .= ! empty( $item['link']['is_external'] ) ? ' target="_blank"' : '';
+				$attr  .= ! empty( $item['link']['nofollow'] ) ? ' rel="nofollow"' : '';
 				$title = '<a ' . $attr . '>' . $item['title'] . '</a>';
 			} else {
 				$title = $item['title'];
 			}
 			?>
-            <<?php echo esc_attr( $heading_tag ); ?> class="entry-title <?php if( $gradient_display == 'yes' ) { ?>title-gradient<?php } ?>">
-	        <?php  if('icon' == $icon_type || 'image' == $icon_type) : ?>
+            <<?php echo esc_attr( $heading_tag ); ?> class="entry-title <?php if ( $gradient_display == 'yes' ) { ?>title-gradient<?php } ?>">
                 <span class="icon-holder">
-			        <?php
-			        if('icon' == $icon_type) {
-				        Icons_Manager::render_icon( $bgicon );
-			        } elseif ('image' == $icon_type) {
-				        echo wp_get_attachment_image( $image['id'], 'full' );
-			        }
-			        ?>
+                    <?php Icons_Manager::render_icon( $marquee_icon ); ?>
                 </span>
-	        <?php endif; ?>
-			<?php echo wp_kses_post( $title );?>
-            </<?php echo esc_attr( $heading_tag ); ?>>
-		    <?php endforeach; ?>
-        </div>
-        <div class="rawadd-marquee-item">
-            <?php foreach ( $items as $item ) :
-            $attr = '';
-            if ( !empty( $item['url']['url'] ) ) {
-                $attr  = 'href="' . $item['url']['url'] . '"';
-                $attr .= !empty( $item['url']['is_external'] ) ? ' target="_blank"' : '';
-                $attr .= !empty( $item['url']['nofollow'] ) ? ' rel="nofollow"' : '';
-                $title = '<a ' . $attr . '>' . $item['title'] . '</a>';
-            } else {
-                $title = $item['title'];
-            }
-            ?>
-            <<?php echo esc_attr( $heading_tag ); ?> class="entry-title <?php if( $gradient_display == 'yes' ) { ?>title-gradient<?php } ?>">
+                <?php echo Fns::html( $title ); ?>
+             </<?php echo esc_attr( $heading_tag ); ?>>
 
-            <?php  if('icon' == $icon_type || 'image' == $icon_type) : ?>
-                <span class="icon-holder">
-                    <?php
-                    if('icon' == $icon_type) {
-                        Icons_Manager::render_icon( $bgicon );
-                    } elseif ('image' == $icon_type) {
-                        echo wp_get_attachment_image( $image['id'], 'full' );
-                    }
-                    ?>
-                </span>
-            <?php endif; ?>
 
-            <?php echo wp_kses_post( $title );?>
-            </<?php echo esc_attr( $heading_tag ); ?>>
-            <?php endforeach; ?>
-        </div>
+
+	<?php endforeach; ?>
     </div>
+	<?php }; ?>
+</div>
 </div>
