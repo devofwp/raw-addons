@@ -17,7 +17,7 @@ use RawAddons\Helper\Fns;
 
 ?>
 <div class="rawadd-marquee-slider">
-    <div class="rawadd-marquee <?php echo esc_attr( $marquee_direction ); ?>">
+    <div class="rawadd-marquee-inner <?php echo esc_attr( $marquee_direction ); ?>">
 		<?php for ( $i = 1;
 		$i <= 2;
 		$i ++ ){ ?>

@@ -1,13 +1,16 @@
 @use '../abstract' as *;
 // Marquee slider
 .rawadd-marquee-slider {
-    --marqueBg: #00030C;
-    --titleColor: #{$white_color};
+    --marqueBg: #FFFFFF;
+    --titleColor: #212121;
     --titleHover: #{$primary_color};
     --iconSize: 22px;
+    --animationSpeed: 40s;
+    --itemGap: 15px;
+
     position: relative;
 
-    .rawadd-marquee {
+    .rawadd-marquee-inner {
         width: 100%;
         overflow: hidden;
         white-space: nowrap;
@@ -17,17 +20,15 @@
 
         &.marquee-left {
             .rawadd-marquee-item {
-                display: inline-block;
                 will-change: transform;
-                animation: marquee_left 40s linear infinite;
+                animation: marquee_left var(--animationSpeed) linear infinite;
             }
         }
 
         &.marquee-right {
             .rawadd-marquee-item {
-                display: inline-block;
                 will-change: transform;
-                animation: marquee_right 40s linear infinite;
+                animation: marquee_right var(--animationSpeed) linear infinite;
             }
         }
 
@@ -39,6 +40,12 @@
     }
 
     .rawadd-marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--itemGap);
+        margin-right: var(--itemGap);
+        margin-left: -4px;
+
         .entry-title {
             display: inline-flex;
             align-items: center;
@@ -64,6 +71,13 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .marquee-logo {
+            img {
+                width: auto;
+                max-height: 160px;
+            }
+        }
+
         .icon-holder {
             display: flex;
             align-items: center;
@@ -71,10 +85,15 @@
             width: 120px;
             text-align: center;
             font-size: var(--iconSize);
+            color: var(--titleColor);
 
             svg {
                 width: 1em;
                 height: 1em;
+
+                path {
+                    fill: currentColor;
+                }
             }
         }
     }
