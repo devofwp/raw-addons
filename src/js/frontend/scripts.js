@@ -28,6 +28,25 @@
 
             RawAddons.video();
             RawAddons.particles();
+            RawAddons.imageHover();
+
+        },
+
+        imageHover: function(){
+
+            var hoverImgWrap = $('.img-hover-blur-move');
+
+            if (hoverImgWrap.length) {
+                var articalWrap = hoverImgWrap.find('article');
+                articalWrap.each(function () {
+                    var $img = $(this).find('.post-thumbnail img').first();
+                    if ($img.length) {
+                        var $clonedImg = $img.clone().addClass('clone-animated-img');
+                        $img.after($clonedImg); // insert after original image
+                        $img.addClass('main-animated-img')
+                    }
+                });
+            }
 
         },
 
@@ -551,22 +570,25 @@
 
         slider: function () {
 
-            $('.rawadd-swiper-slider').each(function () {
-                var swiperElement = $(this);
-                var swiperConfig = swiperElement.data('option');
+            $('.rawadd-main-slider-wrapper').each(function () {
+                var swiperElement = $(this).find('.rawadd-swiper-slider');
+                var galleryElement = $(this).find('.rawadd-swiper-gallery');
+                var swiperConfig = swiperElement.data('options');
+                var galleryConfig = galleryElement.data('options');
 
                 var $pagination = swiperElement.find('.swiper-pagination')[0];
                 var $next = swiperElement.find('.elementor-swiper-button-next')[0];
                 var $prev = swiperElement.find('.elementor-swiper-button-prev')[0];
 
-
                 setTimeout(() => {
 
 
+                    //Current item modify for animations
                     function currentItemModify() {
                         var swiper = this;
-                        setTimeout(function () {
 
+                        setTimeout(function () {
+                            swiper.$el.addClass('raw-swiper-init')
                             // Ensure we remove the 'animated' class from all slides first
                             $(swiper.slides).each(function () {
                                 var $slide = $(this);
@@ -590,28 +612,6 @@
 
                     }
 
-
-                    // autoplayTimeout: 1000,
-                    /*  var swiperConfig_old = {
-                          effect:'fade',
-                          autoplay: true,
-
-                          speed: 300,
-                          loop: true,
-                          pauseOnMouseEnter: true,
-                          slidesPerView: 1,
-                          spaceBetween: 0,
-
-                          navigation: {
-                              nextEl: $next,
-                              prevEl: $prev,
-                          },
-                          on: {
-                              init: currentItemModify,          // Do on init
-                              slideChange: currentItemModify    // Do on slide change
-                          }
-                      }*/
-
                     swiperConfig.pagination = {
                         el: $pagination,
                         clickable: true,
@@ -626,16 +626,42 @@
                         slideChange: currentItemModify    // Do on slide change
                     }
 
-                    var TickerSwiper = null;
+                    var RawAddSwiper = null;
+                    var RawAddGallery = null;
 
-                    if ('undefined' === typeof Swiper) {
+                    /*if ('undefined' === typeof Swiper) {
                         var asyncSwiper = elementorFrontend.utils.swiper;
                         new asyncSwiper(swiperElement[0], swiperConfig).then((newSwiperInstance) => {
-                            TickerSwiper = newSwiperInstance;
+                            RawAddSwiper = newSwiperInstance;
+                            RawAddGallery = newSwiperInstance;
                         })
                     } else {
-                        TickerSwiper = new Swiper(swiperElement[0], swiperConfig);
+                        RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
+                        RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
                     }
+*/
+
+
+                    if (typeof Swiper === 'undefined') {
+                        var asyncSwiper = elementorFrontend.utils.swiper;
+
+                        Promise.all([
+                            new asyncSwiper(galleryElement[0], galleryConfig),
+                            new asyncSwiper(swiperElement[0], swiperConfig)
+                        ]).then(([galleryInstance, swiperInstance]) => {
+                            RawAddGallery = galleryInstance;
+                            RawAddSwiper = swiperInstance;
+
+                            RawAddSwiper.controller.control = RawAddGallery;
+                            RawAddGallery.controller.control = RawAddSwiper;
+                        });
+                    } else {
+                        RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
+                        RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
+                        RawAddSwiper.controller.control = RawAddGallery;
+                        RawAddGallery.controller.control = RawAddSwiper;
+                    }
+
                 }, 0);
             });
         },

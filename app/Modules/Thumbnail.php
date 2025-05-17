@@ -95,7 +95,7 @@ class Thumbnail {
 		        neuzin_separate_meta( 'post', $thumb_cat );
 	        }
 	        ?>
-            <figure class="post-thumbnail">
+            <figure class="post-thumbnail image-wrapper">
 				<?php
 				if ( ! $single ) {
 					the_post_thumbnail( $size, [ 'loading' => 'lazy', 'class' => 'neuzin-post-image' ] );
@@ -155,7 +155,7 @@ class Thumbnail {
 				neuzin_separate_meta( 'post', $thumb_cat );
 			}
 			?>
-            <figure class="post-thumbnail">
+            <figure class="post-thumbnail image-wrapper">
 
 				<?php
 				if ( has_post_thumbnail() && 'audio' !== $post_format ) {
@@ -221,7 +221,7 @@ class Thumbnail {
 				neuzin_separate_meta( 'post', $thumb_cat );
 			}
 			?>
-            <figure class="post-thumbnail">
+            <figure class="post-thumbnail image-wrapper">
 				<?php if ( ! $single ) : ?>
                 <a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 					<?php endif; ?>

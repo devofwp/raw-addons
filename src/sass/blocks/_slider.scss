@@ -5,6 +5,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
 
 .rawadd-slider-wrapper {
+    --slider-transitioin: 1000ms;
 
     &.swiper-fade .swiper-slide {
         opacity: 0 !important;
@@ -29,7 +30,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         overflow: hidden;
 
 
-        .bg {
+        .image-wrapper {
             background-position: center;
             background-size: cover;
             background-repeat: no-repeat;
@@ -39,12 +40,12 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
             left: 0;
             position: absolute;
             z-index: -1;
-            transform: scale(1);
-            transition: 1500ms;
+            //transform: scale(1);
+            transition: var(--slider-transitioin);
 
-            &.zoom-out {
-                transform: scale(1.2);
-            }
+            //&.zoom-out {
+            //    transform: scale(1.2);
+            //}
 
             video {
                 position: absolute;
@@ -80,14 +81,11 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
     .swiper-slide-active {
         z-index: 10;
+    }
 
-        .slider-inner-wrapper {
-            .bg.zoom-in,
-            .bg.zoom-out {
-                transform: scale(1);
-            }
 
-        }
+    .container {
+        transition: var(--slider-transitioin)
     }
 
     .slider_title {
@@ -119,13 +117,12 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         color: $primary_color;
     }
 
-
-    //Animation CSS & transition
     .has-animation {
         visibility: hidden;
     }
 
-    .has-animation.animated {
+
+    &.raw-swiper-init .has-animation {
         visibility: visible;
     }
 
@@ -137,12 +134,67 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         }
     }
 
-    .swiper-slide-active .rawadd-animate-wrap {
-        transform: translateX(0) translateY(0) scale(1);
-        //opacity: 1 !important;
-        visibility: visible;
+
+    &.visible-on-hover {
+        .elementor-swiper-button {
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        &:hover {
+            .elementor-swiper-button {
+                visibility: visible;
+                opacity: 1;
+            }
+        }
     }
 
+
+    @media (max-width: 1023px) {
+        .slider_title_wrap h2 {
+            font-size: 45px;
+            line-height: 55px;
+        }
+
+        .slider_sub_title_wrap .slider_sub_title {
+            font-size: 18px;
+            line-height: 25px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .slider_title_wrap {
+            h2 {
+                font-size: 25px;
+                line-height: 35px;
+                padding-left: 60px;
+                padding-right: 60px;
+
+                br {
+                    display: none;
+                }
+            }
+        }
+
+        .slider_sub_title-wrap {
+            h4 {
+                font-size: 15px;
+                line-height: 24px;
+                padding-left: 60px;
+                padding-right: 60px;
+
+                br {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    .swiper-slide-active .rawadd-animate-wrap {
+        transform: translateX(0) translateY(0) scale(1);
+        visibility: visible;
+    }
 
     .animated.animated-slow {
         animation-duration: 2s;
@@ -156,9 +208,71 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         animation-duration: .75s;
     }
 
-
 }
 
+/*
+## Slier Parallax style
+*/
+
+.slider-style-parallax {
+    .swiper-slide-active {
+        .container,
+        .image-wrapper {
+            transform: none;
+        }
+    }
+
+    .swiper-slide-duplicate-prev,
+    .swiper-slide-prev {
+        .container,
+        .image-wrapper {
+            transform: translate3d(70%, 0px, 0px) scale(1.2);
+        }
+    }
+
+    .swiper-slide-duplicate-next,
+    .swiper-slide-next {
+        .container,
+        .image-wrapper {
+            transform: translate3d(-70%, 0px, 0px) scale(1.2);
+        }
+    }
+}
+
+/**
+## Gallery slider
+ */
+.rawadd-swiper-gallery {
+
+    overflow: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 30px;
+    width: 280px;
+    left: 30px;
+    transition: opacity 0.5s linear 0.5s;
+
+    &.swiper-initialized {
+        opacity: 1 !important;
+    }
+
+
+    .swiper-slide{
+        .image-wrapper {
+            width: 80px;
+            height: 80px;
+            border: 1px solid #FFF;
+            opacity: .5;
+        }
+
+        &.swiper-slide-active {
+            .image-wrapper {
+                opacity: 1;
+                border-width: 3px;
+            }
+        }
+    }
+}
 
 /** Swiper Element Style
  ********************************/
@@ -194,88 +308,43 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
     }
 
     .swiper-pagination {
-        bottom: 10px;
+        bottom: 20px;
         left: 0;
         width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
 
         .swiper-pagination-bullet {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             background: none;
-            background: rgba(255, 255, 255, 0.5);
-            opacity: 1;
+            color: #FFFFFF;
+            background: currentColor;
             transition: 0.4s;
+            margin: 0;
+            border-radius: 50%;
+            position: relative;
+            opacity: .6;
         }
 
         .swiper-pagination-bullet.swiper-pagination-bullet-active {
             background-color: $white_color;
-            transform: scale(1.4);
-        }
-    }
-}
-
-.rawadd-slider-wrapper.visible-on-hover {
-    .elementor-swiper-button {
-        visibility: hidden;
-        opacity: 0;
-        transition: 0.4s;
-    }
-
-    &:hover {
-        .elementor-swiper-button {
-            visibility: visible;
             opacity: 1;
-        }
-    }
-}
 
-
-@media (max-width: 1023px) {
-    .rawadd-slider-wrapper {
-
-        .slider_title_wrap h2 {
-            font-size: 45px;
-            line-height: 55px;
-        }
-
-        .slider_sub_title_wrap .slider_sub_title {
-            font-size: 18px;
-            line-height: 25px;
-        }
-    }
-
-}
-
-@media (max-width: 767px) {
-
-    .rawadd-slider-wrapper {
-        .slider_title_wrap {
-            h2 {
-                font-size: 25px;
-                line-height: 35px;
-                padding-left: 60px;
-                padding-right: 60px;
-
-                br {
-                    display: none;
-                }
-            }
-        }
-
-        .slider_sub_title-wrap {
-            h4 {
-                font-size: 15px;
-                line-height: 24px;
-                padding-left: 60px;
-                padding-right: 60px;
-
-                br {
-                    display: none;
-                }
+            &:before {
+                content: "";
+                position: absolute;
+                border: 1px solid;
+                left: -6px;
+                right: -6px;
+                top: -6px;
+                bottom: -6px;
+                border-radius: 50%;
             }
         }
     }
-
 }
 
 
@@ -322,9 +391,11 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 .translateInRight {
     animation-name: translateInRight;
 }
+
 .translateInLeft {
     animation-name: translateInLeft;
 }
+
 @keyframes translateInRight {
     0% {
         transform: translate3d(484.439px, 0, 0) rotate(88.3298deg) rotateY(44.1649deg);
@@ -335,13 +406,15 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         opacity: 1;
     }
 }
+
 @keyframes translateInLeft {
     0% {
         transform: translate3d(-484.439px, 0, 0) rotate(-88.3298deg) rotateY(-44.1649deg);
-         opacity: 0;
+        opacity: 0;
     }
     100% {
         transform: none;
-          opacity: 1;
+        opacity: 1;
     }
 }
+

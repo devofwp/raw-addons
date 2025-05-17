@@ -21,6 +21,7 @@
             right: 0;
             left: auto;
         }
+
         &:hover::before {
             left: 0;
             right: auto;
@@ -35,6 +36,7 @@
             right: auto;
             left: 0;
         }
+
         &:hover::before {
             left: auto;
             right: 0;
@@ -51,6 +53,7 @@
             top: auto;
             bottom: 0;
         }
+
         &:hover::before {
             left: auto;
             right: 0;
@@ -69,12 +72,55 @@
             top: 0;
             bottom: auto;
         }
+
         &:hover::before {
             left: auto;
             right: 0;
             height: 100%;
             top: auto;
             bottom: 0;
+        }
+    }
+}
+
+.img-hover-blur-move {
+    article {
+        .image-wrapper img {
+            transition: 0.8s;
+        }
+        .clone-animated-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            filter: blur(8px);
+            opacity: 0;
+            transform: scaleX(1.5);
+        }
+
+        .main-animated-img {
+            transform-origin: right;
+        }
+        &:hover {
+            .main-animated-img {
+                filter: blur(8px);
+                opacity: 0;
+                transform: scaleX(1.5);
+            }
+            .clone-animated-img {
+                filter: blur(0);
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+    }
+
+    &.move-to-right article {
+        .main-animated-img {
+            transform-origin: left;
+        }
+        .clone-animated-img {
+            transform-origin: right;
         }
     }
 }

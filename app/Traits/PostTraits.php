@@ -852,8 +852,10 @@ trait PostTraits {
 				'label'        => __( 'Thumb Hover Effect', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'zoon-in'  => __( 'Zoon In', 'raw-addons' ),
-					'zoon-out' => __( 'Zoon Out', 'raw-addons' ),
+					'zoon-in'                 => __( 'Zoon In', 'raw-addons' ),
+					'zoon-out'                => __( 'Zoon Out', 'raw-addons' ),
+					'blur-move move-to-right' => __( 'Blur Move Right', 'raw-addons' ),
+					'blur-move move-to-left'  => __( 'Blur Move Left', 'raw-addons' ),
 				],
 				'prefix_class' => 'img-hover-',
 				'default'      => '',
