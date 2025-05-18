@@ -9,6 +9,7 @@ namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
+use Elementor\Utils;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\ButtonTraits;
@@ -73,15 +74,19 @@ class Slider extends ElementorBase {
 		$repeater = new \Elementor\Repeater();
 
 		$repeater->add_control( 'slider_image', [
-			'label'      => __( 'Upload Image', 'raw-addons' ),
-			'type'       => \Elementor\Controls_Manager::MEDIA,
-			'media_type' => [ 'image', 'video' ],
-			'default'    => [ 'url' => \Elementor\Utils::get_placeholder_image_src(), ],
+			'label'   => __( 'Upload Image', 'raw-addons' ),
+			'type'    => Controls_Manager::MEDIA,
+			'default' => [ 'url' => Utils::get_placeholder_image_src(), ],
+		] );
+		$repeater->add_control( 'slider_video', [
+			'label'      => __( 'Upload Video (if needed)', 'raw-addons' ),
+			'type'       => Controls_Manager::MEDIA,
+			'media_type' => [ 'video' ],
 		] );
 
 		$repeater->add_control( 'slider_subtitle', [
 			'label'       => __( 'Subtitle', 'raw-addons' ),
-			'type'        => \Elementor\Controls_Manager::TEXT,
+			'type'        => Controls_Manager::TEXT,
 			'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'raw-addons' ),
 			'label_block' => true,
 			'rows'        => 4,
@@ -89,7 +94,7 @@ class Slider extends ElementorBase {
 
 		$repeater->add_control( 'slider_title', [
 			'label'       => __( 'Title', 'raw-addons' ),
-			'type'        => \Elementor\Controls_Manager::TEXTAREA,
+			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => 'Discover the latest <br><span>fashion trends</span>',
 			'label_block' => true,
 			'rows'        => 2,
@@ -97,7 +102,7 @@ class Slider extends ElementorBase {
 
 		$repeater->add_control( 'slider_description', [
 			'label'       => __( 'Description', 'raw-addons' ),
-			'type'        => \Elementor\Controls_Manager::TEXTAREA,
+			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 			'label_block' => true,
 			'rows'        => 4,
@@ -112,7 +117,7 @@ class Slider extends ElementorBase {
 
 		$repeater->add_control( 'slider_animation', [
 			'label'     => __( 'Additional Settings', 'raw-addons' ),
-			'type'      => \Elementor\Controls_Manager::HEADING,
+			'type'      => Controls_Manager::HEADING,
 			'separator' => 'before',
 		] );
 
@@ -154,7 +159,7 @@ class Slider extends ElementorBase {
 
 		$repeater->add_control( 'slider_title_popover_toggle', [
 			'label'        => __( 'Animation Settings', 'raw-addons' ),
-			'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
+			'type'         => Controls_Manager::POPOVER_TOGGLE,
 			'label_off'    => __( 'Default', 'raw-addons' ),
 			'label_on'     => __( 'Custom', 'raw-addons' ),
 			'return_value' => 'yes',
@@ -163,7 +168,7 @@ class Slider extends ElementorBase {
 		$repeater->start_popover();
 		$repeater->add_control( 'slider_bg_animation', [
 			'label'   => __( 'Background Animation', 'raw-addons' ),
-			'type'    => \Elementor\Controls_Manager::SELECT,
+			'type'    => Controls_Manager::SELECT,
 			'default' => 'zoom-in',
 			'options' => [
 				'zoom-in'  => __( 'Zoom In', 'raw-addons' ),
@@ -178,11 +183,11 @@ class Slider extends ElementorBase {
 
 		$repeater->end_popover();
 
-		$repeater->add_control( 'hr2', [ 'type' => \Elementor\Controls_Manager::DIVIDER, ] );
+		$repeater->add_control( 'hr2', [ 'type' => Controls_Manager::DIVIDER, ] );
 
 		$repeater->add_control( 'text_align', [
 			'label'     => __( 'Text Align', 'raw-addons' ),
-			'type'      => \Elementor\Controls_Manager::CHOOSE,
+			'type'      => Controls_Manager::CHOOSE,
 			'options'   => [
 				'left'   => [
 					'title' => esc_html__( 'Left', 'elementor' ),
@@ -258,7 +263,7 @@ class Slider extends ElementorBase {
 
 		$this->add_control( 'sliders', [
 			'label'       => __( 'Slider Items', 'raw-addons' ),
-			'type'        => \Elementor\Controls_Manager::REPEATER,
+			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $repeater->get_controls(),
 			'default'     => [
 				[
@@ -301,7 +306,9 @@ class Slider extends ElementorBase {
 	 * @return void
 	 */
 	protected function slider_settings() {
-		$this->start_controls_section( 'section_additional_options', [ 'label' => __( 'Additional Options', 'raw-addons' ), ] );
+		$this->start_controls_section( 'section_additional_options', [
+			'label' => __( 'Slider Options', 'raw-addons' ),
+		] );
 
 		$this->add_control( 'style', [
 			'label'   => __( 'Style', 'raw-addons' ),
@@ -384,7 +391,10 @@ class Slider extends ElementorBase {
 				'horizontal' => __( 'Horizontal', 'raw-addons' ),
 				'vertical'   => __( 'Vertical', 'raw-addons' ),
 			],
-			'condition' => [ 'effect' => 'slide', ],
+			'condition' => [
+				'style!' => "parallax",
+				'effect' => 'slide',
+			],
 		] );
 
 		$this->add_control( 'autoplay', [
@@ -395,7 +405,6 @@ class Slider extends ElementorBase {
 				'yes' => __( 'Yes', 'raw-addons' ),
 				'no'  => __( 'No', 'raw-addons' ),
 			],
-
 		] );
 
 		$this->add_control( 'pause_on_hover', [
@@ -445,6 +454,107 @@ class Slider extends ElementorBase {
 			'type'        => Controls_Manager::NUMBER,
 			'default'     => 500,
 			'render_type' => 'none',
+		] );
+
+		$this->add_control( 'gallery_setting', [
+			'label' => __( 'Gallery Settings', 'raw-addons' ),
+			'type'  => Controls_Manager::HEADING,
+		] );
+
+		$this->add_control( 'enable_gallery', [
+				'label'        => esc_html__( 'Enable Gallery?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+			] );
+
+		$this->add_control( 'gallery_position', [
+			'label'        => esc_html__( 'Gallery Position', 'neeon-core' ),
+			'type'         => Controls_Manager::SELECT,
+			'options'      => [
+				'left-bottom'    => esc_html__( 'Left Bottom', 'neeon-core' ),
+				'center-bottom'  => esc_html__( 'Center Bottom', 'neeon-core' ),
+				'right-bottom'   => esc_html__( 'Right Bottom', 'neeon-core' ),
+				'left-top'       => esc_html__( 'Left Top', 'neeon-core' ),
+				'center-top'     => esc_html__( 'Center Top', 'neeon-core' ),
+				'right-top'      => esc_html__( 'Right Top', 'neeon-core' ),
+				'left-center'    => esc_html__( 'Left Center', 'neeon-core' ),
+				'right-center'   => esc_html__( 'Right Center', 'neeon-core' ),
+				'left-center-h'  => esc_html__( 'Left Center (horizontal)', 'neeon-core' ),
+				'right-center-h' => esc_html__( 'Right Center (horizontal)', 'neeon-core' ),
+			],
+			'condition'    => [
+				'enable_gallery' => 'yes',
+			],
+			'default'      => 'left-bottom',
+			'prefix_class' => 'gallery-position-',
+			'render_type'  => 'template',
+		] );
+
+		$this->add_responsive_control( 'gallery_offset', [
+			'label'      => esc_html__( 'Gallery Offset', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 1000,
+					'step' => 5,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
+			],
+			'condition'  => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
+		$this->add_control( 'gallerySlidesPerView', [
+			'label'     => __( 'Slider per view', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'default'   => 3,
+			'condition' => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
+		$this->add_control( 'gallerySpaceBetween', [
+			'label'     => __( 'Space between', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'default'   => 10,
+			'condition' => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+		$this->add_control( 'centeredSlides', [
+			'label'        => esc_html__( 'Centered Slides?', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'default'      => 'yes',
+			'return_value' => 'yes',
+			'condition'    => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
+		$this->add_responsive_control( 'gallery_img_width', [
+			'label'      => __( 'Image Width', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'default'    => [
+				'unit' => 'px',
+				'size' => 80,
+			],
+			'range'      => [
+				'px' => [
+					'min'  => 30,
+					'max'  => 300,
+					'step' => 1,
+				],
+			],
+			'condition'  => [
+				'enable_gallery' => 'yes',
+			],
 		] );
 
 		$this->end_controls_section();
@@ -610,7 +720,7 @@ class Slider extends ElementorBase {
 
 		$this->add_control( 'arrow_visibility', [
 			'label'     => __( 'Arrow Visibility', 'raw-addons' ),
-			'type'      => \Elementor\Controls_Manager::SELECT,
+			'type'      => Controls_Manager::SELECT,
 			'default'   => 'visible-always',
 			'options'   => [
 				'visible-always'   => __( 'Always Visible', 'raw-addons' ),
@@ -785,7 +895,7 @@ class Slider extends ElementorBase {
 		if ( 'Button' !== $title ) {
 			$context->add_control( 'split_words_' . $id, [
 				'label'        => esc_html__( 'Split words', 'raw-addons' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'label_off'    => __( 'Off', 'raw-addons' ),
 				'default'      => false,
@@ -834,20 +944,21 @@ class Slider extends ElementorBase {
 
 	protected function slider_image_video( $slide, $data, $imgsize = '' ) {
 		$media = $slide['slider_image'];
-		if ( isset( $media['id'] ) ) {
-			$mime_type  = get_post_mime_type( $media['id'] );
+		$video = $slide['slider_video'];
+		if ( isset( $media['id'] ) || isset( $video['id'] ) ) {
+			$mime_type  = get_post_mime_type( $video['id'] );
 			$thumb_size = $imgsize ?: $data['thumbnail_size'];
-			$image      = wp_get_attachment_image_url( $slide['slider_image']['id'], $thumb_size );
+			$image      = wp_get_attachment_image_url( $media['id'], $thumb_size );
 			if ( ! $image ) {
-				$image = $slide['slider_image']['url'];
+				$image = $media['url'];
 			}
 			?>
             <div class="image-wrapper <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>"
                  style="background-image:url(<?php echo esc_url( $image ) ?>)">
 				<?php if ( strpos( $mime_type, 'video/' ) === 0 ) {
-					$video = $slide['slider_image']['url'] ?? ''; ?>
+					$video_url = $video['url'] ?? ''; ?>
                     <video autoplay muted loop class="slider-video">
-                        <source src="<?php echo esc_url( $video ) ?>" type="video/mp4">
+                        <source src="<?php echo esc_url( $video_url ) ?>" type="video/mp4">
                     </video>
 				<?php } ?>
             </div>
@@ -972,7 +1083,8 @@ class Slider extends ElementorBase {
 			'pauseOnMouseEnter' => true,
 			'slidesPerView'     => $data['slidesPerView'],
 			'spaceBetween'      => $data['spaceBetween'],
-//			'touchRatio'        => 0.2,
+			'touchRatio'        => 0.3,
+			'direction'         => 'horizontal',
 		];
 
 		if ( 'parallax' === $style ) {
@@ -1006,84 +1118,97 @@ class Slider extends ElementorBase {
         <div class="rawadd-main-slider-wrapper">
 
 
-            <div class="rawadd-slider-wrapper swiper-container rawadd-swiper-slider <?php echo esc_attr( $slider_classes ) ?>"
-                 data-options="<?php echo esc_js( $slider_option ); ?>">
-                <div class="rawadd-slider swiper-wrapper">
-					<?php if ( $data['sliders'] ) :
-						foreach ( $data['sliders'] as $slide ) :
-							// BG Animation
-							?>
-                            <div class="swiper-slide elementor-repeater-item-<?php echo esc_attr( $slide['_id'] ) ?>">
+        <div class="rawadd-slider-wrapper swiper-container rawadd-swiper-slider <?php echo esc_attr( $slider_classes ) ?>"
+             data-options="<?php echo esc_js( $slider_option ); ?>">
+            <div class="rawadd-slider swiper-wrapper">
+				<?php if ( $data['sliders'] ) :
+					foreach ( $data['sliders'] as $slide ) :
+						// BG Animation
+						?>
+                        <div class="swiper-slide elementor-repeater-item-<?php echo esc_attr( $slide['_id'] ) ?>">
 
-                                <div class="slider-inner-wrapper">
-                                    <div class="overlay"></div>
+                            <div class="slider-inner-wrapper">
+                                <div class="overlay"></div>
 
-									<?php $this->slider_image_video( $slide, $data ) ?>
+								<?php $this->slider_image_video( $slide, $data ) ?>
 
-                                    <div class="container">
-                                        <div class="row">
-                                            <div class="col-md-12 slider-content-wrap">
-												<?php $this->slider_subtitle( $slide ); ?>
-												<?php $this->slider_title_render( $slide ); ?>
-												<?php $this->slider_description( $slide ); ?>
-												<?php $this->slider_button( $slide, $data ); ?>
-                                            </div>
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-md-12 slider-content-wrap">
+											<?php $this->slider_subtitle( $slide ); ?>
+											<?php $this->slider_title_render( $slide ); ?>
+											<?php $this->slider_description( $slide ); ?>
+											<?php $this->slider_button( $slide, $data ); ?>
                                         </div>
-
                                     </div>
 
                                 </div>
 
                             </div>
-						<?php endforeach;
-					endif; ?>
-                </div>
 
-				<?php if ( 1 < $slides_count ) : ?>
-					<?php if ( $show_dots ) : ?>
-                        <div class="swiper-pagination"></div>
-					<?php endif; ?>
-					<?php if ( $show_arrows ) : ?>
-                        <div class="elementor-swiper-button elementor-swiper-button-prev rt-prev">
-                            <i class="eicon-chevron-left" aria-hidden="true"></i>
-                            <span class="elementor-screen-only"><?php _e( 'Previous', 'elementor' ); ?></span>
                         </div>
-                        <div class="elementor-swiper-button elementor-swiper-button-next rt-next">
-                            <i class="eicon-chevron-right" aria-hidden="true"></i>
-                            <span class="elementor-screen-only"><?php _e( 'Next', 'elementor' ); ?></span>
-                        </div>
-					<?php endif; ?>
-				<?php endif; ?>
-
+					<?php endforeach;
+				endif; ?>
             </div>
 
+			<?php if ( 1 < $slides_count ) : ?>
+				<?php if ( $show_dots ) : ?>
+                    <div class="swiper-pagination"></div>
+				<?php endif; ?>
+				<?php if ( $show_arrows ) : ?>
+                    <div class="elementor-swiper-button elementor-swiper-button-prev rt-prev">
+                        <i class="eicon-chevron-left" aria-hidden="true"></i>
+                        <span class="elementor-screen-only"><?php _e( 'Previous', 'elementor' ); ?></span>
+                    </div>
+                    <div class="elementor-swiper-button elementor-swiper-button-next rt-next">
+                        <i class="eicon-chevron-right" aria-hidden="true"></i>
+                        <span class="elementor-screen-only"><?php _e( 'Next', 'elementor' ); ?></span>
+                    </div>
+				<?php endif; ?>
+			<?php endif; ?>
 
-            <!-- Gallery -->
+        </div>
 
-			<?php
-//			slidesPerView: "auto",
-//      centeredSlides: true,
-			$settings = [
-				'loop'                => true,
-				'speed'               => 1000,
-				'slideToClickedSlide' => true,
-//				'direction'           => 'horizontal',
-				'touchRatio'          => 0.2,
-				'spaceBetween'        => 10,
-				'loopedSlides'        => 6,
-				'slidesPerView'       => 3,
-				'centeredSlides'       => true,
-//				'breakpoints'         => [
-//					768 => [
-//						'slidesPerView' => 3,
-//						'direction'     => 'vertical',
-//					],
-//				],
-			];
 
-			?>
+        <!-- Gallery -->
+
+		<?php
+		$this->gallery_slider( $data );
+
+	}
+
+	public function gallery_slider( $data ) {
+		if ( 'yes' !== $data['enable_gallery'] ) {
+			return;
+		}
+		$direction         = in_array( $data['gallery_position'], [ 'left-center-h', 'right-center-h' ] ) ? 'vertical' : 'horizontal';
+		$gSpaceBetween     = $data['gallerySpaceBetween'];
+		$slidesPerView     = $data['gallerySlidesPerView'];
+		$galleryImageWidth = $data['gallery_img_width']['size'] ?? '80';
+		$gallery_settings  = [
+			'speed'               => intval( $data['speed'] ),
+			'slideToClickedSlide' => true,
+			'direction'           => $direction,
+			'touchRatio'          => 0.2,
+			'spaceBetween'        => $gSpaceBetween,
+			'slidesPerView'       => $slidesPerView,
+			'centeredSlides'      => boolval( $data['centeredSlides'] ),
+		];
+
+		if ( $data['infinite'] == 'yes' ) {
+			$gallery_settings['loop']         = true;
+			$gallery_settings['loopedSlides'] = min( $slidesPerView, 6 );
+		}
+
+		$galleryWidth = ( $galleryImageWidth * $slidesPerView ) + ( ( $slidesPerView - 1 ) * $gSpaceBetween );
+		$styles       = "--gallery-img-width: {$galleryImageWidth}px;";
+		$styles       .= "--gallery-length: {$galleryWidth}px;";
+
+		?>
+        <div class="rawadd-swiper-gallery-wrapper">
             <div class="swiper-container rawadd-swiper-gallery"
-                 data-options="<?php echo esc_js( wp_json_encode( $settings ) ) ?>">
+                 style="<?php echo esc_attr( $styles ) ?>"
+                 data-options="<?php echo esc_js( wp_json_encode( $gallery_settings ) ) ?>">
                 <div class="swiper-wrapper">
 					<?php
 					foreach ( $data['sliders'] as $slide ) {
@@ -1094,11 +1219,9 @@ class Slider extends ElementorBase {
 					?>
                 </div>
             </div>
-
-
         </div>
 
-
+        </div>
 		<?php
 	}
 

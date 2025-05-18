@@ -40,12 +40,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
             left: 0;
             position: absolute;
             z-index: -1;
-            //transform: scale(1);
             transition: var(--slider-transitioin);
-
-            //&.zoom-out {
-            //    transform: scale(1.2);
-            //}
 
             video {
                 position: absolute;
@@ -122,7 +117,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
     }
 
 
-    &.raw-swiper-init .has-animation {
+    .has-animation.animated {
         visibility: visible;
     }
 
@@ -242,33 +237,97 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 /**
 ## Gallery slider
  */
-.rawadd-swiper-gallery {
-
+.rawadd-swiper-gallery-wrapper {
     overflow: hidden;
-    opacity: 0;
     position: absolute;
-    bottom: 30px;
-    width: 280px;
-    left: 30px;
-    transition: opacity 0.5s linear 0.5s;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
 
-    &.swiper-initialized {
-        opacity: 1 !important;
+    .gallery-position-left-bottom & {
+        justify-content: flex-start;
+        align-items: flex-end;
     }
 
+    .gallery-position-center-bottom & {
+        justify-content: center;
+        align-items: flex-end;
+    }
 
-    .swiper-slide{
-        .image-wrapper {
-            width: 80px;
-            height: 80px;
-            border: 1px solid #FFF;
-            opacity: .5;
+    .gallery-position-right-bottom & {
+        justify-content: flex-end;
+        align-items: flex-end;
+    }
+
+    .gallery-position-left-top & {
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+
+    .gallery-position-center-top & {
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .gallery-position-right-top & {
+        justify-content: flex-end;
+        align-items: flex-start;
+    }
+
+    .gallery-position-left-center-h &,
+    .gallery-position-left-center & {
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .gallery-position-right-center-h &,
+    .gallery-position-right-center & {
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .rawadd-swiper-gallery {
+        transition: opacity 0.5s linear 0.5s;
+        margin: 0;
+
+        &.swiper-horizontal {
+            width: var(--gallery-length, 280px);
+        }
+        &.swiper-vertical {
+            height: var(--gallery-length, 280px);
         }
 
-        &.swiper-slide-active {
+        .swiper-slide {
             .image-wrapper {
-                opacity: 1;
-                border-width: 3px;
+                width: var(--gallery-img-width, 80px);
+                height: var(--gallery-img-width, 80px);
+                border: 1px solid #FFF;
+                opacity: .5;
+                box-sizing: border-box;
+                overflow: hidden;
+                position: relative;
+
+                video {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+            }
+
+            &.swiper-slide-active {
+                .image-wrapper {
+                    opacity: 1;
+                    border-width: 3px;
+                }
             }
         }
     }
@@ -278,10 +337,15 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
  ********************************/
 .rawadd-main-slider-wrapper {
     overflow: hidden;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.5s linear 0.2s;
+
+    &:has(.swiper-initialized) {
+        opacity: 1 !important;
+    }
 
     .swiper-container {
-        margin-left: auto;
-        margin-right: auto;
         overflow: hidden;
         z-index: 1;
     }
@@ -297,6 +361,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         border-radius: 50%;
         font-size: 16px;
         transition: 0.3s ease;
+        z-index: 9;
 
         &:hover {
             background: $primary_color;
@@ -347,7 +412,9 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
     }
 }
 
-
+//&.swiper-initialized {
+//    opacity: 1 !important;
+//}
 .elementor-swiper-button {
     position: absolute;
     display: inline-flex;

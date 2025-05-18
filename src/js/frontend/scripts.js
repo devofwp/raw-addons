@@ -32,7 +32,7 @@
 
         },
 
-        imageHover: function(){
+        imageHover: function () {
 
             var hoverImgWrap = $('.img-hover-blur-move');
 
@@ -54,7 +54,6 @@
         particles: function () {
 
 
-
             $('.rawadd-particals-js').each(function () {
                 var id = $(this).attr('id');
                 var settings = $(this).data('particals-setting');
@@ -69,149 +68,149 @@
             // });
 
 
-           /* particlesJS('particles-js',
-                {
-                    "particles": {
-                        "number": {
-                            "value": 80,
-                            "density": {
-                                "enable": true,
-                                "value_area": 800
-                            }
-                        },
-                        "color": {
-                            "value": "#ffffff"
-                        },
-                        "shape": {
-                            "type": "circle",
-                            "stroke": {
-                                "width": 0,
-                                "color": "#000000"
-                            },
-                            "polygon": {
-                                "nb_sides": 5
-                            },
-                            "image": {
-                                "src": "img/github.svg",
-                                "width": 100,
-                                "height": 100
-                            }
-                        },
-                        "opacity": {
-                            "value": 0.5,
-                            "random": false,
-                            "anim": {
-                                "enable": false,
-                                "speed": 1,
-                                "opacity_min": 0.1,
-                                "sync": false
-                            }
-                        },
-                        "size": {
-                            "value": 5,
-                            "random": true,
-                            "anim": {
-                                "enable": false,
-                                "speed": 40,
-                                "size_min": 0.1,
-                                "sync": false
-                            }
-                        },
-                        "line_linked": {
-                            "enable": true,
-                            "distance": 150,
-                            "color": "#ffffff",
-                            "opacity": 0.4,
-                            "width": 1
-                        },
-                        "move": {
-                            "enable": true,
-                            "speed": 6,
-                            "direction": "none",
-                            "random": false,
-                            "straight": false,
-                            "out_mode": "out",
-                            "attract": {
-                                "enable": false,
-                                "rotateX": 600,
-                                "rotateY": 1200
-                            }
-                        }
-                    },
-                    "interactivity": {
-                        "detect_on": "canvas",
-                        "events": {
-                            "onhover": {
-                                "enable": true,
-                                "mode": "repulse"
-                            },
-                            "onclick": {
-                                "enable": true,
-                                "mode": "push"
-                            },
-                            "resize": true
-                        },
-                        "modes": {
-                            "grab": {
-                                "distance": 400,
-                                "line_linked": {
-                                    "opacity": 1
-                                }
-                            },
-                            "bubble": {
-                                "distance": 400,
-                                "size": 40,
-                                "duration": 2,
-                                "opacity": 8,
-                                "speed": 3
-                            },
-                            "repulse": {
-                                "distance": 200
-                            },
-                            "push": {
-                                "particles_nb": 4
-                            },
-                            "remove": {
-                                "particles_nb": 2
-                            }
-                        }
-                    },
-                    "retina_detect": true,
-                    "config_demo": {
-                        "hide_card": false,
-                        "background_color": "#b61924",
-                        "background_image": "",
-                        "background_position": "50% 50%",
-                        "background_repeat": "no-repeat",
-                        "background_size": "cover"
-                    }
-                }
-            );*/
+            /* particlesJS('particles-js',
+                 {
+                     "particles": {
+                         "number": {
+                             "value": 80,
+                             "density": {
+                                 "enable": true,
+                                 "value_area": 800
+                             }
+                         },
+                         "color": {
+                             "value": "#ffffff"
+                         },
+                         "shape": {
+                             "type": "circle",
+                             "stroke": {
+                                 "width": 0,
+                                 "color": "#000000"
+                             },
+                             "polygon": {
+                                 "nb_sides": 5
+                             },
+                             "image": {
+                                 "src": "img/github.svg",
+                                 "width": 100,
+                                 "height": 100
+                             }
+                         },
+                         "opacity": {
+                             "value": 0.5,
+                             "random": false,
+                             "anim": {
+                                 "enable": false,
+                                 "speed": 1,
+                                 "opacity_min": 0.1,
+                                 "sync": false
+                             }
+                         },
+                         "size": {
+                             "value": 5,
+                             "random": true,
+                             "anim": {
+                                 "enable": false,
+                                 "speed": 40,
+                                 "size_min": 0.1,
+                                 "sync": false
+                             }
+                         },
+                         "line_linked": {
+                             "enable": true,
+                             "distance": 150,
+                             "color": "#ffffff",
+                             "opacity": 0.4,
+                             "width": 1
+                         },
+                         "move": {
+                             "enable": true,
+                             "speed": 6,
+                             "direction": "none",
+                             "random": false,
+                             "straight": false,
+                             "out_mode": "out",
+                             "attract": {
+                                 "enable": false,
+                                 "rotateX": 600,
+                                 "rotateY": 1200
+                             }
+                         }
+                     },
+                     "interactivity": {
+                         "detect_on": "canvas",
+                         "events": {
+                             "onhover": {
+                                 "enable": true,
+                                 "mode": "repulse"
+                             },
+                             "onclick": {
+                                 "enable": true,
+                                 "mode": "push"
+                             },
+                             "resize": true
+                         },
+                         "modes": {
+                             "grab": {
+                                 "distance": 400,
+                                 "line_linked": {
+                                     "opacity": 1
+                                 }
+                             },
+                             "bubble": {
+                                 "distance": 400,
+                                 "size": 40,
+                                 "duration": 2,
+                                 "opacity": 8,
+                                 "speed": 3
+                             },
+                             "repulse": {
+                                 "distance": 200
+                             },
+                             "push": {
+                                 "particles_nb": 4
+                             },
+                             "remove": {
+                                 "particles_nb": 2
+                             }
+                         }
+                     },
+                     "retina_detect": true,
+                     "config_demo": {
+                         "hide_card": false,
+                         "background_color": "#b61924",
+                         "background_image": "",
+                         "background_position": "50% 50%",
+                         "background_repeat": "no-repeat",
+                         "background_size": "cover"
+                     }
+                 }
+             );*/
         },
 
-        video: function(){
+        video: function () {
 
 
-                // Check if videos are loading properly
-                // const iframes = document.querySelectorAll('.rawadd-bg-video');
-                // iframes.forEach(iframe => {
-                //     console.log(iframe)
-                //     // Add a load event listener to check if iframe loaded
-                //     iframe.addEventListener('load', function() {
-                //         console.log('Video iframe loaded successfully');
-                //         // If loaded, we can hide the fallback
-                //         const fallback = this.closest('.video-container').querySelector('.fallback-background');
-                //         if (fallback) {
-                //             fallback.style.opacity = '0';
-                //         }
-                //     });
-                //
-                //     // Add an error event listener
-                //     iframe.addEventListener('error', function() {
-                //         console.log('Video iframe failed to load');
-                //         // Keep the fallback visible if there's an error
-                //     });
-                // });
+            // Check if videos are loading properly
+            // const iframes = document.querySelectorAll('.rawadd-bg-video');
+            // iframes.forEach(iframe => {
+            //     console.log(iframe)
+            //     // Add a load event listener to check if iframe loaded
+            //     iframe.addEventListener('load', function() {
+            //         console.log('Video iframe loaded successfully');
+            //         // If loaded, we can hide the fallback
+            //         const fallback = this.closest('.video-container').querySelector('.fallback-background');
+            //         if (fallback) {
+            //             fallback.style.opacity = '0';
+            //         }
+            //     });
+            //
+            //     // Add an error event listener
+            //     iframe.addEventListener('error', function() {
+            //         console.log('Video iframe failed to load');
+            //         // Keep the fallback visible if there's an error
+            //     });
+            // });
 
 
         },
@@ -569,19 +568,22 @@
 
 
         slider: function () {
-
-            $('.rawadd-main-slider-wrapper').each(function () {
+            var raaddSliderEl = $('.rawadd-main-slider-wrapper');
+            if (!raaddSliderEl.length) {
+                return;
+            }
+            raaddSliderEl.each(function () {
                 var swiperElement = $(this).find('.rawadd-swiper-slider');
                 var galleryElement = $(this).find('.rawadd-swiper-gallery');
+                var hasGallery = galleryElement.length;
                 var swiperConfig = swiperElement.data('options');
-                var galleryConfig = galleryElement.data('options');
+                var galleryConfig = hasGallery ? galleryElement.data('options') : null;
 
                 var $pagination = swiperElement.find('.swiper-pagination')[0];
                 var $next = swiperElement.find('.elementor-swiper-button-next')[0];
                 var $prev = swiperElement.find('.elementor-swiper-button-prev')[0];
 
                 setTimeout(() => {
-
 
                     //Current item modify for animations
                     function currentItemModify() {
@@ -607,9 +609,6 @@
                             });
 
                         }, 100)
-                        // This refers to the Swiper instance
-
-
                     }
 
                     swiperConfig.pagination = {
@@ -641,26 +640,41 @@
                     }
 */
 
+                    console.log(hasGallery)
 
                     if (typeof Swiper === 'undefined') {
-                        var asyncSwiper = elementorFrontend.utils.swiper;
+                        const asyncSwiper = elementorFrontend.utils.swiper;
 
-                        Promise.all([
-                            new asyncSwiper(galleryElement[0], galleryConfig),
-                            new asyncSwiper(swiperElement[0], swiperConfig)
-                        ]).then(([galleryInstance, swiperInstance]) => {
-                            RawAddGallery = galleryInstance;
-                            RawAddSwiper = swiperInstance;
+                        if (hasGallery) {
+                            console.log('111111')
+                            Promise.all([
+                                new asyncSwiper(galleryElement[0], galleryConfig),
+                                new asyncSwiper(swiperElement[0], swiperConfig)
+                            ]).then(([galleryInstance, swiperInstance]) => {
+                                RawAddGallery = galleryInstance;
+                                RawAddSwiper = swiperInstance;
+
+                                // Synchronize both sliders
+                                RawAddSwiper.controller.control = RawAddGallery;
+                                RawAddGallery.controller.control = RawAddSwiper;
+                            });
+                        } else {
+                            new asyncSwiper(swiperElement[0], swiperConfig).then((swiperInstance) => {
+                                RawAddSwiper = swiperInstance;
+                            })
+                        }
+                    } else {
+                        if (hasGallery) {
+                            RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
+                            RawAddSwiper  = new Swiper(swiperElement[0], swiperConfig);
 
                             RawAddSwiper.controller.control = RawAddGallery;
                             RawAddGallery.controller.control = RawAddSwiper;
-                        });
-                    } else {
-                        RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
-                        RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
-                        RawAddSwiper.controller.control = RawAddGallery;
-                        RawAddGallery.controller.control = RawAddSwiper;
+                        } else {
+                            RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
+                        }
                     }
+
 
                 }, 0);
             });
