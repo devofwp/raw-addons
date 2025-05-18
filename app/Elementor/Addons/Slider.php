@@ -9,6 +9,7 @@ namespace RawAddons\Elementor\Addons;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Border;
 use Elementor\Utils;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
@@ -462,11 +463,11 @@ class Slider extends ElementorBase {
 		] );
 
 		$this->add_control( 'enable_gallery', [
-				'label'        => esc_html__( 'Enable Gallery?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'default'      => 'yes',
-				'return_value' => 'yes',
-			] );
+			'label'        => esc_html__( 'Enable Gallery?', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'default'      => 'yes',
+			'return_value' => 'yes',
+		] );
 
 		$this->add_control( 'gallery_position', [
 			'label'        => esc_html__( 'Gallery Position', 'neeon-core' ),
@@ -489,25 +490,6 @@ class Slider extends ElementorBase {
 			'default'      => 'left-bottom',
 			'prefix_class' => 'gallery-position-',
 			'render_type'  => 'template',
-		] );
-
-		$this->add_responsive_control( 'gallery_offset', [
-			'label'      => esc_html__( 'Gallery Offset', 'raw-addons' ),
-			'type'       => \Elementor\Controls_Manager::SLIDER,
-			'size_units' => [ 'px' ],
-			'range'      => [
-				'px' => [
-					'min'  => 0,
-					'max'  => 1000,
-					'step' => 5,
-				],
-			],
-			'selectors'  => [
-				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
-			],
-			'condition'  => [
-				'enable_gallery' => 'yes',
-			],
 		] );
 
 		$this->add_control( 'gallerySlidesPerView', [
@@ -537,8 +519,46 @@ class Slider extends ElementorBase {
 			],
 		] );
 
+		$this->add_responsive_control( 'gallery_offset', [
+			'label'      => esc_html__( 'Offset', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 300,
+					'step' => 5,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
+			],
+			'condition'  => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
+		$this->add_responsive_control( 'nagative_gallery_offset', [
+			'label'      => esc_html__( 'Negative Offset', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 300,
+					'step' => 5,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper > div' => 'margin: -{{SIZE}}{{UNIT}};',
+			],
+			'condition'  => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
 		$this->add_responsive_control( 'gallery_img_width', [
-			'label'      => __( 'Image Width', 'raw-addons' ),
+			'label'      => __( 'Slide Width', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'default'    => [
@@ -556,6 +576,139 @@ class Slider extends ElementorBase {
 				'enable_gallery' => 'yes',
 			],
 		] );
+
+		$this->add_responsive_control( 'gallery_img_height', [
+			'label'      => __( 'Slide Height', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'default'    => [
+				'unit' => 'px',
+				'size' => 80,
+			],
+			'range'      => [
+				'px' => [
+					'min'  => 30,
+					'max'  => 300,
+					'step' => 1,
+				],
+			],
+			'condition'  => [
+				'enable_gallery'    => 'yes',
+				'gallery_position!' => [ 'left-center-h', 'right-center-h' ]
+			],
+		] );
+
+		$this->add_control( 'gallery_radius', [
+			'label'      => esc_html__( 'Radius', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px', '%' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 100,
+					'step' => 1,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper :is(.slider-inner-wrap, .image-wrapper)' => 'border-radius: {{SIZE}}{{UNIT}};',
+			],
+		] );
+
+		$this->start_controls_tabs( 'gallery_tabs', [
+			'condition' => [
+				'enable_gallery' => 'yes',
+			],
+		] );
+
+		$this->start_controls_tab( 'gallery_normal_tab', [
+			'label' => __( 'Normal', 'raw-addons' ),
+		] );
+
+		$this->add_control( 'gallery_opacity', [
+			'label'      => esc_html__( 'Opacity', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 1,
+					'step' => 0.1,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper .slider-inner-wrap' => 'opacity: {{SIZE}};',
+			],
+		] );
+
+		$this->add_control( 'gallery_scale', [
+			'label'      => esc_html__( 'Scale', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0.5,
+					'max'  => 1,
+					'step' => 0.1,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper .image-wrapper' => 'transform:scale({{SIZE}});',
+			],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'gallery_border',
+			'label'    => __( 'Icon Border', 'raw-addons' ),
+			'selector' => '{{WRAPPER}} .rawadd-swiper-gallery-wrapper .slider-inner-wrap',
+		] );
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab( 'gallery_active_tab', [
+			'label' => __( 'Active', 'raw-addons' ),
+		] );
+
+		$this->add_control( 'gallery_opacity_h', [
+			'label'      => esc_html__( 'Active Opacity', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0,
+					'max'  => 1,
+					'step' => 0.1,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap' => 'opacity: {{SIZE}};',
+			],
+		] );
+
+		$this->add_control( 'gallery_scale_h', [
+			'label'      => esc_html__( 'Active Scale', 'raw-addons' ),
+			'type'       => \Elementor\Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [
+				'px' => [
+					'min'  => 0.5,
+					'max'  => 1,
+					'step' => 0.1,
+				],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper-gallery-wrapper .swiper-slide-active .image-wrapper' => 'transform:scale({{SIZE}});',
+			],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'gallery_border_h',
+			'label'    => __( 'Active Icon Border', 'raw-addons' ),
+			'selector' => '{{WRAPPER}} .rawadd-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap',
+		] );
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 	}
@@ -804,7 +957,7 @@ class Slider extends ElementorBase {
 			'condition' => [ 'navigation' => [ 'arrows', 'both' ], ],
 		] );
 
-		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'      => 'border',
 			'label'     => __( 'Arrow Border', 'raw-addons' ),
 			'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button',
@@ -829,7 +982,7 @@ class Slider extends ElementorBase {
 			'condition' => [ 'navigation' => [ 'arrows', 'both' ], ],
 		] );
 
-		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'      => 'border_hover',
 			'label'     => __( 'Arrow Border', 'raw-addons' ),
 			'selector'  => '{{WRAPPER}} .rawadd-slider-wrapper .elementor-swiper-button:hover',
@@ -1181,11 +1334,13 @@ class Slider extends ElementorBase {
 		if ( 'yes' !== $data['enable_gallery'] ) {
 			return;
 		}
-		$direction         = in_array( $data['gallery_position'], [ 'left-center-h', 'right-center-h' ] ) ? 'vertical' : 'horizontal';
-		$gSpaceBetween     = $data['gallerySpaceBetween'];
-		$slidesPerView     = $data['gallerySlidesPerView'];
-		$galleryImageWidth = $data['gallery_img_width']['size'] ?? '80';
-		$gallery_settings  = [
+		$direction          = in_array( $data['gallery_position'], [ 'left-center-h', 'right-center-h' ] ) ? 'vertical' : 'horizontal';
+		$gSpaceBetween      = $data['gallerySpaceBetween'];
+		$slidesPerView      = $data['gallerySlidesPerView'];
+		$galleryImageWidth  = $data['gallery_img_width']['size'] ?? '80';
+		$galleryImageHeight = $data['gallery_img_height']['size'] ?? '80';
+		$slide_count        = count( $data['sliders'] );
+		$gallery_settings   = [
 			'speed'               => intval( $data['speed'] ),
 			'slideToClickedSlide' => true,
 			'direction'           => $direction,
@@ -1197,11 +1352,12 @@ class Slider extends ElementorBase {
 
 		if ( $data['infinite'] == 'yes' ) {
 			$gallery_settings['loop']         = true;
-			$gallery_settings['loopedSlides'] = min( $slidesPerView, 6 );
+			$gallery_settings['loopedSlides'] = min( $slide_count, 6 );
 		}
 
 		$galleryWidth = ( $galleryImageWidth * $slidesPerView ) + ( ( $slidesPerView - 1 ) * $gSpaceBetween );
 		$styles       = "--gallery-img-width: {$galleryImageWidth}px;";
+		$styles       .= "--gallery-img-height: {$galleryImageHeight}px;";
 		$styles       .= "--gallery-length: {$galleryWidth}px;";
 
 		?>
@@ -1212,9 +1368,9 @@ class Slider extends ElementorBase {
                 <div class="swiper-wrapper">
 					<?php
 					foreach ( $data['sliders'] as $slide ) {
-						echo '<div class="swiper-slide">';
+						echo '<div class="swiper-slide"><div class="slider-inner-wrap">';
 						$this->slider_image_video( $slide, $data, 'thumbnail' );
-						echo '</div>';
+						echo '</div></div>';
 					}
 					?>
                 </div>

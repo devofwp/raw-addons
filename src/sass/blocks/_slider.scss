@@ -238,7 +238,6 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 ## Gallery slider
  */
 .rawadd-swiper-gallery-wrapper {
-    overflow: hidden;
     position: absolute;
     width: 100%;
     height: 100%;
@@ -291,6 +290,39 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         align-items: center;
     }
 
+    .slider-inner-wrap {
+        width: var(--gallery-img-width, 80px);
+        height: var(--gallery-img-height, 80px);
+        border: 1px solid #FFF;
+        opacity: .5;
+        box-sizing: border-box;
+        overflow: hidden;
+        position: relative;
+        transition: 0.4s;
+    }
+    .image-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        transition: 0.4s;
+        video {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    .gallery-position-left-center-h &,
+    .gallery-position-right-center-h & {
+        .slider-inner-wrap {
+            height: var(--gallery-img-width, 80px);
+        }
+    }
+
     .rawadd-swiper-gallery {
         transition: opacity 0.5s linear 0.5s;
         margin: 0;
@@ -298,45 +330,25 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         &.swiper-horizontal {
             width: var(--gallery-length, 280px);
         }
+
         &.swiper-vertical {
             height: var(--gallery-length, 280px);
         }
 
-        .swiper-slide {
-            .image-wrapper {
-                width: var(--gallery-img-width, 80px);
-                height: var(--gallery-img-width, 80px);
-                border: 1px solid #FFF;
-                opacity: .5;
-                box-sizing: border-box;
-                overflow: hidden;
-                position: relative;
 
-                video {
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    object-position: center;
-                }
-            }
-
-            &.swiper-slide-active {
-                .image-wrapper {
-                    opacity: 1;
-                    border-width: 3px;
-                }
+        &.swiper-slide-active {
+            .slider-inner-wrap {
+                opacity: 1;
+                border-width: 3px;
             }
         }
+
     }
 }
 
 /** Swiper Element Style
  ********************************/
 .rawadd-main-slider-wrapper {
-    overflow: hidden;
     position: relative;
     opacity: 0;
     transition: opacity 0.5s linear 0.2s;
