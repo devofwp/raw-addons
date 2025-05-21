@@ -1,5 +1,7 @@
 @use '../abstract' as *;
 // Marquee slider
+
+
 .rawadd-marquee-slider {
     --marqueBg: #FFFFFF;
     --titleColor: #212121;
@@ -9,6 +11,11 @@
     --itemGap: 15px;
 
     position: relative;
+
+    .marque-dark-yes & {
+        --marqueBg: #212121;
+        --titleColor: #FFFFFF;
+    }
 
     .rawadd-marquee-inner {
         width: 100%;
@@ -45,56 +52,72 @@
         gap: var(--itemGap);
         margin-right: var(--itemGap);
         margin-left: -4px;
+    }
 
-        .entry-title {
-            display: inline-flex;
-            align-items: center;
-            font-size: 24px;
-            font-weight: 700;
-            line-height: 1.4;
-            position: relative;
-            margin-bottom: 0;
-            text-transform: uppercase;
+    .entry-title {
+        display: inline-flex;
+        align-items: center;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.4;
+        position: relative;
+        margin-bottom: 0;
+        text-transform: uppercase;
+        color: var(--titleColor);
+
+        a {
             color: var(--titleColor);
 
-            a {
-                color: var(--titleColor);
-
-                &:hover {
-                    color: var(--titleHover);
-                }
+            &:hover {
+                color: var(--titleHover);
             }
         }
+    }
 
-        .title-gradient {
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+    .title-gradient {
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .marquee-logo {
+        img {
+            width: auto;
+            max-height: 160px;
         }
+    }
 
-        .marquee-logo {
-            img {
-                width: auto;
-                max-height: 160px;
+    .icon-holder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        text-align: center;
+        font-size: var(--iconSize);
+        color: var(--titleColor);
+
+        svg {
+            width: 1em;
+            height: 1em;
+
+            path {
+                fill: currentColor;
             }
         }
+    }
+}
 
-        .icon-holder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 120px;
-            text-align: center;
-            font-size: var(--iconSize);
-            color: var(--titleColor);
 
-            svg {
-                width: 1em;
-                height: 1em;
+.marquee-source-image {
+    .marquee-logo {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        align-items: center;
+        justify-content: center;
+    }
 
-                path {
-                    fill: currentColor;
-                }
-            }
-        }
+    .entry-title {
+        font-size: 16px;
+        text-transform: inherit;
     }
 }

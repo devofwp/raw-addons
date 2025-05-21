@@ -58,15 +58,30 @@ class Marquee extends ElementorBase {
 		);
 
 		$this->add_control(
-			'style',
+			'source',
 			[
-				'label'   => __( 'Style', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'text',
-				'options' => [
+				'label'        => __( 'Source', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SELECT,
+				'default'      => 'text',
+				'options'      => [
 					'text'  => __( 'Text Marquee', 'raw-addons' ),
 					'image' => __( 'Image Marquee', 'raw-addons' ),
 				],
+				'render_type'  => 'template',
+				'prefix_class' => 'marquee-source-',
+			]
+		);
+
+		$this->add_control(
+			'enable_dark_bg',
+			[
+				'label'        => __( 'Dark ?', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'raw-addons' ),
+				'label_off'    => __( 'No', 'raw-addons' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'prefix_class' => 'marque-dark-',
 			]
 		);
 
@@ -100,7 +115,7 @@ class Marquee extends ElementorBase {
 				],
 				'title_field' => '{{{ title }}}',
 				'condition'   => [
-					'style' => 'text',
+					'source' => 'text',
 				],
 			]
 		);
@@ -143,7 +158,7 @@ class Marquee extends ElementorBase {
 				],
 				'title_field' => '{{{ title }}}',
 				'condition'   => [
-					'style' => 'image',
+					'source' => 'image',
 				],
 			]
 		);
@@ -232,7 +247,7 @@ class Marquee extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => '--marqueBg: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => '--marqueBg: {{VALUE}}',
 				],
 			]
 		);
@@ -244,7 +259,7 @@ class Marquee extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -268,7 +283,7 @@ class Marquee extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -466,7 +481,6 @@ class Marquee extends ElementorBase {
 			]
 		);
 
-
 		$this->add_responsive_control(
 			'image_max_height',
 			[
@@ -505,9 +519,6 @@ class Marquee extends ElementorBase {
 			]
 		);
 
-
-
-
 		$this->end_controls_section();
 	}
 
@@ -517,9 +528,9 @@ class Marquee extends ElementorBase {
 	 * @return void
 	 */
 	protected function render() {
-		$data  = $this->get_settings();
-		$style = $data['style'];
-		Fns::get_template( "elementor/marquee/$style", $data );
+		$data   = $this->get_settings();
+		$source = $data['source'];
+		Fns::get_template( "elementor/marquee/$source", $data );
 	}
 
 }

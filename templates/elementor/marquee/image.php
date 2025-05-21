@@ -14,7 +14,10 @@
 
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
-
+$title_class = '';
+if ( $gradient_display == 'yes' ) {
+	$title_class = 'title-gradient';
+}
 ?>
 
 <div class="rawadd-marquee-slider">
@@ -36,12 +39,17 @@ use RawAddons\Helper\Fns;
 
 					$image_url = ! empty( $item['image']['url'] ) ? $item['image']['url'] : '';
 					$image_alt = esc_attr( $item['title'] );
-
+					$title = $item['title'];
 					if ( $image_url ) :
 						?>
                         <div class="marquee-logo">
 							<?php Fns::html( $before, 'link' ); ?>
                             <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo $image_alt; ?>">
+
+                            <<?php echo esc_attr( $heading_tag ); ?> class="entry-title <?php echo esc_attr( $title_class ); ?>">
+                                <?php echo Fns::html( $title ); ?>
+                            </<?php echo esc_attr( $heading_tag ); ?>>
+
 							<?php Fns::html( $after, 'link' ); ?>
                         </div>
 					<?php endif; endforeach; ?>
