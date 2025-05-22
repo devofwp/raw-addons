@@ -7,6 +7,7 @@
 
 namespace RawAddons\Elementor\Addons;
 
+use Elementor\Group_Control_Border;
 use Elementor\Utils;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
@@ -45,6 +46,7 @@ class Marquee extends ElementorBase {
 		$this->general();
 		$this->common_styles();
 		$this->title_style();
+		$this->image_style();
 		$this->icon_style();
 	}
 
@@ -179,6 +181,35 @@ class Marquee extends ElementorBase {
 				'selectors'  => [
 					'{{WRAPPER}} .rawadd-marquee-inner' => '--itemGap: {{SIZE}}{{UNIT}};',
 				],
+				'condition'  => [
+					'source' => 'image',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_margin',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'mode'       => 'responsive',
+				'label'      => esc_html__( 'Item Gap', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'%'  => [
+						'min' => 1,
+						'max' => 100,
+					],
+					'px' => [
+						'min' => 1,
+						'max' => 500,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-marquee-item .icon-holder' => 'margin: 0 {{SIZE}}{{UNIT}};',
+				],
+				'condition'  => [
+					'source' => 'text',
+				],
 			]
 		);
 
@@ -238,6 +269,34 @@ class Marquee extends ElementorBase {
 			[
 				'label' => esc_html__( 'Common Styles', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'alignment',
+			[
+				'label'     => __( 'Alignment', 'rawadd-core' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'flex-start' => [
+						'title' => __( 'Left', 'rawadd-core' ),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center'     => [
+						'title' => __( 'Center', 'rawadd-core' ),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'flex-end'   => [
+						'title' => __( 'Right', 'rawadd-core' ),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-marquee-item .marquee-logo' => 'align-items: {{VALUE}};',
+				],
+				'condition' => [
+					'source' => 'image',
+				],
 			]
 		);
 
@@ -304,8 +363,12 @@ class Marquee extends ElementorBase {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Title Style
+	 *
+	 * @return void
+	 */
 	protected function title_style() {
-		// Title setting
 		$this->start_controls_section(
 			'title_style',
 			[
@@ -324,11 +387,73 @@ class Marquee extends ElementorBase {
 		);
 
 		$this->add_control(
+			'title_stroke',
+			[
+				'label'        => __( 'Enable Stroke', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'raw-addons' ),
+				'label_off'    => __( 'No', 'raw-addons' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'render_type'  => 'template',
+				'prefix_class' => 'title-stroke-',
+			]
+		);
+		$this->add_responsive_control(
+			'stroke_width',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'mode'       => 'responsive',
+				'label'      => esc_html__( 'Stroke Width', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0.1,
+						'max'  => 10,
+						'step' => 0.1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-marquee-item .entry-title' => '--titleStrokeWidth: {{SIZE}}{{UNIT}};',
+				],
+				'condition'  => [
+					'title_stroke' => 'yes',
+				],
+			]
+		);
+		$this->add_control(
+			'title_gradient',
+			[
+				'label'        => __( 'Enable Gradient', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'raw-addons' ),
+				'label_off'    => __( 'No', 'raw-addons' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'prefix_class' => 'title-gradient-',
+				'render_type'  => 'template',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'      => 'title_gradient',
+				'types'     => [ 'gradient' ],
+				'selector'  => '{{WRAPPER}}.title-gradient-yes .rawadd-marquee-item .title',
+				'condition' => [
+					'title_gradient' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
 			'title_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Title Color', 'raw-addons' ),
-				'selectors' => [
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Title Color', 'raw-addons' ),
+				'description' => esc_html__( 'This color can be applied as either the title’s outline or fill also, depending on the settings above.”', 'raw-addons' ),
+				'selectors'   => [
 					'{{WRAPPER}} .rawadd-marquee-item ' => '--titleColor: {{VALUE}}',
 				],
 			]
@@ -342,28 +467,141 @@ class Marquee extends ElementorBase {
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-marquee-item' => '--titleHover: {{VALUE}}',
 				],
+				'condition' => [
+					'title_gradient!' => 'yes',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Image Style
+	 *
+	 * @return void
+	 */
+	protected function image_style() {
+		$this->start_controls_section(
+			'image_style',
+			[
+				'label'     => esc_html__( 'Image Style', 'raw-addons' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'source' => 'image',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'image_width',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Image Width', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 30,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'image_height',
+			[
+				'type'       => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Image Height (optional)', 'raw-addons' ),
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 20,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'height: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
 		$this->add_control(
-			'gradient_display',
+			'img_object_fit',
 			[
-				'label'        => __( 'Gradient Display', 'raw-addons' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'yes',
-				'default'      => 'no',
+				'label'       => __( 'Object Fit', 'raw-addons' ),
+				'description' => __( 'It works when custom width and height are applied above.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'cover',
+				'options'     => [
+					'cover'   => __( 'Cover', 'raw-addons' ),
+					'contain' => __( 'Contain', 'raw-addons' ),
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'object-fit: {{SIZE}};',
+				],
 			]
 		);
+
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Border::get_type(),
 			[
-				'name'      => 'title_gradient',
-				'types'     => [ 'gradient' ],
-				'selector'  => '{{WRAPPER}} .rawadd-marquee-item .title-gradient',
-				'condition' => [
-					'gradient_display' => 'yes',
+				'name'     => 'img_border',
+				'label'    => __( 'Image Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-marquee-item .image-wrap',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'img_box_shadow',
+				'selector' => '{{WRAPPER}} .rawadd-marquee-item .image-wrap',
+			]
+		);
+
+		$this->add_responsive_control(
+			'img_radius',
+			[
+				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} .rawadd-marquee-slider .image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Css_Filter::get_type(),
+			[
+				'name'     => 'image_filters',
+				'selector' => '{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap img',
+			]
+		);
+
+		$this->add_control(
+			'overlay_color',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap .overlay' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+		$this->add_control(
+			'overlay_color_hover',
+			[
+				'type'      => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Overlay Color:hover', 'raw-addons' ),
+				'selectors' => [
+					'{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap:hover .overlay' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -379,7 +617,7 @@ class Marquee extends ElementorBase {
 				'label'     => esc_html__( 'Icon Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'style' => 'text',
+					'source' => 'text',
 				],
 			]
 		);
@@ -418,103 +656,12 @@ class Marquee extends ElementorBase {
 		);
 
 		$this->add_control(
-			'icon_fill_color',
+			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Fill Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder path' => 'fill: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'icon_stroke_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Stroke Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder'      => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder path' => 'stroke: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'icon_gap',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Icon Width', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 1,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 1,
-						'max' => 500,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder' => 'width: {{SIZE}}{{UNIT}};',
-				],
-
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	protected function image_style() {
-		// Icon setting
-		$this->start_controls_section(
-			'image_style',
-			[
-				'label'     => esc_html__( 'Image Style', 'raw-addons' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'style' => 'image',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'image_max_height',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image max height', 'raw-addons' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 30,
-						'max'  => 500,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .marquee-logo img' => 'max-height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'image_height',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image Height (optional)', 'raw-addons' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 20,
-						'max'  => 500,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .marquee-logo img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .rawadd-marquee-item .icon-holder' => '--iconColor: {{VALUE}}',
 				],
 			]
 		);

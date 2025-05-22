@@ -15,10 +15,6 @@
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 
-$title_class = '';
-if ( $gradient_display == 'yes' ) {
-	$title_class = 'title-gradient';
-}
 ?>
 <div class="rawadd-marquee-slider">
 	<div class="rawadd-marquee-inner <?php echo esc_attr( $marquee_direction ); ?>">
@@ -39,11 +35,11 @@ if ( $gradient_display == 'yes' ) {
 					}
 					?>
 
-                    <<?php echo esc_attr( $heading_tag ); ?> class="entry-title <?php echo esc_attr( $title_class ); ?>">
+                    <<?php echo esc_attr( $heading_tag ); ?> class="entry-title">
                         <span class="icon-holder">
                         <?php Icons_Manager::render_icon( $marquee_icon ); ?>
                     </span>
-                        <?php echo Fns::html( $title ); ?>
+                        <span class="title"><?php echo Fns::html( $title ); ?></span>
                     </<?php echo esc_attr( $heading_tag ); ?>>
 
 				<?php endforeach; ?>
