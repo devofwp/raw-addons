@@ -70,7 +70,22 @@ class Slider extends ElementorBase {
 	 * @return void
 	 */
 	protected function general_settings() {
-		$this->start_controls_section( 'section_general_slider', [ 'label' => __( 'Slider', 'raw-addons' ), ] );
+		$this->start_controls_section( 'section_general_slider', [
+			'label' => __( 'General', 'raw-addons' ),
+		] );
+
+		$this->add_control(
+			'slider_source',
+			[
+				'label'   => esc_html__( 'Slider Source', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'custom' => esc_html__( 'Custom Slider', 'raw-addons' ),
+					'posts'   => esc_html__( 'Posts', 'raw-addons' ),
+				],
+				'default' => 'custom',
+			]
+		);
 
 		$repeater = new \Elementor\Repeater();
 

@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+use Elementor\Repeater;
 use RawAddons\Helper\Fns;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
@@ -227,8 +228,8 @@ trait PostTraits {
 			[
 				'label'        => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'return_value' => 'yes',
-				'default'      => 'yes',
+				'return_value' => 'on',
+				'default'      => 'on',
 			]
 		);
 
@@ -806,7 +807,7 @@ trait PostTraits {
 				'label'     => __( 'Thumbnail Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'thumbnail_visibility' => 'yes'
+					'thumbnail_visibility' => 'on'
 				]
 			]
 		);
@@ -1310,7 +1311,6 @@ trait PostTraits {
 	 */
 	protected function meta_settings( $object ) {
 
-
 		$object->start_controls_section(
 			'meta_info_style',
 			[
@@ -1322,25 +1322,47 @@ trait PostTraits {
 			]
 		);
 
+
+
 		$object->add_control(
-			'meta_list',
+			'general_meta',
 			[
-				'label'       => __( 'Choose Meta', 'raw-addons' ),
+				'label'       => __( 'General Meta', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
-				'options'     => Fns::blog_meta_list(),
+				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
 				'default'     => [ 'author', 'date', 'category' ],
-				'description' => __( 'Select post meta.', 'raw-addons' ),
+				'description' => __( 'Select general post meta.', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
-			'meta_author',
+			'taxonomy_meta',
+			[
+				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => Fns::post_tax_meta(),
+				'label_block' => true,
+				'default'     => [ 'category' ],
+				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'raw-addons' ),
+			]
+		);
+
+		$object->add_control(
+			'author_avatar',
 			[
 				'label'   => esc_html__( 'Author Avatar', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => false,
+			]
+		);
+		$object->add_control(
+			'author_prefix',
+			[
+				'label'   => esc_html__( 'Author Prefix', 'raw-addons' ),
+				'type'    => Controls_Manager::TEXT,
 			]
 		);
 
@@ -1358,6 +1380,52 @@ trait PostTraits {
 				'name'     => 'meta_border',
 				'label'    => __( 'Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
+			]
+		);
+
+		$repeater = new \Elementor\Repeater();
+
+		$repeater->add_control(
+			'repeater_hidden',
+			[
+				'type' => Controls_Manager::HIDDEN,
+			]
+		);
+
+		$object->add_control(
+			'meta_ordering',
+			[
+				'label'       => esc_html__( 'Meta Ordering (Drag and Drop)', 'the-post-grid' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => [
+					[
+						'meta_title' => esc_html__( 'Author', 'the-post-grid' ),
+						'meta_name'  => 'author',
+					],
+					[
+						'meta_title' => esc_html__( 'Date', 'the-post-grid' ),
+						'meta_name'  => 'date',
+					],
+					[
+						'meta_title' => esc_html__( 'Taxonomy', 'the-post-grid' ),
+						'meta_name'  => 'taxonomy',
+					],
+					[
+						'meta_title' => esc_html__( 'Comment Count', 'the-post-grid' ),
+						'meta_name'  => 'comment',
+					],
+					[
+						'meta_title' => esc_html__( 'View', 'the-post-grid' ),
+						'meta_name'  => 'view',
+					],
+					[
+						'meta_title' => esc_html__( 'Reading Time', 'the-post-grid' ),
+						'meta_name'  => 'reading',
+					],
+				],
+				'classes'     => 'rawaddon-order-repeater',
+				'title_field' => '{{{ meta_title }}}',
 			]
 		);
 
@@ -1443,16 +1511,42 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_control(
+	/*	$object->add_control(
 			'separate_meta',
 			[
 				'label'       => __( 'Choose Meta', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
-				'options'     => Fns::blog_meta_list(),
+				'options'     => Fns::post_general_meta(),
 				'default'     => [ 'category' ],
 				'label_block' => true,
 				'description' => __( 'Select any one separate meta item for the best view', 'raw-addons' ),
+			]
+		);*/
+
+		$object->add_control(
+			'separate_general_meta',
+			[
+				'label'       => __( 'General Meta', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => Fns::post_general_meta(),
+				'label_block' => true,
+				'default'     => [ 'author', 'date', 'category' ],
+				'description' => __( 'Select general post meta.', 'raw-addons' ),
+			]
+		);
+
+		$object->add_control(
+			'separate_tax_meta',
+			[
+				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => Fns::post_tax_meta(),
+				'label_block' => true,
+				'default'     => [ 'category' ],
+				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'raw-addons' ),
 			]
 		);
 
@@ -1658,6 +1752,52 @@ trait PostTraits {
 		$object->end_controls_tab();
 
 		$object->end_controls_tabs();
+
+		$repeater = new \Elementor\Repeater();
+
+		$repeater->add_control(
+			'separate_repeater_hidden',
+			[
+				'type' => Controls_Manager::HIDDEN,
+			]
+		);
+
+		$object->add_control(
+			'separate_meta_ordering',
+			[
+				'label'       => esc_html__( 'Meta Ordering (Drag and Drop)', 'the-post-grid' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => [
+					[
+						'meta_title' => esc_html__( 'Author', 'the-post-grid' ),
+						'meta_name'  => 'author',
+					],
+					[
+						'meta_title' => esc_html__( 'Date', 'the-post-grid' ),
+						'meta_name'  => 'date',
+					],
+					[
+						'meta_title' => esc_html__( 'Taxonomy', 'the-post-grid' ),
+						'meta_name'  => 'taxonomy',
+					],
+					[
+						'meta_title' => esc_html__( 'Comment Count', 'the-post-grid' ),
+						'meta_name'  => 'comment',
+					],
+					[
+						'meta_title' => esc_html__( 'View', 'the-post-grid' ),
+						'meta_name'  => 'view',
+					],
+					[
+						'meta_title' => esc_html__( 'Reading Time', 'the-post-grid' ),
+						'meta_name'  => 'reading',
+					],
+				],
+				'classes'     => 'rawaddon-order-repeater',
+				'title_field' => '{{{ meta_title }}}',
+			]
+		);
 
 		$object->end_controls_section();
 	}

@@ -129,6 +129,73 @@ class Fns {
 		return $post_types;
 	}
 
+
+	/**
+	 * @param $post_type
+	 *
+	 * @return mixed|string
+	 */
+	public static function post_type_permission( $post_type ) {
+
+		$post_type_object = get_post_type_object( $post_type );
+
+		if ( ! $post_type_object ) {
+			return 'post';
+		}
+
+		if ( $post_type_object->public ) {
+			return $post_type;
+		}
+
+		if ( is_user_logged_in() ) {
+			$user          = wp_get_current_user();
+			$roles         = (array) $user->roles;
+			$allowed_roles = [ 'administrator', 'editor', 'author', 'contributor' ];
+
+			if ( array_intersect( $roles, $allowed_roles ) ) {
+				return $post_type;
+			}
+		}
+
+		return 'post';
+	}
+
+	/**
+	 * Check post type permission
+	 *
+	 * @param $post_types
+	 * @param $is_guten
+	 *
+	 * @return array|string
+	 */
+	public static function post_types_permission( $post_types ) {
+		$final_post_type = [];
+		foreach ( $post_types as $post_type ) {
+			$post_type_object = get_post_type_object( $post_type );
+
+			if ( ! $post_type_object ) {
+				return 'post';
+			}
+
+			if ( $post_type_object->public ) {
+				$final_post_type[] = $post_type;
+				continue;
+			}
+
+			if ( is_user_logged_in() ) {
+				$user          = wp_get_current_user();
+				$roles         = (array) $user->roles;
+				$allowed_roles = [ 'administrator', 'editor', 'author', 'contributor' ];
+
+				if ( array_intersect( $roles, $allowed_roles ) ) {
+					$final_post_type[] = $post_type;
+				}
+			}
+		}
+
+		return $final_post_type;
+	}
+
 	/**
 	 * Get Nav menu list
 	 *
@@ -273,7 +340,7 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function print_title_with_tag( $title_tag, $content='', $class = 'entry-title default-max-width' ) {
+	public static function print_title_with_tag( $title_tag, $content = '', $class = 'entry-title default-max-width' ) {
 		$title = sprintf( "<a href='%s'>%s</a>", get_permalink(), get_the_title() );
 		Fns::allow_html_tag( $title, $title_tag, 'entry-title default-max-width' );
 	}
@@ -558,8 +625,17 @@ class Fns {
 	 * @return array
 	 */
 	public static function query_args( $data ) {
+
+		if ( 'on' === $data['multi_post_type'] ) {
+			$_post_types = ! empty( $data['post_types'] ) ? Fns::array_sanitize( $data['post_types'] ) : [ 'post' ];
+			$post_type   = self::post_types_permission( $_post_types );
+		} else {
+			$_post_type = ! empty( $data['post_type'] ) ? esc_html( $data['post_type'] ) : 'post';
+			$post_type  = Fns::post_type_permission( $_post_type );
+		}
+
 		$args = [
-			'post_type'           => 'post',
+			'post_type'           => $post_type,
 			'ignore_sticky_posts' => 1,
 			'post_status'         => 'publish',
 		];
@@ -617,6 +693,51 @@ class Fns {
 		}
 
 		return $args;
+	}
+
+
+	/**
+	 * Get Excluded Taxonomy
+	 *
+	 * @return string[]
+	 */
+	public static function get_excluded_taxonomy() {
+		return [
+			'post_format',
+			'nav_menu',
+			'link_category',
+			'wp_theme',
+			'elementor_library_type',
+			'elementor_library_type',
+			'elementor_library_category',
+			'product_visibility',
+			'product_shipping_class',
+		];
+	}
+
+	/**
+	 * Get CPT category
+	 *
+	 * @param $cat
+	 *
+	 * @return array
+	 */
+	public static function tpg_get_categories_by_id( $cat = 'category' ) {
+		$terms = get_terms(
+			[
+				'taxonomy'   => $cat,
+				'hide_empty' => true,
+			]
+		);
+
+		$options = [];
+		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$options[ $term->term_id ] = $term->name;
+			}
+		}
+
+		return $options;
 	}
 
 	/**
@@ -1035,30 +1156,57 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function blog_meta_list() {
+	public static function post_general_meta() {
 		return [
-			'author'   => __( 'Author', 'neuzin' ),
-			'date'     => __( 'Date', 'neuzin' ),
-			'category' => __( 'Category', 'neuzin' ),
-			'tag'      => __( 'Tag', 'neuzin' ),
-			'comment'  => __( 'Comment', 'neuzin' ),
-			'reading'  => __( 'Reading', 'neuzin' ),
-			'view'     => __( 'Views', 'neuzin' ),
+			'author'  => __( 'Author', 'neuzin' ),
+			'date'    => __( 'Date', 'neuzin' ),
+//			'category' => __( 'Category', 'neuzin' ),
+//			'tag'      => __( 'Tag', 'neuzin' ),
+			'comment' => __( 'Comment', 'neuzin' ),
+			'reading' => __( 'Reading', 'neuzin' ),
+			'view'    => __( 'Views', 'neuzin' ),
 		];
 	}
 
-	public static function separate_meta( $post_type = 'post', $includes = [ 'category' ] ) {
-		?>
-        <div class="separate-meta">
-			<?php
-			PostMeta::get_meta( $post_type, [
-				'with_list' => false,
-				'with_icon' => false,
-				'include'   => $includes,
-			] );
+	public static function post_tax_meta() {
+		$taxonomies = get_taxonomies( [], 'objects' );
+
+		$tax_for_ptype = [];
+		foreach ( $taxonomies as $taxonomy => $tax_obj ) {
+			if ( ! isset( $tax_obj->object_type[0] ) || in_array( $taxonomy, Fns::get_excluded_taxonomy() ) ) {
+				continue;
+			}
+
+			$supported_ptype                 = join( ', ', $tax_obj->object_type );
+			$tax_for_ptype[ $tax_obj->name ] = $tax_obj->label . " — $supported_ptype";
+		}
+
+		return $tax_for_ptype;
+	}
+
+	/**
+	 * @param $post_type
+	 * @param $post_meta
+	 *
+	 * @return void
+	 */
+	public static function separate_meta( $post_meta, $post_type = 'post' ) {
+		if ( $post_meta['separate_meta_visibility'] && 'above-title' === $post_meta['separate_meta_position'] ) {
 			?>
-        </div>
-		<?php
+            <div class="separate-meta">
+				<?php
+				$meta_order = ! empty( $post_meta['separate_meta_ordering'] ) ? wp_list_pluck( $post_meta['separate_meta_ordering'], 'meta_name' ) : [];
+				PostMeta::get_meta( $post_type, [
+					'with_list'     => false,
+					'with_icon'     => false,
+					'meta_order'    => $meta_order,
+					'general_meta'  => $post_meta['separate_general_meta'],
+					'taxonomy_meta' => $post_meta['separate_tax_meta'],
+				] );
+				?>
+            </div>
+			<?php
+		}
 	}
 
 	public static function entry_content( $limit = '' ) {
@@ -1221,28 +1369,39 @@ class Fns {
 	 */
 	public static function post_layout_data( $data, $post_classes = '' ) {
 		return [
-			'template'                 => 'post-grid',
-			'layout'                   => $data['layout'],
-			'title_tag'                => $data['title_tag'],
-			'filter_source'            => $data['filter_source'] ?? '',
-			'post_limit'               => $data['post_limit'],
-			'meta_list'                => $data['meta_list'],
-			'thumbnail_visibility'     => $data['thumbnail_visibility'],
-			'thumbnail_size'           => $data['thumbnail_size'],
-			'content_limit'            => $data['content_limit'],
-			'separate_meta_visibility' => $data['separate_meta_visibility'],
-			'meta_visibility'          => $data['meta_visibility'],
-			'meta_author'              => $data['meta_author'],
-			'excerpt_visibility'       => $data['excerpt_visibility'],
-			'readmore_visibility'      => $data['readmore_visibility'],
-			'readmore_text'            => $data['readmore_text'],
-			'show_btn_icon'            => $data['show_btn_icon'],
-			'btn_icon'                 => $data['btn_icon'] ?? '',
-			'separate_meta'            => $data['separate_meta'],
-			'separate_meta_position'   => $data['separate_meta_position'],
-			'hide_images'              => $data['hide_images'] ?? '',
-			'post_class'               => $post_classes,
-			'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
+			'template'            => 'post-grid',
+			'layout'              => $data['layout'],
+			'title_tag'           => $data['title_tag'],
+			'filter_source'       => $data['filter_source'] ?? '',
+			'post_limit'          => $data['post_limit'],
+			'content_limit'       => $data['content_limit'],
+			'excerpt_visibility'  => $data['excerpt_visibility'],
+			'readmore_visibility' => $data['readmore_visibility'],
+			'readmore_text'       => $data['readmore_text'],
+			'show_btn_icon'       => $data['show_btn_icon'],
+			'btn_icon'            => $data['btn_icon'] ?? '',
+			'hide_images'         => $data['hide_images'] ?? '',
+			'post_class'          => $post_classes,
+			'thumbnail'           => [
+				'thumbnail_visibility' => $data['thumbnail_visibility'],
+				'thumbnail_size'       => $data['thumbnail_size'] ?? 'large',
+				'thumbnail_meta'       => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
+			],
+			'post_meta'           => [
+				'general_meta'             => $data['general_meta'],
+				'taxonomy_meta'            => $data['taxonomy_meta'],
+				'separate_general_meta'    => $data['separate_general_meta'],
+				'separate_tax_meta'        => $data['separate_tax_meta'],
+				'meta_ordering'            => $data['meta_ordering'],
+				'separate_meta_ordering'   => $data['separate_meta_ordering'],
+				'separate_meta_position'   => $data['separate_meta_position'],
+				'separate_meta_visibility' => $data['separate_meta_visibility'],
+				'meta_visibility'          => $data['meta_visibility'],
+				'author_avatar'            => $data['author_avatar'],
+				'author_prefix'            => $data['author_prefix'],
+				'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
+			]
+
 		];
 	}
 
@@ -1345,6 +1504,30 @@ class Fns {
 		}
 
 		return $options;
+	}
+
+	/**
+	 * Scaping array
+	 *
+	 * @param $arr
+	 *
+	 * @return array|mixed
+	 */
+	public static function array_sanitize( $arr ) {
+
+		if ( ! is_array( $arr ) ) {
+			return $arr;
+		}
+		$escaped_arr = [];
+		foreach ( $arr as $key => $value ) {
+			if ( is_array( $value ) ) {
+				$escaped_arr[ esc_attr( $key ) ] = self::array_sanitize( $value );
+			} else {
+				$escaped_arr[ esc_attr( $key ) ] = $value;
+			}
+		}
+
+		return $escaped_arr;
 	}
 
 }

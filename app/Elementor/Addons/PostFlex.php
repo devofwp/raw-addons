@@ -107,6 +107,7 @@ class PostFlex extends ElementorBase {
                     <div class="row-grid rawadd-article-wrap clearfix">
 						<?php $count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
+							$sendData['post_type']            = get_post_type( get_the_ID() );
 							$sendData['count']                = $count;
 							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count );
 							$dynamic_classes                  = Fns::dynamic_classes( $layout, $count );//Make dynamic classes depending on the layout?>

@@ -130,6 +130,7 @@ class PostGrid extends ElementorBase {
 						<?php
 						$count = 1;
 						while ( $query->have_posts() ) : $query->the_post();
+							$sendData['post_type']            = get_post_type( get_the_ID() );
 							$sendData['count']                = $count;
 							$sendData['thumbnail_visibility'] = Fns::thumbnail_visibility( $data, $count ); ?>
                             <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>

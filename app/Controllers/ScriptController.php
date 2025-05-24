@@ -109,6 +109,7 @@ class ScriptController {
 				'imagesloaded',
 			], self::get_version(), true );
 		} else {
+			wp_enqueue_script( 'slick' );
 			wp_enqueue_script( 'enllax' );
 			wp_enqueue_script( 'newsticker' );
 			wp_enqueue_script( 'raw-addons-main' );

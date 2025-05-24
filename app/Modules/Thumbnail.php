@@ -20,7 +20,12 @@ class Thumbnail {
 	 *
 	 * @return void
 	 */
-	public static function get_thumbnail( $size = 'large', $single = false, $thumb_cat = null ) {
+	public static function get_thumbnail( $thumbnail, $single = false ) {
+		if ( 'on' !== $thumbnail['thumbnail_visibility'] ) {
+			return;
+		}
+		$size                = $thumbnail['thumbnail_size'];
+		$thumb_cat           = $thumbnail['thumbnail_meta'];
 		$post_id             = get_the_ID();
 		$post_format         = get_post_meta( $post_id, 'rawadd_post_format', true );
 		$rawadd_img_position = get_post_meta( $post_id, 'rawadd_img_position', true );
@@ -90,11 +95,11 @@ class Thumbnail {
 		];
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
-	        <?php
-	        if ( $thumb_cat ) {
-		        neuzin_separate_meta( 'post', $thumb_cat );
-	        }
-	        ?>
+			<?php
+			if ( $thumb_cat ) {
+				neuzin_separate_meta( 'post', $thumb_cat );
+			}
+			?>
             <figure class="post-thumbnail image-wrapper">
 				<?php
 				if ( ! $single ) {
@@ -191,11 +196,11 @@ class Thumbnail {
 				<?php edit_post_link( 'Edit' ); ?>
             </figure><!-- .post-thumbnail -->
 
-	        <?php
-	        if ( $single ) {
-		        self::thumb_description();
-	        }
-            ?>
+			<?php
+			if ( $single ) {
+				self::thumb_description();
+			}
+			?>
         </div>
 		<?php
 	}
@@ -231,11 +236,11 @@ class Thumbnail {
 			<?php endif; ?>
 				<?php edit_post_link( 'Edit' ); ?>
             </figure><!-- .post-thumbnail -->
-            <?php
-            if ( $single ) {
-	            self::thumb_description();
-            }
-            ?>
+			<?php
+			if ( $single ) {
+				self::thumb_description();
+			}
+			?>
         </div>
 		<?php
 	}

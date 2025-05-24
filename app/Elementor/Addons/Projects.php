@@ -156,9 +156,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'thumbnail_visibility',
 			[
-				'label'   => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'        => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'on',
+				'return_value' => 'on',
 			]
 		);
 
@@ -167,7 +168,8 @@ class Projects extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Excerpt Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'default'      => 'on',
+				'return_value' => 'on',
 			]
 		);
 
@@ -176,7 +178,8 @@ class Projects extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Meta Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'default'      => 'on',
+				'return_value' => 'on',
 			]
 		);
 
@@ -185,7 +188,8 @@ class Projects extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Read More Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'default'      => 'on',
+				'return_value' => 'on',
 			]
 		);
 
@@ -338,7 +342,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Thumbnail Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'thumbnail_visibility' => 'yes'
+					'thumbnail_visibility' => 'on'
 				]
 			]
 		);
@@ -641,7 +645,7 @@ class Projects extends ElementorBase {
 				'label'       => __( 'Choose Meta', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
-				'options'     => Fns::blog_meta_list(),
+				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
 				'description' => __( 'Select post meta.', 'raw-addons' ),
 			]
@@ -1089,19 +1093,19 @@ class Projects extends ElementorBase {
 			Fns::grid_column( $data )
 		] );
 		?>
-		<div class="rawadd-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
+        <div class="rawadd-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
-				<div class="row">
+                <div class="row">
 					<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-						<article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
+                        <article data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes ); ?>>
 							<?php Fns::get_template( "elementor/projects/project-{$data['layout']}", $data ); ?>
-						</article>
+                        </article>
 					<?php
 					endwhile; ?>
-				</div>
+                </div>
 			<?php endif; ?>
 			<?php wp_reset_postdata(); ?>
-		</div>
+        </div>
 		<?php
 	}
 

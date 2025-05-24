@@ -16,8 +16,13 @@
  * @var $readmore_visibility
  * @var $readmore_text
  * @var $show_btn_icon
- * @var $separate_meta
  * @var $separate_meta_position
+ * @var  $post_type
+ * @var  $post_meta
+ * @var  $thumbnail
+ * @var  $general_meta
+ * @var  $taxonomy_meta
+ * @var  $separate_meta
  */
 
 
@@ -27,51 +32,47 @@ use RawAddons\Modules\Thumbnail;
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
+//$post_type
+//$general_meta
+//$taxonomy_meta
+//$separate_meta
 ?>
 
 <div class="article-inner-wrapper">
-	<?php
-    if ( $thumbnail_visibility ) {
-   		Thumbnail::get_thumbnail( $thumbnail_size, false, $thumbnail_meta );
-   	}
-	?>
+	<?php Thumbnail::get_thumbnail( $thumbnail ); ?>
 
-	<div class="entry-wrapper">
-		<header class="entry-header">
-			<?php
-			if ( $separate_meta_visibility && 'above-title' === $separate_meta_position ) {
-				Fns::separate_meta( 'post', $separate_meta );
-			}
-			?>
+    <div class="entry-wrapper">
+        <header class="entry-header">
+			<?php Fns::separate_meta( $post_meta, $post_type ); ?>
 			<?php Fns::print_title_with_tag( $title_tag ); ?>
-		</header>
+        </header>
 		<?php
 
-		if ( $meta_visibility ) {
+/*		if ( $meta_visibility ) {
 			$args = [
-				'with_avatar' => $meta_author,
+				'author_avatar' => $meta_author,
 			];
 			if ( ! empty( $meta_list ) ) {
 				$args['include'] = $meta_list;
 			}
 
-			PostMeta::get_meta( 'post', $args );
-		}
+			PostMeta::get_meta( $post_type, $args );
+		}*/
 
 		if ( $excerpt_visibility ) : ?>
-			<div class="entry-content">
+            <div class="entry-content">
 				<?php Fns::entry_content( $content_limit ) ?>
-			</div>
+            </div>
 		<?php endif; ?>
 
 		<?php
 		if ( $readmore_visibility && $readmore_text ) {
 			?>
-			<footer class="entry-footer">
+            <footer class="entry-footer">
 				<?php Fns::read_more( $readmore_text, $show_btn_icon, $btn_icon ); ?>
-			</footer>
+            </footer>
 			<?php
 		}
 		?>
-	</div>
- </div>
+    </div>
+</div>

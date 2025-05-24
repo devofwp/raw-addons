@@ -441,7 +441,6 @@
                 slickElement.css({'opacity': 1, 'transition': 'opacity 0.4s 0.2s'})
 
                 if (typeof $.fn.slick == 'function') {
-
                     if (slickData.adaptiveHeight) {
                         slickSlider = slickElement.on('init', function (slick) {
                             RawAddons.multiSlideAdaptiveHeight(this);
@@ -608,7 +607,7 @@
                                 });
                             });
 
-                        }, 100)
+                        }, 200)
                     }
 
                     swiperConfig.pagination = {
@@ -780,7 +779,6 @@
             RawAddons.filterMenuUpdate(false);
 
         }
-
         // Update the previous width
         previousWidth = currentWidth;
     });

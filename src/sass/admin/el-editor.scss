@@ -54,3 +54,38 @@
 .elementor-control-type-animation .select2-container{
     min-width: 136px !important;
 }
+
+
+/*Custom Order field */
+
+.elementor-control.rawaddon-order-repeater .elementor-repeater-tool-duplicate,
+.elementor-control.rawaddon-order-repeater .elementor-repeater-tool-remove,
+.elementor-control.rawaddon-order-repeater .elementor-repeater-row-controls,
+.elementor-control.rawaddon-order-repeater .elementor-button-wrapper {
+    pointer-events: none;
+    display: none;
+    width: 0;
+    height: 0;
+    margin: 0;
+    text-indent: -999999px;
+}
+
+.elementor-control.rawaddon-order-repeater .elementor-repeater-fields:last-child {
+    display: none;
+    width:0;
+    height:0;
+    overflow:hidden;
+    opacity:0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.elementor-control.rawaddon-order-repeater .elementor-repeater-row-tools {
+    height: 32px;
+}
+.elementor-control.rawaddon-order-repeate .elementor-repeater-row-item-title:focus {
+    background: none !important;
+}
+.elementor-control-type-repeater.rawaddon-order-repeate .elementor-repeater-row-tools > button:focus {
+    background-color: transparent !important;
+}

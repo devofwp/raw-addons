@@ -7,6 +7,7 @@ namespace RawAddons\Traits;
 
 // Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
+use RawAddons\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -14,12 +15,51 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 trait QueryTraits {
 	protected function query( $object ) {
+		$post_types = Fns::get_post_types();
 
 		$object->start_controls_section(
 			'query_section',
 			[
 				'label' => esc_html__( 'Query', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$singlePostType = $post_types + [ 'current_query' => __( 'Current Query', 'the-post-grid' ) ];
+
+		$this->add_control(
+			'multi_post_type',
+			[
+				'label'        => esc_html__( 'Enable Multiple Post Type?', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'on',
+				'return_value' => 'on',
+			]
+		);
+
+		$object->add_control(
+			'post_type',
+			[
+				'label'     => esc_html__( 'Post Type', 'the-post-grid' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => $singlePostType,
+				'default'   => 'post',
+				'condition' => [
+					'multi_post_type!' => 'on',
+				],
+			]
+		);
+		$object->add_control(
+			'post_types',
+			[
+				'label'     => esc_html__( 'Post Types', 'the-post-grid' ),
+				'type'      => Controls_Manager::SELECT2,
+				'multiple'  => true,
+				'options'   => $post_types,
+				'default'   => [ 'post' ],
+				'condition' => [
+					'multi_post_type' => 'on',
+				],
 			]
 		);
 
@@ -44,10 +84,13 @@ trait QueryTraits {
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
+				'condition'   => [
+					'multi_post_type!' => 'on',
+				],
 			]
 		);
 
-		$object->add_control(
+		/*$object->add_control(
 			'category',
 			[
 				'type'                 => 'raw-select2',
@@ -71,7 +114,47 @@ trait QueryTraits {
 				'label_block'          => true,
 				'minimum_input_length' => 1,
 			]
-		);
+		);*/
+
+		$taxonomies = get_taxonomies( [], 'objects' );
+		foreach ( $taxonomies as $taxonomy => $tax_obj ) {
+
+			if ( ! isset( $tax_obj->object_type[0] )
+			     || ! in_array( $tax_obj->object_type[0], array_keys( $post_types ) )
+			     || in_array( $taxonomy, Fns::get_excluded_taxonomy() )
+			) {
+				continue;
+			}
+
+			$object->add_control(
+				$taxonomy . '_ids',
+				[
+					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
+					'type'        => Controls_Manager::SELECT2,
+					'label_block' => true,
+					'multiple'    => true,
+					'options'     => Fns::tpg_get_categories_by_id( $taxonomy ),
+					'condition'   => [
+						'post_type'           => $tax_obj->object_type,
+						'multi_post_type!' => 'on',
+					],
+				]
+			);
+
+			$object->add_control(
+				$taxonomy . '_ids2',
+				[
+					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
+					'type'        => Controls_Manager::SELECT2,
+					'label_block' => true,
+					'multiple'    => true,
+					'options'     => Fns::tpg_get_categories_by_id( $taxonomy ),
+					'condition'   => [
+						'multi_post_type' => 'on',
+					],
+				]
+			);
+		}
 
 		$object->add_control(
 			'tax_relation',

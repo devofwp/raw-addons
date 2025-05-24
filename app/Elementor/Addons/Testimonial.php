@@ -238,8 +238,8 @@ class Testimonial extends ElementorBase {
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'raw-addons' ),
 				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
+				'return_value' => 'on',
+				'default'      => 'on',
 			]
 		);
 

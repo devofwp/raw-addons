@@ -55,7 +55,7 @@ use Elementor\Icons_Manager;
 		<?php
 		if ( $meta_visibility ) {
 			$args = [
-				'with_avatar'   => $meta_author,
+				'author_avatar'   => $meta_author,
 			];
 			if ( ! empty( $meta_list ) ) {
 				$args['include'] = $meta_list;

@@ -18,28 +18,15 @@ class PostMeta {
 	 */
 	public static function get_meta( $post_tyle = 'post', $args = [] ) {
 
-		/*if ( 'rawadd-project' === $post_tyle ) {
-			$meta_list       = neuzin_option( 'rawadd_project_meta', '', true );
-			$category_source = self::posted_in( 'rawadd-project-category' );
-			$tag_source      = false;
-		} elseif ( 'rawadd-service' === $post_tyle ) {
-			$meta_list       = neuzin_option( 'rawadd_service_meta', '', true );
-			$category_source = self::posted_in( 'rawadd-service-category' );
-			$tag_source      = false;
-		} else {}*/
-
-		$meta_list       = neuzin_option( 'rawadd_blog_meta', '', true );
-		$category_source = self::posted_in();
-		$tag_source      = self::posted_in( 'post_tag' );
-
-
 		$default_args = [
+			'general_meta'  => [ 'date' ],
+			'taxonomy_meta' => [ 'category' ],
+			'meta_order'    => [ 'author', 'date', 'taxonomy', 'comment', 'view', 'reading' ],
 			'with_list'     => true,
 			'with_icon'     => true,
-			'include'       => $meta_list,
 			'class'         => '',
-			'author_prefix' => neuzin_option( 'rawadd_author_prefix' ),
-			'with_avatar'   => neuzin_option( 'rawadd_meta_user_avatar' ),
+			'author_prefix' => '',
+			'author_avatar' => true,
 			'avatar_size'   => 30,
 			'category'      => 'category',
 			'tag'           => 'post_tag',
@@ -47,38 +34,56 @@ class PostMeta {
 
 		$args = wp_parse_args( $args, $default_args );
 
+		$meta_order = $args['meta_order'];
+		$taxonomy_meta = $args['taxonomy_meta'];
+		$general_meta  = array_merge( $args['general_meta'], [ 'taxonomy' ] ); // Append 'taxonomy' to the general meta array to ensure it's included and positioned correctly during iteration.
+
+
+		error_log( print_r( $general_meta, true ) . "\n\n", 3, __DIR__ . '/log.txt' );
+
+		$taxonomy_source = '';
+		foreach ( $taxonomy_meta as $tax ) {
+			$taxonomy_source .= self::posted_in( $tax );
+		}
+
+		$tag_source = self::posted_in( 'post_tag' );
+
+		
+
 		$comments_number = get_comments_number();
 		/* translators: used comment as singular and plular */
-		$comments_text = sprintf( _n( '%s Comment', '%s Comments', $comments_number, 'neuzin' ), number_format_i18n( $comments_number ) );
+		$comments_text = sprintf( _n( '%s Comment', '%s Comments', $comments_number, 'raw-addons' ), number_format_i18n( $comments_number ) );
 
 		$_meta_data = [];
 		$output     = '';
 
 		$_meta_data['author'] = self::posted_by( $args['author_prefix'] );
 		$_meta_data['date']   = self::posted_on();
-		if ( ! empty( $category_source ) ) {
-			$_meta_data['category'] = $category_source;
+		if ( ! empty( $taxonomy_source ) ) {
+			$_meta_data['taxonomy'] = $taxonomy_source;
 		}
-		if ( ! empty( $tag_source ) ) {
-			$_meta_data['tag'] = $tag_source;
-		}
+//		if ( ! empty( $tag_source ) ) {
+//			$_meta_data['tag'] = $tag_source;
+//		}
 		$_meta_data['comment'] = $comments_text;
 		$_meta_data['view']    = Fns::post_views_count(); //Fns::post_view();
 		$_meta_data['reading'] = Fns::reading_time_count( get_the_content(), true );
 
-		$meta_list = $args['include'] ?? array_keys( $_meta_data );
+
+		$meta_list = array_keys( $_meta_data );
 
 		if ( $args['with_list'] ) {
 			$output .= '<div class="blog-post-meta ' . $args['class'] . '"><ul class="entry-meta">';
 		}
-		foreach ( $meta_list as $key ) {
+
+		foreach ( $meta_order as $key ) {
 			if ( empty( $_meta_data[ $key ] ) ) {
 				continue;
 			}
 			$meta  = $_meta_data[ $key ];
 			$icons = self::get_icon( $key );
-			if ( $args['with_avatar'] && 'author' === $key ) {
-				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', 'Avater Image' );
+			if ( $args['author_avatar'] && 'author' === $key ) {
+				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', 'Avatar Image' );
 			}
 
 			$output .= ( $args['with_list'] ) ? '<li class="' . $key . '">' : '';
@@ -107,7 +112,7 @@ class PostMeta {
 
 		return sprintf(
 		// Translators: %1$s is the prefix, %2$s is the author's byline.
-			esc_html__( '%1$s %2$s', 'neuzin' ),
+			esc_html__( '%1$s %2$s', 'raw-addons' ),
 			$prefix ? '<span class="prefix">' . $prefix . '</span>' : '',
 			'<span class="byline"><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" rel="author">' . esc_html( get_the_author() ) . '</a></span>'
 		);
@@ -191,7 +196,7 @@ class PostMeta {
 		return sprintf(
 			"<span class='%s'>%s</span>",
 			'sp',
-			__( ', ', 'neuzin' )
+			__( ', ', 'raw-addons' )
 		);
 	}
 
