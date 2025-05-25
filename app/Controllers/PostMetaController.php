@@ -23,7 +23,7 @@ class PostMetaController {
 			__( 'Post Format Settings', 'neuzin-core' ),
 			[ 'post' ],
 			'',
-			'',
+			'side',
 			'high',
 			[
 				'fields' => $this->get_post_format_meta(),

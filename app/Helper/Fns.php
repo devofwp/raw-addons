@@ -1242,14 +1242,20 @@ class Fns {
 			return;
 		}
 
-		$limit = isset( $entry_content['content_limit'] ) ? absint( $entry_content['content_limit'] ) : 55;
-        $excerpt_more = $entry_content['excerpt_more'];
-		// Choose source based on limit
-		$content = $limit > 55 ? get_the_content() : get_the_excerpt();
+		$limit        = isset( $entry_content['content_limit'] ) ? absint( $entry_content['content_limit'] ) : 55;
+		$excerpt_more = $entry_content['excerpt_more'];
+		$excerpt_type = $entry_content['excerpt_type'];
+		$allowed_tags = ! empty( $entry_content['allow_excerpt_html'] ) ? $entry_content['allow_excerpt_html'] : [ 'a', 'strong' ];
 
 		// Sanitize and trim
-		$content = strip_shortcodes( $content );
-		$trimmed = self::wp_trim_words_with_allowed_tags( $content, $limit, $excerpt_more );
+		if ( 'plain' == $excerpt_type ) {
+			$content = $limit > 55 ? get_the_content() : get_the_excerpt();
+			$content = strip_shortcodes( wp_strip_all_tags( $content ) );
+			$trimmed = wp_trim_words( $content, $limit, $excerpt_more );
+		} else {
+			$content = get_the_content();
+			$trimmed = self::trim_words_with_allowed_tags( $content, $limit, $excerpt_more, $allowed_tags );
+		}
 
 		// Output
 		echo '<div class="entry-content">';
@@ -1257,7 +1263,7 @@ class Fns {
 		echo '</div>';
 	}
 
-	public static function wp_trim_words_with_allowed_tags( $text, $num_words = 55, $more = '', $allowed_tags = [ 'a', 'strong' ] ) {
+	public static function trim_words_with_allowed_tags( $text, $num_words = 55, $more = '', $allowed_tags = [ 'a', 'strong' ] ) {
 		// Remove shortcodes
 		$text = strip_shortcodes( $text );
 
@@ -1271,20 +1277,35 @@ class Fns {
 		$text = strip_tags( $text, $allowed_tag_string );
 
 		// Match and trim words manually to preserve tags
-		$tokens = preg_split( '/(<[^>]+>|[^<>\s]+[\s]*)/', $text, - 1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		$tokens = preg_split( '/(<[^>]+>|[^<>\s]+[\s]*)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
 
 		$word_count = 0;
 		$output     = '';
+		$open_tags  = [];
 
 		foreach ( $tokens as $token ) {
 			if ( $word_count >= $num_words ) {
 				break;
 			}
 
-			if ( preg_match( '/<[^>]+>/', $token ) ) {
-				$output .= $token; // Keep the tag
+			if ( preg_match( '/<([a-zA-Z0-9]+)(\s[^>]*)?>/', $token, $matches ) ) {
+				// Opening tag
+				$tag = strtolower( $matches[1] );
+				if ( in_array( $tag, $allowed_tags, true ) ) {
+					$open_tags[] = $tag;
+				}
+				$output .= $token;
+			} elseif ( preg_match( '/<\/([a-zA-Z0-9]+)>/', $token, $matches ) ) {
+				// Closing tag
+				$tag = strtolower( $matches[1] );
+				$key = array_search( $tag, array_reverse( $open_tags, true ), true );
+				if ( $key !== false ) {
+					unset( $open_tags[ $key ] );
+					$open_tags = array_values( $open_tags );
+				}
+				$output .= $token;
 			} else {
-				$words     = preg_split( '/\s+/', $token, - 1, PREG_SPLIT_NO_EMPTY );
+				$words     = preg_split( '/\s+/', $token, -1, PREG_SPLIT_NO_EMPTY );
 				$remaining = $num_words - $word_count;
 
 				if ( count( $words ) > $remaining ) {
@@ -1295,6 +1316,11 @@ class Fns {
 					$word_count += count( $words );
 				}
 			}
+		}
+
+		// Close any unclosed tags
+		foreach ( array_reverse( $open_tags ) as $tag ) {
+			$output .= "</$tag>";
 		}
 
 		return trim( $output ) . ( $word_count >= $num_words ? $more : '' );
@@ -1476,6 +1502,8 @@ class Fns {
 				'excerpt_visibility' => $data['excerpt_visibility'],
 				'content_limit'      => $data['content_limit'],
 				'excerpt_more'       => $data['excerpt_more'],
+				'excerpt_type'       => $data['excerpt_type'],
+				'allow_excerpt_html' => $data['allow_excerpt_html'],
 			],
 			'entry_footer'  => [
 				'readmore_visibility' => $data['readmore_visibility'],

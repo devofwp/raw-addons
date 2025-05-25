@@ -265,7 +265,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
 
         &.flex-list-layout .post-thumbnail {
             aspect-ratio: 10/0;
-            min-height: 156px;
+            height: 156px;
         }
 
         .entry-title {

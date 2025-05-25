@@ -427,20 +427,20 @@ trait PostTraits {
 		$object->start_controls_section(
 			'meta_ordering_settings',
 			[
-				'label'     => __( 'Meta Ordering', 'raw-addons' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
+				'label'      => __( 'Meta Ordering', 'raw-addons' ),
+				'tab'        => Controls_Manager::TAB_STYLE,
 				'conditions' => [
 					'relation' => 'or',
-					'terms' => [
+					'terms'    => [
 						[
-							'name'  => 'separate_meta_visibility',
+							'name'     => 'separate_meta_visibility',
 							'operator' => '==',
-							'value' => 'on',
+							'value'    => 'on',
 						],
 						[
-							'name'  => 'meta_visibility',
+							'name'     => 'meta_visibility',
 							'operator' => '==',
-							'value' => 'on',
+							'value'    => 'on',
 						],
 					],
 				],
@@ -881,9 +881,10 @@ trait PostTraits {
 	 *
 	 * @return void
 	 */
-	protected function thumbnail_settings( $object ) {
+	protected function thumbnail_settings() {
 
-		$object->start_controls_section(
+
+		$this->start_controls_section(
 			'thumbnail_style',
 			[
 				'label'     => __( 'Thumbnail Style', 'raw-addons' ),
@@ -894,7 +895,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'thumbnail_size',
 			[
 				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
@@ -904,8 +905,8 @@ trait PostTraits {
 			]
 		);
 
-		if ( 'slider' !== $object->prefix ) {
-			$object->add_control(
+		if ( 'slider' !== $this->prefix ) {
+			$this->add_control(
 				'hide_images',
 				[
 					'label'   => __( 'Hide Images', 'raw-addons' ),
@@ -929,7 +930,7 @@ trait PostTraits {
 			);
 		}
 
-		$object->add_control(
+		$this->add_control(
 			'thumb_hover_effect',
 			[
 				'label'        => __( 'Thumb Hover Effect', 'raw-addons' ),
@@ -945,7 +946,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'image_gap_list',
 			[
 				'label'      => __( 'Image Gap', 'raw-addons' ),
@@ -967,7 +968,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'image_height',
 			[
 				'label'      => __( 'Image Height Ratio', 'raw-addons' ),
@@ -986,8 +987,8 @@ trait PostTraits {
 			]
 		);
 
-		if ( 'flex' == $object->prefix ) {
-			$object->add_responsive_control(
+		if ( 'flex' === $this->prefix ) {
+			$this->add_responsive_control(
 				'big_image_height',
 				[
 					'label'      => __( 'Big Image Height Ratio', 'raw-addons' ),
@@ -1003,14 +1004,11 @@ trait PostTraits {
 					'selectors'  => [
 						'{{WRAPPER}} .has-big-image .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 					],
-					'condition'  => [
-						'layout' => [ 'flex-1', 'flex-3', 'flex-12' ]
-					]
 				]
 			);
 		}
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'image_width',
 			[
 				'label'      => __( 'Image Width', 'raw-addons' ),
@@ -1032,7 +1030,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'thumb_box_radius',
 			[
 				'label'      => __( 'Thumbnail Radius', 'raw-addons' ),
@@ -1045,18 +1043,18 @@ trait PostTraits {
 		);
 
 		// Start Icon Style Tab.
-		$object->start_controls_tabs(
+		$this->start_controls_tabs(
 			'icon_style_tabs'
 		);
 
 		// Normal Style.
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
 				'label' => __( 'Normal', 'rawadd-core' ),
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'video_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
@@ -1066,7 +1064,7 @@ trait PostTraits {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'video_icon_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
@@ -1077,7 +1075,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'overlay_bg',
@@ -1092,17 +1090,17 @@ trait PostTraits {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
 		// Hover Style
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
 				'label' => __( 'Hover', 'rawadd-core' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'video_icon_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
@@ -1112,7 +1110,7 @@ trait PostTraits {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'video_icon_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
@@ -1123,7 +1121,7 @@ trait PostTraits {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'overlay_bg_hover',
@@ -1137,12 +1135,12 @@ trait PostTraits {
 				'selector'       => '{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail::after',
 			]
 		);
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->end_controls_tabs();
+		$this->end_controls_tabs();
 		// End Icon Style Tab.
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
 
 	/**
@@ -1337,18 +1335,48 @@ trait PostTraits {
 					'tow-line'   => esc_html__( 'Tow line', 'raw-addons' ),
 					'three-line' => esc_html__( 'Three line', 'raw-addons' ),
 				],
-				'description' => __( 'Select how many lines of excerpt text to display.', 'raw-addons' ),
+				'description'  => __( 'Select how many lines of excerpt text to display.', 'raw-addons' ),
 				'default'      => 'full',
 				'prefix_class' => 'excerpt-'
+			]
+		);
+		$object->add_control(
+			'excerpt_type',
+			[
+				'label'   => __( 'Excerpt Type', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'plain' => esc_html__( 'Plain Text', 'raw-addons' ),
+					'html'  => esc_html__( 'Allow html', 'raw-addons' ),
+				],
+				'default' => 'plain',
+			]
+		);
+
+		$object->add_control(
+			'allow_excerpt_html',
+			[
+				'label'     => __( 'Allow HTML', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT2,
+				'multiple'  => true,
+				'options'   => [
+					'strong' => __( '<strong>', 'raw-addons' ),
+					'a'      => __( '<a>', 'raw-addons' ),
+					'p'      => __( '<p>', 'raw-addons' ),
+					'br'     => __( '<br>', 'raw-addons' ),
+				],
+				'condition' => [
+					'excerpt_type' => 'html',
+				]
 			]
 		);
 
 		$object->add_control(
 			'excerpt_more',
 			[
-				'label'        => __( 'Excerpt Ending Text', 'raw-addons' ),
-				'type'         => Controls_Manager::TEXT,
-				'default'      => '...',
+				'label'   => __( 'Excerpt Ending Text', 'raw-addons' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => '...',
 			]
 		);
 
@@ -1627,8 +1655,8 @@ trait PostTraits {
 						'icon'  => 'eicon-justify-end-v',
 					],
 				],
-				'condition' => [
-				    'separate_meta_position' => 'in-thumb',
+				'condition'    => [
+					'separate_meta_position' => 'in-thumb',
 				],
 				'default'      => 'top',
 				'prefix_class' => 'thumb-meta-',

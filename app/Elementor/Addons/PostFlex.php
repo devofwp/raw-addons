@@ -57,10 +57,7 @@ class PostFlex extends ElementorBase {
 		$this->readmore_settings( $this );
 
 		//Global
-		$this->section_title( $this );
-		$this->ajax_filter( $this );
-		$this->load_more( $this );
-		$this->post_card_settings( $this );
+		$this->global_settings($this);
 	}
 
 

@@ -94,7 +94,11 @@ class Thumbnail {
 		];
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
-			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+			<?php
+			if ( ! $single ) {
+				Fns::thumb_separate_meta( $post_meta );
+			}
+			?>
 
             <figure class="post-thumbnail image-wrapper">
 				<?php
@@ -151,7 +155,11 @@ class Thumbnail {
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 
-			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+			<?php
+			if ( ! $single ) {
+				Fns::thumb_separate_meta( $post_meta );
+			}
+			?>
 
             <figure class="post-thumbnail image-wrapper">
 
@@ -214,7 +222,11 @@ class Thumbnail {
 		extract( self::$args );
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
-			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+			<?php
+			if ( ! $single ) {
+				Fns::thumb_separate_meta( $post_meta );
+			}
+            ?>
             <figure class="post-thumbnail image-wrapper">
 				<?php if ( ! $single ) : ?>
                 <a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
