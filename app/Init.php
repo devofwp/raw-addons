@@ -59,7 +59,7 @@ final class Init {
 		Controllers\PostMetaController::instance();
 
 		if ( is_admin() ) {
-			Hooks\CategoryHooks::instance();
+			Hooks\TaxonomyHooks::instance();
 			Controllers\Admin\SettingsController::instance();
 			Controllers\Admin\AdminController::instance();
 		}

@@ -49,7 +49,7 @@ use Elementor\Icons_Manager;
 		</div>
 
 		<div class="">
-			<a class="btn button-4" <?php Fns::link_attr( $link ); ?>>
+			<a class="raw-btn button-4" <?php Fns::link_attr( $link ); ?>>
 			<?php
 			echo esc_html( $btn_text );
 			if ( $button_icon ) {

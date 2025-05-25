@@ -67,7 +67,7 @@ use Elementor\Icons_Manager;
                     <div class="feature-lists"><?php echo wp_kses_post( $feature_list['text'] ); ?></div>
 
                     <div class="">
-                        <a class="btn button-2" <?php echo $attr; ?>>
+                        <a class="raw-btn button-2" <?php echo $attr; ?>>
                             <div class="btn-wrap">
                                 <span class="btn-text btn-text1"><?php echo esc_html( $feature_list['btn_text'] );?><?php Icons_Manager::render_icon( $button_icon ); ?></span>
                                 <span class="btn-text btn-text2"><?php echo esc_html( $feature_list['btn_text'] );?><?php Icons_Manager::render_icon( $button_icon ); ?></span>

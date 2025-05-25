@@ -19,36 +19,28 @@ class PostMeta {
 	public static function get_meta( $post_tyle = 'post', $args = [] ) {
 
 		$default_args = [
-			'general_meta'  => [ 'date' ],
-			'taxonomy_meta' => [ 'category' ],
-			'meta_order'    => [ 'author', 'date', 'taxonomy', 'comment', 'view', 'reading' ],
+			'general_meta'  => [],
+			'taxonomy_meta' => [],
+			'meta_ordering' => [ 'author', 'date', 'taxonomy', 'comment', 'view', 'reading' ],
 			'with_list'     => true,
 			'with_icon'     => true,
 			'class'         => '',
 			'author_prefix' => '',
 			'author_avatar' => true,
 			'avatar_size'   => 30,
-			'category'      => 'category',
-			'tag'           => 'post_tag',
 		];
 
 		$args = wp_parse_args( $args, $default_args );
 
-		$meta_order = $args['meta_order'];
+		$meta_ordering = $args['meta_ordering'];
 		$taxonomy_meta = $args['taxonomy_meta'];
 		$general_meta  = array_merge( $args['general_meta'], [ 'taxonomy' ] ); // Append 'taxonomy' to the general meta array to ensure it's included and positioned correctly during iteration.
 
+//		$taxonomy_source = '';
+//		foreach ( $taxonomy_meta as $tax ) {
+//			$taxonomy_source .= self::posted_in( $tax );
+//		}
 
-		error_log( print_r( $general_meta, true ) . "\n\n", 3, __DIR__ . '/log.txt' );
-
-		$taxonomy_source = '';
-		foreach ( $taxonomy_meta as $tax ) {
-			$taxonomy_source .= self::posted_in( $tax );
-		}
-
-		$tag_source = self::posted_in( 'post_tag' );
-
-		
 
 		$comments_number = get_comments_number();
 		/* translators: used comment as singular and plular */
@@ -59,12 +51,22 @@ class PostMeta {
 
 		$_meta_data['author'] = self::posted_by( $args['author_prefix'] );
 		$_meta_data['date']   = self::posted_on();
-		if ( ! empty( $taxonomy_source ) ) {
-			$_meta_data['taxonomy'] = $taxonomy_source;
+
+//		if ( ! empty( $taxonomy_source ) ) {
+//			$_meta_data['taxonomy'] = $taxonomy_source;
+//		}
+
+		$_meta_data['taxonomy'] = [];
+		foreach ( $taxonomy_meta as $tax ) {
+			$_meta_data['taxonomy'][ $tax ] = self::posted_in( $tax );
 		}
+
+
 //		if ( ! empty( $tag_source ) ) {
 //			$_meta_data['tag'] = $tag_source;
 //		}
+
+
 		$_meta_data['comment'] = $comments_text;
 		$_meta_data['view']    = Fns::post_views_count(); //Fns::post_view();
 		$_meta_data['reading'] = Fns::reading_time_count( get_the_content(), true );
@@ -76,20 +78,31 @@ class PostMeta {
 			$output .= '<div class="blog-post-meta ' . $args['class'] . '"><ul class="entry-meta">';
 		}
 
-		foreach ( $meta_order as $key ) {
+		foreach ( $meta_ordering as $key ) {
 			if ( empty( $_meta_data[ $key ] ) ) {
+				continue;
+			}
+			if ( ! in_array( $key, $general_meta ) ) {
 				continue;
 			}
 			$meta  = $_meta_data[ $key ];
 			$icons = self::get_icon( $key );
 			if ( $args['author_avatar'] && 'author' === $key ) {
-				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', 'Avatar Image' );
+				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', esc_html__( 'Avatar Image', 'raw-addons' ) );
 			}
 
 			$output .= ( $args['with_list'] ) ? '<li class="' . $key . '">' : '';
 			$output .= '<span class="meta-inner ' . $key . '">';
-			$output .= $args['with_icon'] ? $icons : null;
-			$output .= $meta;
+			if ( 'taxonomy' === $key ) {
+				foreach ( $_meta_data['taxonomy'] as $taxKey => $taxHtml ) {
+					$output .= $args['with_icon'] ? self::get_icon( $taxKey ) : null;
+					$output .= $taxHtml;
+				}
+			} else {
+				$output .= $args['with_icon'] ? $icons : null;
+				$output .= $meta;
+			}
+
 			$output .= '</span>';
 			$output .= ( $args['with_list'] ) ? '</li>' : '';
 		}
@@ -137,7 +150,7 @@ class PostMeta {
 	/*	public static function posted_in_old( $tax_id = 'category' ) {
 			$tax = get_the_term_list( 0, $tax_id, '', self::list_item_separator(), '' );
 
-			$meta_color = get_term_meta( $term->term_id, 'rawadd_category_color', true );
+			$meta_color = get_term_meta( $term->term_id, 'rawadd_tax_color', true );
 
 			if ( $tax && ! is_wp_error( $tax ) ) {
 				return sprintf(
@@ -166,7 +179,7 @@ class PostMeta {
 		$links = [];
 
 		foreach ( $terms as $term ) {
-			$meta_color      = get_term_meta( $term->term_id, 'rawadd_category_color', true );
+			$meta_color      = get_term_meta( $term->term_id, 'rawadd_tax_color', true );
 			$color_pref      = Fns::isColorDark( $meta_color ) ? 'dark-bg' : 'bright-bg';
 			$meta_color_code = $meta_color ? '--rawadd-cat-color:#' . ltrim( $meta_color, '#' ) : '';
 			$has_bg          = $meta_color ? "has-bg $color_pref" : '';
@@ -179,7 +192,7 @@ class PostMeta {
 
 		}
 
-		$before = "<span class='{$taxonomy}-links'>";
+		$before = "<span class='taxonomy-links {$taxonomy}'>";
 		$after  = "</span>";
 		$sep    = self::list_item_separator();
 
@@ -208,14 +221,14 @@ class PostMeta {
 				return "<i class='raw-icon-calendar'></i>";
 			case 'category' :
 				return "<i class='raw-icon-folder'></i>";
-			case 'tag' :
+			case 'post_tag' :
 				return "<i class='raw-icon-tags'></i>";
 			case 'view' :
 				return "<i class='raw-icon-eye'></i>";
 			case 'reading' :
 				return "<i class='raw-icon-signal-alt'></i>";
 			default:
-				return "<i class='raw-icon-{$icon}'></i>";
+				return "<i class='raw-icon-folder-open'></i>";
 		}
 
 	}

@@ -17,12 +17,12 @@ use RawAddons\Traits\SingletonTraits;
 /**
  * Meta Controller Class.
  */
-class CategoryHooks {
+class OldTaxonomyHooks {
 
-    use SingletonTraits;
+	use SingletonTraits;
 
-    private $category_meta_key = 'rawadd_category_color';
-    private $category_thumb_meta_key = 'rawadd_category_thumb';
+	private $category_meta_key = 'rawadd_tax_color';
+	private $category_thumb_meta_key = 'rawadd_tax_thumb';
 
 	/**
 	 * Class constructor
@@ -51,7 +51,7 @@ class CategoryHooks {
 		<div class="form-field term-colorpicker-wrap">
 			<label for="term-colorpicker"><?php esc_html_e( 'Category Color - Raw Addons', 'raw-addons' ); ?></label>
 			<input name="<?php echo esc_attr( $this->category_meta_key ); ?>" value="" class="rawadd-color"
-				   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
+			       id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
 			<p><?php esc_html_e( 'Category color [RawAddons]', 'raw-addons' ); ?></p>
 		</div>
 
@@ -77,12 +77,12 @@ class CategoryHooks {
 		?>
 		<tr class="form-field term-colorpicker-wrap">
 			<th scope="row"><label
-						for="term-colorpicker"><?php esc_html_e( 'Category Color - Raw Addons', 'raw-addons' ); ?></label>
+					for="term-colorpicker"><?php esc_html_e( 'Category Color - Raw Addons', 'raw-addons' ); ?></label>
 			</th>
 			<td>
 				<input name="<?php echo esc_attr( $this->category_meta_key ); ?>"
-					   value="<?php echo esc_attr( $color ); ?>" class="rawadd-color"
-					   id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
+				       value="<?php echo esc_attr( $color ); ?>" class="rawadd-color"
+				       id="<?php echo esc_attr( $this->category_meta_key ); ?>"/>
 				<p class="description"><?php esc_html_e( 'Please add category color for Raw Addons plugins\'s Layout', 'raw-addons' ); ?></p>
 			</td>
 		</tr>
@@ -116,7 +116,7 @@ class CategoryHooks {
 	 */
 	public function save_termmeta( $term_id ) {
 		// Save term color if possible.
-        //phpcs:disable WordPress.Security.NonceVerification.Missing
+		//phpcs:disable WordPress.Security.NonceVerification.Missing
 		if ( isset( $_POST[ $this->category_meta_key ] ) && ! empty( $_POST[ $this->category_meta_key ] ) ) {
 			update_term_meta( $term_id, $this->category_meta_key, sanitize_hex_color_no_hash( wp_unslash( $_POST[ $this->category_meta_key ] ) ) );
 		} else {
@@ -185,55 +185,55 @@ class CategoryHooks {
 		}
 		?>
 		<style>
-			.category-image-wrap {
-				position: relative;
-			}
-			.category-image-wrap button {
-				position: absolute;
-				left: 10px;
-				top: 10px;
-				border: none;
-				background: #f00;
-				color: #fff;
-				z-index: 99;
-				cursor: pointer;
-				height: 35px;
-				line-height: 16px;
-				border-radius: 50%;
-				width: 35px;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-			}
+            .category-image-wrap {
+                position: relative;
+            }
+            .category-image-wrap button {
+                position: absolute;
+                left: 10px;
+                top: 10px;
+                border: none;
+                background: #f00;
+                color: #fff;
+                z-index: 99;
+                cursor: pointer;
+                height: 35px;
+                line-height: 16px;
+                border-radius: 50%;
+                width: 35px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
 		</style>
 		<script>
-			//category image upload
-			var meta_image_frame;
-			jQuery('#upload_image_btn').click(function(e){
-				e.preventDefault();
-				if ( meta_image_frame ) {
-					meta_image_frame.open();
-					return;
-				}
+            //category image upload
+            var meta_image_frame;
+            jQuery('#upload_image_btn').click(function(e){
+                e.preventDefault();
+                if ( meta_image_frame ) {
+                    meta_image_frame.open();
+                    return;
+                }
 
-				// Sets up the media library frame
-				meta_image_frame = wp.media.frames.meta_image_frame = wp.media({
-					title: 'Upload Category Image',
-					button: { text: 'Upload Image' },
-					library: { type: 'image' }
-				});
+                // Sets up the media library frame
+                meta_image_frame = wp.media.frames.meta_image_frame = wp.media({
+                    title: 'Upload Category Image',
+                    button: { text: 'Upload Image' },
+                    library: { type: 'image' }
+                });
 
-				meta_image_frame.on('select', function(){
-					var media_attachment = meta_image_frame.state().get('selection').first().toJSON();
-					jQuery('.category-image').html(`<div class='category-image-wrap'><img src='${media_attachment.url}' width='200' /><input type="hidden" name="<?php echo esc_attr( $this->category_thumb_meta_key ); ?>" value='${media_attachment.id}' class="category-image-id"/><button>x</button></div>`);
-				});
+                meta_image_frame.on('select', function(){
+                    var media_attachment = meta_image_frame.state().get('selection').first().toJSON();
+                    jQuery('.category-image').html(`<div class='category-image-wrap'><img src='${media_attachment.url}' width='200' /><input type="hidden" name="<?php echo esc_attr( $this->category_thumb_meta_key ); ?>" value='${media_attachment.id}' class="category-image-id"/><button>x</button></div>`);
+                });
 
-				meta_image_frame.open();
-			});
+                meta_image_frame.open();
+            });
 
-			jQuery(document).on("click",".category-image-wrap button",function() {
-				jQuery(this).parent().remove();
-			});
+            jQuery(document).on("click",".category-image-wrap button",function() {
+                jQuery(this).parent().remove();
+            });
 
             jQuery(document).ready(function () {
                 if (jQuery('.rawadd-color').length) {

@@ -4,7 +4,8 @@
 	margin-bottom: .7em;
 	margin-left: -2px;
 	margin-right: -2px;
-	display: inline-block;
+	display: block;
+
 
 	.post-thumbnail-wrap & {
 		position: absolute;
@@ -22,8 +23,8 @@
 	}
 
 
-	.meta-inner:not(.category),
-	.meta-inner.category a {
+	.meta-inner:not(.taxonomy),
+	.meta-inner.taxonomy a {
 		color: $title_color;
 		border: 1px solid $border_color;
 		background: $white_color;
@@ -36,6 +37,7 @@
 		align-items: center;
 		position: relative;
 		margin: 2px 2px 2px 2px;
+		z-index: 10;
 
 		.prefix {
 			margin-right: 8px;
@@ -46,7 +48,7 @@
 		}
 	}
 
-	.category-links {
+	.taxonomy-links {
 		a {
 			position: relative;
 			overflow: hidden;
@@ -77,7 +79,7 @@
 	}
 
 
-	.cat-different-color & .category-links {
+	.cat-different-color & .taxonomy-links {
 		a.has-bg {
 			background: var(--rawadd-cat-color);
 			border-color: var(--rawadd-cat-color);
@@ -109,6 +111,7 @@
 
 $separate_meta_offset: 12px;
 //Thumb Position Left
+
 .thumb-meta-top .post-thumbnail-wrap .separate-meta {
 	left: $separate_meta_offset;
 	top: $separate_meta_offset;

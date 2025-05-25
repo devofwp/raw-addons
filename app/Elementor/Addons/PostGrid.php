@@ -56,10 +56,7 @@ class PostGrid extends ElementorBase {
 		$this->separate_meta_settings( $this );
 		$this->readmore_settings( $this );
 		//Global
-		$this->section_title( $this );
-		$this->ajax_filter( $this );
-		$this->load_more( $this );
-		$this->post_card_settings( $this );
+        $this->global_settings($this);
 	}
 
 //	public function get_script_depends() {

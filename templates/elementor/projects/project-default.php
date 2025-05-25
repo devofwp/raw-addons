@@ -61,7 +61,7 @@ $force_exclude = false;
 		if ( $readmore_visibility ) {
 			?>
 			<footer class="entry-footer ">
-				<a class="btn post-read-more" href="<?php the_permalink(); ?>">
+				<a class="raw-btn post-read-more" href="<?php the_permalink(); ?>">
 					<?php
 					if ( $readmore_text ) {
 						echo esc_html( $readmore_text );

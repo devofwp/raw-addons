@@ -904,8 +904,8 @@ class CategoryBlock extends ElementorBase {
 					if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
 						break;
 					}
-					$cat_bg    = get_term_meta( $cat, 'rawadd_category_color', true );
-					$cat_thumb = get_term_meta( $cat, 'rawadd_category_thumb', true );
+					$cat_bg    = get_term_meta( $cat, 'rawadd_tax_color', true );
+					$cat_thumb = get_term_meta( $cat, 'rawadd_tax_thumb', true );
 
 					$sendData['cat']            = $cat;
 					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';

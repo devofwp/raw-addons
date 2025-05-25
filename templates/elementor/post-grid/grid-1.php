@@ -1,78 +1,47 @@
 <?php
 /**
+ * Grid Layout 1
  * @author  DevOfWP
  * @since   1.0
  * @version 1.0
  *
- * @var $title_tag
- * @var $meta_list
- * @var $thumbnail_visibility
- * @var $thumbnail_size
- * @var $content_limit
- * @var $separate_meta_visibility
- * @var $meta_visibility
- * @var $meta_author
- * @var $excerpt_visibility
- * @var $readmore_visibility
- * @var $readmore_text
- * @var $show_btn_icon
- * @var $separate_meta_position
- * @var  $post_type
- * @var  $post_meta
  * @var  $thumbnail
- * @var  $general_meta
- * @var  $taxonomy_meta
- * @var  $separate_meta
+ * @var  $post_meta
+ * @var  $post_meta
+ * @var  $title_tag
+ * @var  $post_meta
+ * @var  $post_type
+ * @var  $entry_content
+ * @var  $entry_footer
  */
 
-
-use RawAddons\Modules\PostMeta;
-use RawAddons\Modules\Svg;
 use RawAddons\Modules\Thumbnail;
 use RawAddons\Helper\Fns;
-use Elementor\Icons_Manager;
 
-//$post_type
-//$general_meta
-//$taxonomy_meta
-//$separate_meta
 ?>
 
 <div class="article-inner-wrapper">
-	<?php Thumbnail::get_thumbnail( $thumbnail ); ?>
+    <!-- Post Thumbnail -->
+	<?php Thumbnail::get_thumbnail( $thumbnail, $post_meta ); ?>
 
     <div class="entry-wrapper">
+
+        <!-- Entry Header -->
         <header class="entry-header">
-			<?php Fns::separate_meta( $post_meta, $post_type ); ?>
+            <!-- Separate Meta -->
+			<?php Fns::separate_meta( $post_meta ); ?>
+
+            <!-- Post Title -->
 			<?php Fns::print_title_with_tag( $title_tag ); ?>
         </header>
-		<?php
 
-/*		if ( $meta_visibility ) {
-			$args = [
-				'author_avatar' => $meta_author,
-			];
-			if ( ! empty( $meta_list ) ) {
-				$args['include'] = $meta_list;
-			}
+        <!-- Post Meta -->
+		<?php Fns::post_meta( $post_meta, $post_type ); ?>
 
-			PostMeta::get_meta( $post_type, $args );
-		}*/
+        <!-- Entry Content -->
+		<?php Fns::entry_content( $entry_content ); ?>
 
-		if ( $excerpt_visibility ) : ?>
-            <div class="entry-content">
-				<?php Fns::entry_content( $content_limit ) ?>
-            </div>
-		<?php endif; ?>
-
-		<?php
-		if ( $readmore_visibility && $readmore_text ) {
-			?>
-            <footer class="entry-footer">
-				<?php Fns::read_more( $readmore_text, $show_btn_icon, $btn_icon ); ?>
-            </footer>
-			<?php
-		}
-		?>
+        <!-- Entry Footer -->
+		<?php Fns::entry_footer( $entry_footer ); ?>
     </div>
 </div>

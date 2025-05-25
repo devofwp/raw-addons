@@ -1184,51 +1184,147 @@ class Fns {
 		return $tax_for_ptype;
 	}
 
+	public static function separate_meta( $post_meta ) {
+		if ( ! ( 'on' === $post_meta['separate_meta_visibility'] && 'above-title' === $post_meta['separate_meta_position'] ) ) {
+			return;
+		}
+		self::separate_meta_html( $post_meta );
+	}
+
+	public static function thumb_separate_meta( $post_meta ) {
+		if ( ! ( 'on' === $post_meta['separate_meta_visibility'] && 'in-thumb' === $post_meta['separate_meta_position'] ) ) {
+			return;
+		}
+		self::separate_meta_html( $post_meta );
+	}
+
 	/**
 	 * @param $post_type
 	 * @param $post_meta
 	 *
 	 * @return void
 	 */
-	public static function separate_meta( $post_meta, $post_type = 'post' ) {
-		if ( $post_meta['separate_meta_visibility'] && 'above-title' === $post_meta['separate_meta_position'] ) {
-			?>
-            <div class="separate-meta">
-				<?php
-				$meta_order = ! empty( $post_meta['separate_meta_ordering'] ) ? wp_list_pluck( $post_meta['separate_meta_ordering'], 'meta_name' ) : [];
-				PostMeta::get_meta( $post_type, [
-					'with_list'     => false,
-					'with_icon'     => false,
-					'meta_order'    => $meta_order,
-					'general_meta'  => $post_meta['separate_general_meta'],
-					'taxonomy_meta' => $post_meta['separate_tax_meta'],
-				] );
-				?>
-            </div>
-			<?php
-		}
-	}
+	public static function separate_meta_html( $post_meta, $post_type = 'post' ) {
 
-	public static function entry_content( $limit = '' ) {
-		$length = $limit ?: neuzin_option( 'rawadd_excerpt_limit' );
-		echo wp_trim_words( get_the_excerpt(), $length );
-	}
-
-	public static function read_more( $readmore_text, $show_btn_icon, $btn_icon ) {
 		?>
-        <a class="btn post-read-more" href="<?php the_permalink(); ?>">
+        <div class="separate-meta">
 			<?php
-			echo esc_html( $readmore_text );
+			$meta_order = ! empty( $post_meta['meta_ordering'] ) ? wp_list_pluck( $post_meta['meta_ordering'], 'meta_name' ) : [];
+			PostMeta::get_meta( $post_type, [
+				'with_list'     => false,
+				'with_icon'     => false,
+				'meta_ordering' => $meta_order,
+				'general_meta'  => $post_meta['separate_general_meta'],
+				'taxonomy_meta' => $post_meta['separate_tax_meta'],
+			] );
+			?>
+        </div>
+		<?php
+	}
 
-			if ( $show_btn_icon ) {
-				if ( ! empty( $btn_icon['value'] ) ) {
-					Icons_Manager::render_icon( $btn_icon );
+	public static function post_meta( $post_meta, $post_type = 'post' ) {
+		if ( 'on' !== $post_meta['meta_visibility'] ) {
+			return;
+		}
+
+		$meta_order = ! empty( $post_meta['meta_ordering'] ) ? wp_list_pluck( $post_meta['meta_ordering'], 'meta_name' ) : [];
+		PostMeta::get_meta( $post_type, [
+			'author_avatar' => $post_meta['author_avatar'] === 'on',
+			'meta_ordering' => $meta_order,
+			'general_meta'  => $post_meta['general_meta'],
+			'taxonomy_meta' => $post_meta['taxonomy_meta'],
+		] );
+	}
+
+
+	public static function entry_content( $entry_content ) {
+		if ( 'on' !== $entry_content['excerpt_visibility'] ) {
+			return;
+		}
+
+		$limit = isset( $entry_content['content_limit'] ) ? absint( $entry_content['content_limit'] ) : 55;
+        $excerpt_more = $entry_content['excerpt_more'];
+		// Choose source based on limit
+		$content = $limit > 55 ? get_the_content() : get_the_excerpt();
+
+		// Sanitize and trim
+		$content = strip_shortcodes( $content );
+		$trimmed = self::wp_trim_words_with_allowed_tags( $content, $limit, $excerpt_more );
+
+		// Output
+		echo '<div class="entry-content">';
+		self::html( $trimmed );
+		echo '</div>';
+	}
+
+	public static function wp_trim_words_with_allowed_tags( $text, $num_words = 55, $more = '', $allowed_tags = [ 'a', 'strong' ] ) {
+		// Remove shortcodes
+		$text = strip_shortcodes( $text );
+
+		// Build tag string for strip_tags
+		$allowed_tag_string = '';
+		foreach ( $allowed_tags as $tag ) {
+			$allowed_tag_string .= "<$tag>";
+		}
+
+		// Strip disallowed tags
+		$text = strip_tags( $text, $allowed_tag_string );
+
+		// Match and trim words manually to preserve tags
+		$tokens = preg_split( '/(<[^>]+>|[^<>\s]+[\s]*)/', $text, - 1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+
+		$word_count = 0;
+		$output     = '';
+
+		foreach ( $tokens as $token ) {
+			if ( $word_count >= $num_words ) {
+				break;
+			}
+
+			if ( preg_match( '/<[^>]+>/', $token ) ) {
+				$output .= $token; // Keep the tag
+			} else {
+				$words     = preg_split( '/\s+/', $token, - 1, PREG_SPLIT_NO_EMPTY );
+				$remaining = $num_words - $word_count;
+
+				if ( count( $words ) > $remaining ) {
+					$output     .= implode( ' ', array_slice( $words, 0, $remaining ) ) . ' ';
+					$word_count += $remaining;
 				} else {
-					echo "<i class='raw-icon-arrow-right'></i>";
+					$output     .= $token;
+					$word_count += count( $words );
 				}
 			}
-			?>
-        </a>
+		}
+
+		return trim( $output ) . ( $word_count >= $num_words ? $more : '' );
+	}
+
+
+	public static function entry_footer( $entry_footer ) {
+		if ( 'on' !== $entry_footer['readmore_visibility'] ) {
+			return;
+		}
+		$readmore_text = $entry_footer['readmore_text'];
+		$show_btn_icon = $entry_footer['show_btn_icon'];
+		$btn_icon      = $entry_footer['btn_icon'];
+		?>
+        <footer class="entry-footer">
+            <a class="raw-btn post-read-more" href="<?php the_permalink(); ?>">
+				<?php
+				if ( $readmore_text ) {
+					echo esc_html( $readmore_text );
+				}
+				if ( $show_btn_icon ) {
+					if ( ! empty( $btn_icon['value'] ) ) {
+						Icons_Manager::render_icon( $btn_icon );
+					} else {
+						echo "<i class='raw-icon-arrow-right'></i>";
+					}
+				}
+				?>
+            </a>
+        </footer>
 		<?php
 	}
 
@@ -1369,37 +1465,40 @@ class Fns {
 	 */
 	public static function post_layout_data( $data, $post_classes = '' ) {
 		return [
-			'template'            => 'post-grid',
-			'layout'              => $data['layout'],
-			'title_tag'           => $data['title_tag'],
-			'filter_source'       => $data['filter_source'] ?? '',
-			'post_limit'          => $data['post_limit'],
-			'content_limit'       => $data['content_limit'],
-			'excerpt_visibility'  => $data['excerpt_visibility'],
-			'readmore_visibility' => $data['readmore_visibility'],
-			'readmore_text'       => $data['readmore_text'],
-			'show_btn_icon'       => $data['show_btn_icon'],
-			'btn_icon'            => $data['btn_icon'] ?? '',
-			'hide_images'         => $data['hide_images'] ?? '',
-			'post_class'          => $post_classes,
-			'thumbnail'           => [
+			'template'      => 'post-grid',
+			'layout'        => $data['layout'],
+			'title_tag'     => $data['title_tag'],
+			'filter_source' => $data['filter_source'] ?? '',
+			'post_limit'    => $data['post_limit'],
+			'hide_images'   => $data['hide_images'] ?? '',
+			'post_class'    => $post_classes,
+			'entry_content' => [
+				'excerpt_visibility' => $data['excerpt_visibility'],
+				'content_limit'      => $data['content_limit'],
+				'excerpt_more'       => $data['excerpt_more'],
+			],
+			'entry_footer'  => [
+				'readmore_visibility' => $data['readmore_visibility'],
+				'readmore_text'       => $data['readmore_text'],
+				'show_btn_icon'       => $data['show_btn_icon'],
+				'btn_icon'            => $data['btn_icon'] ?? '',
+			],
+			'thumbnail'     => [
 				'thumbnail_visibility' => $data['thumbnail_visibility'],
 				'thumbnail_size'       => $data['thumbnail_size'] ?? 'large',
-				'thumbnail_meta'       => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
 			],
-			'post_meta'           => [
+			'post_meta'     => [
 				'general_meta'             => $data['general_meta'],
 				'taxonomy_meta'            => $data['taxonomy_meta'],
 				'separate_general_meta'    => $data['separate_general_meta'],
 				'separate_tax_meta'        => $data['separate_tax_meta'],
 				'meta_ordering'            => $data['meta_ordering'],
-				'separate_meta_ordering'   => $data['separate_meta_ordering'],
 				'separate_meta_position'   => $data['separate_meta_position'],
 				'separate_meta_visibility' => $data['separate_meta_visibility'],
 				'meta_visibility'          => $data['meta_visibility'],
 				'author_avatar'            => $data['author_avatar'],
 				'author_prefix'            => $data['author_prefix'],
-				'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
+				//'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
 			]
 
 		];

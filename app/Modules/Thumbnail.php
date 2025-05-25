@@ -20,12 +20,11 @@ class Thumbnail {
 	 *
 	 * @return void
 	 */
-	public static function get_thumbnail( $thumbnail, $single = false ) {
+	public static function get_thumbnail( $thumbnail, $post_meta, $single = false ) {
 		if ( 'on' !== $thumbnail['thumbnail_visibility'] ) {
 			return;
 		}
 		$size                = $thumbnail['thumbnail_size'];
-		$thumb_cat           = $thumbnail['thumbnail_meta'];
 		$post_id             = get_the_ID();
 		$post_format         = get_post_meta( $post_id, 'rawadd_post_format', true );
 		$rawadd_img_position = get_post_meta( $post_id, 'rawadd_img_position', true );
@@ -42,7 +41,7 @@ class Thumbnail {
 			'size'        => $size,
 			'single'      => $single,
 			'post_format' => $post_format,
-			'thumb_cat'   => $thumb_cat,
+			'post_meta'   => $post_meta,
 			'classes'     => $classes,
 		];
 
@@ -86,20 +85,17 @@ class Thumbnail {
 		}
 
 		$dataSlick = [
-			'autoplay'       => (bool) neuzin_option( 'rawadd_blog_gallery_autoplay' ),
-			'arrows'         => (bool) neuzin_option( 'rawadd_blog_gallery_arrows' ),
-			'dots'           => (bool) neuzin_option( 'rawadd_blog_gallery_dots' ),
+			'autoplay'       => true,
+			'arrows'         => true,
+			'dots'           => false,
 			'adaptiveHeight' => (bool) $single,
-			'infinite'       => (bool) neuzin_option( 'rawadd_blog_gallery_infinite' ),
-			'fade'           => (bool) neuzin_option( 'rawadd_blog_gallery_fade' ),
+			'infinite'       => false,
+			'fade'           => false,
 		];
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
-			<?php
-			if ( $thumb_cat ) {
-				neuzin_separate_meta( 'post', $thumb_cat );
-			}
-			?>
+			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+
             <figure class="post-thumbnail image-wrapper">
 				<?php
 				if ( ! $single ) {
@@ -124,7 +120,7 @@ class Thumbnail {
                         </div>
 					<?php endforeach; ?>
                 </div>
-				<?php edit_post_link( 'Edit' ); ?>
+				<?php self::edit_post_link(); ?>
             </figure><!-- .post-thumbnail -->
         </div>
 		<?php
@@ -155,11 +151,8 @@ class Thumbnail {
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 
-			<?php
-			if ( $thumb_cat ) {
-				neuzin_separate_meta( 'post', $thumb_cat );
-			}
-			?>
+			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+
             <figure class="post-thumbnail image-wrapper">
 
 				<?php
@@ -193,7 +186,7 @@ class Thumbnail {
 				<?php if ( ! $single && ! $media_url ) : ?>
                     <a class="post-thumb-link alignwide" href="<?php echo esc_url( $media_url ); ?>" aria-hidden="true" tabindex="-1"></a>
 				<?php endif; ?>
-				<?php edit_post_link( 'Edit' ); ?>
+				<?php self::edit_post_link(); ?>
             </figure><!-- .post-thumbnail -->
 
 			<?php
@@ -221,11 +214,7 @@ class Thumbnail {
 		extract( self::$args );
 		?>
         <div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
-			<?php
-			if ( $thumb_cat ) {
-				neuzin_separate_meta( 'post', $thumb_cat );
-			}
-			?>
+			<?php Fns::thumb_separate_meta( $post_meta ); ?>
             <figure class="post-thumbnail image-wrapper">
 				<?php if ( ! $single ) : ?>
                 <a class="post-thumb-link alignwide" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
@@ -234,7 +223,7 @@ class Thumbnail {
 					<?php if ( ! $single ) : ?>
                 </a>
 			<?php endif; ?>
-				<?php edit_post_link( 'Edit' ); ?>
+				<?php self::edit_post_link(); ?>
             </figure><!-- .post-thumbnail -->
 			<?php
 			if ( $single ) {
@@ -274,5 +263,14 @@ class Thumbnail {
 			'raw_addon_can_show_post_thumbnail',
 			! post_password_required() && ! is_attachment() && has_post_thumbnail()
 		);
+	}
+
+	/**
+	 * Edit post link
+	 *
+	 * @return void
+	 */
+	public static function edit_post_link() {
+		edit_post_link( esc_html__( 'Edit', 'raw-addons' ) );
 	}
 }

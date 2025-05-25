@@ -3,7 +3,7 @@ button {
     @include transition_default();
     cursor: pointer;
 }
-.btn {
+.raw-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;

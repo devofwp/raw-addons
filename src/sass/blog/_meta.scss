@@ -39,6 +39,11 @@
 			transform: translateY(1px);
 		}
 
+		&.taxonomy {
+			i:not(:first-child) {
+				margin-left: 6px;
+			}
+		}
 		&.author img {
 			margin-right: 6px;
 			width: 24px;

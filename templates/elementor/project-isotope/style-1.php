@@ -116,13 +116,13 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
 					<?php if( $button_display == 'yes' ) { ?>
 						<div class="">
 							<?php if( $link_popup == 'popup' ) { ?>
-                                <a class="btn button-1" href="<?php echo wp_get_attachment_url( get_post_thumbnail_id() ); ?>"
+                                <a class="raw-btn button-1" href="<?php echo wp_get_attachment_url( get_post_thumbnail_id() ); ?>"
                                    data-elementor-open-lightbox="yes"
                                    data-elementor-lightbox-slideshow="1"
                                    data-elementor-lightbox-title="<?php echo get_the_title(); ?>">
 									<?php Icons_Manager::render_icon( $button_icon ); ?></a>
 							<?php } else { ?>
-                                <a class="btn button-1" href="<?php the_permalink();?>" aria-label="project link"><?php Icons_Manager::render_icon( $button_icon ); ?></a>
+                                <a class="raw-btn button-1" href="<?php the_permalink();?>" aria-label="project link"><?php Icons_Manager::render_icon( $button_icon ); ?></a>
 							<?php } ?>
 						</div>
 					<?php } ?>
