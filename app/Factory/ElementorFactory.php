@@ -26,7 +26,7 @@ class ElementorFactory {
 	 */
 	public static function register_widget( $widgets ) {
 		foreach ( $widgets as $class ) {
-			$class = "RawAddons\\Elementor\\Addons\\" . $class;
+			$class = "RawAddons\\Elementor\\Widgets\\" . $class;
 			if ( class_exists( $class ) ) {
 				Plugin::instance()->widgets_manager->register( new $class );
 			}

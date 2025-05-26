@@ -41,40 +41,44 @@ class ElementorController {
 	}
 
 	public function register_widget() {
-		$widgets = apply_filters( 'raw_addons_elemetor_widgets', [
-			'SectionTitle',
-			'Button',
-			'Slider',
-			'Marquee',
-			'Rating',
-			'InfoBox',
-			'PricingTable',
-			'PricingTab',
-			'Testimonial',
-			'PostGrid',
-			'PostFlex',
-			'PostSlider',
-			'CategoryBlock',
-			'VideoIcon',
-			'SocialIcon',
-			'ContactInfo',
-			'SiteLogo',
-			'SiteMenu',
-			'MenuIcons',
-			'AjaxSearch',
-			'Download',
-			'ListsItem',
-			'NewsTicker',
-			'Team',
-			'Particals',
-//			'Test',
-		] );
+		$widgets = apply_filters(
+			'raw_addons_elemetor_widgets',
+			[
+				'SectionTitle',
+				'Button',
+				'Slider',
+				'Marquee',
+				'Rating',
+				'InfoBox',
+				'PricingTable',
+				'PricingTab',
+				'Testimonial',
+				'PostGrid',
+				'PostFlex',
+				'PostSlider',
+				'CategoryBlock',
+				'VideoIcon',
+				'SocialIcon',
+				'ContactInfo',
+				'SiteLogo',
+				'SiteMenu',
+				'MenuIcons',
+				'AjaxSearch',
+				'Download',
+				'ListsItem',
+				'NewsTicker',
+				'Team',
+				'Particals',
+			// 'Test',
+			]
+		);
 
 		ElementorFactory::register_widget( $widgets );
 	}
 
 	/**
 	 * Elementor Editor Style
+	 *
 	 * @return void
 	 */
 	public function editor_style() {
@@ -154,5 +158,4 @@ class ElementorController {
 
 		return $tabs;
 	}
-
 }

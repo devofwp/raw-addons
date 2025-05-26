@@ -14,10 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 trait QueryTraits {
-	protected function query( $object ) {
+
+	protected function query() {
 		$post_types = Fns::get_post_types();
 
-		$object->start_controls_section(
+		$this->start_controls_section(
 			'query_section',
 			[
 				'label' => esc_html__( 'Query', 'raw-addons' ),
@@ -37,7 +38,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'post_type',
 			[
 				'label'     => esc_html__( 'Post Type', 'the-post-grid' ),
@@ -49,7 +50,7 @@ trait QueryTraits {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'post_types',
 			[
 				'label'     => esc_html__( 'Post Types', 'the-post-grid' ),
@@ -63,7 +64,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'post_limit',
 			[
 				'label'       => __( 'Post Per Page', 'raw-addons' ),
@@ -74,7 +75,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'post_id',
 			[
 				'type'                 => 'raw-select2',
@@ -84,13 +85,13 @@ trait QueryTraits {
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
-				'condition'   => [
+				'condition'            => [
 					'multi_post_type!' => 'on',
 				],
 			]
 		);
 
-		/*$object->add_control(
+		/*$this->add_control(
 			'category',
 			[
 				'type'                 => 'raw-select2',
@@ -103,7 +104,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'post_tag',
 			[
 				'type'                 => 'raw-select2',
@@ -118,7 +119,6 @@ trait QueryTraits {
 
 		$taxonomies = get_taxonomies( [], 'objects' );
 		foreach ( $taxonomies as $taxonomy => $tax_obj ) {
-
 			if ( ! isset( $tax_obj->object_type[0] )
 			     || ! in_array( $tax_obj->object_type[0], array_keys( $post_types ) )
 			     || in_array( $taxonomy, Fns::get_excluded_taxonomy() )
@@ -126,7 +126,7 @@ trait QueryTraits {
 				continue;
 			}
 
-			$object->add_control(
+			$this->add_control(
 				$taxonomy . '_ids',
 				[
 					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
@@ -135,13 +135,13 @@ trait QueryTraits {
 					'multiple'    => true,
 					'options'     => Fns::tpg_get_categories_by_id( $taxonomy ),
 					'condition'   => [
-						'post_type'           => $tax_obj->object_type,
+						'post_type'        => $tax_obj->object_type,
 						'multi_post_type!' => 'on',
 					],
 				]
 			);
 
-			$object->add_control(
+			$this->add_control(
 				$taxonomy . '_ids2',
 				[
 					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
@@ -156,7 +156,7 @@ trait QueryTraits {
 			);
 		}
 
-		$object->add_control(
+		$this->add_control(
 			'tax_relation',
 			[
 				'label'   => __( 'Taxonomy Relation', 'raw-addons' ),
@@ -169,7 +169,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'offset',
 			[
 				'label'       => __( 'Post offset', 'raw-addons' ),
@@ -179,7 +179,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'exclude',
 			[
 				'type'                 => 'raw-select2',
@@ -193,7 +193,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'orderby',
 			[
 				'label'   => __( 'Order by', 'raw-addons' ),
@@ -215,7 +215,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'order',
 			[
 				'label'   => __( 'Sort order', 'raw-addons' ),
@@ -228,6 +228,7 @@ trait QueryTraits {
 			]
 		);
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
+
 }
