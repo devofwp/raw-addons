@@ -18,17 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 trait PostTitleTrait {
+
 	/**
 	 * Title Settings
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function title_settings( $object ) {
-		// Title Settings
-		// =====================================================================
-		$object->start_controls_section(
+	protected function title_settings() {
+		$this->start_controls_section(
 			'title_style',
 			[
 				'label' => __( 'Title Style', 'raw-addons' ),
@@ -36,7 +35,7 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'title_tag',
 			[
 				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
@@ -52,7 +51,7 @@ trait PostTitleTrait {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'title_line_number',
 			[
 				'label'        => esc_html__( 'Title line number', 'raw-addons' ),
@@ -69,7 +68,7 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
@@ -77,7 +76,7 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'title_spacing',
 			[
 				'label'              => __( 'Title Spacing', 'raw-addons' ),
@@ -97,18 +96,18 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->start_controls_tabs(
+		$this->start_controls_tabs(
 			'title_style_tabs'
 		);
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'title_normal_tab',
 			[
 				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'title_color',
 			[
 				'label'     => __( 'Title Color', 'raw-addons' ),
@@ -118,7 +117,7 @@ trait PostTitleTrait {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'title_bg_color',
 			[
 				'label'     => __( 'Title Background', 'raw-addons' ),
@@ -129,16 +128,16 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'title_hover_tab',
 			[
 				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'title_hover_color',
 			[
 				'label'     => __( 'Title Color:hover', 'raw-addons' ),
@@ -149,7 +148,7 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'title_bg_color_hover',
 			[
 				'label'     => __( 'Title Background:hover', 'raw-addons' ),
@@ -160,10 +159,11 @@ trait PostTitleTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->end_controls_tabs();
+		$this->end_controls_tabs();
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
+
 }

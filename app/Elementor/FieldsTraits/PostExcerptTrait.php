@@ -18,18 +18,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 trait PostExcerptTrait {
+
 	/**
 	 * Excerpt Settings
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function excerpt_settings( $object ) {
-		// Content Settings
-		// =====================================================================
+	protected function excerpt_settings() {
 
-		$object->start_controls_section(
+		$this->start_controls_section(
 			'content_style',
 			[
 				'label'     => __( 'Excerpt Style', 'raw-addons' ),
@@ -40,7 +39,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'content_limit',
 			[
 				'label'   => __( 'Excerpt Limit', 'raw-addons' ),
@@ -49,7 +48,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'excerpt_line',
 			[
 				'label'        => __( 'Excerpt Line Limit', 'raw-addons' ),
@@ -65,7 +64,7 @@ trait PostExcerptTrait {
 				'prefix_class' => 'excerpt-',
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'excerpt_type',
 			[
 				'label'   => __( 'Excerpt Type', 'raw-addons' ),
@@ -78,7 +77,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'allow_excerpt_html',
 			[
 				'label'     => __( 'Allow HTML', 'raw-addons' ),
@@ -96,7 +95,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'excerpt_more',
 			[
 				'label'   => __( 'Excerpt Ending Text', 'raw-addons' ),
@@ -105,7 +104,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typography',
@@ -113,7 +112,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'content_spacing',
 			[
 				'label'              => __( 'Excerpt Spacing', 'raw-addons' ),
@@ -133,7 +132,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'content_color',
 			[
 				'label'     => __( 'Content Color', 'raw-addons' ),
@@ -144,6 +143,7 @@ trait PostExcerptTrait {
 			]
 		);
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
+
 }

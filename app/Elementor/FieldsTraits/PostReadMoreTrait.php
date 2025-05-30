@@ -18,18 +18,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 trait PostReadMoreTrait {
+
 	/**
 	 * Read More Settings
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function readmore_settings( $object ) {
-		// Read More Style
-		// ====================
+	protected function readmore_settings() {
 
-		$object->start_controls_section(
+		$this->start_controls_section(
 			'readmore_style',
 			[
 				'label'     => __( 'Read More Style', 'raw-addons' ),
@@ -40,7 +39,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_btn_style',
 			[
 				'label'        => esc_html__( 'Style', 'raw-addons' ),
@@ -55,7 +54,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_text',
 			[
 				'label'       => __( 'Button Text', 'raw-addons' ),
@@ -65,7 +64,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
@@ -73,7 +72,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_spacing',
 			[
 				'label'              => __( 'Button Spacing', 'raw-addons' ),
@@ -93,7 +92,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_padding',
 			[
 				'label'      => __( 'Button Padding', 'raw-addons' ),
@@ -105,7 +104,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'btn_border_radius',
 			[
 				'label'      => __( 'Border Radius', 'raw-addons' ),
@@ -117,7 +116,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'show_btn_icon',
 			[
 				'label'        => __( 'Show Button Icon', 'raw-addons' ),
@@ -138,18 +137,18 @@ trait PostReadMoreTrait {
 		);
 
 		// Button style Tabs
-		$object->start_controls_tabs(
+		$this->start_controls_tabs(
 			'readmore_style_tabs'
 		);
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'readmore_style_normal_tab',
 			[
 				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_color',
 			[
 				'label'     => __( 'Text Color', 'raw-addons' ),
@@ -160,7 +159,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'icon_color',
 			[
 				'label'     => __( 'Icon Color', 'raw-addons' ),
@@ -171,7 +170,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_bg',
 			[
 				'label'     => __( 'Background Color', 'raw-addons' ),
@@ -182,16 +181,16 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'readmore_style_hover_tab',
 			[
 				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_color_hover',
 			[
 				'label'     => __( 'Text Color:hover', 'raw-addons' ),
@@ -202,7 +201,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'icon_color_hover',
 			[
 				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
@@ -213,7 +212,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'readmore_bg_hover',
 			[
 				'label'     => __( 'Background Color:hover', 'raw-addons' ),
@@ -224,9 +223,10 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->end_controls_tabs();
-		$object->end_controls_section();
+		$this->end_controls_tabs();
+		$this->end_controls_section();
 	}
+
 }

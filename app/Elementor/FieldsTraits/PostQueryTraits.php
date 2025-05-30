@@ -76,6 +76,32 @@ trait PostQueryTraits {
 		);
 
 		$this->add_control(
+			'quick_query',
+			[
+				'label'       => esc_html__( 'Quick Query', 'the-post-grid' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
+					'default'                     => esc_html__( '--Quick Query--', 'the-post-grid' ),
+					'popular_post_1_day_view'     => esc_html__( 'Popular Post (1 Day View)', 'the-post-grid' ),
+					'popular_post_7_days_view'    => esc_html__( 'Popular Post (7 Days View)', 'the-post-grid' ),
+					'popular_post_30_days_view'   => esc_html__( 'Popular Post (30 Days View)', 'the-post-grid' ),
+					'popular_post_all_times_view' => esc_html__( 'Popular Post (All time View)', 'the-post-grid' ),
+					'most_comment_1_day'          => esc_html__( 'Most Comment (1 Day)', 'the-post-grid' ),
+					'most_comment_7_days'         => esc_html__( 'Most Comment (7 Days)', 'the-post-grid' ),
+					'most_comment_30_days'        => esc_html__( 'Most Comment (30 Days)', 'the-post-grid' ),
+					'random_post_7_days'          => esc_html__( 'Random Posts (7 Days)', 'the-post-grid' ),
+					'random_post_30_days'         => esc_html__( 'Random Post (30 Days)', 'the-post-grid' ),
+					'related_category'            => esc_html__( 'Related Posts (Category)', 'the-post-grid' ),
+					'related_tag'                 => esc_html__( 'Related Posts (Tag)', 'the-post-grid' ),
+					'related_cat_tag'             => esc_html__( 'Related Posts (Tag and Category)', 'the-post-grid' ),
+				],
+				'classes'     => rtTPG()->hasPro() ? '' : 'tpg-pro-field-select',
+				'default'     => 'default',
+				'description' => esc_html__( 'If you choose any value from here the orderby worn\'t work.', 'the-post-grid' ),
+			]
+		);
+
+		$this->add_control(
 			'post_id',
 			[
 				'type'                 => 'raw-select2',
@@ -170,6 +196,17 @@ trait PostQueryTraits {
 		);
 
 		$this->add_control(
+			'author',
+			[
+				'label'       => esc_html__( 'By Author', 'the-post-grid' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'options'     => Fns::rawadd_get_users(),
+			]
+		);
+
+		$this->add_control(
 			'offset',
 			[
 				'label'       => __( 'Post offset', 'raw-addons' ),
@@ -190,6 +227,21 @@ trait PostQueryTraits {
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
+			]
+		);
+
+		$this->add_control(
+			'date_range',
+			[
+				'label'          => esc_html__( 'Date Range (Start - End)', 'the-post-grid' ),
+				'type'           => Controls_Manager::DATE_TIME,
+				'placeholder'    => 'Choose date range',
+				'description'    => esc_html__( 'Note: Press the Delete (Del) key to clear the selected date range.', 'the-post-grid' ),
+				'picker_options' => [
+					'enableTime' => false,
+					'mode'       => 'range',
+					'dateFormat' => 'M j, Y',
+				],
 			]
 		);
 

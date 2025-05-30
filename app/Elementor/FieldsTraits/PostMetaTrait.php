@@ -22,12 +22,12 @@ trait PostMetaTrait {
 	/**
 	 * Meta Settings
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function meta_settings( $object ) {
-		$object->start_controls_section(
+	protected function meta_settings() {
+		$this->start_controls_section(
 			'meta_info_style',
 			[
 				'label'     => __( 'Meta Settings', 'raw-addons' ),
@@ -38,7 +38,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'general_meta',
 			[
 				'label'       => __( 'General Meta', 'raw-addons' ),
@@ -51,7 +51,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'taxonomy_meta',
 			[
 				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
@@ -64,7 +64,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'author_avatar',
 			[
 				'label'   => esc_html__( 'Author Avatar', 'raw-addons' ),
@@ -72,7 +72,7 @@ trait PostMetaTrait {
 				'default' => false,
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'author_prefix',
 			[
 				'label' => esc_html__( 'Author Prefix', 'raw-addons' ),
@@ -80,7 +80,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'post_meta_typography',
@@ -88,7 +88,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'meta_border',
@@ -97,18 +97,18 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->start_controls_tabs(
+		$this->start_controls_tabs(
 			'post_meta_style_tabs'
 		);
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'post_meta_normal_tab',
 			[
 				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'meta_color',
 			[
 				'label'     => __( 'Meta Color', 'raw-addons' ),
@@ -119,7 +119,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'author_color',
 			[
 				'label'     => __( 'Author Color', 'raw-addons' ),
@@ -130,16 +130,16 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'post_meta_hover_tab',
 			[
 				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'link_hover_color',
 			[
 				'label'     => __( 'Meta Color:hover', 'raw-addons' ),
@@ -150,21 +150,22 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->end_controls_tabs();
+		$this->end_controls_tabs();
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
+
 	/**
 	 * Separate Meta
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function separate_meta_settings( $object ) {
-		$object->start_controls_section(
+	protected function separate_meta_settings() {
+		$this->start_controls_section(
 			'separate_meta_style',
 			[
 				'label'     => __( 'Separate Meta', 'raw-addons' ),
@@ -176,7 +177,7 @@ trait PostMetaTrait {
 		);
 
 		/*
-		  $object->add_control(
+		  $this->add_control(
 				'separate_meta',
 				[
 					'label'       => __( 'Choose Meta', 'raw-addons' ),
@@ -189,7 +190,7 @@ trait PostMetaTrait {
 				]
 			);*/
 
-		$object->add_control(
+		$this->add_control(
 			'separate_general_meta',
 			[
 				'label'       => __( 'General Meta', 'raw-addons' ),
@@ -202,7 +203,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'separate_tax_meta',
 			[
 				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
@@ -215,7 +216,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'separate_meta_position',
 			[
 				'label'   => __( 'Separate Meta Position', 'raw-addons' ),
@@ -228,7 +229,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'thumb_meta_position',
 			[
 				'label'        => __( 'Vertical Align', 'raw-addons' ),
@@ -256,7 +257,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'separate_meta_alignment',
 			[
 				'label'     => __( 'Horizontal Align', 'raw-addons' ),
@@ -282,7 +283,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'different_cat_color',
 			[
 				'label'   => esc_html__( 'Apply taxonomy meta color', 'raw-addons' ),
@@ -290,7 +291,7 @@ trait PostMetaTrait {
 				'default' => 'yes',
 			]
 		);
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'separate_cat_typography',
@@ -298,7 +299,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'above_cat_margin',
 			[
 				'label'      => __( 'Margin', 'raw-addons' ),
@@ -317,7 +318,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'above_cat_radius',
 			[
 				'label'      => __( 'Border Radius', 'raw-addons' ),
@@ -329,7 +330,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'above_cat_padding',
 			[
 				'label'      => __( 'Padding', 'raw-addons' ),
@@ -341,7 +342,7 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->add_group_control(
+		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'separate_meta_border',
@@ -350,18 +351,18 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->start_controls_tabs(
+		$this->start_controls_tabs(
 			'separate_cat_style_tabs'
 		);
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'separate_cat_normal_tab',
 			[
 				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'separate_cat_color',
 			[
 				'label'     => __( 'Color', 'raw-addons' ),
@@ -372,7 +373,7 @@ trait PostMetaTrait {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'separate_cat_bg',
 			[
 				'label'     => __( 'Background', 'raw-addons' ),
@@ -383,16 +384,16 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->start_controls_tab(
+		$this->start_controls_tab(
 			'separate_cat_hover_tab',
 			[
 				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'separate_cat_color_h',
 			[
 				'label'     => __( 'Link Color:hover', 'raw-addons' ),
@@ -402,7 +403,7 @@ trait PostMetaTrait {
 				],
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'separate_cat_bg_h',
 			[
 				'label'     => __( 'Background:hover', 'raw-addons' ),
@@ -413,11 +414,11 @@ trait PostMetaTrait {
 			]
 		);
 
-		$object->end_controls_tab();
+		$this->end_controls_tab();
 
-		$object->end_controls_tabs();
+		$this->end_controls_tabs();
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
 
 }

@@ -4,6 +4,7 @@ namespace RawAddons\Helper;
 
 use Elementor\Icons_Manager;
 use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\QuickQuery;
 use RawAddons\Modules\Svg;
 
 class Fns {
@@ -129,14 +130,12 @@ class Fns {
 		return $post_types;
 	}
 
-
 	/**
 	 * @param $post_type
 	 *
 	 * @return mixed|string
 	 */
 	public static function post_type_permission( $post_type ) {
-
 		$post_type_object = get_post_type_object( $post_type );
 
 		if ( ! $post_type_object ) {
@@ -625,7 +624,6 @@ class Fns {
 	 * @return array
 	 */
 	public static function query_args( $data ) {
-
 		if ( 'on' === $data['multi_post_type'] ) {
 			$_post_types = ! empty( $data['post_types'] ) ? Fns::array_sanitize( $data['post_types'] ) : [ 'post' ];
 			$post_type   = self::post_types_permission( $_post_types );
@@ -692,7 +690,41 @@ class Fns {
 			$args['offset'] = $data['offset'];
 		}
 
+		if ( ! empty( $data['date_range'] ) ) {
+			if ( strpos( $data['date_range'], 'to' ) ) {
+				$date_range         = explode( 'to', esc_html( $data['date_range'] ) );
+				$args['date_query'] = [
+					[
+						'after'     => trim( $date_range[0] ),
+						'before'    => trim( $date_range[1] ),
+						'inclusive' => true,
+					],
+				];
+			}
+		}
+
+		if ( $data['quick_query'] ) {
+			$args = QuickQuery::apply_quick_query( $data['quick_query'], $args );
+		}
+
+		if ( $data['author'] ) {
+			$args['author__in'] = array_map( 'intval', $data['author'] );
+		}
+
 		return $args;
+	}
+
+	public static function rawadd_get_users() {
+		$users = [];
+		$u     = get_users( apply_filters( 'tpg_author_arg', [] ) );
+
+		if ( ! empty( $u ) ) {
+			foreach ( $u as $user ) {
+				$users[ $user->ID ] = $user->display_name;
+			}
+		}
+
+		return $users;
 	}
 
 
@@ -1160,8 +1192,8 @@ class Fns {
 		return [
 			'author'  => __( 'Author', 'neuzin' ),
 			'date'    => __( 'Date', 'neuzin' ),
-//			'category' => __( 'Category', 'neuzin' ),
-//			'tag'      => __( 'Tag', 'neuzin' ),
+			//			'category' => __( 'Category', 'neuzin' ),
+			//			'tag'      => __( 'Tag', 'neuzin' ),
 			'comment' => __( 'Comment', 'neuzin' ),
 			'reading' => __( 'Reading', 'neuzin' ),
 			'view'    => __( 'Views', 'neuzin' ),
@@ -1205,7 +1237,6 @@ class Fns {
 	 * @return void
 	 */
 	public static function separate_meta_html( $post_meta, $post_type = 'post' ) {
-
 		?>
         <div class="separate-meta">
 			<?php
@@ -1235,7 +1266,6 @@ class Fns {
 			'taxonomy_meta' => $post_meta['taxonomy_meta'],
 		] );
 	}
-
 
 	public static function entry_content( $entry_content ) {
 		if ( 'on' !== $entry_content['excerpt_visibility'] ) {
@@ -1277,7 +1307,7 @@ class Fns {
 		$text = strip_tags( $text, $allowed_tag_string );
 
 		// Match and trim words manually to preserve tags
-		$tokens = preg_split( '/(<[^>]+>|[^<>\s]+[\s]*)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		$tokens = preg_split( '/(<[^>]+>|[^<>\s]+[\s]*)/', $text, - 1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
 
 		$word_count = 0;
 		$output     = '';
@@ -1305,7 +1335,7 @@ class Fns {
 				}
 				$output .= $token;
 			} else {
-				$words     = preg_split( '/\s+/', $token, -1, PREG_SPLIT_NO_EMPTY );
+				$words     = preg_split( '/\s+/', $token, - 1, PREG_SPLIT_NO_EMPTY );
 				$remaining = $num_words - $word_count;
 
 				if ( count( $words ) > $remaining ) {
@@ -1325,7 +1355,6 @@ class Fns {
 
 		return trim( $output ) . ( $word_count >= $num_words ? $more : '' );
 	}
-
 
 	public static function entry_footer( $entry_footer ) {
 		if ( 'on' !== $entry_footer['readmore_visibility'] ) {
@@ -1527,7 +1556,7 @@ class Fns {
 				'author_avatar'            => $data['author_avatar'],
 				'author_prefix'            => $data['author_prefix'],
 				//'thumbnail_meta'           => ( $data['separate_meta_visibility'] && 'in-thumb' === $data['separate_meta_position'] ) ? $data['separate_meta'] : '',
-			]
+			],
 
 		];
 	}
@@ -1641,7 +1670,6 @@ class Fns {
 	 * @return array|mixed
 	 */
 	public static function array_sanitize( $arr ) {
-
 		if ( ! is_array( $arr ) ) {
 			return $arr;
 		}
