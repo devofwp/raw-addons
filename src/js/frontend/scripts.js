@@ -519,8 +519,8 @@
         masonary: function () {
             if (typeof $.fn.masonry === 'function') {
                 var masonryGrid = $('.rawadd-masonry-grid').masonry({
-                    itemSelector: '.blog-post-card',
-                    columnWidth: '.blog-post-card',
+                    itemSelector: '.masonry-item',
+                    columnWidth: '.masonry-item',
                     percentPosition: true
                 });
 

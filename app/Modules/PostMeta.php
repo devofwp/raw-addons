@@ -32,7 +32,7 @@ class PostMeta {
 
 		$args = wp_parse_args( $args, $default_args );
 
-		$meta_ordering = $args['meta_ordering'];
+		$meta_ordering = ! empty( $args['meta_ordering'] ) ? $args['meta_ordering'] : $default_args['meta_ordering'];
 		$taxonomy_meta = $args['taxonomy_meta'];
 		$general_meta  = array_merge( $args['general_meta'], [ 'taxonomy' ] ); // Append 'taxonomy' to the general meta array to ensure it's included and positioned correctly during iteration.
 

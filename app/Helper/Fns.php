@@ -556,14 +556,14 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function slick_args( $data, $default = '' ) {
-		if ( ! $default ) {
-			$default = [ '4', '2', '1' ];
+	public static function slick_args( $data ) {
 
-			if ( in_array( $data['layout'], [ 'list', 'list-2', 'list-3' ] ) ) {
-				$default = [ '2', '2', '1' ];
-			}
+		$default = [ '3', '2', '1' ];
+
+		if ( in_array( $data['layout'], [ 'list-1', 'list-2', 'list-3' ] ) ) {
+			$default = [ '2', '2', '1' ];
 		}
+
 		$slider_column_lg = absint( ! empty( $data['slider_column'] ) ? $data['slider_column'] : $default[0] );
 		$slider_column_md = absint( ! empty( $data['slider_column_tablet'] ) ? $data['slider_column_tablet'] : $default[1] );
 		$slider_column_sm = absint( ! empty( $data['slider_column_mobile'] ) ? $data['slider_column_mobile'] : $default[2] );
@@ -1518,7 +1518,7 @@ class Fns {
 	 *
 	 * @return array
 	 */
-	public static function post_layout_data( $data, $post_classes = '' ) {
+	public static function post_layout_settings( $data, $post_classes = '' ) {
 		return [
 			'template'      => 'post-grid',
 			'layout'        => $data['layout'],
@@ -1549,7 +1549,7 @@ class Fns {
 				'taxonomy_meta'            => $data['taxonomy_meta'],
 				'separate_general_meta'    => $data['separate_general_meta'],
 				'separate_tax_meta'        => $data['separate_tax_meta'],
-				'meta_ordering'            => $data['meta_ordering'],
+				'meta_ordering'            => $data['meta_ordering'] ?? [],
 				'separate_meta_position'   => $data['separate_meta_position'],
 				'separate_meta_visibility' => $data['separate_meta_visibility'],
 				'meta_visibility'          => $data['meta_visibility'],

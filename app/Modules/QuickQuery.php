@@ -8,20 +8,11 @@ namespace RawAddons\Modules;
 class QuickQuery {
 
 	/**
-	 * Get the meta key used for post view counts.
-	 */
-	public static function get_post_view_count_meta_key() {
-		$settings  = get_option( rtTPG()->options['settings'] );
-		$count_key = ! empty( $settings['tpg_count_key'] ) ? sanitize_text_field( $settings['tpg_count_key'] ) : 'tpg-post-view-count';
-
-		return apply_filters( 'tpg_post_view_count', $count_key );
-	}
-
-	/**
 	 * Get term IDs for a given post and taxonomy.
 	 */
 	public static function get_terms_id( $post_id, $taxonomy ) {
 		$terms = get_the_terms( $post_id, $taxonomy );
+
 		return is_array( $terms ) ? wp_list_pluck( $terms, 'term_id' ) : [];
 	}
 
@@ -61,6 +52,7 @@ class QuickQuery {
 		$args['date_query'] = [
 			[ 'after' => str_contains( $query_type, '7_days' ) ? '1 week ago' : '1 month ago' ],
 		];
+
 		return $args;
 	}
 
@@ -73,6 +65,7 @@ class QuickQuery {
 		$args['date_query'] = [
 			[ 'after' => self::resolve_time_range( $query_type ) ],
 		];
+
 		return $args;
 	}
 
@@ -80,7 +73,7 @@ class QuickQuery {
 	 * Add arguments to fetch popular posts by view count.
 	 */
 	protected static function apply_popular_post_filter( $query_type, $args ) {
-		$args['meta_key'] = self::get_post_view_count_meta_key();
+		$args['meta_key'] = rawAddons()->postMetaCountKey;
 		$args['orderby']  = 'meta_value_num';
 		$args['order']    = 'DESC';
 
@@ -123,6 +116,7 @@ class QuickQuery {
 		} elseif ( str_contains( $key, '30_days' ) ) {
 			return '1 month ago';
 		}
+
 		return '';
 	}
 

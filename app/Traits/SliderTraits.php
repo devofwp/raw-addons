@@ -19,13 +19,13 @@ trait SliderTraits {
 	/**
 	 * Slider Settings
 	 *
-	 * @param $object
+	 * @param $this
 	 *
 	 * @return void
 	 */
-	protected function slider_settings( $object ) {
+	protected function slider_settings() {
 
-		$object->start_controls_section(
+		$this->start_controls_section(
 			'slider_settings',
 			[
 				'label' => __( 'Slider Settings', 'raw-addons' ),
@@ -33,7 +33,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'fade',
 			[
 				'label'        => esc_html__( 'Fade?', 'neuzin-core' ),
@@ -44,7 +44,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'dots',
 			[
 				'label'        => esc_html__( 'Dots?', 'neuzin-core' ),
@@ -55,7 +55,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'arrows',
 			[
 				'label'        => esc_html__( 'Arrows?', 'neuzin-core' ),
@@ -66,7 +66,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'autoplay',
 			[
 				'label'        => esc_html__( 'Autoplay?', 'neuzin-core' ),
@@ -76,7 +76,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'adaptiveHeight',
 			[
 				'label'        => esc_html__( 'AdaptiveHeight?', 'neuzin-core' ),
@@ -86,7 +86,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'infinite',
 			[
 				'label'        => esc_html__( 'Infinite?', 'neuzin-core' ),
@@ -95,7 +95,7 @@ trait SliderTraits {
 				'return_value' => 'yes',
 			]
 		);
-		$object->add_control(
+		$this->add_control(
 			'draggable',
 			[
 				'label'        => esc_html__( 'Draggable?', 'neuzin-core' ),
@@ -106,7 +106,7 @@ trait SliderTraits {
 		);
 
 
-		$object->add_control(
+		$this->add_control(
 			'speed',
 			[
 				'label'   => __( 'speed', 'neuzin-core' ),
@@ -115,7 +115,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'autoplaySpeed',
 			[
 				'label'     => __( 'autoplaySpeed', 'neuzin-core' ),
@@ -127,7 +127,7 @@ trait SliderTraits {
 			]
 		);
 
-		$object->add_control(
+		$this->add_control(
 			'slider_style',
 			[
 				'label'   => __( 'Slider Style', 'raw-addons' ),
@@ -137,7 +137,7 @@ trait SliderTraits {
 		);
 
 
-		$object->add_control(
+		$this->add_control(
 			'arrow_style',
 			[
 				'label'     => __( 'Arrow Style', 'raw-addons' ),
@@ -211,7 +211,7 @@ trait SliderTraits {
 		);
 
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'arrow_radius',
 			[
 				'label'      => __( 'Border Radius', 'raw-addons' ),
@@ -263,20 +263,20 @@ trait SliderTraits {
 		);
 
 		$this->add_group_control(
-		    Group_Control_Box_Shadow::get_type(),
-		    [
-		        'name' => 'arrow_box_shadow',
-		        'selector' => '{{WRAPPER}} .navigation .slick-arrow',
-		    ]
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'arrow_box_shadow',
+				'selector' => '{{WRAPPER}} .navigation .slick-arrow',
+			]
 		);
 
 		$this->add_group_control(
-		    \Elementor\Group_Control_Border::get_type(),
-		    [
-		        'name'     => 'arrow_border',
-		        'label'    => __( 'Icon Border', 'raw-addons' ),
-		        'selector' => '{{WRAPPER}} .navigation .slick-arrow',
-		    ]
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'arrow_border',
+				'label'    => __( 'Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .navigation .slick-arrow',
+			]
 		);
 
 		$this->end_controls_tab();
@@ -313,7 +313,7 @@ trait SliderTraits {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			[
-				'name' => 'arrow_box_shadow_hover',
+				'name'     => 'arrow_box_shadow_hover',
 				'selector' => '{{WRAPPER}} .navigation .slick-arrow:hover',
 			]
 		);
@@ -331,7 +331,7 @@ trait SliderTraits {
 
 		$this->end_controls_tabs();
 
-		$object->add_control(
+		$this->add_control(
 			'dots_style',
 			[
 				'label'     => __( 'Dots Style', 'raw-addons' ),
@@ -365,7 +365,7 @@ trait SliderTraits {
 		);
 
 
-		$object->add_responsive_control(
+		$this->add_responsive_control(
 			'dots_radius',
 			[
 				'label'      => __( 'Border Radius', 'raw-addons' ),
@@ -409,7 +409,7 @@ trait SliderTraits {
 		);
 
 
-		$object->end_controls_section();
+		$this->end_controls_section();
 	}
 
 }

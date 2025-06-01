@@ -95,7 +95,6 @@ trait PostQueryTraits {
 					'related_tag'                 => esc_html__( 'Related Posts (Tag)', 'the-post-grid' ),
 					'related_cat_tag'             => esc_html__( 'Related Posts (Tag and Category)', 'the-post-grid' ),
 				],
-				'classes'     => rtTPG()->hasPro() ? '' : 'tpg-pro-field-select',
 				'default'     => 'default',
 				'description' => esc_html__( 'If you choose any value from here the orderby worn\'t work.', 'the-post-grid' ),
 			]

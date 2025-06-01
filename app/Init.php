@@ -35,6 +35,13 @@ final class Init {
 	public $settingKey = 'raw_addons_options';
 
 	/**
+	 * Post Meta Count Key
+	 *
+	 * @var string
+	 */
+	public $postMetaCountKey = 'rawadd_post_views';
+
+	/**
 	 * Class constructor
 	 */
 	public function __construct() {

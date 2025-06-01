@@ -276,7 +276,6 @@ trait PostMetaTrait {
 						'icon'  => 'eicon-justify-end-h',
 					],
 				],
-				'default'   => 'left',
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'text-align: {{VALUE}};',
 				],

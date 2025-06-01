@@ -13,10 +13,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * PostGrid Class
+ */
 class PostGrid extends ElementorBase {
 
 	use PostTraits;
 
+	/**
+	 * Class Constructor
+	 *
+	 * @param $data
+	 * @param $args
+	 *
+	 * @throws \Exception
+	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Post Grid', 'raw-addons' );
 		$this->prefix      = 'grid';
@@ -24,6 +35,11 @@ class PostGrid extends ElementorBase {
 		parent::__construct( $data, $args );
 	}
 
+	/**
+	 * Register Controls
+	 *
+	 * @return void
+	 */
 	protected function register_controls() {
 		$this->layout();
 		$this->query();
@@ -37,16 +53,11 @@ class PostGrid extends ElementorBase {
 	}
 
 	protected function render() {
-		$data        = $this->get_settings();
-		$query_args  = Fns::query_args( $data );
-		$query       = new \WP_Query( $query_args );
-		$ajax_filter = AjaxFilter::instance( $data );
-
-		if ( $data['masonry_layout'] ) {
+		$settings = $this->get_settings();
+		if ( $settings['masonry_layout'] ) {
 			wp_enqueue_script( 'jquery-masonry' );
 		}
-
-		$renderer = new PostGridRenderer( $data, $query, $ajax_filter );
+		$renderer = new PostGridRenderer( $settings );
 		$renderer->render();
 	}
 }
