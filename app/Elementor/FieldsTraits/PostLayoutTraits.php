@@ -5,7 +5,6 @@
 
 namespace RawAddons\Elementor\FieldsTraits;
 
-// Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
 use RawAddons\Helper\Fns;
 
@@ -13,17 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+/**
+ * PostLayoutTraits trait
+ */
 trait PostLayoutTraits {
 
 	/**
 	 * Content Tab
 	 *
-	 * @param $this
-	 *
 	 * @return void
 	 */
 	protected function layout() {
-
 		$this->start_controls_section(
 			'rawadd_post_grid',
 			[
@@ -326,81 +325,46 @@ trait PostLayoutTraits {
 	}
 
 	/**
+	 * Make Layouts
+	 *
+	 * @param $num string Layout number.
+	 * @param $svg_name string | null SVG name if different.
+	 * @param $is_pro boolean Check is por or not.
+	 *
+	 * @return array
+	 */
+	public static function make_layout( $num, $svg_name = null, $is_pro = false ) {
+		return [
+			'title'  => esc_html__( "Layout {$num}", 'raw-addons' ), // phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
+			'url'    => esc_url( Fns::get_assets_url( 'images/layout/' . ( $svg_name ?: "flex-{$num}.svg" ) ) ),
+			'is_pro' => $is_pro && ! rawAddons()->has_pro(),
+		];
+	}
+
+	/**
 	 * Flex layouts
 	 *
 	 * @return array[]
 	 */
 	protected function flex_layout() {
 		return [
-			'flex-1'  => [
-				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-1.svg' ) ),
-			],
-			'flex-2'  => [
-				'title' => esc_html__( 'Layout 2', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-2.svg' ) ),
-			],
-			'flex-3'  => [
-				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/flex-3.svg' ) ),
-			],
-			'flex-4'  => [
-				'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-4.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-5'  => [
-				'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-5.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-6'  => [
-				'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-6.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-7'  => [
-				'title'  => esc_html__( 'Layout 7', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-8'  => [
-				'title'  => esc_html__( 'Layout 8', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-8.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-9'  => [
-				'title'  => esc_html__( 'Layout 9', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-9.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-10' => [
-				'title'  => esc_html__( 'Layout 10', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-10.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-11' => [
-				'title'  => esc_html__( 'Layout 11', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-11.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-12' => [
-				'title'  => esc_html__( 'Layout 12', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-12.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-13' => [
-				'title'  => esc_html__( 'Layout 13', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'flex-14' => [
-				'title'  => esc_html__( 'Layout 14', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/flex-7.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
+			'flex-1'  => self::make_layout( 1 ),
+			'flex-2'  => self::make_layout( 2 ),
+			'flex-3'  => self::make_layout( 3 ),
+			'flex-4'  => self::make_layout( 4, null, true ),
+			'flex-5'  => self::make_layout( 5, null, true ),
+			'flex-6'  => self::make_layout( 6, null, true ),
+			'flex-7'  => self::make_layout( 7, null, true ),
+			'flex-8'  => self::make_layout( 8, null, true ),
+			'flex-9'  => self::make_layout( 9, null, true ),
+			'flex-10' => self::make_layout( 10, null, true ),
+			'flex-11' => self::make_layout( 11, null, true ),
+			'flex-12' => self::make_layout( 12, null, true ),
+			'flex-13' => self::make_layout( 13, 'flex-7.svg', true ),
+			'flex-14' => self::make_layout( 14, 'flex-7.svg', true ),
 		];
 	}
+
 
 	/**
 	 * Grid Layout
@@ -409,49 +373,15 @@ trait PostLayoutTraits {
 	 */
 	protected function grid_layout() {
 		return [
-			'grid-1'  => [
-				'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/grid-1.svg' ) ),
-			],
-			'grid-2'  => [
-				'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/grid-2.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'grid-3'  => [
-				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/grid-3.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'hover-1' => [
-				'title' => esc_html__( 'Layout 4', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/hover-1.svg' ) ),
-			],
-			'hover-2' => [
-				'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/hover-2.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'hover-3' => [
-				'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/hover-3.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'list-1'  => [
-				'title' => esc_html__( 'Layout 3', 'raw-addons' ),
-				'url'   => esc_url( Fns::get_assets_url( 'images/layout/list-1.svg' ) ),
-			],
-			'list-2'  => [
-				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/list-2.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
-			'list-3'  => [
-				'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
-				'url'    => esc_url( Fns::get_assets_url( 'images/layout/list-3.svg' ) ),
-				'is_pro' => ! rawAddons()->has_pro(),
-			],
+			'grid-1'  => self::make_layout( 1, 'grid-1.svg' ),
+			'grid-2'  => self::make_layout( 2, 'grid-2.svg', true ),
+			'grid-3'  => self::make_layout( 3, 'grid-3.svg', true ),
+			'hover-1' => self::make_layout( 4, 'hover-1.svg' ),
+			'hover-2' => self::make_layout( 5, 'hover-2.svg', true ),
+			'hover-3' => self::make_layout( 6, 'hover-3.svg', true ),
+			'list-1'  => self::make_layout( 3, 'list-1.svg' ),
+			'list-2'  => self::make_layout( 3, 'list-2.svg', true ),
+			'list-3'  => self::make_layout( 3, 'list-3.svg', true ),
 		];
 	}
-
 }

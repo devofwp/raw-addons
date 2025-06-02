@@ -5,11 +5,8 @@
 
 namespace RawAddons\Elementor\FieldsTraits;
 
-// Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
-use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
-use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use RawAddons\Helper\Fns;
 
@@ -17,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+/**
+ * PostMetaTrait trait
+ */
 trait PostMetaTrait {
 
 	/**
@@ -175,20 +175,6 @@ trait PostMetaTrait {
 				],
 			]
 		);
-
-		/*
-		  $this->add_control(
-				'separate_meta',
-				[
-					'label'       => __( 'Choose Meta', 'raw-addons' ),
-					'type'        => Controls_Manager::SELECT2,
-					'multiple'    => true,
-					'options'     => Fns::post_general_meta(),
-					'default'     => [ 'category' ],
-					'label_block' => true,
-					'description' => __( 'Select any one separate meta item for the best view', 'raw-addons' ),
-				]
-			);*/
 
 		$this->add_control(
 			'separate_general_meta',

@@ -5,7 +5,6 @@
 
 namespace RawAddons\Elementor\FieldsTraits;
 
-// Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
 use RawAddons\Helper\Fns;
 
@@ -13,8 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+/**
+ * PostQueryTraits trait
+ */
 trait PostQueryTraits {
 
+	/**
+	 * Get Query controls
+	 *
+	 * @return void
+	 */
 	protected function query() {
 		$post_types = Fns::get_post_types();
 
@@ -81,7 +88,7 @@ trait PostQueryTraits {
 				'label'       => esc_html__( 'Quick Query', 'the-post-grid' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'default'                     => esc_html__( '--Quick Query--', 'the-post-grid' ),
+					''                            => esc_html__( '--Quick Query--', 'the-post-grid' ),
 					'popular_post_1_day_view'     => esc_html__( 'Popular Post (1 Day View)', 'the-post-grid' ),
 					'popular_post_7_days_view'    => esc_html__( 'Popular Post (7 Days View)', 'the-post-grid' ),
 					'popular_post_30_days_view'   => esc_html__( 'Popular Post (30 Days View)', 'the-post-grid' ),
@@ -95,7 +102,7 @@ trait PostQueryTraits {
 					'related_tag'                 => esc_html__( 'Related Posts (Tag)', 'the-post-grid' ),
 					'related_cat_tag'             => esc_html__( 'Related Posts (Tag and Category)', 'the-post-grid' ),
 				],
-				'default'     => 'default',
+				'default'     => '',
 				'description' => esc_html__( 'If you choose any value from here the orderby worn\'t work.', 'the-post-grid' ),
 			]
 		);
@@ -116,37 +123,11 @@ trait PostQueryTraits {
 			]
 		);
 
-		/*$this->add_control(
-			'category',
-			[
-				'type'                 => 'raw-select2',
-				'label'                => esc_html__( 'By Categories', 'raw-addons' ),
-				'source_name'          => 'taxonomy',
-				'source_type'          => 'category',
-				'multiple'             => true,
-				'label_block'          => true,
-				'minimum_input_length' => 1,
-			]
-		);
-
-		$this->add_control(
-			'post_tag',
-			[
-				'type'                 => 'raw-select2',
-				'label'                => esc_html__( 'By Tags', 'raw-addons' ),
-				'source_name'          => 'taxonomy',
-				'source_type'          => 'post_tag',
-				'multiple'             => true,
-				'label_block'          => true,
-				'minimum_input_length' => 1,
-			]
-		);*/
-
 		$taxonomies = get_taxonomies( [], 'objects' );
 		foreach ( $taxonomies as $taxonomy => $tax_obj ) {
 			if ( ! isset( $tax_obj->object_type[0] )
-			     || ! in_array( $tax_obj->object_type[0], array_keys( $post_types ) )
-			     || in_array( $taxonomy, Fns::get_excluded_taxonomy() )
+				 || ! in_array( $tax_obj->object_type[0], array_keys( $post_types ) )
+				 || in_array( $taxonomy, Fns::get_excluded_taxonomy() )
 			) {
 				continue;
 			}
@@ -259,7 +240,7 @@ trait PostQueryTraits {
 					'parent'         => __( 'Post parent ID', 'raw-addons' ),
 					'comment_count'  => __( 'Number of comments', 'raw-addons' ),
 					'menu_order'     => __( 'Menu order', 'raw-addons' ),
-					'meta_value'     => __( 'Meta value', 'raw-addons' ),
+					'meta_value'     => __( 'Meta value', 'raw-addons' ), //phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 					'meta_value_num' => __( 'Meta value number', 'raw-addons' ),
 					'rand'           => __( 'Random order', 'raw-addons' ),
 				],
@@ -279,7 +260,18 @@ trait PostQueryTraits {
 			]
 		);
 
+		$this->add_control(
+			'ignore_sticky_posts',
+			[
+				'label'        => __( 'Ignore sticky post', 'raw-addons' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'On', 'raw-addons' ),
+				'label_off'    => __( 'Off', 'raw-addons' ),
+				'return_value' => 'on',
+				'default'      => 'on',
+			]
+		);
+
 		$this->end_controls_section();
 	}
-
 }

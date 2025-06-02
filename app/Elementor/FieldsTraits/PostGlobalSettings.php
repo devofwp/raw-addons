@@ -5,20 +5,26 @@
 
 namespace RawAddons\Elementor\FieldsTraits;
 
-// Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
-use RawAddons\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+/**
+ * PostGlobalSettings trait
+ */
 trait PostGlobalSettings {
 
+	/**
+	 * Global settings controls
+	 *
+	 * @return void
+	 */
 	protected function global_settings() {
 		$this->start_controls_section(
 			'post_global_section_heading',
@@ -39,8 +45,6 @@ trait PostGlobalSettings {
 
 	/**
 	 * Section Title
-	 *
-	 * @param $this
 	 *
 	 * @return void
 	 */
@@ -103,6 +107,11 @@ trait PostGlobalSettings {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Meta ordering controls
+	 *
+	 * @return void
+	 */
 	protected function meta_ordering() {
 		$this->start_controls_section(
 			'meta_ordering_settings',
@@ -178,13 +187,9 @@ trait PostGlobalSettings {
 	/**
 	 * Ajax Filter
 	 *
-	 * @param $this
-	 *
 	 * @return void
 	 */
 	protected function ajax_filter() {
-		// Thumbnail style
-		// ========================================================
 		$this->start_controls_section(
 			'ajax_filter_settings',
 			[
@@ -337,15 +342,11 @@ trait PostGlobalSettings {
 	}
 
 	/**
-	 * Ajax Filter
-	 *
-	 * @param $this
+	 * Load more controls
 	 *
 	 * @return void
 	 */
 	protected function load_more() {
-		// Thumbnail style
-		// ========================================================
 		$this->start_controls_section(
 			'load_more_settings',
 			[
@@ -513,7 +514,7 @@ trait PostGlobalSettings {
 
 		$this->end_controls_tab();
 
-		// Hover Style
+		// Hover Style.
 		$this->start_controls_tab(
 			'load_post_style_hover_tab',
 			[
@@ -552,9 +553,7 @@ trait PostGlobalSettings {
 	}
 
 	/**
-	 * Post Card Styles
-	 *
-	 * @param $this
+	 * Post Card Styles controls
 	 *
 	 * @return void
 	 */

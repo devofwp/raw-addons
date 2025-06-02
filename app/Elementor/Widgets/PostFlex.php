@@ -25,10 +25,12 @@ class PostFlex extends ElementorBase {
 	/**
 	 * Class Constructor
 	 *
-	 * @param $data
-	 * @param $args
+	 * Initializes the module with provided data and arguments.
 	 *
-	 * @throws \Exception
+	 * @param array $data Data to initialize the module.
+	 * @param mixed $args Optional additional arguments.
+	 *
+	 * @throws \Exception If the parent constructor fails to initialize properly.
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Post Flex', 'raw-addons' );

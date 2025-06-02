@@ -5,18 +5,16 @@
 
 namespace RawAddons\Elementor\FieldsTraits;
 
-// Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
-use Elementor\Group_Control_Background;
-use Elementor\Group_Control_Border;
-use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
-use RawAddons\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
+/**
+ * PostReadMoreTrait trait
+ */
 trait PostReadMoreTrait {
 
 	/**
@@ -136,7 +134,7 @@ trait PostReadMoreTrait {
 			]
 		);
 
-		// Button style Tabs
+		// Button style Tabs.
 		$this->start_controls_tabs(
 			'readmore_style_tabs'
 		);

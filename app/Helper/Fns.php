@@ -620,7 +620,7 @@ class Fns {
 	 * Post Query Arguments
 	 *
 	 * @param $data
-	 *
+	 * TODO: Should remove later......
 	 * @return array
 	 */
 	public static function query_args( $data ) {

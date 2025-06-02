@@ -5,20 +5,73 @@ namespace RawAddons\Elementor\Renderers;
 use Elementor\Plugin;
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\AjaxFilter;
+use RawAddons\Modules\PostQuery;
 
+/**
+ * Class PostGridRenderer
+ *
+ * Responsible for rendering the post grid layout, handling queries,
+ * layout settings, AJAX filters, and markup.
+ */
 class PostGridRenderer {
 
+	/**
+	 * Settings for rendering the grid.
+	 *
+	 * @var array
+	 */
 	protected $settings;
+
+	/**
+	 * WP_Query instance used to retrieve posts.
+	 *
+	 * @var \WP_Query
+	 */
 	protected $query;
+
+	/**
+	 * CSS classes applied to each post item.
+	 *
+	 * @var array
+	 */
 	protected $post_classes;
+
+	/**
+	 * Layout-specific settings derived from the main settings.
+	 *
+	 * @var array
+	 */
 	protected $layout_settings;
+
+	/**
+	 * CSS class for the main grid wrapper.
+	 *
+	 * @var string
+	 */
 	protected $main_wrapper_class;
+
+	/**
+	 * AjaxFilter instance for handling filters and pagination.
+	 *
+	 * @var AjaxFilter
+	 */
 	protected $ajax_filter;
+
+	/**
+	 * Whether the layout is a Pro layout or not.
+	 *
+	 * @var bool
+	 */
 	protected $is_pro_layout;
 
+	/**
+	 * PostGridRenderer constructor.
+	 *
+	 * @param array $settings Settings for the grid rendering.
+	 */
 	public function __construct( $settings ) {
 		$this->settings           = $settings;
-		$this->query              = new \WP_Query( Fns::query_args( $this->settings ) );
+		$this->query              = PostQuery::query( $this->settings );
 		$this->ajax_filter        = AjaxFilter::instance( $settings );
 		$this->main_wrapper_class = $this->main_wrapper_class();
 		$this->post_classes       = $this->build_post_classes();
@@ -26,23 +79,43 @@ class PostGridRenderer {
 		$this->is_pro_layout      = ! in_array( $this->settings['layout'], [ 'grid-1', 'hover-1', 'list-1' ] );
 	}
 
+
+	/**
+	 * Get the main wrapper class based on masonry layout and editor mode.
+	 *
+	 * @return string
+	 */
 	protected function main_wrapper_class() {
 		return ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? 'rawadd-masonry-grid' : '';
 	}
 
+
+	/**
+	 * Build and return the list of CSS classes for each post.
+	 *
+	 * @return string
+	 */
 	protected function build_post_classes() {
-		$cat_class    = $this->settings['different_cat_color'] ? 'cat-different-color' : '';
-		$common_class = 'raw-addons-post-card blog-post-card';
+		$cat_class     = $this->settings['different_cat_color'] ? 'cat-different-color' : '';
+		$common_class  = 'raw-addons-post-card blog-post-card';
 		$common_class .= $this->settings['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$common_class .= ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? ' masonry-item' : " animate-up $cat_class";
 
-		return Fns::class_list( [
-			$common_class,
-			Fns::layout_prefix( $this->settings['layout'] ),
-			Fns::grid_column( $this->settings ),
-		] );
+		return Fns::class_list(
+			[
+				$common_class,
+				Fns::layout_prefix( $this->settings['layout'] ),
+				Fns::grid_column( $this->settings ),
+			]
+		);
 	}
 
+
+	/**
+	 * Render the loop of post articles.
+	 *
+	 * @return void
+	 */
 	protected function render_posts() {
 		$count = 1;
 		while ( $this->query->have_posts() ) {
@@ -51,13 +124,18 @@ class PostGridRenderer {
 			$this->layout_settings['count']                = $count;
 			$this->layout_settings['thumbnail_visibility'] = Fns::thumbnail_visibility( $this->settings, $count );
 
-			echo '<article data-post-id="' . get_the_ID() . '" class="' . esc_attr( implode( ' ', get_post_class( $this->post_classes ) ) ) . '">';
+			echo '<article data-post-id="' . esc_attr( get_the_ID() ) . '" class="' . esc_attr( implode( ' ', get_post_class( $this->post_classes ) ) ) . '">';
 			Fns::get_template( "elementor/post-grid/{$this->layout_settings['layout']}", $this->layout_settings, $this->is_pro_layout );
 			echo '</article>';
-			$count ++;
+			$count++;
 		}
 	}
 
+	/**
+	 * Render the full post grid including filters, posts, and loader.
+	 *
+	 * @return void
+	 */
 	public function render() {
 		do_action( 'raw_addon_before_post_grid', $this->layout_settings );
 
@@ -75,7 +153,7 @@ class PostGridRenderer {
 			$this->render_posts();
 			echo '</div></div>';
 		} else {
-			echo '<p>' . esc_html__( "No posts found", "raw_addons" ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found', 'raw_addons' ) . '</p>';
 		}
 
 		wp_reset_postdata();
