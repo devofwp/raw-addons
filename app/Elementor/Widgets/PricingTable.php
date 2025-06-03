@@ -82,14 +82,14 @@ class PricingTable extends ElementorBase {
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
 					],
-					'style-2' => [
+					/*'style-2' => [
 						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
 					],
 					'style-3' => [
 						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
-					],
+					],*/
 				],
 				'default'      => 'style-1',
 				'prefix_class' => '',
@@ -156,7 +156,7 @@ class PricingTable extends ElementorBase {
 			[
 				'label'        => esc_html__( 'Badge Style', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
-				'default'      => '1',
+				'default'      => '4',
 				'options'      => [
 					'1' => __( 'Vertical top left', 'raw-addons' ),
 					'2' => __( 'Vertical top right', 'raw-addons' ),
@@ -166,7 +166,7 @@ class PricingTable extends ElementorBase {
 
 				],
 				'prefix_class' => 'badge-style-',
-				'render_type'  => 'template'
+				'render_type'  => 'template',
 			]
 		);
 
@@ -223,12 +223,12 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-
 		// Features
 		$repeater = new Repeater();
 
 		$repeater->add_control(
-			'faature_title', [
+			'faature_title',
+			[
 				'label'       => __( 'Feature Title', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => __( 'List Title', 'raw-addons' ),
@@ -237,7 +237,8 @@ class PricingTable extends ElementorBase {
 		);
 
 		$repeater->add_control(
-			'feature_info', [
+			'feature_info',
+			[
 				'label'       => __( 'Infor Tooltip', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
@@ -284,7 +285,8 @@ class PricingTable extends ElementorBase {
 		);
 
 		$this->add_control(
-			'faature_list_title', [
+			'faature_list_title',
+			[
 				'label'       => __( 'Feature List Title', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => __( 'Features', 'raw-addons' ),
@@ -613,7 +615,6 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-
 		$this->end_controls_section();
 	}
 
@@ -637,9 +638,9 @@ class PricingTable extends ElementorBase {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name'      => 'is_featured_typography',
-				'label'     => esc_html__( 'Typography', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .rawadd-pricing-box .featured-badge',
+				'name'     => 'is_featured_typography',
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .rawadd-pricing-box .featured-badge',
 			]
 		);
 
@@ -717,7 +718,7 @@ class PricingTable extends ElementorBase {
 				'default'      => 'yes',
 				'return_value' => 'yes',
 				'prefix_class' => 'list-border-',
-				'render-type'  => 'template'
+				'render-type'  => 'template',
 			]
 		);
 
@@ -771,7 +772,7 @@ class PricingTable extends ElementorBase {
 				'selectors' => [
 					'{{WRAPPER}} .rawadd-pricing-box' => '--pricing-list-border: {{VALUE}};',
 				],
-				'condition' => [ 'border_enable' => 'yes' ]
+				'condition' => [ 'border_enable' => 'yes' ],
 			]
 		);
 
@@ -905,7 +906,7 @@ class PricingTable extends ElementorBase {
 				'default'      => false,
 				'return_value' => 'yes',
 				'prefix_class' => 'icon-move-',
-				'render_type'  => 'template'
+				'render_type'  => 'template',
 			]
 		);
 
@@ -926,8 +927,8 @@ class PricingTable extends ElementorBase {
 					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'left: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
-					'enable_icon_move' => 'yes'
-				]
+					'enable_icon_move' => 'yes',
+				],
 			]
 		);
 
@@ -948,17 +949,17 @@ class PricingTable extends ElementorBase {
 					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'top: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
-					'enable_icon_move' => 'yes'
-				]
+					'enable_icon_move' => 'yes',
+				],
 			]
 		);
 
-		//Start Icon Style Tab
+		// Start Icon Style Tab
 		$this->start_controls_tabs(
 			'icon_style_tabs'
 		);
 
-		//Normal Style
+		// Normal Style
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
@@ -1025,7 +1026,7 @@ class PricingTable extends ElementorBase {
 
 		$this->end_controls_tab();
 
-		//Hover Style
+		// Hover Style
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
@@ -1094,7 +1095,7 @@ class PricingTable extends ElementorBase {
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
-		//End Icon Style Tab
+		// End Icon Style Tab
 
 		$this->end_controls_section();
 	}
@@ -1159,12 +1160,12 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-		//Start button Style Tab
+		// Start button Style Tab
 		$this->start_controls_tabs(
 			'button_style_tabs'
 		);
 
-		//Normal Style
+		// Normal Style
 		$this->start_controls_tab(
 			'button_style_normal_tab',
 			[
@@ -1218,7 +1219,7 @@ class PricingTable extends ElementorBase {
 
 		$this->end_controls_tab();
 
-		//Hover Style
+		// Hover Style
 		$this->start_controls_tab(
 			'button_style_hover_tab',
 			[
@@ -1572,7 +1573,6 @@ class PricingTable extends ElementorBase {
 			]
 		);
 
-
 		$this->end_controls_section();
 	}
 
@@ -1586,12 +1586,12 @@ class PricingTable extends ElementorBase {
 		$layout  = $data['layout'];
 		$presets = implode( ' ', (array) $data['presets'] );
 		?>
-        <div class="rawadd-pricing-box <?php echo esc_attr( Fns::class_list( [ $layout, $presets ] ) ) ?>">
-	        <?php if ( $data['enable_badge'] ) : ?>
-                <span class="featured-badge"><?php echo esc_html( $data['featured_text'] ) ?></span>
-	        <?php endif; ?>
-            <?php Fns::get_template( "elementor/pricing-table/{$layout}", $data ); ?>
-        </div>
+		<div class="rawadd-pricing-box <?php echo esc_attr( Fns::class_list( [ $layout, $presets ] ) ); ?>">
+			<?php if ( $data['enable_badge'] ) : ?>
+				<span class="featured-badge"><?php echo esc_html( $data['featured_text'] ); ?></span>
+			<?php endif; ?>
+			<?php Fns::get_template( "elementor/pricing-table/{$layout}", $data ); ?>
+		</div>
 		<?php
 	}
 }

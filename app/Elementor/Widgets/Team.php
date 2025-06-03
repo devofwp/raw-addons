@@ -67,7 +67,6 @@ class Team extends ElementorBase {
 					'style-1' => __( 'Style 1', 'raw-addons' ),
 					'style-2' => __( 'Style 2', 'raw-addons' ),
 					'style-3' => __( 'Style 3', 'raw-addons' ),
-					'style-4' => __( 'Style 4', 'raw-addons' ),
 				],
 				'prefix_class' => 'team-',
 				'render_type'  => 'template',

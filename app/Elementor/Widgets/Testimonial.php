@@ -35,8 +35,8 @@ class Testimonial extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Testimonial', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-testimonial';
+		$this->rawadd_name = esc_html__( 'Testimonial Slider', 'raw-addons' );
+		$this->rawadd_base = 'rawadd-testimonial-slider';
 		parent::__construct( $data, $args );
 	}
 
@@ -92,7 +92,6 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
-
 		$this->add_control(
 			'presets',
 			[
@@ -118,13 +117,12 @@ class Testimonial extends ElementorBase {
 				'mobile_default' => '',
 				'options'        => Fns::slider_list(),
 				'condition'      => [
-					'layout!' => [ 'style-2', 'style-3' ]
-				]
+					'layout!' => [ 'style-2', 'style-3' ],
+				],
 			]
 		);
 
 		$repeater = new Repeater();
-
 
 		$repeater->add_control(
 			'image',
@@ -176,14 +174,18 @@ class Testimonial extends ElementorBase {
 					[
 						'name'        => __( 'Maria Zokatti', 'raw-addons' ),
 						'designation' => __( 'CEO, PSDBOSS', 'raw-addons' ),
-						'content'     => __( 'Engage with our professional real estate agents sell Following buy or rent your home.Get emails directly to your area reach inbox and manage the lead with.',
-							'raw-addons' ),
+						'content'     => __(
+							'Engage with our professional real estate agents sell Following buy or rent your home.Get emails directly to your area reach inbox and manage the lead with.',
+							'raw-addons'
+						),
 					],
 					[
 						'name'        => __( 'John Doe', 'raw-addons' ),
 						'designation' => __( 'WordPress Developer', 'raw-addons' ),
-						'content'     => __( 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a',
-							'raw-addons' ),
+						'content'     => __(
+							'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a',
+							'raw-addons'
+						),
 					],
 					[
 						'name'        => __( 'Kent Odeldan', 'raw-addons' ),
@@ -343,9 +345,7 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
-
 		$this->end_controls_section();
-
 	}
 
 	/**
@@ -361,7 +361,6 @@ class Testimonial extends ElementorBase {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
-
 
 		$this->add_control(
 			'name_style_heading',
@@ -433,7 +432,6 @@ class Testimonial extends ElementorBase {
 				],
 			]
 		);
-
 
 		$this->add_control(
 			'des_dots_color',
@@ -539,35 +537,35 @@ class Testimonial extends ElementorBase {
 			]
 		);
 
-        $this->add_control(
-            'card_style',
-            [
-                'label' => esc_html__( 'Card Style', 'raw-addons' ),
-                'type' => Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
+		$this->add_control(
+			'card_style',
+			[
+				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
 
 		$this->add_responsive_control(
-			"card_radius",
+			'card_radius',
 			[
-				'label'      => __( "Item Radius", 'raw-addons' ),
+				'label'      => __( 'Item Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap" => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 
 		$this->add_responsive_control(
-			"card_padding",
+			'card_padding',
 			[
-				'label'      => __( "Card Padding", 'raw-addons' ),
+				'label'      => __( 'Card Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					"{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -605,37 +603,36 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'main_wrap_style',
 			[
-				'label' => esc_html__( 'Card Style', 'raw-addons' ),
-				'type' => Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
 
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'main_wrap_bg',
-                'label' => __('Background', 'raw-addons'),
-                'types' => ['classic', 'gradient'],
-                'fields_options'  => [
-                    'background' => [
-                        'label' => esc_html__( 'Main Wrapper Background', 'raw-addons' ),
-                    ],
-                ],
-                'exclude' => [ 'image' ],
-                'selector' => '{{WRAPPER}} .rawadd-testimonial',
-            ]
-        );
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'           => 'main_wrap_bg',
+				'label'          => __( 'Background', 'raw-addons' ),
+				'types'          => [ 'classic', 'gradient' ],
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__( 'Main Wrapper Background', 'raw-addons' ),
+					],
+				],
+				'exclude'        => [ 'image' ],
+				'selector'       => '{{WRAPPER}} .rawadd-testimonial',
+			]
+		);
 
 		$this->add_responsive_control(
-			"wrapper_padding",
+			'wrapper_padding',
 			[
-				'label'      => __( "Main Wrapper Padding", 'raw-addons' ),
+				'label'      => __( 'Main Wrapper Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					"{{WRAPPER}} .rawadd-testimonial" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .rawadd-testimonial' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -644,7 +641,7 @@ class Testimonial extends ElementorBase {
 	}
 
 	protected function box_tab_style( $context = '' ) {
-		$label = ( $context === 'hover' ) ? __( ":hover", "raw-addons" ) : '';
+		$label = ( $context === 'hover' ) ? __( ':hover', 'raw-addons' ) : '';
 
 		$this->add_control(
 			"item_color$context",
@@ -686,7 +683,6 @@ class Testimonial extends ElementorBase {
 				'selector' => "{{WRAPPER}} .rawadd-testimonial .testimonial-inner-wrap$label",
 			]
 		);
-
 	}
 
 	/**
@@ -714,30 +710,29 @@ class Testimonial extends ElementorBase {
 			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;
 		}
 		?>
-        <div class="rawadd-testimonial <?php echo esc_attr( $wrapper_class ) ?>">
-            <div class="slider-wrap">
-                <div class="testimonial-carousel">
-                    <div class="raw-slick"
-                         data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data ) ) ) ); ?>">
+		<div class="rawadd-testimonial-slider <?php echo esc_attr( $wrapper_class ); ?>">
+			<div class="slider-wrap">
+				<div class="testimonial-carousel">
+					<div class="raw-slick"
+						 data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data ) ) ) ); ?>">
 						<?php
-						foreach ( $data['items'] as $item ):
+						foreach ( $data['items'] as $item ) :
 							$item = array_merge( $item, $send_data );
 							Fns::get_template( "elementor/testimonial/{$layout}", [ 'args' => $item ] );
 						endforeach;
 						?>
-                    </div>
+					</div>
 
 					<?php
 					if ( 'yes' === $data['arrows'] ) {
 						Fns::slick_nav_html();
 					}
 					?>
-                </div>
+				</div>
 
-            </div>
-        </div>
+			</div>
+		</div>
 		<?php
 	}
-
 }
 

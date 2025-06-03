@@ -1,6 +1,6 @@
 @use '../abstract' as *;
 
-.rawadd-testimonial {
+.rawadd-testimonial-slider {
 
     text-align: center;
 
@@ -87,7 +87,7 @@
     .arrow-top-center &,
     .arrow-top-left &,
     .arrow-top-right & {
-        .testimonial-carousel {
+        .rawadd-testimonial-carousel {
             padding-top: 60px;
         }
     }
@@ -97,7 +97,7 @@
 /**
 ** Presets
  */
-.rawadd-testimonial {
+.rawadd-testimonial-slider {
     &.preset-2 {
         .item-title,
         .designation {
@@ -129,7 +129,7 @@
 /**
 ** Style
  */
-.rawadd-testimonial {
+.rawadd-testimonial-slider {
 
     //Style 2
 

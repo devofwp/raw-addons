@@ -177,6 +177,11 @@
 
     .pricing-btn {
         margin-top: 22px;
+        gap: 5px;
+        .elementor-icon {
+            font-size: inherit;
+            color: currentColor;
+        }
     }
 
 }
@@ -193,7 +198,7 @@
 .rawadd-pricing-box {
     &.preset-1 {
         .pricing-btn {
-            display: block;
+            display: flex;
         }
 
         .feature-lists ul li {

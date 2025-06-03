@@ -122,7 +122,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
     }
 
     .ticker-controls {
-        right: var(--raadd-ticker-pos, 0);
+        right: var(--rawadd-ticker-pos, 0);
         bottom: 0;
         top: 0;
         display: flex;
@@ -200,7 +200,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
     .ticker-controls {
         right: auto;
-        left: var(--raadd-ticker-pos, 0);
+        left: var(--rawadd-ticker-pos, 0);
     }
 }
 
@@ -367,7 +367,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
         border-radius: 8px !important;
 
         .ticker-controls {
-            right: var(--raadd-ticker-pos, 6px);
+            right: var(--rawadd-ticker-pos, 6px);
         }
 
         .ticker-label {

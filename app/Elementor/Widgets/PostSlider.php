@@ -19,10 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Post Class
+ * PostSlider Class
  */
 class PostSlider extends ElementorBase {
-	use PostTraits, SliderTraits;
+	use PostTraits;
+	use SliderTraits;
 
 	/**
 	 * Class Constructor

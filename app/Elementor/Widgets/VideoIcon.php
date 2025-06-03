@@ -31,7 +31,7 @@ class VideoIcon extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Video', 'raw-addons' );
+		$this->rawadd_name = esc_html__( 'Video Button', 'raw-addons' );
 		$this->rawadd_base = 'rawadd-video-icon';
 		parent::__construct( $data, $args );
 	}

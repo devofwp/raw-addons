@@ -45,7 +45,8 @@ final class Init {
 	 * Class constructor
 	 */
 	public function __construct() {
-		add_action( 'setup_theme', [ $this, 'after_theme_loaded' ] );
+//		add_action( 'setup_theme', [ $this, 'after_theme_loaded' ] );
+		$this->_init();
 		add_action( 'init', [ $this, 'load_textdomain' ], 20 );
 
 		register_activation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'activate' ] );
@@ -56,7 +57,7 @@ final class Init {
 	 * Instantiate all class
 	 * @return void
 	 */
-	public function after_theme_loaded() {
+	public function _init() {
 		Ajax\Ajax::instance();
 		Hooks\FilterHooks::instance();
 		Hooks\ActionHooks::instance();

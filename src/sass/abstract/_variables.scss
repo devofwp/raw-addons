@@ -18,18 +18,18 @@ $breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
 
 //Colours
 //TODO: Need to implementor color from plugin settings later
-$primary_color: var(--neuzin-primary-color);
-$secondary_color: var(--neuzin-secondary-color);
-$primary_dark: var(--neuzin-primary-dark);
-$primary_light: var(--neuzin-primary-light);
-$primary_rgb: var(--neuzin-primary-rgb);
 
-$border_color: var(--neuzin-border-color, #e7e7e7);
-$title_color: var(--neuzin-title-color, #111111);
-$rating_color: var(--neuzin-rating-color, #ffab00);
-$meta_color: var(--neuzin-meta-color, #47494c);
-$meta_light: var(--neuzin-meta-light, #d3d9e1);
-$gray10: var(--neuzin-gray10, #f8f8f8);
+$primary_color: var(--rawadd-primary-color, #dd3333);
+$secondary_color: var(--rawadd-secondary-color, #111111);
+$primary_dark: var(--rawadd-primary-dark, #da0c0c);
+$primary_light: var(--rawadd-primary-light, #ff3838);
+
+$border_color: var(--rawadd-border-color, #e7e7e7);
+$title_color: var(--rawadd-title-color, #111111);
+$rating_color: var(--rawadd-rating-color, #ffab00);
+$meta_color: var(--rawadd-meta-color, #47494c);
+$meta_light: var(--rawadd-meta-light, #d3d9e1);
+$gray10: var(--rawadd-gray10, #f8f8f8);
 
 $white_color: #FFFFFF;
 $black_color: #000000;

@@ -98,8 +98,7 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -115,7 +114,6 @@ class ListsItem extends ElementorBase {
 				],
 			]
 		);
-
 
 		$this->add_control(
 			'list',
@@ -446,6 +444,7 @@ class ListsItem extends ElementorBase {
 	 */
 	protected function render() {
 		$data = $this->get_settings();
-		Fns::get_template( "elementor/icon-list/style-1", $data );
+		Fns::get_template( "elementor/list-item/style-1", $data );
 	}
+
 }

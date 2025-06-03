@@ -905,15 +905,12 @@ class CategoryBlock extends ElementorBase {
 						break;
 					}
 					$cat_bg    = get_term_meta( $cat, 'rawadd_tax_color', true );
-					$cat_thumb = get_term_meta( $cat, 'rawadd_tax_thumb', true );
+					$cat_thumb = get_term_meta( $cat, 'rawadd_tax_image', true );
 
 					$sendData['cat']            = $cat;
 					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';
 					$sendData['cat_image']      = $cat_thumb;
 					$sendData['term']           = get_term( $cat );
-
-
-					//Fns::rawadd_template( $sendData );
 
 					Fns::get_template( "elementor/category-block/{$sendData['layout']}", $sendData );
 					$count ++;

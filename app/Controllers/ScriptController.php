@@ -22,8 +22,8 @@ class ScriptController {
 //		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ], 1 );
 		add_action( 'elementor/frontend/after_register_scripts', [ $this, 'register_scripts' ] );
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'load_styles_and_scripts' ] );
-		add_action( 'admin_enqueue_scripts', [ __CLASS__, 'load_meta_scripts' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_and_scripts' ] );
+		add_action( 'admin_enqueue_scripts', [ $this, 'load_meta_scripts' ] );
 		$this->min_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	}
 
@@ -134,31 +134,17 @@ class ScriptController {
 		);
 	}
 
-	public static function after_enqueue_scripts() {
-		wp_enqueue_script( 'raw-slick', RAW_ADDONS_BASE_URL . 'assets/lib/slick/slick.js', null, self::get_version(), true );
-		//self::main_scripts();
-	}
 
 	/**
 	 * Load necessary CSS and JS
 	 *
 	 * @return void
 	 */
-	public static function load_styles_and_scripts( $screen ) {
+	public function load_styles_and_scripts( $hook_suffix ) {
 
-
-		/*wp_localize_script(
-			'rtrb-admin-block-settings',
-			'rtrbAdminSettings',
-			array(
-				'all_blocks' => BlockLists::get_all_rtrb_blocks(),
-				'ajax_url'   => admin_url( 'admin-ajax.php' ),
-				'nonce'      => wp_create_nonce( 'rtrb-save-admin-settings' ),
-			)
-		);*/
 
 		//Load Settings assets
-		if ( 'toplevel_page_raw-addons' == $screen ) {
+		if ( 'toplevel_page_raw-addons' == $hook_suffix ) {
 			wp_enqueue_style( 'wp-components' );
 			wp_enqueue_style( 'wp-editor' );
 			wp_enqueue_script(
@@ -209,7 +195,7 @@ class ScriptController {
 		}
 	}
 
-	public static function load_meta_scripts() {
+	public function load_meta_scripts() {
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_style( 'raw-meta-style', RAW_ADDONS_BASE_URL . 'assets/css/admin/admin.css', [], self::get_version() ); // only datepicker
 

@@ -54,6 +54,11 @@ class PostGrid extends ElementorBase {
 		$this->global_settings();
 	}
 
+	/**
+	 * Content Render
+	 *
+	 * @return void
+	 */
 	protected function render() {
 		$settings = $this->get_settings();
 		if ( $settings['masonry_layout'] ) {

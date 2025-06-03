@@ -14,27 +14,42 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Particals widget class for Elementor.
+ *
+ * Extends the ElementorBase to provide custom particle effects via frontend configuration.
+ */
 class Particals extends ElementorBase {
 
 	/**
-	 * Class constructor
+	 * Constructor for the Particals widget.
 	 *
-	 * @param $data
-	 * @param $args
+	 * Sets the widget name and base ID, and calls the parent constructor.
 	 *
-	 * @throws \Exception
+	 * @param array $data Optional. Widget data.
+	 * @param mixed $args Optional. Additional widget arguments.
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Partical', 'raw-addons' );
 		$this->rawadd_base = 'rawadd-partical';
 		parent::__construct( $data, $args );
-
 	}
 
-	public function widget_scripts() {
-		wp_enqueue_script( 'particles' );
+	/**
+	 * Enqueue required JavaScript files for the widget.
+	 *
+	 * Registers the 'particles' script on the frontend.
+	 */
+	public function get_script_depends() {
+		return [ 'particles' ];
 	}
 
+	/**
+	 * Register particle widget controls in Elementor editor.
+	 *
+	 * Adds UI fields to configure particle styles, shapes, sizes, colors,
+	 * linking lines, motion speed, and hover interactions.
+	 */
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_particles_settings',
@@ -57,8 +72,7 @@ class Particals extends ElementorBase {
 			]
 		);
 
-
-// 1. Number of particles
+		// 1. Number of particles
 		$this->add_control(
 			'particles_number',
 			[
@@ -76,10 +90,9 @@ class Particals extends ElementorBase {
 			]
 		);
 
-// 2. Particle color
+		// 2. Particle color
 
-
-// 3. Particle shape
+		// 3. Particle shape
 		$this->add_control(
 			'particles_shape_type',
 			[
@@ -95,7 +108,7 @@ class Particals extends ElementorBase {
 			]
 		);
 
-// 4. Particle size
+		// 4. Particle size
 		$this->add_control(
 			'particles_size',
 			[
@@ -113,7 +126,7 @@ class Particals extends ElementorBase {
 			]
 		);
 
-// 5. Link lines between particles
+		// 5. Link lines between particles
 		$this->add_control(
 			'line_linked_enable',
 			[
@@ -122,11 +135,11 @@ class Particals extends ElementorBase {
 				'default'   => 'yes',
 				'condition' => [
 					'style' => 'style-1',
-				]
+				],
 			]
 		);
 
-// 6. Particle movement speed
+		// 6. Particle movement speed
 		$this->add_control(
 			'particles_speed',
 			[
@@ -144,7 +157,7 @@ class Particals extends ElementorBase {
 			]
 		);
 
-// 7. Interactivity on hover
+		// 7. Interactivity on hover
 		$this->add_control(
 			'hover_interaction',
 			[
@@ -172,10 +185,9 @@ class Particals extends ElementorBase {
 				'alpha'     => false,
 				'condition' => [
 					'style' => 'style-1',
-				]
+				],
 			]
 		);
-
 
 		$this->add_control(
 			'particles_color',
@@ -188,31 +200,53 @@ class Particals extends ElementorBase {
 						'label'   => esc_html__( 'Title', 'textdomain' ),
 						'type'    => \Elementor\Controls_Manager::TEXT,
 						'default' => esc_html__( 'List Title', 'textdomain' ),
-						'alpha'   => false
+						'alpha'   => false,
 					],
 					[
 						'name'  => 'list_color',
 						'label' => esc_html__( 'Color', 'textdomain' ),
 						'type'  => \Elementor\Controls_Manager::COLOR,
-					]
+					],
 				],
 				'default'     => [
-					[ 'list_title' => 'Green',  'list_color' => '#48bb0f' ],
-					[ 'list_title' => 'Red',    'list_color' => '#fd5c4c' ],
-					[ 'list_title' => 'Teal',   'list_color' => '#0fbbb4' ],
-					[ 'list_title' => 'Blue',   'list_color' => '#4c7cfd' ],
-					[ 'list_title' => 'Pink',   'list_color' => '#ff3f80' ],
+					[
+						'list_title' => 'Green',
+						'list_color' => '#48bb0f',
+					],
+					[
+						'list_title' => 'Red',
+						'list_color' => '#fd5c4c',
+					],
+					[
+						'list_title' => 'Teal',
+						'list_color' => '#0fbbb4',
+					],
+					[
+						'list_title' => 'Blue',
+						'list_color' => '#4c7cfd',
+					],
+					[
+						'list_title' => 'Pink',
+						'list_color' => '#ff3f80',
+					],
 				],
 				'title_field' => '{{{ list_title }}}',
 			]
 		);
 		$this->end_controls_section();
-
 	}
 
-
+	/**
+	 * Get formatted particle.js settings array based on user-selected options.
+	 *
+	 * Dynamically builds the settings array for particle.js initialization based on the
+	 * selected style and associated controls.
+	 *
+	 * @param array $settings Elementor widget settings.
+	 *
+	 * @return array Particle configuration array compatible with particles.js.
+	 */
 	public function get_particals_settings( $settings ) {
-
 		if ( 'style-1' == $settings['style'] ) {
 			$particles_settings = [
 				'particles'     => [
@@ -334,7 +368,7 @@ class Particals extends ElementorBase {
 			// 5. Link lines toggle
 			$particles_settings['particles']['line_linked']['enable'] = $settings['line_linked_enable'] === 'yes' ? true : false;
 
-			// Line color
+			// Line color.
 			if ( ! empty( $settings['line_color'] ) ) {
 				$particles_settings['particles']['line_linked']['color'] = $settings['line_color'];
 			}
@@ -350,57 +384,56 @@ class Particals extends ElementorBase {
 			}
 		} else {
 			$particles_settings = [
-				"particles"     => [
-					"number"      => [
-						"value"   => 20,
-						"density" => [
-							"enable"     => true,
-							"value_area" => 800
-						]
-					],
-					"color"       => [
-						"value" => [ "#48bb0f", "#fd5c4c", "#0fbbb4", "#4c7cfd", "#ff3f80" ]
-					],
-					"shape"       => [
-						"type" => "circle"
-					],
-					"size"        => [
-						"value"  => 5,
-						"random" => true,
-						"anim"   => [
-							"enable" => true,
-							"speed"  => 1
-						]
-					],
-					"opacity"     => [
-						"value"  => 1,
-						"random" => false
-					],
-					"line_linked" => [
-						"enable" => false
-					],
-					"move"        => [
-						"direction" => "none",
-						"attract"   => [
-							"enable" => true
-						]
-					]
-				],
-				"interactivity" => [
-					"detect_on" => "canvas",
-					"events"    => [
-						"onhover" => [
-							"enable" => false
+				'particles'     => [
+					'number'      => [
+						'value'   => 20,
+						'density' => [
+							'enable'     => true,
+							'value_area' => 800,
 						],
-						"onclick" => [
-							"enable" => false
-						]
-					]
+					],
+					'color'       => [
+						'value' => [ '#48bb0f', '#fd5c4c', '#0fbbb4', '#4c7cfd', '#ff3f80' ],
+					],
+					'shape'       => [
+						'type' => 'circle',
+					],
+					'size'        => [
+						'value'  => 5,
+						'random' => true,
+						'anim'   => [
+							'enable' => true,
+							'speed'  => 1,
+						],
+					],
+					'opacity'     => [
+						'value'  => 1,
+						'random' => false,
+					],
+					'line_linked' => [
+						'enable' => false,
+					],
+					'move'        => [
+						'direction' => 'none',
+						'attract'   => [
+							'enable' => true,
+						],
+					],
 				],
-				"retina_detect" => true
+				'interactivity' => [
+					'detect_on' => 'canvas',
+					'events'    => [
+						'onhover' => [
+							'enable' => false,
+						],
+						'onclick' => [
+							'enable' => false,
+						],
+					],
+				],
+				'retina_detect' => true,
 			];
 		}
-
 
 		// 1. Particle count
 		if ( isset( $settings['particles_number']['size'] ) ) {
@@ -409,7 +442,7 @@ class Particals extends ElementorBase {
 
 		// 2. Particle color
 		if ( ! empty( $settings['particles_color'] ) ) {
-			$colorList                                         = wp_list_pluck( $settings['particles_color'], 'list_color' );
+			$colorList = wp_list_pluck( $settings['particles_color'], 'list_color' );
 			$particles_settings['particles']['color']['value'] = $colorList;
 		}
 
@@ -431,13 +464,16 @@ class Particals extends ElementorBase {
 		return $particles_settings;
 	}
 
+	/**
+	 *    Render the particle widget output on the frontend.
+	 *
+	 * @return void
+	 */
 	protected function render() {
-		$this->widget_scripts();
 		$setting           = $this->get_settings();
 		$partical_settings = $this->get_particals_settings( $setting )
 		?>
-        <div class="rawadd-particals-js" id="particles-js" data-particals-setting="<?php echo esc_js( wp_json_encode( $partical_settings ) ) ?>"></div>
+		<div class="rawadd-particals-js" id="particles-js" data-particals-setting="<?php echo esc_js( wp_json_encode( $partical_settings ) ); ?>"></div>
 		<?php
 	}
-
 }

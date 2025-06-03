@@ -1,37 +1,47 @@
-
 @use '../abstract' as *;
 // Icon List
 
 .rawadd-icon-list {
-	ul {
-		@include list_default();
-		li {
-			margin-bottom: 5px;
-			&:last-child {
-				margin-bottom: 0 !important;
-			}
-		}
-	}
-	.title-link {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: 15px;
-		background-color: #565656;
-		color: $title_color;
-		border: 1px solid $border_color;
-		border-radius: 6px;
-		padding: 22px 26px;
-		font-size: 18px;
-		font-weight: 600;
-		line-height: 22px;
-		z-index: 1;
-		i {
-			font-size: 22px;
-		}
-		&:hover {
-			background-color: $primary_color;
-			color: $white_color;
-		}
-	}
+    ul {
+        @include list_default();
+
+        li {
+            margin-bottom: 5px;
+
+            &:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+    }
+
+    .title-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background-color: #565656;
+        color: $white_color;
+        border: 1px solid $border_color;
+        border-radius: 6px;
+        padding: 22px 26px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 22px;
+        z-index: 1;
+
+        .elementor-icon {
+            font-size: 22px;
+            color: currentColor;
+        }
+
+        i {
+            font-size: inherit;
+            color: currentColor;
+        }
+
+        &:hover {
+            background-color: $primary_color;
+            color: $white_color;
+        }
+    }
 }

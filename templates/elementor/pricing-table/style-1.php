@@ -29,59 +29,61 @@ use Elementor\Icons_Manager;
 
 ?>
 <header class="pricing-header">
-    <div class="icon-holder">
-        <div class="elementor-icon"><?php Icons_Manager::render_icon( $pricing_icon ); ?></div>
-    </div>
+	<div class="icon-holder">
+		<div class="elementor-icon"><?php Icons_Manager::render_icon( $pricing_icon ); ?></div>
+	</div>
 
-    <div class="plan-info-wrap">
+	<div class="plan-info-wrap">
 		<?php Fns::allow_html_tag( $title, $title_tag, 'plan-name' ); ?>
 
 		<?php if ( $subtitle ) : ?>
-            <div class="subtitle"><?php echo esc_html( $subtitle ); ?></div>
+			<div class="subtitle"><?php echo esc_html( $subtitle ); ?></div>
 		<?php endif; ?>
-    </div>
+	</div>
 </header>
 
 <div class="price-wrap">
 	<?php if ( $currency_symbol ) : ?>
-        <span class="currency"><?php echo esc_html( $currency_symbol ) ?></span>
+		<span class="currency"><?php echo esc_html( $currency_symbol ); ?></span>
 	<?php endif; ?>
-    <span class="price"><?php echo esc_html( $price ) ?></span>
+	<span class="price"><?php echo esc_html( $price ); ?></span>
 	<?php if ( $period ) : ?>
-        <span class="period"><?php echo esc_html( $period ) ?></span>
+		<span class="period"><?php echo esc_html( $period ); ?></span>
 	<?php endif; ?>
 </div>
 
 <div class="feature-lists">
-    <ul>
+	<ul>
 		<?php
 		foreach ( $list as $item ) {
 			?>
-            <li class="elementor-repeater-item-<?php echo esc_attr( $item['_id'] ) ?>">
-                <div class="elementor-icon"><?php Icons_Manager::render_icon( $item['list_icon'] ); ?></div>
-                <div class="list-item">
-					<?php echo esc_html( $item['faature_title'] ) ?>
+			<li class="elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?>">
+				<div class="elementor-icon"><?php Icons_Manager::render_icon( $item['list_icon'] ); ?></div>
+				<div class="list-item">
+					<?php echo esc_html( $item['faature_title'] ); ?>
 					<?php if ( $item['feature_info'] ) : ?>
-                        <span class="info-box"><?php echo esc_html( $item['feature_info'] ) ?></span>
+						<span class="info-box"><?php echo esc_html( $item['feature_info'] ); ?></span>
 					<?php endif; ?>
-                </div>
-            </li>
+				</div>
+			</li>
 			<?php
 		}
 		?>
-    </ul>
+	</ul>
 </div>
 
 <footer>
-    <a class="raw-btn pricing-btn button-1" <?php Fns::link_attr( $link ); ?>>
+	<a class="raw-btn pricing-btn button-1" <?php Fns::link_attr( $link ); ?>>
 		<?php
 		echo esc_html( $btn_text );
 		if ( $button_icon ) {
+			echo "<span class='elementor-icon'>";
 			Icons_Manager::render_icon( $button_icon );
+			echo '</span>';
 		}
 		?>
-    </a>
+	</a>
 
-    <div class="footer-text"><?php echo esc_html( $info ); ?></div>
+	<div class="footer-text"><?php echo esc_html( $info ); ?></div>
 </footer>
 

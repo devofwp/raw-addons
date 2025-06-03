@@ -22,10 +22,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ElementorController Class
  */
 class ElementorController {
+
 	use SingletonTraits;
 
-	private $version = null;
+	/**
+	 * Plugin version.
+	 *
+	 * @var string
+	 */
+	private $version;
 
+	/**
+	 * ElementorController constructor.
+	 *
+	 * Initializes plugin version, core components, and hooks for Elementor integration.
+	 *
+	 * @since 1.0
+	 */
 	public function __construct() {
 		$this->version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : RAW_ADDONS;
 
@@ -40,6 +53,14 @@ class ElementorController {
 		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
 	}
 
+	/**
+	 * Register custom Elementor widgets.
+	 *
+	 * Uses a filter to allow third-party modification of the widget list.
+	 *
+	 * @return void
+	 * @since 1.0
+	 */
 	public function register_widget() {
 		$widgets = apply_filters(
 			'raw_addons_elemetor_widgets',
@@ -48,28 +69,21 @@ class ElementorController {
 				'Button',
 				'Slider',
 				'Marquee',
-				'Rating',
 				'InfoBox',
 				'PricingTable',
-				'PricingTab',
 				'Testimonial',
 				'PostGrid',
 				'PostFlex',
 				'PostSlider',
 				'CategoryBlock',
 				'VideoIcon',
-				'SocialIcon',
-				'ContactInfo',
-				'SiteLogo',
-				'SiteMenu',
-				'MenuIcons',
 				'AjaxSearch',
 				'Download',
 				'ListsItem',
 				'NewsTicker',
 				'Team',
 				'Particals',
-			// 'Test',
+				// 'Test',
 			]
 		);
 
@@ -77,21 +91,26 @@ class ElementorController {
 	}
 
 	/**
-	 * Elementor Editor Style
+	 * Enqueue custom styles for Elementor editor.
+	 *
+	 * Loads the plugin's editor-specific CSS file.
 	 *
 	 * @return void
+	 * @since 1.0
 	 */
 	public function editor_style() {
 		wp_enqueue_style( 'rawadd-el-editor', Fns::get_assets_url( 'css/admin/el-editor.css' ), null, $this->version );
 	}
 
 	/**
-	 * Editor JS.
+	 * Enqueue custom scripts for Elementor editor.
+	 *
+	 * Loads necessary JavaScript files for extended editor functionality.
 	 *
 	 * @return void
+	 * @since 1.0
 	 */
 	public function editor_scripts() {
-
 		wp_enqueue_script(
 			'rawadd-editor-script',
 			Fns::get_assets_url( 'js/admin/el-editor.js' ),
@@ -106,23 +125,28 @@ class ElementorController {
 	}
 
 	/**
-	 * Register Controls
+	 * Register new custom Elementor controls.
 	 *
-	 * @param $controls_manager
+	 * Adds additional control types via the ElementorFactory.
+	 *
+	 * @param \Elementor\Controls_Manager $controls_manager The Elementor controls manager instance.
 	 *
 	 * @return void
+	 * @since 1.0
 	 */
 	public function register_new_control( $controls_manager ) {
 		ElementorFactory::register_new_control( $controls_manager );
 	}
 
-
 	/**
-	 * Register Elementor category
+	 * Register a custom widget category for Raw Addons.
 	 *
-	 * @param $elements_manager
+	 * Adds a new category to group custom widgets under a distinct label.
+	 *
+	 * @param \Elementor\Elements_Manager $elements_manager The Elementor elements manager instance.
 	 *
 	 * @return void
+	 * @since 1.0
 	 */
 	public function widget_category( $elements_manager ) {
 		$id                = RAW_ADDONS_PREFIX . '-widgets';
@@ -141,10 +165,16 @@ class ElementorController {
 	}
 
 	/**
-	 * Adding custom icon to icon control in Elementor
+	 * Add support for custom Fontello icon set in Elementor icon manager.
+	 *
+	 * Registers a new icon tab with Raw Icons.
+	 *
+	 * @param array $tabs Existing icon manager tabs.
+	 *
+	 * @return array Modified icon manager tabs including Raw Icons.
+	 * @since 1.0
 	 */
-	public function fontello_support( $tabs = [] ) {
-		// Append new icons
+	public function fontello_support( $tabs = [] ): array {
 		$tabs['rawadd-icons'] = [
 			'name'          => 'raw-icons',
 			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
