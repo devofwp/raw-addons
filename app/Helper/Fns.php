@@ -1422,7 +1422,7 @@ class Fns {
 			$post_id = get_the_ID();
 		}
 		$views_class = '';
-		$count_key   = 'rawadd_post_views';
+		$count_key   = rawAddons()->postMetaCountKey;
 		$view_count  = get_post_meta( $post_id, $count_key, true );
 
 		if ( ! empty( $view_count ) ) {
