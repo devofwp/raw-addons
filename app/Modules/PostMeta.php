@@ -19,8 +19,8 @@ class PostMeta {
 	public static function get_meta( $post_tyle = 'post', $args = [] ) {
 
 		$default_args = [
-			'general_meta'  => [],
-			'taxonomy_meta' => [],
+			'general_meta'  => [], //Author, Date, View, Comment etc
+			'taxonomy_meta' => [], //Category, tag and others taxonomy
 			'meta_ordering' => [ 'author', 'date', 'taxonomy', 'comment', 'view', 'reading' ],
 			'with_list'     => true,
 			'with_icon'     => true,

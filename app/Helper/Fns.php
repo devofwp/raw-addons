@@ -1245,8 +1245,8 @@ class Fns {
 				'with_list'     => false,
 				'with_icon'     => false,
 				'meta_ordering' => $meta_order,
-				'general_meta'  => $post_meta['separate_general_meta'],
-				'taxonomy_meta' => $post_meta['separate_tax_meta'],
+				'general_meta'  => $post_meta['separate_general_meta']??[],
+				'taxonomy_meta' => $post_meta['separate_tax_meta']??[],
 			] );
 			?>
         </div>

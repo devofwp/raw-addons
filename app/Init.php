@@ -65,6 +65,7 @@ final class Init {
 		Controllers\ScriptController::instance();
 		Controllers\FrameworkController::instance();
 		Controllers\PostMetaController::instance();
+		Controllers\GutenbergController::instance();
 
 		if ( is_admin() ) {
 			Hooks\TaxonomyHooks::instance();

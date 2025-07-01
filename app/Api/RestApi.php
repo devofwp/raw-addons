@@ -17,7 +17,9 @@ class RestApi {
 	 * Register rest route
 	 */
 	public function __construct() {
-		add_action( 'rest_api_init', [ $this, 'init_rest_routes' ], 99 );
+		ImageSizeRestApi::instance();
+		PostsRestApi::instance();
+		//add_action( 'rest_api_init', [ $this, 'init_rest_routes' ], 99 );
 	}
 
 	/**

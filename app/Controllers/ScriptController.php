@@ -24,6 +24,7 @@ class ScriptController {
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_and_scripts' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_meta_scripts' ] );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_gutenberg_style' ] ); //Gutenberg compatibility
 		$this->min_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	}
 
@@ -221,6 +222,10 @@ class ScriptController {
 				'rest_url' => esc_url_raw( rest_url() ),
 			]
 		);
+	}
+
+	public function enqueue_gutenberg_style () {
+		wp_enqueue_style( 'rawadd-guten', RAW_ADDONS_BASE_URL . 'assets/css/gutenberg.css', [], RAW_ADDONS );
 	}
 
 	public static function get_all_rtrb_blocks() {

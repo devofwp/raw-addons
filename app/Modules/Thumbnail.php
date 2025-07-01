@@ -94,7 +94,7 @@ class Thumbnail {
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?>">
 			<?php
-			if ( ! $single ) {
+			if ( ! $single && $post_meta ) {
 				Fns::thumb_separate_meta( $post_meta );
 			}
 			?>
@@ -169,7 +169,7 @@ class Thumbnail {
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 
 			<?php
-			if ( ! $single ) {
+			if ( ! $single && $post_meta ) {
 				Fns::thumb_separate_meta( $post_meta );
 			}
 			?>
@@ -242,7 +242,7 @@ class Thumbnail {
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 			<?php
-			if ( ! $single ) {
+			if ( ! $single && $post_meta ) {
 				Fns::thumb_separate_meta( $post_meta );
 			}
 			?>

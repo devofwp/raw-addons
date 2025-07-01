@@ -41,6 +41,7 @@ if (mix.inProduction()) {
 mix.js('src/js/settings/main.js', 'assets/js/admin/settings.js').react().setPublicPath('assets')
 
 mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
+    .sass('src/sass/gutenberg.scss', `assets/css/gutenberg.css`)
     .sass('src/sass/settings.scss', `assets/css/admin/settings.css`)
     .sass('src/sass/admin.scss', `assets/css/admin/admin.css`)
     .sass('src/sass/fonts/raw-icons.scss', `assets/css/raw-icons.css`)

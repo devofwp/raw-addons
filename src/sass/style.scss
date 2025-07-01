@@ -16,6 +16,8 @@
 @forward "blog/blog";
 @forward "blocks/blocks";
 
+@forward "widgets/widgets";
+
 .neuzin-mouse-cursor {position: fixed;left: 0;top: 0;pointer-events: none;border-radius: 50%;transform: translateZ(0);z-index: 99999999999;visibility: hidden;opacity: 0;transition: transform 0s ease-out, opacity 0.3s}
 .neuzin-mouse-cursor.outer {transition: transform 0.2s ease-out, opacity 0.3s}
 .neuzin-mouse-cursor.visible {visibility: visible;opacity: 1}

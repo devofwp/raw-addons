@@ -29,7 +29,7 @@ use RawAddons\Helper\Fns;
         <!-- Entry Header -->
         <header class="entry-header">
             <!-- Separate Meta -->
-			<?php Fns::separate_meta( $post_meta ); ?>
+			<?php Fns::separate_meta( $post_meta );?>
 
             <!-- Post Title -->
 			<?php Fns::print_title_with_tag( $title_tag ); ?>
