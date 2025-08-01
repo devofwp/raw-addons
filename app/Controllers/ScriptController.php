@@ -205,7 +205,7 @@ class ScriptController {
 
 		//	wp_enqueue_script( 'jquery-ui-datepicker' );
 		//	wp_enqueue_script( 'jquery-timepicker', RAW_ADDONS_BASE_URL . 'assets/js/lib/jquery.timepicker.js', [ 'jquery' ], self::get_version() );
-		//	wp_enqueue_script( 'select2', RAW_ADDONS_BASE_URL . 'assets/lib/select2/select2.min.js', [ 'jquery' ], self::get_version() );
+		wp_enqueue_script( 'select2', RAW_ADDONS_BASE_URL . 'assets/lib/select2/select2.min.js', [ 'jquery' ], self::get_version() );
 
 		wp_enqueue_script(
 			'raw-admin-script',

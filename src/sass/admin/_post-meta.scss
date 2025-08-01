@@ -6,24 +6,30 @@
     width: 100%;
     background: #f6f6f6;
     padding: 30px;
-    border-radius: 4px;
+    border-radius: 0;
     border: 1px solid #ddd;
+    border-collapse: collapse;
 }
 
 .rawadd-postmeta-container th,
 .rawadd-postmeta-container td {
-    padding-bottom: 15px;
-    padding-top: 5px;
+    padding-bottom: 8px;
+    padding-top: 8px;
     vertical-align: middle;
+    padding-left: 15px;
 }
 
 .rawadd-postmeta-container th {
     text-align: left;
     width: 25%;
+    background: #323a41;
+    color: #FFF;
+    border-bottom: 1px solid #3d454d;
 }
 
 .rawadd-postmeta-container td {
     width: 75%;
+    padding-left: 15px;
 }
 
 .rawadd-postmeta-container input[type="text"],
@@ -38,6 +44,8 @@
 
 .rawadd-postmeta-container .rawadd-meta-field {
     min-width: 300px;
+    border-radius: 0;
+    min-height: 36px;
 }
 .rawadd-postmeta-radio {
     padding-right: 15px;
