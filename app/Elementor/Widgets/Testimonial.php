@@ -704,7 +704,6 @@ class Testimonial extends ElementorBase {
 			$presets .= ' preset-2 preset-3';
 		}
 		$wrapper_class = Fns::class_list( [ $layout, $presets ] );
-		$default_cols  = [ '4', '2', '1' ];
 
 		if ( in_array( $layout, [ 'style-2', 'style-3' ] ) ) {
 			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;

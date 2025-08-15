@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 } // Exit if accessed directly
 
 class ElementorCore {
+
 	use SingletonTraits;
 
 	public function __construct() {
@@ -29,17 +30,15 @@ class ElementorCore {
 		add_action( 'elementor/element/section/section_advanced/after_section_end', [ $this, 'add_elementor_section_background_controls' ], 1 );
 		add_action( 'elementor/element/common/_section_style/after_section_end', [ $this, 'add_elementor_section_background_controls' ], 1 );
 
-		add_filter('elementor/controls/animations/additional_animations', [$this, 'custom_additional_animations']);
+		add_filter( 'elementor/controls/animations/additional_animations', [ $this, 'custom_additional_animations' ] );
 	}
 
-	public function custom_additional_animations($animation) {
-
+	public function custom_additional_animations( $animation ) {
 		$animation['Custom'] = [
-
-				'translateInLeft' => 'Translate In Left',
-				'translateInRight' => 'Translate In Right',
-
+			'translateInLeft'  => 'Translate In Left',
+			'translateInRight' => 'Translate In Right',
 		];
+
 		return $animation;
 	}
 
@@ -47,7 +46,7 @@ class ElementorCore {
 		$element->start_controls_section(
 			'rawadd_section_parallax_background',
 			[
-				'label' => __( 'Raw Parallax', 'happy-elementor-addons' ) . "<i class='raw-icon-happy'></i>",
+				'label' => __( 'Raw Parallax', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			]
 		);
@@ -59,7 +58,7 @@ class ElementorCore {
 				'label_off'    => __( 'Off', 'raw-addons' ),
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'default'      => 'no',
-				'description'  => 'First choose background image from above to enbale this feature.',
+				'description'  => 'First you have to choose background image to enable this feature.',
 				'prefix_class' => 'rawadd-parallax-bg-',
 			]
 		);
@@ -145,6 +144,7 @@ class ElementorCore {
 		$is_paralax_enable = $settings['rawadd_section_parallax'] ?? '';
 
 		if ( 'yes' === $is_paralax_enable ) {
+			wp_enqueue_script( 'enllax' );
 			$rawadd_parallax_direction = $settings['rawadd_parallax_direction']['size'] ?? '';
 
 			if ( $rawadd_parallax_direction ) {
@@ -154,11 +154,8 @@ class ElementorCore {
 			if ( $element->get_settings( 'wawadd_parallax_type' ) ) {
 				$element->add_render_attribute( '_wrapper', 'data-enllax-type', $settings['wawadd_parallax_type'] );
 			}
-
 		}
-
 	}
-
 
 	function custom_button_control( $button, $args ) {
 		$button->add_control( 'animation_btn_enable',
@@ -189,7 +186,6 @@ class ElementorCore {
 			]
 		);
 	}
-
 
 	function custom_counter_control( $counter, $args ) {
 		$counter->add_control( 'counter_style',
@@ -271,6 +267,5 @@ class ElementorCore {
 			]
 		);
 	}
-
 
 }

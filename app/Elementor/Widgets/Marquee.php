@@ -300,6 +300,29 @@ class Marquee extends ElementorBase {
 			]
 		);
 
+		$this->add_responsive_control(
+			'item_width',
+			[
+				'label'      => esc_html__( 'Item Width (min)', 'listpress-core' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 1000,
+						'step' => 5,
+					],
+					'%'  => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .marquee-logo' => 'min-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_control(
 			'box_bg_color',
 			[

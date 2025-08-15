@@ -50,7 +50,7 @@ class ElementorController {
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'editor_style' ] );
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
-		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'fontello_support' ] );
+		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'icon_support' ] );
 	}
 
 	/**
@@ -174,7 +174,7 @@ class ElementorController {
 	 * @return array Modified icon manager tabs including Raw Icons.
 	 * @since 1.0
 	 */
-	public function fontello_support( $tabs = [] ): array {
+	public function icon_support( $tabs = [] ): array {
 		$tabs['rawadd-icons'] = [
 			'name'          => 'raw-icons',
 			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
