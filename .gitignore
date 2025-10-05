@@ -62,6 +62,7 @@ assets/bower_components/*
 node_modules
 package-lock.json
 yarn.lock
+bun.lock
 
 # Compiled Files and Build Dirs #
 ##########
