@@ -28,9 +28,7 @@
 
             RawAddons.video();
             RawAddons.particles();
-            RawAddons.imageHover();
-
-        },
+            RawAddons.imageHover();        },
 
         imageHover: function () {
 
@@ -627,7 +625,6 @@
                 }
             });
         },
-
 
     };
 

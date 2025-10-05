@@ -10,6 +10,7 @@
     "watch": "mix watch",
     "prod": "npm run production",
     "production": "mix --production",
+    "build": "wp-scripts build --entry ./src/blocks/index.js --output-path=assets/blocks",
     "package": "npm run clean && npm run build && npm run dev && npm run prod && npm run dev --package",
     "clean": "rm -rf temp/*",
     "zip": "npm run package && npm run dev --zip",
@@ -19,8 +20,7 @@
     "lint:js": "wp-scripts lint-js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
-    "start": "wp-scripts start --entry ./src/blocks/index.js --output-path=assets/blocks",
-    "build": "wp-scripts build --entry ./src/blocks/index.js --output-path=assets/blocks"
+    "start": "wp-scripts start --entry ./src/blocks/index.js --output-path=assets/blocks"
   },
   "dependencies": {
     "@wordpress/api-fetch": "^6.9.0",

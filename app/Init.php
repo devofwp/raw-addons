@@ -68,7 +68,6 @@ final class Init {
 		Controllers\GutenbergController::instance();
 
 		if ( is_admin() ) {
-			Hooks\TaxonomyHooks::instance();
 			Controllers\Admin\SettingsController::instance();
 			Controllers\Admin\AdminController::instance();
 		}
