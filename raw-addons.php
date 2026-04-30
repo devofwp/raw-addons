@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'RAW_ADDONS' ) ) {
+if ( ! defined( 'RAW_ADDONS_VAR' ) ) {
+	define( 'RAW_ADDONS_VAR', '1.0.0' );
 	define( 'RAW_ADDONS_CODE', 'rawadd4924' );
-	define( 'RAW_ADDONS', '1.0.0' );
 	define( 'RAW_ADDONS_PREFIX', 'raw_addons' );
 	define( 'RAW_ADDONS_BASE_URL', plugin_dir_url( __FILE__ ) );
 	define( 'RAW_ADDONS_BASE_DIR', plugin_dir_path( __FILE__ ) );

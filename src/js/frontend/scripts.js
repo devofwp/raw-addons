@@ -28,7 +28,8 @@
 
             RawAddons.video();
             RawAddons.particles();
-            RawAddons.imageHover();        },
+            RawAddons.imageHover();
+        },
 
         imageHover: function () {
 
@@ -88,6 +89,7 @@
 
         filterMenuUpdate: function (shrink = true, checkResize = false) {
 
+            console.log('asdfasdf')
             var wrapper = $(".ajax-filter-wrapper");
             var mainTitle = wrapper.find(".main-title");
             var navWrap = wrapper.find(".rawadd-ajax-filter-tab");
@@ -136,7 +138,10 @@
         },
 
         enllax: function () {
-            $('.rawadd-parallax-bg-yes').enllax();
+            console.log($.fn)
+            if ($.fn.enllax) {
+                $('.rawadd-parallax-bg-yes').enllax();
+            }
         },
 
         button: function () {
@@ -536,7 +541,7 @@
                     } else {
                         if (hasGallery) {
                             RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
-                            RawAddSwiper  = new Swiper(swiperElement[0], swiperConfig);
+                            RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
 
                             RawAddSwiper.controller.control = RawAddGallery;
                             RawAddGallery.controller.control = RawAddSwiper;

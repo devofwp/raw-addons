@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import BlockEnableDisable from "./BlockEnableDisable";
-const allBlocks = rtrbAdminSettings.all_blocks;
+const allBlocks = rawaddAdminSettings.all_blocks;
 
 
 const BlockSettings = (props) => {
@@ -8,6 +8,7 @@ const BlockSettings = (props) => {
 
 	useEffect(() => {
 		setBlocks(allBlocks);
+		console.log(allBlocks)
 	}, []);
 
 	const onSwitchChange = (val, blockName) => {
@@ -34,30 +35,28 @@ const BlockSettings = (props) => {
 		setBlocks(newBlocks)
 	}
 
-
 	return (
-		<div className="rtrb-block-settings-wrap">
+		<div className="rawadd-block-settings-wrap">
 
-			<div className="rtrb-bs-header-area">
-				<div className="rtrb-bs-header">
-					<h2 className="rtrb-title">Enable/ Disable Blocks</h2>
-					<p className="rtrb-description">Disable unused blocks to minimize resources and optimize loading.</p>
+			<div className="rawadd-bs-header-area">
+				<div className="rawadd-bs-header">
+					<h2 className="rawadd-title">Enable/ Disable Blocks</h2>
+					<p className="rawadd-description">Disable unused blocks to minimize resources and optimize loading.</p>
 				</div>
-				<div className="rtrb-button-wrapper">
-					<button type="button" className="rtrb-button rtrb-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
-					<button type="button" className="rtrb-button rtrb-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
+				<div className="rawadd-button-wrapper">
+					<button type="button" className="rawadd-button rawadd-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
+					<button type="button" className="rawadd-button rawadd-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
 				</div>
-
 			</div>
 
 			{Object.keys(blocks).length ?
-				<div className="rtrb-bs-content-area">
+				<div className="rawadd-bs-content-area">
 					{Object.values(blocks).map((item, index) => (<BlockEnableDisable key={index} item={item} onSwitchChange={onSwitchChange} />))}
 				</div>
 				: ''}
 
-			<div id="rtrb-admin-settings-save-btn" className="rtrb-button-wrapper">
-				<button type="button" className="rtrb-button">Save</button>
+			<div id="rawadd-admin-settings-save-btn" className="rawadd-button-wrapper">
+				<button type="button" className="rawadd-button">Save</button>
 			</div>
 
 		</div>

@@ -23,12 +23,10 @@ class SettingsController {
 //		add_action( 'wp_ajax_raw_settings_update_action', [ $this, 'update_options' ] );
 //		add_action( 'wp_ajax_raw_settings_fetch_action', [ $this, 'fetch_options' ] );
 
-		add_action( 'wp_ajax_rtrb_save_block_settings', [ $this, 'rtrb_save_block_settings' ] );
+		add_action( 'wp_ajax_rawadd_save_block_settings', [ $this, 'rawadd_save_block_settings' ] );
 	}
 
-	public function rtrb_save_block_settings() {
-
-		error_log( print_r( $_POST, TRUE ) . "\n", 3, __DIR__ . '/log.txt' );
+	public function rawadd_save_block_settings() {
 
 
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -38,7 +36,7 @@ class SettingsController {
 		check_ajax_referer(  rawAddons()->nonceText );
 
 		$all_blocks = ! empty( $_POST['all_blocks'] ) ? map_deep( $_POST['all_blocks'], 'sanitize_text_field' ) : [];
-		update_option( 'rtrb_all_blocks', $all_blocks );
+		update_option( 'rawadd_all_blocks', $all_blocks );
 
 		die();
 	}

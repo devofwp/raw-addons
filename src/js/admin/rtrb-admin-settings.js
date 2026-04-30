@@ -5,17 +5,17 @@
 
         initialize: function () {
             app.tabs()
-            $(document).on('click', '#rtrb-admin-settings-save-btn > button', app.saveSettings)
+            $(document).on('click', '#rawadd-admin-settings-save-btn > button', app.saveSettings)
         },
 
         tabs: function () {
-            $('.rtrb-tab-list li a').on('click', function (e) {
+            $('.rawadd-tab-list li a').on('click', function (e) {
                 e.preventDefault()
-                $('.rtrb-tab-list li a').removeClass('active')
+                $('.rawadd-tab-list li a').removeClass('active')
                 $(this).addClass('active')
                 var tab = $(this).attr('href')
-                $('.rtrb-settings-tab-content').removeClass('active')
-                $('.rtrb-settings-tabs-wrap').find(tab).addClass('active')
+                $('.rawadd-settings-tab-content').removeClass('active')
+                $('.rawadd-settings-tabs-wrap').find(tab).addClass('active')
             })
         },
 
@@ -24,12 +24,12 @@
             e.preventDefault()
 
             $.ajax({
-                url: rtrbAdminSettings.ajaxurl,
+                url: rawaddAdminSettings.ajaxurl,
                 type: 'post',
                 data: {
-                    action: 'rtrb_save_block_settings',
-                    _wpnonce: rtrbAdminSettings.nonce,
-                    all_blocks: rtrbAdminSettings.all_blocks,
+                    action: 'rawadd_save_block_settings',
+                    _wpnonce: rawaddAdminSettings.nonce,
+                    all_blocks: rawaddAdminSettings.all_blocks,
                 },
                 success: function (data) {
                     swal({

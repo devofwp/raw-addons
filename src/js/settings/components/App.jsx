@@ -2,7 +2,7 @@ import BlockSettings from "./BlockSettings";
 
 const App = () => {
 	return (
-		<div className="rtrb-block-app-wrap">
+		<div className="rawadd-block-app-wrap">
 			<BlockSettings />
 		</div>
 	)

@@ -37,7 +37,7 @@ class Slider extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->rawadd_name = esc_html__( 'Slider', 'raw-addons' );
 		$this->rawadd_base = 'rawadd-slider';
-		$this->Button      = new Button();
+		new Button();
 		parent::__construct( $data, $args );
 	}
 

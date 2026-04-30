@@ -179,10 +179,11 @@ class ElementorController {
 			'name'          => 'raw-icons',
 			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
 			'labelIcon'     => 'fab fa-elementor',
-			'prefix'        => '',
-			'displayPrefix' => '',
+			'prefix'        => 'raw-icon-',
+			'displayPrefix' => 'raw-icon',
 			'url'           => RAW_ADDONS_BASE_URL . '/assets/css/raw-icons.css',
-			'icons'         => array_keys( IconList::raw_icons() ),
+			'fetchJson'     => RAW_ADDONS_BASE_URL . '/assets/fonts/raw-icons.js?v=' . RAW_ADDONS_BASE_URL,
+			'native'        => false,
 			'ver'           => '1.0',
 		];
 

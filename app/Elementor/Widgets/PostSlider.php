@@ -42,6 +42,18 @@ class PostSlider extends ElementorBase {
 		parent::__construct( $data, $args );
 	}
 
+	public function get_keywords() {
+		return [ 'post slider', 'slider' ];
+	}
+
+//	public function get_script_depends() {
+//		return [ 'slick' ];
+//	}
+
+//	public function get_style_depends() {
+//		return [ 'slick' ];
+//	}
+
 	/**
 	 * Register Controls
 	 *
