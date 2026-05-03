@@ -26,11 +26,11 @@ if (mix.inProduction()) {
             return console.error(err)
         } // if file or folder does not exist
         wpPot({
-            package: 'Raw Addons',
+            package: 'Food Menu',
             bugReport: '',
             src: '**/*.php',
-            domain: 'raw-addons',
-            destFile: 'languages/raw-addons.pot',
+            domain: 'tlp-food-menu',
+            destFile: 'languages/tlp-food-menu.pot',
         })
     })
 } else {
@@ -38,11 +38,19 @@ if (mix.inProduction()) {
 }
 
 //Settings js
-mix.js('src/js/settings/main.js', 'assets/js/admin/settings.js').react().setPublicPath('assets')
+mix.js('src/js/settings/main.js', 'assets/js/admin/settings.js')
+    .react()
+    .setPublicPath('assets')
+
+//Settings css (Tailwind)
+mix.postCss('src/js/settings/styles.css', 'assets/css/admin/settings.css', [
+    require('tailwindcss'),
+    require('autoprefixer'),
+])
 
 mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
     .sass('src/sass/gutenberg.scss', `assets/css/gutenberg.css`)
-    .sass('src/sass/settings.scss', `assets/css/admin/settings.css`)
+    .sass('src/sass/settings.scss', `assets/css/admin/settings-legacy.css`)
     .sass('src/sass/admin.scss', `assets/css/admin/admin.css`)
     .sass('src/sass/fonts/raw-icons.scss', `assets/css/raw-icons.css`)
     .sass('src/sass/admin/el-editor.scss', `assets/css/admin/el-editor.css`)
@@ -73,20 +81,18 @@ mix.scripts('src/js/admin/el-editor.js', `assets/js/admin/el-editor.js`)
 // mix.scripts('src/lib/smooth-scroll.js', `assets/js/lib/smooth-scroll.min.js`)
 // mix.scripts('src/lib/newsticker.js', `assets/js/lib/newsticker.min.js`)
 
-//Lib admin
-mix.scripts('src/lib/rawadd-color-picker.js', `assets/js/lib/rawadd-color-picker.js`)
-mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
-mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
-mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
-mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
+//Lib admin (commented out - lib files not present in repo)
+// mix.scripts('src/lib/foodmenu-color-picker.js', `assets/js/lib/foodmenu-color-picker.js`)
+// mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
+// mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
 
 //Settings js
 // mix.scripts('src/lib/sweetalert.js', `assets/js/lib/sweetalert.js`)
-// mix.scripts('src/js/admin/rawadd-admin-settings.js', 'assets/js/admin/rawadd-admin-settings.js')
+// mix.scripts('src/js/admin/foodmenu-admin-settings.js', 'assets/js/admin/foodmenu-admin-settings.js')
 // mix.scripts([
 //     'src/lib/sweetalert.js',
-//     'src/js/admin/rawadd-admin-settings.js',
-// ], 'assets/js/admin/rawadd-admin-settings.js')
+//     'src/js/admin/foodmenu-admin-settings.js',
+// ], 'assets/js/admin/foodmenu-admin-settings.js')
 
 //Merge all front-end js file
 if (mix.inProduction()) {

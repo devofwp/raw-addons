@@ -1,18 +1,18 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Framework\Taxmeta;
+namespace TLPFoodMenu\Framework\Taxmeta;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use RawAddons\Framework\Postmeta\MetaFields;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Framework\Postmeta\MetaFields;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 /**
  * TaxMetaFields Class
@@ -33,7 +33,7 @@ class TaxMetaFields extends MetaFields {
 
 		foreach ( $fields as $key => $field ) {
 			// Display group field
-			if ( $field['type'] == 'group' ) {
+			if ( $field['type'] === 'group' ) {
 				$parent_key = $key . "['$key']";
 				foreach ( $field['value'] as $key2 => $field2 ) {
 					$parent_key = $key . "[$key2]";
@@ -71,12 +71,12 @@ class TaxMetaFields extends MetaFields {
 
 		// class
 		if ( ! empty( $field['class'] ) ) {
-			$class = 'class="rawadd-meta-field ' . esc_attr( $field['class'] ) . '"';
+			$class = 'class="foodmenu-meta-field ' . esc_attr( $field['class'] ) . '"';
 		} else {
-			$class = 'class="rawadd-meta-field"';
+			$class = 'class="foodmenu-meta-field"';
 		}
 
-		if ( $type == 'add' ) {
+		if ( $type === 'add' ) {
 			self::add_field_html( $key, $field, $default, $class );
 		} else {
 			self::edit_field_html( $key, $field, $default, $class );
@@ -96,7 +96,7 @@ class TaxMetaFields extends MetaFields {
 	private static function edit_field_html( $key, $field, $default, $class ) {
 		$desc = '';
 		if ( ! empty( $field['desc'] ) ) {
-			$desc = '<div class="rawadd-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
+			$desc = '<div class="foodmenu-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
 		}
 		?>
 		<tr class="form-field term-<?php echo esc_attr( $key ); ?>-wrap">
@@ -126,7 +126,7 @@ class TaxMetaFields extends MetaFields {
 	private static function add_field_html( $key, $field, $default, $class ) {
 		$desc = '';
 		if ( ! empty( $field['desc'] ) ) {
-			$desc = '<div class="rawadd-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
+			$desc = '<div class="foodmenu-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
 		}
 		?>
 		<div class="form-field term-<?php echo esc_attr( $key ); ?>-wrap">

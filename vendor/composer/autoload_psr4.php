@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'RawAddons\\' => array($baseDir . '/app'),
+    'TLPFoodMenu\\' => array($baseDir . '/app'),
 );

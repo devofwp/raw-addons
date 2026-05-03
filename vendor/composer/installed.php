@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'devofwp/raw-addons',
+        'name' => 'radiustheme/tlp-food-menu',
         'pretty_version' => '4.0.0',
         'version' => '4.0.0.0',
         'reference' => null,
@@ -10,7 +10,7 @@
         'dev' => true,
     ),
     'versions' => array(
-        'devofwp/raw-addons' => array(
+        'radiustheme/tlp-food-menu' => array(
             'pretty_version' => '4.0.0',
             'version' => '4.0.0.0',
             'reference' => null,

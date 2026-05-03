@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  *
@@ -18,7 +18,7 @@ use Elementor\Icons_Manager;
 
 ?>
 <?php if ( $query->have_posts() ) : ?>
-    <div class="rawadd-breaking-news-ticker rawadd-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
+    <div class="foodmenu-breaking-news-ticker foodmenu-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
 		<?php if ( $breaking_title ) : ?>
             <div class="ticker-label">
 				<?php
@@ -70,6 +70,6 @@ use Elementor\Icons_Manager;
 		<?php endif; ?>
     </div>
 <?php else: ?>
-    <p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
+    <p><?php echo esc_html__( "No posts found", "food_menug" ) ?></p>
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>

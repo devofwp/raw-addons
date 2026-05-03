@@ -1,8 +1,8 @@
 @use '../abstract' as *;
 // Footer builder
-.elementor-widget-rawadd-site-logo {
+.elementor-widget-foodmenu-site-logo {
 	.site-branding {
-		.rawadd-mobile-logo, .rawadd-site-logo {
+		.foodmenu-mobile-logo, .foodmenu-site-logo {
 			display: none !important;
 		}
 		&.dark {
@@ -17,8 +17,8 @@
 		}
 	}
 }
-.neuzin-footer-builder {
-	.neuzin-navbar {
+.listpress-footer-builder {
+	.listpress-navbar {
 		li {
 			a {
 				position: relative;

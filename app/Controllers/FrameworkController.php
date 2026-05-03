@@ -1,15 +1,15 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Controllers;
+namespace TLPFoodMenu\Controllers;
 
-use RawAddons\Framework\Postmeta\PostMeta;
-use RawAddons\Framework\Taxmeta\TaxMeta;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Framework\Postmeta\PostMeta;
+use TLPFoodMenu\Framework\Taxmeta\TaxMeta;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

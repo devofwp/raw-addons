@@ -5,17 +5,17 @@
 
         initialize: function () {
             app.tabs()
-            $(document).on('click', '#rawadd-admin-settings-save-btn > button', app.saveSettings)
+            $(document).on('click', '#foodmenu-admin-settings-save-btn > button', app.saveSettings)
         },
 
         tabs: function () {
-            $('.rawadd-tab-list li a').on('click', function (e) {
+            $('.foodmenu-tab-list li a').on('click', function (e) {
                 e.preventDefault()
-                $('.rawadd-tab-list li a').removeClass('active')
+                $('.foodmenu-tab-list li a').removeClass('active')
                 $(this).addClass('active')
                 var tab = $(this).attr('href')
-                $('.rawadd-settings-tab-content').removeClass('active')
-                $('.rawadd-settings-tabs-wrap').find(tab).addClass('active')
+                $('.foodmenu-settings-tab-content').removeClass('active')
+                $('.foodmenu-settings-tabs-wrap').find(tab).addClass('active')
             })
         },
 
@@ -24,12 +24,12 @@
             e.preventDefault()
 
             $.ajax({
-                url: rawaddAdminSettings.ajaxurl,
+                url: foodmenuAdminSettings.ajaxurl,
                 type: 'post',
                 data: {
-                    action: 'rawadd_save_block_settings',
-                    _wpnonce: rawaddAdminSettings.nonce,
-                    all_blocks: rawaddAdminSettings.all_blocks,
+                    action: 'foodmenu_save_block_settings',
+                    _wpnonce: foodmenuAdminSettings.nonce,
+                    all_blocks: foodmenuAdminSettings.all_blocks,
                 },
                 success: function (data) {
                     swal({

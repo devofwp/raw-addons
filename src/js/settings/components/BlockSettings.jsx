@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import BlockEnableDisable from "./BlockEnableDisable";
-const allBlocks = rawaddAdminSettings.all_blocks;
+const allBlocks = foodmenuAdminSettings.all_blocks;
 
 
 const BlockSettings = (props) => {
@@ -36,27 +36,27 @@ const BlockSettings = (props) => {
 	}
 
 	return (
-		<div className="rawadd-block-settings-wrap">
+		<div className="foodmenu-block-settings-wrap">
 
-			<div className="rawadd-bs-header-area">
-				<div className="rawadd-bs-header">
-					<h2 className="rawadd-title">Enable/ Disable Blocks</h2>
-					<p className="rawadd-description">Disable unused blocks to minimize resources and optimize loading.</p>
+			<div className="foodmenu-bs-header-area">
+				<div className="foodmenu-bs-header">
+					<h2 className="foodmenu-title">Enable/ Disable Blocks</h2>
+					<p className="foodmenu-description">Disable unused blocks to minimize resources and optimize loading.</p>
 				</div>
-				<div className="rawadd-button-wrapper">
-					<button type="button" className="rawadd-button rawadd-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
-					<button type="button" className="rawadd-button rawadd-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
+				<div className="foodmenu-button-wrapper">
+					<button type="button" className="foodmenu-button foodmenu-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
+					<button type="button" className="foodmenu-button foodmenu-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
 				</div>
 			</div>
 
 			{Object.keys(blocks).length ?
-				<div className="rawadd-bs-content-area">
+				<div className="foodmenu-bs-content-area">
 					{Object.values(blocks).map((item, index) => (<BlockEnableDisable key={index} item={item} onSwitchChange={onSwitchChange} />))}
 				</div>
 				: ''}
 
-			<div id="rawadd-admin-settings-save-btn" className="rawadd-button-wrapper">
-				<button type="button" className="rawadd-button">Save</button>
+			<div id="foodmenu-admin-settings-save-btn" className="foodmenu-button-wrapper">
+				<button type="button" className="foodmenu-button">Save</button>
 			</div>
 
 		</div>

@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  * @var $layout ;
@@ -24,7 +24,7 @@
  * @var $info ;
  */
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>

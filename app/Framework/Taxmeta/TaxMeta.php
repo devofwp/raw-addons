@@ -1,13 +1,13 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Framework\Taxmeta;
+namespace TLPFoodMenu\Framework\Taxmeta;
 
-use RawAddons\Framework\Postmeta\PostMeta;
+use TLPFoodMenu\Framework\Postmeta\PostMeta;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -67,7 +67,7 @@ class TaxMeta extends Postmeta {
 			'priority' => $priority,
 			'fields'   => $fields,
 		];
-		self::$tax_meta[ $id ] = apply_filters( 'rawadd_tax_meta_' . $id, $tax_metas );
+		self::$tax_meta[ $id ] = apply_filters( 'foodmenu_tax_meta_' . $id, $tax_metas );
 	}
 
 	/**
@@ -135,9 +135,9 @@ class TaxMeta extends Postmeta {
 			$old = get_term_meta( $term_id, $field, true );
 			$new = $_POST[ $field ];
 
-			if ( $data['type'] == 'group' ) {
+			if ( $data['type'] === 'group' ) {
 				$new = self::sanitize_group_field( $new, $data['value'] );
-			} elseif ( $data['type'] == 'repeater' ) {
+			} elseif ( $data['type'] === 'repeater' ) {
 				$new = self::sanitize_repeater_field( $new, $data['value'] );
 			} else {
 				$new = self::sanitize_field( $new, $data['type'] );
@@ -152,7 +152,7 @@ class TaxMeta extends Postmeta {
 				}
 			}
 		} else {
-			if ( $data['type'] == 'checkbox' || $data['type'] == 'multi_checkbox' || $data['type'] == 'multi_select' ) {
+			if ( $data['type'] === 'checkbox' || $data['type'] === 'multi_checkbox' || $data['type'] === 'multi_select' ) {
 				delete_term_meta( $term_id, $field );
 			}
 		}

@@ -1,0 +1,738 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--title: 220, 15%, 13%;
+		--body: 215, 15%, 30%;
+		--background: 240deg 25% 96.86%;
+		--foreground: 222.2 84% 4.9%;
+		--card: 0 0% 100%;
+		--card-foreground: 222.2 84% 4.9%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 222.2 84% 4.9%;
+		--primary: 142, 71%, 35%;
+		--primary-dark: 142, 71%, 30%;
+		--primary-light: 142deg 71% 45%;
+		--primary-soft: 142, 76%, 96%;
+		--primary-foreground: 0 0% 100%;
+		--secondary: 210 40% 96.1%;
+		--secondary-foreground: 222.2 47.4% 11.2%;
+		--muted: 220, 20%, 96%;
+		--muted-foreground: 215.4 16.3% 46.9%;
+		--accent: 210 40% 96.1%;
+		--accent-foreground: 222.2 47.4% 11.2%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 40% 98%;
+		--border: 246.67deg 20% 91.18%;
+		--input: 214.3 31.8% 91.4%;
+		--ring: 142, 71%, 35%;
+		--radius: 10px;
+		--radius-lg: 14px;
+		--radius-sm: 8px;
+		--success: 152, 69%, 31%;
+
+		/* Layout */
+		--sidebar-w: 288px;
+
+		/* Motion */
+		--ease: cubic-bezier(.22,.61,.36,1);
+	}
+}
+
+@layer base {
+	.fmp-settings * {
+		@apply border-border;
+		box-sizing: border-box;
+	}
+}
+
+/* ============================================
+   Layout & Wrapper
+   ============================================ */
+
+.fmp-settings {
+	font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"Helvetica Neue", Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	letter-spacing: -0.005em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Full-width: remove WP default content padding */
+#fmp-settings-root {
+	margin-left: -20px;
+
+	@media (max-width:782px) {
+		margin-left: -12px;
+	}
+}
+
+/*Position Fixed Style*/
+
+@media (min-width: 960px) {
+	#fmp-settings-root {
+		position: fixed;
+		width: calc(100% - 160px);
+
+		.folded & {
+			width: calc(100% - 36px);
+		}
+		.fmp-main-area {
+			height: calc(100vh - 32px);
+			display: flex;
+			flex-direction: column;
+		}
+		.settings-content-inner {
+			overflow-y: auto;
+		}
+	}
+
+	.food-menu_page_food_menu_settings_updated #wpfooter {
+		display: none !important;
+	}
+}
+
+/* ============================================
+   Sidebar & Main Area
+   ============================================ */
+
+.fmp-settings {
+	display: flex;
+	min-height: calc(100vh - 32px);
+}
+
+.fmp-sidebar {
+	position: sticky;
+	top: 32px;
+	width: var(--sidebar-w);
+	height: calc(100vh - 32px);
+	flex-shrink: 0;
+	background: white;
+	border-right: 1px solid hsl(var(--border));
+	display: flex;
+	flex-direction: column;
+	transition: width 0.2s var(--ease);
+
+	@media (max-width: 782px) {
+		top: 46px;
+	}
+
+	@media (max-width: 600px) {
+		top: 0;
+	}
+}
+
+.fmp-sidebar.fmp-sidebar--collapsed {
+	width: 64px;
+}
+
+/* ============================================
+   Sidebar Brand Header
+   ============================================ */
+
+.fmp-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 20px 11px;
+	border-bottom: 1px solid hsl(var(--border));
+	flex-shrink: 0;
+}
+
+.fmp-brand-logo {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	display: grid;
+	place-items: center;
+	color: white;
+	flex-shrink: 0;
+	position: relative;
+}
+
+.fmp-brand-logo::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 10px;
+	border: 1px solid rgba(255,255,255,.18);
+	pointer-events: none;
+}
+
+/* ============================================
+   Sidebar Search
+   ============================================ */
+
+.fmp-search {
+	padding: 14px 16px 6px;
+	flex-shrink: 0;
+}
+
+.fmp-search-input {
+	width: 100%;
+	height: 38px;
+	padding: 0 40px 0 36px;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius);
+	background: hsl(var(--muted));
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	color: hsl(var(--title));
+	transition: all .18s var(--ease);
+	outline: none;
+}
+
+.fmp-search-input::placeholder { color: hsl(var(--muted-foreground)); }
+
+.fmp-search-input:focus {
+	background: white;
+	border-color: hsla(var(--primary), 0.3);
+	box-shadow: 0 0 0 3px hsla(var(--primary), 0.08);
+}
+
+.fmp-search-kbd {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 10px;
+	color: hsl(var(--muted-foreground));
+	padding: 2px 6px;
+	border: 1px solid hsl(var(--border));
+	border-radius: 5px;
+	background: white;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+/* ============================================
+   Nav Groups
+   ============================================ */
+
+.fmp-nav-group {
+	margin-top: 14px;
+}
+
+.fmp-nav-group:first-child {
+	margin-top: 6px;
+}
+
+.fmp-nav-group-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 8px;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: hsl(var(--muted-foreground));
+}
+
+.fmp-nav-group-label::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(to right, hsl(var(--border)), transparent);
+}
+
+/* ============================================
+   Nav Item Active Indicator
+   ============================================ */
+
+.fmp-nav-active {
+	position: relative;
+}
+
+.fmp-nav-active::before {
+	content: '';
+	position: absolute;
+	left: -10px;
+	top: 8px;
+	bottom: 8px;
+	width: 3px;
+	border-radius: 0 3px 3px 0;
+	background: hsl(var(--primary));
+}
+
+/* ============================================
+   License Footer Card
+   ============================================ */
+
+.fmp-license-card {
+	padding: 12px 12px 12px 13px;
+	border-radius: var(--radius-lg);
+	background: white;
+	border: 1px solid hsla(var(--primary), 0.15);
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	box-shadow: 0 1px 2px rgba(17,17,17,.03), 0 4px 12px -4px hsla(var(--primary), 0.08);
+	position: relative;
+	overflow: hidden;
+}
+
+.fmp-license-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at top right, hsl(var(--primary-soft)), transparent 60%);
+	pointer-events: none;
+}
+
+.fmp-license-icon {
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	background: hsl(var(--primary-soft));
+	color: hsl(var(--primary));
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	border: 1px solid hsla(var(--primary), 0.15);
+	position: relative;
+	z-index: 1;
+}
+
+/* ============================================
+   Breadcrumb
+   ============================================ */
+
+.fmp-breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: hsl(var(--muted-foreground));
+	font-weight: 500;
+	@media (max-width: 800px) {
+		display: none;
+	}
+}
+
+.fmp-breadcrumb .here {
+	color: hsl(var(--title));
+	font-weight: 600;
+}
+
+/* ============================================
+   Page Header
+   ============================================ */
+
+.fmp-page-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 28px;
+	padding-bottom: 22px;
+	border-bottom: 1px solid hsl(var(--border));
+	@media (max-width: 767px) {
+		flex-direction: column;
+		gap: 20px;
+	}
+}
+
+.fmp-page-title {
+	font-size: 26px;
+	font-weight: 800;
+	color: hsl(var(--title));
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	margin: 0;
+}
+
+.fmp-page-desc {
+	color: hsl(var(--muted-foreground));
+	font-size: 14px;
+	margin-top: 6px;
+	max-width: 540px;
+}
+
+/* ============================================
+   Icon Button (header)
+   ============================================ */
+
+.fmp-icon-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+	background: white;
+	border: 1px solid hsl(var(--border));
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	color: hsl(var(--muted-foreground));
+	transition: all .16s var(--ease);
+	position: relative;
+}
+
+.fmp-icon-btn:hover {
+	border-color: hsl(var(--muted-foreground));
+	color: hsl(var(--title));
+}
+
+/* ============================================
+   User Avatar
+   ============================================ */
+
+.fmp-avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #22c55e, #16a34a);
+	display: grid;
+	place-items: center;
+	color: white;
+	font-weight: 700;
+	font-size: 13px;
+	border: 2px solid white;
+	box-shadow: 0 0 0 1px hsl(var(--border));
+	cursor: pointer;
+}
+
+/* ============================================
+   Chevron Animation
+   ============================================ */
+
+.fmp-chevron {
+	transition: transform .22s var(--ease);
+}
+
+.fmp-chevron-open {
+	transform: rotate(90deg);
+}
+
+.fmp-main-area {
+	flex: 1;
+	min-width: 0;
+}
+
+.section-heading {
+	border-bottom: 1px solid hsl(246.67deg 20% 91.18%);
+	padding-left: 25px;
+	padding-right: 24px;
+	margin-left: -24px;
+	margin-right: -24px;
+	margin-top: -24px;
+	padding-top: 24px;
+	background-color: #fafafc;
+	border-radius: 11px 11px 0 0;
+	h3 {
+		font-size: 1.5em;
+		margin-bottom: 8px;
+	}
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.fmp-header {
+	top: 32px;
+	@media (max-width: 782px) {
+		top: 46px;
+	}
+
+	@media (max-width: 600px) {
+		top: 0;
+	}
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+
+.fmp-settings input[type="text"],
+.fmp-settings input[type="number"],
+.fmp-settings input[type="email"],
+.fmp-settings input[type="url"],
+.fmp-settings input[type="search"],
+.fmp-settings textarea,
+.fmp-settings select {
+	border-color: hsl(var(--border));
+	box-shadow: none;
+	height: auto;
+	line-height: normal;
+	font-size: 13px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fmp-settings input[type="text"]:focus,
+.fmp-settings input[type="number"]:focus,
+.fmp-settings input[type="email"]:focus,
+.fmp-settings input[type="url"]:focus,
+.fmp-settings textarea:focus,
+.fmp-settings select:focus {
+	border-color: hsl(var(--ring));
+	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
+	outline: none;
+}
+
+.fmp-settings button,
+.fmp-settings a,
+.fmp-settings select {
+	transition: all 0.15s ease;
+}
+
+/* ============================================
+   Save Button
+   ============================================ */
+
+.fmp-save-btn {
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.fmp-save-btn:hover:not(:disabled) {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+
+.fmp-settings ::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.fmp-settings ::-webkit-scrollbar-track {
+	background: hsl(var(--muted));
+	border-radius: 3px;
+}
+
+.fmp-settings ::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 3px;
+}
+
+/* ============================================
+   Toggle Switch
+   ============================================ */
+
+.fmp-toggle {
+	position: relative;
+	display: inline-block;
+	width: 40px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+.fmp-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.fmp-toggle .slider {
+	position: absolute;
+	cursor: pointer;
+	inset: 0;
+	background-color: #d1d5db;
+	transition: background-color 0.2s ease;
+	border-radius: 22px;
+}
+
+.fmp-toggle .slider::before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 2px;
+	bottom: 2px;
+	background-color: white;
+	transition: transform 0.2s ease;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.fmp-toggle input:checked + .slider {
+	background-color: hsl(var(--primary));
+	box-shadow: 0 0 0 3px hsla(var(--primary), 0.08);
+}
+
+.fmp-toggle input:checked + .slider::before {
+	transform: translateX(18px);
+}
+
+.fmp-toggle input:focus + .slider {
+	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
+}
+
+/* ============================================
+   Color Picker (react-colorful)
+   ============================================ */
+
+.fmp-settings .react-colorful {
+	width: 220px;
+	height: auto;
+	gap: 8px;
+}
+
+.fmp-settings .react-colorful__saturation {
+	height: 160px;
+	border-radius: 8px;
+	border-bottom: none;
+}
+
+.fmp-settings .react-colorful__hue {
+	height: 12px;
+	border-radius: 6px;
+}
+
+.fmp-settings .react-colorful__saturation-pointer,
+.fmp-settings .react-colorful__hue-pointer {
+	width: 18px;
+	height: 18px;
+	border: 2px solid white;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Color Picker - Pill Input */
+
+.fmp-color-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
+	background: hsl(var(--muted));
+	border-radius: 999px;
+	border: 1px solid hsl(var(--border));
+	padding-right: 4px;
+	height: 32px;
+	transition: border-color 0.15s ease;
+}
+
+.fmp-color-pill:focus-within {
+	border-color: hsl(var(--ring));
+	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
+}
+
+.fmp-color-swatch {
+	width: 40px;
+	height: 32px;
+	border-radius: 999px 0 0 999px;
+	border: none;
+	cursor: pointer;
+	flex-shrink: 0;
+	padding: 0;
+	background: var(--swatch-color);
+	transition: opacity 0.15s ease;
+}
+
+.fmp-color-swatch:hover {
+	opacity: 0.85;
+}
+
+.fmp-color-input {
+	width: 82px !important;
+	border: none !important;
+	background: transparent !important;
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 13px !important;
+	font-weight: 500;
+	color: hsl(var(--title));
+	padding: 0 6px !important;
+	text-transform: uppercase;
+	outline: none;
+	box-shadow: none !important;
+	height: auto !important;
+	line-height: normal !important;
+}
+
+.fmp-color-input::placeholder {
+	color: hsl(var(--muted-foreground));
+	text-transform: none;
+}
+
+.fmp-color-clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	border: none;
+	background: transparent;
+	color: hsl(var(--muted-foreground));
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+	transition: color 0.15s ease, background 0.15s ease;
+}
+
+.fmp-color-clear:hover {
+	color: hsl(var(--destructive));
+	background: hsl(var(--muted));
+}
+
+/* Color Picker - Preset Swatches */
+
+.fmp-color-preset {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	border: 3px solid transparent;
+	cursor: pointer;
+	padding: 0;
+	background: var(--preset-color);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	outline: none;
+}
+
+.fmp-color-preset:hover {
+	transform: scale(1.1);
+}
+
+.fmp-color-preset-active {
+	border-color: hsl(var(--muted));
+	box-shadow: 0 0 0 2px var(--preset-color), 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   Content Transition
+   ============================================ */
+
+.fmp-settings main > * {
+	animation: fmp-fade-in 0.15s ease;
+}
+
+@keyframes fmp-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* ============================================
+   Wizard Steps
+   ============================================ */
+
+.fmp-wizard-step {
+	position: relative;
+}
+
+.fmp-wizard-step::before {
+	content: '';
+	position: absolute;
+	left: 19px;
+	top: 40px;
+	bottom: -8px;
+	width: 2px;
+	background: hsl(var(--border));
+}
+
+.fmp-wizard-step:last-child::before {
+	display: none;
+}
+
+.fmp-wizard-step-done::before {
+	background: hsl(var(--primary));
+}

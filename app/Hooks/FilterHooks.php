@@ -1,14 +1,14 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Hooks;
+namespace TLPFoodMenu\Hooks;
 
-use RawAddons\Modules\Svg;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Modules\Svg;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 class FilterHooks {
 	use SingletonTraits;
@@ -16,21 +16,21 @@ class FilterHooks {
 
 	public function __construct() {
 		//Add user contact info
-		add_filter( 'user_contactmethods', [ __CLASS__, 'rawadd_user_extra_contact_info' ] );
+		add_filter( 'user_contactmethods', [ __CLASS__, 'foodmenu_user_extra_contact_info' ] );
 	}
 
 	/* User Contact Info */
-	public static function rawadd_user_extra_contact_info( $contactmethods ) {
-		$contactmethods['rawadd_designation'] = __( 'Designation', 'raw-addons' );
-		$contactmethods['rawadd_phone']     = __( 'Phone Number', 'raw-addons' );
-		$contactmethods['rawadd_facebook']  = __( 'Facebook', 'raw-addons' );
-		$contactmethods['rawadd_twitter']   = __( 'Twitter', 'raw-addons' );
-		$contactmethods['rawadd_linkedin']  = __( 'LinkedIn', 'raw-addons' );
-		$contactmethods['rawadd_vimeo']     = __( 'Vimeo', 'raw-addons' );
-		$contactmethods['rawadd_youtube']   = __( 'Youtube', 'raw-addons' );
-		$contactmethods['rawadd_instagram'] = __( 'Instagram', 'raw-addons' );
-		$contactmethods['rawadd_pinterest'] = __( 'Pinterest', 'raw-addons' );
-		$contactmethods['rawadd_whatsapp']  = __( 'Whatsapp', 'raw-addons' );
+	public static function foodmenu_user_extra_contact_info( $contactmethods ) {
+		$contactmethods['foodmenu_designation'] = __( 'Designation', 'tlp-food-menu' );
+		$contactmethods['foodmenu_phone']     = __( 'Phone Number', 'tlp-food-menu' );
+		$contactmethods['foodmenu_facebook']  = __( 'Facebook', 'tlp-food-menu' );
+		$contactmethods['foodmenu_twitter']   = __( 'Twitter', 'tlp-food-menu' );
+		$contactmethods['foodmenu_linkedin']  = __( 'LinkedIn', 'tlp-food-menu' );
+		$contactmethods['foodmenu_vimeo']     = __( 'Vimeo', 'tlp-food-menu' );
+		$contactmethods['foodmenu_youtube']   = __( 'Youtube', 'tlp-food-menu' );
+		$contactmethods['foodmenu_instagram'] = __( 'Instagram', 'tlp-food-menu' );
+		$contactmethods['foodmenu_pinterest'] = __( 'Pinterest', 'tlp-food-menu' );
+		$contactmethods['foodmenu_whatsapp']  = __( 'Whatsapp', 'tlp-food-menu' );
 
 		return $contactmethods;
 	}

@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  *
@@ -14,18 +14,18 @@
  * @var $counter_shape
  */
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 ?>
 
-<div class="rawadd-counter-wrapper <?php echo esc_attr( $layout ) ?>">
-    <div class="rawadd-counter-box">
+<div class="foodmenu-counter-wrapper <?php echo esc_attr( $layout ) ?>">
+    <div class="foodmenu-counter-box">
 
         <div class="counter-number">
-            <span class="counter rawadd-counter-trigger"
+            <span class="counter foodmenu-counter-trigger"
                   data-num="<?php echo esc_html( $number ); ?>"
-                  data-rawaddspeed="<?php echo esc_attr( $speed ); ?>"
-                  data-rawaddsteps="<?php echo esc_attr( absint(max($steps, 1)) ); ?>">
+                  data-foodmenuspeed="<?php echo esc_attr( $speed ); ?>"
+                  data-foodmenusteps="<?php echo esc_attr( absint(max($steps, 1)) ); ?>">
                 <?php echo esc_html( $number ); ?>
             </span>
 			<?php if ( $unit ) : ?>

@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  *
@@ -18,10 +18,10 @@
  */
 
 
-use RawAddons\Modules\PostMeta;
-use RawAddons\Modules\Svg;
-use RawAddons\Modules\Thumbnail;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Modules\PostMeta;
+use TLPFoodMenu\Modules\Svg;
+use TLPFoodMenu\Modules\Thumbnail;
+use TLPFoodMenu\Helper\Fns;
 use Elementor\Icons_Manager;
 
 $force_exclude = false;
@@ -48,7 +48,7 @@ $force_exclude = false;
 			if ( ! empty( $meta_list ) ) {
 				$args['include'] = $meta_list;
 			}
-			PostMeta::get_meta( 'rawadd-project', $args );
+			PostMeta::get_meta( 'foodmenu-project', $args );
 		}
 
 		if ( $excerpt_visibility ) : ?>
@@ -66,7 +66,7 @@ $force_exclude = false;
 					if ( $readmore_text ) {
 						echo esc_html( $readmore_text );
 					} else {
-						raw_addons_readmore_text();
+						food_menu_readmore_text();
 					}
 
 					if ( $show_btn_icon ) {

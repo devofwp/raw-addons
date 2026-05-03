@@ -1,5 +1,19 @@
-import ReactDOM from 'react-dom';
-
+import { render } from '@wordpress/element';
+import { HashRouter } from 'react-router-dom';
+import { SettingsProvider } from './context/SettingsContext';
 import App from './components/App';
+import './styles.css';
 
-ReactDOM.render(<App/>, document.getElementById('blocks-settings-root'));
+document.addEventListener('DOMContentLoaded', () => {
+	const container = document.getElementById('fmp-settings-root');
+	if (container) {
+		render(
+			<HashRouter>
+				<SettingsProvider>
+					<App />
+				</SettingsProvider>
+			</HashRouter>,
+			container
+		);
+	}
+});

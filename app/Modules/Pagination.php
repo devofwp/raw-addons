@@ -1,6 +1,6 @@
 <?php
 
-namespace RawAddons\Modules;
+namespace TLPFoodMenu\Modules;
 
 /**
  * Pagination Class
@@ -33,7 +33,7 @@ class Pagination {
 			$links[] = $paged + 2;
 			$links[] = $paged + 1;
 		}
-		echo '<div class="' . neuzin_option( 'rawadd_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
+		echo '<div class="' . listpress_option( 'foodmenu_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
 
 		$previous_text = "<i class='raw-icon-arrow-left'></i>";
 		$next_text     = "<i class='raw-icon-arrow-right'></i>";

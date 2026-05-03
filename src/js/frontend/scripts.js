@@ -6,29 +6,29 @@
         e.preventDefault();
     })
 
-    var RawAddons = {
+    var TLPFoodMenu = {
 
         _init: function () {
-            RawAddons.ajaxFilter();
-            RawAddons.newsTicker();
-            RawAddons.slickSlider(); //TODO:Ok
-            RawAddons.magnificPopup(); //TODO:Ok
-            RawAddons.slider();
-            RawAddons.counterUp();
-            RawAddons.pricingTab();
-            RawAddons.parallaxMouse();
-            RawAddons.preLoader();
-            RawAddons.ProgressBar();
-            RawAddons.masonary();
-            RawAddons.isotope();
-            RawAddons.documentReady();
-            RawAddons.button();
-            RawAddons.enllax();
-            RawAddons.filterMenuUpdate(true, true);
+            TLPFoodMenu.ajaxFilter();
+            TLPFoodMenu.newsTicker();
+            TLPFoodMenu.slickSlider(); //TODO:Ok
+            TLPFoodMenu.magnificPopup(); //TODO:Ok
+            TLPFoodMenu.slider();
+            TLPFoodMenu.counterUp();
+            TLPFoodMenu.pricingTab();
+            TLPFoodMenu.parallaxMouse();
+            TLPFoodMenu.preLoader();
+            TLPFoodMenu.ProgressBar();
+            TLPFoodMenu.masonary();
+            TLPFoodMenu.isotope();
+            TLPFoodMenu.documentReady();
+            TLPFoodMenu.button();
+            TLPFoodMenu.enllax();
+            TLPFoodMenu.filterMenuUpdate(true, true);
 
-            RawAddons.video();
-            RawAddons.particles();
-            RawAddons.imageHover();
+            TLPFoodMenu.video();
+            TLPFoodMenu.particles();
+            TLPFoodMenu.imageHover();
         },
 
         imageHover: function () {
@@ -51,7 +51,7 @@
 
 
         particles: function () {
-            $('.rawadd-particals-js').each(function () {
+            $('.foodmenu-particals-js').each(function () {
                 var id = $(this).attr('id');
                 var settings = $(this).data('particals-setting');
                 if (id) {
@@ -64,7 +64,7 @@
 
 
             // Check if videos are loading properly
-            // const iframes = document.querySelectorAll('.rawadd-bg-video');
+            // const iframes = document.querySelectorAll('.foodmenu-bg-video');
             // iframes.forEach(iframe => {
             //     console.log(iframe)
             //     // Add a load event listener to check if iframe loaded
@@ -92,7 +92,7 @@
             console.log('asdfasdf')
             var wrapper = $(".ajax-filter-wrapper");
             var mainTitle = wrapper.find(".main-title");
-            var navWrap = wrapper.find(".rawadd-ajax-filter-tab");
+            var navWrap = wrapper.find(".foodmenu-ajax-filter-tab");
             var dropDown = wrapper.find("#filter-drowdown");
 
             var wrapperWidth = wrapper.innerWidth();
@@ -123,7 +123,7 @@
                 if (shrink) {
                     dropDown.append($itemMoveToDropdown);
                     navWrap.trigger('change')
-                    var navUpdatedWidth = wrapper.find(".rawadd-ajax-filter-tab").innerWidth() + extraSpace;
+                    var navUpdatedWidth = wrapper.find(".foodmenu-ajax-filter-tab").innerWidth() + extraSpace;
                     if (wrapperAvalableWidth <= navUpdatedWidth) {
                         $(window).trigger('resize');
                     }
@@ -140,12 +140,12 @@
         enllax: function () {
             console.log($.fn)
             if ($.fn.enllax) {
-                $('.rawadd-parallax-bg-yes').enllax();
+                $('.foodmenu-parallax-bg-yes').enllax();
             }
         },
 
         button: function () {
-            const $rippleBtn = $(".rawadd-btn-ripple .rawadd-btn");
+            const $rippleBtn = $(".foodmenu-btn-ripple .foodmenu-btn");
             let $ripples = $("<span class='ripple'></span>");
             let clearTimeoutId;
 
@@ -174,7 +174,7 @@
         },
 
         newsTicker: function () {
-            $('.rawadd-newsticker').each(function (e) {
+            $('.foodmenu-newsticker').each(function (e) {
                 var element = $(this);
                 element.css('opacity', '1')
                 var data = element.data('newsticker');
@@ -185,13 +185,13 @@
         },
 
         ajaxFilter: function () {
-            $('.rawadd-post-ajax-filter').each(function () {
+            $('.foodmenu-post-ajax-filter').each(function () {
                 var container = $(this),
-                    ajaxFilterItemWrap = container.find('.rawadd-ajax-filter-tab'),
-                    ajaxFilterItem = container.find('.rawadd-ajax-filter-tab a'),
+                    ajaxFilterItemWrap = container.find('.foodmenu-ajax-filter-tab'),
+                    ajaxFilterItem = container.find('.foodmenu-ajax-filter-tab a'),
                     previous = container.find('.filter-previous'),
                     next = container.find('.filter-next'),
-                    articleWrapper = container.find('.rawadd-article-wrap'),
+                    articleWrapper = container.find('.foodmenu-article-wrap'),
                     query = container.data('query'),
                     settings = container.data('settings'),
                     postPerPage = query.posts_per_page;
@@ -219,7 +219,7 @@
                     query.paged = page;
                     var total = ajaxFilterItemWrap.find('a.active').data('total');
                     currentItem.next().removeClass('finish')
-                    RawAddons.ajaxFunc(data, articleWrapper, mode)
+                    TLPFoodMenu.ajaxFunc(data, articleWrapper, mode)
                 })
 
                 next.on('click', function (e) {
@@ -239,7 +239,7 @@
                     }
 
                     query.paged = page;
-                    RawAddons.ajaxFunc(data, articleWrapper, mode)
+                    TLPFoodMenu.ajaxFunc(data, articleWrapper, mode)
                 })
 
 
@@ -255,15 +255,15 @@
                     data.catId = currentItem.data('term') || 'all';
                     ajaxFilterItem.removeClass('active');
                     currentItem.addClass('active');
-                    RawAddons.ajaxFunc(data, articleWrapper)
+                    TLPFoodMenu.ajaxFunc(data, articleWrapper)
                 })
             })
         },
 
         ajaxFunc: function (data, articleWrapper, mode = '') {
 
-            data.action = 'rawadd_ajax_filter';
-            data.nonce = RawObj.neuzinNonce;
+            data.action = 'foodmenu_ajax_filter';
+            data.nonce = RawObj.listpressNonce;
 
             $.ajax({
                 url: RawObj.ajaxURL,
@@ -298,7 +298,7 @@
 
         slickSlider: function () {
 
-            $('.rawadd-news-ticker-wrapper').each(function () {
+            $('.foodmenu-news-ticker-wrapper').each(function () {
                 var labelWidth = $(this).find('.label').outerWidth();
                 if (RawAddObj.isRtl) {
                     $(this).css({'paddingRight': (labelWidth + 15) + 'px'})
@@ -319,9 +319,9 @@
                 if (typeof $.fn.slick == 'function') {
                     if (slickData.adaptiveHeight) {
                         slickSlider = slickElement.on('init', function (slick) {
-                            RawAddons.multiSlideAdaptiveHeight(this);
+                            TLPFoodMenu.multiSlideAdaptiveHeight(this);
                         }).on('beforeChange', function (slick, currentSlide, nextSlide) {
-                            RawAddons.multiSlideAdaptiveHeight(this);
+                            TLPFoodMenu.multiSlideAdaptiveHeight(this);
                         }).not('.slick-initialized').slick();
                     } else {
                         slickSlider = slickElement.not('.slick-initialized').slick()
@@ -378,10 +378,10 @@
         },
 
         magnificPopup: function () {
-            var rawaddPopup = $(".rawadd-popup-video");
+            var foodmenuPopup = $(".foodmenu-popup-video");
 
-            if (rawaddPopup.length) {
-                rawaddPopup.magnificPopup({
+            if (foodmenuPopup.length) {
+                foodmenuPopup.magnificPopup({
                     disableOn: 700,
                     type: 'iframe',
                     mainClass: 'mfp-fade',
@@ -394,7 +394,7 @@
 
         masonary: function () {
             if (typeof $.fn.masonry === 'function') {
-                var masonryGrid = $('.rawadd-masonry-grid').masonry({
+                var masonryGrid = $('.foodmenu-masonry-grid').masonry({
                     itemSelector: '.masonry-item',
                     columnWidth: '.masonry-item',
                     percentPosition: true
@@ -409,10 +409,10 @@
 
         isotope: function () {
             if (typeof $.fn.isotope == 'function') {
-                var $parent = $('.rawadd-isotope-wrapper'),
+                var $parent = $('.foodmenu-isotope-wrapper'),
                     $isotope;
-                var blogGallerIso = $(".rawadd-isotope-content", $parent).imagesLoaded(function () {
-                    $isotope = $(".rawadd-isotope-content", $parent).isotope({
+                var blogGallerIso = $(".foodmenu-isotope-content", $parent).imagesLoaded(function () {
+                    $isotope = $(".foodmenu-isotope-content", $parent).isotope({
                         filter: "*",
                         transitionDuration: "1s",
                         hiddenStyle: {
@@ -424,10 +424,10 @@
                             opacity: 1
                         }
                     });
-                    $('.rawadd-isotope-tab a').on('click', function () {
-                        var $parent = $(this).closest('.rawadd-isotope-wrapper'),
+                    $('.foodmenu-isotope-tab a').on('click', function () {
+                        var $parent = $(this).closest('.foodmenu-isotope-wrapper'),
                             selector = $(this).attr('data-filter');
-                        $parent.find('.rawadd-isotope-tab .current').removeClass('current');
+                        $parent.find('.foodmenu-isotope-tab .current').removeClass('current');
                         $(this).addClass('current');
                         $isotope.isotope({
                             filter: selector
@@ -436,20 +436,20 @@
                         return false;
                     });
 
-                    $(".hide-all .rawadd-isotope-tab a").first().trigger('click');
+                    $(".hide-all .foodmenu-isotope-tab a").first().trigger('click');
                 });
             }
         },
 
 
         slider: function () {
-            var rawaddSliderEl = $('.rawadd-main-slider-wrapper');
-            if (!rawaddSliderEl.length) {
+            var foodmenuSliderEl = $('.foodmenu-main-slider-wrapper');
+            if (!foodmenuSliderEl.length) {
                 return;
             }
-            rawaddSliderEl.each(function () {
-                var swiperElement = $(this).find('.rawadd-swiper-slider');
-                var galleryElement = $(this).find('.rawadd-swiper-gallery');
+            foodmenuSliderEl.each(function () {
+                var swiperElement = $(this).find('.foodmenu-swiper-slider');
+                var galleryElement = $(this).find('.foodmenu-swiper-gallery');
                 var hasGallery = galleryElement.length;
                 var swiperConfig = swiperElement.data('options');
                 var galleryConfig = hasGallery ? galleryElement.data('options') : null;
@@ -558,11 +558,11 @@
 
         /* Counter */
         counterUp: function () {
-            var counterContainer = $('.rawadd-counter-trigger');
+            var counterContainer = $('.foodmenu-counter-trigger');
             if (counterContainer.length) {
                 counterContainer.counterUp({
-                    delay: counterContainer.data('rawaddsteps'),
-                    time: counterContainer.data('rawaddspeed')
+                    delay: counterContainer.data('foodmenusteps'),
+                    time: counterContainer.data('foodmenuspeed')
                 });
             }
         },
@@ -571,7 +571,7 @@
         pricingTab: function () {
             $(".pricing-switch-container").on("click", function () {
                 var $this = $(this);
-                var $wrapper = $this.closest('.rawadd-pricing-tab');
+                var $wrapper = $this.closest('.foodmenu-pricing-tab');
                 $wrapper.find(".pricing-switch")
                     .parents(".price-switch-box")
                     .toggleClass("price-switch-box--active");
@@ -582,14 +582,14 @@
 
         //mouse-parallax
         parallaxMouse: function () {
-            var parallaxWrapper = $(".rawadd-image-parallax");
+            var parallaxWrapper = $(".foodmenu-image-parallax");
             if (parallaxWrapper.length) {
                 var parallaxInstances = [];
-                $('.rawadd-mouse-parallax').each(function (index) {
+                $('.foodmenu-mouse-parallax').each(function (index) {
                     var $this = $(this);
-                    $this.attr('id', "rawadd-parallax-instance-" + index);
+                    $this.attr('id', "foodmenu-parallax-instance-" + index);
                     if ($(window).width() > 1199) {
-                        parallaxInstances[index] = new Parallax($("#rawadd-parallax-instance-" + index).get(0), {});
+                        parallaxInstances[index] = new Parallax($("#foodmenu-parallax-instance-" + index).get(0), {});
                     }
                 });
             }
@@ -634,11 +634,11 @@
     };
 
     $(document).ready(function (e) {
-        RawAddons._init();
+        TLPFoodMenu._init();
     });
 
     $(document).on('load', () => {
-        RawAddons.filterMenuUpdate(true, true);
+        TLPFoodMenu.filterMenuUpdate(true, true);
     })
 
     $(window).on('scroll', (event) => {
@@ -649,9 +649,9 @@
         const currentWidth = window.innerWidth;
 
         if (currentWidth < previousWidth) {
-            RawAddons.filterMenuUpdate();
+            TLPFoodMenu.filterMenuUpdate();
         } else if (currentWidth > previousWidth) {
-            RawAddons.filterMenuUpdate(false);
+            TLPFoodMenu.filterMenuUpdate(false);
 
         }
         // Update the previous width
@@ -664,13 +664,13 @@
         if (elementorFrontend.isEditMode()) {
             //For all widgets
             elementorFrontend.hooks.addAction('frontend/element_ready/widget', () => {
-                RawAddons._init();
+                TLPFoodMenu._init();
             });
 
         }
 
     });
 
-    window.RawAddons = RawAddons;
+    window.TLPFoodMenu = TLPFoodMenu;
 
 })(jQuery);

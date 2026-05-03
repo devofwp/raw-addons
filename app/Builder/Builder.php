@@ -1,10 +1,10 @@
 <?php
 
-namespace RawAddons\Builder;
+namespace TLPFoodMenu\Builder;
 
 use Elementor\Plugin;
-use RawAddons\Helper\Fns;
-use RawAddons\Helper\FnsBuilder;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Helper\FnsBuilder;
 
 class Builder {
 

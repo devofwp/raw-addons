@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Modules;
+namespace TLPFoodMenu\Modules;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

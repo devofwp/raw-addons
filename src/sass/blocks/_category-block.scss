@@ -126,7 +126,7 @@
             }
         }
 
-        a.rawadd-hover::before {
+        a.foodmenu-hover::before {
             border-radius: 30px;
         }
 
@@ -202,12 +202,12 @@
 /* Layout Style
 ****************
  */
-.rawadd-cat-style-2 {
+.foodmenu-cat-style-2 {
     @extend .presets-title-bg;
     @extend .presets-title-img-bottom;
 }
 
-.rawadd-cat-style-3 {
+.foodmenu-cat-style-3 {
 
     .card-inner-wrapper {
         padding: 20px 10px;
@@ -230,7 +230,7 @@
     }
 }
 
-.rawadd-cat-style-4 {
+.foodmenu-cat-style-4 {
     .cat-thumb {
         width: 100%;
         aspect-ratio: 1;
@@ -258,8 +258,8 @@
     }
 }
 
-.rawadd-cat-style-5 {
-    @extend .rawadd-cat-style-4;
+.foodmenu-cat-style-5 {
+    @extend .foodmenu-cat-style-4;
 
     div.cat-thumb {
         border: none;
@@ -285,7 +285,7 @@
     }
 }
 
-.rawadd-cat-style-6 {
+.foodmenu-cat-style-6 {
     @extend .presets-overlay-flat;
 
     .category-name {

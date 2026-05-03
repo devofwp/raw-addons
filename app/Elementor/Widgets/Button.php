@@ -1,20 +1,20 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
-use RawAddons\Traits\ButtonTraits;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Traits\ButtonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,8 +36,8 @@ class Button extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Button', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-button';
+		$this->foodmenu_name = esc_html__( 'Button', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-button';
 		parent::__construct( $data, $args );
 	}
 
@@ -53,7 +53,7 @@ class Button extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'raw-addons' ),
+				'label' => esc_html__( 'General', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -66,7 +66,7 @@ class Button extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__( 'Button Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Button Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -79,7 +79,7 @@ class Button extends ElementorBase {
 		$this->start_controls_section(
 			'icon_settings',
 			[
-				'label'     => esc_html__( 'Icon Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 			]
 		);

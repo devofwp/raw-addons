@@ -1,13 +1,13 @@
 <?php
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Plugin;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
-use RawAddons\Modules\AjaxFilter;
-use RawAddons\Traits\PostTraits;
-use RawAddons\Elementor\Renderers\PostGridRenderer;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Modules\AjaxFilter;
+use TLPFoodMenu\Traits\PostTraits;
+use TLPFoodMenu\Elementor\Renderers\PostGridRenderer;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,9 +31,9 @@ class PostGrid extends ElementorBase {
 	 * @throws \Exception If the parent constructor fails to initialize properly.
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Post Grid', 'raw-addons' );
+		$this->foodmenu_name = esc_html__( 'Post Grid', 'tlp-food-menu' );
 		$this->prefix      = 'grid';
-		$this->rawadd_base = 'rawadd-post-' . $this->prefix;
+		$this->foodmenu_base = 'foodmenu-post-' . $this->prefix;
 		parent::__construct( $data, $args );
 	}
 

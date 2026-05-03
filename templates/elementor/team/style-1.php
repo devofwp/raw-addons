@@ -1,16 +1,16 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
 use Elementor\Group_Control_Image_Size;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 ?>
 
-<div class="rawadd-team-wrapper">
+<div class="foodmenu-team-wrapper">
 
     <div class="team-block">
         <div class="team-img">

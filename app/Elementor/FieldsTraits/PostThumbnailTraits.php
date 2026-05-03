@@ -3,11 +3,11 @@
  * PostGlobalSettings
  */
 
-namespace RawAddons\Elementor\FieldsTraits;
+namespace TLPFoodMenu\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -31,7 +31,7 @@ trait PostThumbnailTraits {
 		$this->start_controls_section(
 			'thumbnail_style',
 			[
-				'label'     => __( 'Thumbnail Style', 'raw-addons' ),
+				'label'     => __( 'Thumbnail Style', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'thumbnail_visibility' => 'on',
@@ -42,7 +42,7 @@ trait PostThumbnailTraits {
 		$this->add_control(
 			'thumbnail_size',
 			[
-				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
+				'label'   => esc_html__( 'Image Size', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'large',
 				'options' => Fns::image_size_lists(),
@@ -53,20 +53,20 @@ trait PostThumbnailTraits {
 			$this->add_control(
 				'hide_images',
 				[
-					'label'   => __( 'Hide Images', 'raw-addons' ),
+					'label'   => __( 'Hide Images', 'tlp-food-menu' ),
 					'type'    => Controls_Manager::SELECT,
 					'options' => [
-						'0'  => __( 'Select', 'raw-addons' ),
-						'1'  => __( 'All except first one', 'raw-addons' ),
-						'2'  => __( 'All except first two', 'raw-addons' ),
-						'3'  => __( 'All except first three', 'raw-addons' ),
-						'4'  => __( 'All except first four', 'raw-addons' ),
-						'5'  => __( 'All except first five', 'raw-addons' ),
-						'6'  => __( 'All except first six', 'raw-addons' ),
-						'7'  => __( 'All except first seven', 'raw-addons' ),
-						'8'  => __( 'All except first eight', 'raw-addons' ),
-						'9'  => __( 'All except first nine', 'raw-addons' ),
-						'10' => __( 'All except first ten', 'raw-addons' ),
+						'0'  => __( 'Select', 'tlp-food-menu' ),
+						'1'  => __( 'All except first one', 'tlp-food-menu' ),
+						'2'  => __( 'All except first two', 'tlp-food-menu' ),
+						'3'  => __( 'All except first three', 'tlp-food-menu' ),
+						'4'  => __( 'All except first four', 'tlp-food-menu' ),
+						'5'  => __( 'All except first five', 'tlp-food-menu' ),
+						'6'  => __( 'All except first six', 'tlp-food-menu' ),
+						'7'  => __( 'All except first seven', 'tlp-food-menu' ),
+						'8'  => __( 'All except first eight', 'tlp-food-menu' ),
+						'9'  => __( 'All except first nine', 'tlp-food-menu' ),
+						'10' => __( 'All except first ten', 'tlp-food-menu' ),
 
 					],
 					'default' => '0',
@@ -77,13 +77,13 @@ trait PostThumbnailTraits {
 		$this->add_control(
 			'thumb_hover_effect',
 			[
-				'label'        => __( 'Thumb Hover Effect', 'raw-addons' ),
+				'label'        => __( 'Thumb Hover Effect', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'zoon-in'                 => __( 'Zoon In', 'raw-addons' ),
-					'zoon-out'                => __( 'Zoon Out', 'raw-addons' ),
-					'blur-move move-to-right' => __( 'Blur Move Right', 'raw-addons' ),
-					'blur-move move-to-left'  => __( 'Blur Move Left', 'raw-addons' ),
+					'zoon-in'                 => __( 'Zoon In', 'tlp-food-menu' ),
+					'zoon-out'                => __( 'Zoon Out', 'tlp-food-menu' ),
+					'blur-move move-to-right' => __( 'Blur Move Right', 'tlp-food-menu' ),
+					'blur-move move-to-left'  => __( 'Blur Move Left', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'img-hover-',
 				'default'      => '',
@@ -93,7 +93,7 @@ trait PostThumbnailTraits {
 		$this->add_responsive_control(
 			'image_gap_list',
 			[
-				'label'      => __( 'Image Gap', 'raw-addons' ),
+				'label'      => __( 'Image Gap', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -115,7 +115,7 @@ trait PostThumbnailTraits {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'label'      => __( 'Image Height Ratio', 'raw-addons' ),
+				'label'      => __( 'Image Height Ratio', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -135,7 +135,7 @@ trait PostThumbnailTraits {
 			$this->add_responsive_control(
 				'big_image_height',
 				[
-					'label'      => __( 'Big Image Height Ratio', 'raw-addons' ),
+					'label'      => __( 'Big Image Height Ratio', 'tlp-food-menu' ),
 					'type'       => Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range'      => [
@@ -155,7 +155,7 @@ trait PostThumbnailTraits {
 		$this->add_responsive_control(
 			'image_width',
 			[
-				'label'      => __( 'Image Width', 'raw-addons' ),
+				'label'      => __( 'Image Width', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
@@ -177,7 +177,7 @@ trait PostThumbnailTraits {
 		$this->add_control(
 			'thumb_box_radius',
 			[
-				'label'      => __( 'Thumbnail Radius', 'raw-addons' ),
+				'label'      => __( 'Thumbnail Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -195,16 +195,16 @@ trait PostThumbnailTraits {
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'rawadd-core' ),
+				'label' => __( 'Normal', 'foodmenu-core' ),
 			]
 		);
 		$this->add_control(
 			'video_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color', 'foodmenu-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.foodmenu-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -212,9 +212,9 @@ trait PostThumbnailTraits {
 			'video_icon_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Background', 'rawadd-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Background', 'foodmenu-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.foodmenu-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -225,7 +225,7 @@ trait PostThumbnailTraits {
 				'name'           => 'overlay_bg',
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Overlay Background', 'raw-addons' ),
+						'label' => esc_html__( 'Overlay Background', 'tlp-food-menu' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
@@ -240,7 +240,7 @@ trait PostThumbnailTraits {
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'rawadd-core' ),
+				'label' => __( 'Hover', 'foodmenu-core' ),
 			]
 		);
 
@@ -248,9 +248,9 @@ trait PostThumbnailTraits {
 			'video_icon_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'rawadd-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'foodmenu-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.foodmenu-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -258,9 +258,9 @@ trait PostThumbnailTraits {
 			'video_icon_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'rawadd-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'foodmenu-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.rawadd-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.foodmenu-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -271,7 +271,7 @@ trait PostThumbnailTraits {
 				'name'           => 'overlay_bg_hover',
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Overlay Background:hover', 'raw-addons' ),
+						'label' => esc_html__( 'Overlay Background:hover', 'tlp-food-menu' ),
 					],
 				],
 				'exclude'        => [ 'image' ],

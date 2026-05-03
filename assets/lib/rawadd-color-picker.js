@@ -2,8 +2,8 @@
     'use strict';
 
     $(document).ready(function () {
-        if ($('.rawadd-color').length) {
-            $('.rawadd-color').wpColorPicker();
+        if ($('.foodmenu-color').length) {
+            $('.foodmenu-color').wpColorPicker();
         }
     });
 

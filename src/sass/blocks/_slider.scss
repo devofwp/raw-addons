@@ -4,7 +4,7 @@ $sliderPrimary: var(--slider-primary-color, $primary_color);
 $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
 
-.rawadd-slider-wrapper {
+.foodmenu-slider-wrapper {
     --slider-transitioin: 1000ms;
 
     &.swiper-fade .swiper-slide {
@@ -121,7 +121,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         visibility: visible;
     }
 
-    .rawadd-animate-wrap {
+    .foodmenu-animate-wrap {
         margin-bottom: 25px;
 
         > * {
@@ -186,7 +186,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         }
     }
 
-    .swiper-slide-active .rawadd-animate-wrap {
+    .swiper-slide-active .foodmenu-animate-wrap {
         transform: translateX(0) translateY(0) scale(1);
         visibility: visible;
     }
@@ -237,7 +237,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 /**
 ## Gallery slider
  */
-.rawadd-swiper-gallery-wrapper {
+.foodmenu-swiper-gallery-wrapper {
     position: absolute;
     width: 100%;
     height: 100%;
@@ -323,7 +323,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         }
     }
 
-    .rawadd-swiper-gallery {
+    .foodmenu-swiper-gallery {
         transition: opacity 0.5s linear 0.5s;
         margin: 0;
 
@@ -348,7 +348,7 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
 /** Swiper Element Style
  ********************************/
-.rawadd-main-slider-wrapper {
+.foodmenu-main-slider-wrapper {
     position: relative;
     opacity: 0;
     transition: opacity 0.5s linear 0.2s;
@@ -456,11 +456,11 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
 
 
 /* RT Slider Animation */
-.rawadd-slider-content-wrap {
+.foodmenu-slider-content-wrap {
     margin-bottom: 10px;
 }
 
-.rawadd-slider-content-wrap * {
+.foodmenu-slider-content-wrap * {
     margin: 0;
     line-height: 1.2;
 }

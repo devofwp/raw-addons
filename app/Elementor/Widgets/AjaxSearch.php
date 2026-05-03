@@ -1,16 +1,16 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -29,13 +29,13 @@ class AjaxSearch extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Ajax Search', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-ajax-search';
+		$this->foodmenu_name = esc_html__( 'Ajax Search', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-ajax-search';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'rawadd-nice-select' ];
+		return [ 'foodmenu-nice-select' ];
 	}
 
 	/**
@@ -59,7 +59,7 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'raw-addons' ),
+				'label' => esc_html__( 'General', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -68,18 +68,18 @@ class AjaxSearch extends ElementorBase {
 			'placeholder',
 			[
 				'type'        => Controls_Manager::TEXT,
-				'label'       => esc_html__( 'Placeholder Text', 'raw-addons' ),
-				'default'     => __( 'Describe what you want or hit a  tag below . . ', 'raw-addons' ),
+				'label'       => esc_html__( 'Placeholder Text', 'tlp-food-menu' ),
+				'default'     => __( 'Describe what you want or hit a  tag below . . ', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'category_display',
 			[
-				'label'        => __( 'Category Display', 'raw-addons' ),
+				'label'        => __( 'Category Display', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'On', 'raw-addons' ),
-				'label_off'    => __( 'Off', 'raw-addons' ),
+				'label_on'     => __( 'On', 'tlp-food-menu' ),
+				'label_off'    => __( 'Off', 'tlp-food-menu' ),
 				'default'       => 'yes',
 			]
 		);
@@ -87,10 +87,10 @@ class AjaxSearch extends ElementorBase {
 		$this->add_control(
 			'btn_display',
 			[
-				'label'        => __( 'Button Text Display', 'raw-addons' ),
+				'label'        => __( 'Button Text Display', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'On', 'raw-addons' ),
-				'label_off'    => __( 'Off', 'raw-addons' ),
+				'label_on'     => __( 'On', 'tlp-food-menu' ),
+				'label_off'    => __( 'Off', 'tlp-food-menu' ),
 				'default'       => 'yes',
 			]
 		);
@@ -99,8 +99,8 @@ class AjaxSearch extends ElementorBase {
 			'button_text',
 			[
 				'type'        => Controls_Manager::TEXT,
-				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
-				'default'     => __( 'Generate', 'raw-addons' ),
+				'label'       => esc_html__( 'Button Text', 'tlp-food-menu' ),
+				'default'     => __( 'Generate', 'tlp-food-menu' ),
 				'condition' => [
 					'btn_display' => ['yes'],
 				],
@@ -111,15 +111,15 @@ class AjaxSearch extends ElementorBase {
 			'popular_text',
 			[
 				'type'        => Controls_Manager::TEXT,
-				'label'       => esc_html__( 'Popular Search', 'raw-addons' ),
-				'default'     => __( 'Popular Search:', 'raw-addons' ),
+				'label'       => esc_html__( 'Popular Search', 'tlp-food-menu' ),
+				'default'     => __( 'Popular Search:', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'word_repeat',
 			[
-				'label'   => esc_html__( 'Words Repeater', 'raw-addons' ),
+				'label'   => esc_html__( 'Words Repeater', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ searches_word }}}',
@@ -138,7 +138,7 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_section(
 			'input_settings',
 			[
-				'label' => esc_html__( 'Input Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Input Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -147,9 +147,9 @@ class AjaxSearch extends ElementorBase {
 			'input_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .search-box-input' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .search-box-input' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -158,9 +158,9 @@ class AjaxSearch extends ElementorBase {
 			'input_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -170,7 +170,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SLIDER,
 				'mode'          => 'responsive',
-				'label'   => esc_html__( 'Height', 'raw-addons' ),
+				'label'   => esc_html__( 'Height', 'tlp-food-menu' ),
 				'size_units' => [ '%', 'px' ],
 				'range' => [
 					'%' => [
@@ -183,7 +183,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .search-box-input' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-search-box-form .search-box-input' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -191,11 +191,11 @@ class AjaxSearch extends ElementorBase {
 		$this->add_responsive_control(
 			'input_padding',
 			[
-				'label'              => __( 'Padding', 'raw-addons' ),
+				'label'              => __( 'Padding', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-search-box-form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-search-box-form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -204,11 +204,11 @@ class AjaxSearch extends ElementorBase {
 		$this->add_responsive_control(
 			'input_radius',
 			[
-				'label'              => __( 'Radius', 'raw-addons' ),
+				'label'              => __( 'Radius', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-search-box-form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-search-box-form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -218,7 +218,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'input_border',
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form',
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form',
 			]
 		);
 
@@ -228,7 +228,7 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__( 'Button Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Button Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -237,19 +237,19 @@ class AjaxSearch extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'button_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn',
 			]
 		);
 
 		$this->add_responsive_control(
 			'button_radius',
 			[
-				'label'              => __( 'Radius', 'raw-addons' ),
+				'label'              => __( 'Radius', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator' => 'before',
 			]
@@ -260,7 +260,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SLIDER,
 				'mode'          => 'responsive',
-				'label'   => esc_html__( 'Width', 'raw-addons' ),
+				'label'   => esc_html__( 'Width', 'tlp-food-menu' ),
 				'size_units' => [ '%', 'px' ],
 				'range' => [
 					'%' => [
@@ -273,7 +273,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -283,7 +283,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'    => Controls_Manager::SLIDER,
 				'mode'          => 'responsive',
-				'label'   => esc_html__( 'Height', 'raw-addons' ),
+				'label'   => esc_html__( 'Height', 'tlp-food-menu' ),
 				'size_units' => [ '%', 'px' ],
 				'range' => [
 					'%' => [
@@ -296,7 +296,7 @@ class AjaxSearch extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -310,16 +310,16 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 		$this->add_control(
 			'button_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -328,14 +328,14 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name' => 'button_bg_color',
-				'label' => __('Background', 'raw-addons'),
+				'label' => __('Background', 'tlp-food-menu'),
 				'types' => ['classic', 'gradient'],
 				'fields_options'  => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn',
 			]
 		);
 
@@ -343,7 +343,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'button_border',
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn',
 			]
 		);
 
@@ -351,8 +351,8 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'button_box_shadow',
-				'label' => __('Box Shadow', 'raw-addons'),
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn',
+				'label' => __('Box Shadow', 'tlp-food-menu'),
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn',
 			]
 		);
 
@@ -361,7 +361,7 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -369,9 +369,9 @@ class AjaxSearch extends ElementorBase {
 			'button_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -380,14 +380,14 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name' => 'button_bg_hover_color',
-				'label' => __('Background', 'raw-addons'),
+				'label' => __('Background', 'tlp-food-menu'),
 				'types' => ['classic', 'gradient'],
 				'fields_options'  => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn:hover',
 			]
 		);
 
@@ -395,7 +395,7 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'button_hover_border',
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn:hover',
 			]
 		);
 
@@ -403,8 +403,8 @@ class AjaxSearch extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'button_hover_box_shadow',
-				'label' => __('Box Shadow', 'raw-addons'),
-				'selector' => '{{WRAPPER}} .rawadd-search-box-form .rawadd-search-box-btn:hover',
+				'label' => __('Box Shadow', 'tlp-food-menu'),
+				'selector' => '{{WRAPPER}} .foodmenu-search-box-form .foodmenu-search-box-btn:hover',
 			]
 		);
 
@@ -418,7 +418,7 @@ class AjaxSearch extends ElementorBase {
 		$this->start_controls_section(
 			'other_settings',
 			[
-				'label' => esc_html__( 'Other Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Other Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -427,9 +427,9 @@ class AjaxSearch extends ElementorBase {
 			'cat_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Category Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Category Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select span' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .category-selector .nice-select span' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -437,9 +437,9 @@ class AjaxSearch extends ElementorBase {
 			'cat_list_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Category List Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Category List Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select .list li' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .category-selector .nice-select .list li' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -447,9 +447,9 @@ class AjaxSearch extends ElementorBase {
 			'cat_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Category Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Category Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-box-form .category-selector .nice-select .list' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-box-form .category-selector .nice-select .list' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -457,7 +457,7 @@ class AjaxSearch extends ElementorBase {
 		$this->add_control(
 			'Popular_heading',
 			[
-				'label'     => __( 'Popular Search Item', 'raw-addons' ),
+				'label'     => __( 'Popular Search Item', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -467,8 +467,8 @@ class AjaxSearch extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'pop_label_typo',
-				'label'    => esc_html__( 'Label Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-search-text .popular-label',
+				'label'    => esc_html__( 'Label Typo', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-search-text .popular-label',
 			]
 		);
 
@@ -476,9 +476,9 @@ class AjaxSearch extends ElementorBase {
 			'pop_search_label_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Popular Label Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Popular Label Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-text .popular-label' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-text .popular-label' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -487,8 +487,8 @@ class AjaxSearch extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'pop_item_typo',
-				'label'    => esc_html__( 'Popular Item Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a',
+				'label'    => esc_html__( 'Popular Item Typo', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-search-text .foodmenu-search-key li a',
 			]
 		);
 
@@ -496,9 +496,9 @@ class AjaxSearch extends ElementorBase {
 			'pop_search_item_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Popular Search Item Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Popular Search Item Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-text .foodmenu-search-key li a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -507,20 +507,20 @@ class AjaxSearch extends ElementorBase {
 			'pop_search_item_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Popular Search Item BG Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Popular Search Item BG Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-search-text .foodmenu-search-key li a' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
 		$this->add_responsive_control(
 			'pop_search_item_padding',
 			[
-				'label'              => __( 'Padding', 'raw-addons' ),
+				'label'              => __( 'Padding', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-search-text .rawadd-search-key li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-search-text .foodmenu-search-key li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);

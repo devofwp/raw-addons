@@ -3,10 +3,10 @@
  * PostLayoutTraits
  */
 
-namespace RawAddons\Elementor\FieldsTraits;
+namespace TLPFoodMenu\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -24,9 +24,9 @@ trait PostLayoutTraits {
 	 */
 	protected function layout() {
 		$this->start_controls_section(
-			'rawadd_post_grid',
+			'foodmenu_post_grid',
 			[
-				'label' => esc_html__( 'Layouts', 'raw-addons' ),
+				'label' => esc_html__( 'Layouts', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -42,9 +42,9 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'layout',
 			[
-				'type'         => 'raw-addons-image-select',
-				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
-				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
+				'type'         => 'tlp-food-menu-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'tlp-food-menu' ),
+				'description'  => esc_html__( 'Choose layout', 'tlp-food-menu' ),
 				'options'      => $layouts,
 				'default'      => $layouts_default,
 				'prefix_class' => 'blog-',
@@ -57,16 +57,16 @@ trait PostLayoutTraits {
 			$this->add_control(
 				'presets',
 				[
-					'label'        => __( 'Presets', 'raw-addons' ),
+					'label'        => __( 'Presets', 'tlp-food-menu' ),
 					'type'         => Controls_Manager::SELECT,
 					'options'      => [
-						'preset-1'                 => __( 'Preset 1', 'raw-addons' ),
-						'preset-2'                 => __( 'Preset 2', 'raw-addons' ),
-						'preset-2 rawadd-preset-3' => __( 'Preset 3', 'raw-addons' ),
-						'preset-4'                 => __( 'Preset 4', 'raw-addons' ),
+						'preset-1'                 => __( 'Preset 1', 'tlp-food-menu' ),
+						'preset-2'                 => __( 'Preset 2', 'tlp-food-menu' ),
+						'preset-2 foodmenu-preset-3' => __( 'Preset 3', 'tlp-food-menu' ),
+						'preset-4'                 => __( 'Preset 4', 'tlp-food-menu' ),
 					],
 					'default'      => 'preset-1',
-					'prefix_class' => 'rawadd-',
+					'prefix_class' => 'foodmenu-',
 					'render_type'  => 'template',
 					'condition'    => [
 						'layout!' => $conditional_presets,
@@ -77,13 +77,13 @@ trait PostLayoutTraits {
 			$this->add_control(
 				'presets2',
 				[
-					'label'        => __( 'Presets', 'raw-addons' ),
+					'label'        => __( 'Presets', 'tlp-food-menu' ),
 					'type'         => Controls_Manager::SELECT,
 					'options'      => [
-						'preset-1' => __( 'Preset 1', 'raw-addons' ),
-						'preset-2' => __( 'Preset 2', 'raw-addons' ),
+						'preset-1' => __( 'Preset 1', 'tlp-food-menu' ),
+						'preset-2' => __( 'Preset 2', 'tlp-food-menu' ),
 					],
-					'prefix_class' => 'rawadd-',
+					'prefix_class' => 'foodmenu-',
 					'default'      => 'preset-1',
 					'render_type'  => 'template',
 					'condition'    => [
@@ -95,12 +95,12 @@ trait PostLayoutTraits {
 			$this->add_control(
 				'flex_border',
 				[
-					'label'        => __( 'Flex Border', 'raw-addons' ),
+					'label'        => __( 'Flex Border', 'tlp-food-menu' ),
 					'type'         => Controls_Manager::SELECT,
 					'options'      => [
-						'no-border'     => __( '--Select--', 'raw-addons' ),
-						'border-solid'  => __( 'Solid Border', 'raw-addons' ),
-						'border-dashed' => __( 'Solid dashed', 'raw-addons' ),
+						'no-border'     => __( '--Select--', 'tlp-food-menu' ),
+						'border-solid'  => __( 'Solid Border', 'tlp-food-menu' ),
+						'border-dashed' => __( 'Solid dashed', 'tlp-food-menu' ),
 					],
 					'default'      => 'no-border',
 					'prefix_class' => 'flex-',
@@ -114,7 +114,7 @@ trait PostLayoutTraits {
 			$this->add_control(
 				'grid_gap',
 				[
-					'label'     => __( 'Grid Gap', 'raw-addons' ),
+					'label'     => __( 'Grid Gap', 'tlp-food-menu' ),
 					'type'      => Controls_Manager::NUMBER,
 					'selectors' => [
 						'{{WRAPPER}} .row-grid' => 'gap: {{VALUE}}px;--flex-gap: {{VALUE}}px;',
@@ -127,7 +127,7 @@ trait PostLayoutTraits {
 			$this->add_responsive_control(
 				'grid_column',
 				[
-					'label'          => esc_html__( 'Grid Column', 'raw-addons' ),
+					'label'          => esc_html__( 'Grid Column', 'tlp-food-menu' ),
 					'type'           => Controls_Manager::SELECT,
 					'default'        => '',
 					'tablet_default' => '',
@@ -140,7 +140,7 @@ trait PostLayoutTraits {
 			$this->add_responsive_control(
 				'slider_column',
 				[
-					'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
+					'label'          => esc_html__( 'Slider Column', 'tlp-food-menu' ),
 					'type'           => Controls_Manager::SELECT,
 					'default'        => '',
 					'tablet_default' => '',
@@ -152,19 +152,19 @@ trait PostLayoutTraits {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'raw-addons' ),
+				'label'     => __( 'Alignment', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
+						'title' => __( 'Center', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -206,7 +206,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'field_visibility',
 			[
-				'label'     => __( 'Visibility', 'raw-addons' ),
+				'label'     => __( 'Visibility', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -215,7 +215,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'thumbnail_visibility',
 			[
-				'label'        => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
+				'label'        => esc_html__( 'Thumbnail Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => 'on',
@@ -225,7 +225,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'excerpt_visibility',
 			[
-				'label'        => esc_html__( 'Excerpt Visibility', 'raw-addons' ),
+				'label'        => esc_html__( 'Excerpt Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => 'on',
@@ -235,7 +235,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'meta_visibility',
 			[
-				'label'        => esc_html__( 'Meta Visibility', 'raw-addons' ),
+				'label'        => esc_html__( 'Meta Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => 'on',
@@ -245,8 +245,8 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'separate_meta_visibility',
 			[
-				'label'        => esc_html__( 'Separate Meta Visibility', 'raw-addons' ),
-				'description'  => esc_html__( 'Displays the metadata separately above the title and within the thumbnail area', 'raw-addons' ),
+				'label'        => esc_html__( 'Separate Meta Visibility', 'tlp-food-menu' ),
+				'description'  => esc_html__( 'Displays the metadata separately above the title and within the thumbnail area', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => 'on',
@@ -258,7 +258,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'readmore_visibility',
 			[
-				'label'        => esc_html__( 'Read More Visibility', 'raw-addons' ),
+				'label'        => esc_html__( 'Read More Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => false,
@@ -268,7 +268,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'features_heading',
 			[
-				'label'     => __( 'Features', 'raw-addons' ),
+				'label'     => __( 'Features', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -277,7 +277,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'ajax_filter',
 			[
-				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'label'        => esc_html__( 'Ajax Filter', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -287,7 +287,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'section_title_visibility',
 			[
-				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
+				'label'        => esc_html__( 'Section Title Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -300,7 +300,7 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'load_more',
 			[
-				'label'        => esc_html__( 'Load More', 'raw-addons' ),
+				'label'        => esc_html__( 'Load More', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -310,11 +310,11 @@ trait PostLayoutTraits {
 		$this->add_control(
 			'masonry_layout',
 			[
-				'label'        => esc_html__( 'Masonry Layout', 'raw-addons' ),
+				'label'        => esc_html__( 'Masonry Layout', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
-				'description'  => esc_html__( 'Masonry works only for front-end', 'raw-addons' ),
+				'description'  => esc_html__( 'Masonry works only for front-end', 'tlp-food-menu' ),
 				'condition'    => [
 					'layout' => [ 'grid-1', 'grid-2', 'grid-3' ],
 				],
@@ -335,9 +335,9 @@ trait PostLayoutTraits {
 	 */
 	public static function make_layout( $num, $svg_name = null, $is_pro = false ) {
 		return [
-			'title'  => esc_html__( "Layout {$num}", 'raw-addons' ), // phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
+			'title'  => esc_html__( "Layout {$num}", 'tlp-food-menu' ), // phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
 			'url'    => esc_url( Fns::get_assets_url( 'images/layout/' . ( $svg_name ?: "flex-{$num}.svg" ) ) ),
-			'is_pro' => $is_pro && ! rawAddons()->has_pro(),
+			'is_pro' => $is_pro && ! TLPFoodMenu()->has_pro(),
 		];
 	}
 

@@ -7,7 +7,7 @@
 
 namespace radiustheme\HomListi_Core;
 ?>
-<div class="rawadd-testimonial <?php echo esc_attr( $data['layout'] ) ?>">
+<div class="foodmenu-testimonial <?php echo esc_attr( $data['layout'] ) ?>">
     <div class="slide-wrap">
         <div class="testimonial-carousel">
             <div class="raw-slick" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $data['slider_data'] ) ) ); ?>">

@@ -1,17 +1,17 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Framework\Postmeta;
+namespace TLPFoodMenu\Framework\Postmeta;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 class MetaFields {
 	use SingletonTraits;
@@ -27,7 +27,7 @@ class MetaFields {
 		if ( ! empty( $condition_fields ) ) {
 			self::$conditioinal_fields = $condition_fields;
 		}
-		echo '<table class="rawadd-postmeta-container">';
+		echo '<table class="foodmenu-postmeta-container">';
 
 		foreach ( $fields as $key => $field ) {
 			// Display group field
@@ -60,10 +60,10 @@ class MetaFields {
 		$count = count( $meta );
 
 		echo ! empty( $field['label'] ) ? '<tr><th colspan="2">' . esc_html( $field['label'] ) . ':</th></tr>' : '';
-		echo '<tr><td colspan="2" class="rawadd-postmeta-repeater-wrap" data-num="' . $count . '" data-fieldname="' . esc_attr( $key ) . '">';
+		echo '<tr><td colspan="2" class="foodmenu-postmeta-repeater-wrap" data-num="' . $count . '" data-fieldname="' . esc_attr( $key ) . '">';
 
 		// First Hidden Item
-		echo '<table class="rawadd-postmeta-repeater repeater-init">';
+		echo '<table class="foodmenu-postmeta-repeater repeater-init">';
 		foreach ( $field['value'] as $key2 => $field2 ) {
 			$parent_key = $key . "[hidden][$key2]";
 			self::display_single_field( $parent_key, $field2, $post_id, '' );
@@ -73,7 +73,7 @@ class MetaFields {
 		// repeatative items
 		if ( ! empty( $meta ) ) {
 			foreach ( $meta as $item => $itemvalue ) {
-				echo '<table class="rawadd-postmeta-repeater">';
+				echo '<table class="foodmenu-postmeta-repeater">';
 
 				foreach ( $field['value'] as $repkey => $repvalue ) {
 					$display_key = $key . "[$item]" . "[$repkey]";
@@ -85,8 +85,8 @@ class MetaFields {
 			}
 		}
 
-		$buttontext = empty( $field['button'] ) ? esc_html__( 'Add More', 'neuzin-core' ) : $field['button'];
-		echo '<div class="rawadd-postmeta-repeater-addmore"><button>' . $buttontext . '</button></div></td></tr>';
+		$buttontext = empty( $field['button'] ) ? esc_html__( 'Add More', 'tlp-food-menu' ) : $field['button'];
+		echo '<div class="foodmenu-postmeta-repeater-addmore"><button>' . $buttontext . '</button></div></td></tr>';
 	}
 
 	private static function display_single_field( $key, $field, $post_id, $default = false ) {
@@ -103,19 +103,19 @@ class MetaFields {
 
 		$desc = '';
 		if ( ! empty( $field['desc'] ) ) {
-			$desc = '<div class="rawadd-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
+			$desc = '<div class="foodmenu-postmeta-desc">' . wp_kses_post( $field['desc'] ) . '</div>';
 		}
 
 		$container_attr = '';
 		if ( ! empty( $field['required'] ) ) {
-			$container_attr .= ' class="rawadd-postmeta-tr rawadd-postmeta-dependent ' . $tr_class . '"';
+			$container_attr .= ' class="foodmenu-postmeta-tr foodmenu-postmeta-dependent ' . $tr_class . '"';
 			$container_attr .= ' data-required="' . esc_attr( $field['required'][0] ) . '"';
 			$container_attr .= ' data-required-value="' . esc_attr( $field['required'][1] ) . '"';
 		} else {
 			if ( is_array( self::$conditioinal_fields ) && in_array( $key, self::$conditioinal_fields ) ) {
 				$tr_class .= ' has-condition';
 			}
-			$container_attr .= ' class="rawadd-postmeta-tr ' . $tr_class . '"';
+			$container_attr .= ' class="foodmenu-postmeta-tr ' . $tr_class . '"';
 		}
 
 		// Display Title
@@ -130,9 +130,9 @@ class MetaFields {
 
 		// class
 		if ( ! empty( $field['class'] ) ) {
-			$class = 'rawadd-meta-field ' . esc_attr( $field['class'] );
+			$class = 'foodmenu-meta-field ' . esc_attr( $field['class'] );
 		} else {
-			$class = 'rawadd-meta-field';
+			$class = 'foodmenu-meta-field';
 		}
 
 		$field['post_id'] = $post_id;
@@ -213,7 +213,7 @@ class MetaFields {
 		if ( empty( $default ) ) {
 			$default = [];
 		}
-		echo '<select class="rawadd-multi-select ' . $class . '" data-placeholder=" ' . esc_attr__( 'Click here to select options', 'neuzin-core' ) . '" multiple="multiple"' .
+		echo '<select class="foodmenu-multi-select ' . $class . '" data-placeholder=" ' . esc_attr__( 'Click here to select options', 'tlp-food-menu' ) . '" multiple="multiple"' .
 		     ' name="' . esc_attr( $key ) . '[]"' .
 		     ' id="' . esc_attr( $key ) . '">';
 		foreach ( $field['options'] as $key => $value ) {
@@ -232,7 +232,7 @@ class MetaFields {
 			$default = [];
 		}
 
-		echo '<select class="rawadd-multi-select ' . $class . '" data-placeholder=" ' . esc_attr__( 'Click here to select options', 'neuzin-core' ) . '" multiple="multiple"' .
+		echo '<select class="foodmenu-multi-select ' . $class . '" data-placeholder=" ' . esc_attr__( 'Click here to select options', 'tlp-food-menu' ) . '" multiple="multiple"' .
 		     ' name="' . esc_attr( $key ) . '[]"' .
 		     ' id="' . esc_attr( $key ) . '">';
 
@@ -268,7 +268,7 @@ class MetaFields {
 		if ( empty( $default ) ) {
 			$default = [];
 		}
-		$class = 'rawadd-multiple-select2-ajax ' . esc_attr( $class );
+		$class = 'foodmenu-multiple-select2-ajax ' . esc_attr( $class );
 		?>
 		<label>
 			<select
@@ -298,7 +298,7 @@ class MetaFields {
 		foreach ( $field['options'] as $value => $title ) {
 			$id = $key . '_' . $value;
 
-			echo '<span class="rawadd-postmeta-radio"><input type="checkbox" class="' . $class . '" name="' . esc_attr( $key ) . '[]"' .
+			echo '<span class="foodmenu-postmeta-radio"><input type="checkbox" class="' . $class . '" name="' . esc_attr( $key ) . '[]"' .
 			     ' id="' . esc_attr( $id ) . '"' .
 			     ' value="' . esc_attr( $value ) . '"',
 			in_array( $value, $default ) ? ' checked="checked"' : '',
@@ -314,7 +314,7 @@ class MetaFields {
 		foreach ( $field['options'] as $value => $title ) {
 			$id = $key . '_' . $value;
 
-			echo '<span class="rawadd-postmeta-radio"><input type="radio" class="' . $class . '" name="' . esc_attr( $key ) . '"' .
+			echo '<span class="foodmenu-postmeta-radio"><input type="radio" class="' . $class . '" name="' . esc_attr( $key ) . '"' .
 			     ' id="' . esc_attr( $id ) . '"' .
 			     ' value="' . esc_attr( $value ) . '"',
 			$default == $value ? ' checked="checked"' : '',
@@ -338,11 +338,11 @@ class MetaFields {
 		}
 
 		echo '
-			<div class="rawadd_metabox_image">
+			<div class="foodmenu_metabox_image">
 				<input name="' . esc_attr( $key ) . '" type="hidden" class="custom_upload_image" value="' . esc_attr( $default ) . '" />
 				<img src="' . esc_url( $image ) . '" class="custom_preview_image" style="' . esc_attr( $disstyle ) . '" alt="" />
-				<input class="rawadd_upload_image upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Choose Image', 'neuzin-core' ) . '" />
-				<div class="rawadd_remove_image_wrap" style="' . esc_attr( $disstyle ) . '"><a href="#" class="rawadd_remove_image button" >' . esc_html__( 'Remove Image', 'neuzin-core' ) . '</a></div>
+				<input class="foodmenu_upload_image upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Choose Image', 'tlp-food-menu' ) . '" />
+				<div class="foodmenu_remove_image_wrap" style="' . esc_attr( $disstyle ) . '"><a href="#" class="foodmenu_remove_image button" >' . esc_html__( 'Remove Image', 'tlp-food-menu' ) . '</a></div>
 			</div>
 			';
 	}
@@ -376,12 +376,12 @@ class MetaFields {
 		}
 
 		echo '
-			<div class="rawadd_metabox_gallery">
+			<div class="foodmenu_metabox_gallery">
 				<input name="' . esc_attr( $key ) . '" type="hidden" class="custom_upload_image" value="' . esc_attr( $default ) . '" />
 				<div class="custom_preview_images">' . $img_html . '</div>
-				<div class="rawadd_metabox_gallery_buttons">
-					<input class="rawadd_upload_gallery upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Add/Edit Gallery Images', 'neuzin-core' ) . '" />
-					<a href="#" style="' . esc_attr( $disstyle ) . '" class="rawadd_remove_gallery button" >' . esc_html__( 'Remove All Images', 'neuzin-core' ) . '</a>
+				<div class="foodmenu_metabox_gallery_buttons">
+					<input class="foodmenu_upload_gallery upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Add/Edit Gallery Images', 'tlp-food-menu' ) . '" />
+					<a href="#" style="' . esc_attr( $disstyle ) . '" class="foodmenu_remove_gallery button" >' . esc_html__( 'Remove All Images', 'tlp-food-menu' ) . '</a>
 				</div>
 			</div>
 			';
@@ -400,29 +400,29 @@ class MetaFields {
 		}
 
 		echo '
-			<div class="rawadd_metabox_file">
+			<div class="foodmenu_metabox_file">
 				<input name="' . esc_attr( $key ) . '" type="hidden" class="custom_upload_file" value="' . esc_attr( $default ) . '" />
-				<input class="rawadd_upload_file upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Choose File', 'neuzin-core' ) . '" />
-				<div class="rawadd_remove_file_wrap" style="' . esc_attr( $disstyle ) . '"><a href="#" class="rawadd_remove_file button" >' . esc_html__( 'Remove File', 'neuzin-core' ) . '</a></div>
+				<input class="foodmenu_upload_file upload_button_' . esc_attr( $key ) . ' button-primary" type="button" value="' . esc_attr__( 'Choose File', 'tlp-food-menu' ) . '" />
+				<div class="foodmenu_remove_file_wrap" style="' . esc_attr( $disstyle ) . '"><a href="#" class="foodmenu_remove_file button" >' . esc_html__( 'Remove File', 'tlp-food-menu' ) . '</a></div>
 				<a class="custom_preview_file" href="' . esc_url( $file_url ) . '" style="' . esc_attr( $disstyle ) . '">' . esc_html( $file_title ) . ' </a>
 			</div>
 			';
 	}
 
 	public static function color_picker( $key, $field, $default, $class ) {
-		echo '<input type="text" class="rawadd-metabox-picker rawadd-metabox-colorpicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
+		echo '<input type="text" class="foodmenu-metabox-picker foodmenu-metabox-colorpicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
 	}
 
 	public static function date_picker( $key, $field, $default, $class ) {
 		$format = isset( $field['format'] ) ? $field['format'] : 'MM dd, yy';
-		echo '<input type="text" data-format="' . $format . '" class="rawadd-metabox-picker rawadd-metabox-datepicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
+		echo '<input type="text" data-format="' . $format . '" class="foodmenu-metabox-picker foodmenu-metabox-datepicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
 	}
 
 	public static function time_picker( $key, $field, $default, $class ) {
-		echo '<input type="text" class="rawadd-metabox-picker rawadd-metabox-timepicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
+		echo '<input type="text" class="foodmenu-metabox-picker foodmenu-metabox-timepicker" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
 	}
 
 	public static function time_picker_24( $key, $field, $default, $class ) {
-		echo '<input type="text" class="rawadd-metabox-picker rawadd-metabox-timepicker-24" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
+		echo '<input type="text" class="foodmenu-metabox-picker foodmenu-metabox-timepicker-24" name="' . esc_attr( $key ) . '" id="' . esc_attr( $key ) . '" value="' . esc_attr( $default ) . '" />';
 	}
 }

@@ -1,11 +1,11 @@
 <?php
 
-namespace RawAddons\Elementor\Renderers;
+namespace TLPFoodMenu\Elementor\Renderers;
 
 use Elementor\Plugin;
-use RawAddons\Helper\Fns;
-use RawAddons\Modules\AjaxFilter;
-use RawAddons\Modules\PostQuery;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Modules\AjaxFilter;
+use TLPFoodMenu\Modules\PostQuery;
 
 /**
  * Class PostGridRenderer
@@ -86,7 +86,7 @@ class PostGridRenderer {
 	 * @return string
 	 */
 	protected function main_wrapper_class() {
-		return ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? 'rawadd-masonry-grid' : '';
+		return ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? 'foodmenu-masonry-grid' : '';
 	}
 
 
@@ -97,7 +97,7 @@ class PostGridRenderer {
 	 */
 	protected function build_post_classes() {
 		$cat_class     = $this->settings['different_cat_color'] ? 'cat-different-color' : '';
-		$common_class  = 'raw-addons-post-card blog-post-card';
+		$common_class  = 'tlp-food-menu-post-card blog-post-card';
 		$common_class .= $this->settings['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$common_class .= ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? ' masonry-item' : " animate-up $cat_class";
 
@@ -137,29 +137,29 @@ class PostGridRenderer {
 	 * @return void
 	 */
 	public function render() {
-		do_action( 'raw_addon_before_post_grid', $this->layout_settings );
+		do_action( 'food_menu_before_post_grid', $this->layout_settings );
 
-		echo '<div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"';
+		echo '<div class="foodmenu-el-post-wrapper foodmenu-post-ajax-filter blog-grid"';
 		echo ' data-query=\'' . esc_attr( wp_json_encode( Fns::query_args( $this->settings ) ) ) . '\'';
 		echo ' data-settings=\'' . esc_attr( wp_json_encode( $this->layout_settings ) ) . '\'>';
 
 		$this->ajax_filter->ajax_filter();
 
 		if ( $this->query->have_posts() ) {
-			echo '<div class="rawadd-article-main has-rawadd-loader">';
+			echo '<div class="foodmenu-article-main has-foodmenu-loader">';
 			Fns::loader_spin();
 
-			echo '<div class="row rawadd-article-wrap ' . esc_attr( $this->main_wrapper_class ) . '">';
+			echo '<div class="row foodmenu-article-wrap ' . esc_attr( $this->main_wrapper_class ) . '">';
 			$this->render_posts();
 			echo '</div></div>';
 		} else {
-			echo '<p>' . esc_html__( 'No posts found', 'raw_addons' ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found', 'food_menu' ) . '</p>';
 		}
 
 		wp_reset_postdata();
 		$this->ajax_filter->load_more_group();
 		echo '</div>';
 
-		do_action( 'raw_addon_after_post_grid', $this->layout_settings );
+		do_action( 'food_menu_after_post_grid', $this->layout_settings );
 	}
 }

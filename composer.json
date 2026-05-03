@@ -1,25 +1,25 @@
 {
-	"name": "devofwp/raw-addons",
-	"description": "DevofWP WordPress core plugin",
+	"name": "radiustheme/tlp-food-menu",
+	"description": "radiustheme WordPress core plugin",
 	"keywords": [
 		"WordPress",
 		"Plugin",
 		"Starter"
 	],
-	"homepage": "https://github.com/DevofWP",
+	"homepage": "https://github.com/radiustheme",
 	"license": "GPL-3.0",
-	"version": "4.0.0",
+	"version": "4.1.1",
 	"authors": [
 		{
-			"name": "DevofWP",
-			"email": "support@devofwp.com",
-			"homepage": "https://devofwp.com",
+			"name": "radiustheme",
+			"email": "support@radiustheme.com",
+			"homepage": "https://radiustheme.com",
 			"role": "Developer"
 		}
 	],
 	"autoload": {
 		"psr-4": {
-			"RawAddons\\": "./app"
+			"TLPFoodMenu\\": "./app"
 		}
 	},
 	"config": {

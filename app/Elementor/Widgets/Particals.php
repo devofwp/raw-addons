@@ -1,14 +1,14 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
-use RawAddons\Abstracts\ElementorBase;
+use TLPFoodMenu\Abstracts\ElementorBase;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -30,8 +30,8 @@ class Particals extends ElementorBase {
 	 * @param mixed $args Optional. Additional widget arguments.
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Partical', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-partical';
+		$this->foodmenu_name = esc_html__( 'Partical', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-partical';
 		parent::__construct( $data, $args );
 	}
 
@@ -62,12 +62,12 @@ class Particals extends ElementorBase {
 		$this->add_control(
 			'style',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
+				'label'   => esc_html__( 'Style', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'style-1',
 				'options' => [
-					'style-1' => __( 'Default Particals', 'raw-addons' ),
-					'style-2' => __( 'Random Dots', 'raw-addons' ),
+					'style-1' => __( 'Default Particals', 'tlp-food-menu' ),
+					'style-2' => __( 'Random Dots', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -473,7 +473,7 @@ class Particals extends ElementorBase {
 		$setting           = $this->get_settings();
 		$partical_settings = $this->get_particals_settings( $setting )
 		?>
-		<div class="rawadd-particals-js" id="particles-js" data-particals-setting="<?php echo esc_js( wp_json_encode( $partical_settings ) ); ?>"></div>
+		<div class="foodmenu-particals-js" id="particles-js" data-particals-setting="<?php echo esc_js( wp_json_encode( $partical_settings ) ); ?>"></div>
 		<?php
 	}
 }

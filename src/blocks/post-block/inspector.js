@@ -32,11 +32,11 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
 
 
     return <InspectorControls>
-        <PanelBody title={__('Query Settings', 'rawadd-core')}>
+        <PanelBody title={__('Query Settings', 'foodmenu-core')}>
 
 
             <SelectControl
-                label={__('Style', 'rawadd-core')}
+                label={__('Style', 'foodmenu-core')}
                 value={layout}
                 options={[
                     {label: 'Default', value: 'default'},
@@ -47,7 +47,7 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
 
 
             <SelectControl
-                label={__('Post Type', 'rawadd-core')}
+                label={__('Post Type', 'foodmenu-core')}
                 value={postType}
                 options={[
                     {label: 'Post', value: 'post'},
@@ -56,13 +56,13 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
                 onChange={(val) => setAttributesRender({postType: val})}
             />
             <TextControl
-                label={__('Posts Per Page', 'rawadd-core')}
+                label={__('Posts Per Page', 'foodmenu-core')}
                 type="number"
                 value={postsPerPage}
                 onChange={(val) => setAttributesRender({postsPerPage: parseInt(val) || 4})}
             />
             <SelectControl
-                label={__('Quick Query', 'rawadd-core')}
+                label={__('Quick Query', 'foodmenu-core')}
                 value={quickQuery}
                 options={[
                     {label: __("--Quick Query--"), value: 'default'},
@@ -82,7 +82,7 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
                 onChange={(quickQuery) => setAttributesRender({quickQuery})}
             />
             <SelectControl
-                label={__('Order By', 'rawadd-core')}
+                label={__('Order By', 'foodmenu-core')}
                 value={orderBy}
                 options={[
                     {label: 'Date', value: 'date'},
@@ -93,7 +93,7 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
                 onChange={(val) => setAttributesRender({orderBy: val})}
             />
             <SelectControl
-                label={__('Order', 'rawadd-core')}
+                label={__('Order', 'foodmenu-core')}
                 value={order}
                 options={[
                     {label: 'DESC', value: 'DESC'},
@@ -102,7 +102,7 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
                 onChange={(val) => setAttributesRender({order: val})}
             />
             <TextControl
-                label={__('Post IDs (comma separated)', 'rawadd-core')}
+                label={__('Post IDs (comma separated)', 'foodmenu-core')}
                 value={postId}
                 onChange={(val) => setAttributesRender({postId: val})}
             />
@@ -110,63 +110,63 @@ export default function Inspector({attributes, setAttributes, setAttributesRende
             <hr/>
 
             <SelectControl
-                label={__("Image Size", "rawadd-core")}
+                label={__("Image Size", "foodmenu-core")}
                 options={allImgSizes}
                 value={imageSize}
                 onChange={(imageSize) => {
                     setAttributesRender({imageSize})
                 }}
             />
-            <h5>{__('Visibility Section', 'rawadd-core')}</h5>
+            <h5>{__('Visibility Section', 'foodmenu-core')}</h5>
 
             <ToggleControl
-                label={__("Show Thumbnail", "rawadd-core")}
+                label={__("Show Thumbnail", "foodmenu-core")}
                 checked={showThumbnail}
                 onChange={(val) => setAttributesRender({showThumbnail: val ? 'on' : ''})}
             />
 
             <ToggleControl
-                label={__("Show Excerpt", "rawadd-core")}
+                label={__("Show Excerpt", "foodmenu-core")}
                 checked={showContent}
                 onChange={(val) => setAttributesRender({showContent: val ? 'on' : ''})}
             />
 
             <ToggleControl
-                label={__("Show Above Category", "rawadd-core")}
+                label={__("Show Above Category", "foodmenu-core")}
                 checked={showCategory}
                 onChange={(val) => setAttributesRender({showCategory: val ? 'on' : ''})}
             />
             <ToggleControl
-                label={__("Show Meta Category", "rawadd-core")}
+                label={__("Show Meta Category", "foodmenu-core")}
                 checked={showMetaCat}
                 onChange={(val) => setAttributesRender({showMetaCat: val ? 'on' : ''})}
             />
 
             <ToggleControl
-                label={__("Show Meta Date", "rawadd-core")}
+                label={__("Show Meta Date", "foodmenu-core")}
                 checked={showMetaDate}
                 onChange={(val) => setAttributesRender({showMetaDate: val ? 'on' : ''})}
             />
 
 
             <ToggleControl
-                label={__("Show Meta User", "rawadd-core")}
+                label={__("Show Meta User", "foodmenu-core")}
                 checked={showMetaUser}
                 onChange={(val) => setAttributesRender({showMetaUser: val ? 'on' : ''})}
             />
 
             <ToggleControl
-                label={__("Allow Meta Icon", "rawadd-core")}
+                label={__("Allow Meta Icon", "foodmenu-core")}
                 checked={showMetaIcon}
                 onChange={(val) => setAttributesRender({showMetaIcon: val ? 'on' : ''})}
             />
 
 
-            <h5>{__('Others Settings', 'rawadd-core')}</h5>
+            <h5>{__('Others Settings', 'foodmenu-core')}</h5>
 
             {showContent &&
                 <TextControl
-                    label={__('Content Limit', 'rawadd-core')}
+                    label={__('Content Limit', 'foodmenu-core')}
                     type="number"
                     value={contentLimit}
                     onChange={(val) => setAttributesRender({contentLimit: parseInt(val) || ''})}

@@ -1,6 +1,6 @@
 @use '../abstract' as *;
 
-.rawadd-testimonial-slider {
+.foodmenu-testimonial-slider {
 
     text-align: center;
 
@@ -87,7 +87,7 @@
     .arrow-top-center &,
     .arrow-top-left &,
     .arrow-top-right & {
-        .rawadd-testimonial-carousel {
+        .foodmenu-testimonial-carousel {
             padding-top: 60px;
         }
     }
@@ -97,7 +97,7 @@
 /**
 ** Presets
  */
-.rawadd-testimonial-slider {
+.foodmenu-testimonial-slider {
     &.preset-2 {
         .item-title,
         .designation {
@@ -129,7 +129,7 @@
 /**
 ** Style
  */
-.rawadd-testimonial-slider {
+.foodmenu-testimonial-slider {
 
     //Style 2
 

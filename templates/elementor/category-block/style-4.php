@@ -2,13 +2,13 @@
 /**
  * Grid Layout Template - 1
  *
- * @author  devofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <!-- Category Name -->
 		<?php printf( "<%s class='category-name'>", esc_attr( $cat_tag ) ) ?>
         <a href="<?php echo esc_url( get_term_link( $term ) ) ?>"
-           class="cat-link rawadd-hover <?php echo esc_attr( $cat_hover_style ) ?>">
+           class="cat-link foodmenu-hover <?php echo esc_attr( $cat_hover_style ) ?>">
 
                 <span class="category">
                     <?php echo esc_html( $term->name ) ?>

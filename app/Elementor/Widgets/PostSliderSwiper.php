@@ -1,16 +1,16 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.2
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
-use RawAddons\Helper\Fns;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Traits\PostTraits;
-use RawAddons\Traits\SliderTraits;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Traits\PostTraits;
+use TLPFoodMenu\Traits\SliderTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,8 +35,8 @@ class PostSliderSwiper extends ElementorBase {
 	 * @throws \Exception If the parent constructor fails to initialize properly.
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Post Slider', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-post-slider';
+		$this->foodmenu_name = esc_html__( 'Post Slider', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-post-slider';
 		parent::__construct( $data, $args );
 	}
 
@@ -75,7 +75,7 @@ class PostSliderSwiper extends ElementorBase {
 		$query = new \WP_Query( $args );
 
 		$layout        = $data['layout'];
-		$common_clsss  = 'raw-addons-post-card blog-post-card';
+		$common_clsss  = 'tlp-food-menu-post-card blog-post-card';
 		$common_clsss .= $data['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$blog_style    = 'blog-' . $layout;
 		$blog_style   .= strpos( $layout, 'list' ) !== false ? ' blog-list' : ' blog-grid';
@@ -91,7 +91,7 @@ class PostSliderSwiper extends ElementorBase {
 		$dataSwiper    = Fns::swiper_args( $data, $uid );
 		$dir           = $data['direction'] === 'default' ? ( is_rtl() ? 'rtl' : 'ltr' ) : $data['direction'];
 		?>
-		<div class="rawadd-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ); ?>">
+		<div class="foodmenu-el-post-wrapper raw-swiper-slider blog-grid <?php echo esc_attr( $data['layout'] ); ?>">
 			<?php if ( $query->have_posts() ) : ?>
 				<div class="swiper swiper-container" dir="<?php echo esc_attr( $dir ); ?>" data-swiper="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSwiper ) ) ); ?>">
 					<div class="swiper-wrapper">

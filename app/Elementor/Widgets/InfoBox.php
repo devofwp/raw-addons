@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Embed;
@@ -15,8 +15,8 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use RawAddons\Helper\Fns;
-use RawAddons\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
 use Elementor\Utils;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,8 +37,8 @@ class InfoBox extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Info Box', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-info-box';
+		$this->foodmenu_name = esc_html__( 'Info Box', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-info-box';
 		parent::__construct( $data, $args );
 	}
 
@@ -65,9 +65,9 @@ class InfoBox extends ElementorBase {
 	 */
 	protected function info_box() {
 		$this->start_controls_section(
-			'rawadd_info_box',
+			'foodmenu_info_box',
 			[
-				'label' => esc_html__( 'Info Box', 'raw-addons' ),
+				'label' => esc_html__( 'Info Box', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -75,14 +75,14 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
+				'label'   => esc_html__( 'Style', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'style-1',
 				'options' => [
-					'style-1' => __( 'Style 1', 'raw-addons' ),
-					'style-2' => __( 'Style 2', 'raw-addons' ),
-					'style-3' => __( 'Style 3', 'raw-addons' ),
-					'style-4' => __( 'Style 4', 'raw-addons' ),
+					'style-1' => __( 'Style 1', 'tlp-food-menu' ),
+					'style-2' => __( 'Style 2', 'tlp-food-menu' ),
+					'style-3' => __( 'Style 3', 'tlp-food-menu' ),
+					'style-4' => __( 'Style 4', 'tlp-food-menu' ),
 				],
 
 			]
@@ -91,12 +91,12 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'icon_type',
 			[
-				'label'   => __( 'Icon Type', 'raw-addons' ),
+				'label'   => __( 'Icon Type', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'icon',
 				'options' => [
-					'icon'  => __( 'Icon', 'raw-addons' ),
-					'image' => __( 'Image', 'raw-addons' ),
+					'icon'  => __( 'Icon', 'tlp-food-menu' ),
+					'image' => __( 'Image', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -104,13 +104,13 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'icon_shape',
 			[
-				'label'        => __( 'Icon Shape', 'raw-addons' ),
+				'label'        => __( 'Icon Shape', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'default',
 				'options'      => [
-					'default' => __( 'Default', 'raw-addons' ),
-					'circle'  => __( 'Circle', 'raw-addons' ),
-					'square'  => __( 'Square', 'raw-addons' ),
+					'default' => __( 'Default', 'tlp-food-menu' ),
+					'circle'  => __( 'Circle', 'tlp-food-menu' ),
+					'square'  => __( 'Square', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'icon-shape-'
 			]
@@ -119,7 +119,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'image',
 			[
-				'label'     => __( 'Choose Image', 'raw-addons' ),
+				'label'     => __( 'Choose Image', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::MEDIA,
 				'default'   => [
 					'url' => Utils::get_placeholder_image_src(),
@@ -146,7 +146,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'info_icon',
 			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -162,7 +162,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Title', 'raw-addons' ),
+				'label'       => esc_html__( 'Title', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Enhance Customer Experience',
 				'label_block' => true,
@@ -172,7 +172,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'subtitle',
 			[
-				'label'       => esc_html__( 'Subtitle', 'raw-addons' ),
+				'label'       => esc_html__( 'Subtitle', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 2,
 				'default'     => 'Delivering Excellence, Every Step of the Way',
@@ -183,7 +183,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'content',
 			[
-				'label'       => esc_html__( 'Content', 'raw-addons' ),
+				'label'       => esc_html__( 'Content', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => 'Delight your customers with personalized experiences tailored to their unique needs. Build trust, loyalty, and long-lasting relationships through innovative engagement',
 				'label_block' => true,
@@ -193,9 +193,9 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'link',
 			[
-				'label'         => __( 'Link', 'raw-addons' ),
+				'label'         => __( 'Link', 'tlp-food-menu' ),
 				'type'          => Controls_Manager::URL,
-				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
+				'placeholder'   => __( 'https://your-link.com', 'tlp-food-menu' ),
 				'show_external' => true,
 				'dynamic'       => [
 					'active' => true,
@@ -211,14 +211,14 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_visibility',
 			[
-				'label'        => __( 'Button Visibility', 'raw-addons' ),
+				'label'        => __( 'Button Visibility', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'always-show',
 				'render_type'  => 'template',
 				'options'      => [
-					'hide'        => __( 'Hide', 'raw-addons' ),
-					'always-show' => __( 'Always Show', 'raw-addons' ),
-					'show-hover'  => __( 'Show on Hover', 'raw-addons' ),
+					'hide'        => __( 'Hide', 'tlp-food-menu' ),
+					'always-show' => __( 'Always Show', 'tlp-food-menu' ),
+					'show-hover'  => __( 'Show on Hover', 'tlp-food-menu' ),
 				],
 				'condition'    => [
 					'link[url]!' => '',
@@ -230,7 +230,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'read_more_btn',
 			[
-				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'label'       => esc_html__( 'Button Text', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Read More',
 				'label_block' => true,
@@ -254,7 +254,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'box_settings',
 			[
-				'label' => esc_html__( 'Box Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Box Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -262,24 +262,24 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_position',
 			[
-				'label'        => __( 'Icon Position', 'raw-addons' ),
+				'label'        => __( 'Icon Position', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'default'      => 'center',
 				'options'      => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-h-align-left',
 					],
 					'center' => [
-						'title' => __( 'Top', 'raw-addons' ),
+						'title' => __( 'Top', 'tlp-food-menu' ),
 						'icon'  => 'eicon-v-align-top',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-h-align-right',
 					],
 					'bottom' => [
-						'title' => __( 'Bottom', 'raw-addons' ),
+						'title' => __( 'Bottom', 'tlp-food-menu' ),
 						'icon'  => 'eicon-v-align-bottom',
 					],
 				],
@@ -291,7 +291,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_h_align',
 			[
-				'label'        => __( 'Horizontal Align', 'raw-addons' ),
+				'label'        => __( 'Horizontal Align', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'flex-start' => [
@@ -313,7 +313,7 @@ class InfoBox extends ElementorBase {
 					'icon_position' => [ 'left', 'right' ],
 				],
 				'selectors'    => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .service-box' => 'align-items: {{VALUE}}',
 				],
 			]
 		);
@@ -321,19 +321,19 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'text_align',
 			[
-				'label'        => __( 'Alignment', 'raw-addons' ),
+				'label'        => __( 'Alignment', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
+						'title' => __( 'Center', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -345,7 +345,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'social_icon_gap',
 			[
-				'label'      => __( 'Gap', 'raw-addons' ),
+				'label'      => __( 'Gap', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -356,7 +356,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .service-box' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .service-box' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -365,9 +365,9 @@ class InfoBox extends ElementorBase {
 			'content_border_top_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Middle Border Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Middle Border Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper.style-2 .service-box' => 'border-bottom-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper.style-2 .service-box' => 'border-bottom-color: {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'style-2'
@@ -387,7 +387,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'title_settings',
 			[
-				'label' => esc_html__( 'Title Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Title Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -396,20 +396,20 @@ class InfoBox extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .info-title',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .info-title',
 			]
 		);
 
 		$this->add_responsive_control(
 			'title_spacing',
 			[
-				'label'              => __( 'Title Spacing', 'raw-addons' ),
+				'label'              => __( 'Title Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .info-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -418,10 +418,10 @@ class InfoBox extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-info-box-wrapper .info-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .info-title'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .info-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -430,10 +430,10 @@ class InfoBox extends ElementorBase {
 			'title_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Hover Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .info-title'   => 'color: {{VALUE}} !important',
-					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .info-title a' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper:hover .info-title'   => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper:hover .info-title a' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -450,7 +450,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'subtitle_settings',
 			[
-				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Sub Title Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -459,20 +459,20 @@ class InfoBox extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .subtitle',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .subtitle',
 			]
 		);
 
 		$this->add_responsive_control(
 			'subtitle_spacing',
 			[
-				'label'              => __( 'Spacing', 'raw-addons' ),
+				'label'              => __( 'Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -481,9 +481,9 @@ class InfoBox extends ElementorBase {
 			'subtitle_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .subtitle' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .subtitle' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -502,7 +502,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'text_settings',
 			[
-				'label' => esc_html__( 'Text Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Text Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -511,20 +511,20 @@ class InfoBox extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .text',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .text',
 			]
 		);
 
 		$this->add_responsive_control(
 			'content_spacing',
 			[
-				'label'              => __( 'Text Spacing', 'raw-addons' ),
+				'label'              => __( 'Text Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -533,9 +533,9 @@ class InfoBox extends ElementorBase {
 			'content_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .text' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -544,9 +544,9 @@ class InfoBox extends ElementorBase {
 			'content_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text Background', 'raw-addons' ),
+				'label'     => esc_html__( 'Text Background', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .text' => 'background-color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .text' => 'background-color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -563,7 +563,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'icon_settings',
 			[
-				'label'     => esc_html__( 'Icon Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'icon_type' => [ 'icon' ],
@@ -575,7 +575,7 @@ class InfoBox extends ElementorBase {
 			'icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon font size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon font size', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -585,7 +585,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 
 			]
@@ -595,7 +595,7 @@ class InfoBox extends ElementorBase {
 			'icon_holder_width',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon holder width', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon holder width', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -608,7 +608,7 @@ class InfoBox extends ElementorBase {
 					'icon_position' => [ 'left', 'right' ]
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .elementor-icon' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder .elementor-icon' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -616,11 +616,11 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_spacing',
 			[
-				'label'      => __( 'Icon Padding', 'raw-addons' ),
+				'label'      => __( 'Icon Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -629,7 +629,7 @@ class InfoBox extends ElementorBase {
 			'icon_radius',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Border Radius (If needed)', 'raw-addons' ),
+				'label'      => esc_html__( 'Border Radius (If needed)', 'tlp-food-menu' ),
 				'size_units' => [ '%' ],
 				'range'      => [
 					'%' => [
@@ -639,7 +639,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .elementor-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
 		);
@@ -647,7 +647,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_margin',
 			[
-				'label'      => __( 'Icon Spacing', 'raw-addons' ),
+				'label'      => __( 'Icon Spacing', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -658,7 +658,7 @@ class InfoBox extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -672,16 +672,16 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 		$this->add_control(
 			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -690,9 +690,9 @@ class InfoBox extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'     => 'icon_bg',
-				'label'    => __( 'Background', 'raw-addons' ),
+				'label'    => __( 'Background', 'tlp-food-menu' ),
 				'types'    => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon',
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .elementor-icon',
 			]
 		);
 
@@ -700,8 +700,8 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'icon-border',
-				'label'    => __( 'Icon Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .elementor-icon',
+				'label'    => __( 'Icon Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .elementor-icon',
 			]
 		);
 
@@ -712,7 +712,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -720,9 +720,9 @@ class InfoBox extends ElementorBase {
 			'icon_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper:hover .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -731,9 +731,9 @@ class InfoBox extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'     => 'icon_bg_hover',
-				'label'    => __( 'Background:hover', 'raw-addons' ),
+				'label'    => __( 'Background:hover', 'tlp-food-menu' ),
 				'types'    => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon',
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper:hover .elementor-icon',
 			]
 		);
 
@@ -741,13 +741,13 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'           => 'icon-border-hover',
-				'label'          => __( 'Icon Border:hover', 'raw-addons' ),
+				'label'          => __( 'Icon Border:hover', 'tlp-food-menu' ),
 				'fields_options' => [
 					'color' => [
 						'dynamic' => [],
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-info-box-wrapper:hover .elementor-icon',
+				'selector'       => '{{WRAPPER}} .foodmenu-info-box-wrapper:hover .elementor-icon',
 			]
 		);
 
@@ -768,7 +768,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'image_settings',
 			[
-				'label'     => esc_html__( 'Image Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Image Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'icon_type' => [ 'image' ],
@@ -791,7 +791,7 @@ class InfoBox extends ElementorBase {
 					'{{WRAPPER}}.icon-position-right .icon-holder'              => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-left .icon-holder'               => 'margin-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-top .icon-holder'                => 'margin-bottom: {{SIZE}}{{UNIT}};',
-					'(mobile){{WRAPPER}} .rawadd-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'(mobile){{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -809,8 +809,8 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder'               => 'width: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder .img-wrap img' => 'width: 100%;height:auto;',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder'               => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder .img-wrap img' => 'width: 100%;height:auto;',
 				],
 			]
 		);
@@ -819,7 +819,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img',
+				'selector'  => '{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder img',
 				'separator' => 'before',
 			]
 		);
@@ -832,7 +832,7 @@ class InfoBox extends ElementorBase {
 				'size_units' => [ 'px' ],
 				'separator'  => 'after',
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder img' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -843,7 +843,7 @@ class InfoBox extends ElementorBase {
 				'label'        => esc_html__( 'Hover Animation', 'elementor' ),
 				'type'         => Controls_Manager::SELECT2,
 				'options'      => Fns::el_animation(),
-				'prefix_class' => 'rawadd-animation-',
+				'prefix_class' => 'foodmenu-animation-',
 			]
 		);
 
@@ -859,7 +859,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters',
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img',
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder img',
 			]
 		);
 
@@ -876,7 +876,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -897,7 +897,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .icon-holder img' => 'transition-duration: {{SIZE}}s',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .icon-holder img' => 'transition-duration: {{SIZE}}s',
 				],
 			]
 		);
@@ -914,7 +914,7 @@ class InfoBox extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters_hover',
-				'selector' => '{{WRAPPER}}:hover .rawadd-info-box-wrapper .icon-holder img',
+				'selector' => '{{WRAPPER}}:hover .foodmenu-info-box-wrapper .icon-holder img',
 			]
 		);
 
@@ -931,7 +931,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}}:hover .rawadd-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}}:hover .foodmenu-info-box-wrapper .icon-holder img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -953,7 +953,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label'     => esc_html__( 'Button Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Button Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'btn_visibility!' => 'hide',
@@ -969,8 +969,8 @@ class InfoBox extends ElementorBase {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'btn',
 				'options' => [
-					'link' => esc_html__( 'Link Style', 'raw-addons' ),
-					'btn'  => esc_html__( 'Button Style', 'raw-addons' ),
+					'link' => esc_html__( 'Link Style', 'tlp-food-menu' ),
+					'btn'  => esc_html__( 'Button Style', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -979,22 +979,22 @@ class InfoBox extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_btn_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-info-box-wrapper .readmore',
 			]
 		);
 
 		$this->add_responsive_control(
 			'readmore_border_radius',
 			[
-				'label'      => __( 'Read More Padding', 'raw-addons' ),
+				'label'      => __( 'Read More Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'condition'  => [
 					'button_style' => 'btn',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1002,14 +1002,14 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'readmore_padding',
 			[
-				'label'      => __( 'Read More Padding', 'raw-addons' ),
+				'label'      => __( 'Read More Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'condition'  => [
 					'button_style' => 'btn',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1018,7 +1018,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'button_icon_heading',
 			[
-				'label'     => __( 'Button Icon Settings', 'raw-addons' ),
+				'label'     => __( 'Button Icon Settings', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -1027,10 +1027,10 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'show_btn_icon',
 			[
-				'label'        => __( 'Show Button Icon', 'raw-addons' ),
+				'label'        => __( 'Show Button Icon', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
+				'label_on'     => __( 'Show', 'tlp-food-menu' ),
+				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => false,
 			]
@@ -1055,7 +1055,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_position',
 			[
-				'label'     => __( 'Icon Positioin', 'raw-addons' ),
+				'label'     => __( 'Icon Positioin', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'row',
 				'options'   => [
@@ -1066,7 +1066,7 @@ class InfoBox extends ElementorBase {
 					'show_btn_icon' => 'yes',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'flex-direction: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'flex-direction: {{VALUE}}',
 				],
 			]
 		);
@@ -1074,7 +1074,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_gap',
 			[
-				'label'      => __( 'Icon Gap', 'raw-addons' ),
+				'label'      => __( 'Icon Gap', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1085,7 +1085,7 @@ class InfoBox extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1096,7 +1096,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_font_size',
 			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'label'      => __( 'Icon Size', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1111,7 +1111,7 @@ class InfoBox extends ElementorBase {
 					'size' => 16,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore .elementor-icon' => 'font-size:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore .elementor-icon' => 'font-size:{{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1122,7 +1122,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_y_postion',
 			[
-				'label'      => __( 'Icon Y Position', 'raw-addons' ),
+				'label'      => __( 'Icon Y Position', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1137,7 +1137,7 @@ class InfoBox extends ElementorBase {
 					'size' => 0,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore :is(i, svg)' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore :is(i, svg)' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 				'condition'  => [
 					'show_btn_icon' => 'yes',
@@ -1154,7 +1154,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_tab(
 			'btn_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1162,9 +1162,9 @@ class InfoBox extends ElementorBase {
 			'btn_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1173,9 +1173,9 @@ class InfoBox extends ElementorBase {
 			'btn_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore :is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore :is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1184,9 +1184,9 @@ class InfoBox extends ElementorBase {
 			'btn_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'label'     => esc_html__( 'Background', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_style' => 'btn',
@@ -1198,8 +1198,8 @@ class InfoBox extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'btn_shadow',
-				'label'     => __( 'Box Shadow', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
+				'label'     => __( 'Box Shadow', 'tlp-food-menu' ),
+				'selector'  => '{{WRAPPER}} .foodmenu-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1210,8 +1210,8 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'btn_border',
-				'label'     => __( 'Border', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
+				'label'     => __( 'Border', 'tlp-food-menu' ),
+				'selector'  => '{{WRAPPER}} .foodmenu-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1224,7 +1224,7 @@ class InfoBox extends ElementorBase {
 		$this->start_controls_tab(
 			'btn_style_h_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1232,9 +1232,9 @@ class InfoBox extends ElementorBase {
 			'btn_color_h',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1243,9 +1243,9 @@ class InfoBox extends ElementorBase {
 			'btn_icon_color_h',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore:hover is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore:hover is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1254,9 +1254,9 @@ class InfoBox extends ElementorBase {
 			'btn_bg_h',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Background:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_style' => 'btn',
@@ -1268,8 +1268,8 @@ class InfoBox extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'btn_shadow_h',
-				'label'     => __( 'Box Shadow:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
+				'label'     => __( 'Box Shadow:hover', 'tlp-food-menu' ),
+				'selector'  => '{{WRAPPER}} .foodmenu-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1280,8 +1280,8 @@ class InfoBox extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'btn_border_h',
-				'label'     => __( 'Border:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .rawadd-info-box-wrapper .readmore',
+				'label'     => __( 'Border:hover', 'tlp-food-menu' ),
+				'selector'  => '{{WRAPPER}} .foodmenu-info-box-wrapper .readmore',
 				'condition' => [
 					'button_style' => 'btn',
 				],

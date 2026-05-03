@@ -1,13 +1,13 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Framework\Postmeta;
+namespace TLPFoodMenu\Framework\Postmeta;
 
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 /**
  * Postmeta class
@@ -19,8 +19,8 @@ class PostMeta {
 	private static $metabox_fields = [];
 	private static $metabox_condition = [];
 
-	public static $nonce_action = 'rawadd_metabox_nonce';
-	public static $nonce_field = 'rawadd_metabox_nonce_secret';
+	public static $nonce_action = 'foodmenu_metabox_nonce';
+	public static $nonce_field = 'foodmenu_metabox_nonce_secret';
 
 	private function __construct() {
 		add_action( 'init', [ $this, 'initialize' ], 12 );
@@ -55,7 +55,7 @@ class PostMeta {
 	 * @return void
 	 */
 	public static function add_meta_box( $id, $title, $post_types, $callback = '', $context = '', $priority = '', $fields = '' ) {
-		$fields    = apply_filters( 'rawadd_postmeta_field_' . $id, $fields );
+		$fields    = apply_filters( 'foodmenu_postmeta_field_' . $id, $fields );
 		$metaboxes = [
 			'title'         => $title,
 			'callback'      => $callback,
@@ -65,7 +65,7 @@ class PostMeta {
 			'callback_args' => $fields,
 		];
 
-		self::$metaboxes[ $id ]      = apply_filters( 'rawadd_metabox_' . $id, $metaboxes );
+		self::$metaboxes[ $id ]      = apply_filters( 'foodmenu_metabox_' . $id, $metaboxes );
 		self::$metabox_fields[ $id ] = $fields['fields'];
 		self::find_conditional_fields( $fields['fields'] );
 	}

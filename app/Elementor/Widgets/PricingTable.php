@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
@@ -13,8 +13,8 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
-use RawAddons\Helper\Fns;
-use RawAddons\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,8 +34,8 @@ class PricingTable extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Pricing Table', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-pricing-table';
+		$this->foodmenu_name = esc_html__( 'Pricing Table', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-pricing-table';
 		parent::__construct( $data, $args );
 	}
 
@@ -65,9 +65,9 @@ class PricingTable extends ElementorBase {
 	 */
 	protected function pricing_table() {
 		$this->start_controls_section(
-			'rawadd_pricing_table',
+			'foodmenu_pricing_table',
 			[
-				'label' => esc_html__( 'Pricing Table Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Pricing Table Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -75,19 +75,19 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'type'         => 'raw-addons-image-select',
-				'label'        => esc_html__( 'Layout', 'raw-addons' ),
+				'type'         => 'tlp-food-menu-image-select',
+				'label'        => esc_html__( 'Layout', 'tlp-food-menu' ),
 				'options'      => [
 					'style-1' => [
-						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
+						'title' => esc_html__( 'Layout 1', 'tlp-food-menu' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
 					],
 					/*'style-2' => [
-						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
+						'title' => esc_html__( 'Layout 2', 'tlp-food-menu' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
 					],
 					'style-3' => [
-						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
+						'title' => esc_html__( 'Layout 3', 'tlp-food-menu' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/pricing-table-1.svg' ) ),
 					],*/
 				],
@@ -100,19 +100,19 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'presets',
 			[
-				'label'       => esc_html__( 'Presets', 'raw-addons' ),
+				'label'       => esc_html__( 'Presets', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
-				'description' => esc_html__( 'You can add multiple presets for a layout.', 'raw-addons' ),
+				'description' => esc_html__( 'You can add multiple presets for a layout.', 'tlp-food-menu' ),
 				'options'     => [
-					'preset-1' => __( 'Odd-event List', 'raw-addons' ),
-					'preset-2' => __( 'Circle Icon', 'raw-addons' ),
-					'preset-3' => __( 'Header BG', 'raw-addons' ),
-					'preset-4' => __( 'Center header', 'raw-addons' ),
-					'preset-5' => __( 'Center Content', 'raw-addons' ),
-					'preset-6' => __( 'Background', 'raw-addons' ),
-					'preset-7' => __( 'Add Shadow', 'raw-addons' ),
+					'preset-1' => __( 'Odd-event List', 'tlp-food-menu' ),
+					'preset-2' => __( 'Circle Icon', 'tlp-food-menu' ),
+					'preset-3' => __( 'Header BG', 'tlp-food-menu' ),
+					'preset-4' => __( 'Center header', 'tlp-food-menu' ),
+					'preset-5' => __( 'Center Content', 'tlp-food-menu' ),
+					'preset-6' => __( 'Background', 'tlp-food-menu' ),
+					'preset-7' => __( 'Add Shadow', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -120,7 +120,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'pricing_icon',
 			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -133,7 +133,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'   => esc_html__( 'Title', 'raw-addons' ),
+				'label'   => esc_html__( 'Title', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => 'Standard',
 			]
@@ -142,10 +142,10 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'enable_badge',
 			[
-				'label'        => __( 'Enable Badge?', 'raw-addons' ),
+				'label'        => __( 'Enable Badge?', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'raw-addons' ),
-				'label_off'    => __( 'No', 'raw-addons' ),
+				'label_on'     => __( 'Yes', 'tlp-food-menu' ),
+				'label_off'    => __( 'No', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => false,
 			]
@@ -154,15 +154,15 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'badge_style',
 			[
-				'label'        => esc_html__( 'Badge Style', 'raw-addons' ),
+				'label'        => esc_html__( 'Badge Style', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => '4',
 				'options'      => [
-					'1' => __( 'Vertical top left', 'raw-addons' ),
-					'2' => __( 'Vertical top right', 'raw-addons' ),
-					'3' => __( '45deg left top', 'raw-addons' ),
-					'4' => __( '45deg right top', 'raw-addons' ),
-					'5' => __( 'Top Center', 'raw-addons' ),
+					'1' => __( 'Vertical top left', 'tlp-food-menu' ),
+					'2' => __( 'Vertical top right', 'tlp-food-menu' ),
+					'3' => __( '45deg left top', 'tlp-food-menu' ),
+					'4' => __( '45deg right top', 'tlp-food-menu' ),
+					'5' => __( 'Top Center', 'tlp-food-menu' ),
 
 				],
 				'prefix_class' => 'badge-style-',
@@ -173,7 +173,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'featured_text',
 			[
-				'label'       => esc_html__( 'Featured Text', 'raw-addons' ),
+				'label'       => esc_html__( 'Featured Text', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Featured',
 				'label_block' => false,
@@ -186,7 +186,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'subtitle',
 			[
-				'label'   => esc_html__( 'Subtitle', 'raw-addons' ),
+				'label'   => esc_html__( 'Subtitle', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'default' => 'Manage and streamline operations acr osers multiple locations wenels',
 				'rows'    => 3,
@@ -196,7 +196,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'currency_symbol',
 			[
-				'label'       => esc_html__( 'Currency Symbol', 'raw-addons' ),
+				'label'       => esc_html__( 'Currency Symbol', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '$',
 				'label_block' => false,
@@ -206,7 +206,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'price',
 			[
-				'label'       => esc_html__( 'Price', 'raw-addons' ),
+				'label'       => esc_html__( 'Price', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '29.00',
 				'label_block' => false,
@@ -216,7 +216,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'period',
 			[
-				'label'       => esc_html__( 'Period', 'raw-addons' ),
+				'label'       => esc_html__( 'Period', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '/ billed per month',
 				'label_block' => false,
@@ -229,9 +229,9 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'faature_title',
 			[
-				'label'       => __( 'Feature Title', 'raw-addons' ),
+				'label'       => __( 'Feature Title', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'default'     => __( 'List Title', 'raw-addons' ),
+				'default'     => __( 'List Title', 'tlp-food-menu' ),
 				'label_block' => true,
 			]
 		);
@@ -239,7 +239,7 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'feature_info',
 			[
-				'label'       => __( 'Infor Tooltip', 'raw-addons' ),
+				'label'       => __( 'Infor Tooltip', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
 			]
@@ -248,7 +248,7 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'list_icon',
 			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -262,12 +262,12 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'list_icon_color',
 			[
-				'label'     => __( 'Icon Color', 'raw-addons' ),
+				'label'     => __( 'Icon Color', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -275,11 +275,11 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'list_title_color',
 			[
-				'label'     => __( 'Title Color', 'raw-addons' ),
+				'label'     => __( 'Title Color', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -287,9 +287,9 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'faature_list_title',
 			[
-				'label'       => __( 'Feature List Title', 'raw-addons' ),
+				'label'       => __( 'Feature List Title', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'default'     => __( 'Features', 'raw-addons' ),
+				'default'     => __( 'Features', 'tlp-food-menu' ),
 				'label_block' => true,
 			]
 		);
@@ -297,28 +297,28 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'list',
 			[
-				'label'       => __( 'Feature List', 'raw-addons' ),
+				'label'       => __( 'Feature List', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'faature_title' => __( 'Sync between pages', 'raw-addons' ),
+						'faature_title' => __( 'Sync between pages', 'tlp-food-menu' ),
 						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
-						'faature_title' => __( 'Powerful database store', 'raw-addons' ),
+						'faature_title' => __( 'Powerful database store', 'tlp-food-menu' ),
 						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
-						'faature_title' => __( 'Free / Pro Ads', 'raw-addons' ),
+						'faature_title' => __( 'Free / Pro Ads', 'tlp-food-menu' ),
 						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
-						'faature_title' => __( 'Unlimited guests', 'raw-addons' ),
+						'faature_title' => __( 'Unlimited guests', 'tlp-food-menu' ),
 						'list_icon'     => 'fas fa-check-circle',
 					],
 					[
-						'faature_title' => __( 'Version history', 'raw-addons' ),
+						'faature_title' => __( 'Version history', 'tlp-food-menu' ),
 						'list_icon'     => 'fas fa-check-circle',
 					],
 				],
@@ -329,7 +329,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'btn_text',
 			[
-				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'label'       => esc_html__( 'Button Text', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => 'Get Started',
 				'label_block' => false,
@@ -339,7 +339,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'info',
 			[
-				'label'       => esc_html__( 'Bottom Information', 'raw-addons' ),
+				'label'       => esc_html__( 'Bottom Information', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '*It is a long established fact that a reader will be distracted by the readable',
 				'label_block' => false,
@@ -349,9 +349,9 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'link',
 			[
-				'label'         => __( 'Link', 'raw-addons' ),
+				'label'         => __( 'Link', 'tlp-food-menu' ),
 				'type'          => \Elementor\Controls_Manager::URL,
-				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
+				'placeholder'   => __( 'https://your-link.com', 'tlp-food-menu' ),
 				'show_external' => true,
 				'default'       => [
 					'url'         => '#',
@@ -373,7 +373,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'title_settings',
 			[
-				'label' => esc_html__( 'Title Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Title Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -382,24 +382,24 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .plan-name',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .plan-name',
 			]
 		);
 
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'the-post-grid' ),
+				'label'   => esc_html__( 'Title Tag', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'the-post-grid' ),
-					'h2' => esc_html__( 'H2', 'the-post-grid' ),
-					'h3' => esc_html__( 'H3', 'the-post-grid' ),
-					'h4' => esc_html__( 'H4', 'the-post-grid' ),
-					'h5' => esc_html__( 'H5', 'the-post-grid' ),
-					'h6' => esc_html__( 'H6', 'the-post-grid' ),
+					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
+					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
+					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
+					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
+					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
+					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -407,7 +407,7 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'title_spacing',
 			[
-				'label'      => __( 'Title Spacing', 'raw-addons' ),
+				'label'      => __( 'Title Spacing', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -418,7 +418,7 @@ class PricingTable extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .plan-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .plan-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -430,7 +430,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'title_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -438,9 +438,9 @@ class PricingTable extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .plan-name' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .plan-name' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -450,7 +450,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'title_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -458,9 +458,9 @@ class PricingTable extends ElementorBase {
 			'title_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Hover Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover .plan-name' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .plan-name' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -482,7 +482,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'sub_title_settings',
 			[
-				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Sub Title Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -491,15 +491,15 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .subtitle',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .subtitle',
 			]
 		);
 
 		$this->add_responsive_control(
 			'subtitle_list_spacing',
 			[
-				'label'      => __( 'Spacing', 'raw-addons' ),
+				'label'      => __( 'Spacing', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -510,7 +510,7 @@ class PricingTable extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -519,9 +519,9 @@ class PricingTable extends ElementorBase {
 			'subtitle_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Sub Title Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Sub Title Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .subtitle' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .subtitle' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -540,7 +540,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'price_settings',
 			[
-				'label' => esc_html__( 'Price Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Price Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -548,7 +548,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'pricing_heading',
 			[
-				'label' => __( 'Pricing Options', 'raw-addons' ),
+				'label' => __( 'Pricing Options', 'tlp-food-menu' ),
 				'type'  => \Elementor\Controls_Manager::HEADING,
 				// 'separator' => 'before',
 			]
@@ -558,24 +558,24 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'currency_typography',
-				'label'    => esc_html__( 'Currency Symbol Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .currency',
+				'label'    => esc_html__( 'Currency Symbol Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .price-wrap .currency',
 			]
 		);
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'price_typography',
-				'label'    => esc_html__( 'Price Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .price',
+				'label'    => esc_html__( 'Price Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .price-wrap .price',
 			]
 		);
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'period_typography',
-				'label'    => esc_html__( 'Period Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .price-wrap .period',
+				'label'    => esc_html__( 'Period Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .price-wrap .period',
 			]
 		);
 
@@ -583,9 +583,9 @@ class PricingTable extends ElementorBase {
 			'price_symbol_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Currency Symbol Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Currency Symbol Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .currency' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .price-wrap .currency' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -595,9 +595,9 @@ class PricingTable extends ElementorBase {
 			'price_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Price Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Price Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .price' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .price-wrap .price' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -607,9 +607,9 @@ class PricingTable extends ElementorBase {
 			'period_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Period Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Period Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .price-wrap .period' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .price-wrap .period' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -627,7 +627,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'featured_settings',
 			[
-				'label'     => esc_html__( 'Feature Badge Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Feature Badge Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'is_featured' => 'yes',
@@ -639,8 +639,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'is_featured_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .featured-badge',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .featured-badge',
 			]
 		);
 
@@ -648,9 +648,9 @@ class PricingTable extends ElementorBase {
 			'is_featured_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .featured-badge' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .featured-badge' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -659,9 +659,9 @@ class PricingTable extends ElementorBase {
 			'is_featured_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .featured-badge' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .featured-badge' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -678,7 +678,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'feature_list_settings',
 			[
-				'label' => esc_html__( 'Feature List Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Feature List Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -687,8 +687,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'feature_list_typography',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .feature-lists',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .feature-lists',
 			]
 		);
 
@@ -696,7 +696,7 @@ class PricingTable extends ElementorBase {
 			'feature_icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Size', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -705,7 +705,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists ul .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists ul .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -713,7 +713,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'border_enable',
 			[
-				'label'        => esc_html__( 'Enable Border', 'neuzin-core' ),
+				'label'        => esc_html__( 'Enable Border', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -725,7 +725,7 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'feature_list_spacing',
 			[
-				'label'              => __( 'Spacing', 'raw-addons' ),
+				'label'              => __( 'Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -737,7 +737,7 @@ class PricingTable extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -749,7 +749,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'feature_list_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -757,20 +757,20 @@ class PricingTable extends ElementorBase {
 			'feature_list_color',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Color', 'raw-addons' ),
+				'label'       => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-pricing-box .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .list-item' => 'color: {{VALUE}}',
 				],
-				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
+				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'tlp-food-menu' ),
 			]
 		);
 		$this->add_control(
 			'feature_list_border',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Border Bottom Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Border Bottom Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box' => '--pricing-list-border: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-pricing-box' => '--pricing-list-border: {{VALUE}};',
 				],
 				'condition' => [ 'border_enable' => 'yes' ],
 			]
@@ -780,12 +780,12 @@ class PricingTable extends ElementorBase {
 			'feature_icon_color',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'List Icon Color', 'raw-addons' ),
+				'label'       => esc_html__( 'List Icon Color', 'tlp-food-menu' ),
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists svg path' => 'fill: {{VALUE}}',
 				],
-				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
+				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'tlp-food-menu' ),
 			]
 		);
 
@@ -793,9 +793,9 @@ class PricingTable extends ElementorBase {
 			'feature_icon_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'List Icon BG Color', 'raw-addons' ),
+				'label'     => esc_html__( 'List Icon BG Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .feature-lists .elementor-icon' => 'background-color: {{VALUE}}; padding: 5px;border-radius:50%;',
+					'{{WRAPPER}} .foodmenu-pricing-box .feature-lists .elementor-icon' => 'background-color: {{VALUE}}; padding: 5px;border-radius:50%;',
 				],
 			]
 		);
@@ -805,7 +805,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'feature_list_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -813,9 +813,9 @@ class PricingTable extends ElementorBase {
 			'feature_list_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists li .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .feature-lists li .list-item' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -825,10 +825,10 @@ class PricingTable extends ElementorBase {
 			'feature_icon_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'List Icon Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'List Icon Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists i'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box:hover .feature-lists svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .feature-lists i'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .feature-lists svg path' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -849,7 +849,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'icon_settings',
 			[
-				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Icon Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -858,7 +858,7 @@ class PricingTable extends ElementorBase {
 			'icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Size', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -868,7 +868,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-pricing-box .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 
 			]
@@ -877,11 +877,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_padding',
 			[
-				'label'      => __( 'Icon Padding', 'raw-addons' ),
+				'label'      => __( 'Icon Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .elementor-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -889,11 +889,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_radius',
 			[
-				'label'      => __( 'Icon Radius', 'raw-addons' ),
+				'label'      => __( 'Icon Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .elementor-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .elementor-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -901,7 +901,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'enable_icon_move',
 			[
-				'label'        => esc_html__( 'Move Icon?', 'neuzin-core' ),
+				'label'        => esc_html__( 'Move Icon?', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => false,
 				'return_value' => 'yes',
@@ -914,7 +914,7 @@ class PricingTable extends ElementorBase {
 			'icon_x_position',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'X Position', 'raw-addons' ),
+				'label'      => esc_html__( 'X Position', 'tlp-food-menu' ),
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
 					'px' => [
@@ -924,7 +924,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-pricing-box .icon-holder' => 'left: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'enable_icon_move' => 'yes',
@@ -936,7 +936,7 @@ class PricingTable extends ElementorBase {
 			'icon_y_position',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Y Position', 'raw-addons' ),
+				'label'      => esc_html__( 'Y Position', 'tlp-food-menu' ),
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
 					'px' => [
@@ -946,7 +946,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-pricing-box .icon-holder' => 'top: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'enable_icon_move' => 'yes',
@@ -963,16 +963,16 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 		$this->add_control(
 			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .icon-holder .elementor-icon' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'icon_type' => [ 'icon' ],
@@ -984,15 +984,15 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'icon_background',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box .icon-holder .elementor-icon',
 			]
 		);
 
@@ -1000,8 +1000,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'icon_border',
-				'label'    => __( 'Icon Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .icon-holder .elementor-icon',
+				'label'    => __( 'Icon Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .icon-holder .elementor-icon',
 			]
 		);
 
@@ -1009,7 +1009,7 @@ class PricingTable extends ElementorBase {
 			'icon_opacity',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Opacity', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Opacity', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -1019,7 +1019,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .icon-holder' => 'Opacity: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-pricing-box .icon-holder' => 'Opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -1030,7 +1030,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1038,9 +1038,9 @@ class PricingTable extends ElementorBase {
 			'icon_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .icon-holder .elementor-icon' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'icon_type' => [ 'icon' ],
@@ -1052,15 +1052,15 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'icon_background_hover',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background:hover', 'raw-addons' ),
+						'label' => esc_html__( 'Background:hover', 'tlp-food-menu' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box:hover .icon-holder .elementor-icon',
 			]
 		);
 
@@ -1068,8 +1068,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'icon_border_hover',
-				'label'    => __( 'Icon Border:hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder .elementor-icon',
+				'label'    => __( 'Icon Border:hover', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box:hover .icon-holder .elementor-icon',
 			]
 		);
 
@@ -1077,7 +1077,7 @@ class PricingTable extends ElementorBase {
 			'icon_opacity_hover',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Opacity Hover', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Opacity Hover', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -1087,7 +1087,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover .icon-holder' => 'Opacity: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover .icon-holder' => 'Opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -1109,7 +1109,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__( 'Button Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Button Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1118,19 +1118,19 @@ class PricingTable extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'button_typography',
-				'label'    => esc_html__( 'Button Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
+				'label'    => esc_html__( 'Button Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn',
 			]
 		);
 
 		$this->add_responsive_control(
 			'button_border_radius',
 			[
-				'label'      => __( 'Button Radius', 'raw-addons' ),
+				'label'      => __( 'Button Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1138,11 +1138,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'button_padding',
 			[
-				'label'      => __( 'Button Padding', 'raw-addons' ),
+				'label'      => __( 'Button Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1150,7 +1150,7 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'button_icon',
 			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
 				'type'             => \Elementor\Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -1169,7 +1169,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1177,9 +1177,9 @@ class PricingTable extends ElementorBase {
 			'button_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1188,14 +1188,14 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn',
 			]
 		);
 
@@ -1203,8 +1203,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_box_shadow',
-				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
+				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn',
 			]
 		);
 
@@ -1212,8 +1212,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn',
+				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn',
 			]
 		);
 
@@ -1223,7 +1223,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1231,9 +1231,9 @@ class PricingTable extends ElementorBase {
 			'button_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color Hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color Hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1242,14 +1242,14 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_hover',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn:hover',
 			]
 		);
 
@@ -1257,8 +1257,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_box_shadow_hover',
-				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
+				'label'    => __( 'Box Shadow Hover', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn:hover',
 			]
 		);
 
@@ -1266,8 +1266,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border_hover',
-				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-btn:hover',
+				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-btn:hover',
 			]
 		);
 
@@ -1288,7 +1288,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'box_settings',
 			[
-				'label' => esc_html__( 'Box Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Box Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1297,7 +1297,7 @@ class PricingTable extends ElementorBase {
 			'box_min_height',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Box Min Height', 'raw-addons' ),
+				'label'      => esc_html__( 'Box Min Height', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -1307,7 +1307,7 @@ class PricingTable extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-pricing-box' => 'min-height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1315,11 +1315,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'box_radius',
 			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1327,11 +1327,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'box_padding',
 			[
-				'label'      => __( 'Box Padding', 'raw-addons' ),
+				'label'      => __( 'Box Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1339,11 +1339,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'box_margin',
 			[
-				'label'      => __( 'Box Margin', 'raw-addons' ),
+				'label'      => __( 'Box Margin', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1355,7 +1355,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'box_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1363,14 +1363,14 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'box_bg',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box',
 			]
 		);
 
@@ -1378,8 +1378,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'box_shadow',
-				'label'    => __( 'Box Shadow', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box',
+				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box',
 			]
 		);
 
@@ -1387,15 +1387,15 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'box_border',
-				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box',
+				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box',
 			]
 		);
 
 		$this->add_control(
 			'box_up',
 			[
-				'label'      => __( 'Translate Y', 'raw-addons' ),
+				'label'      => __( 'Translate Y', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1410,7 +1410,7 @@ class PricingTable extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .foodmenu-pricing-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1420,7 +1420,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_tab(
 			'box_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -1428,14 +1428,14 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'box_bg_hover',
-				'label'          => __( 'Background Hover', 'raw-addons' ),
+				'label'          => __( 'Background Hover', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background - Hover', 'raw-addons' ),
+						'label' => esc_html__( 'Background - Hover', 'tlp-food-menu' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box::after',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box::after',
 			]
 		);
 
@@ -1443,8 +1443,8 @@ class PricingTable extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'box_shadow_hover',
-				'label'    => __( 'Box Shadow Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover',
+				'label'    => __( 'Box Shadow Hover', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box:hover',
 			]
 		);
 
@@ -1452,15 +1452,15 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'box_border_hover',
-				'label'    => __( 'Border Hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box:hover',
+				'label'    => __( 'Border Hover', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box:hover',
 			]
 		);
 
 		$this->add_control(
 			'box_up_hover',
 			[
-				'label'      => __( 'Translate Y on Hover', 'raw-addons' ),
+				'label'      => __( 'Translate Y on Hover', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1475,7 +1475,7 @@ class PricingTable extends ElementorBase {
 					'size' => '',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
+					'{{WRAPPER}} .foodmenu-pricing-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
 		);
@@ -1496,7 +1496,7 @@ class PricingTable extends ElementorBase {
 		$this->start_controls_section(
 			'common_settings',
 			[
-				'label' => esc_html__( 'Common Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Common Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1505,14 +1505,14 @@ class PricingTable extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'pricing_header_bg',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Pricing Header Background', 'raw-addons' ),
+						'label' => esc_html__( 'Pricing Header Background', 'tlp-food-menu' ),
 					],
 				],
-				'selector'       => '{{WRAPPER}} .rawadd-pricing-box .pricing-header',
+				'selector'       => '{{WRAPPER}} .foodmenu-pricing-box .pricing-header',
 			]
 		);
 
@@ -1520,10 +1520,10 @@ class PricingTable extends ElementorBase {
 			'pricing_heading_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-header'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-header *' => 'color: inherit;',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-header'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-header *' => 'color: inherit;',
 				],
 			]
 		);
@@ -1532,19 +1532,19 @@ class PricingTable extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'pricing_header_border',
-				'label'    => __( 'Pricing Header Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-pricing-box .pricing-header',
+				'label'    => __( 'Pricing Header Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-pricing-box .pricing-header',
 			]
 		);
 
 		$this->add_responsive_control(
 			'pricing_header_padding',
 			[
-				'label'      => __( 'Pricing Header Padding', 'raw-addons' ),
+				'label'      => __( 'Pricing Header Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1552,11 +1552,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'pricing_header_margin',
 			[
-				'label'      => __( 'Pricing Header Margin', 'raw-addons' ),
+				'label'      => __( 'Pricing Header Margin', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-header' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1564,11 +1564,11 @@ class PricingTable extends ElementorBase {
 		$this->add_responsive_control(
 			'pricing_header_radius',
 			[
-				'label'      => __( 'Pricing Header Radius', 'raw-addons' ),
+				'label'      => __( 'Pricing Header Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-pricing-box .pricing-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-pricing-box .pricing-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -1586,7 +1586,7 @@ class PricingTable extends ElementorBase {
 		$layout  = $data['layout'];
 		$presets = implode( ' ', (array) $data['presets'] );
 		?>
-		<div class="rawadd-pricing-box <?php echo esc_attr( Fns::class_list( [ $layout, $presets ] ) ); ?>">
+		<div class="foodmenu-pricing-box <?php echo esc_attr( Fns::class_list( [ $layout, $presets ] ) ); ?>">
 			<?php if ( $data['enable_badge'] ) : ?>
 				<span class="featured-badge"><?php echo esc_html( $data['featured_text'] ); ?></span>
 			<?php endif; ?>

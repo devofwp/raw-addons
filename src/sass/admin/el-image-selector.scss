@@ -11,7 +11,7 @@
     border: 1px solid #d9d9d9;
 }
 
-.raw-addons-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
+.tlp-food-menu-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
     grid-template-columns: repeat(2, 1fr);
     margin-right: 1px;
 }
@@ -56,7 +56,7 @@
     cursor: not-allowed;
 }
 
-.elementor-control.rawadd-pro-field::before, .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::before {
+.elementor-control.foodmenu-pro-field::before, .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::before {
     content: "";
     position: absolute;
     left: -4px;
@@ -75,7 +75,7 @@
     transition: all 0.3s;
 }
 
-.elementor-control.rawadd-pro-field::before {
+.elementor-control.foodmenu-pro-field::before {
     width: calc(100% - 4px);
     height: calc(100% - 4px);
     top: 0;
@@ -86,23 +86,23 @@
     content: "";
 }
 
-.elementor-control.rawadd-pro-field {
+.elementor-control.foodmenu-pro-field {
     overflow: hidden;
 }
 
-.elementor-control.rawadd-pro-field.is-pro::before {
+.elementor-control.foodmenu-pro-field.is-pro::before {
     background: rgba(255, 255, 255, 0.8);
 }
 
-.elementor-control.rawadd-pro-field > .elementor-control-content {
+.elementor-control.foodmenu-pro-field > .elementor-control-content {
     pointer-events: none;
 }
 
-.elementor-control.rawadd-pro-field > .elementor-control-content > .elementor-control-field > .elementor-control-title {
+.elementor-control.foodmenu-pro-field > .elementor-control-content > .elementor-control-field > .elementor-control-title {
     padding-left: 12px;
 }
 
-.elementor-control .elementor-repeater-fields .rawadd-pro-field > .elementor-control-content::after {
+.elementor-control .elementor-repeater-fields .foodmenu-pro-field > .elementor-control-content::after {
     top: 5px;
     left: -45px;
 }
@@ -125,9 +125,9 @@
     top: 0;
 }
 
-.rawadd-pro-field.is-pro::after, .rawadd-pro.is-pro {
-    -webkit-animation: rawadd-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    animation: rawadd-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+.foodmenu-pro-field.is-pro::after, .foodmenu-pro.is-pro {
+    -webkit-animation: foodmenu-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    animation: foodmenu-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
     -webkit-backface-visibility: hidden;
@@ -136,7 +136,7 @@
     perspective: 1000px;
 }
 
-@-webkit-keyframes rawadd-shake {
+@-webkit-keyframes foodmenu-shake {
     10%, 90% {
         -webkit-transform: translate3d(-1px, 0, 0);
         transform: translate3d(-1px, 0, 0);
@@ -155,7 +155,7 @@
     }
 }
 
-@keyframes rawadd-shake {
+@keyframes foodmenu-shake {
     10%, 90% {
         -webkit-transform: translate3d(-1px, 0, 0);
         transform: translate3d(-1px, 0, 0);

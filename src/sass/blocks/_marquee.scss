@@ -2,7 +2,7 @@
 // Marquee slider
 
 
-.rawadd-marquee-slider {
+.foodmenu-marquee-slider {
     --marqueBg: #FFFFFF;
     --titleColor: #212121;
     --iconColor: #212121;
@@ -19,7 +19,7 @@
         --titleColor: #FFFFFF;
     }
 
-    .rawadd-marquee-inner {
+    .foodmenu-marquee-inner {
         width: 100%;
         overflow: hidden;
         white-space: nowrap;
@@ -28,32 +28,36 @@
         line-height: 1;
 
         &.marquee-left {
-            .rawadd-marquee-item {
+            .foodmenu-marquee-item {
                 will-change: transform;
                 animation: marquee_left var(--animationSpeed) linear infinite;
             }
         }
 
         &.marquee-right {
-            .rawadd-marquee-item {
+            .foodmenu-marquee-item {
                 will-change: transform;
                 animation: marquee_right var(--animationSpeed) linear infinite;
             }
         }
 
         &:hover {
-            .rawadd-marquee-item {
+            .foodmenu-marquee-item {
                 animation-play-state: paused;
             }
         }
     }
 
-    .rawadd-marquee-item {
+    .foodmenu-marquee-item {
         display: inline-flex;
         align-items: center;
         gap: var(--itemGap);
         margin-right: var(--itemGap);
         margin-left: -4px;
+
+        .marquee-logo {
+            flex-shrink: 0;
+        }
     }
 
     .entry-title {

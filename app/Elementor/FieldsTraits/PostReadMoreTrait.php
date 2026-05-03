@@ -3,7 +3,7 @@
  * PostReadMoreTrait
  */
 
-namespace RawAddons\Elementor\FieldsTraits;
+namespace TLPFoodMenu\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
@@ -29,7 +29,7 @@ trait PostReadMoreTrait {
 		$this->start_controls_section(
 			'readmore_style',
 			[
-				'label'     => __( 'Read More Style', 'raw-addons' ),
+				'label'     => __( 'Read More Style', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'readmore_visibility' => 'on',
@@ -40,12 +40,12 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'readmore_btn_style',
 			[
-				'label'        => esc_html__( 'Style', 'raw-addons' ),
+				'label'        => esc_html__( 'Style', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'btn-default' => esc_html__( 'Default', 'raw-addons' ),
-					'btn-primary' => esc_html__( 'Primary', 'raw-addons' ),
-					'btn-text'    => esc_html__( 'Text Button', 'raw-addons' ),
+					'btn-default' => esc_html__( 'Default', 'tlp-food-menu' ),
+					'btn-primary' => esc_html__( 'Primary', 'tlp-food-menu' ),
+					'btn-text'    => esc_html__( 'Text Button', 'tlp-food-menu' ),
 				],
 				'default'      => 'btn-default',
 				'prefix_class' => 'more-',
@@ -55,10 +55,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'readmore_text',
 			[
-				'label'       => __( 'Button Text', 'raw-addons' ),
+				'label'       => __( 'Button Text', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Read More', 'raw-addons' ),
-				'placeholder' => __( 'Type your title here', 'raw-addons' ),
+				'default'     => __( 'Read More', 'tlp-food-menu' ),
+				'placeholder' => __( 'Type your title here', 'tlp-food-menu' ),
 			]
 		);
 
@@ -66,14 +66,14 @@ trait PostReadMoreTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn',
 			]
 		);
 
 		$this->add_control(
 			'readmore_spacing',
 			[
-				'label'              => __( 'Button Spacing', 'raw-addons' ),
+				'label'              => __( 'Button Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -85,7 +85,7 @@ trait PostReadMoreTrait {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -93,11 +93,11 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'readmore_padding',
 			[
-				'label'      => __( 'Button Padding', 'raw-addons' ),
+				'label'      => __( 'Button Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -105,11 +105,11 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'btn_border_radius',
 			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -117,10 +117,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'show_btn_icon',
 			[
-				'label'        => __( 'Show Button Icon', 'raw-addons' ),
+				'label'        => __( 'Show Button Icon', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
+				'label_on'     => __( 'Show', 'tlp-food-menu' ),
+				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -129,7 +129,7 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'btn_icon',
 			[
-				'label' => esc_html__( 'Button Icon', 'raw-addons' ),
+				'label' => esc_html__( 'Button Icon', 'tlp-food-menu' ),
 				'type'  => \Elementor\Controls_Manager::ICONS,
 			]
 		);
@@ -142,17 +142,17 @@ trait PostReadMoreTrait {
 		$this->start_controls_tab(
 			'readmore_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'readmore_color',
 			[
-				'label'     => __( 'Text Color', 'raw-addons' ),
+				'label'     => __( 'Text Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -160,10 +160,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'icon_color',
 			[
-				'label'     => __( 'Icon Color', 'raw-addons' ),
+				'label'     => __( 'Icon Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -171,10 +171,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'readmore_bg',
 			[
-				'label'     => __( 'Background Color', 'raw-addons' ),
+				'label'     => __( 'Background Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -184,17 +184,17 @@ trait PostReadMoreTrait {
 		$this->start_controls_tab(
 			'readmore_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'readmore_color_hover',
 			[
-				'label'     => __( 'Text Color:hover', 'raw-addons' ),
+				'label'     => __( 'Text Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -202,10 +202,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'icon_color_hover',
 			[
-				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
+				'label'     => __( 'Icon Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -213,10 +213,10 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'readmore_bg_hover',
 			[
-				'label'     => __( 'Background Color:hover', 'raw-addons' ),
+				'label'     => __( 'Background Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

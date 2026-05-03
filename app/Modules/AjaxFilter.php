@@ -1,20 +1,20 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Modules;
+namespace TLPFoodMenu\Modules;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use RawAddons\Modules\Svg;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Modules\Svg;
+use TLPFoodMenu\Helper\Fns;
 use Elementor\Icons_Manager;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 class AjaxFilter {
 
@@ -69,7 +69,7 @@ class AjaxFilter {
 
 			$terms = get_terms( $termArgs );
 			?>
-            <nav class='rawadd-ajax-filter-tab'>
+            <nav class='foodmenu-ajax-filter-tab'>
 				<?php
 				if ( ! empty( $terms ) ) {
 					$totalPostFount = 0;
@@ -102,7 +102,7 @@ class AjaxFilter {
 				?>
                 <div class="filter-items-wrap">
                     <a data-term="all" data-total="<?php echo esc_attr( $totalPostFount ); ?>" class="filter-item active" href="#">
-						<?php echo esc_html__( 'All', 'raw_addons' ); ?>
+						<?php echo esc_html__( 'All', 'food_menu' ); ?>
 						<?php echo esc_html( $totalPostFount ) ?>
                     </a>
 					<?php Fns::html_all( $filterMarkup ) ?>
@@ -153,7 +153,7 @@ class AjaxFilter {
 	 */
 	public function next( $label = '' ) {
 		?>
-        <button class="rawadd-ajax-nav-icon next filter-next" data-mode="html">
+        <button class="foodmenu-ajax-nav-icon next filter-next" data-mode="html">
 			<?php
 			if ( $label ) {
 				echo esc_html( $label );
@@ -173,7 +173,7 @@ class AjaxFilter {
 	 */
 	public function previous( $label = '' ) {
 		?>
-        <button class="rawadd-ajax-nav-icon previous filter-previous finish" data-mode="html">
+        <button class="foodmenu-ajax-nav-icon previous filter-previous finish" data-mode="html">
 			<?php
 			if ( $label ) {
 				echo esc_html( $label );
@@ -192,9 +192,9 @@ class AjaxFilter {
 	 */
 
 	public function load_more( $label = '' ) {
-		$label = $label ?? __( 'Read More', 'raw-addons' );
+		$label = $label ?? __( 'Read More', 'tlp-food-menu' );
 		?>
-        <button class="rawadd-ajax-nav-icon next filter-next loadmore-btn" data-mode="append">
+        <button class="foodmenu-ajax-nav-icon next filter-next loadmore-btn" data-mode="append">
             <span><?php echo esc_html( $label ); ?></span>
             <i class='raw-icon-refresh'></i>
         </button>
@@ -208,9 +208,9 @@ class AjaxFilter {
 	 */
 
 	public function external_link( $link, $label = '' ) {
-		$label = $label ?? __( 'Read More Posts', 'raw-addons' );
+		$label = $label ?? __( 'Read More Posts', 'tlp-food-menu' );
 		?>
-        <a class="rawadd-ajax-nav-icon loadmore-btn" <?php Fns::link_attr( $link ); ?>>
+        <a class="foodmenu-ajax-nav-icon loadmore-btn" <?php Fns::link_attr( $link ); ?>>
             <span><?php echo esc_html( $label ); ?></span>
         </a>
 		<?php

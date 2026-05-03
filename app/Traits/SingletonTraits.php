@@ -3,7 +3,7 @@
  * SingletonTraits
  */
 
-namespace RawAddons\Traits;
+namespace TLPFoodMenu\Traits;
 
 // Do not allow directly accessing this file.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -39,7 +39,7 @@ trait SingletonTraits {
 
 	// Prevent serialization of the instance
 	public function __sleep() {
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'shopbuilder' ), '1.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'tlp-food-menu' ), '1.0' );
 		die();
 	}
 
@@ -48,7 +48,7 @@ trait SingletonTraits {
 	 * Prevent unserializing.
 	 */
 	final public function __wakeup() {
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'shopbuilder' ), '1.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'tlp-food-menu' ), '1.0' );
 		die();
 	}
 }

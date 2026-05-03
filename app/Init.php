@@ -5,13 +5,13 @@
  * Every function, hook and action is properly divided and organized inside related folders and files
  * Use the file `config/custom/custom.php` to write your custom functions
  *
- * @package raw_addons
+ * @package food_menu
  */
 
-namespace RawAddons;
+namespace TLPFoodMenu;
 
-use RawAddons\Helper\Install;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Helper\Install;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 final class Init {
 
@@ -32,14 +32,14 @@ final class Init {
 	 *
 	 * @var string
 	 */
-	public $settingKey = 'raw_addons_options';
+	public $settingKey = 'food_menu_options';
 
 	/**
 	 * Post Meta Count Key
 	 *
 	 * @var string
 	 */
-	public $postMetaCountKey = 'rawadd_post_views';
+	public $postMetaCountKey = 'foodmenu_post_views';
 
 	/**
 	 * Class constructor
@@ -49,8 +49,8 @@ final class Init {
 		$this->_init();
 		add_action( 'init', [ $this, 'load_textdomain' ], 20 );
 
-		register_activation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'activate' ] );
-		register_deactivation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );
+		register_activation_hook( TLP_FOOD_MENU_BASE_FILE_NAME, [ Install::class, 'activate' ] );
+		register_deactivation_hook( TLP_FOOD_MENU_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );
 	}
 
 	/**
@@ -79,14 +79,14 @@ final class Init {
 	}
 
 	public function load_textdomain() {
-		load_plugin_textdomain( 'raw-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'tlp-food-menu', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**
 	 * @return string
 	 */
 	public function has_pro() {
-		return class_exists( 'RawAddonsPro\\app' );
+		return class_exists( 'FoodMenuPro\\app' );
 	}
 
 }

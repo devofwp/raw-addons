@@ -3,7 +3,7 @@
  * PostTitleTrait
  */
 
-namespace RawAddons\Elementor\FieldsTraits;
+namespace TLPFoodMenu\Elementor\FieldsTraits;
 
 // Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
@@ -29,7 +29,7 @@ trait PostTitleTrait {
 		$this->start_controls_section(
 			'title_style',
 			[
-				'label' => __( 'Title Style', 'raw-addons' ),
+				'label' => __( 'Title Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -37,30 +37,30 @@ trait PostTitleTrait {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
+				'label'   => esc_html__( 'Title Tag', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'raw-addons' ),
-					'h2' => esc_html__( 'H2', 'raw-addons' ),
-					'h3' => esc_html__( 'H3', 'raw-addons' ),
-					'h4' => esc_html__( 'H4', 'raw-addons' ),
-					'h5' => esc_html__( 'H5', 'raw-addons' ),
-					'h6' => esc_html__( 'H6', 'raw-addons' ),
+					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
+					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
+					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
+					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
+					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
+					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
 				],
 			]
 		);
 		$this->add_control(
 			'title_line_number',
 			[
-				'label'        => esc_html__( 'Title line number', 'raw-addons' ),
+				'label'        => esc_html__( 'Title line number', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'full',
 				'options'      => [
-					'full'       => esc_html__( '-Select-', 'raw-addons' ),
-					'one-line'   => esc_html__( 'One line', 'raw-addons' ),
-					'tow-line'   => esc_html__( 'Tow line', 'raw-addons' ),
-					'three-line' => esc_html__( 'Three line', 'raw-addons' ),
+					'full'       => esc_html__( '-Select-', 'tlp-food-menu' ),
+					'one-line'   => esc_html__( 'One line', 'tlp-food-menu' ),
+					'tow-line'   => esc_html__( 'Tow line', 'tlp-food-menu' ),
+					'three-line' => esc_html__( 'Three line', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'title-',
 				'render_type'  => 'content',
@@ -71,18 +71,18 @@ trait PostTitleTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .entry-title',
 			]
 		);
 
 		$this->add_control(
 			'title_spacing',
 			[
-				'label'              => __( 'Title Spacing', 'raw-addons' ),
+				'label'              => __( 'Title Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -102,27 +102,27 @@ trait PostTitleTrait {
 		$this->start_controls_tab(
 			'title_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => __( 'Title Color', 'raw-addons' ),
+				'label'     => __( 'Title Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
 		$this->add_control(
 			'title_bg_color',
 			[
-				'label'     => __( 'Title Background', 'raw-addons' ),
+				'label'     => __( 'Title Background', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'background-color: {{VALUE}};padding-left: 8px;padding-right:8px;display:inline!important ;box-decoration-break: clone;',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a' => 'background-color: {{VALUE}};padding-left: 8px;padding-right:8px;display:inline!important ;box-decoration-break: clone;',
 				],
 			]
 		);
@@ -132,17 +132,17 @@ trait PostTitleTrait {
 		$this->start_controls_tab(
 			'title_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'title_hover_color',
 			[
-				'label'     => __( 'Title Color:hover', 'raw-addons' ),
+				'label'     => __( 'Title Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -150,10 +150,10 @@ trait PostTitleTrait {
 		$this->add_control(
 			'title_bg_color_hover',
 			[
-				'label'     => __( 'Title Background:hover', 'raw-addons' ),
+				'label'     => __( 'Title Background:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

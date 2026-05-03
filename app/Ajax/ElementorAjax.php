@@ -1,13 +1,13 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Ajax;
+namespace TLPFoodMenu\Ajax;
 
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ElementorAjax {
 	use SingletonTraits;
 	public function __construct() {
-		add_action( 'wp_ajax_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
+		add_action( 'wp_ajax_foodmenu_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
+		add_action( 'wp_ajax_nopriv_foodmenu_select2_object_search', [ $this, 'select2_ajax_posts_filter_autocomplete' ] );
 
-		add_action( 'wp_ajax_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
+		add_action( 'wp_ajax_foodmenu_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
+		add_action( 'wp_ajax_nopriv_foodmenu_select2_get_title', [ $this, 'select2_ajax_get_posts_value_titles' ] );
 	}
 
 	/**

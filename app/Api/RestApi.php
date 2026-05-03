@@ -1,14 +1,14 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Api;
+namespace TLPFoodMenu\Api;
 
-use RawAddons\Helper\Fns;
-use RawAddons\Traits\SingletonTraits;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 class RestApi {
 	use SingletonTraits;
@@ -28,7 +28,7 @@ class RestApi {
 	 * @return void
 	 */
 	public function init_rest_routes() {
-		register_rest_route( 'rawadd/v1', '/all-posts', [
+		register_rest_route( 'foodmenu/v1', '/all-posts', [
 			'methods'  => 'GET',
 			'callback' => [ $this, 'get_all_posts_type' ],
 			'permission_callback' => function () {

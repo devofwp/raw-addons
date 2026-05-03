@@ -1,12 +1,12 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
 
-namespace RawAddons\Abstracts;
+namespace TLPFoodMenu\Abstracts;
 
 use Elementor\Plugin;
 use Elementor\Repeater;
@@ -18,8 +18,8 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
-use RawAddons\Elementor\Controls\ImageSelectorControl;
-use RawAddons\Elementor\Controls\Select2AjaxControl;
+use TLPFoodMenu\Elementor\Controls\ImageSelectorControl;
+use TLPFoodMenu\Elementor\Controls\Select2AjaxControl;
 
 
 // Do not allow directly accessing this file.
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Implemented by classes for elementor addons development.
  *
  * @version  1.0.0
- * @package  DevofWP\SB
+ * @package  radiustheme\SB
  */
 abstract class ElementorWidgetBase extends Widget_Base {
 
@@ -42,28 +42,28 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 *
 	 * @var String
 	 */
-	public $raw_addons_name;
+	public $food_menu_name;
 
 	/**
 	 * Widget name.
 	 *
 	 * @var String
 	 */
-	public $raw_addons_base;
+	public $food_menu_base;
 
 	/**
 	 * Widget categories.
 	 *
 	 * @var String
 	 */
-	public $raw_addons_category;
+	public $food_menu_category;
 
 	/**
 	 * Widget icon class
 	 *
 	 * @var String
 	 */
-	public $raw_addons_icon;
+	public $food_menu_icon;
 
 	/**
 	 * PRO Label HTML.
@@ -101,8 +101,8 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
-		$this->raw_addons_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
-		$this->raw_addons_icon     = 'rdtheme-el-custom';
+		$this->food_menu_category = TLP_FOOD_MENU_PREFIX . '-widgets'; // Category /@dev
+		$this->food_menu_icon     = 'rdtheme-el-custom';
 	}
 
 
@@ -123,7 +123,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 * @return string Widget name.
 	 */
 	public function get_name() {
-		return $this->raw_addons_base;
+		return $this->food_menu_base;
 	}
 
 
@@ -137,7 +137,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return $this->raw_addons_name;
+		return $this->food_menu_name;
 	}
 
 	/**
@@ -150,7 +150,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 * @access public
 	 */
 	public function get_icon() {
-		return $this->raw_addons_icon;
+		return $this->food_menu_icon;
 	}
 
 	/**
@@ -163,7 +163,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 * @access public
 	 */
 	public function get_categories() {
-		return [ $this->raw_addons_category ];
+		return [ $this->food_menu_category ];
 	}
 
 
@@ -184,7 +184,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 		}
 
 		foreach ( $fields as $id => $field ) {
-			$field['classes'] = ! empty( $field['classes'] ) ? $field['classes'] . ' elementor-control-raw_addons_el' : ' elementor-control-raw_addons_el';
+			$field['classes'] = ! empty( $field['classes'] ) ? $field['classes'] . ' elementor-control-food_menu_el' : ' elementor-control-food_menu_el';
 
 			if ( ! empty( $field['type'] ) ) {
 				$field['type'] = self::field_type( $field['type'] );
@@ -257,7 +257,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 			}
 		}
 
-		do_action( 'raw_addons/after/register/controls' );
+		do_action( 'food_menu/after/register/controls' );
 	}
 
 	/**
@@ -302,7 +302,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 				$type = $controls::POPOVER_TOGGLE;
 				break;
 
-			case 'rawadd-image-select':
+			case 'foodmenu-image-select':
 				$type = ImageSelectorControl::$controlName;
 				break;
 

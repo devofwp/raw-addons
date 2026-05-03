@@ -3,11 +3,11 @@
  * PostTraits
  */
 
-namespace RawAddons\Traits;
+namespace TLPFoodMenu\Traits;
 
 // Do not allow directly accessing this file.
 use Elementor\Controls_Manager;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -21,17 +21,17 @@ trait QueryTraits {
 		$this->start_controls_section(
 			'query_section',
 			[
-				'label' => esc_html__( 'Query', 'raw-addons' ),
+				'label' => esc_html__( 'Query', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
 
-		$singlePostType = $post_types + [ 'current_query' => __( 'Current Query', 'the-post-grid' ) ];
+		$singlePostType = $post_types + [ 'current_query' => __( 'Current Query', 'tlp-food-menu' ) ];
 
 		$this->add_control(
 			'multi_post_type',
 			[
-				'label'        => esc_html__( 'Enable Multiple Post Type?', 'raw-addons' ),
+				'label'        => esc_html__( 'Enable Multiple Post Type?', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'on',
 				'return_value' => 'on',
@@ -41,7 +41,7 @@ trait QueryTraits {
 		$this->add_control(
 			'post_type',
 			[
-				'label'     => esc_html__( 'Post Type', 'the-post-grid' ),
+				'label'     => esc_html__( 'Post Type', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::SELECT,
 				'options'   => $singlePostType,
 				'default'   => 'post',
@@ -53,7 +53,7 @@ trait QueryTraits {
 		$this->add_control(
 			'post_types',
 			[
-				'label'     => esc_html__( 'Post Types', 'the-post-grid' ),
+				'label'     => esc_html__( 'Post Types', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::SELECT2,
 				'multiple'  => true,
 				'options'   => $post_types,
@@ -67,10 +67,10 @@ trait QueryTraits {
 		$this->add_control(
 			'post_limit',
 			[
-				'label'       => __( 'Post Per Page', 'raw-addons' ),
+				'label'       => __( 'Post Per Page', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter Post Limit', 'raw-addons' ),
-				'description' => __( 'Enter number of post to show.', 'raw-addons' ),
+				'placeholder' => __( 'Enter Post Limit', 'tlp-food-menu' ),
+				'description' => __( 'Enter number of post to show.', 'tlp-food-menu' ),
 				'default'     => '12',
 			]
 		);
@@ -79,7 +79,7 @@ trait QueryTraits {
 			'post_id',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => __( 'By Posts', 'raw-addons' ),
+				'label'                => __( 'By Posts', 'tlp-food-menu' ),
 				'source_name'          => 'post',
 				'source_type'          => 'post',
 				'multiple'             => true,
@@ -95,7 +95,7 @@ trait QueryTraits {
 			'category',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => esc_html__( 'By Categories', 'raw-addons' ),
+				'label'                => esc_html__( 'By Categories', 'tlp-food-menu' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'category',
 				'multiple'             => true,
@@ -108,7 +108,7 @@ trait QueryTraits {
 			'post_tag',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => esc_html__( 'By Tags', 'raw-addons' ),
+				'label'                => esc_html__( 'By Tags', 'tlp-food-menu' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'post_tag',
 				'multiple'             => true,
@@ -129,7 +129,7 @@ trait QueryTraits {
 			$this->add_control(
 				$taxonomy . '_ids',
 				[
-					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
+					'label'       => esc_html__( 'By ', 'tlp-food-menu' ) . $tax_obj->label,
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => true,
@@ -144,7 +144,7 @@ trait QueryTraits {
 			$this->add_control(
 				$taxonomy . '_ids2',
 				[
-					'label'       => esc_html__( 'By ', 'the-post-grid' ) . $tax_obj->label,
+					'label'       => esc_html__( 'By ', 'tlp-food-menu' ) . $tax_obj->label,
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => true,
@@ -159,11 +159,11 @@ trait QueryTraits {
 		$this->add_control(
 			'tax_relation',
 			[
-				'label'   => __( 'Taxonomy Relation', 'raw-addons' ),
+				'label'   => __( 'Taxonomy Relation', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'OR'  => __( 'OR', 'raw-addons' ),
-					'AND' => __( 'AND', 'raw-addons' ),
+					'OR'  => __( 'OR', 'tlp-food-menu' ),
+					'AND' => __( 'AND', 'tlp-food-menu' ),
 				],
 				'default' => 'OR',
 			]
@@ -172,10 +172,10 @@ trait QueryTraits {
 		$this->add_control(
 			'offset',
 			[
-				'label'       => __( 'Post offset', 'raw-addons' ),
+				'label'       => __( 'Post offset', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter Post offset', 'raw-addons' ),
-				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'raw-addons' ),
+				'placeholder' => __( 'Enter Post offset', 'tlp-food-menu' ),
+				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'tlp-food-menu' ),
 			]
 		);
 
@@ -183,8 +183,8 @@ trait QueryTraits {
 			'exclude',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => __( 'Exclude posts', 'raw-addons' ),
-				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
+				'label'                => __( 'Exclude posts', 'tlp-food-menu' ),
+				'description'          => __( 'Choose posts for exclude', 'tlp-food-menu' ),
 				'source_name'          => 'post',
 				'source_type'          => 'post',
 				'multiple'             => true,
@@ -196,21 +196,21 @@ trait QueryTraits {
 		$this->add_control(
 			'orderby',
 			[
-				'label'   => __( 'Order by', 'raw-addons' ),
+				'label'   => __( 'Order by', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'date',
 				'options' => [
-					'date'           => __( 'Date', 'raw-addons' ),
-					'ID'             => __( 'Order by post ID', 'raw-addons' ),
-					'author'         => __( 'Author', 'raw-addons' ),
-					'title'          => __( 'Title', 'raw-addons' ),
-					'modified'       => __( 'Last modified date', 'raw-addons' ),
-					'parent'         => __( 'Post parent ID', 'raw-addons' ),
-					'comment_count'  => __( 'Number of comments', 'raw-addons' ),
-					'menu_order'     => __( 'Menu order', 'raw-addons' ),
-					'meta_value'     => __( 'Meta value', 'raw-addons' ),
-					'meta_value_num' => __( 'Meta value number', 'raw-addons' ),
-					'rand'           => __( 'Random order', 'raw-addons' ),
+					'date'           => __( 'Date', 'tlp-food-menu' ),
+					'ID'             => __( 'Order by post ID', 'tlp-food-menu' ),
+					'author'         => __( 'Author', 'tlp-food-menu' ),
+					'title'          => __( 'Title', 'tlp-food-menu' ),
+					'modified'       => __( 'Last modified date', 'tlp-food-menu' ),
+					'parent'         => __( 'Post parent ID', 'tlp-food-menu' ),
+					'comment_count'  => __( 'Number of comments', 'tlp-food-menu' ),
+					'menu_order'     => __( 'Menu order', 'tlp-food-menu' ),
+					'meta_value'     => __( 'Meta value', 'tlp-food-menu' ),
+					'meta_value_num' => __( 'Meta value number', 'tlp-food-menu' ),
+					'rand'           => __( 'Random order', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -218,12 +218,12 @@ trait QueryTraits {
 		$this->add_control(
 			'order',
 			[
-				'label'   => __( 'Sort order', 'raw-addons' ),
+				'label'   => __( 'Sort order', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'DESC',
 				'options' => [
-					'ASC'  => __( 'ASC', 'raw-addons' ),
-					'DESC' => __( 'DESC', 'raw-addons' ),
+					'ASC'  => __( 'ASC', 'tlp-food-menu' ),
+					'DESC' => __( 'DESC', 'tlp-food-menu' ),
 				],
 			]
 		);

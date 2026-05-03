@@ -1,8 +1,8 @@
 <?php
 
-namespace RawAddons\Modules;
+namespace TLPFoodMenu\Modules;
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 use WP_Query;
 
 /**
@@ -26,7 +26,8 @@ class PostQuery {
 	 */
 	public static function query( array $data ): WP_Query {
 		self::$data = $data;
-		if ( is_archive() && ( self::$data['post_type'] ?? '' ) === 'current_query' ) {
+		$post_type  = self::$data['post_type'] ?? [];
+		if ( is_archive() && ( $post_type === 'current_query' || ( is_array( $post_type ) && in_array( 'current_query', $post_type, true ) ) ) ) {
 			return $GLOBALS['wp_query'];
 		}
 
@@ -60,15 +61,16 @@ class PostQuery {
 	 * @return array|string
 	 */
 	protected static function resolve_post_type(): array|string {
-		if ( self::$data['multi_post_type'] === 'on' ) {
-			$post_types = ! empty( self::$data['post_types'] ) ? Fns::array_sanitize( self::$data['post_types'] ) : [ 'post' ];
+		$post_type = self::$data['post_type'] ?? [ 'post' ];
+
+		// Handle array (multi-select) or string (legacy single select).
+		if ( is_array( $post_type ) ) {
+			$post_types = ! empty( $post_type ) ? Fns::array_sanitize( $post_type ) : [ 'post' ];
 
 			return Fns::post_types_permission( $post_types );
 		}
 
-		$post_type = ! empty( self::$data['post_type'] ) ? esc_html( self::$data['post_type'] ) : 'post';
-
-		return Fns::post_type_permission( $post_type );
+		return Fns::post_type_permission( esc_html( $post_type ) );
 	}
 
 	/**
@@ -269,7 +271,7 @@ class PostQuery {
 			$args,
 			[
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_key' => rawAddons()->postMetaCountKey,
+				'meta_key' => TLPFoodMenu()->postMetaCountKey,
 				'orderby'  => 'meta_value_num',
 				'order'    => 'DESC',
 			]

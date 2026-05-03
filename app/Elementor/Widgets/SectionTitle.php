@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
@@ -13,8 +13,8 @@ use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Icons_Manager;
 use Elementor\Plugin;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,8 +34,8 @@ class SectionTitle extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Section Title', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-title';
+		$this->foodmenu_name = esc_html__( 'Section Title', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-title';
 		parent::__construct( $data, $args );
 	}
 
@@ -61,7 +61,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'rawadd-core' ),
+				'label' => esc_html__( 'General', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -69,28 +69,28 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'sub_title',
 			[
-				'label'       => esc_html__( 'Top Sub Title', 'rawadd-core' ),
+				'label'       => esc_html__( 'Top Sub Title', 'foodmenu-core' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'default'     => 'Welcome to Neuzin',
+				'default'     => 'Welcome to Listpress',
 			]
 		);
 
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Main Title', 'rawadd-core' ),
+				'label'       => esc_html__( 'Main Title', 'foodmenu-core' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
 				'default'     => "We're going to became <br><span>partners for the long run</span>",
-				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'rawadd-core' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'foodmenu-core' ),
 			]
 		);
 
 		$this->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'Description', 'rawadd-core' ),
+				'label'   => esc_html__( 'Description', 'foodmenu-core' ),
 				'type'    => Controls_Manager::WYSIWYG,
 				'default' => 'Lorem Ipsum has been standard daand scrambled. Rimply dummy text of the printing and typesetting industry',
 			]
@@ -99,7 +99,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title',
 			[
-				'label' => esc_html__( 'Background Title', 'rawadd-core' ),
+				'label' => esc_html__( 'Background Title', 'foodmenu-core' ),
 				'type'  => Controls_Manager::TEXT,
 			]
 		);
@@ -115,7 +115,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'Common Settings',
 			[
-				'label' => esc_html__( 'Common Settings', 'rawadd-core' ),
+				'label' => esc_html__( 'Common Settings', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -123,19 +123,19 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'rawadd-core' ),
+				'label'     => __( 'Alignment', 'foodmenu-core' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'rawadd-core' ),
+						'title' => __( 'Left', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'rawadd-core' ),
+						'title' => __( 'Center', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'rawadd-core' ),
+						'title' => __( 'Right', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -150,8 +150,8 @@ class SectionTitle extends ElementorBase {
 			'section_title_color',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'All colors together', 'rawadd-core' ),
-				'description' => esc_html__( 'You can overwrite all color from their own settings.', 'rawadd-core' ),
+				'label'       => esc_html__( 'All colors together', 'foodmenu-core' ),
+				'description' => esc_html__( 'You can overwrite all color from their own settings.', 'foodmenu-core' ),
 				'selectors'   => [
 					'{{WRAPPER}} .section-title-wrapper :is(.top-sub-title, .top-sub-title i, .main-title, .main-title span, .description, .background-title)' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg path'                                                                               => 'fill: {{VALUE}}',
@@ -162,7 +162,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'section_title_wrap_margin',
 			[
-				'label'              => __( 'Wrapper Margin', 'rawadd-core' ),
+				'label'              => __( 'Wrapper Margin', 'foodmenu-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -190,7 +190,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'title_settings',
 			[
-				'label' => esc_html__( 'Main Title Settings', 'rawadd-core' ),
+				'label' => esc_html__( 'Main Title Settings', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -198,16 +198,16 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'main_title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'rawadd' ),
+				'label'   => esc_html__( 'Title Tag', 'foodmenu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'rawadd' ),
-					'h2' => esc_html__( 'H2', 'rawadd' ),
-					'h3' => esc_html__( 'H3', 'rawadd' ),
-					'h4' => esc_html__( 'H4', 'rawadd' ),
-					'h5' => esc_html__( 'H5', 'rawadd' ),
-					'h6' => esc_html__( 'H6', 'rawadd' ),
+					'h1' => esc_html__( 'H1', 'foodmenu' ),
+					'h2' => esc_html__( 'H2', 'foodmenu' ),
+					'h3' => esc_html__( 'H3', 'foodmenu' ),
+					'h4' => esc_html__( 'H4', 'foodmenu' ),
+					'h5' => esc_html__( 'H5', 'foodmenu' ),
+					'h6' => esc_html__( 'H6', 'foodmenu' ),
 				],
 			]
 		);
@@ -216,7 +216,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
+				'label'    => esc_html__( 'Typography', 'foodmenu-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .main-title',
 			]
 		);
@@ -224,7 +224,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'heading_margin',
 			[
-				'label'              => __( 'Margin', 'rawadd-core' ),
+				'label'              => __( 'Margin', 'foodmenu-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -245,7 +245,7 @@ class SectionTitle extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Color', 'foodmenu-core' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .main-title' => 'color: {{VALUE}}',
 				],
@@ -256,8 +256,8 @@ class SectionTitle extends ElementorBase {
 			'title_color_two',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Color 2', 'rawadd-core' ),
-				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'rawadd-core' ),
+				'label'       => esc_html__( 'Color 2', 'foodmenu-core' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'foodmenu-core' ),
 				'selectors'   => [
 					'body {{WRAPPER}} .section-title-wrapper .main-title span' => 'color: {{VALUE}}',
 				],
@@ -277,7 +277,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'subtitle_settings',
 			[
-				'label' => esc_html__( 'Sub Title Settings', 'rawadd-core' ),
+				'label' => esc_html__( 'Sub Title Settings', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -286,7 +286,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typo',
-				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
+				'label'    => esc_html__( 'Typography', 'foodmenu-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .top-sub-title',
 			]
 		);
@@ -294,7 +294,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'subtitle_margin',
 			[
-				'label'              => __( 'Margin', 'rawadd-core' ),
+				'label'              => __( 'Margin', 'foodmenu-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -315,7 +315,7 @@ class SectionTitle extends ElementorBase {
 			'subtitle_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Color', 'foodmenu-core' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title' => 'color: {{VALUE}}',
 				],
@@ -325,7 +325,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_heading',
 			[
-				'label'     => __( 'Icon Setting', 'raw-addons' ),
+				'label'     => __( 'Icon Setting', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -335,14 +335,14 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_position',
 			[
-				'label'   => __( 'Icon Visibility', 'rawadd-core' ),
+				'label'   => __( 'Icon Visibility', 'foodmenu-core' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'none',
 				'options' => [
-					'left'  => __( 'Left', 'rawadd-core' ),
-					'right' => __( 'Right', 'rawadd-core' ),
-					'both'  => __( 'Both', 'rawadd-core' ),
-					'none'  => __( 'None', 'rawadd-core' ),
+					'left'  => __( 'Left', 'foodmenu-core' ),
+					'right' => __( 'Right', 'foodmenu-core' ),
+					'both'  => __( 'Both', 'foodmenu-core' ),
+					'none'  => __( 'None', 'foodmenu-core' ),
 				],
 			]
 		);
@@ -377,7 +377,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_size',
 			[
-				'label'     => __( 'Icon Size (px)', 'raw-addons' ),
+				'label'     => __( 'Icon Size (px)', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
 				'min'       => 0,
 				'max'       => 50,
@@ -396,7 +396,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_gap',
 			[
-				'label'     => __( 'Icon Gap (px)', 'raw-addons' ),
+				'label'     => __( 'Icon Gap (px)', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
 				'min'       => 0,
 				'max'       => 50,
@@ -414,7 +414,7 @@ class SectionTitle extends ElementorBase {
 			'subtitle_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Icon Color', 'foodmenu-core' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title i'        => 'color: {{VALUE}}',
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title svg path' => 'fill: {{VALUE}}',
@@ -438,7 +438,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'description_settings',
 			[
-				'label' => esc_html__( 'Description Settings', 'rawadd-core' ),
+				'label' => esc_html__( 'Description Settings', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -447,7 +447,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typo',
-				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
+				'label'    => esc_html__( 'Typography', 'foodmenu-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .description',
 			]
 		);
@@ -455,7 +455,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'description_margin',
 			[
-				'label'              => __( 'Margin', 'rawadd-core' ),
+				'label'              => __( 'Margin', 'foodmenu-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -476,7 +476,7 @@ class SectionTitle extends ElementorBase {
 			'description_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Color', 'foodmenu-core' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .description' => 'color: {{VALUE}}',
 				],
@@ -496,7 +496,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'background_title_settings',
 			[
-				'label' => esc_html__( 'Background Title Settings', 'rawadd-core' ),
+				'label' => esc_html__( 'Background Title Settings', 'foodmenu-core' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -505,7 +505,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'background_title_typo',
-				'label'    => esc_html__( 'Typography', 'rawadd-core' ),
+				'label'    => esc_html__( 'Typography', 'foodmenu-core' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .background-title',
 			]
 		);
@@ -513,12 +513,12 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title_style',
 			[
-				'label'   => __( 'Title Style', 'rawadd-core' ),
+				'label'   => __( 'Title Style', 'foodmenu-core' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'solid',
 				'options' => [
-					'solid'   => __( 'Solid', 'rawadd-core' ),
-					'outline' => __( 'Outline', 'rawadd-core' ),
+					'solid'   => __( 'Solid', 'foodmenu-core' ),
+					'outline' => __( 'Outline', 'foodmenu-core' ),
 				],
 			]
 		);
@@ -526,7 +526,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_border_width',
 			[
-				'label'      => __( 'Outline Width', 'rawadd-core' ),
+				'label'      => __( 'Outline Width', 'foodmenu-core' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -548,7 +548,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_opacity',
 			[
-				'label'      => __( 'Opacity', 'rawadd-core' ),
+				'label'      => __( 'Opacity', 'foodmenu-core' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -567,7 +567,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'background_title_position',
 			[
-				'label'              => __( 'Position', 'rawadd-core' ),
+				'label'              => __( 'Position', 'foodmenu-core' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'default'            => [
@@ -588,7 +588,7 @@ class SectionTitle extends ElementorBase {
 			'background_title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'rawadd-core' ),
+				'label'     => esc_html__( 'Color', 'foodmenu-core' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .background-title' => 'color: {{VALUE}}; -webkit-text-stroke-color:{{VALUE}};',
 				],
@@ -604,7 +604,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_heading',
 			[
-				'label'     => esc_html__( 'Animation Settings', 'raw-addons' ),
+				'label'     => esc_html__( 'Animation Settings', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -613,10 +613,10 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_enable_animation',
 			[
-				'label'        => esc_html__( 'Enable Animation', 'raw-addons' ),
+				'label'        => esc_html__( 'Enable Animation', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'raw-addons' ),
-				'label_off'    => __( 'No', 'raw-addons' ),
+				'label_on'     => __( 'Yes', 'tlp-food-menu' ),
+				'label_off'    => __( 'No', 'tlp-food-menu' ),
 				'default'      => false,
 				'return_value' => 'yes',
 			]
@@ -626,16 +626,16 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_split',
 			[
-				'label'        => esc_html__( 'Split words', 'raw-addons' ),
+				'label'        => esc_html__( 'Split words', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'On', 'raw-addons' ),
-				'label_off'    => __( 'Off', 'raw-addons' ),
+				'label_on'     => __( 'On', 'tlp-food-menu' ),
+				'label_off'    => __( 'Off', 'tlp-food-menu' ),
 				'default'      => false,
 				'return_value' => 'yes',
 				'condition'    => [
 					$id . '_enable_animation' => 'yes',
 				],
-                'description' => esc_html__( 'Animation apply for each character. Any HTML markup wont work if you enable this feature.', 'raw-addons' ),
+                'description' => esc_html__( 'Animation apply for each character. Any HTML markup wont work if you enable this feature.', 'tlp-food-menu' ),
 			]
 		);
 
@@ -643,7 +643,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_animation',
 			[
-				'label'              => esc_html__( 'Animation', 'raw-addons' ),
+				'label'              => esc_html__( 'Animation', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::ANIMATION,
 				'frontend_available' => true,
 				'render_type'        => 'template',
@@ -658,17 +658,17 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_duration',
 			[
-				'label'       => esc_html__( 'Speed', 'raw-addons' ),
+				'label'       => esc_html__( 'Speed', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
-					'500'  => esc_html__( 'Faster (500ms)', 'raw-addons' ),
-					'750'  => esc_html__( 'Fast (750ms)', 'raw-addons' ),
-					'1500' => esc_html__( 'Slow (1500ms)', 'raw-addons' ),
-					'2000' => esc_html__( 'Slower (2000ms)', 'raw-addons' ),
-					'3000' => esc_html__( 'Very Slow (3000ms)', 'raw-addons' ),
-					'4000' => esc_html__( '3000ms', 'raw-addons' ),
-					'5000' => esc_html__( '5000ms', 'raw-addons' ),
+					'1250' => esc_html__( 'Default (1250ms)', 'tlp-food-menu' ),
+					'500'  => esc_html__( 'Faster (500ms)', 'tlp-food-menu' ),
+					'750'  => esc_html__( 'Fast (750ms)', 'tlp-food-menu' ),
+					'1500' => esc_html__( 'Slow (1500ms)', 'tlp-food-menu' ),
+					'2000' => esc_html__( 'Slower (2000ms)', 'tlp-food-menu' ),
+					'3000' => esc_html__( 'Very Slow (3000ms)', 'tlp-food-menu' ),
+					'4000' => esc_html__( '3000ms', 'tlp-food-menu' ),
+					'5000' => esc_html__( '5000ms', 'tlp-food-menu' ),
 				],
 				'render_type' => 'template',
 				'default'     => '500',
@@ -684,7 +684,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			$id . '_delay',
 			[
-				'label'       => esc_html__( 'Delay', 'raw-addons' ) . ' (ms)',
+				'label'       => esc_html__( 'Delay', 'tlp-food-menu' ) . ' (ms)',
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => $delay,
 				'min'         => 0,
@@ -702,7 +702,7 @@ class SectionTitle extends ElementorBase {
 
 	protected function main_title_render( $data ) {
 		$animation_settings = wp_json_encode( [ '_animation' => $data['main_title_animation'] ] );
-		$allowed_tags       = apply_filters( 'raw_addons_allowed_html_headings_tag', [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div' ] );
+		$allowed_tags       = apply_filters( 'food_menu_allowed_html_headings_tag', [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div' ] );
 		$title_tag          = in_array( strtolower( $data['main_title_tag'] ), $allowed_tags, true ) ? $data['main_title_tag'] : 'div';
 
 		$enable_animation = $data['main_title_enable_animation'] === 'yes';

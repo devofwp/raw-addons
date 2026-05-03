@@ -1,7 +1,7 @@
 <?php
 /**
  * List Layout 1
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  *
@@ -15,8 +15,8 @@
  * @var  $entry_footer
  */
 
-use RawAddons\Modules\Thumbnail;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Modules\Thumbnail;
+use TLPFoodMenu\Helper\Fns;
 ?>
 
 <div class="article-inner-wrapper">

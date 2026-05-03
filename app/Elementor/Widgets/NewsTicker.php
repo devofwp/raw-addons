@@ -1,16 +1,16 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
-use RawAddons\Helper\Fns;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Traits\QueryTraits;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Traits\QueryTraits;
 use Elementor\Group_Control_Typography;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,13 +33,13 @@ class NewsTicker extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = __( 'News Ticker', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-news-ticker';
+		$this->foodmenu_name = __( 'News Ticker', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-news-ticker';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'rawadd-newsticker' ];
+		return [ 'foodmenu-newsticker' ];
 	}
 
 	/**
@@ -60,7 +60,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'raw-addons' ),
+				'label' => esc_html__( 'General', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -68,51 +68,51 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'type'         => 'raw-addons-image-select',
-				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
-				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
+				'type'         => 'tlp-food-menu-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'tlp-food-menu' ),
+				'description'  => esc_html__( 'Choose layout', 'tlp-food-menu' ),
 				'options'      => [
 					'1' => [
-						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
+						'title' => esc_html__( 'Layout 1', 'tlp-food-menu' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-1.svg' ) ),
 					],
 					'2' => [
-						'title'  => esc_html__( 'Layout 2', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 2', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-2.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'3' => [
-						'title'  => esc_html__( 'Layout 3', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 3', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-3.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'4' => [
-						'title'  => esc_html__( 'Layout 4', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 4', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-4.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'5' => [
-						'title'  => esc_html__( 'Layout 5', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 5', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-5.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'6' => [
-						'title'  => esc_html__( 'Layout 6', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 6', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-6.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'7' => [
-						'title'  => esc_html__( 'Layout 7', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 7', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-7.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 					'8' => [
-						'title'  => esc_html__( 'Layout 8', 'raw-addons' ),
+						'title'  => esc_html__( 'Layout 8', 'tlp-food-menu' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/ticker/newsticker-7.svg' ) ),
-						'is_pro' => ! rawAddons()->has_pro()
+						'is_pro' => ! TLPFoodMenu()->has_pro()
 					],
 				],
-				'classes'      => 'raw-addons-col-2',
+				'classes'      => 'tlp-food-menu-col-2',
 				'default'      => '1',
 				'prefix_class' => 'ticker-style-',
 				'render_type'  => 'template',
@@ -122,16 +122,16 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'breaking_title',
 			[
-				'label'   => esc_html__( 'Breaking Title', 'raw-addons' ),
+				'label'   => esc_html__( 'Breaking Title', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Breaking News', 'raw-addons' ),
+				'default' => esc_html__( 'Breaking News', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'ticker_settings',
 			[
-				'label' => esc_html__( 'Ticker Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Ticker Settings', 'tlp-food-menu' ),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -139,16 +139,16 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'effect',
 			[
-				'label'   => esc_html__( 'Effect', 'raw-addons' ),
+				'label'   => esc_html__( 'Effect', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'slide-left'  => esc_html__( 'Slide Left', 'raw-addons' ),
-					'slide-down'  => esc_html__( 'Slide Down', 'raw-addons' ),
-					'slide-up'    => esc_html__( 'Slide Up', 'raw-addons' ),
-					'slide-right' => esc_html__( 'Slide Right', 'raw-addons' ),
-					'typography'  => esc_html__( 'Typography', 'raw-addons' ),
-					'scroll'      => esc_html__( 'Scroll', 'raw-addons' ),
-					'fade'        => esc_html__( 'Fade', 'raw-addons' ),
+					'slide-left'  => esc_html__( 'Slide Left', 'tlp-food-menu' ),
+					'slide-down'  => esc_html__( 'Slide Down', 'tlp-food-menu' ),
+					'slide-up'    => esc_html__( 'Slide Up', 'tlp-food-menu' ),
+					'slide-right' => esc_html__( 'Slide Right', 'tlp-food-menu' ),
+					'typography'  => esc_html__( 'Typography', 'tlp-food-menu' ),
+					'scroll'      => esc_html__( 'Scroll', 'tlp-food-menu' ),
+					'fade'        => esc_html__( 'Fade', 'tlp-food-menu' ),
 				],
 				'default' => 'slide-left',
 			]
@@ -157,12 +157,12 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'position',
 			[
-				'label'   => esc_html__( 'Position', 'raw-addons' ),
+				'label'   => esc_html__( 'Position', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					''             => esc_html__( 'Default', 'raw-addons' ),
-					'fixed-top'    => esc_html__( 'Fixed Top', 'raw-addons' ),
-					'fixed-bottom' => esc_html__( 'Fixed Bottom', 'raw-addons' ),
+					''             => esc_html__( 'Default', 'tlp-food-menu' ),
+					'fixed-top'    => esc_html__( 'Fixed Top', 'tlp-food-menu' ),
+					'fixed-bottom' => esc_html__( 'Fixed Bottom', 'tlp-food-menu' ),
 				],
 				'default' => '',
 			]
@@ -190,7 +190,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'left_pos',
 			[
-				'label'      => __( 'Left', 'raw-addons' ),
+				'label'      => __( 'Left', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -200,7 +200,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'left: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -208,7 +208,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'top_pos',
 			[
-				'label'      => __( 'Top', 'raw-addons' ),
+				'label'      => __( 'Top', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -218,7 +218,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -226,7 +226,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'right_pos',
 			[
-				'label'      => __( 'Right', 'raw-addons' ),
+				'label'      => __( 'Right', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -236,14 +236,14 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
 		$this->add_responsive_control(
 			'bottom_pos',
 			[
-				'label'      => __( 'Bottom', 'raw-addons' ),
+				'label'      => __( 'Bottom', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -253,7 +253,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -265,12 +265,12 @@ class NewsTicker extends ElementorBase {
 			'height',
 			[
 				'type'        => Controls_Manager::NUMBER,
-				'label'       => esc_html__( 'Height', 'raw-addons' ),
+				'label'       => esc_html__( 'Height', 'tlp-food-menu' ),
 				'placeholder' => 20,
 				'min'         => 16,
 				'render_type' => 'template',
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'height: {{VALUE}}px;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'height: {{VALUE}}px;',
 				]
 			]
 		);
@@ -279,9 +279,9 @@ class NewsTicker extends ElementorBase {
 			'controls_visibility',
 			[
 				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label'     => esc_html__( 'Controls Button Visibility', 'raw-addons' ),
-				'label_on'  => esc_html__( 'On', 'raw-addons' ),
-				'label_off' => esc_html__( 'Off', 'raw-addons' ),
+				'label'     => esc_html__( 'Controls Button Visibility', 'tlp-food-menu' ),
+				'label_on'  => esc_html__( 'On', 'tlp-food-menu' ),
+				'label_off' => esc_html__( 'Off', 'tlp-food-menu' ),
 				'default'   => 'yes',
 			]
 		);
@@ -290,9 +290,9 @@ class NewsTicker extends ElementorBase {
 			'pause_visibility',
 			[
 				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label'     => esc_html__( 'Pause Button Visibility', 'raw-addons' ),
-				'label_on'  => esc_html__( 'On', 'raw-addons' ),
-				'label_off' => esc_html__( 'Off', 'raw-addons' ),
+				'label'     => esc_html__( 'Pause Button Visibility', 'tlp-food-menu' ),
+				'label_on'  => esc_html__( 'On', 'tlp-food-menu' ),
+				'label_off' => esc_html__( 'Off', 'tlp-food-menu' ),
 				'default'   => 'yes',
 				'condition' => [
 					'controls_visibility' => 'yes',
@@ -304,9 +304,9 @@ class NewsTicker extends ElementorBase {
 		    'ticker_primary_color',
 		    [
 		        'type'      => Controls_Manager::COLOR,
-		        'label'     => esc_html__( 'Primary Color', 'neuzin-core' ),
+		        'label'     => esc_html__( 'Primary Color', 'tlp-food-menu' ),
 		        'selectors' => [
-		            'body {{WRAPPER}} .rawadd-breaking-news-ticker' => '--ticker-primary-color: {{VALUE}};',
+		            'body {{WRAPPER}} .foodmenu-breaking-news-ticker' => '--ticker-primary-color: {{VALUE}};',
 		        ],
 		    ]
 		);
@@ -315,9 +315,9 @@ class NewsTicker extends ElementorBase {
 		    'ticker_secondary_color',
 		    [
 		        'type'      => Controls_Manager::COLOR,
-		        'label'     => esc_html__( 'Secondary Color', 'neuzin-core' ),
+		        'label'     => esc_html__( 'Secondary Color', 'tlp-food-menu' ),
 		        'selectors' => [
-		            'body {{WRAPPER}} .rawadd-breaking-news-ticker' => '--ticker-secondary-color: {{VALUE}};',
+		            'body {{WRAPPER}} .foodmenu-breaking-news-ticker' => '--ticker-secondary-color: {{VALUE}};',
 		        ],
 		    ]
 		);
@@ -329,7 +329,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_section(
 			'breaking_settings',
 			[
-				'label' => __( 'Breaking Title', 'raw-addons' ),
+				'label' => __( 'Breaking Title', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -338,31 +338,31 @@ class NewsTicker extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label',
 			]
 		);
 
 		$this->add_responsive_control(
 			'breaking_title_radius',
 			[
-				'label'      => __( 'Radius', 'raw-addons' ),
+				'label'      => __( 'Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 		$this->add_responsive_control(
 			'breaking_title_padding',
 			[
-				'label'              => __( 'padding', 'raw-addons' ),
+				'label'              => __( 'padding', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'allowed_dimensions' => 'horizontal',
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -371,9 +371,9 @@ class NewsTicker extends ElementorBase {
 			'breaking_title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label' => 'color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -382,9 +382,9 @@ class NewsTicker extends ElementorBase {
 			'breaking_title_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'label'     => esc_html__( 'Background', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'background-color: {{VALUE}} !important;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label' => 'background-color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -392,7 +392,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'breaking_title_tune',
 			[
-				'label'      => __( 'Title Offset Y', 'raw-addons' ),
+				'label'      => __( 'Title Offset Y', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -403,7 +403,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label' => 'transform: translateY({{SIZE}}px);',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label' => 'transform: translateY({{SIZE}}px);',
 				],
 			]
 		);
@@ -412,14 +412,14 @@ class NewsTicker extends ElementorBase {
 			'breaking_title_icon_heading',
 			[
 				'type'  => Controls_Manager::HEADING,
-				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Icon Settings', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'breaking_icon',
 			[
-				'label'            => __( 'Breaking Icon', 'raw-addons' ),
+				'label'            => __( 'Breaking Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',
@@ -434,13 +434,13 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'breaking_icon_post',
 			[
-				'label'     => __( 'Icon Position', 'raw-addons' ),
+				'label'     => __( 'Icon Position', 'tlp-food-menu' ),
 				'type'      => \Elementor\Controls_Manager::SELECT,
 				'default'   => 'left',
 				'options'   => [
-					'left'  => esc_html__( 'Left', 'raw-addons' ),
-					'right' => esc_html__( 'Right', 'raw-addons' ),
-					'both'  => esc_html__( 'Both', 'raw-addons' ),
+					'left'  => esc_html__( 'Left', 'tlp-food-menu' ),
+					'right' => esc_html__( 'Right', 'tlp-food-menu' ),
+					'both'  => esc_html__( 'Both', 'tlp-food-menu' ),
 				],
 				'condition' => [
 					'breaking_icon[value]!' => '',
@@ -452,9 +452,9 @@ class NewsTicker extends ElementorBase {
 			'breaking_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label .elementor-icon' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'breaking_icon[value]!' => '',
@@ -465,7 +465,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'breaking_icon_size',
 			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'label'      => __( 'Icon Size', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -476,7 +476,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'breaking_icon[value]!' => '',
@@ -487,7 +487,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'breaking_icon_tune',
 			[
-				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
+				'label'      => __( 'Icon Offset Y', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -498,7 +498,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
 				],
 				'condition'  => [
 					'breaking_icon[value]!' => '',
@@ -514,7 +514,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_section(
 			'post_title_settings',
 			[
-				'label' => __( 'Post Title', 'raw-addons' ),
+				'label' => __( 'Post Title', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 
 			]
@@ -524,8 +524,8 @@ class NewsTicker extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'post_title_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a',
+				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news a',
 			]
 		);
 
@@ -533,9 +533,9 @@ class NewsTicker extends ElementorBase {
 			'post_title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news a' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -544,16 +544,16 @@ class NewsTicker extends ElementorBase {
 			'post_title_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news a:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
 		$this->add_responsive_control(
 			'post_title_tune',
 			[
-				'label'      => __( 'Title Offset Y', 'raw-addons' ),
+				'label'      => __( 'Title Offset Y', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -564,7 +564,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news a' => 'transform: translateY({{SIZE}}px);',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news a' => 'transform: translateY({{SIZE}}px);',
 				],
 			]
 		);
@@ -572,14 +572,14 @@ class NewsTicker extends ElementorBase {
 			'post_title_icon_heading',
 			[
 				'type'  => Controls_Manager::HEADING,
-				'label' => esc_html__( 'Icon Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Icon Settings', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'post_title_icon',
 			[
-				'label'            => __( 'Post Title Icon', 'raw-addons' ),
+				'label'            => __( 'Post Title Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'skin'             => 'inline',
 				'label_block'      => false,
@@ -595,9 +595,9 @@ class NewsTicker extends ElementorBase {
 			'post_title_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news .elementor-icon' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'post_title_icon[value]!' => '',
@@ -608,7 +608,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'post_title_size',
 			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'label'      => __( 'Icon Size', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -619,7 +619,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'post_title_icon[value]!' => '',
@@ -630,7 +630,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'title_icon_tune',
 			[
-				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
+				'label'      => __( 'Icon Offset Y', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -641,7 +641,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'transform: translateY({{SIZE}}px);',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news .elementor-icon' => 'transform: translateY({{SIZE}}px);',
 				],
 				'condition'  => [
 					'post_title_icon[value]!' => '',
@@ -653,11 +653,11 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'title_spacing',
 			[
-				'label'              => __( 'Icon Spacing', 'neuzin-core' ),
+				'label'              => __( 'Icon Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-news .elementor-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-news .elementor-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'horizontal',
 				'default'            => [
@@ -682,7 +682,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_section(
 			'controls_settings',
 			[
-				'label' => __( 'Controls', 'raw-addons' ),
+				'label' => __( 'Controls', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -691,11 +691,11 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'Controls_wrap_radius',
 			[
-				'label'      => __( 'Controls Wrapper Radius', 'raw-addons' ),
+				'label'      => __( 'Controls Wrapper Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -703,11 +703,11 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'button_radius',
 			[
-				'label'      => __( 'Controls Button Radius', 'raw-addons' ),
+				'label'      => __( 'Controls Button Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -715,7 +715,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'button_width',
 			[
-				'label'      => __( 'Button Width', 'neuzin-core' ),
+				'label'      => __( 'Button Width', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -726,7 +726,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'width:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button' => 'width:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -734,7 +734,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'button_height',
 			[
-				'label'      => __( 'Button Height', 'neuzin-core' ),
+				'label'      => __( 'Button Height', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -745,7 +745,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'height:{{SIZE}}{{UNIT}};max-height:100%;',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button' => 'height:{{SIZE}}{{UNIT}};max-height:100%;',
 				],
 			]
 		);
@@ -753,7 +753,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'btn_wrapper_position',
 			[
-				'label'      => __( 'Button Horizontal Position', 'neuzin-core' ),
+				'label'      => __( 'Button Horizontal Position', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -764,7 +764,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => '--raadd-ticker-pos:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls' => '--raadd-ticker-pos:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -773,7 +773,7 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'button_gap',
 			[
-				'label'      => __( 'Button Gap', 'neuzin-core' ),
+				'label'      => __( 'Button Gap', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -784,7 +784,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls' => 'gap:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls' => 'gap:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -796,7 +796,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_tab(
 			'controls_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
@@ -804,9 +804,9 @@ class NewsTicker extends ElementorBase {
 			'controls_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -815,9 +815,9 @@ class NewsTicker extends ElementorBase {
 			'controls_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -828,7 +828,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_tab(
 			'controls_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
@@ -836,9 +836,9 @@ class NewsTicker extends ElementorBase {
 			'controls_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -847,9 +847,9 @@ class NewsTicker extends ElementorBase {
 			'controls_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker .ticker-controls button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker .ticker-controls button:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -865,7 +865,7 @@ class NewsTicker extends ElementorBase {
 		$this->start_controls_section(
 			'wrapper_settings',
 			[
-				'label' => __( 'Wrapper', 'raw-addons' ),
+				'label' => __( 'Wrapper', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 
 			]
@@ -875,9 +875,9 @@ class NewsTicker extends ElementorBase {
 			'wrapper_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'label'     => esc_html__( 'Background', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-breaking-news-ticker' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-breaking-news-ticker' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -886,18 +886,18 @@ class NewsTicker extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'wrap_border',
-				'selector' => '{{WRAPPER}} .rawadd-breaking-news-ticker',
+				'selector' => '{{WRAPPER}} .foodmenu-breaking-news-ticker',
 			]
 		);
 
 		$this->add_responsive_control(
 			'box_radius',
 			[
-				'label'      => __( 'Radius', 'raw-addons' ),
+				'label'      => __( 'Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'body {{WRAPPER}} .rawadd-breaking-news-ticker' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+					'body {{WRAPPER}} .foodmenu-breaking-news-ticker' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
 				],
 			]
 		);

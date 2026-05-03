@@ -5,15 +5,15 @@
  * Renders the post layout for the RawAdd Gutenberg block based on passed attributes.
  * Handles WP_Query setup, post metadata display, content rendering, and output buffering.
  *
- * @package RawAddons\Blocks\Renderer
+ * @package TLPFoodMenu\Blocks\Renderer
  */
 
-namespace RawAddons\Blocks\Renderer;
+namespace TLPFoodMenu\Blocks\Renderer;
 
-use RawAddons\Helper\Fns;
-use RawAddons\Modules\Thumbnail;
-use RawAddons\Traits\SingletonTraits;
-use RawAddons\Modules\PostMeta;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Modules\Thumbnail;
+use TLPFoodMenu\Traits\SingletonTraits;
+use TLPFoodMenu\Modules\PostMeta;
 
 /**
  * Class PostRenderer
@@ -96,12 +96,12 @@ class PostRenderer {
 	 */
 	private function post_clsss() {
 		$layout          = 'layout-' . $this->attributes['layout'];
-		$blog_meta_style = 'meta-style-default';// rawadd_option( 'rawadd_blog_meta_style' );
+		$blog_meta_style = 'meta-style-default';// foodmenu_option( 'foodmenu_blog_meta_style' );
 		$cat_class       = 'cat-different-color';
 
 		return Fns::class_list(
 			[
-				'rawadd-post-card blog-list is-above-meta col-lg-12',
+				'foodmenu-post-card blog-list is-above-meta col-lg-12',
 				$layout,
 				$cat_class,
 				$blog_meta_style,
@@ -171,7 +171,7 @@ class PostRenderer {
 					<header class="entry-header">
 						<?php
 						if ( 'on' === $show_category ) {
-							// rawadd_separate_meta( $this->attributes['postType'], [ 'category' ] );
+							// foodmenu_separate_meta( $this->attributes['postType'], [ 'category' ] );
 
 							$post_meta = [
 								'separate_tax_meta' => [ 'category' ],
@@ -211,14 +211,14 @@ class PostRenderer {
 	public function render() {
 		ob_start();
 		if ( $this->query->have_posts() ) {
-			echo "<div class='rawadd-post-widget'>";
+			echo "<div class='foodmenu-post-widget'>";
 			while ( $this->query->have_posts() ) {
 				$this->query->the_post();
 				$this->render_article();
 			}
 			echo '</div>';
 		} else {
-			echo '<p>' . esc_html__( 'No posts found.', 'rawadd-core' ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found.', 'foodmenu-core' ) . '</p>';
 		}
 
 		wp_reset_postdata();

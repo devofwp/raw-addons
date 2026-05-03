@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  DevOfWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  *
@@ -28,12 +28,12 @@
  * @var $read_more_btn_text
  */
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 use Elementor\Icons_Manager;
 $thumbnail_size = 'full';
 ?>
 
-<div class="rawadd-info-box-wrapper <?php echo esc_attr( $layout )?>">
+<div class="foodmenu-info-box-wrapper <?php echo esc_attr( $layout )?>">
     <div class="service-box">
 	    <?php if ( ! empty( $content ) ) : ?>
             <div class="text"><?php echo wp_kses_post( $content ); ?></div>

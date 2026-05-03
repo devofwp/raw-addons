@@ -9,7 +9,7 @@
 
 namespace radiustheme\HomListi_Core;
 
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 $image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'large';
 ?>
 <div class="item">

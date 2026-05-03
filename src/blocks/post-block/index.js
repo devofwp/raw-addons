@@ -2,8 +2,8 @@ import { registerBlockType } from '@wordpress/blocks';
 import {__} from "@wordpress/i18n";
 import Edit from './edit';
 
-registerBlockType("rawadd/post-block", {
-    title: __("RawAdd: Blog Post", "rawadd-core-pro"),
+registerBlockType("foodmenu/post-block", {
+    title: __("RawAdd: Blog Post", "foodmenu-core-pro"),
     category: "widgets",
     apiVersion: 2,
     description: "The post grid block, RawAdd: Blog Post",

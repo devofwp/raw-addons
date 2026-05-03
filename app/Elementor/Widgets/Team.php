@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
@@ -15,8 +15,8 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Utils;
-use RawAddons\Abstracts\ElementorBase;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -33,8 +33,8 @@ class Team extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Team', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-team';
+		$this->foodmenu_name = esc_html__( 'Team', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-team';
 		parent::__construct( $data, $args );
 	}
 
@@ -50,9 +50,9 @@ class Team extends ElementorBase {
 
 	protected function team_grid() {
 		$this->start_controls_section(
-			'rawadd_team_grid',
+			'foodmenu_team_grid',
 			[
-				'label' => esc_html__( 'Team Grid', 'raw-addons' ),
+				'label' => esc_html__( 'Team Grid', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -60,13 +60,13 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'        => esc_html__( 'Style', 'raw-addons' ),
+				'label'        => esc_html__( 'Style', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'style-1',
 				'options'      => [
-					'style-1' => __( 'Style 1', 'raw-addons' ),
-					'style-2' => __( 'Style 2', 'raw-addons' ),
-					'style-3' => __( 'Style 3', 'raw-addons' ),
+					'style-1' => __( 'Style 1', 'tlp-food-menu' ),
+					'style-2' => __( 'Style 2', 'tlp-food-menu' ),
+					'style-3' => __( 'Style 3', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'team-',
 				'render_type'  => 'template',
@@ -76,14 +76,14 @@ class Team extends ElementorBase {
 		/*$this->add_control(
 			'presets',
 			[
-				'label'   => esc_html__( 'Presets', 'raw-addons' ),
+				'label'   => esc_html__( 'Presets', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'preset-1',
 				'options' => [
-					'preset-1' => __( 'Preset 1', 'raw-addons' ),
-					'preset-2' => __( 'Preset 2', 'raw-addons' ),
-					'preset-3' => __( 'Preset 3', 'raw-addons' ),
-					'preset-4' => __( 'Preset 4', 'raw-addons' ),
+					'preset-1' => __( 'Preset 1', 'tlp-food-menu' ),
+					'preset-2' => __( 'Preset 2', 'tlp-food-menu' ),
+					'preset-3' => __( 'Preset 3', 'tlp-food-menu' ),
+					'preset-4' => __( 'Preset 4', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'team-',
 				'render_type' => 'template',
@@ -93,7 +93,7 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'image',
 			[
-				'label'   => __( 'Team Image', 'raw-addons' ),
+				'label'   => __( 'Team Image', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [
 					'url' => Utils::get_placeholder_image_src(),
@@ -114,39 +114,39 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'team_name',
 			[
-				'label'       => __( 'Team Name', 'raw-addons' ),
+				'label'       => __( 'Team Name', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. John Doe', 'raw-addons' ),
-				'default'     => __( 'John Doe', 'raw-addons' ),
+				'placeholder' => __( 'E.g. John Doe', 'tlp-food-menu' ),
+				'default'     => __( 'John Doe', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'designation',
 			[
-				'label'       => __( 'Designation', 'raw-addons' ),
+				'label'       => __( 'Designation', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. Creative Designer', 'raw-addons' ),
-				'default'     => __( 'Creative Designer', 'raw-addons' ),
+				'placeholder' => __( 'E.g. Creative Designer', 'tlp-food-menu' ),
+				'default'     => __( 'Creative Designer', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'company_name',
 			[
-				'label'       => __( 'Company Name', 'raw-addons' ),
+				'label'       => __( 'Company Name', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. Eco Builders', 'raw-addons' ),
-				'default'     => __( 'Eco Builders', 'raw-addons' ),
+				'placeholder' => __( 'E.g. Eco Builders', 'tlp-food-menu' ),
+				'default'     => __( 'Eco Builders', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'company_url',
 			[
-				'label'         => __( 'Company Link', 'raw-addons' ),
+				'label'         => __( 'Company Link', 'tlp-food-menu' ),
 				'type'          => Controls_Manager::URL,
-				'placeholder'   => __( 'Company link', 'raw-addons' ),
+				'placeholder'   => __( 'Company link', 'tlp-food-menu' ),
 				'show_external' => true,
 				'default'       => [
 					'url'         => '',
@@ -163,10 +163,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'team_phone',
 			[
-				'label'       => __( 'Phone', 'raw-addons' ),
+				'label'       => __( 'Phone', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( '+121 456 8976', 'raw-addons' ),
-				'default'     => __( '+121 456 8976', 'raw-addons' ),
+				'placeholder' => __( '+121 456 8976', 'tlp-food-menu' ),
+				'default'     => __( '+121 456 8976', 'tlp-food-menu' ),
 			]
 		);
 
@@ -174,16 +174,16 @@ class Team extends ElementorBase {
 
 		$repeater->add_control(
 			'social_title', [
-				'label'   => __( 'Title', 'raw-addons' ),
+				'label'   => __( 'Title', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => __( 'List Title', 'raw-addons' ),
+				'default' => __( 'List Title', 'tlp-food-menu' ),
 			]
 		);
 
 		$repeater->add_control(
 			'social_icon',
 			[
-				'label'   => __( 'Icon', 'raw-addons' ),
+				'label'   => __( 'Icon', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::ICONS,
 				'default' => [
 					'value'   => 'fab fa-facebook-f',
@@ -194,7 +194,7 @@ class Team extends ElementorBase {
 
 		$repeater->add_control(
 			'social_link', [
-				'label'       => __( 'Link ', 'raw-addons' ),
+				'label'       => __( 'Link ', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 			]
@@ -204,12 +204,12 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_list',
 			[
-				'label'       => __( 'Social Icon List', 'raw-addons' ),
+				'label'       => __( 'Social Icon List', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'social_title' => __( 'Facebook', 'raw-addons' ),
+						'social_title' => __( 'Facebook', 'tlp-food-menu' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-facebook-f',
 							'library' => 'fa-brands',
@@ -217,7 +217,7 @@ class Team extends ElementorBase {
 						'social_link'  => '#',
 					],
 					[
-						'social_title' => __( 'Twitter', 'raw-addons' ),
+						'social_title' => __( 'Twitter', 'tlp-food-menu' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-x-twitter',
 							'library' => 'fa-brands',
@@ -225,7 +225,7 @@ class Team extends ElementorBase {
 						'social_link'  => '#',
 					],
 					[
-						'social_title' => __( 'linkedin', 'raw-addons' ),
+						'social_title' => __( 'linkedin', 'tlp-food-menu' ),
 						'social_icon'  => [
 							'value'   => 'fab fa-linkedin-in',
 							'library' => 'fa-brands',
@@ -245,7 +245,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'image_settings',
 			[
-				'label' => esc_html__( 'Image Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Image Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -253,11 +253,11 @@ class Team extends ElementorBase {
 		$this->add_responsive_control(
 			'image_margin',
 			[
-				'label'      => __( 'Image Spacing', 'raw-addons' ),
+				'label'      => __( 'Image Spacing', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -265,11 +265,11 @@ class Team extends ElementorBase {
 		$this->add_responsive_control(
 			'image_padding',
 			[
-				'label'      => __( 'Image Padding', 'raw-addons' ),
+				'label'      => __( 'Image Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -277,11 +277,11 @@ class Team extends ElementorBase {
 		$this->add_responsive_control(
 			'image_radius',
 			[
-				'label'      => __( 'Image Radius', 'raw-addons' ),
+				'label'      => __( 'Image Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper :is(.team-img, img)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
+					'{{WRAPPER}} .foodmenu-team-wrapper :is(.team-img, img)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
 				],
 			]
 		);
@@ -304,7 +304,7 @@ class Team extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -314,7 +314,7 @@ class Team extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .rawadd-team-wrapper .team-img img',
+				'selector'  => '{{WRAPPER}} .foodmenu-team-wrapper .team-img img',
 				'separator' => 'before',
 			]
 		);
@@ -332,9 +332,9 @@ class Team extends ElementorBase {
 			'image_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -343,7 +343,7 @@ class Team extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .team-img img',
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .team-img img',
 			]
 		);
 
@@ -360,7 +360,7 @@ class Team extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -378,9 +378,9 @@ class Team extends ElementorBase {
 			'image_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -389,7 +389,7 @@ class Team extends ElementorBase {
 			Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'css_filters_hover',
-				'selector' => '{{WRAPPER}}:hover .rawadd-team-wrapper .team-img img',
+				'selector' => '{{WRAPPER}}:hover .foodmenu-team-wrapper .team-img img',
 			]
 		);
 
@@ -406,7 +406,7 @@ class Team extends ElementorBase {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-img:hover img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-img:hover img' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -422,7 +422,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'name_style',
 			[
-				'label' => __( 'Name Style', 'raw-addons' ),
+				'label' => __( 'Name Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -432,18 +432,18 @@ class Team extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'name_typography',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .team-name',
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .team-name',
 			]
 		);
 
 		$this->add_control(
 			'name_spacing',
 			[
-				'label'              => __( 'Name Spacing', 'raw-addons' ),
+				'label'              => __( 'Name Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -459,10 +459,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'name_color',
 			[
-				'label'     => __( 'Name Color', 'raw-addons' ),
+				'label'     => __( 'Name Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-name' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-name' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -474,7 +474,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'desig_style',
 			[
-				'label' => __( 'Designation Style', 'raw-addons' ),
+				'label' => __( 'Designation Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -484,18 +484,18 @@ class Team extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'desig_typography',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .item-subtitle',
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .item-subtitle',
 			]
 		);
 
 		$this->add_control(
 			'desig_spacing',
 			[
-				'label'              => __( 'Company Spacing', 'raw-addons' ),
+				'label'              => __( 'Company Spacing', 'tlp-food-menu' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .rawadd-team-wrapper .item-subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .item-subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -511,10 +511,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'desig_color',
 			[
-				'label'     => __( 'Company Color', 'raw-addons' ),
+				'label'     => __( 'Company Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .item-subtitle, {{WRAPPER}} .rawadd-team-wrapper .item-subtitle a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .item-subtitle, {{WRAPPER}} .foodmenu-team-wrapper .item-subtitle a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -526,7 +526,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'contact_style',
 			[
-				'label' => __( 'Contact Style', 'raw-addons' ),
+				'label' => __( 'Contact Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -536,17 +536,17 @@ class Team extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'contact_typography',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .team-contact .item-phn-no',
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .team-contact .item-phn-no',
 			]
 		);
 
 		$this->add_control(
 			'contact_color',
 			[
-				'label'     => __( 'Contact Color', 'raw-addons' ),
+				'label'     => __( 'Contact Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-contact .item-phn-no' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-contact .item-phn-no' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -554,10 +554,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'contact_icon_color',
 			[
-				'label'     => __( 'Contact Icon Color', 'raw-addons' ),
+				'label'     => __( 'Contact Icon Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-content .team-contact .item-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-content .team-contact .item-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -569,7 +569,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'social_icon_style_section',
 			[
-				'label' => __( 'Social Icon Style', 'raw-addons' ),
+				'label' => __( 'Social Icon Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -577,13 +577,13 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_style',
 			[
-				'label'        => esc_html__( 'Social Icon Style', 'raw-addons' ),
+				'label'        => esc_html__( 'Social Icon Style', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'circle',
 				'options'      => [
-					'default' => __( 'Default', 'raw-addons' ),
-					'circle'  => __( 'Circle', 'raw-addons' ),
-					'square'  => __( 'Square', 'raw-addons' ),
+					'default' => __( 'Default', 'tlp-food-menu' ),
+					'circle'  => __( 'Circle', 'tlp-food-menu' ),
+					'square'  => __( 'Square', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'social-style-',
 				'render_type'  => 'template'
@@ -593,13 +593,13 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_pos',
 			[
-				'label'        => esc_html__( 'Social Icon Position', 'raw-addons' ),
+				'label'        => esc_html__( 'Social Icon Position', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'default',
 				'options'      => [
-					'default'   => __( 'Default', 'raw-addons' ),
-					'top-right' => __( 'Top Right', 'raw-addons' ),
-					'top-left'  => __( 'Top Left', 'raw-addons' ),
+					'default'   => __( 'Default', 'tlp-food-menu' ),
+					'top-right' => __( 'Top Right', 'tlp-food-menu' ),
+					'top-left'  => __( 'Top Left', 'tlp-food-menu' ),
 				],
 				'prefix_class' => 'social-pos-',
 				'render_type'  => 'template'
@@ -609,7 +609,7 @@ class Team extends ElementorBase {
 			'icon_x_pos',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Horizontal Offset', 'raw-addons' ),
+				'label'      => esc_html__( 'Horizontal Offset', 'tlp-food-menu' ),
 				'size_units' => [ '%', 'px' ],
 				'range'      => [
 					'%'  => [
@@ -622,7 +622,7 @@ class Team extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'left: {{SIZE}}{{UNIT}}!important;',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social' => 'left: {{SIZE}}{{UNIT}}!important;',
 				],
 				'condition'  => [
 					'social_icon_pos' => [ 'top-right', 'top-left' ]
@@ -634,7 +634,7 @@ class Team extends ElementorBase {
 			'icon_y_pos',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Vertical Offset', 'raw-addons' ),
+				'label'      => esc_html__( 'Vertical Offset', 'tlp-food-menu' ),
 				'size_units' => [ '%', 'px' ],
 				'range'      => [
 					'%'  => [
@@ -647,7 +647,7 @@ class Team extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social' => 'top: {{SIZE}}{{UNIT}}!important;',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social' => 'top: {{SIZE}}{{UNIT}}!important;',
 				],
 				'condition'  => [
 					'social_icon_pos' => [ 'top-right', 'top-left' ]
@@ -659,7 +659,7 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_size',
 			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
+				'label'      => __( 'Icon Size', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -674,7 +674,7 @@ class Team extends ElementorBase {
 					'size' => 16,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .social-item .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-team-wrapper .social-item .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -687,18 +687,18 @@ class Team extends ElementorBase {
 		$this->start_controls_tab(
 			'social_icon_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'social_icon_color',
 			[
-				'label'     => __( 'Social Icon Color', 'raw-addons' ),
+				'label'     => __( 'Social Icon Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link' => 'color: {{VALUE}} !important',
-					'{{WRAPPER}} .rawadd-team-wrapper .team-name:after'                   => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social-dropdown .social-link' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-name:after'                   => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -706,10 +706,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_bg_color',
 			[
-				'label'     => __( 'Social Icon Background', 'raw-addons' ),
+				'label'     => __( 'Social Icon Background', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link' => 'background-color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social-dropdown .social-link' => 'background-color: {{VALUE}} !important',
 				],
 				'condition'    => [
 				    'social_icon_style!' => 'default'
@@ -722,17 +722,17 @@ class Team extends ElementorBase {
 		$this->start_controls_tab(
 			'social_icon_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'social_icon_color_hover',
 			[
-				'label'     => __( 'Social Icon Color Hover', 'raw-addons' ),
+				'label'     => __( 'Social Icon Color Hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown .social-link:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social-dropdown .social-link:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -740,10 +740,10 @@ class Team extends ElementorBase {
 		$this->add_control(
 			'social_icon_bg_color_hoer',
 			[
-				'label'     => __( 'Social Icon Background Hover', 'raw-addons' ),
+				'label'     => __( 'Social Icon Background Hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-social-dropdown  .social-link:hover' => 'background-color: {{VALUE}} !important',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-social-dropdown  .social-link:hover' => 'background-color: {{VALUE}} !important',
 				],
 				'condition'    => [
 					'social_icon_style!' => 'default'
@@ -763,7 +763,7 @@ class Team extends ElementorBase {
 		$this->start_controls_section(
 			'box_settings',
 			[
-				'label' => esc_html__( 'Box Settings', 'raw-addons' ),
+				'label' => esc_html__( 'Box Settings', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -772,19 +772,19 @@ class Team extends ElementorBase {
 		$this->add_responsive_control(
 			'text_align',
 			[
-				'label'        => __( 'Alignment', 'raw-addons' ),
+				'label'        => __( 'Alignment', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
+						'title' => __( 'Center', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -797,7 +797,7 @@ class Team extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'card_box_shadow',
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .team-block',
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .team-block',
 			]
 		);
 
@@ -805,15 +805,15 @@ class Team extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'card_bg_color',
-				'label'          => __( 'Background', 'raw-addons' ),
+				'label'          => __( 'Background', 'tlp-food-menu' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
+						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .rawadd-team-wrapper .team-block',
+				'selector'       => '{{WRAPPER}} .foodmenu-team-wrapper .team-block',
 			]
 		);
 
@@ -821,19 +821,19 @@ class Team extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'card_border',
-				'label'    => __( 'Card Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-team-wrapper .team-block',
+				'label'    => __( 'Card Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-team-wrapper .team-block',
 			]
 		);
 
 		$this->add_responsive_control(
 			'box_radius',
 			[
-				'label'      => __( 'Radius', 'raw-addons' ),
+				'label'      => __( 'Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-team-wrapper .team-block' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-team-wrapper .team-block' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);

@@ -8,7 +8,7 @@
  * @version 1.0
  */
 
-namespace RawAddons\Abstracts;
+namespace TLPFoodMenu\Abstracts;
 
 /**
  * Class BlockBase

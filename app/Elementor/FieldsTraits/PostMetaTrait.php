@@ -3,12 +3,12 @@
  * PostMetaTrait
  */
 
-namespace RawAddons\Elementor\FieldsTraits;
+namespace TLPFoodMenu\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
-use RawAddons\Helper\Fns;
+use TLPFoodMenu\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -30,7 +30,7 @@ trait PostMetaTrait {
 		$this->start_controls_section(
 			'meta_info_style',
 			[
-				'label'     => __( 'Meta Settings', 'raw-addons' ),
+				'label'     => __( 'Meta Settings', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'meta_visibility' => 'on',
@@ -41,33 +41,33 @@ trait PostMetaTrait {
 		$this->add_control(
 			'general_meta',
 			[
-				'label'       => __( 'General Meta', 'raw-addons' ),
+				'label'       => __( 'General Meta', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
 				'default'     => [ 'author', 'date', 'category' ],
-				'description' => __( 'Select general post meta.', 'raw-addons' ),
+				'description' => __( 'Select general post meta.', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'taxonomy_meta',
 			[
-				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
+				'label'       => __( 'Taxonomy Meta', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => Fns::post_tax_meta(),
 				'label_block' => true,
 				'default'     => [ 'category' ],
-				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'raw-addons' ),
+				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'author_avatar',
 			[
-				'label'   => esc_html__( 'Author Avatar', 'raw-addons' ),
+				'label'   => esc_html__( 'Author Avatar', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => false,
 			]
@@ -75,7 +75,7 @@ trait PostMetaTrait {
 		$this->add_control(
 			'author_prefix',
 			[
-				'label' => esc_html__( 'Author Prefix', 'raw-addons' ),
+				'label' => esc_html__( 'Author Prefix', 'tlp-food-menu' ),
 				'type'  => Controls_Manager::TEXT,
 			]
 		);
@@ -92,7 +92,7 @@ trait PostMetaTrait {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'meta_border',
-				'label'    => __( 'Border', 'raw-addons' ),
+				'label'    => __( 'Border', 'tlp-food-menu' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
 			]
 		);
@@ -104,17 +104,17 @@ trait PostMetaTrait {
 		$this->start_controls_tab(
 			'post_meta_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'meta_color',
 			[
-				'label'     => __( 'Meta Color', 'raw-addons' ),
+				'label'     => __( 'Meta Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-meta' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .food_menu-post-meta' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -122,10 +122,10 @@ trait PostMetaTrait {
 		$this->add_control(
 			'author_color',
 			[
-				'label'     => __( 'Author Color', 'raw-addons' ),
+				'label'     => __( 'Author Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-meta .author a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .food_menu-post-meta .author a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -135,17 +135,17 @@ trait PostMetaTrait {
 		$this->start_controls_tab(
 			'post_meta_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'link_hover_color',
 			[
-				'label'     => __( 'Meta Color:hover', 'raw-addons' ),
+				'label'     => __( 'Meta Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw_addons-post-meta a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .food_menu-post-meta a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -168,7 +168,7 @@ trait PostMetaTrait {
 		$this->start_controls_section(
 			'separate_meta_style',
 			[
-				'label'     => __( 'Separate Meta', 'raw-addons' ),
+				'label'     => __( 'Separate Meta', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'separate_meta_visibility' => 'on',
@@ -179,37 +179,37 @@ trait PostMetaTrait {
 		$this->add_control(
 			'separate_general_meta',
 			[
-				'label'       => __( 'General Meta', 'raw-addons' ),
+				'label'       => __( 'General Meta', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
 				'default'     => [ 'author', 'date', 'category' ],
-				'description' => __( 'Select general post meta.', 'raw-addons' ),
+				'description' => __( 'Select general post meta.', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'separate_tax_meta',
 			[
-				'label'       => __( 'Taxonomy Meta', 'raw-addons' ),
+				'label'       => __( 'Taxonomy Meta', 'tlp-food-menu' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => Fns::post_tax_meta(),
 				'label_block' => true,
 				'default'     => [ 'category' ],
-				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'raw-addons' ),
+				'description' => __( 'Please select relevant taxonomies corresponding to your chosen post type.', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'separate_meta_position',
 			[
-				'label'   => __( 'Separate Meta Position', 'raw-addons' ),
+				'label'   => __( 'Separate Meta Position', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'above-title' => __( 'Above Title', 'raw-addons' ),
-					'in-thumb'    => __( 'In Thumbnail', 'raw-addons' ),
+					'above-title' => __( 'Above Title', 'tlp-food-menu' ),
+					'in-thumb'    => __( 'In Thumbnail', 'tlp-food-menu' ),
 				],
 				'default' => 'above-title',
 			]
@@ -218,19 +218,19 @@ trait PostMetaTrait {
 		$this->add_responsive_control(
 			'thumb_meta_position',
 			[
-				'label'        => __( 'Vertical Align', 'raw-addons' ),
+				'label'        => __( 'Vertical Align', 'tlp-food-menu' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'top'    => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-start-v',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
+						'title' => __( 'Center', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-center-v',
 					],
 					'bottom' => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-end-v',
 					],
 				],
@@ -246,24 +246,24 @@ trait PostMetaTrait {
 		$this->add_responsive_control(
 			'separate_meta_alignment',
 			[
-				'label'     => __( 'Horizontal Align', 'raw-addons' ),
+				'label'     => __( 'Horizontal Align', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
+						'title' => __( 'Left', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-start-h',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
+						'title' => __( 'Center', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-center-h',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
+						'title' => __( 'Right', 'tlp-food-menu' ),
 						'icon'  => 'eicon-justify-end-h',
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -271,7 +271,7 @@ trait PostMetaTrait {
 		$this->add_control(
 			'different_cat_color',
 			[
-				'label'   => esc_html__( 'Apply taxonomy meta color', 'raw-addons' ),
+				'label'   => esc_html__( 'Apply taxonomy meta color', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -280,14 +280,14 @@ trait PostMetaTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'separate_cat_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner',
+				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner',
 			]
 		);
 
 		$this->add_control(
 			'above_cat_margin',
 			[
-				'label'      => __( 'Margin', 'raw-addons' ),
+				'label'      => __( 'Margin', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -298,7 +298,7 @@ trait PostMetaTrait {
 					'isLinked' => false,
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -306,11 +306,11 @@ trait PostMetaTrait {
 		$this->add_control(
 			'above_cat_radius',
 			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -318,11 +318,11 @@ trait PostMetaTrait {
 		$this->add_control(
 			'above_cat_padding',
 			[
-				'label'      => __( 'Padding', 'raw-addons' ),
+				'label'      => __( 'Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -331,8 +331,8 @@ trait PostMetaTrait {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'separate_meta_border',
-				'label'    => __( 'Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:not(.category), {{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner.category a',
+				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner:not(.category), {{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner.category a',
 			]
 		);
 
@@ -343,25 +343,25 @@ trait PostMetaTrait {
 		$this->start_controls_tab(
 			'separate_cat_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons' ),
+				'label' => __( 'Normal', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'separate_cat_color',
 			[
-				'label'     => __( 'Color', 'raw-addons' ),
+				'label'     => __( 'Color', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner'   => 'color: {{VALUE}}',
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner'   => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner a' => 'color: {{VALUE}}',
 				],
 			]
 		);
 		$this->add_control(
 			'separate_cat_bg',
 			[
-				'label'     => __( 'Background', 'raw-addons' ),
+				'label'     => __( 'Background', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .separate-meta .category-links a, {{WRAPPER}} .separate-meta .meta-inner:not(.category)' => 'background-color: {{VALUE}};',
@@ -374,27 +374,27 @@ trait PostMetaTrait {
 		$this->start_controls_tab(
 			'separate_cat_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons' ),
+				'label' => __( 'Hover', 'tlp-food-menu' ),
 			]
 		);
 
 		$this->add_control(
 			'separate_cat_color_h',
 			[
-				'label'     => __( 'Link Color:hover', 'raw-addons' ),
+				'label'     => __( 'Link Color:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:hover a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner:hover a' => 'color: {{VALUE}}',
 				],
 			]
 		);
 		$this->add_control(
 			'separate_cat_bg_h',
 			[
-				'label'     => __( 'Background:hover', 'raw-addons' ),
+				'label'     => __( 'Background:hover', 'tlp-food-menu' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .separate-meta .meta-inner:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta .meta-inner:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);

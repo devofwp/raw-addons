@@ -1,14 +1,14 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  * Ajax Search
  */
 
-namespace RawAddons\Ajax;
-use RawAddons\Helper\Fns;
-use RawAddons\Traits\SingletonTraits;
+namespace TLPFoodMenu\Ajax;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 /**
  * AjaxSearch Class
@@ -21,11 +21,11 @@ class Ajax {
 	 * Class Construct
 	 */
 	function __construct() {
-		add_action( 'wp_ajax_rawadd_data_fetch', [ $this, 'data_fetch' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_foodmenu_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_nopriv_foodmenu_data_fetch', [ $this, 'data_fetch' ] );
 
-		add_action( 'wp_ajax_rawadd_ajax_filter', [ $this, 'ajax_filter' ] );
-		add_action( 'wp_ajax_nopriv_rawadd_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_foodmenu_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_nopriv_foodmenu_ajax_filter', [ $this, 'ajax_filter' ] );
 	}
 
 	/**
@@ -35,13 +35,13 @@ class Ajax {
 	 */
 	public function ajax_filter() {
 		// Checking nonce.
-		//check_ajax_referer( 'rawadd-neuzin-nonce', 'nonce' );
+		check_ajax_referer( 'foodmenu-listpress-nonce', 'nonce' );
 
-		$args          = $_REQUEST['query'];
-		$settings      = $_REQUEST['settings'];
-		$catId         = $_REQUEST['catId'];
+		$args          = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
+		$settings      = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
+		$catId         = isset( $_REQUEST['catId'] ) ? sanitize_text_field( $_REQUEST['catId'] ) : '';
 		$filter_source = $settings['filter_source'] ?? 'category';
-		$post_classes  = $settings['post_class'];
+		$post_classes  = $settings['post_class'] ?? '';
 
 		if ( 'all' !== $catId ) {
 			unset( $args['tax_query'] );
@@ -53,26 +53,27 @@ class Ajax {
 		}
 
 		$query = new \WP_Query( $args );
-		do_action( 'raw_addon_before_post_grid', $settings );
+		do_action( 'food_menu_before_post_grid', $settings );
 		if ( $query->have_posts() ) :
 			$count = 1;
 			while ( $query->have_posts() ) : $query->the_post();
-				if ( 'post-flex' == $settings['template'] ) {
+				$dynamic_classes = '';
+				if ( 'post-flex' === $settings['template'] ) {
 					$dynamic_classes = Fns::dynamic_classes( $settings['layout'], $count );
 				}
 				$settings['count'] = $count;
 				?>
-				<article style="animation-delay: <?php echo $count * 0.1 . 's' ?>;opacity:0" data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes . ' ' . $dynamic_classes . ' animation' ); ?>>
+				<article style="animation-delay: <?php echo esc_attr( $count * 0.1 . 's' ); ?>;opacity:0" data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes . ' ' . $dynamic_classes . ' animation' ); ?>>
 					<?php Fns::get_template( "elementor/{$settings['template']}/{$settings['layout']}", $settings ); ?>
 				</article>
 				<?php
 				$count ++;
 			endwhile;
 		else: ?>
-			<p><?php echo esc_html__( "No posts found", "neuzing" ) ?></p>
+			<p><?php echo esc_html__( 'No posts found', 'tlp-food-menu' ); ?></p>
 		<?php endif; ?>
 		<?php wp_reset_postdata();
-		do_action( 'raw_addon_after_post_grid', $settings );
+		do_action( 'food_menu_after_post_grid', $settings );
 
 		die();
 	}
@@ -84,7 +85,7 @@ class Ajax {
 	 */
 	public function data_fetch() {
 		// Checking nonce.
-		check_ajax_referer( 'rawadd-neuzin-nonce', 'security' );
+		check_ajax_referer( 'foodmenu-listpress-nonce', 'security' );
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,
@@ -96,9 +97,9 @@ class Ajax {
 		if ( $the_query->have_posts() ) :
 			while ( $the_query->have_posts() ):
 				$the_query->the_post(); ?>
-				<div class="rawadd-search-result-list">
-					<a class="rawadd-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-rawadd-arrow-right-1"></i><?php the_title(); ?></a>
-					<ul class="rawadd-search-breadcrumb">
+				<div class="foodmenu-search-result-list">
+					<a class="foodmenu-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-foodmenu-arrow-right-1"></i><?php the_title(); ?></a>
+					<ul class="foodmenu-search-breadcrumb">
 						<?php
 						$term_lists = get_the_terms( get_the_ID(), 'category' );
 						if ( $term_lists ) {
@@ -109,18 +110,18 @@ class Ajax {
 							}
 						}
 						$terms             = get_terms( [ 'taxonomy' => 'category' ] );
-						$category_dropdown = [ 0 => __( 'All Category', 'neuzin' ) ];
+						$category_dropdown = [ 0 => __( 'All Category', 'tlp-food-menu' ) ];
 						foreach ( $terms as $category ) {
 							$category_dropdown[ $category->slug ] = $category->name;
 						}
 						?>
-						<li><i class="icon-rawadd-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
+						<li><i class="icon-foodmenu-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
 					</ul>
 				</div>
 			<?php endwhile;
 			wp_reset_postdata();
 		else: ?>
-			<h3 class="rawadd-no-found"><?php esc_html_e( 'No Results Found', 'neuzin' ); ?></h3>
+			<h3 class="foodmenu-no-found"><?php esc_html_e( 'No Results Found', 'tlp-food-menu' ); ?></h3>
 		<?php endif;
 		die();
 	}

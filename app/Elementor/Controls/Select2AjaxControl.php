@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Controls;
+namespace TLPFoodMenu\Elementor\Controls;
 
 use Elementor\Base_Data_Control;
 
@@ -28,13 +28,13 @@ class Select2AjaxControl extends Base_Data_Control {
 	}
 
 	public function enqueue() {
-		wp_enqueue_script( 'rawadd-editor-script' );
+		wp_enqueue_script( 'foodmenu-editor-script' );
 		wp_localize_script(
-			'rawadd-editor-script',
-			'rawaddSelect2Obj',
+			'foodmenu-editor-script',
+			'foodmenuSelect2Obj',
 			[
 				'ajaxurl'     => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'search_text' => esc_html__( 'Please Select', 'raw-addons' ),
+				'search_text' => esc_html__( 'Please Select', 'tlp-food-menu' ),
 			]
 		);
 		?>
@@ -87,12 +87,12 @@ class Select2AjaxControl extends Base_Data_Control {
                 <select id="<?php echo esc_attr( $control_uid ); ?>" {{ multiple }} class="raw-select2" data-setting="{{ data.name }}"></select>
             </div>
             <# if ( data.description ) { #>
-            <div class="elementor-control-field-description rawadd-description">{{{ data.description }}}</div>
+            <div class="elementor-control-field-description foodmenu-description">{{{ data.description }}}</div>
             <# } #>
         </div>
         <#
         ( function( $ ) {
-        $( document.body ).trigger( 'rawadd_select2_event',{currentID:data.controlValue,data:data,controlUID:controlUID,multiple:data.multiple} );
+        $( document.body ).trigger( 'foodmenu_select2_event',{currentID:data.controlValue,data:data,controlUID:controlUID,multiple:data.multiple} );
         }( jQuery ) );
         #>
 		<?php

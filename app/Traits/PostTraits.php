@@ -3,14 +3,14 @@
  * PostTraits
  */
 
-namespace RawAddons\Traits;
+namespace TLPFoodMenu\Traits;
 
 // Do not allow directly accessing this file.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
 }
 
-use RawAddons\Elementor\FieldsTraits\{
+use TLPFoodMenu\Elementor\FieldsTraits\{
 	PostQueryTraits,
 	PostLayoutTraits,
 	PostGlobalSettings,

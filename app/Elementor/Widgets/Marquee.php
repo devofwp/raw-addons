@@ -1,18 +1,18 @@
 <?php
 /**
- * @author  DevofWP
+ * @author  radiustheme
  * @since   1.0
  * @version 1.0
  */
 
-namespace RawAddons\Elementor\Widgets;
+namespace TLPFoodMenu\Elementor\Widgets;
 
 use Elementor\Group_Control_Border;
 use Elementor\Utils;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
-use RawAddons\Helper\Fns;
-use RawAddons\Abstracts\ElementorBase;
+use TLPFoodMenu\Helper\Fns;
+use TLPFoodMenu\Abstracts\ElementorBase;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -32,8 +32,8 @@ class Marquee extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->rawadd_name = esc_html__( 'Marquee', 'raw-addons' );
-		$this->rawadd_base = 'rawadd-marquee';
+		$this->foodmenu_name = esc_html__( 'Marquee', 'tlp-food-menu' );
+		$this->foodmenu_base = 'foodmenu-marquee';
 		parent::__construct( $data, $args );
 	}
 
@@ -54,7 +54,7 @@ class Marquee extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'Settings ', 'raw-addons' ),
+				'label' => esc_html__( 'Settings ', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -62,12 +62,12 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'source',
 			[
-				'label'        => __( 'Source', 'raw-addons' ),
+				'label'        => __( 'Source', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'text',
 				'options'      => [
-					'text'  => __( 'Text Marquee', 'raw-addons' ),
-					'image' => __( 'Image Marquee', 'raw-addons' ),
+					'text'  => __( 'Text Marquee', 'tlp-food-menu' ),
+					'image' => __( 'Image Marquee', 'tlp-food-menu' ),
 				],
 				'render_type'  => 'template',
 				'prefix_class' => 'marquee-source-',
@@ -77,10 +77,10 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'enable_dark_bg',
 			[
-				'label'        => __( 'Dark ?', 'raw-addons' ),
+				'label'        => __( 'Dark ?', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'raw-addons' ),
-				'label_off'    => __( 'No', 'raw-addons' ),
+				'label_on'     => __( 'Yes', 'tlp-food-menu' ),
+				'label_off'    => __( 'No', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'prefix_class' => 'marque-dark-',
@@ -90,21 +90,21 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'items',
 			[
-				'label'       => __( 'Marquee List', 'raw-addons' ),
+				'label'       => __( 'Marquee List', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => [
 					[
 						'name'        => 'title',
-						'label'       => __( 'Title', 'raw-addons' ),
+						'label'       => __( 'Title', 'tlp-food-menu' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
-						'default'     => __( 'Enter Name', 'raw-addons' ),
+						'default'     => __( 'Enter Name', 'tlp-food-menu' ),
 						'label_block' => true,
 					],
 					[
 						'name'        => 'link',
-						'label'       => __( 'Title Link', 'raw-addons' ),
+						'label'       => __( 'Title Link', 'tlp-food-menu' ),
 						'type'        => Controls_Manager::URL,
-						'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
+						'placeholder' => __( 'https://your-link.com', 'tlp-food-menu' ),
 						'show_label'  => false,
 					],
 				],
@@ -125,19 +125,19 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'items2',
 			[
-				'label'       => __( 'Marquee List', 'raw-addons' ),
+				'label'       => __( 'Marquee List', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => [
 					[
 						'name'        => 'title',
-						'label'       => __( 'Title', 'raw-addons' ),
+						'label'       => __( 'Title', 'tlp-food-menu' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
-						'default'     => __( 'Enter Name', 'raw-addons' ),
+						'default'     => __( 'Enter Name', 'tlp-food-menu' ),
 						'label_block' => true,
 					],
 					[
 						'name'    => 'image',
-						'label'   => __( 'Choose Image', 'raw-addons' ),
+						'label'   => __( 'Choose Image', 'tlp-food-menu' ),
 						'type'    => Controls_Manager::MEDIA,
 						'default' => [
 							'url' => Utils::get_placeholder_image_src(),
@@ -145,9 +145,9 @@ class Marquee extends ElementorBase {
 					],
 					[
 						'name'        => 'link',
-						'label'       => __( 'Title Link', 'raw-addons' ),
+						'label'       => __( 'Title Link', 'tlp-food-menu' ),
 						'type'        => Controls_Manager::URL,
-						'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
+						'placeholder' => __( 'https://your-link.com', 'tlp-food-menu' ),
 						'show_label'  => false,
 					],
 				],
@@ -169,7 +169,7 @@ class Marquee extends ElementorBase {
 			'item_gap',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Item Gap', 'raw-addons' ),
+				'label'      => esc_html__( 'Item Gap', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -179,7 +179,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-inner' => '--itemGap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-inner' => '--itemGap: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'source' => 'image',
@@ -192,7 +192,7 @@ class Marquee extends ElementorBase {
 			[
 				'type'       => Controls_Manager::SLIDER,
 				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Item Gap', 'raw-addons' ),
+				'label'      => esc_html__( 'Item Gap', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'%'  => [
@@ -205,7 +205,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder' => 'margin: 0 {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .icon-holder' => 'margin: 0 {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'source' => 'text',
@@ -216,12 +216,12 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'marquee_direction',
 			[
-				'label'   => __( 'Marquee', 'raw-addons' ),
+				'label'   => __( 'Marquee', 'tlp-food-menu' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'marquee-left',
 				'options' => [
-					'marquee-left'  => __( 'Left Direction', 'raw-addons' ),
-					'marquee-right' => __( 'Right Direction', 'raw-addons' ),
+					'marquee-left'  => __( 'Left Direction', 'tlp-food-menu' ),
+					'marquee-right' => __( 'Right Direction', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -230,10 +230,10 @@ class Marquee extends ElementorBase {
 			'animation_speed',
 			[
 				'type'      => Controls_Manager::NUMBER,
-				'label'     => esc_html__( 'Animation Speed (s)', 'raw-addons' ),
+				'label'     => esc_html__( 'Animation Speed (s)', 'tlp-food-menu' ),
 				'default'   => 40,
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-inner' => '--animationSpeed: {{VALUE}}s',
+					'{{WRAPPER}} .foodmenu-marquee-inner' => '--animationSpeed: {{VALUE}}s',
 				],
 			]
 		);
@@ -241,16 +241,16 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
+				'label'   => esc_html__( 'Title Tag', 'tlp-food-menu' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'raw-addons' ),
-					'h2' => esc_html__( 'H2', 'raw-addons' ),
-					'h3' => esc_html__( 'H3', 'raw-addons' ),
-					'h4' => esc_html__( 'H4', 'raw-addons' ),
-					'h5' => esc_html__( 'H5', 'raw-addons' ),
-					'h6' => esc_html__( 'H6', 'raw-addons' ),
+					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
+					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
+					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
+					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
+					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
+					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
 				],
 			]
 		);
@@ -267,7 +267,7 @@ class Marquee extends ElementorBase {
 		$this->start_controls_section(
 			'common_style',
 			[
-				'label' => esc_html__( 'Common Styles', 'raw-addons' ),
+				'label' => esc_html__( 'Common Styles', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -275,24 +275,24 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'rawadd-core' ),
+				'label'     => __( 'Alignment', 'foodmenu-core' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
-						'title' => __( 'Left', 'rawadd-core' ),
+						'title' => __( 'Left', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center'     => [
-						'title' => __( 'Center', 'rawadd-core' ),
+						'title' => __( 'Center', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'flex-end'   => [
-						'title' => __( 'Right', 'rawadd-core' ),
+						'title' => __( 'Right', 'foodmenu-core' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-item .marquee-logo' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .marquee-logo' => 'align-items: {{VALUE}};',
 				],
 				'condition' => [
 					'source' => 'image',
@@ -303,7 +303,7 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'item_width',
 			[
-				'label'      => esc_html__( 'Item Width (min)', 'listpress-core' ),
+				'label'      => esc_html__( 'Item Width (min)', 'tlp-food-menu' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'range'      => [
@@ -327,9 +327,9 @@ class Marquee extends ElementorBase {
 			'box_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Background Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => '--marqueBg: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .foodmenu-marquee-inner' => '--marqueBg: {{VALUE}}',
 				],
 			]
 		);
@@ -337,11 +337,11 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'box_radius',
 			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .foodmenu-marquee-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -350,9 +350,9 @@ class Marquee extends ElementorBase {
 			'box_rotation',
 			[
 				'type'      => Controls_Manager::NUMBER,
-				'label'     => esc_html__( 'Rotation', 'raw-addons' ),
+				'label'     => esc_html__( 'Rotation', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-slider' => 'transform: rotate({{VALUE}}deg)',
+					'{{WRAPPER}} .foodmenu-marquee-slider' => 'transform: rotate({{VALUE}}deg)',
 				],
 				'separator' => 'before',
 			]
@@ -361,11 +361,11 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'box_padding',
 			[
-				'label'      => __( 'Padding', 'raw-addons' ),
+				'label'      => __( 'Padding', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider .rawadd-marquee-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .foodmenu-marquee-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 				'separator'  => 'before',
 			]
@@ -374,11 +374,11 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'box_margin',
 			[
-				'label'      => __( 'Margin', 'raw-addons' ),
+				'label'      => __( 'Margin', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -395,7 +395,7 @@ class Marquee extends ElementorBase {
 		$this->start_controls_section(
 			'title_style',
 			[
-				'label' => esc_html__( 'Title Style', 'raw-addons' ),
+				'label' => esc_html__( 'Title Style', 'tlp-food-menu' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -404,18 +404,18 @@ class Marquee extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Title Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-marquee-item .entry-title',
+				'label'    => esc_html__( 'Title Typography', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-marquee-item .entry-title',
 			]
 		);
 
 		$this->add_control(
 			'title_stroke',
 			[
-				'label'        => __( 'Enable Stroke', 'raw-addons' ),
+				'label'        => __( 'Enable Stroke', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'raw-addons' ),
-				'label_off'    => __( 'No', 'raw-addons' ),
+				'label_on'     => __( 'Yes', 'tlp-food-menu' ),
+				'label_off'    => __( 'No', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'render_type'  => 'template',
@@ -427,7 +427,7 @@ class Marquee extends ElementorBase {
 			[
 				'type'       => Controls_Manager::SLIDER,
 				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Stroke Width', 'raw-addons' ),
+				'label'      => esc_html__( 'Stroke Width', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -437,7 +437,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .entry-title' => '--titleStrokeWidth: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .entry-title' => '--titleStrokeWidth: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'title_stroke' => 'yes',
@@ -447,10 +447,10 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'title_gradient',
 			[
-				'label'        => __( 'Enable Gradient', 'raw-addons' ),
+				'label'        => __( 'Enable Gradient', 'tlp-food-menu' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'raw-addons' ),
-				'label_off'    => __( 'No', 'raw-addons' ),
+				'label_on'     => __( 'Yes', 'tlp-food-menu' ),
+				'label_off'    => __( 'No', 'tlp-food-menu' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'prefix_class' => 'title-gradient-',
@@ -463,7 +463,7 @@ class Marquee extends ElementorBase {
 			[
 				'name'      => 'title_gradient',
 				'types'     => [ 'gradient' ],
-				'selector'  => '{{WRAPPER}}.title-gradient-yes .rawadd-marquee-item .title',
+				'selector'  => '{{WRAPPER}}.title-gradient-yes .foodmenu-marquee-item .title',
 				'condition' => [
 					'title_gradient' => 'yes',
 				],
@@ -474,10 +474,10 @@ class Marquee extends ElementorBase {
 			'title_color',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Title Color', 'raw-addons' ),
-				'description' => esc_html__( 'This color can be applied as either the title’s outline or fill also, depending on the settings above.”', 'raw-addons' ),
+				'label'       => esc_html__( 'Title Color', 'tlp-food-menu' ),
+				'description' => esc_html__( 'This color can be applied as either the title’s outline or fill also, depending on the settings above.”', 'tlp-food-menu' ),
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-marquee-item ' => '--titleColor: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-item ' => '--titleColor: {{VALUE}}',
 				],
 			]
 		);
@@ -486,9 +486,9 @@ class Marquee extends ElementorBase {
 			'title_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Title Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Title Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-item' => '--titleHover: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-item' => '--titleHover: {{VALUE}}',
 				],
 				'condition' => [
 					'title_gradient!' => 'yes',
@@ -508,7 +508,7 @@ class Marquee extends ElementorBase {
 		$this->start_controls_section(
 			'image_style',
 			[
-				'label'     => esc_html__( 'Image Style', 'raw-addons' ),
+				'label'     => esc_html__( 'Image Style', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'source' => 'image',
@@ -520,7 +520,7 @@ class Marquee extends ElementorBase {
 			'image_width',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image Width', 'raw-addons' ),
+				'label'      => esc_html__( 'Image Width', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -530,7 +530,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .image-wrap img' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -539,7 +539,7 @@ class Marquee extends ElementorBase {
 			'image_height',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image Height (optional)', 'raw-addons' ),
+				'label'      => esc_html__( 'Image Height (optional)', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -549,7 +549,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .image-wrap img' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -557,16 +557,16 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'img_object_fit',
 			[
-				'label'       => __( 'Object Fit', 'raw-addons' ),
-				'description' => __( 'It works when custom width and height are applied above.', 'raw-addons' ),
+				'label'       => __( 'Object Fit', 'tlp-food-menu' ),
+				'description' => __( 'It works when custom width and height are applied above.', 'tlp-food-menu' ),
 				'type'        => \Elementor\Controls_Manager::SELECT,
 				'default'     => 'cover',
 				'options'     => [
-					'cover'   => __( 'Cover', 'raw-addons' ),
-					'contain' => __( 'Contain', 'raw-addons' ),
+					'cover'   => __( 'Cover', 'tlp-food-menu' ),
+					'contain' => __( 'Contain', 'tlp-food-menu' ),
 				],
 				'selectors'   => [
-					'{{WRAPPER}} .rawadd-marquee-item .image-wrap img' => 'object-fit: {{SIZE}};',
+					'{{WRAPPER}} .foodmenu-marquee-item .image-wrap img' => 'object-fit: {{SIZE}};',
 				],
 			]
 		);
@@ -575,8 +575,8 @@ class Marquee extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'img_border',
-				'label'    => __( 'Image Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .rawadd-marquee-item .image-wrap',
+				'label'    => __( 'Image Border', 'tlp-food-menu' ),
+				'selector' => '{{WRAPPER}} .foodmenu-marquee-item .image-wrap',
 			]
 		);
 
@@ -584,18 +584,18 @@ class Marquee extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'img_box_shadow',
-				'selector' => '{{WRAPPER}} .rawadd-marquee-item .image-wrap',
+				'selector' => '{{WRAPPER}} .foodmenu-marquee-item .image-wrap',
 			]
 		);
 
 		$this->add_responsive_control(
 			'img_radius',
 			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
+				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-slider .image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -604,7 +604,7 @@ class Marquee extends ElementorBase {
 			\Elementor\Group_Control_Css_Filter::get_type(),
 			[
 				'name'     => 'image_filters',
-				'selector' => '{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap img',
+				'selector' => '{{WRAPPER}} .foodmenu-marquee-slider .marquee-logo .image-wrap img',
 			]
 		);
 
@@ -612,9 +612,9 @@ class Marquee extends ElementorBase {
 			'overlay_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Overlay Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap .overlay' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .marquee-logo .image-wrap .overlay' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -622,9 +622,9 @@ class Marquee extends ElementorBase {
 			'overlay_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Overlay Color:hover', 'raw-addons' ),
+				'label'     => esc_html__( 'Overlay Color:hover', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-slider .marquee-logo .image-wrap:hover .overlay' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-slider .marquee-logo .image-wrap:hover .overlay' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -637,7 +637,7 @@ class Marquee extends ElementorBase {
 		$this->start_controls_section(
 			'icon_style',
 			[
-				'label'     => esc_html__( 'Icon Style', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Style', 'tlp-food-menu' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'source' => 'text',
@@ -648,7 +648,7 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'marquee_icon',
 			[
-				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -662,7 +662,7 @@ class Marquee extends ElementorBase {
 			'icon_size',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'label'      => esc_html__( 'Icon Size', 'tlp-food-menu' ),
 				'size_units' => [ 'px' ],
 				'range'      => [
 					'px' => [
@@ -672,7 +672,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .rawadd-marquee-item' => '--iconSize: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .foodmenu-marquee-item' => '--iconSize: {{SIZE}}{{UNIT}};',
 				],
 
 			]
@@ -682,9 +682,9 @@ class Marquee extends ElementorBase {
 			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
+				'label'     => esc_html__( 'Icon Color', 'tlp-food-menu' ),
 				'selectors' => [
-					'{{WRAPPER}} .rawadd-marquee-item .icon-holder' => '--iconColor: {{VALUE}}',
+					'{{WRAPPER}} .foodmenu-marquee-item .icon-holder' => '--iconColor: {{VALUE}}',
 				],
 			]
 		);

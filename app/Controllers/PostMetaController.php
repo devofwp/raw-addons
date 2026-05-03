@@ -1,8 +1,8 @@
 <?php
 
-namespace RawAddons\Controllers;
-use RawAddons\Framework\Postmeta\PostMeta;
-use RawAddons\Traits\SingletonTraits;
+namespace TLPFoodMenu\Controllers;
+use TLPFoodMenu\Framework\Postmeta\PostMeta;
+use TLPFoodMenu\Traits\SingletonTraits;
 
 class PostMetaController {
 	use SingletonTraits;
@@ -19,8 +19,8 @@ class PostMetaController {
 
 		// Post Format Settings.
 		PostMeta::add_meta_box(
-			'rawadd_post_format',
-			__( 'Post Format Settings', 'neuzin-core' ),
+			'foodmenu_post_format',
+			__( 'Post Format Settings', 'tlp-food-menu' ),
 			[ 'post' ],
 			'',
 			'side',
@@ -37,54 +37,54 @@ class PostMetaController {
 	 */
 	public function get_post_format_meta() {
 		return apply_filters(
-			'rawadd_post_format_meta',
+			'foodmenu_post_format_meta',
 			[
-				'rawadd_post_format' => [
-					'label'   => __( 'Post Format', 'neuzin-core' ),
+				'foodmenu_post_format' => [
+					'label'   => __( 'Post Format', 'tlp-food-menu' ),
 					'type'    => 'select',
 					'options' => [
-						'standard' => __( 'Standard', 'neuzin-core' ),
-						'video'    => __( 'Video', 'neuzin-core' ),
-						'audio'    => __( 'Audio', 'neuzin-core' ),
-						'gallery'  => __( 'Gallery', 'neuzin-core' ),
+						'standard' => __( 'Standard', 'tlp-food-menu' ),
+						'video'    => __( 'Video', 'tlp-food-menu' ),
+						'audio'    => __( 'Audio', 'tlp-food-menu' ),
+						'gallery'  => __( 'Gallery', 'tlp-food-menu' ),
 					],
 				],
 
-				'rawadd_video_url' => [
-					'label'       => __( 'Video URL', 'neuzin-core' ),
-					'placeholder' => __( 'Enter Video URL', 'neuzin-core' ),
-					'desc'        => __( 'Enter video link from youtube, vimeo or any .mp4 link. Ex: https://www.youtube.com/watch?v=u31qwQUeGuM', 'neuzin-core' ),
+				'foodmenu_video_url' => [
+					'label'       => __( 'Video URL', 'tlp-food-menu' ),
+					'placeholder' => __( 'Enter Video URL', 'tlp-food-menu' ),
+					'desc'        => __( 'Enter video link from youtube, vimeo or any .mp4 link. Ex: https://www.youtube.com/watch?v=u31qwQUeGuM', 'tlp-food-menu' ),
 					'type'        => 'text',
-					'required'    => [ 'rawadd_post_format', 'video' ],
+					'required'    => [ 'foodmenu_post_format', 'video' ],
 				],
 
-				'rawadd_audio_url' => [
-					'label'       => __( 'Audio URL', 'neuzin-core' ),
-					'placeholder' => __( 'Enter Audio URL', 'neuzin-core' ),
-					'desc'        => __( 'Enter audio link from soundcloud, spotify or any .mp3 link. Ex: https://on.soundcloud.com/KdHHh', 'neuzin-core' ),
+				'foodmenu_audio_url' => [
+					'label'       => __( 'Audio URL', 'tlp-food-menu' ),
+					'placeholder' => __( 'Enter Audio URL', 'tlp-food-menu' ),
+					'desc'        => __( 'Enter audio link from soundcloud, spotify or any .mp3 link. Ex: https://on.soundcloud.com/KdHHh', 'tlp-food-menu' ),
 					'type'        => 'text',
-					'required'    => [ 'rawadd_post_format', 'audio' ],
+					'required'    => [ 'foodmenu_post_format', 'audio' ],
 				],
 
-				'rawadd_gallery' => [
-					'label'    => __( 'Choose Gallery', 'neuzin-core' ),
-					'desc'     => __( 'Choose gallery images', 'neuzin-core' ),
+				'foodmenu_gallery' => [
+					'label'    => __( 'Choose Gallery', 'tlp-food-menu' ),
+					'desc'     => __( 'Choose gallery images', 'tlp-food-menu' ),
 					'type'     => 'gallery',
-					'required' => [ 'rawadd_post_format', 'gallery' ],
+					'required' => [ 'foodmenu_post_format', 'gallery' ],
 				],
 
-				'rawadd_img_position' => [
-					'label'   => __( 'Image Position', 'neuzin-core' ),
+				'foodmenu_img_position' => [
+					'label'   => __( 'Image Position', 'tlp-food-menu' ),
 					'type'    => 'select',
-					'desc'    => __( 'You can change image y-position. This options will work for everywhere for this post', 'neuzin-core' ),
-					'default' => apply_filters( 'neuzin_default_thumb_position', 'center-center' ),
-					'options' => apply_filters( 'neuzin_single_image_position', [
-						'center-center' => __( 'Center Center', 'neuzin-core' ),
-						'center-top'    => __( 'From Top', 'neuzin-core' ),
-						'center-bottom' => __( 'From Bottom', 'neuzin-core' ),
-						'center-15'     => __( 'From Top 15%', 'neuzin-core' ),
-						'center-25'     => __( 'From Top 25%', 'neuzin-core' ),
-						'center-35'     => __( 'From Top 35%', 'neuzin-core' ),
+					'desc'    => __( 'You can change image y-position. This options will work for everywhere for this post', 'tlp-food-menu' ),
+					'default' => apply_filters( 'listpress_default_thumb_position', 'center-center' ),
+					'options' => apply_filters( 'listpress_single_image_position', [
+						'center-center' => __( 'Center Center', 'tlp-food-menu' ),
+						'center-top'    => __( 'From Top', 'tlp-food-menu' ),
+						'center-bottom' => __( 'From Bottom', 'tlp-food-menu' ),
+						'center-15'     => __( 'From Top 15%', 'tlp-food-menu' ),
+						'center-25'     => __( 'From Top 25%', 'tlp-food-menu' ),
+						'center-35'     => __( 'From Top 35%', 'tlp-food-menu' ),
 					] ),
 				],
 			]

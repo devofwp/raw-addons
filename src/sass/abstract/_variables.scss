@@ -19,17 +19,17 @@ $breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
 //Colours
 //TODO: Need to implementor color from plugin settings later
 
-$primary_color: var(--rawadd-primary-color, #dd3333);
-$secondary_color: var(--rawadd-secondary-color, #111111);
-$primary_dark: var(--rawadd-primary-dark, #da0c0c);
-$primary_light: var(--rawadd-primary-light, #ff3838);
+$primary_color: var(--foodmenu-primary-color, #dd3333);
+$secondary_color: var(--foodmenu-secondary-color, #111111);
+$primary_dark: var(--foodmenu-primary-dark, #da0c0c);
+$primary_light: var(--foodmenu-primary-light, #ff3838);
 
-$border_color: var(--rawadd-border-color, #e7e7e7);
-$title_color: var(--rawadd-title-color, #111111);
-$rating_color: var(--rawadd-rating-color, #ffab00);
-$meta_color: var(--rawadd-meta-color, #47494c);
-$meta_light: var(--rawadd-meta-light, #d3d9e1);
-$gray10: var(--rawadd-gray10, #f8f8f8);
+$border_color: var(--foodmenu-border-color, #e7e7e7);
+$title_color: var(--foodmenu-title-color, #111111);
+$rating_color: var(--foodmenu-rating-color, #ffab00);
+$meta_color: var(--foodmenu-meta-color, #47494c);
+$meta_light: var(--foodmenu-meta-light, #d3d9e1);
+$gray10: var(--foodmenu-gray10, #f8f8f8);
 
 $white_color: #FFFFFF;
 $black_color: #000000;

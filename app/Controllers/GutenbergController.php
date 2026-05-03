@@ -5,10 +5,10 @@
  * @version 1.0
  */
 
-namespace RawAddons\Controllers;
+namespace TLPFoodMenu\Controllers;
 
-use RawAddons\Traits\SingletonTraits;
-use RawAddons\Blocks\PostGrid;
+use TLPFoodMenu\Traits\SingletonTraits;
+use TLPFoodMenu\Blocks\PostGrid;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,14 +24,14 @@ class GutenbergController {
 	public function __construct() {
 		PostGrid::instance();
 
-		add_action( 'init', [ $this, 'rawadd_enqueue_block_assets' ] );
+		add_action( 'init', [ $this, 'foodmenu_enqueue_block_assets' ] );
 	}
 
-	public function rawadd_enqueue_block_assets() {
+	public function foodmenu_enqueue_block_assets() {
 
 		wp_enqueue_script(
-			'rawadd-post-block',
-			RAW_ADDONS_BASE_URL . 'assets/blocks/main.js',
+			'foodmenu-post-block',
+			TLP_FOOD_MENU_BASE_URL . 'assets/blocks/main.js',
 			[ 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n', 'wp-block-editor', 'wp-api-fetch', ],
 			time(),
 			true

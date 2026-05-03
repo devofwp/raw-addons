@@ -1,6 +1,6 @@
 @use '../abstract' as *;
 
-.rawadd-post-ajax-filter {
+.foodmenu-post-ajax-filter {
 
     .section-title-wrapper {
         display: flex;
@@ -19,7 +19,7 @@
         margin-bottom: 1rem;
     }
 
-    .rawadd-ajax-filter-tab {
+    .foodmenu-ajax-filter-tab {
         display: inline-flex;
         flex-wrap: nowrap;
         gap: 10px;
@@ -41,7 +41,7 @@
             gap: 5px;
         }
 
-        .rawadd-ajax-nav-icon {
+        .foodmenu-ajax-nav-icon {
             width: auto;
             padding: 0;
             border-radius: 3px;
@@ -110,7 +110,7 @@
 
     }
 
-    .rawadd-ajax-nav-icon {
+    .foodmenu-ajax-nav-icon {
 
         &.finish {
             opacity: .5;
@@ -135,7 +135,7 @@
         text-align: center;
         padding: 30px 0;
 
-        .rawadd-ajax-nav-icon {
+        .foodmenu-ajax-nav-icon {
             background: $white_color;
             color: $meta_color;
             border: 1px solid $meta_light;
@@ -151,7 +151,7 @@
                 color: $white_color;
             }
 
-            [class*=rawadd-icon] {
+            [class*=foodmenu-icon] {
                 font-size: 90%;
             }
         }
@@ -162,25 +162,25 @@
     }
 }
 
-.has-rawadd-loader {
+.has-foodmenu-loader {
     position: relative;
 
     &.has-loader {
-        .rawadd-loader {
+        .foodmenu-loader {
             opacity: 1;
             visibility: visible;
         }
 
-        *:not(.rawadd-loader) {
+        *:not(.foodmenu-loader) {
             opacity: 0.9;
         }
 
-        + .load-post-button .loadmore-btn .rawadd-icon-load {
+        + .load-post-button .loadmore-btn .foodmenu-icon-load {
             animation: spin 1s linear forwards;
         }
     }
 
-    .rawadd-loader {
+    .foodmenu-loader {
         position: absolute;
         top: 40%;
         left: 50%;
@@ -191,8 +191,8 @@
     }
 }
 
-.rawadd-filter-border {
-    .rawadd-ajax-filter-tab {
+.foodmenu-filter-border {
+    .foodmenu-ajax-filter-tab {
         > * {
             border: 1px solid $border_color;
             padding: 5px 10px;
@@ -208,10 +208,10 @@
             }
         }
 
-        .rawadd-ajax-nav-icon {
+        .foodmenu-ajax-nav-icon {
             transform: translateY(0px);
 
-            [class*=rawadd-icon] {
+            [class*=foodmenu-icon] {
                 font-size: 12px;
             }
 
