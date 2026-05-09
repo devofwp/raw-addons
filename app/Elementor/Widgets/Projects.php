@@ -1,15 +1,15 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.2
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Abstracts\ElementorBase;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
@@ -33,8 +33,8 @@ class Projects extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Project Grid', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-projects-grid';
+		$this->raw_addons_name = esc_html__( 'Project Grid', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-projects-grid';
 		parent::__construct( $data, $args );
 	}
 
@@ -63,9 +63,9 @@ class Projects extends ElementorBase {
 	protected function content( $object ) {
 		// widget title
 		$object->start_controls_section(
-			'foodmenu_post_grid',
+			'raw_addons_post_grid',
 			[
-				'label' => esc_html__( 'Project Grid', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Project Grid', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -73,16 +73,16 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Style', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'default',
 				'options' => [
-					'default' => __( 'Grid 1', 'food_menu' ),
-					'grid-2'  => __( 'Grid 2', 'food_menu' ),
-					'grid-3'  => __( 'Grid 3', 'food_menu' ),
-					'grid-4'  => __( 'Grid 4', 'food_menu' ),
-					'list'    => __( 'List 1', 'food_menu' ),
-					'list-2'  => __( 'List 2', 'food_menu' ),
+					'default' => __( 'Grid 1', 'raw_addons' ),
+					'grid-2'  => __( 'Grid 2', 'raw_addons' ),
+					'grid-3'  => __( 'Grid 3', 'raw_addons' ),
+					'grid-4'  => __( 'Grid 4', 'raw_addons' ),
+					'list'    => __( 'List 1', 'raw_addons' ),
+					'list-2'  => __( 'List 2', 'raw_addons' ),
 				],
 
 			]
@@ -90,7 +90,7 @@ class Projects extends ElementorBase {
 		$object->add_responsive_control(
 			'grid_column',
 			[
-				'label'          => esc_html__( 'Grid Column', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Grid Column', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '4',
 				'tablet_default' => '6',
@@ -103,16 +103,16 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
-					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
-					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
-					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
-					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
-					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
+					'h1' => esc_html__( 'H1', 'raw-addons' ),
+					'h2' => esc_html__( 'H2', 'raw-addons' ),
+					'h3' => esc_html__( 'H3', 'raw-addons' ),
+					'h4' => esc_html__( 'H4', 'raw-addons' ),
+					'h5' => esc_html__( 'H5', 'raw-addons' ),
+					'h6' => esc_html__( 'H6', 'raw-addons' ),
 				],
 			]
 		);
@@ -120,19 +120,19 @@ class Projects extends ElementorBase {
 		$object->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'tlp-food-menu' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'tlp-food-menu' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'tlp-food-menu' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -146,7 +146,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'field_visibility',
 			[
-				'label'     => __( 'Field Visibility', 'tlp-food-menu' ),
+				'label'     => __( 'Field Visibility', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -156,7 +156,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'thumbnail_visibility',
 			[
-				'label'        => esc_html__( 'Thumbnail Visibility', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Thumbnail Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'on',
 				'return_value' => 'on',
@@ -166,7 +166,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'excerpt_visibility',
 			[
-				'label'   => esc_html__( 'Excerpt Visibility', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Excerpt Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default'      => 'on',
 				'return_value' => 'on',
@@ -176,7 +176,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'meta_visibility',
 			[
-				'label'   => esc_html__( 'Meta Visibility', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Meta Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default'      => 'on',
 				'return_value' => 'on',
@@ -186,7 +186,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'readmore_visibility',
 			[
-				'label'   => esc_html__( 'Read More Visibility', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Read More Visibility', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default'      => 'on',
 				'return_value' => 'on',
@@ -197,7 +197,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'query_visibility',
 			[
-				'label'     => __( 'Query Settings', 'tlp-food-menu' ),
+				'label'     => __( 'Query Settings', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -207,10 +207,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'post_limit',
 			[
-				'label'       => __( 'Post Per Page', 'tlp-food-menu' ),
+				'label'       => __( 'Post Per Page', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter Post Limit', 'tlp-food-menu' ),
-				'description' => __( 'Enter number of post to show.', 'tlp-food-menu' ),
+				'placeholder' => __( 'Enter Post Limit', 'raw-addons' ),
+				'description' => __( 'Enter number of post to show.', 'raw-addons' ),
 				'default'     => '6',
 			]
 		);
@@ -218,15 +218,15 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'post_source',
 			[
-				'label'       => __( 'Post Source', 'tlp-food-menu' ),
+				'label'       => __( 'Post Source', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'most_recent' => __( 'From all recent post', 'tlp-food-menu' ),
-					'by_category' => __( 'By Category', 'tlp-food-menu' ),
-					'by_id'       => __( 'By Post ID', 'tlp-food-menu' ),
+					'most_recent' => __( 'From all recent post', 'raw-addons' ),
+					'by_category' => __( 'By Category', 'raw-addons' ),
+					'by_id'       => __( 'By Post ID', 'raw-addons' ),
 				],
 				'default'     => [ 'most_recent' ],
-				'description' => __( 'Select posts source that you like to show.', 'tlp-food-menu' ),
+				'description' => __( 'Select posts source that you like to show.', 'raw-addons' ),
 			]
 		);
 
@@ -234,9 +234,9 @@ class Projects extends ElementorBase {
 			'categories',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => esc_html__( 'Choose Categories', 'tlp-food-menu' ),
+				'label'                => esc_html__( 'Choose Categories', 'raw-addons' ),
 				'source_name'          => 'taxonomy',
-				'source_type'          => 'foodmenu-project-category',
+				'source_type'          => 'raw-addons-project-category',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 1,
@@ -250,10 +250,10 @@ class Projects extends ElementorBase {
 			'post_id',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => __( 'Enter post IDs', 'tlp-food-menu' ),
-				'description'          => __( 'Enter the post IDs separated by comma', 'tlp-food-menu' ),
+				'label'                => __( 'Enter post IDs', 'raw-addons' ),
+				'description'          => __( 'Enter the post IDs separated by comma', 'raw-addons' ),
 				'source_name'          => 'post',
-				'source_type'          => 'foodmenu-project',
+				'source_type'          => 'raw-addons-project',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
@@ -266,10 +266,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'offset',
 			[
-				'label'       => __( 'Post offset', 'tlp-food-menu' ),
+				'label'       => __( 'Post offset', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter Post offset', 'tlp-food-menu' ),
-				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'tlp-food-menu' ),
+				'placeholder' => __( 'Enter Post offset', 'raw-addons' ),
+				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'raw-addons' ),
 			]
 		);
 
@@ -277,10 +277,10 @@ class Projects extends ElementorBase {
 			'exclude',
 			[
 				'type'                 => 'raw-select2',
-				'label'                => __( 'Exclude posts', 'tlp-food-menu' ),
-				'description'          => __( 'Choose posts for exclude', 'tlp-food-menu' ),
+				'label'                => __( 'Exclude posts', 'raw-addons' ),
+				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
 				'source_name'          => 'post',
-				'source_type'          => 'foodmenu-project',
+				'source_type'          => 'raw-addons-project',
 				'multiple'             => true,
 				'label_block'          => true,
 				'minimum_input_length' => 3,
@@ -290,21 +290,21 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'orderby',
 			[
-				'label'   => __( 'Order by', 'tlp-food-menu' ),
+				'label'   => __( 'Order by', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'date',
 				'options' => [
-					'date'           => __( 'Date', 'tlp-food-menu' ),
-					'ID'             => __( 'Order by post ID', 'tlp-food-menu' ),
-					'author'         => __( 'Author', 'tlp-food-menu' ),
-					'title'          => __( 'Title', 'tlp-food-menu' ),
-					'modified'       => __( 'Last modified date', 'tlp-food-menu' ),
-					'parent'         => __( 'Post parent ID', 'tlp-food-menu' ),
-					'comment_count'  => __( 'Number of comments', 'tlp-food-menu' ),
-					'menu_order'     => __( 'Menu order', 'tlp-food-menu' ),
-					'meta_value'     => __( 'Meta value', 'tlp-food-menu' ),
-					'meta_value_num' => __( 'Meta value number', 'tlp-food-menu' ),
-					'rand'           => __( 'Random order', 'tlp-food-menu' ),
+					'date'           => __( 'Date', 'raw-addons' ),
+					'ID'             => __( 'Order by post ID', 'raw-addons' ),
+					'author'         => __( 'Author', 'raw-addons' ),
+					'title'          => __( 'Title', 'raw-addons' ),
+					'modified'       => __( 'Last modified date', 'raw-addons' ),
+					'parent'         => __( 'Post parent ID', 'raw-addons' ),
+					'comment_count'  => __( 'Number of comments', 'raw-addons' ),
+					'menu_order'     => __( 'Menu order', 'raw-addons' ),
+					'meta_value'     => __( 'Meta value', 'raw-addons' ),
+					'meta_value_num' => __( 'Meta value number', 'raw-addons' ),
+					'rand'           => __( 'Random order', 'raw-addons' ),
 				],
 			]
 		);
@@ -312,12 +312,12 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'order',
 			[
-				'label'   => __( 'Sort order', 'tlp-food-menu' ),
+				'label'   => __( 'Sort order', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'DESC',
 				'options' => [
-					'ASC'  => __( 'ASC', 'tlp-food-menu' ),
-					'DESC' => __( 'DESC', 'tlp-food-menu' ),
+					'ASC'  => __( 'ASC', 'raw-addons' ),
+					'DESC' => __( 'DESC', 'raw-addons' ),
 				],
 			]
 		);
@@ -339,7 +339,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'thumbnail_style',
 			[
-				'label'     => __( 'Thumbnail Style', 'tlp-food-menu' ),
+				'label'     => __( 'Thumbnail Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'thumbnail_visibility' => 'on'
@@ -350,7 +350,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'thumbnail_size',
 			[
-				'label'   => esc_html__( 'Image Size', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'large',
 				'options' => Fns::image_size_lists(),
@@ -360,7 +360,7 @@ class Projects extends ElementorBase {
 		$object->add_responsive_control(
 			'image_height',
 			[
-				'label'      => __( 'Image Aspect (Out of 10)', 'tlp-food-menu' ),
+				'label'      => __( 'Image Aspect (Out of 10)', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -379,7 +379,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'thumb_box_radius',
 			[
-				'label'      => __( 'Thumbnail Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Thumbnail Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -398,7 +398,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'foodmenu-core' ),
+				'label' => __( 'Normal', 'raw-addons-core' ),
 			]
 		);
 
@@ -408,7 +408,7 @@ class Projects extends ElementorBase {
 				'name'           => 'overlay_bg',
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Overlay Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Overlay Background', 'raw-addons' ),
 					],
 				],
 				'types'          => [ 'classic', 'gradient' ],
@@ -422,7 +422,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'foodmenu-core' ),
+				'label' => __( 'Hover', 'raw-addons-core' ),
 			]
 		);
 
@@ -432,7 +432,7 @@ class Projects extends ElementorBase {
 				'name'           => 'overlay_bg_hover',
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Overlay Background:hover', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Overlay Background:hover', 'raw-addons' ),
 					],
 				],
 				'types'          => [ 'classic', 'gradient' ],
@@ -462,7 +462,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'title_style',
 			[
-				'label' => __( 'Title Style', 'tlp-food-menu' ),
+				'label' => __( 'Title Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -472,18 +472,18 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
 			]
 		);
 
 		$object->add_control(
 			'title_spacing',
 			[
-				'label'              => __( 'Title Spacing', 'tlp-food-menu' ),
+				'label'              => __( 'Title Spacing', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -503,17 +503,17 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'title_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
 			'title_color',
 			[
-				'label'     => __( 'Title Color', 'tlp-food-menu' ),
+				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -523,17 +523,17 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'title_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
 			'title_hover_color',
 			[
-				'label'     => __( 'Title Hover Color', 'tlp-food-menu' ),
+				'label'     => __( 'Title Hover Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -559,7 +559,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'content_style',
 			[
-				'label'     => __( 'Excerpt Style', 'tlp-food-menu' ),
+				'label'     => __( 'Excerpt Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'excerpt_visibility' => 'yes'
@@ -570,7 +570,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'content_limit',
 			[
-				'label'   => __( 'Excerpt Limit', 'tlp-food-menu' ),
+				'label'   => __( 'Excerpt Limit', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => '15',
 			]
@@ -587,7 +587,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'content_spacing',
 			[
-				'label'              => __( 'Excerpt Spacing', 'tlp-food-menu' ),
+				'label'              => __( 'Excerpt Spacing', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
@@ -607,7 +607,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'content_color',
 			[
-				'label'     => __( 'Content Color', 'tlp-food-menu' ),
+				'label'     => __( 'Content Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .article-inner-wrapper .entry-content' => 'color: {{VALUE}}',
@@ -631,7 +631,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'meta_info_style',
 			[
-				'label'     => __( 'Meta Settings', 'tlp-food-menu' ),
+				'label'     => __( 'Meta Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'meta_visibility' => 'yes'
@@ -642,12 +642,12 @@ class Projects extends ElementorBase {
 		$this->add_control(
 			'meta_list',
 			[
-				'label'       => __( 'Choose Meta', 'tlp-food-menu' ),
+				'label'       => __( 'Choose Meta', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
-				'description' => __( 'Select post meta.', 'tlp-food-menu' ),
+				'description' => __( 'Select post meta.', 'raw-addons' ),
 			]
 		);
 
@@ -655,7 +655,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'meta_author',
 			[
-				'label'   => esc_html__( 'Author Avatar', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Author Avatar', 'raw-addons' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => false,
 			]
@@ -672,11 +672,11 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'above_cat_radius',
 			[
-				'label'      => __( 'Above Category Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Above Category Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .separate-meta a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .separate-meta a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -688,7 +688,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'post_meta_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -696,10 +696,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'meta_color',
 			[
-				'label'     => __( 'Meta Color', 'tlp-food-menu' ),
+				'label'     => __( 'Meta Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .food_menu-post-meta' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw_addons-post-meta' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -707,10 +707,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'author_color',
 			[
-				'label'     => __( 'Author Color', 'tlp-food-menu' ),
+				'label'     => __( 'Author Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .food_menu-post-meta .author a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw_addons-post-meta .author a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -720,17 +720,17 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'post_meta_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
 			'link_hover_color',
 			[
-				'label'     => __( 'Meta Color:hover', 'tlp-food-menu' ),
+				'label'     => __( 'Meta Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .food_menu-post-meta a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw_addons-post-meta a:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -757,7 +757,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'readmore_style',
 			[
-				'label'     => __( 'Read More Style', 'tlp-food-menu' ),
+				'label'     => __( 'Read More Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'readmore_visibility' => 'yes'
@@ -769,10 +769,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'readmore_text',
 			[
-				'label'       => __( 'Button Text', 'tlp-food-menu' ),
+				'label'       => __( 'Button Text', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Read More', 'tlp-food-menu' ),
-				'placeholder' => __( 'Type your title here', 'tlp-food-menu' ),
+				'default'     => __( 'Read More', 'raw-addons' ),
+				'placeholder' => __( 'Type your title here', 'raw-addons' ),
 			]
 		);
 
@@ -780,14 +780,14 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
 			]
 		);
 
 		$object->add_control(
 			'readmore_spacing',
 			[
-				'label'              => __( 'Button Spacing', 'tlp-food-menu' ),
+				'label'              => __( 'Button Spacing', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -799,7 +799,7 @@ class Projects extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -807,11 +807,11 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'readmore_padding',
 			[
-				'label'      => __( 'Button Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Button Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -820,11 +820,11 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'btn_border_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -832,10 +832,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'show_btn_icon',
 			[
-				'label'        => __( 'Show Button Icon', 'tlp-food-menu' ),
+				'label'        => __( 'Show Button Icon', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'tlp-food-menu' ),
-				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -844,7 +844,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'btn_icon',
 			[
-				'label'            => __( 'Choose Icon', 'tlp-food-menu' ),
+				'label'            => __( 'Choose Icon', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'recommended'      => [
@@ -879,17 +879,17 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'readmore_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
 			'readmore_color',
 			[
-				'label'     => __( 'Text Color', 'tlp-food-menu' ),
+				'label'     => __( 'Text Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -897,10 +897,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'icon_color',
 			[
-				'label'     => __( 'Icon Color', 'tlp-food-menu' ),
+				'label'     => __( 'Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -908,10 +908,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'readmore_bg',
 			[
-				'label'     => __( 'Background Color', 'tlp-food-menu' ),
+				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -921,17 +921,17 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'readmore_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
 		$object->add_control(
 			'readmore_color_hover',
 			[
-				'label'     => __( 'Text Color:hover', 'tlp-food-menu' ),
+				'label'     => __( 'Text Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -939,10 +939,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'icon_color_hover',
 			[
-				'label'     => __( 'Icon Color:hover', 'tlp-food-menu' ),
+				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -950,10 +950,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'readmore_bg_hover',
 			[
-				'label'     => __( 'Background Color:hover', 'tlp-food-menu' ),
+				'label'     => __( 'Background Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tlp-food-menu-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -976,7 +976,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_section(
 			'post_card_style',
 			[
-				'label' => __( 'Post Card Style', 'tlp-food-menu' ),
+				'label' => __( 'Post Card Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -993,7 +993,7 @@ class Projects extends ElementorBase {
 		$this->add_responsive_control(
 			'card_padding',
 			[
-				'label'      => __( 'Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -1006,7 +1006,7 @@ class Projects extends ElementorBase {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'box_shadow',
-				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
+				'label'    => __( 'Box Shadow', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
 			]
 		);
@@ -1015,7 +1015,7 @@ class Projects extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'label'    => __( 'Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
 			]
 		);
@@ -1023,7 +1023,7 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'main_box_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -1044,7 +1044,7 @@ class Projects extends ElementorBase {
 		$data = $this->get_settings();
 
 		$args = [
-			'post_type'           => 'foodmenu-project',
+			'post_type'           => 'raw-addons-project',
 			'ignore_sticky_posts' => 1,
 			'posts_per_page'      => $data['post_limit'],
 			'post_status'         => 'publish',
@@ -1061,7 +1061,7 @@ class Projects extends ElementorBase {
 		if ( $data['post_source'] == 'by_category' && ! empty( $data['categories'] ) ) {
 			$args['tax_query'] = [
 				[
-					'taxonomy' => 'foodmenu-project-category',
+					'taxonomy' => 'raw-addons-project-category',
 					'field'    => 'term_id',
 					'terms'    => $data['categories'],
 				],
@@ -1082,7 +1082,7 @@ class Projects extends ElementorBase {
 
 		$query = new \WP_Query( $args );
 
-		$common_class = 'tlp-food-menu-post-card food_menu-project-item';
+		$common_class = 'raw-addons-post-card raw_addons-project-item';
 		$blog_style   = 'blog-' . $data['layout'];
 		$masonry      = false ? 'masonry-item' : '';
 		$post_classes = Fns::class_list( [
@@ -1093,7 +1093,7 @@ class Projects extends ElementorBase {
 			Fns::grid_column( $data )
 		] );
 		?>
-        <div class="foodmenu-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
+        <div class="raw-addons-el-project-wrapper project-grid <?php echo esc_attr( $data['layout'] ) ?>">
 			<?php if ( $query->have_posts() ) : ?>
                 <div class="row">
 					<?php while ( $query->have_posts() ) : $query->the_post(); ?>

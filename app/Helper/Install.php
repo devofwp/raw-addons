@@ -1,15 +1,15 @@
 <?php
 
-namespace TLPFoodMenu\Helper;
+namespace RawAddons\Helper;
 class Install {
 
 	public static function activate() {
 		self::create_cron_jobs();
-		add_option( 'food_menu_activation_redirect', true );
+		add_option( 'raw_addons_activation_redirect', true );
 	}
 
 	public static function deactivate() {
-		update_option( 'foodmenu_flush_rewrite_rules', 0 );
+		update_option( 'raw_addons_flush_rewrite_rules', 0 );
 		self::clean_cron_jobs();
 	}
 
@@ -17,7 +17,7 @@ class Install {
 	public static function clean_cron_jobs() {
 		// Un-schedules all previously-scheduled cron jobs
 
-		wp_clear_scheduled_hook( 'food_menu_daily_scheduled_events' );
+		wp_clear_scheduled_hook( 'raw_addons_daily_scheduled_events' );
 	}
 
 	/**
@@ -28,10 +28,10 @@ class Install {
 	private static function create_cron_jobs() {
 		self::clean_cron_jobs();
 
-		if ( ! wp_next_scheduled( 'food_menu_daily_scheduled_events' ) ) {
+		if ( ! wp_next_scheduled( 'raw_addons_daily_scheduled_events' ) ) {
 			$ve          = get_option( 'gmt_offset' ) > 0 ? '-' : '+';
 			$expire_time = strtotime( '00:00 tomorrow ' . $ve . absint( get_option( 'gmt_offset' ) ) . ' HOURS' );
-			wp_schedule_event( $expire_time, 'daily', 'food_menu_daily_scheduled_events' );
+			wp_schedule_event( $expire_time, 'daily', 'raw_addons_daily_scheduled_events' );
 		}
 	}
 }

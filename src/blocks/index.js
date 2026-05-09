@@ -5,10 +5,10 @@ import './post-block';
 
 /*
 //UPDATE BLOCK CATEGORY ICON
-updateCategory("foodmenu", {
+updateCategory("rawaddons", {
     icon: (
         <img
-            src={foodmenu.plugin_url + "/assets/images/icon-20x20.png"}
+            src={rawaddons.plugin_url + "/assets/images/icon-20x20.png"}
             alt={__("Learn Press")}
         />
     ),

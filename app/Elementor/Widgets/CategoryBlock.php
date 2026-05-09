@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
@@ -14,9 +14,9 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Abstracts\ElementorBase;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\ButtonTraits;
+use RawAddons\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\ButtonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,8 +36,8 @@ class CategoryBlock extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Category Block', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-category-block';
+		$this->raw_addons_name = esc_html__( 'Category Block', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-category-block';
 		parent::__construct( $data, $args );
 	}
 
@@ -61,9 +61,9 @@ class CategoryBlock extends ElementorBase {
 	 */
 	protected function category_content() {
 		$this->start_controls_section(
-			'foodmenu_category_section',
+			'raw_addons_category_section',
 			[
-				'label' => esc_html__( 'Category Block', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Category Block', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -71,32 +71,32 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'type'         => 'tlp-food-menu-image-select',
-				'label'        => esc_html__( 'Choose Layout', 'tlp-food-menu' ),
-				'description'  => esc_html__( 'Choose layout', 'tlp-food-menu' ),
+				'type'         => 'raw-addons-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => [
 					'style-1' => [
-						'title' => esc_html__( 'Layout 1', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-1.svg' ) ),
 					],
 					'style-2' => [
-						'title' => esc_html__( 'Layout 2', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-2.svg' ) ),
 					],
 					'style-3' => [
-						'title' => esc_html__( 'Layout 3', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-3.svg' ) ),
 					],
 					'style-4' => [
-						'title' => esc_html__( 'Layout 4', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 4', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-4.svg' ) ),
 					],
 					'style-5' => [
-						'title' => esc_html__( 'Layout 5', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 5', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-5.svg' ) ),
 					],
 					'style-6' => [
-						'title' => esc_html__( 'Layout 6', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 6', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/category-6.svg' ) ),
 					],
 				],
@@ -109,18 +109,18 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'presets',
 			[
-				'label'       => esc_html__( 'Presets', 'tlp-food-menu' ),
-				'description' => esc_html__( 'You can add multiple presets; however, some presets may not be compatible with certain layouts.', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Presets', 'raw-addons' ),
+				'description' => esc_html__( 'You can add multiple presets; however, some presets may not be compatible with certain layouts.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
 				'options'     => [
-					'presets-title-bg'         => esc_html__( 'Add cat background', 'tlp-food-menu' ),
-					'presets-count-bg'         => esc_html__( 'Add count background', 'tlp-food-menu' ),
-					'presets-title-img-bottom' => esc_html__( 'Cat bottom of image', 'tlp-food-menu' ),
-					'presets-title-img-center' => esc_html__( 'Cat center of image ', 'tlp-food-menu' ),
-					'presets-overlay-flat'     => esc_html__( 'Add flat overlay', 'tlp-food-menu' ),
-					'presets-overlay-gradient' => esc_html__( 'Add gradient overlay', 'tlp-food-menu' ),
+					'presets-title-bg'         => esc_html__( 'Add cat background', 'raw-addons' ),
+					'presets-count-bg'         => esc_html__( 'Add count background', 'raw-addons' ),
+					'presets-title-img-bottom' => esc_html__( 'Cat bottom of image', 'raw-addons' ),
+					'presets-title-img-center' => esc_html__( 'Cat center of image ', 'raw-addons' ),
+					'presets-overlay-flat'     => esc_html__( 'Add flat overlay', 'raw-addons' ),
+					'presets-overlay-gradient' => esc_html__( 'Add gradient overlay', 'raw-addons' ),
 				],
 			]
 		);
@@ -128,7 +128,7 @@ class CategoryBlock extends ElementorBase {
         $this->add_responsive_control(
             'cat_custom_bottom',
             [
-                'label'      => __( 'Title Bottom', 'tlp-food-menu' ),
+                'label'      => __( 'Title Bottom', 'raw-addons' ),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range'      => [
@@ -158,21 +158,21 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'grid_column',
 			[
-				'label'          => esc_html__( 'Column', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Column', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'options'        => [
-					'0'  => esc_html__( 'Default from layout', 'tlp-food-menu' ),
-					'12' => esc_html__( '1 Columns', 'tlp-food-menu' ),
-					'6'  => esc_html__( '2 Columns', 'tlp-food-menu' ),
-					'4'  => esc_html__( '3 Columns', 'tlp-food-menu' ),
-					'3'  => esc_html__( '4 Columns', 'tlp-food-menu' ),
-					'24' => esc_html__( '5 Columns', 'tlp-food-menu' ),
-					'2'  => esc_html__( '6 Columns', 'tlp-food-menu' ),
+					'0'  => esc_html__( 'Default from layout', 'raw-addons' ),
+					'12' => esc_html__( '1 Columns', 'raw-addons' ),
+					'6'  => esc_html__( '2 Columns', 'raw-addons' ),
+					'4'  => esc_html__( '3 Columns', 'raw-addons' ),
+					'3'  => esc_html__( '4 Columns', 'raw-addons' ),
+					'24' => esc_html__( '5 Columns', 'raw-addons' ),
+					'2'  => esc_html__( '6 Columns', 'raw-addons' ),
 				],
 				'default'        => '0',
 				'tablet_default' => '0',
 				'mobile_default' => '0',
-				'description'    => esc_html__( 'Choose Column for layout.', 'tlp-food-menu' ),
+				'description'    => esc_html__( 'Choose Column for layout.', 'raw-addons' ),
 				// 'render_type'    => 'template'
 			]
 		);
@@ -180,7 +180,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category',
 			[
-				'label'       => esc_html__( 'Choose Category', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Choose Category', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'label_block' => true,
 				'multiple'    => true,
@@ -191,7 +191,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_number',
 			[
-				'label' => esc_html__( 'Category Number', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Category Number', 'raw-addons' ),
 				'type'  => \Elementor\Controls_Manager::NUMBER,
 				'min'   => 0,
 				'max'   => 50,
@@ -202,7 +202,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'cat_gap',
 			[
-				'label'      => esc_html__( 'Grid Gap', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Grid Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -222,19 +222,19 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_alignment',
 			[
-				'label'     => esc_html__( 'Alignment', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => esc_html__( 'Left', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => esc_html__( 'Center', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => esc_html__( 'Right', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -248,7 +248,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'field_visibility',
 			[
-				'label'     => __( 'Field Visibility', 'tlp-food-menu' ),
+				'label'     => __( 'Field Visibility', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before'
 			]
@@ -257,10 +257,10 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'img_visibility',
 			[
-				'label'        => esc_html__( 'Image Visibility', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Image Visibility', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'tlp-food-menu' ),
-				'label_off'    => esc_html__( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
+				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -269,10 +269,10 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'count_visibility',
 			[
-				'label'        => esc_html__( 'Count Label Visibility', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Count Label Visibility', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'tlp-food-menu' ),
-				'label_off'    => esc_html__( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
+				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -288,7 +288,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_section(
 			'category_style',
 			[
-				'label' => esc_html__( 'Category', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Category', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -296,16 +296,16 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_tag',
 			[
-				'label'   => esc_html__( 'Choose Category Tag', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Choose Category Tag', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
-					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
-					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
-					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
-					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
-					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
+					'h1' => esc_html__( 'H1', 'raw-addons' ),
+					'h2' => esc_html__( 'H2', 'raw-addons' ),
+					'h3' => esc_html__( 'H3', 'raw-addons' ),
+					'h4' => esc_html__( 'H4', 'raw-addons' ),
+					'h5' => esc_html__( 'H5', 'raw-addons' ),
+					'h6' => esc_html__( 'H6', 'raw-addons' ),
 				],
 			]
 		);
@@ -313,16 +313,16 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_hover_style',
 			[
-				'label'       => esc_html__( 'Hover Style', 'tlp-food-menu' ),
-				'description' => esc_html__( 'This is particularly useful when applying a background to the category name.', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Hover Style', 'raw-addons' ),
+				'description' => esc_html__( 'This is particularly useful when applying a background to the category name.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => '',
 				'options'     => [
-					''              => esc_html__( '-Select-', 'tlp-food-menu' ),
-					'left-to-right' => esc_html__( 'left-to-right', 'tlp-food-menu' ),
-					'right-to-left' => esc_html__( 'right-to-left', 'tlp-food-menu' ),
-					'top-to-bottom' => esc_html__( 'top-to-bottom', 'tlp-food-menu' ),
-					'bottom-to-top' => esc_html__( 'bottom-to-top', 'tlp-food-menu' ),
+					''              => esc_html__( '-Select-', 'raw-addons' ),
+					'left-to-right' => esc_html__( 'left-to-right', 'raw-addons' ),
+					'right-to-left' => esc_html__( 'right-to-left', 'raw-addons' ),
+					'top-to-bottom' => esc_html__( 'top-to-bottom', 'raw-addons' ),
+					'bottom-to-top' => esc_html__( 'bottom-to-top', 'raw-addons' ),
 				],
 			]
 		);
@@ -331,7 +331,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'category_typography',
-				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .category-name a',
 			]
 		);
@@ -339,7 +339,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_spacing',
 			[
-				'label'      => esc_html__( 'Category Margin', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Category Margin', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [ '{{WRAPPER}} .category-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
@@ -349,7 +349,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_padding',
 			[
-				'label'      => esc_html__( 'Category Padding', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Category Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -365,14 +365,14 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'category_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Normal', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'category_color',
 			[
-				'label'     => esc_html__( 'Category Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Category Color', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a' => 'color: {{VALUE}}' ],
 			]
@@ -381,7 +381,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_bg',
 			[
-				'label'     => esc_html__( 'Category Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Category Color', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a' => 'background-color: {{VALUE}}' ],
 			]
@@ -390,7 +390,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'cat_border',
-				'label'    => __( 'Category Border', 'tlp-food-menu' ),
+				'label'    => __( 'Category Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper .category-name a',
 			]
 		);
@@ -400,14 +400,14 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'category_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Hover', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'category_color_hover',
 			[
-				'label'     => esc_html__( 'Category Color:hover', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Category Color:hover', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover' => 'color: {{VALUE}}' ],
 			]
@@ -416,7 +416,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_bg_hover',
 			[
-				'label'     => esc_html__( 'Category Background:hove', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Category Background:hove', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover' => 'background-color: {{VALUE}}' ],
 			]
@@ -426,7 +426,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'cat_border_hover',
-				'label'    => __( 'Category Border:hover', 'tlp-food-menu' ),
+				'label'    => __( 'Category Border:hover', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .tpg-category-block-wrapper .category-name a:hover',
 			]
 		);
@@ -447,7 +447,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_section(
 			'image_style',
 			[
-				'label'     => esc_html__( 'Image', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Image', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'img_visibility' => 'yes',
@@ -462,14 +462,14 @@ class CategoryBlock extends ElementorBase {
 				'name'    => 'image',
 				'exclude' => [ 'custom' ],
 				'default' => 'medium_large',
-				'label'   => esc_html__( 'Image Size', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
 			]
 		);
 
 		$this->add_responsive_control(
 			'image_width',
 			[
-				'label' => esc_html__( 'Image Width', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Image Width', 'raw-addons' ),
 				'type'  => Controls_Manager::SLIDER,
 
 				'size_units' => [ '%', 'px' ],
@@ -488,7 +488,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'label' => esc_html__( 'Image Height', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Image Height', 'raw-addons' ),
 				'type'  => Controls_Manager::SLIDER,
 
 				'size_units' => [ 'px' ],
@@ -507,7 +507,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'image_border_radius',
 			[
-				'label'              => esc_html__( 'Border Radius', 'tlp-food-menu' ),
+				'label'              => esc_html__( 'Border Radius', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%' ],
 				'selectors'          => [ '{{WRAPPER}} .cat-thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
@@ -522,7 +522,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'image_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -530,7 +530,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'img_border',
-				'label'    => esc_html__( 'Image Border', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Image Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .cat-thumb',
 			]
 		);
@@ -539,13 +539,13 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'cat_thumb_bg',
-				'label'          => esc_html__( 'Overlay', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Overlay', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'selector'       => '{{WRAPPER}} .cat-thumb .overlay',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Image Overlay', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Image Overlay', 'raw-addons' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -562,7 +562,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'image_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -570,7 +570,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'img_border_hover',
-				'label'    => esc_html__( 'Image Border:hover', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Image Border:hover', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .cat-thumb:hover',
 			]
 		);
@@ -579,13 +579,13 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'cat_thumb_bg_hover',
-				'label'          => esc_html__( 'Image Overlay - Hover', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Image Overlay - Hover', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'selector'       => '{{WRAPPER}} .cat-thumb:hover .overlay',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Image Overlay:hover', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Image Overlay:hover', 'raw-addons' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -611,7 +611,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_section(
 			'count_style',
 			[
-				'label'     => esc_html__( 'Count Label', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Count Label', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'count_visibility' => 'yes',
@@ -622,10 +622,10 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'show_bracket',
 			[
-				'label'        => esc_html__( 'Show Bracket', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Show Bracket', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'tlp-food-menu' ),
-				'label_off'    => esc_html__( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
+				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			]
@@ -634,8 +634,8 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'count_prefix',
 			[
-				'label'       => esc_html__( 'Show Prefix', 'tlp-food-menu' ),
-				'description' => esc_html__( 'Enter post-type name. ex. 5 Posts', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Show Prefix', 'raw-addons' ),
+				'description' => esc_html__( 'Enter post-type name. ex. 5 Posts', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 			]
 		);
@@ -643,8 +643,8 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'count_position',
 			[
-				'label'       => esc_html__( 'Label Position', 'tlp-food-menu' ),
-				'description' => esc_html__( 'Enter custom position. Eg. 23px 4px auto auto.', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Label Position', 'raw-addons' ),
+				'description' => esc_html__( 'Enter custom position. Eg. 23px 4px auto auto.', 'raw-addons' ),
 				'type'        => Controls_Manager::DIMENSIONS,
 				'size_units'  => [ 'custom', 'px' ],
 				'condition'   => [
@@ -668,7 +668,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'count_typography',
-				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .count',
 			]
 		);
@@ -677,7 +677,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'count_padding',
 			[
-				'label'      => esc_html__( 'Padding', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -689,7 +689,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'count_color',
 			[
-				'label'     => esc_html__( 'Count Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Count Color', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .count' => 'color: {{VALUE}}' ],
 				'separator' => 'before',
@@ -699,7 +699,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'count_bg',
 			[
-				'label'     => esc_html__( 'Count Background', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Count Background', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .count' => 'background-color: {{VALUE}}' ],
 			]
@@ -709,7 +709,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'count_border',
-				'label'    => esc_html__( 'Count Border', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Count Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .count',
 			]
 		);
@@ -725,7 +725,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_section(
 			'card_style',
 			[
-				'label' => esc_html__( 'Card', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Card', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -733,7 +733,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'card_padding',
 			[
-				'label'      => esc_html__( 'Card Padding', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Card Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [ '{{WRAPPER}} .card-inner-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
@@ -743,7 +743,7 @@ class CategoryBlock extends ElementorBase {
 		$this->add_responsive_control(
 			'card_radius',
 			[
-				'label'              => esc_html__( 'Border Radius', 'tlp-food-menu' ),
+				'label'              => esc_html__( 'Border Radius', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ '%', 'px' ],
 				'selectors'          => [ '{{WRAPPER}} .card-inner-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow: hidden;' ],
@@ -758,7 +758,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'card_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -766,7 +766,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'card_border',
-				'label'    => esc_html__( 'Border', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .card-inner-wrapper',
 			]
 		);
@@ -775,13 +775,13 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'card_background',
-				'label'          => esc_html__( 'Background', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'selector'       => '{{WRAPPER}} .card-inner-wrapper',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -806,7 +806,7 @@ class CategoryBlock extends ElementorBase {
 		$this->start_controls_tab(
 			'card_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -814,7 +814,7 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'card_border_hover',
-				'label'    => esc_html__( 'Border - Hover', 'tlp-food-menu' ),
+				'label'    => esc_html__( 'Border - Hover', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .card-inner-wrapper:hover',
 			]
 		);
@@ -823,13 +823,13 @@ class CategoryBlock extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'card_background_hover',
-				'label'          => esc_html__( 'Background Hover', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Background Hover', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'selector'       => '{{WRAPPER}} .card-inner-wrapper:hover',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background Hover', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background Hover', 'raw-addons' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -883,7 +883,7 @@ class CategoryBlock extends ElementorBase {
 		$dynamic_classes .= ' ' . Fns::class_list( (array) $data['presets'] )
 		?>
 
-    <div class="tpg-category-block-wrapper clearfix foodmenu-cat-<?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
+    <div class="tpg-category-block-wrapper clearfix raw-addons-cat-<?php echo esc_attr( $data['layout'] . ' ' . $dynamic_classes ); ?>">
 		<?php if ( is_array( $categories ) ) { ?>
             <div class="row">
 				<?php
@@ -904,8 +904,8 @@ class CategoryBlock extends ElementorBase {
 					if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
 						break;
 					}
-					$cat_bg    = get_term_meta( $cat, 'foodmenu_tax_color', true );
-					$cat_thumb = get_term_meta( $cat, 'foodmenu_tax_image', true );
+					$cat_bg    = get_term_meta( $cat, 'raw_addons_tax_color', true );
+					$cat_thumb = get_term_meta( $cat, 'raw_addons_tax_image', true );
 
 					$sendData['cat']            = $cat;
 					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';
@@ -921,7 +921,7 @@ class CategoryBlock extends ElementorBase {
 			<?php
 		} else {
 			?>
-            <p style="padding: 30px;background: #d1ecf1;"><?php echo esc_html__( 'Please choose few categories from the category lists.', 'tlp-food-menu' ); ?></p>
+            <p style="padding: 30px;background: #d1ecf1;"><?php echo esc_html__( 'Please choose few categories from the category lists.', 'raw-addons' ); ?></p>
 			<?php
 		}
 		?>

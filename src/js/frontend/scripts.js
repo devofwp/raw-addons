@@ -6,29 +6,29 @@
         e.preventDefault();
     })
 
-    var TLPFoodMenu = {
+    var RawAddons = {
 
         _init: function () {
-            TLPFoodMenu.ajaxFilter();
-            TLPFoodMenu.newsTicker();
-            TLPFoodMenu.slickSlider(); //TODO:Ok
-            TLPFoodMenu.magnificPopup(); //TODO:Ok
-            TLPFoodMenu.slider();
-            TLPFoodMenu.counterUp();
-            TLPFoodMenu.pricingTab();
-            TLPFoodMenu.parallaxMouse();
-            TLPFoodMenu.preLoader();
-            TLPFoodMenu.ProgressBar();
-            TLPFoodMenu.masonary();
-            TLPFoodMenu.isotope();
-            TLPFoodMenu.documentReady();
-            TLPFoodMenu.button();
-            TLPFoodMenu.enllax();
-            TLPFoodMenu.filterMenuUpdate(true, true);
+            RawAddons.ajaxFilter();
+            RawAddons.newsTicker();
+            RawAddons.slickSlider(); //TODO:Ok
+            RawAddons.magnificPopup(); //TODO:Ok
+            RawAddons.slider();
+            RawAddons.counterUp();
+            RawAddons.pricingTab();
+            RawAddons.parallaxMouse();
+            RawAddons.preLoader();
+            RawAddons.ProgressBar();
+            RawAddons.masonary();
+            RawAddons.isotope();
+            RawAddons.documentReady();
+            RawAddons.button();
+            RawAddons.enllax();
+            RawAddons.filterMenuUpdate(true, true);
 
-            TLPFoodMenu.video();
-            TLPFoodMenu.particles();
-            TLPFoodMenu.imageHover();
+            RawAddons.video();
+            RawAddons.particles();
+            RawAddons.imageHover();
         },
 
         imageHover: function () {
@@ -51,7 +51,7 @@
 
 
         particles: function () {
-            $('.foodmenu-particals-js').each(function () {
+            $('.raw-addons-particals-js').each(function () {
                 var id = $(this).attr('id');
                 var settings = $(this).data('particals-setting');
                 if (id) {
@@ -64,7 +64,7 @@
 
 
             // Check if videos are loading properly
-            // const iframes = document.querySelectorAll('.foodmenu-bg-video');
+            // const iframes = document.querySelectorAll('.raw-addons-bg-video');
             // iframes.forEach(iframe => {
             //     console.log(iframe)
             //     // Add a load event listener to check if iframe loaded
@@ -92,7 +92,7 @@
             console.log('asdfasdf')
             var wrapper = $(".ajax-filter-wrapper");
             var mainTitle = wrapper.find(".main-title");
-            var navWrap = wrapper.find(".foodmenu-ajax-filter-tab");
+            var navWrap = wrapper.find(".raw-addons-ajax-filter-tab");
             var dropDown = wrapper.find("#filter-drowdown");
 
             var wrapperWidth = wrapper.innerWidth();
@@ -123,7 +123,7 @@
                 if (shrink) {
                     dropDown.append($itemMoveToDropdown);
                     navWrap.trigger('change')
-                    var navUpdatedWidth = wrapper.find(".foodmenu-ajax-filter-tab").innerWidth() + extraSpace;
+                    var navUpdatedWidth = wrapper.find(".raw-addons-ajax-filter-tab").innerWidth() + extraSpace;
                     if (wrapperAvalableWidth <= navUpdatedWidth) {
                         $(window).trigger('resize');
                     }
@@ -140,12 +140,12 @@
         enllax: function () {
             console.log($.fn)
             if ($.fn.enllax) {
-                $('.foodmenu-parallax-bg-yes').enllax();
+                $('.raw-addons-parallax-bg-yes').enllax();
             }
         },
 
         button: function () {
-            const $rippleBtn = $(".foodmenu-btn-ripple .foodmenu-btn");
+            const $rippleBtn = $(".raw-addons-btn-ripple .raw-addons-btn");
             let $ripples = $("<span class='ripple'></span>");
             let clearTimeoutId;
 
@@ -174,7 +174,7 @@
         },
 
         newsTicker: function () {
-            $('.foodmenu-newsticker').each(function (e) {
+            $('.raw-addons-newsticker').each(function (e) {
                 var element = $(this);
                 element.css('opacity', '1')
                 var data = element.data('newsticker');
@@ -185,13 +185,13 @@
         },
 
         ajaxFilter: function () {
-            $('.foodmenu-post-ajax-filter').each(function () {
+            $('.raw-addons-post-ajax-filter').each(function () {
                 var container = $(this),
-                    ajaxFilterItemWrap = container.find('.foodmenu-ajax-filter-tab'),
-                    ajaxFilterItem = container.find('.foodmenu-ajax-filter-tab a'),
+                    ajaxFilterItemWrap = container.find('.raw-addons-ajax-filter-tab'),
+                    ajaxFilterItem = container.find('.raw-addons-ajax-filter-tab a'),
                     previous = container.find('.filter-previous'),
                     next = container.find('.filter-next'),
-                    articleWrapper = container.find('.foodmenu-article-wrap'),
+                    articleWrapper = container.find('.raw-addons-article-wrap'),
                     query = container.data('query'),
                     settings = container.data('settings'),
                     postPerPage = query.posts_per_page;
@@ -219,7 +219,7 @@
                     query.paged = page;
                     var total = ajaxFilterItemWrap.find('a.active').data('total');
                     currentItem.next().removeClass('finish')
-                    TLPFoodMenu.ajaxFunc(data, articleWrapper, mode)
+                    RawAddons.ajaxFunc(data, articleWrapper, mode)
                 })
 
                 next.on('click', function (e) {
@@ -239,7 +239,7 @@
                     }
 
                     query.paged = page;
-                    TLPFoodMenu.ajaxFunc(data, articleWrapper, mode)
+                    RawAddons.ajaxFunc(data, articleWrapper, mode)
                 })
 
 
@@ -255,14 +255,14 @@
                     data.catId = currentItem.data('term') || 'all';
                     ajaxFilterItem.removeClass('active');
                     currentItem.addClass('active');
-                    TLPFoodMenu.ajaxFunc(data, articleWrapper)
+                    RawAddons.ajaxFunc(data, articleWrapper)
                 })
             })
         },
 
         ajaxFunc: function (data, articleWrapper, mode = '') {
 
-            data.action = 'foodmenu_ajax_filter';
+            data.action = 'raw_addons_ajax_filter';
             data.nonce = RawObj.listpressNonce;
 
             $.ajax({
@@ -298,7 +298,7 @@
 
         slickSlider: function () {
 
-            $('.foodmenu-news-ticker-wrapper').each(function () {
+            $('.raw-addons-news-ticker-wrapper').each(function () {
                 var labelWidth = $(this).find('.label').outerWidth();
                 if (RawAddObj.isRtl) {
                     $(this).css({'paddingRight': (labelWidth + 15) + 'px'})
@@ -319,9 +319,9 @@
                 if (typeof $.fn.slick == 'function') {
                     if (slickData.adaptiveHeight) {
                         slickSlider = slickElement.on('init', function (slick) {
-                            TLPFoodMenu.multiSlideAdaptiveHeight(this);
+                            RawAddons.multiSlideAdaptiveHeight(this);
                         }).on('beforeChange', function (slick, currentSlide, nextSlide) {
-                            TLPFoodMenu.multiSlideAdaptiveHeight(this);
+                            RawAddons.multiSlideAdaptiveHeight(this);
                         }).not('.slick-initialized').slick();
                     } else {
                         slickSlider = slickElement.not('.slick-initialized').slick()
@@ -378,10 +378,10 @@
         },
 
         magnificPopup: function () {
-            var foodmenuPopup = $(".foodmenu-popup-video");
+            var rawaddonsPopup = $(".raw-addons-popup-video");
 
-            if (foodmenuPopup.length) {
-                foodmenuPopup.magnificPopup({
+            if (rawaddonsPopup.length) {
+                rawaddonsPopup.magnificPopup({
                     disableOn: 700,
                     type: 'iframe',
                     mainClass: 'mfp-fade',
@@ -394,7 +394,7 @@
 
         masonary: function () {
             if (typeof $.fn.masonry === 'function') {
-                var masonryGrid = $('.foodmenu-masonry-grid').masonry({
+                var masonryGrid = $('.raw-addons-masonry-grid').masonry({
                     itemSelector: '.masonry-item',
                     columnWidth: '.masonry-item',
                     percentPosition: true
@@ -409,10 +409,10 @@
 
         isotope: function () {
             if (typeof $.fn.isotope == 'function') {
-                var $parent = $('.foodmenu-isotope-wrapper'),
+                var $parent = $('.raw-addons-isotope-wrapper'),
                     $isotope;
-                var blogGallerIso = $(".foodmenu-isotope-content", $parent).imagesLoaded(function () {
-                    $isotope = $(".foodmenu-isotope-content", $parent).isotope({
+                var blogGallerIso = $(".raw-addons-isotope-content", $parent).imagesLoaded(function () {
+                    $isotope = $(".raw-addons-isotope-content", $parent).isotope({
                         filter: "*",
                         transitionDuration: "1s",
                         hiddenStyle: {
@@ -424,10 +424,10 @@
                             opacity: 1
                         }
                     });
-                    $('.foodmenu-isotope-tab a').on('click', function () {
-                        var $parent = $(this).closest('.foodmenu-isotope-wrapper'),
+                    $('.raw-addons-isotope-tab a').on('click', function () {
+                        var $parent = $(this).closest('.raw-addons-isotope-wrapper'),
                             selector = $(this).attr('data-filter');
-                        $parent.find('.foodmenu-isotope-tab .current').removeClass('current');
+                        $parent.find('.raw-addons-isotope-tab .current').removeClass('current');
                         $(this).addClass('current');
                         $isotope.isotope({
                             filter: selector
@@ -436,20 +436,20 @@
                         return false;
                     });
 
-                    $(".hide-all .foodmenu-isotope-tab a").first().trigger('click');
+                    $(".hide-all .raw-addons-isotope-tab a").first().trigger('click');
                 });
             }
         },
 
 
         slider: function () {
-            var foodmenuSliderEl = $('.foodmenu-main-slider-wrapper');
-            if (!foodmenuSliderEl.length) {
+            var rawaddonsSliderEl = $('.raw-addons-main-slider-wrapper');
+            if (!rawaddonsSliderEl.length) {
                 return;
             }
-            foodmenuSliderEl.each(function () {
-                var swiperElement = $(this).find('.foodmenu-swiper-slider');
-                var galleryElement = $(this).find('.foodmenu-swiper-gallery');
+            rawaddonsSliderEl.each(function () {
+                var swiperElement = $(this).find('.raw-addons-swiper-slider');
+                var galleryElement = $(this).find('.raw-addons-swiper-gallery');
                 var hasGallery = galleryElement.length;
                 var swiperConfig = swiperElement.data('options');
                 var galleryConfig = hasGallery ? galleryElement.data('options') : null;
@@ -503,25 +503,10 @@
                     var RawAddSwiper = null;
                     var RawAddGallery = null;
 
-                    /*if ('undefined' === typeof Swiper) {
-                        var asyncSwiper = elementorFrontend.utils.swiper;
-                        new asyncSwiper(swiperElement[0], swiperConfig).then((newSwiperInstance) => {
-                            RawAddSwiper = newSwiperInstance;
-                            RawAddGallery = newSwiperInstance;
-                        })
-                    } else {
-                        RawAddGallery = new Swiper(galleryElement[0], galleryConfig);
-                        RawAddSwiper = new Swiper(swiperElement[0], swiperConfig);
-                    }
-*/
-
-                    console.log(hasGallery)
-
                     if (typeof Swiper === 'undefined') {
                         const asyncSwiper = elementorFrontend.utils.swiper;
 
                         if (hasGallery) {
-                            console.log('111111')
                             Promise.all([
                                 new asyncSwiper(galleryElement[0], galleryConfig),
                                 new asyncSwiper(swiperElement[0], swiperConfig)
@@ -558,11 +543,11 @@
 
         /* Counter */
         counterUp: function () {
-            var counterContainer = $('.foodmenu-counter-trigger');
+            var counterContainer = $('.raw-addons-counter-trigger');
             if (counterContainer.length) {
                 counterContainer.counterUp({
-                    delay: counterContainer.data('foodmenusteps'),
-                    time: counterContainer.data('foodmenuspeed')
+                    delay: counterContainer.data('rawaddonssteps'),
+                    time: counterContainer.data('rawaddonsspeed')
                 });
             }
         },
@@ -571,7 +556,7 @@
         pricingTab: function () {
             $(".pricing-switch-container").on("click", function () {
                 var $this = $(this);
-                var $wrapper = $this.closest('.foodmenu-pricing-tab');
+                var $wrapper = $this.closest('.raw-addons-pricing-tab');
                 $wrapper.find(".pricing-switch")
                     .parents(".price-switch-box")
                     .toggleClass("price-switch-box--active");
@@ -582,14 +567,14 @@
 
         //mouse-parallax
         parallaxMouse: function () {
-            var parallaxWrapper = $(".foodmenu-image-parallax");
+            var parallaxWrapper = $(".raw-addons-image-parallax");
             if (parallaxWrapper.length) {
                 var parallaxInstances = [];
-                $('.foodmenu-mouse-parallax').each(function (index) {
+                $('.raw-addons-mouse-parallax').each(function (index) {
                     var $this = $(this);
-                    $this.attr('id', "foodmenu-parallax-instance-" + index);
+                    $this.attr('id', "raw-addons-parallax-instance-" + index);
                     if ($(window).width() > 1199) {
-                        parallaxInstances[index] = new Parallax($("#foodmenu-parallax-instance-" + index).get(0), {});
+                        parallaxInstances[index] = new Parallax($("#raw-addons-parallax-instance-" + index).get(0), {});
                     }
                 });
             }
@@ -634,11 +619,11 @@
     };
 
     $(document).ready(function (e) {
-        TLPFoodMenu._init();
+        RawAddons._init();
     });
 
     $(document).on('load', () => {
-        TLPFoodMenu.filterMenuUpdate(true, true);
+        RawAddons.filterMenuUpdate(true, true);
     })
 
     $(window).on('scroll', (event) => {
@@ -649,9 +634,9 @@
         const currentWidth = window.innerWidth;
 
         if (currentWidth < previousWidth) {
-            TLPFoodMenu.filterMenuUpdate();
+            RawAddons.filterMenuUpdate();
         } else if (currentWidth > previousWidth) {
-            TLPFoodMenu.filterMenuUpdate(false);
+            RawAddons.filterMenuUpdate(false);
 
         }
         // Update the previous width
@@ -664,13 +649,13 @@
         if (elementorFrontend.isEditMode()) {
             //For all widgets
             elementorFrontend.hooks.addAction('frontend/element_ready/widget', () => {
-                TLPFoodMenu._init();
+                RawAddons._init();
             });
 
         }
 
     });
 
-    window.TLPFoodMenu = TLPFoodMenu;
+    window.RawAddons = RawAddons;
 
 })(jQuery);

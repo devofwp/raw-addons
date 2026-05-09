@@ -14,19 +14,19 @@ const GeneralSettings = () => {
 						General
 					</h3>
 					<p className="text-sm text-body mb-4">
-						Configure the basic settings for your food menu.
+						Configure the basic settings for your raw addons.
 					</p>
 				</div>
 
 				<SettingsField
-					label="Food Menu Slug"
+					label="Raw Addons Slug"
 					htmlFor="slug"
 					description="Custom post type slug. After changes, re-save permalinks (Dashboard > Settings > Permalinks > Save)."
 				>
 					<input
 						type="text"
 						id="slug"
-						value={v('slug', 'food-menu')}
+						value={v('slug', 'raw-addons')}
 						onChange={(e) => onChange('slug', e.target.value)}
 						className="!w-full max-w-xs !px-3 !py-2 rounded-lg border border-border text-sm"
 					/>
@@ -53,7 +53,7 @@ const GeneralSettings = () => {
 						Appearance
 					</h3>
 					<p className="text-sm text-body mb-4">
-						Customize the look and feel of your food menu and settings dashboard.
+						Customize the look and feel of your raw addons and settings dashboard.
 					</p>
 				</div>
 

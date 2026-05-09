@@ -21,7 +21,7 @@ export const SettingsProvider = ({ children }) => {
 		nonce,
 		assetsUrl,
 		userName,
-	} = typeof foodmenuAdminSettings !== 'undefined' ? foodmenuAdminSettings : {};
+	} = typeof rawaddonsAdminSettings !== 'undefined' ? rawaddonsAdminSettings : {};
 
 	const [settings, setSettings] = useState(initialSettings || {});
 	const savedSettingsRef = useRef(initialSettings || {});

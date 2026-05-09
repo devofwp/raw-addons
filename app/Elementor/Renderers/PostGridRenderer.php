@@ -1,11 +1,11 @@
 <?php
 
-namespace TLPFoodMenu\Elementor\Renderers;
+namespace RawAddons\Elementor\Renderers;
 
 use Elementor\Plugin;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Modules\AjaxFilter;
-use TLPFoodMenu\Modules\PostQuery;
+use RawAddons\Helper\Fns;
+use RawAddons\Modules\AjaxFilter;
+use RawAddons\Modules\PostQuery;
 
 /**
  * Class PostGridRenderer
@@ -86,7 +86,7 @@ class PostGridRenderer {
 	 * @return string
 	 */
 	protected function main_wrapper_class() {
-		return ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? 'foodmenu-masonry-grid' : '';
+		return ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? 'raw-addons-masonry-grid' : '';
 	}
 
 
@@ -97,7 +97,7 @@ class PostGridRenderer {
 	 */
 	protected function build_post_classes() {
 		$cat_class     = $this->settings['different_cat_color'] ? 'cat-different-color' : '';
-		$common_class  = 'tlp-food-menu-post-card blog-post-card';
+		$common_class  = 'raw-addons-post-card blog-post-card';
 		$common_class .= $this->settings['separate_meta_visibility'] ? ' is-above-meta' : ' no-above-meta';
 		$common_class .= ( ! Plugin::$instance->editor->is_edit_mode() && $this->settings['masonry_layout'] ) ? ' masonry-item' : " animate-up $cat_class";
 
@@ -137,29 +137,38 @@ class PostGridRenderer {
 	 * @return void
 	 */
 	public function render() {
-		do_action( 'food_menu_before_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_before_post_grid', $this->layout_settings );
 
-		echo '<div class="foodmenu-el-post-wrapper foodmenu-post-ajax-filter blog-grid"';
-		echo ' data-query=\'' . esc_attr( wp_json_encode( Fns::query_args( $this->settings ) ) ) . '\'';
-		echo ' data-settings=\'' . esc_attr( wp_json_encode( $this->layout_settings ) ) . '\'>';
+		$query_json    = wp_json_encode( (array) Fns::query_args( $this->settings ) );
+		$settings_json = wp_json_encode( (array) $this->layout_settings );
 
+		if ( false === $query_json ) {
+			$query_json = '{}';
+		}
+		if ( false === $settings_json ) {
+			$settings_json = '{}';
+		}
+
+		echo '<div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"';
+		echo ' data-query="' . esc_attr( $query_json ) . '"';
+		echo ' data-settings="' . esc_attr( $settings_json ) . '">';
 		$this->ajax_filter->ajax_filter();
 
 		if ( $this->query->have_posts() ) {
-			echo '<div class="foodmenu-article-main has-foodmenu-loader">';
+			echo '<div class="raw-addons-article-main has-raw-addons-loader">';
 			Fns::loader_spin();
 
-			echo '<div class="row foodmenu-article-wrap ' . esc_attr( $this->main_wrapper_class ) . '">';
+			echo '<div class="row raw-addons-article-wrap ' . esc_attr( $this->main_wrapper_class ) . '">';
 			$this->render_posts();
 			echo '</div></div>';
 		} else {
-			echo '<p>' . esc_html__( 'No posts found', 'food_menu' ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found', 'raw_addons' ) . '</p>';
 		}
 
 		wp_reset_postdata();
 		$this->ajax_filter->load_more_group();
 		echo '</div>';
 
-		do_action( 'food_menu_after_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_after_post_grid', $this->layout_settings );
 	}
 }

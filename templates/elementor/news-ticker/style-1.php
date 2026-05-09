@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  *
@@ -18,7 +18,7 @@ use Elementor\Icons_Manager;
 
 ?>
 <?php if ( $query->have_posts() ) : ?>
-    <div class="foodmenu-breaking-news-ticker foodmenu-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
+    <div class="raw-addons-breaking-news-ticker raw-addons-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
 		<?php if ( $breaking_title ) : ?>
             <div class="ticker-label">
 				<?php
@@ -61,15 +61,15 @@ use Elementor\Icons_Manager;
 			$right = is_rtl() ? 'left' : 'right';
 			?>
             <div class="ticker-controls">
-                <button class="ticker-arrow"><span class="bn-prev"><i class="raw-icon-angle-<?php echo esc_attr($left) ?>"></i></span></button>
+                <button class="ticker-arrow"><span class="bn-prev"><i class="icon-angle-<?php echo esc_attr($left) ?>"></i></span></button>
 				<?php if ( $pause_visibility ) : ?>
-                    <button class="ticker-pause"><span class="ticker-action"><i class="raw-icon-pause-thin pause-icon"></i><i class="raw-icon-play play-icon"></i></span></button>
+                    <button class="ticker-pause"><span class="ticker-action"><i class="icon-pause-thin pause-icon"></i><i class="icon-play play-icon"></i></span></button>
 				<?php endif; ?>
-                <button class="ticker-arrow"><span class="bn-next"><i class="raw-icon-angle-<?php echo esc_attr($right) ?>"></i></span></button>
+                <button class="ticker-arrow"><span class="bn-next"><i class="icon-angle-<?php echo esc_attr($right) ?>"></i></span></button>
             </div>
 		<?php endif; ?>
     </div>
 <?php else: ?>
-    <p><?php echo esc_html__( "No posts found", "food_menug" ) ?></p>
+    <p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>

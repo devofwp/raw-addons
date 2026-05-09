@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $layout
@@ -12,7 +12,7 @@
  */
 
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Modules\Svg;
+use RawAddons\Modules\Svg;
 
 $classess = '';
 if ( ! empty( $video_image['url'] ) ) {
@@ -20,14 +20,14 @@ if ( ! empty( $video_image['url'] ) ) {
 }
 ?>
 
-<div class="foodmenu-video-icon-wrapper <?php echo esc_attr( $classess ) ?>">
+<div class="raw-addons-video-icon-wrapper <?php echo esc_attr( $classess ) ?>">
     <div class="icon-box">
-        <a class="foodmenu-popup-video video-popup-icon btn-target-animation" href="<?php echo esc_url( $video_url ) ?>">
+        <a class="raw-addons-popup-video video-popup-icon btn-target-animation" href="<?php echo esc_url( $video_url ) ?>">
 			<?php
             if( ! empty($button_icon['value']) ){
 	            Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] );
             } else {
-	            echo "<i class='raw-icon-play'></i>";
+	            echo "<i class='icon-play'></i>";
             }
             ?>
             <span class="ripple-circle"></span>

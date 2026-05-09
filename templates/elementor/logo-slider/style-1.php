@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $logos                      string
@@ -13,8 +13,8 @@
  */
 
 ?>
-<div class="foodmenu-logo-slider">
-    <div class="foodmenu-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
+<div class="raw-addons-logo-slider">
+    <div class="raw-addons-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">
         <div class="swiper-wrapper">
             <?php foreach ( $logos as $logo ):
 	            $attr = '';
@@ -41,8 +41,8 @@
         </div>
 	    <?php if ( $display_arrow == 'yes' ) { ?>
             <div class="swiper-navigation">
-                <div class="swiper-button swiper-button-prev"><i class="icon-foodmenu-left-arrow"></i></div>
-                <div class="swiper-button swiper-button-next"><i class="icon-foodmenu-right-arrow"></i></div>
+                <div class="swiper-button swiper-button-prev"><i class="icon-raw-addons-left-arrow"></i></div>
+                <div class="swiper-button swiper-button-next"><i class="icon-raw-addons-right-arrow"></i></div>
             </div>
 	    <?php } ?>
 	    <?php if ( $display_pagination == 'yes' ) { ?>

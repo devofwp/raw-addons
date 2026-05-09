@@ -6,14 +6,14 @@
  *
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  *
- * @package food_menu
+ * @package raw_addons
  */
 
 ?>
 
 </div><!-- #content -->
 
-<?php do_action( 'foodmenu_hf_footer_markup' ); ?>
+<?php do_action( 'raw_addons_hf_footer_markup' ); ?>
 
 </div><!-- #page -->
 

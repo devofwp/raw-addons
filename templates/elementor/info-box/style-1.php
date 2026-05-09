@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  *
@@ -28,12 +28,12 @@
  * @var $read_more_btn_text
  */
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 $thumbnail_size = 'full';
 ?>
 
-<div class="foodmenu-info-box-wrapper <?php echo esc_attr( $layout )?>">
+<div class="raw-addons-info-box-wrapper <?php echo esc_attr( $layout )?>">
 	<div class="service-box">
 		<header class="icon-holder">
 				<?php

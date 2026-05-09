@@ -1,18 +1,18 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Controllers;
+namespace RawAddons\Controllers;
 
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\SingletonTraits;
-use TLPFoodMenu\Elementor\Core\ElementorCore;
-use TLPFoodMenu\Modules\IconList;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\SingletonTraits;
+use RawAddons\Elementor\Core\ElementorCore;
+use RawAddons\Modules\IconList;
 
-use TLPFoodMenu\Factory\ElementorFactory;
+use RawAddons\Factory\ElementorFactory;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -40,7 +40,7 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function __construct() {
-		$this->version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : TLP_FOOD_MENU_VERSION;
+		$this->version = ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : RAW_ADDONS_VERSION;
 
 		ElementorCore::instance();
 		ElementorFactory::elementor_ajax();
@@ -62,8 +62,10 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function register_widget() {
+
+
 		$widgets = apply_filters(
-			'food_menu_elemetor_widgets',
+			'raw_addons_elemetor_widgets',
 			[
 				'SectionTitle',
 				'Button',
@@ -81,11 +83,69 @@ class ElementorController {
 				'NewsTicker',
 				'Team',
 				'Particals',
-				// 'Test',
 			]
 		);
 
+		$widgets = $this->filter_disabled_widgets( $widgets );
+
 		ElementorFactory::register_widget( $widgets );
+	}
+
+	/**
+	 * Filter out disabled widgets based on settings.
+	 *
+	 * @param array $widgets List of widget class names.
+	 *
+	 * @return array Filtered widget list.
+	 */
+	private function filter_disabled_widgets( array $widgets ): array {
+		$settings = get_option( 'raw_addons_settings', [] );
+
+		$widget_setting_map = [
+			'SectionTitle'     => 'fmp_module_section_title',
+			'Button'           => 'fmp_module_button',
+			'Slider'           => 'fmp_module_slider',
+			'Marquee'          => 'fmp_module_marquee',
+			'InfoBox'          => 'fmp_module_info_box',
+			'PricingTable'     => 'fmp_module_pricing_table',
+			'Testimonial'      => 'fmp_module_testimonial',
+			'PostGrid'         => 'fmp_module_post_grid',
+			'CategoryBlock'    => 'fmp_module_category_block',
+			'VideoIcon'        => 'fmp_module_video_icon',
+			'AjaxSearch'       => 'fmp_module_ajax_search',
+			'Download'         => 'fmp_module_download',
+			'ListsItem'        => 'fmp_module_list_item',
+			'NewsTicker'       => 'fmp_module_news_ticker',
+			'Team'             => 'fmp_module_team',
+			'Particals'        => 'fmp_module_particles',
+			// ScrollTrigger Widgets.
+			'AnimatedHeading'  => 'fmp_module_animated_heading',
+			'ScrollReveal'     => 'fmp_module_scroll_reveal',
+			'ParallaxImage'    => 'fmp_module_parallax_image',
+			'ImageReveal'      => 'fmp_module_image_reveal',
+			'HorizontalScroll' => 'fmp_module_horizontal_scroll',
+			'AnimatedCounter'  => 'fmp_module_animated_counter',
+			'BeforeAfter'      => 'fmp_module_before_after',
+			'SvgDrawing'       => 'fmp_module_svg_drawing',
+		];
+
+		return array_filter( $widgets, function ( $widget ) use ( $settings, $widget_setting_map ) {
+			$lookup = ( strpos( $widget, '\\' ) !== false )
+				? substr( $widget, strrpos( $widget, '\\' ) + 1 )
+				: $widget;
+
+			if ( ! isset( $widget_setting_map[ $lookup ] ) ) {
+				return true;
+			}
+
+			$key = $widget_setting_map[ $lookup ];
+
+			if ( ! isset( $settings[ $key ] ) ) {
+				return true;
+			}
+
+			return ! empty( $settings[ $key ] );
+		} );
 	}
 
 	/**
@@ -97,7 +157,7 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function editor_style() {
-		wp_enqueue_style( 'foodmenu-el-editor', Fns::get_assets_url( 'css/admin/el-editor.css' ), null, $this->version );
+		wp_enqueue_style( 'raw-addons-el-editor', RAW_ADDONS_BASE_URL . 'build/css/el-editor.css', null, $this->version );
 	}
 
 	/**
@@ -110,8 +170,8 @@ class ElementorController {
 	 */
 	public function editor_scripts() {
 		wp_enqueue_script(
-			'foodmenu-editor-script',
-			Fns::get_assets_url( 'js/admin/el-editor.js' ),
+			'raw-addons-editor-script',
+			RAW_ADDONS_BASE_URL . 'build/js/el-editor-js.js',
 			[
 				'jquery',
 				'elementor-editor',
@@ -137,7 +197,7 @@ class ElementorController {
 	}
 
 	/**
-	 * Register a custom widget category for Food Menu.
+	 * Register a custom widget category for Raw Addons.
 	 *
 	 * Adds a new category to group custom widgets under a distinct label.
 	 *
@@ -147,9 +207,9 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function widget_category( $elements_manager ) {
-		$id                = TLP_FOOD_MENU_PREFIX . '-widgets';
+		$id                = RAW_ADDONS_PREFIX . '-widgets';
 		$categories[ $id ] = [
-			'title' => __( 'Food Menu', 'tlp-food-menu' ),
+			'title' => __( 'Raw Addons', 'raw-addons' ),
 			'icon'  => 'fa fa-plug',
 		];
 
@@ -173,28 +233,28 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function icon_support( $tabs = [] ): array {
-		$tabs['foodmenu-icons'] = [
+		/*$tabs['raw-addons-icons'] = [
 			'name'          => 'raw-icons',
-			'label'         => esc_html__( 'Raw Icons', 'tlp-food-menu' ),
+			'label'         => esc_html__( 'Raw Icons', 'raw-addons' ),
 			'labelIcon'     => 'fab fa-elementor',
-			'prefix'        => 'raw-icon-',
+			'prefix'        => 'icon-',
 			'displayPrefix' => 'raw-icon',
-			'url'           => TLP_FOOD_MENU_BASE_URL . '/assets/css/raw-icons.css',
-			'fetchJson'     => TLP_FOOD_MENU_BASE_URL . '/assets/fonts/raw-icons.js?v=' . TLP_FOOD_MENU_BASE_URL,
+			'url'           => RAW_ADDONS_BASE_URL . '/assets/css/raw-icons.css',
+			'fetchJson'     => RAW_ADDONS_BASE_URL . '/assets/fonts/raw-icons.js?v=' . RAW_ADDONS_BASE_URL,
 			'native'        => false,
 			'ver'           => '1.0',
-		];
+		];*/
 
 		$tabs['lucide-icons'] = [
 			'name'          => 'lucide-icons',
-			'label'         => esc_html__( 'Lucide Icons', 'tlp-food-menu' ),
+			'label'         => esc_html__( 'Lucide Icons', 'raw-addons' ),
 			'labelIcon'     => 'icon-sparkles',
 			'prefix'        => 'icon-',
 			'displayPrefix' => 'icon',
-			'url'           => TLP_FOOD_MENU_BASE_URL . 'assets/fonts/lucid/lucide.css',
-			'fetchJson'     => TLP_FOOD_MENU_BASE_URL . 'assets/fonts/lucid/lucide-icons.js?v=' . TLP_FOOD_MENU_VERSION,
+			'url'           => RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css',
+			'fetchJson'     => RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide-icons.js?v=' . RAW_ADDONS_VERSION,
 			'native'        => false,
-			'ver'           => TLP_FOOD_MENU_VERSION,
+			'ver'           => RAW_ADDONS_VERSION,
 		];
 
 		return $tabs;

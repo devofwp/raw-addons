@@ -4,17 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit6b364c2edd8df52dc6e7233746c7dd62
+class ComposerStaticInite868658e86ab34ac212de849e3b83895
 {
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'R' => 
         array (
-            'TLPFoodMenu\\' => 12,
+            'RawAddons\\' => 10,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'TLPFoodMenu\\' => 
+        'RawAddons\\' => 
         array (
             0 => __DIR__ . '/../..' . '/app',
         ),
@@ -27,9 +27,9 @@ class ComposerStaticInit6b364c2edd8df52dc6e7233746c7dd62
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit6b364c2edd8df52dc6e7233746c7dd62::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit6b364c2edd8df52dc6e7233746c7dd62::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit6b364c2edd8df52dc6e7233746c7dd62::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite868658e86ab34ac212de849e3b83895::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite868658e86ab34ac212de849e3b83895::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInite868658e86ab34ac212de849e3b83895::$classMap;
 
         }, null, ClassLoader::class);
     }

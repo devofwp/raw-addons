@@ -5,7 +5,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Default Button
  ***************************/
-.foodmenu-btn-link {
+.raw-addons-btn-link {
     display: inline-block;
 
     .elementor-align-justify & {
@@ -13,7 +13,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 }
 
-.foodmenu-btn {
+.raw-addons-btn {
     position: relative;
     display: inline-flex;
     column-gap: 10px;
@@ -68,11 +68,11 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /** General Style
  *****************/
 
-.icon-move-x-yes .foodmenu-btn:hover :is(i, svg) {
+.icon-move-x-yes .raw-addons-btn:hover :is(i, svg) {
     transform: translateX(8px);
 }
 
-[dir="rtl"] .icon-move-x-yes .foodmenu-btn:hover :is(i, svg) {
+[dir="rtl"] .icon-move-x-yes .raw-addons-btn:hover :is(i, svg) {
     transform: translateX(-8px);
 }
 
@@ -116,7 +116,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Hover pulse
  ***************************/
-.ripple-hover-pulse .foodmenu-btn {
+.ripple-hover-pulse .raw-addons-btn {
     background: $buttonPrimary;
     color: $white_color;
 
@@ -143,7 +143,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 }
-.ripple-bordered .btn-target-animation.foodmenu-btn {
+.ripple-bordered .btn-target-animation.raw-addons-btn {
     &:before, &:after {
         border-radius: var(--btnBorderRadius, 4px);
         border: 1px solid $buttonPrimary;
@@ -172,7 +172,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Button Ripple
  ***************************/
-.foodmenu-btn-default .foodmenu-btn {
+.raw-addons-btn-default .raw-addons-btn {
     background: $buttonPrimary;
     color: $white_color;
 
@@ -184,7 +184,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Button Ripple
  ***************************/
-.foodmenu-btn-ripple .foodmenu-btn {
+.raw-addons-btn-ripple .raw-addons-btn {
     background: #0162c8;
     background-image: linear-gradient(90deg, #0162c8, #55e7fc);
     overflow: hidden;
@@ -217,7 +217,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /* Button Change Gradient
  ***************************/
 
-.foodmenu-btn-gradient .foodmenu-btn {
+.raw-addons-btn-gradient .raw-addons-btn {
     background: #03a9f4;
     background-image: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
     background-size: 400%;
@@ -241,7 +241,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
  ***************************/
 
 
-.foodmenu-btn-liquid .foodmenu-btn {
+.raw-addons-btn-liquid .raw-addons-btn {
     overflow: hidden;
     background: #4973ff;
     box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
@@ -274,7 +274,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
             width: 200%;
             height: 200%;
             transform: translate(-50%, -75%);
-            background: var(--foodmenuWaveColor, #141414);
+            background: var(--rawaddonsWaveColor, #141414);
             animation: liquidAnimation 10s linear infinite;
         }
 
@@ -302,7 +302,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /* Button SnakeBorder
  ***************************/
 
-.foodmenu-btn-snake-border .foodmenu-btn {
+.raw-addons-btn-snake-border .raw-addons-btn {
     --snakeBorder1: #0c002b;
     --snakeBorder2: #1779ff;
     --snakeBorderWidth: 2px;
@@ -366,13 +366,13 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Slide button
  ***************************/
-.foodmenu-btn-slide {
-    .foodmenu-btn-link {
+.raw-addons-btn-slide {
+    .raw-addons-btn-link {
         overflow: hidden;
         border-radius: var(--btnBorderRadius, 4px);
     }
 
-    .foodmenu-btn {
+    .raw-addons-btn {
 
         transition: all 0.3s ease;
         border-radius: 0 !important;
@@ -393,7 +393,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
     }
 
-    &.slide-to-top .foodmenu-btn {
+    &.slide-to-top .raw-addons-btn {
         .dual-label {
 
             transform: translateY(100%);
@@ -404,7 +404,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-bottom .foodmenu-btn {
+    &.slide-to-bottom .raw-addons-btn {
         .dual-label {
 
             transform: translateY(-100%);
@@ -415,7 +415,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-right .foodmenu-btn {
+    &.slide-to-right .raw-addons-btn {
         transition: all 0.4s ease;
 
         .dual-label {
@@ -428,7 +428,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-left .foodmenu-btn {
+    &.slide-to-left .raw-addons-btn {
         transition: all 0.4s ease;
 
         .dual-label {
@@ -445,8 +445,8 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Slide button
  ***************************/
-.foodmenu-btn-open-close {
-    .foodmenu-btn {
+.raw-addons-btn-open-close {
+    .raw-addons-btn {
         background: $white_color;
         overflow: hidden;
         z-index: 2;
@@ -466,7 +466,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 
     &.animi-dir-horizontal {
-        .foodmenu-btn {
+        .raw-addons-btn {
             &:before,
             &:after {
                 width: 100%;
@@ -493,7 +493,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 
     &.animi-dir-vertical {
-        .foodmenu-btn {
+        .raw-addons-btn {
             &:before,
             &:after {
                 width: 50%;
@@ -523,9 +523,9 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Outline button
  ***************************/
-.foodmenu-btn-outline {
+.raw-addons-btn-outline {
 
-    .foodmenu-btn {
+    .raw-addons-btn {
         background: none;
         color: $buttonPrimary;
         border: 1px solid $buttonPrimary;
@@ -540,9 +540,9 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Creative button
  ***************************/
-.foodmenu-btn-creative {
+.raw-addons-btn-creative {
 
-    .foodmenu-btn {
+    .raw-addons-btn {
         padding: 7px 7px 7px 30px;
         min-height: 50px;
         background: rgba(0, 0, 0, .1);
@@ -588,8 +588,8 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* Slide Border button
  ***************************/
-.foodmenu-btn-slide-border {
-    .foodmenu-btn {
+.raw-addons-btn-slide-border {
+    .raw-addons-btn {
         border-radius: 0;
 
         &:hover {
@@ -607,7 +607,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 
     &.animi-dir-horizontal {
-        .foodmenu-btn {
+        .raw-addons-btn {
             &:before,
             &:after {
                 height: 2px;
@@ -635,7 +635,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 
     &.animi-dir-vertical {
-        .foodmenu-btn {
+        .raw-addons-btn {
             &:before,
             &:after {
                 height: 0;
@@ -666,14 +666,14 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* fill-border button
  ***************************/
-.foodmenu-btn-fill-border {
-    .foodmenu-btn {
+.raw-addons-btn-fill-border {
+    .raw-addons-btn {
         border-radius: 0;
         background: none;
         color: $buttonPrimary;
     }
 
-    .foodmenu-btn-link {
+    .raw-addons-btn-link {
         position: relative;
 
         &:before,
@@ -697,7 +697,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
 
         &:hover {
-            &, .foodmenu-btn {
+            &, .raw-addons-btn {
                 &:before {
                     height: 100%;
                 }
@@ -709,7 +709,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    .foodmenu-btn {
+    .raw-addons-btn {
         &:before,
         &:after {
             position: absolute;
@@ -736,9 +736,9 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* slide-bg button
  ***************************/
-.foodmenu-btn-slide-bg {
+.raw-addons-btn-slide-bg {
 
-    .foodmenu-btn {
+    .raw-addons-btn {
         background: none;
         color: $buttonPrimary;
         border: 1px solid $buttonPrimary;
@@ -756,7 +756,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-right .foodmenu-btn {
+    &.slide-to-right .raw-addons-btn {
         &:before {
             width: 0;
             height: 100%;
@@ -772,7 +772,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-left .foodmenu-btn {
+    &.slide-to-left .raw-addons-btn {
         &:before {
             width: 0;
             height: 100%;
@@ -788,7 +788,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-top .foodmenu-btn {
+    &.slide-to-top .raw-addons-btn {
         &:before {
             width: 100%;
             height: 0;
@@ -804,7 +804,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         }
     }
 
-    &.slide-to-bottom .foodmenu-btn {
+    &.slide-to-bottom .raw-addons-btn {
         &:before {
             width: 100%;
             height: 0;
@@ -823,8 +823,8 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 /* slide-cricle button
  ***************************/
-.foodmenu-btn-slide-cricle {
-    .foodmenu-btn {
+.raw-addons-btn-slide-cricle {
+    .raw-addons-btn {
         background: none;
         border: 1px solid $buttonPrimary;
         overflow: hidden;

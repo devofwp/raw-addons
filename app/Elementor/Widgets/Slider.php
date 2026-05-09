@@ -1,19 +1,19 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Utils;
-use TLPFoodMenu\Abstracts\ElementorBase;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\ButtonTraits;
+use RawAddons\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\ButtonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,8 +35,8 @@ class Slider extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Slider', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-slider';
+		$this->raw_addons_name = esc_html__( 'Slider', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-slider';
 		new Button();
 		parent::__construct( $data, $args );
 	}
@@ -73,18 +73,18 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_general_slider',
 			[
-				'label' => __( 'General', 'tlp-food-menu' ),
+				'label' => __( 'General', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'slider_source',
 			[
-				'label'   => esc_html__( 'Slider Source', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Slider Source', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'custom' => esc_html__( 'Custom Slider', 'tlp-food-menu' ),
-					'posts'  => esc_html__( 'Posts', 'tlp-food-menu' ),
+					'custom' => esc_html__( 'Custom Slider', 'raw-addons' ),
+					'posts'  => esc_html__( 'Posts', 'raw-addons' ),
 				],
 				'default' => 'custom',
 			]
@@ -95,7 +95,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label'   => __( 'Upload Image', 'tlp-food-menu' ),
+				'label'   => __( 'Upload Image', 'raw-addons' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [ 'url' => Utils::get_placeholder_image_src() ],
 			]
@@ -103,7 +103,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_video',
 			[
-				'label'      => __( 'Upload Video (if needed)', 'tlp-food-menu' ),
+				'label'      => __( 'Upload Video (if needed)', 'raw-addons' ),
 				'type'       => Controls_Manager::MEDIA,
 				'media_type' => [ 'video' ],
 			]
@@ -112,9 +112,9 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_subtitle',
 			[
-				'label'       => __( 'Subtitle', 'tlp-food-menu' ),
+				'label'       => __( 'Subtitle', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'tlp-food-menu' ),
+				'default'     => __( 'Upgrade your wardrobe with trendy outfits', 'raw-addons' ),
 				'label_block' => true,
 				'rows'        => 4,
 			]
@@ -123,7 +123,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title',
 			[
-				'label'       => __( 'Title', 'tlp-food-menu' ),
+				'label'       => __( 'Title', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => 'Discover the latest <br><span>fashion trends</span>',
 				'label_block' => true,
@@ -134,7 +134,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_description',
 			[
-				'label'       => __( 'Description', 'tlp-food-menu' ),
+				'label'       => __( 'Description', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 				'label_block' => true,
@@ -145,9 +145,9 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_link',
 			[
-				'label'       => __( 'Button Link', 'tlp-food-menu' ),
+				'label'       => __( 'Button Link', 'raw-addons' ),
 				'type'        => Controls_Manager::URL,
-				'placeholder' => __( 'https://your-link.com', 'tlp-food-menu' ),
+				'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
 				'show_label'  => false,
 			]
 		);
@@ -155,7 +155,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_animation',
 			[
-				'label'     => __( 'Additional Settings', 'tlp-food-menu' ),
+				'label'     => __( 'Additional Settings', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -164,7 +164,7 @@ class Slider extends ElementorBase {
 		$repeater->add_responsive_control(
 			'slider_container_width',
 			[
-				'label'      => __( 'Container Max Width', 'tlp-food-menu' ),
+				'label'      => __( 'Container Max Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
@@ -184,7 +184,7 @@ class Slider extends ElementorBase {
 		$repeater->add_responsive_control(
 			'slider_content_width',
 			[
-				'label'      => __( 'Content Max Width', 'tlp-food-menu' ),
+				'label'      => __( 'Content Max Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
@@ -206,10 +206,10 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_title_popover_toggle',
 			[
-				'label'        => __( 'Animation Settings', 'tlp-food-menu' ),
+				'label'        => __( 'Animation Settings', 'raw-addons' ),
 				'type'         => Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => __( 'Default', 'tlp-food-menu' ),
-				'label_on'     => __( 'Custom', 'tlp-food-menu' ),
+				'label_off'    => __( 'Default', 'raw-addons' ),
+				'label_on'     => __( 'Custom', 'raw-addons' ),
 				'return_value' => 'yes',
 				'classes'      => 'should-inline-popover',
 			]
@@ -218,13 +218,13 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_bg_animation',
 			[
-				'label'   => __( 'Background Animation', 'tlp-food-menu' ),
+				'label'   => __( 'Background Animation', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'zoom-in',
 				'options' => [
-					'zoom-in'  => __( 'Zoom In', 'tlp-food-menu' ),
-					'zoom-out' => __( 'Zoom Out', 'tlp-food-menu' ),
-					''         => __( 'None', 'tlp-food-menu' ),
+					'zoom-in'  => __( 'Zoom In', 'raw-addons' ),
+					'zoom-out' => __( 'Zoom Out', 'raw-addons' ),
+					''         => __( 'None', 'raw-addons' ),
 				],
 			]
 		);
@@ -240,7 +240,7 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'text_align',
 			[
-				'label'     => __( 'Text Align', 'tlp-food-menu' ),
+				'label'     => __( 'Text Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
@@ -248,7 +248,7 @@ class Slider extends ElementorBase {
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
@@ -264,7 +264,7 @@ class Slider extends ElementorBase {
 		$repeater->add_responsive_control(
 			'islider_h_align',
 			[
-				'label'     => __( 'Horizontal Align', 'tlp-food-menu' ),
+				'label'     => __( 'Horizontal Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
@@ -288,7 +288,7 @@ class Slider extends ElementorBase {
 		$repeater->add_responsive_control(
 			'slider_v_align',
 			[
-				'label'     => __( 'Vertical Align', 'tlp-food-menu' ),
+				'label'     => __( 'Vertical Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
@@ -313,12 +313,12 @@ class Slider extends ElementorBase {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'overlay_bg',
-				'label'          => esc_html__( 'Overlay Background', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Overlay Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient', 'video' ],
 				'selector'       => '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .overlay',
 				// 'exclude'        => [ 'image' ],
 				'fields_options' => [
-					'background' => [ 'label' => esc_html__( 'Background', 'tlp-food-menu' ) ],
+					'background' => [ 'label' => esc_html__( 'Background', 'raw-addons' ) ],
 					'color'      => [ 'label' => 'Background Color' ],
 					'color_b'    => [ 'label' => 'Background Color 2' ],
 				],
@@ -328,17 +328,17 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'sliders',
 			[
-				'label'       => __( 'Slider Items', 'tlp-food-menu' ),
+				'label'       => __( 'Slider Items', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'tlp-food-menu' ),
+						'slider_subtitle'    => __( 'Upgrade your wardrobe with trendy outfits', 'raw-addons' ),
 						'slider_title'       => 'Discover the latest <br><span>fashion trends</span>',
 						'slider_description' => 'Explore our newest collection with stylish designs, premium quality, <br>and unbeatable prices. Shop now and redefine your look today!',
 					],
 					[
-						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'tlp-food-menu' ),
+						'slider_subtitle'    => __( 'Adventure starts with high-quality gear', 'raw-addons' ),
 						'slider_title'       => 'Explore the great <br><span>outdoors today</span>',
 						'slider_description' => 'Get ready for your next adventure with durable, weather-resistant, and stylish gear. <br>Discover top-quality equipment built for explorers.',
 					],
@@ -350,14 +350,14 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'animation_overflow',
 			[
-				'label'     => __( 'Animation Overflow', 'tlp-food-menu' ),
+				'label'     => __( 'Animation Overflow', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'inherit',
 				'options'   => [
-					'hidden'  => __( 'Hidden', 'tlp-food-menu' ),
-					'inherit' => __( 'None', 'tlp-food-menu' ),
+					'hidden'  => __( 'Hidden', 'raw-addons' ),
+					'inherit' => __( 'None', 'raw-addons' ),
 				],
-				'selectors' => [ '{{WRAPPER}} .foodmenu-animate-wrap' => 'overflow: {{VALUE}}' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-animate-wrap' => 'overflow: {{VALUE}}' ],
 			]
 		);
 
@@ -382,34 +382,50 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'section_additional_options',
 			[
-				'label' => __( 'Slider Options', 'tlp-food-menu' ),
+				'label' => __( 'Slider Options', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'style',
 			[
-				'label'   => __( 'Style', 'tlp-food-menu' ),
+				'label'   => __( 'Style', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'default',
 				'options' => [
-					'default'  => __( 'Default', 'tlp-food-menu' ),
-					'parallax' => __( 'Parallax', 'tlp-food-menu' ),
+					'default'  => __( 'Default', 'raw-addons' ),
+					'parallax' => __( 'Parallax', 'raw-addons' ),
 				],
+			]
+		);
+
+		$this->add_control(
+			'layout',
+			[
+				'label'        => __( 'Layout', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => '1',
+				'options'      => [
+					'1' => __( 'Left Aligned', 'raw-addons' ),
+					'2' => __( 'Centered', 'raw-addons' ),
+					'3' => __( 'Split (Content + Image)', 'raw-addons' ),
+				],
+				'prefix_class' => 'slider-layout-',
+				'render_type'  => 'template',
 			]
 		);
 
 		$this->add_control(
 			'navigation',
 			[
-				'label'   => __( 'Navigation', 'tlp-food-menu' ),
+				'label'   => __( 'Navigation', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'arrows',
 				'options' => [
-					'both'   => __( 'Arrows and Dots', 'tlp-food-menu' ),
-					'arrows' => __( 'Arrows', 'tlp-food-menu' ),
-					'dots'   => __( 'Dots', 'tlp-food-menu' ),
-					'none'   => __( 'None', 'tlp-food-menu' ),
+					'both'   => __( 'Arrows and Dots', 'raw-addons' ),
+					'arrows' => __( 'Arrows', 'raw-addons' ),
+					'dots'   => __( 'Dots', 'raw-addons' ),
+					'none'   => __( 'None', 'raw-addons' ),
 				],
 			]
 		);
@@ -417,7 +433,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_height',
 			[
-				'label'      => __( 'Slider Height', 'tlp-food-menu' ),
+				'label'      => __( 'Slider Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
 				'range'      => [
@@ -435,29 +451,29 @@ class Slider extends ElementorBase {
 					'unit' => 'px',
 					'size' => 600,
 				],
-				'selectors'  => [ '{{WRAPPER}} .foodmenu-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .raw-addons-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 
 		$this->add_responsive_control(
 			'slider_padding',
 			[
-				'label'      => __( 'Slider Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Slider Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider-inner-wrapper .container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 
 		$this->add_control(
 			'effect',
 			[
-				'label'   => __( 'Effect', 'tlp-food-menu' ),
+				'label'   => __( 'Effect', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'slide',
 				'options' => [
-					'slide' => __( 'Slide', 'tlp-food-menu' ),
-					'fade'  => __( 'Fade', 'tlp-food-menu' ),
+					'slide' => __( 'Slide', 'raw-addons' ),
+					'fade'  => __( 'Fade', 'raw-addons' ),
 				],
 			]
 		);
@@ -465,7 +481,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'slidesPerView',
 			[
-				'label'   => __( 'slidesPerView', 'tlp-food-menu' ),
+				'label'   => __( 'slidesPerView', 'raw-addons' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 1,
 			]
@@ -474,7 +490,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'spaceBetween',
 			[
-				'label'   => __( 'spaceBetween', 'tlp-food-menu' ),
+				'label'   => __( 'spaceBetween', 'raw-addons' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 0,
 			]
@@ -483,12 +499,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'direction',
 			[
-				'label'     => __( 'Direction', 'tlp-food-menu' ),
+				'label'     => __( 'Direction', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'horizontal',
 				'options'   => [
-					'horizontal' => __( 'Horizontal', 'tlp-food-menu' ),
-					'vertical'   => __( 'Vertical', 'tlp-food-menu' ),
+					'horizontal' => __( 'Horizontal', 'raw-addons' ),
+					'vertical'   => __( 'Vertical', 'raw-addons' ),
 				],
 				'condition' => [
 					'style!' => 'parallax',
@@ -500,12 +516,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'   => __( 'Autoplay', 'tlp-food-menu' ),
+				'label'   => __( 'Autoplay', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __( 'Yes', 'tlp-food-menu' ),
-					'no'  => __( 'No', 'tlp-food-menu' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 			]
 		);
@@ -513,12 +529,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_hover',
 			[
-				'label'       => __( 'Pause on Hover', 'tlp-food-menu' ),
+				'label'       => __( 'Pause on Hover', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'yes',
 				'options'     => [
-					'yes' => __( 'Yes', 'tlp-food-menu' ),
-					'no'  => __( 'No', 'tlp-food-menu' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 				'condition'   => [ 'autoplay' => 'yes' ],
 				'render_type' => 'none',
@@ -528,12 +544,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_interaction',
 			[
-				'label'     => __( 'Pause on Interaction', 'tlp-food-menu' ),
+				'label'     => __( 'Pause on Interaction', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'yes',
 				'options'   => [
-					'yes' => __( 'Yes', 'tlp-food-menu' ),
-					'no'  => __( 'No', 'tlp-food-menu' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 				'condition' => [ 'autoplay' => 'yes' ],
 			]
@@ -542,7 +558,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'       => __( 'Autoplay Speed', 'tlp-food-menu' ),
+				'label'       => __( 'Autoplay Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 5000,
 				'condition'   => [ 'autoplay' => 'yes' ],
@@ -554,12 +570,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'infinite',
 			[
-				'label'   => __( 'Infinite Loop', 'tlp-food-menu' ),
+				'label'   => __( 'Infinite Loop', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'yes',
 				'options' => [
-					'yes' => __( 'Yes', 'tlp-food-menu' ),
-					'no'  => __( 'No', 'tlp-food-menu' ),
+					'yes' => __( 'Yes', 'raw-addons' ),
+					'no'  => __( 'No', 'raw-addons' ),
 				],
 			]
 		);
@@ -567,7 +583,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'label'       => __( 'Animation Speed', 'tlp-food-menu' ),
+				'label'       => __( 'Animation Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 500,
 				'render_type' => 'none',
@@ -577,7 +593,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallery_setting',
 			[
-				'label' => __( 'Gallery Settings', 'tlp-food-menu' ),
+				'label' => __( 'Gallery Settings', 'raw-addons' ),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -585,7 +601,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'enable_gallery',
 			[
-				'label'        => esc_html__( 'Enable Gallery?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Enable Gallery?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -621,7 +637,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallerySlidesPerView',
 			[
-				'label'     => __( 'Slider per view', 'tlp-food-menu' ),
+				'label'     => __( 'Slider per view', 'raw-addons' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 3,
 				'condition' => [
@@ -633,7 +649,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallerySpaceBetween',
 			[
-				'label'     => __( 'Space between', 'tlp-food-menu' ),
+				'label'     => __( 'Space between', 'raw-addons' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 10,
 				'condition' => [
@@ -644,7 +660,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'centeredSlides',
 			[
-				'label'        => esc_html__( 'Centered Slides?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Centered Slides?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -657,7 +673,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'gallery_offset',
 			[
-				'label'      => esc_html__( 'Offset', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Offset', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -668,7 +684,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'enable_gallery' => 'yes',
@@ -679,7 +695,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'nagative_gallery_offset',
 			[
-				'label'      => esc_html__( 'Negative Offset', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Negative Offset', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -690,7 +706,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper > div' => 'margin: -{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper > div' => 'margin: -{{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'enable_gallery' => 'yes',
@@ -701,7 +717,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'gallery_img_width',
 			[
-				'label'      => __( 'Slide Width', 'tlp-food-menu' ),
+				'label'      => __( 'Slide Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -724,7 +740,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'gallery_img_height',
 			[
-				'label'      => __( 'Slide Height', 'tlp-food-menu' ),
+				'label'      => __( 'Slide Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -748,7 +764,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallery_radius',
 			[
-				'label'      => esc_html__( 'Radius', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Radius', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range'      => [
@@ -759,7 +775,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper :is(.slider-inner-wrap, .image-wrapper)' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper :is(.slider-inner-wrap, .image-wrapper)' => 'border-radius: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -776,14 +792,14 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'gallery_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'gallery_opacity',
 			[
-				'label'      => esc_html__( 'Opacity', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Opacity', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -794,7 +810,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .slider-inner-wrap' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .slider-inner-wrap' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -802,7 +818,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallery_scale',
 			[
-				'label'      => esc_html__( 'Scale', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Scale', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -813,7 +829,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .image-wrapper' => 'transform:scale({{SIZE}});',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .image-wrapper' => 'transform:scale({{SIZE}});',
 				],
 			]
 		);
@@ -822,8 +838,8 @@ class Slider extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'gallery_border',
-				'label'    => __( 'Icon Border', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .slider-inner-wrap',
+				'label'    => __( 'Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .slider-inner-wrap',
 			]
 		);
 
@@ -832,14 +848,14 @@ class Slider extends ElementorBase {
 		$this->start_controls_tab(
 			'gallery_active_tab',
 			[
-				'label' => __( 'Active', 'tlp-food-menu' ),
+				'label' => __( 'Active', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'gallery_opacity_h',
 			[
-				'label'      => esc_html__( 'Active Opacity', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Active Opacity', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -850,7 +866,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap' => 'opacity: {{SIZE}};',
 				],
 			]
 		);
@@ -858,7 +874,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallery_scale_h',
 			[
-				'label'      => esc_html__( 'Active Scale', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Active Scale', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -869,7 +885,7 @@ class Slider extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .swiper-slide-active .image-wrapper' => 'transform:scale({{SIZE}});',
+					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .swiper-slide-active .image-wrapper' => 'transform:scale({{SIZE}});',
 				],
 			]
 		);
@@ -878,8 +894,8 @@ class Slider extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'gallery_border_h',
-				'label'    => __( 'Active Icon Border', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap',
+				'label'    => __( 'Active Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-swiper-gallery-wrapper .swiper-slide-active .slider-inner-wrap',
 			]
 		);
 
@@ -894,7 +910,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'title_style',
 			[
-				'label' => __( 'Title Settings', 'tlp-food-menu' ),
+				'label' => __( 'Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -903,34 +919,34 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => __( 'Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-slider-wrapper .slider_title_wrap h2',
+				'label'    => __( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-slider-wrapper .slider_title_wrap h2',
 			]
 		);
 
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => __( 'Title Color', 'tlp-food-menu' ),
+				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_title_wrap h2' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_title_wrap h2' => 'color: {{VALUE}};' ],
 			]
 		);
 
 		$this->add_control(
 			'title_color_2',
 			[
-				'label'     => __( 'Title Color - 2', 'tlp-food-menu' ),
+				'label'     => __( 'Title Color - 2', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_title_wrap h2 span' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_title_wrap h2 span' => 'color: {{VALUE}};' ],
 			]
 		);
 
 		$this->add_control(
 			'title_margin_bottom',
 			[
-				'label'      => __( 'Margin Bottom', 'tlp-food-menu' ),
+				'label'      => __( 'Margin Bottom', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -944,7 +960,7 @@ class Slider extends ElementorBase {
 					'unit' => 'px',
 					'size' => 15,
 				],
-				'selectors'  => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_title_wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_title_wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 
@@ -955,7 +971,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'subtitle_style',
 			[
-				'label' => __( 'Sub Title Settings', 'tlp-food-menu' ),
+				'label' => __( 'Sub Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -964,27 +980,27 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typography',
-				'label'    => __( 'Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-slider-wrapper .slider_sub_title_wrap h4',
+				'label'    => __( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-slider-wrapper .slider_sub_title_wrap h4',
 			]
 		);
 
 		$this->add_control(
 			'subtitle_color',
 			[
-				'label'     => __( 'Sub Title Color', 'tlp-food-menu' ),
+				'label'     => __( 'Sub Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_sub_title_wrap h4' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_sub_title_wrap h4' => 'color: {{VALUE}};' ],
 			]
 		);
 
 		$this->add_responsive_control(
 			'subtitle_spacing',
 			[
-				'label'      => __( 'Spacing', 'tlp-food-menu' ),
+				'label'      => __( 'Spacing', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_sub_title_wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}' ],
+				'selectors'  => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_sub_title_wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}' ],
 				'default'    => [
 					'top'      => '',
 					'right'    => '',
@@ -1002,7 +1018,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'description_style',
 			[
-				'label' => __( 'Description Settings', 'tlp-food-menu' ),
+				'label' => __( 'Description Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1011,27 +1027,27 @@ class Slider extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typography',
-				'label'    => __( 'Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-slider-wrapper .slider_description',
+				'label'    => __( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-slider-wrapper .slider_description',
 			]
 		);
 
 		$this->add_control(
 			'description_color',
 			[
-				'label'     => __( 'Description Color', 'tlp-food-menu' ),
+				'label'     => __( 'Description Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_description' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_description' => 'color: {{VALUE}};' ],
 			]
 		);
 
 		$this->add_responsive_control(
 			'description_spacing',
 			[
-				'label'      => __( 'Spacing', 'tlp-food-menu' ),
+				'label'      => __( 'Spacing', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .foodmenu-slider-wrapper .slider_description_wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}' ],
+				'selectors'  => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_description_wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}' ],
 				'default'    => [
 					'top'      => '',
 					'right'    => '',
@@ -1054,7 +1070,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'button_settings',
 			[
-				'label' => esc_html__( 'Button Settings', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Button Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1063,7 +1079,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'button_style',
 			[
-				'label'     => __( 'Button Style', 'tlp-food-menu' ),
+				'label'     => __( 'Button Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -1072,7 +1088,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'button_icon_style',
 			[
-				'label'     => __( 'Icon Style', 'tlp-food-menu' ),
+				'label'     => __( 'Icon Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -1086,7 +1102,7 @@ class Slider extends ElementorBase {
 		$this->start_controls_section(
 			'slider_style',
 			[
-				'label'     => __( 'Carousel Settings', 'tlp-food-menu' ),
+				'label'     => __( 'Carousel Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 'navigation' => [ 'arrows', 'dots', 'both' ] ],
 			]
@@ -1095,7 +1111,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_arrows',
 			[
-				'label'     => __( 'Arrows', 'tlp-food-menu' ),
+				'label'     => __( 'Arrows', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
@@ -1105,12 +1121,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrow_visibility',
 			[
-				'label'     => __( 'Arrow Visibility', 'tlp-food-menu' ),
+				'label'     => __( 'Arrow Visibility', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'visible-always',
 				'options'   => [
-					'visible-always'   => __( 'Always Visible', 'tlp-food-menu' ),
-					'visible-on-hover' => __( 'Visible on hover', 'tlp-food-menu' ),
+					'visible-always'   => __( 'Always Visible', 'raw-addons' ),
+					'visible-on-hover' => __( 'Visible on hover', 'raw-addons' ),
 				],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
@@ -1119,7 +1135,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrow_position',
 			[
-				'label'      => __( 'Arrow Position', 'tlp-food-menu' ),
+				'label'      => __( 'Arrow Position', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -1140,7 +1156,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_size',
 			[
-				'label'     => __( 'Font Size', 'tlp-food-menu' ),
+				'label'     => __( 'Font Size', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1148,7 +1164,7 @@ class Slider extends ElementorBase {
 						'max' => 60,
 					],
 				],
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1156,7 +1172,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_width_height',
 			[
-				'label'     => __( 'Width / Height', 'tlp-food-menu' ),
+				'label'     => __( 'Width / Height', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1164,7 +1180,7 @@ class Slider extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1172,7 +1188,7 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrows_radius',
 			[
-				'label'     => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'     => __( 'Border Radius', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1180,21 +1196,21 @@ class Slider extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button' => 'border-radius: {{SIZE}}{{UNIT}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
 
 		$this->start_controls_tabs( 'arrow_style_tabs' );
 
-		$this->start_controls_tab( 'arrow_style_normal_tab', [ 'label' => __( 'Normal', 'tlp-food-menu' ) ] );
+		$this->start_controls_tab( 'arrow_style_normal_tab', [ 'label' => __( 'Normal', 'raw-addons' ) ] );
 
 		$this->add_control(
 			'arrows_color',
 			[
-				'label'     => __( 'Color', 'tlp-food-menu' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button' => 'color: {{VALUE}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1202,9 +1218,9 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color',
 			[
-				'label'     => __( 'Background Color', 'tlp-food-menu' ),
+				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button' => 'background-color: {{VALUE}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1213,22 +1229,22 @@ class Slider extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'border',
-				'label'     => __( 'Arrow Border', 'tlp-food-menu' ),
-				'selector'  => '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button',
+				'label'     => __( 'Arrow Border', 'raw-addons' ),
+				'selector'  => '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button',
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
 
 		$this->end_controls_tab();
 
-		$this->start_controls_tab( 'arrow_style_hover_tab', [ 'label' => __( 'Hover', 'tlp-food-menu' ) ] );
+		$this->start_controls_tab( 'arrow_style_hover_tab', [ 'label' => __( 'Hover', 'raw-addons' ) ] );
 
 		$this->add_control(
 			'arrows_color_hover',
 			[
-				'label'     => __( 'Color', 'tlp-food-menu' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button:hover' => 'color: {{VALUE}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1236,9 +1252,9 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'arrows_bg_color_hover',
 			[
-				'label'     => __( 'Background Color', 'tlp-food-menu' ),
+				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button:hover' => 'background-color: {{VALUE}};' ],
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1247,8 +1263,8 @@ class Slider extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'border_hover',
-				'label'     => __( 'Arrow Border', 'tlp-food-menu' ),
-				'selector'  => '{{WRAPPER}} .foodmenu-slider-wrapper .elementor-swiper-button:hover',
+				'label'     => __( 'Arrow Border', 'raw-addons' ),
+				'selector'  => '{{WRAPPER}} .raw-addons-slider-wrapper .elementor-swiper-button:hover',
 				'condition' => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
@@ -1260,7 +1276,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'heading_style_dots',
 			[
-				'label'     => __( 'Dots', 'tlp-food-menu' ),
+				'label'     => __( 'Dots', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [ 'navigation' => [ 'dots', 'both' ] ],
@@ -1270,12 +1286,12 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_position',
 			[
-				'label'        => __( 'Position', 'tlp-food-menu' ),
+				'label'        => __( 'Position', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'outside',
 				'options'      => [
-					'outside' => __( 'Outside', 'tlp-food-menu' ),
-					'inside'  => __( 'Inside', 'tlp-food-menu' ),
+					'outside' => __( 'Outside', 'raw-addons' ),
+					'inside'  => __( 'Inside', 'raw-addons' ),
 				],
 				'prefix_class' => 'elementor-pagination-position-',
 				'condition'    => [ 'navigation' => [ 'dots', 'both' ] ],
@@ -1285,7 +1301,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_size',
 			[
-				'label'     => __( 'Size', 'tlp-food-menu' ),
+				'label'     => __( 'Size', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1301,7 +1317,7 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'dots_color',
 			[
-				'label'     => __( 'Color', 'tlp-food-menu' ),
+				'label'     => __( 'Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ '{{WRAPPER}} .swiper-pagination-bullet' => 'background: {{VALUE}};' ],
 				'condition' => [ 'navigation' => [ 'dots', 'both' ] ],
@@ -1320,7 +1336,7 @@ class Slider extends ElementorBase {
 			[
 				'label'     => sprintf(
 					// translators: %s is the animation type title.
-					esc_html__( '%s Animation', 'tlp-food-menu' ),
+					esc_html__( '%s Animation', 'raw-addons' ),
 					$title
 				),
 				'type'      => Controls_Manager::HEADING,
@@ -1332,10 +1348,10 @@ class Slider extends ElementorBase {
 			$context->add_control(
 				'split_words_' . $id,
 				[
-					'label'        => esc_html__( 'Split words', 'tlp-food-menu' ),
+					'label'        => esc_html__( 'Split words', 'raw-addons' ),
 					'type'         => Controls_Manager::SWITCHER,
-					'label_on'     => __( 'On', 'tlp-food-menu' ),
-					'label_off'    => __( 'Off', 'tlp-food-menu' ),
+					'label_on'     => __( 'On', 'raw-addons' ),
+					'label_off'    => __( 'Off', 'raw-addons' ),
 					'default'      => false,
 					'return_value' => 'yes',
 				]
@@ -1345,7 +1361,7 @@ class Slider extends ElementorBase {
 		$context->add_control(
 			'animi_' . $id,
 			[
-				'label'              => sprintf( esc_html__( 'Animation', 'tlp-food-menu' ), $title ),
+				'label'              => sprintf( esc_html__( 'Animation', 'raw-addons' ), $title ),
 				'type'               => Controls_Manager::ANIMATION,
 				'frontend_available' => true,
 				'render_type'        => 'template',
@@ -1357,17 +1373,17 @@ class Slider extends ElementorBase {
 		$context->add_control(
 			'duration_' . $id,
 			[
-				'label'       => esc_html__( 'Speed', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Speed', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'1250' => esc_html__( 'Default (1250ms)', 'tlp-food-menu' ),
-					'500'  => esc_html__( 'Faster (500ms)', 'tlp-food-menu' ),
-					'750'  => esc_html__( 'Fast (750ms)', 'tlp-food-menu' ),
-					'1500' => esc_html__( 'Slow (1500ms)', 'tlp-food-menu' ),
-					'2000' => esc_html__( 'Slower (2000ms)', 'tlp-food-menu' ),
-					'3000' => esc_html__( 'Very Slow (3000ms)', 'tlp-food-menu' ),
-					'4000' => esc_html__( '3000ms', 'tlp-food-menu' ),
-					'5000' => esc_html__( '5000ms', 'tlp-food-menu' ),
+					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
+					'500'  => esc_html__( 'Faster (500ms)', 'raw-addons' ),
+					'750'  => esc_html__( 'Fast (750ms)', 'raw-addons' ),
+					'1500' => esc_html__( 'Slow (1500ms)', 'raw-addons' ),
+					'2000' => esc_html__( 'Slower (2000ms)', 'raw-addons' ),
+					'3000' => esc_html__( 'Very Slow (3000ms)', 'raw-addons' ),
+					'4000' => esc_html__( '3000ms', 'raw-addons' ),
+					'5000' => esc_html__( '5000ms', 'raw-addons' ),
 				],
 				'render_type' => 'template',
 				'default'     => '500',
@@ -1378,7 +1394,7 @@ class Slider extends ElementorBase {
 		$context->add_control(
 			'delay' . $id,
 			[
-				'label'       => esc_html__( 'Delay', 'tlp-food-menu' ) . ' (ms)',
+				'label'       => esc_html__( 'Delay', 'raw-addons' ) . ' (ms)',
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => $delay,
 				'min'         => 0,
@@ -1416,12 +1432,30 @@ class Slider extends ElementorBase {
 		}
 	}
 
+	protected function slider_split_image( $slide, $data ) {
+		$media = $slide['slider_image'];
+
+		if ( ! empty( $media['id'] ) ) {
+			$thumb_size = $data['thumbnail_size'];
+			$image_url  = wp_get_attachment_image_url( $media['id'], $thumb_size );
+
+			if ( ! $image_url ) {
+				$image_url = $media['url'];
+			}
+			?>
+			<div class="slider-split-image <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>">
+				<img src="<?php echo esc_url( $image_url ); ?>" alt="" />
+			</div>
+			<?php
+		}
+	}
+
 	protected function slider_subtitle( $slide ) {
 		$sub_title_animation = ! empty( $slide['animi_sub_title'] ) ? 'has-animation' : '';
 
 		if ( $slide['slider_subtitle'] ) :
 			?>
-			<div class="slider_sub_title_wrap foodmenu-animate-wrap">
+			<div class="slider_sub_title_wrap raw-addons-animate-wrap">
 				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
 					<div class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ); ?>"
 						 data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
@@ -1449,7 +1483,7 @@ class Slider extends ElementorBase {
 		$title_animation = ! empty( $slide['animi_title'] ) ? 'has-animation' : '';
 		if ( $slide['slider_title'] ) :
 			?>
-			<div class="slider_title_wrap foodmenu-animate-wrap">
+			<div class="slider_title_wrap raw-addons-animate-wrap">
 				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
 					<h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
 						data-animation="<?php echo esc_attr( $slide['animi_title'] ); ?>">
@@ -1479,7 +1513,7 @@ class Slider extends ElementorBase {
 
 		if ( $slide['slider_description'] ) :
 			?>
-			<div class="slider_description_wrap foodmenu-animate-wrap">
+			<div class="slider_description_wrap raw-addons-animate-wrap">
 
 				<?php if ( $slide['split_words_description'] !== 'yes' ) : ?>
 					<div class="slider_description slider-content-item <?php echo esc_attr( $description_animation ); ?>"
@@ -1513,7 +1547,7 @@ class Slider extends ElementorBase {
 		$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 		if ( $data['button_text'] ) :
 			?>
-			<div class="slider_button_wrap foodmenu-animate-wrap">
+			<div class="slider_button_wrap raw-addons-animate-wrap">
 				<div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ); ?>"
 					 data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
 					 href="<?php echo esc_url( $btn_link ); ?>" <?php echo $target . $nofollow; ?>>
@@ -1533,6 +1567,7 @@ class Slider extends ElementorBase {
 		$data        = $this->get_settings();
 		$slide_count = count( $data['sliders'] );
 		$style       = $data['style'];
+		$layout      = $data['layout'] ?? '1';
 
 		$speed       = intval( $data['speed'] );
 		$swiper_data = [
@@ -1575,38 +1610,49 @@ class Slider extends ElementorBase {
 		);
 
 		?>
-		<div class="foodmenu-main-slider-wrapper">
+		<div class="raw-addons-main-slider-wrapper">
 
 
-		<div class="foodmenu-slider-wrapper swiper-container foodmenu-swiper-slider <?php echo esc_attr( $slider_classes ); ?>"
+		<div class="raw-addons-slider-wrapper swiper-container raw-addons-swiper-slider <?php echo esc_attr( $slider_classes ); ?>"
 			 data-options="<?php echo esc_js( $slider_option ); ?>">
-			<div class="foodmenu-slider swiper-wrapper">
+			<div class="raw-addons-slider swiper-wrapper">
 				<?php
 				if ( $data['sliders'] ) :
 					foreach ( $data['sliders'] as $slide ) :
 						// BG Animation
 						?>
 						<div class="swiper-slide elementor-repeater-item-<?php echo esc_attr( $slide['_id'] ); ?>">
-
 							<div class="slider-inner-wrapper">
 								<div class="overlay"></div>
 
-								<?php $this->slider_image_video( $slide, $data ); ?>
-
-								<div class="container">
-									<div class="row">
-										<div class="col-md-12 slider-content-wrap">
-											<?php $this->slider_subtitle( $slide ); ?>
-											<?php $this->slider_title_render( $slide ); ?>
-											<?php $this->slider_description( $slide ); ?>
-											<?php $this->slider_button( $slide, $data ); ?>
+								<?php if ( '3' !== $layout ) : ?>
+									<?php $this->slider_image_video( $slide, $data ); ?>
+									<div class="container">
+										<div class="row">
+											<div class="col-md-12 slider-content-wrap">
+												<?php $this->slider_subtitle( $slide ); ?>
+												<?php $this->slider_title_render( $slide ); ?>
+												<?php $this->slider_description( $slide ); ?>
+												<?php $this->slider_button( $slide, $data ); ?>
+											</div>
 										</div>
 									</div>
-
-								</div>
-
+								<?php else : ?>
+									<div class="container">
+										<div class="row align-items-center">
+											<div class="col-md-6 slider-content-wrap">
+												<?php $this->slider_subtitle( $slide ); ?>
+												<?php $this->slider_title_render( $slide ); ?>
+												<?php $this->slider_description( $slide ); ?>
+												<?php $this->slider_button( $slide, $data ); ?>
+											</div>
+											<div class="col-md-6 slider-image-col">
+												<?php $this->slider_split_image( $slide, $data ); ?>
+											</div>
+										</div>
+									</div>
+								<?php endif; ?>
 							</div>
-
 						</div>
 						<?php
 					endforeach;
@@ -1670,8 +1716,8 @@ class Slider extends ElementorBase {
 		$styles      .= "--gallery-length: {$galleryWidth}px;";
 
 		?>
-		<div class="foodmenu-swiper-gallery-wrapper">
-			<div class="swiper-container foodmenu-swiper-gallery"
+		<div class="raw-addons-swiper-gallery-wrapper">
+			<div class="swiper-container raw-addons-swiper-gallery"
 				 style="<?php echo esc_attr( $styles ); ?>"
 				 data-options="<?php echo esc_js( wp_json_encode( $gallery_settings ) ); ?>">
 				<div class="swiper-wrapper">

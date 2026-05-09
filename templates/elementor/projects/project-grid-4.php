@@ -4,11 +4,11 @@
  *
  * @link https://codex.wordpress.org/Template_Hierarchy
  *
- * @package food_menu
+ * @package raw_addons
  */
 
-use TLPFoodMenu\Modules\PostMeta;
-use TLPFoodMenu\Modules\Thumbnail;
+use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\Thumbnail;
 
 ?>
 
@@ -19,27 +19,27 @@ use TLPFoodMenu\Modules\Thumbnail;
 
 			<header class="entry-header">
 				<?php
-				Fns::separate_meta('foodmenu-project');
+				Fns::separate_meta('raw-addons-project');
 				?>
 
 				<?php Fns::print_title_with_tag( $title_tag ); ?>
 			</header>
 
-			<?php if ( food_menu_option( 'foodmenu_meta_visibility' ) ) {
-				PostMeta::get_meta( 'foodmenu-project', [ 'force_exclude' => true ] );
+			<?php if ( raw_addons_option( 'raw_addons_meta_visibility' ) ) {
+				PostMeta::get_meta( 'raw-addons-project', [ 'force_exclude' => true ] );
 			} ?>
 
 			<?php
 
-			if ( food_menu_option( 'foodmenu_blog_content_visibility' ) ) : ?>
+			if ( raw_addons_option( 'raw_addons_blog_content_visibility' ) ) : ?>
 				<div class="entry-content">
 					<?php Fns::entry_content() ?>
 				</div>
 			<?php endif; ?>
 
 			<?php
-			if ( food_menu_option( 'foodmenu_blog_footer_visibility' ) ) {
-				food_menu_entry_footer();
+			if ( raw_addons_option( 'raw_addons_blog_footer_visibility' ) ) {
+				raw_addons_entry_footer();
 			}
 			?>
 		</div>

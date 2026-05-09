@@ -3,7 +3,7 @@
  * PostTraits
  */
 
-namespace TLPFoodMenu\Traits;
+namespace RawAddons\Traits;
 
 // Do not allow directly accessing this file.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
@@ -31,86 +31,86 @@ trait ButtonTraits {
 		$object->add_control(
 			'layout',
 			[
-				'type'         => 'tlp-food-menu-image-select',
-				'label'        => esc_html__( 'Choose Layout', 'tlp-food-menu' ),
-				'description'  => esc_html__( 'Choose layout', 'tlp-food-menu' ),
+				'type'         => 'raw-addons-image-select',
+				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => [
 					'default'      => [
-						'title' => esc_html__( 'Default Button', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Default Button', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/button/button.svg' ) ),
 					],
 					'ripple'       => [
-						'title'  => esc_html__( 'Ripple Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Ripple Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/ripple.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 					'gradient'     => [
-						'title'  => esc_html__( 'Gradient Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Gradient Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/gradient.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 					'liquid'       => [
-						'title'  => esc_html__( 'Liquid Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Liquid Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/liquid.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 					'snake-border' => [
-						'title'  => esc_html__( 'Snake Border Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Snake Border Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/border.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 					'open-close'   => [
-						'title'  => esc_html__( 'Open Close Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Open Close Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/open-close.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'outline' => [
-						'title'  => esc_html__( 'Outline Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Outline Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/outline.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'creative' => [
-						'title'  => esc_html__( 'Creative Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Creative Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/creative.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'slide-border' => [
-						'title'  => esc_html__( 'Slide Border', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Slide Border', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-border.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'fill-border' => [
-						'title'  => esc_html__( 'Fill Border', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Fill Border', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/fill-border.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'slide-bg' => [
-						'title'  => esc_html__( 'Slide Background', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Slide Background', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-bg.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'slide-cricle' => [
-						'title'  => esc_html__( 'Slide Circle', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Slide Circle', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-cricle.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 					'slide' => [
-						'title'  => esc_html__( 'Slide Text Button', 'tlp-food-menu' ),
+						'title'  => esc_html__( 'Slide Text Button', 'raw-addons' ),
 						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide.svg' ) ),
-						'is_pro' => ! TLPFoodMenu()->has_pro()
+						'is_pro' => ! RawAddons()->has_pro()
 					],
 
 				],
-				'classes'      => 'tlp-food-menu-col-3',
+				'classes'      => 'raw-addons-col-3',
 				'default'      => 'default',
-				'prefix_class' => 'foodmenu-btn-',
+				'prefix_class' => 'raw-addons-btn-',
 				'render_type'  => 'template',
 			]
 		);
@@ -118,12 +118,12 @@ trait ButtonTraits {
 		$object->add_control(
 			'ripple_animation',
 			[
-				'label'        => esc_html__( 'Ripple Animation', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Ripple Animation', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					''                   => esc_html__( '-Select-', 'tlp-food-menu' ),
-					'ripple-hover-pulse' => esc_html__( 'Ripple Hover Pulse', 'tlp-food-menu' ),
-					'ripple-bordered'    => esc_html__( 'Ripple Bordered', 'tlp-food-menu' ),
+					''                   => esc_html__( '-Select-', 'raw-addons' ),
+					'ripple-hover-pulse' => esc_html__( 'Ripple Hover Pulse', 'raw-addons' ),
+					'ripple-bordered'    => esc_html__( 'Ripple Bordered', 'raw-addons' ),
 				],
 				'default'      => '',
 				'prefix_class' => '',
@@ -137,13 +137,13 @@ trait ButtonTraits {
 		$object->add_control(
 			'slide_direction',
 			[
-				'label'        => esc_html__( 'Slide Direction', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Slide Direction', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'to-top'    => esc_html__( 'To top', 'tlp-food-menu' ),
-					'to-bottom' => esc_html__( 'To bottom', 'tlp-food-menu' ),
-					'to-right'  => esc_html__( 'To right', 'tlp-food-menu' ),
-					'to-left'   => esc_html__( 'To left', 'tlp-food-menu' ),
+					'to-top'    => esc_html__( 'To top', 'raw-addons' ),
+					'to-bottom' => esc_html__( 'To bottom', 'raw-addons' ),
+					'to-right'  => esc_html__( 'To right', 'raw-addons' ),
+					'to-left'   => esc_html__( 'To left', 'raw-addons' ),
 				],
 				'default'      => 'to-top',
 				'prefix_class' => 'slide-',
@@ -156,11 +156,11 @@ trait ButtonTraits {
 		$object->add_control(
 			'animi_direction',
 			[
-				'label'        => esc_html__( 'Direction', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Direction', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'horizontal' => esc_html__( 'Horizontal', 'tlp-food-menu' ),
-					'vertical'   => esc_html__( 'Vertical', 'tlp-food-menu' ),
+					'horizontal' => esc_html__( 'Horizontal', 'raw-addons' ),
+					'vertical'   => esc_html__( 'Vertical', 'raw-addons' ),
 				],
 				'default'      => 'horizontal',
 				'prefix_class' => 'animi-dir-',
@@ -174,10 +174,10 @@ trait ButtonTraits {
 		$object->add_control(
 			'button_text',
 			[
-				'label'       => esc_html__( 'Button Text', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => false,
-				'default'     => esc_html__( 'Read More', 'tlp-food-menu' ),
+				'default'     => esc_html__( 'Read More', 'raw-addons' ),
 				'dynamic'     => [
 					'active' => true,
 				],
@@ -187,10 +187,10 @@ trait ButtonTraits {
 		$object->add_control(
 			'button_text2',
 			[
-				'label'       => esc_html__( 'Button Text 2', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Button Text 2', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => false,
-				'default'     => esc_html__( 'Click!', 'tlp-food-menu' ),
+				'default'     => esc_html__( 'Click!', 'raw-addons' ),
 				'condition'   => [
 					'layout' => $object->dual_layout,
 				],
@@ -203,10 +203,10 @@ trait ButtonTraits {
 		$object->add_control(
 			'link',
 			[
-				'label'         => __( 'Button Link', 'tlp-food-menu' ),
+				'label'         => __( 'Button Link', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'label_block'   => false,
-				'placeholder'   => __( 'https://your-link.com', 'tlp-food-menu' ),
+				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,
 				'dynamic'       => [
 					'active' => true,
@@ -220,7 +220,7 @@ trait ButtonTraits {
 		$object->add_control(
 			'btn_size',
 			[
-				'label'   => esc_html__( 'Size', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Size', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'md',
 				'options' => [
@@ -287,7 +287,7 @@ trait ButtonTraits {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn-wrapper .raw-btn' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-btn-wrapper .raw-btn' => 'justify-content: {{VALUE}};',
 				],
 				'condition' => [ 'align' => 'justify' ],
 			]
@@ -297,7 +297,7 @@ trait ButtonTraits {
 			'button_primary_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Button Primary Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Button Primary Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} ' => '--button-primary-color: {{VALUE}}',
 				],
@@ -307,7 +307,7 @@ trait ButtonTraits {
 			'button_secondary_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Button Secondary Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Button Secondary Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} ' => '--button-secondary-color: {{VALUE}}',
 				],
@@ -327,19 +327,19 @@ trait ButtonTraits {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'button_typo',
-				'label'    => esc_html__( 'Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-btn',
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-btn',
 			]
 		);
 
 		$object->add_responsive_control(
 			'button_padding',
 			[
-				'label'      => __( 'Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -347,11 +347,11 @@ trait ButtonTraits {
 		$object->add_responsive_control(
 			'button_radius',
 			[
-				'label'      => __( 'Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-btn' => '--btnBorderRadius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-btn' => '--btnBorderRadius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -359,7 +359,7 @@ trait ButtonTraits {
 		$object->add_responsive_control(
 			'wave_pos',
 			[
-				'label'      => __( 'Wave Position', 'tlp-food-menu' ),
+				'label'      => __( 'Wave Position', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -373,7 +373,7 @@ trait ButtonTraits {
 					'layout' => 'liquid',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-btn' => '--wavePos:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-btn' => '--wavePos:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -381,7 +381,7 @@ trait ButtonTraits {
 		$object->add_responsive_control(
 			'snake_width',
 			[
-				'label'      => __( 'Snake Border Width', 'tlp-food-menu' ),
+				'label'      => __( 'Snake Border Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -395,7 +395,7 @@ trait ButtonTraits {
 					'layout' => 'snake-border',
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-btn' => '--snakeBorderWidth:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-btn' => '--snakeBorderWidth:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -409,16 +409,16 @@ trait ButtonTraits {
 		$object->start_controls_tab(
 			'button_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 		$object->add_control(
 			'button_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-btn' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -427,9 +427,9 @@ trait ButtonTraits {
 			'button_color2',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text 2 Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Text 2 Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn' => '--btnText2Color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-btn' => '--btnText2Color: {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'slide',
@@ -443,18 +443,18 @@ trait ButtonTraits {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_color',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
 				'condition'      => [
 					'layout!' => $condition,
 				],
-				'selector'       => '{{WRAPPER}} .foodmenu-btn',
+				'selector'       => '{{WRAPPER}} .raw-addons-btn',
 			]
 		);
 
@@ -462,18 +462,18 @@ trait ButtonTraits {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_color_alt',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'gradient' ],
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
 				'condition'      => [
 					'layout' => $condition,
 				],
-				'selector'       => '{{WRAPPER}} .foodmenu-btn',
+				'selector'       => '{{WRAPPER}} .raw-addons-btn',
 			]
 		);
 
@@ -481,9 +481,9 @@ trait ButtonTraits {
 			'wave_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Wave Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Wave Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn' => '--foodmenuWaveColor: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-btn' => '--rawaddonsWaveColor: {{VALUE}}',
 				],
 				'condition' => [
 					'layout' => 'liquid',
@@ -495,9 +495,9 @@ trait ButtonTraits {
 			'snake_border1',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Snake Border 1', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Snake Border 1', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn' => '--snakeBorder1: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-btn' => '--snakeBorder1: {{VALUE}};',
 				],
 				'condition' => [
 					'layout' => 'snake-border',
@@ -509,9 +509,9 @@ trait ButtonTraits {
 			'snake_border2',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Snake Border 2', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Snake Border 2', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn' => '--snakeBorder2: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-btn' => '--snakeBorder2: {{VALUE}};',
 				],
 				'condition' => [
 					'layout' => 'snake-border',
@@ -523,7 +523,7 @@ trait ButtonTraits {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'selector' => '{{WRAPPER}} .foodmenu-btn',
+				'selector' => '{{WRAPPER}} .raw-addons-btn',
 			]
 		);
 
@@ -531,8 +531,8 @@ trait ButtonTraits {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_box_shadow',
-				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-btn',
+				'label'    => __( 'Box Shadow', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-btn',
 			]
 		);
 
@@ -541,7 +541,7 @@ trait ButtonTraits {
 		$object->start_controls_tab(
 			'button_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -549,9 +549,9 @@ trait ButtonTraits {
 			'button_hover_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-btn:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -560,36 +560,36 @@ trait ButtonTraits {
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_hover_color',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
 				'condition'      => [
 					'layout!' => $condition,
 				],
-				'selector'       => '{{WRAPPER}} .foodmenu-btn:hover',
+				'selector'       => '{{WRAPPER}} .raw-addons-btn:hover',
 			]
 		);
 		$object->add_group_control(
 			Group_Control_Background::get_type(),
 			[
 				'name'           => 'button_bg_hover_color2',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Background', 'raw-addons' ),
 					],
 				],
 				'condition'      => [
 					'layout' => $condition,
 				],
-				'selector'       => '{{WRAPPER}} .foodmenu-btn:hover',
+				'selector'       => '{{WRAPPER}} .raw-addons-btn:hover',
 			]
 		);
 
@@ -597,7 +597,7 @@ trait ButtonTraits {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_hover_border',
-				'selector' => '{{WRAPPER}} .foodmenu-btn:hover',
+				'selector' => '{{WRAPPER}} .raw-addons-btn:hover',
 			]
 		);
 
@@ -605,8 +605,8 @@ trait ButtonTraits {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'button_hover_box_shadow',
-				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-btn:hover',
+				'label'    => __( 'Box Shadow', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-btn:hover',
 			]
 		);
 
@@ -637,13 +637,13 @@ trait ButtonTraits {
 		$object->add_control(
 			'icon_position',
 			[
-				'label'     => __( 'Icon Position', 'tlp-food-menu' ),
+				'label'     => __( 'Icon Position', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::SELECT,
 				'default'   => 'right',
 				'options'   => [
-					'left'  => esc_html__( 'Left', 'tlp-food-menu' ),
-					'right' => esc_html__( 'Right', 'tlp-food-menu' ),
-					'both'  => esc_html__( 'Both', 'tlp-food-menu' ),
+					'left'  => esc_html__( 'Left', 'raw-addons' ),
+					'right' => esc_html__( 'Right', 'raw-addons' ),
+					'both'  => esc_html__( 'Both', 'raw-addons' ),
 				],
 				'condition' => [
 					'btn_icon[value]!' => '',
@@ -655,11 +655,11 @@ trait ButtonTraits {
 		$object->add_control(
 			'icon_size',
 			[
-				'label'      => __( 'Icon Size', 'tlp-food-menu' ),
+				'label'      => __( 'Icon Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'em' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-btn :is(i, svg)' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-btn :is(i, svg)' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'btn_icon[value]!' => '',
@@ -670,11 +670,11 @@ trait ButtonTraits {
 		$object->add_control(
 			'icon_gap',
 			[
-				'label'              => __( 'Icon Gap', 'tlp-food-menu' ),
+				'label'              => __( 'Icon Gap', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .foodmenu-btn :is(i, svg)' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-btn :is(i, svg)' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'horizontal',
 				'default'            => [
@@ -692,7 +692,7 @@ trait ButtonTraits {
 		$object->add_control(
 			'icon_translate_hover',
 			[
-				'label'        => esc_html__( 'Move Icon Hover', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Move Icon Hover', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'no',
 				'return_value' => 'yes',
@@ -707,9 +707,9 @@ trait ButtonTraits {
 			'btn_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-btn :is(i, svg)' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'btn_icon[value]!' => '',
@@ -737,7 +737,7 @@ trait ButtonTraits {
 		$icon = $data['btn_icon'];
 		if ( 'creative' == $data['layout'] ) {
 			if ( empty( $icon['value'] ) ) {
-				$icon['value']   = 'raw-icon-arrow-small-right';
+				$icon['value']   = 'icon-arrow-small-right';
 				$icon['library'] = 'raw-icons';
 			}
 			$data['icon_position'] = 'right';
@@ -756,7 +756,7 @@ trait ButtonTraits {
 		$layout       = $data['layout'];
 		$button_text  = $data['button_text'];
 		$button_text2 = $data['button_text2'] ?? null;
-		$btn_class    = "foodmenu-btn btn-target-animation";
+		$btn_class    = "raw-addons-btn btn-target-animation";
 
 		if ( ! empty( $data['btn_size'] ) ) {
 			$btn_class .= " btn-size-" . $data['btn_size'];
@@ -767,8 +767,8 @@ trait ButtonTraits {
 
 		$align = 'elementor-align-' . $data['align'];
 		?>
-        <div class="foodmenu-button-wrapper <?php echo esc_attr( $align ); ?>">
-            <a class="foodmenu-btn-link" <?php Fns::link_attr( $data['link'] ); ?>>
+        <div class="raw-addons-button-wrapper <?php echo esc_attr( $align ); ?>">
+            <a class="raw-addons-btn-link" <?php Fns::link_attr( $data['link'] ); ?>>
                 <div class="<?php echo esc_attr( $btn_class ) ?>">
 					<?php
 					//Print span layout specific

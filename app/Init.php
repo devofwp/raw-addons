@@ -5,13 +5,13 @@
  * Every function, hook and action is properly divided and organized inside related folders and files
  * Use the file `config/custom/custom.php` to write your custom functions
  *
- * @package food_menu
+ * @package raw_addons
  */
 
-namespace TLPFoodMenu;
+namespace RawAddons;
 
-use TLPFoodMenu\Helper\Install;
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Helper\Install;
+use RawAddons\Traits\SingletonTraits;
 
 final class Init {
 
@@ -32,14 +32,14 @@ final class Init {
 	 *
 	 * @var string
 	 */
-	public $settingKey = 'food_menu_options';
+	public $settingKey = 'raw_addons_options';
 
 	/**
 	 * Post Meta Count Key
 	 *
 	 * @var string
 	 */
-	public $postMetaCountKey = 'foodmenu_post_views';
+	public $postMetaCountKey = 'raw_addons_post_views';
 
 	/**
 	 * Class constructor
@@ -49,8 +49,8 @@ final class Init {
 		$this->_init();
 		add_action( 'init', [ $this, 'load_textdomain' ], 20 );
 
-		register_activation_hook( TLP_FOOD_MENU_BASE_FILE_NAME, [ Install::class, 'activate' ] );
-		register_deactivation_hook( TLP_FOOD_MENU_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );
+		register_activation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'activate' ] );
+		register_deactivation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );
 	}
 
 	/**
@@ -63,7 +63,6 @@ final class Init {
 		Hooks\ActionHooks::instance();
 		Api\RestApi::instance();
 		Controllers\ScriptController::instance();
-		Controllers\FrameworkController::instance();
 		Controllers\PostMetaController::instance();
 		Controllers\GutenbergController::instance();
 
@@ -79,14 +78,14 @@ final class Init {
 	}
 
 	public function load_textdomain() {
-		load_plugin_textdomain( 'tlp-food-menu', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'raw-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**
 	 * @return string
 	 */
 	public function has_pro() {
-		return class_exists( 'FoodMenuPro\\app' );
+		return class_exists( 'RawAddonsPro\\app' );
 	}
 
 }

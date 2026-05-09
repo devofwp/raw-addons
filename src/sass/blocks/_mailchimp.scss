@@ -3,11 +3,11 @@
 Start MailChim Style
 ================================== */
 
-.foodmenu-mailchimp-wrap {
+.raw-addons-mailchimp-wrap {
 	position: relative;
 }
 
-.foodmenu-mailchimp-wrap input[type="email"] {
+.raw-addons-mailchimp-wrap input[type="email"] {
 	width: 100%;
 	background-color: #fff;
 	border: none;
@@ -17,17 +17,17 @@ Start MailChim Style
 	color: #212121;
 }
 
-.foodmenu-mailchimp-wrap input[type="email"]:focus,
-.foodmenu-mailchimp-wrap input[type="email"]:hover {
+.raw-addons-mailchimp-wrap input[type="email"]:focus,
+.raw-addons-mailchimp-wrap input[type="email"]:hover {
 	border-color: rgba(255, 255, 255, .5);
 }
 
-.foodmenu-mailchimp-wrap input[type="email"]::placeholder {
+.raw-addons-mailchimp-wrap input[type="email"]::placeholder {
 	color: #788593;
 }
 
-.foodmenu-mailchimp-wrap input[type="submit"] {
-	background: var(--foodmenu-primary-dark);
+.raw-addons-mailchimp-wrap input[type="submit"] {
+	background: var(--raw-addons-primary-dark);
 	color: #fff;
 	font-size: 14px;
 	text-transform: uppercase;
@@ -39,11 +39,11 @@ Start MailChim Style
 	border-radius: 0;
 }
 
-.foodmenu-mailchimp-wrap input[type="submit"]:hover {
+.raw-addons-mailchimp-wrap input[type="submit"]:hover {
 	background: $primary_color;
 }
 
-.foodmenu-mailchimp-wrap .foodmenu-animation-btn {
+.raw-addons-mailchimp-wrap .raw-addons-animation-btn {
 	position: absolute;
 	top: 2px;
 	right: 2px;
@@ -54,42 +54,42 @@ Start MailChim Style
 	border-radius: 0 30px 30px 0;
 }
 
-.foodmenu-mailchimp-wrap .foodmenu-animation-btn::after {
+.raw-addons-mailchimp-wrap .raw-addons-animation-btn::after {
 	content: none;
 }
 
-.foodmenu-mailchimp-wrap ::placeholder {
+.raw-addons-mailchimp-wrap ::placeholder {
 	color: #ffffff;
 	opacity: 1;
 }
 
-.foodmenu-mailchimp-wrap :-ms-input-placeholder {
+.raw-addons-mailchimp-wrap :-ms-input-placeholder {
 	color: #ffffff;
 }
 
-.foodmenu-mailchimp-wrap ::-ms-input-placeholder {
+.raw-addons-mailchimp-wrap ::-ms-input-placeholder {
 	color: #ffffff;
 }
 
 /*Footer mailchimp Form*/
 
-.site-footer .foodmenu-mailchimp-wrap * {
+.site-footer .raw-addons-mailchimp-wrap * {
 	border-radius: 0 !important;
 }
 
-.site-footer .foodmenu-mailchimp-wrap input[type="email"] {
+.site-footer .raw-addons-mailchimp-wrap input[type="email"] {
 	margin-bottom: 10px;
 	padding: 5px 15px;
 	height: 52px;
 	border: 1px solid $primary_color;
 }
 
-.site-footer .foodmenu-mailchimp-wrap .foodmenu-animation-btn,
-.site-footer .foodmenu-mailchimp-wrap input[type="submit"] {
+.site-footer .raw-addons-mailchimp-wrap .raw-addons-animation-btn,
+.site-footer .raw-addons-mailchimp-wrap input[type="submit"] {
 	position: static;
 }
 
-.site-footer .foodmenu-mailchimp-wrap .foodmenu-animation-btn {
+.site-footer .raw-addons-mailchimp-wrap .raw-addons-animation-btn {
 	height: 52px;
 }
 

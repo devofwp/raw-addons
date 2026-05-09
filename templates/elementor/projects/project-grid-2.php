@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  *
@@ -17,10 +17,10 @@
  * @var $show_btn_icon
  */
 
-use TLPFoodMenu\Modules\PostMeta;
-use TLPFoodMenu\Modules\Svg;
-use TLPFoodMenu\Modules\Thumbnail;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\Svg;
+use RawAddons\Modules\Thumbnail;
+use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
@@ -61,7 +61,7 @@ use Elementor\Icons_Manager;
 			if ( ! empty( $meta_list ) ) {
 				$args['include'] = $meta_list;
 			}
-			PostMeta::get_meta( 'foodmenu-project', $args );
+			PostMeta::get_meta( 'raw-addons-project', $args );
 		}
 		?>
 
@@ -74,14 +74,14 @@ use Elementor\Icons_Manager;
 					if ( $readmore_text ) {
 						echo esc_html( $readmore_text );
 					} else {
-						food_menu_readmore_text();
+						raw_addons_readmore_text();
 					}
 
 					if ( $show_btn_icon ) {
 						if ( ! empty( $btn_icon['value'] ) ) {
 							Icons_Manager::render_icon( $btn_icon );
 						} else {
-                            echo "<i class='raw-icon-arrow-right'></i>";
+                            echo "<i class='icon-arrow-right'></i>";
 						}
 					}
 					?>

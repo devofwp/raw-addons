@@ -3,7 +3,7 @@
  * PostGlobalSettings
  */
 
-namespace TLPFoodMenu\Elementor\FieldsTraits;
+namespace RawAddons\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
@@ -29,7 +29,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'post_global_section_heading',
 			[
-				'label'   => __( 'Global Settings', 'tlp-food-menu' ),
+				'label'   => __( 'Global Settings', 'raw-addons' ),
 				'tab'     => Controls_Manager::TAB_STYLE,
 				'classes' => 'section-main-heading',
 			]
@@ -52,7 +52,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'section_title_settings',
 			[
-				'label'     => __( 'Section Title', 'tlp-food-menu' ),
+				'label'     => __( 'Section Title', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'section_title_visibility' => 'yes',
@@ -63,25 +63,25 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'section_title',
 			[
-				'label'   => __( 'Enter Title', 'tlp-food-menu' ),
+				'label'   => __( 'Enter Title', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => __( 'Latest Post', 'tlp-food-menu' ),
+				'default' => __( 'Latest Post', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'section_title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'tlp-food-menu' ),
-					'h2' => esc_html__( 'H2', 'tlp-food-menu' ),
-					'h3' => esc_html__( 'H3', 'tlp-food-menu' ),
-					'h4' => esc_html__( 'H4', 'tlp-food-menu' ),
-					'h5' => esc_html__( 'H5', 'tlp-food-menu' ),
-					'h6' => esc_html__( 'H6', 'tlp-food-menu' ),
+					'h1' => esc_html__( 'H1', 'raw-addons' ),
+					'h2' => esc_html__( 'H2', 'raw-addons' ),
+					'h3' => esc_html__( 'H3', 'raw-addons' ),
+					'h4' => esc_html__( 'H4', 'raw-addons' ),
+					'h5' => esc_html__( 'H5', 'raw-addons' ),
+					'h6' => esc_html__( 'H6', 'raw-addons' ),
 				],
 			]
 		);
@@ -89,9 +89,9 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'section_title_link',
 			[
-				'label'         => __( 'Link', 'tlp-food-menu' ),
+				'label'         => __( 'Link', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
-				'placeholder'   => __( 'https://your-link.com', 'tlp-food-menu' ),
+				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,
 				'dynamic'       => [
 					'active' => true,
@@ -116,7 +116,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'meta_ordering_settings',
 			[
-				'label'      => __( 'Meta Ordering', 'tlp-food-menu' ),
+				'label'      => __( 'Meta Ordering', 'raw-addons' ),
 				'tab'        => Controls_Manager::TAB_STYLE,
 				'conditions' => [
 					'relation' => 'or',
@@ -148,36 +148,36 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'meta_ordering',
 			[
-				'label'       => esc_html__( 'Meta Ordering (Drag and Drop)', 'tlp-food-menu' ),
+				'label'       => esc_html__( 'Meta Ordering (Drag and Drop)', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'meta_title' => esc_html__( 'Author', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'Author', 'raw-addons' ),
 						'meta_name'  => 'author',
 					],
 					[
-						'meta_title' => esc_html__( 'Date', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'Date', 'raw-addons' ),
 						'meta_name'  => 'date',
 					],
 					[
-						'meta_title' => esc_html__( 'Taxonomy', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'Taxonomy', 'raw-addons' ),
 						'meta_name'  => 'taxonomy',
 					],
 					[
-						'meta_title' => esc_html__( 'Comment Count', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'Comment Count', 'raw-addons' ),
 						'meta_name'  => 'comment',
 					],
 					[
-						'meta_title' => esc_html__( 'View', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'View', 'raw-addons' ),
 						'meta_name'  => 'view',
 					],
 					[
-						'meta_title' => esc_html__( 'Reading Time', 'tlp-food-menu' ),
+						'meta_title' => esc_html__( 'Reading Time', 'raw-addons' ),
 						'meta_name'  => 'reading',
 					],
 				],
-				'classes'     => 'foodmenuon-order-repeater',
+				'classes'     => 'rawaddonson-order-repeater',
 				'title_field' => '{{{ meta_title }}}',
 			]
 		);
@@ -193,7 +193,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'ajax_filter_settings',
 			[
-				'label'     => __( 'Ajax Filter', 'tlp-food-menu' ),
+				'label'     => __( 'Ajax Filter', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'ajax_filter' => 'yes',
@@ -204,26 +204,26 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'filter_style',
 			[
-				'label'        => __( 'Filter Style', 'tlp-food-menu' ),
+				'label'        => __( 'Filter Style', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'filter-default'    => __( 'Default Text', 'tlp-food-menu' ),
-					'filter-border'     => __( 'Border Style', 'tlp-food-menu' ),
-					'filter-background' => __( 'Backgrounded Style', 'tlp-food-menu' ),
+					'filter-default'    => __( 'Default Text', 'raw-addons' ),
+					'filter-border'     => __( 'Border Style', 'raw-addons' ),
+					'filter-background' => __( 'Backgrounded Style', 'raw-addons' ),
 				],
 				'default'      => 'default',
-				'prefix_class' => 'foodmenu-',
+				'prefix_class' => 'raw-addons-',
 			]
 		);
 
 		$this->add_control(
 			'filter_source',
 			[
-				'label'   => __( 'Taxonomy Source', 'tlp-food-menu' ),
+				'label'   => __( 'Taxonomy Source', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'category' => __( 'Categories', 'tlp-food-menu' ),
-					'post_tag' => __( 'Post Tags', 'tlp-food-menu' ),
+					'category' => __( 'Categories', 'raw-addons' ),
+					'post_tag' => __( 'Post Tags', 'raw-addons' ),
 				],
 				'default' => 'category',
 			]
@@ -232,7 +232,7 @@ trait PostGlobalSettings {
 		$this->add_responsive_control(
 			'filter_v_align',
 			[
-				'label'     => __( 'Vertical Align', 'tlp-food-menu' ),
+				'label'     => __( 'Vertical Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'row'                            => [
@@ -261,19 +261,19 @@ trait PostGlobalSettings {
 		$this->add_responsive_control(
 			'filter_alignment',
 			[
-				'label'     => __( 'Alignment', 'tlp-food-menu' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'tlp-food-menu' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'tlp-food-menu' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -290,7 +290,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'total_item',
 			[
-				'label'   => __( 'Total Items', 'tlp-food-menu' ),
+				'label'   => __( 'Total Items', 'raw-addons' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => '6',
 			]
@@ -299,10 +299,10 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'show_post_count',
 			[
-				'label'        => __( 'Show Post Count', 'tlp-food-menu' ),
+				'label'        => __( 'Show Post Count', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'tlp-food-menu' ),
-				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -311,7 +311,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'filter_nav_icon',
 			[
-				'label'            => __( 'Nav Icon', 'tlp-food-menu' ),
+				'label'            => __( 'Nav Icon', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -350,7 +350,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'load_more_settings',
 			[
-				'label'     => __( 'Load More', 'tlp-food-menu' ),
+				'label'     => __( 'Load More', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'load_more' => 'yes',
@@ -361,12 +361,12 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'load_btn_style',
 			[
-				'label'   => esc_html__( 'Button Style', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Button Style', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'load-more' => esc_html__( 'Load More Button', 'tlp-food-menu' ),
-					'next-prev' => esc_html__( 'Next Prev Button', 'tlp-food-menu' ),
-					'link'      => esc_html__( 'External Link', 'tlp-food-menu' ),
+					'load-more' => esc_html__( 'Load More Button', 'raw-addons' ),
+					'next-prev' => esc_html__( 'Next Prev Button', 'raw-addons' ),
+					'link'      => esc_html__( 'External Link', 'raw-addons' ),
 				],
 				'default' => 'load-more',
 			]
@@ -375,7 +375,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'btn_next_label',
 			[
-				'label'     => esc_html__( 'Next Label', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Next Label', 'raw-addons' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => 'Next',
 				'condition' => [
@@ -387,7 +387,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'btn_prev_label',
 			[
-				'label'     => esc_html__( 'Prev Label', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Prev Label', 'raw-addons' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => 'Prev',
 				'condition' => [
@@ -399,7 +399,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'btn_loadmore_label',
 			[
-				'label'     => esc_html__( 'Load More Label', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Load More Label', 'raw-addons' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => 'Load More',
 				'condition' => [
@@ -411,9 +411,9 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'readmore_link',
 			[
-				'label'         => __( 'Button Link', 'tlp-food-menu' ),
+				'label'         => __( 'Button Link', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
-				'placeholder'   => __( 'https://your-link.com', 'tlp-food-menu' ),
+				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,
 				'dynamic'       => [
 					'active' => true,
@@ -429,7 +429,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'btn_loadmore_style',
 			[
-				'label'     => esc_html__( 'Load More Style', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Load More Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -439,29 +439,29 @@ trait PostGlobalSettings {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'load_btn_typography',
-				'selector' => '{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon',
+				'selector' => '{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon',
 			]
 		);
 
 		$this->add_responsive_control(
 			'load_btn_padding',
 			[
-				'label'      => __( 'Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
 		$this->add_responsive_control(
 			'load_btn_radius',
 			[
-				'label'      => __( 'Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -475,7 +475,7 @@ trait PostGlobalSettings {
 		$this->start_controls_tab(
 			'load_post_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'foodmenu-core' ),
+				'label' => __( 'Normal', 'raw-addons-core' ),
 			]
 		);
 
@@ -483,9 +483,9 @@ trait PostGlobalSettings {
 			'load_btn_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'foodmenu-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'raw-addons-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -494,9 +494,9 @@ trait PostGlobalSettings {
 			'load_btn_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background', 'foodmenu-core' ),
+				'label'     => esc_html__( 'Load More Background', 'raw-addons-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -505,9 +505,9 @@ trait PostGlobalSettings {
 			'load_btn_border',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'foodmenu-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'raw-addons-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'border-color: {{VALUE}}',
 				],
 			]
 		);
@@ -518,7 +518,7 @@ trait PostGlobalSettings {
 		$this->start_controls_tab(
 			'load_post_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'foodmenu-core' ),
+				'label' => __( 'Hover', 'raw-addons-core' ),
 			]
 		);
 
@@ -526,9 +526,9 @@ trait PostGlobalSettings {
 			'load_btn_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color:hover', 'foodmenu-core' ),
+				'label'     => esc_html__( 'Load Button Color:hover', 'raw-addons-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -537,9 +537,9 @@ trait PostGlobalSettings {
 			'load_btn_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background:hover', 'foodmenu-core' ),
+				'label'     => esc_html__( 'Load More Background:hover', 'raw-addons-core' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-post-ajax-filter .load-post-button .foodmenu-ajax-nav-icon:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}}',
 				],
 			]
 		);
@@ -561,7 +561,7 @@ trait PostGlobalSettings {
 		$this->start_controls_section(
 			'post_card_style',
 			[
-				'label' => __( 'Post Card Style', 'tlp-food-menu' ),
+				'label' => __( 'Post Card Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -574,7 +574,7 @@ trait PostGlobalSettings {
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Card Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Card Background', 'raw-addons' ),
 					],
 					'color'      => [
 						'label' => 'Background Color',
@@ -590,8 +590,8 @@ trait PostGlobalSettings {
 			'flex_item_bg',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Background', 'foodmenu-core' ),
-				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'foodmenu-core' ),
+				'label'       => esc_html__( 'Flex Item Background', 'raw-addons-core' ),
+				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'raw-addons-core' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-bg: {{VALUE}}',
 				],
@@ -602,8 +602,8 @@ trait PostGlobalSettings {
 			'flex_item_border',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Border', 'foodmenu-core' ),
-				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'foodmenu-core' ),
+				'label'       => esc_html__( 'Flex Item Border', 'raw-addons-core' ),
+				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'raw-addons-core' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-border: {{VALUE}}',
 				],
@@ -613,7 +613,7 @@ trait PostGlobalSettings {
 		$this->add_responsive_control(
 			'card_padding',
 			[
-				'label'      => __( 'Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -626,7 +626,7 @@ trait PostGlobalSettings {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'box_shadow',
-				'label'    => __( 'Box Shadow', 'tlp-food-menu' ),
+				'label'    => __( 'Box Shadow', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
 			]
 		);
@@ -635,7 +635,7 @@ trait PostGlobalSettings {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'label'    => __( 'Border', 'tlp-food-menu' ),
+				'label'    => __( 'Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .article-inner-wrapper',
 			]
 		);
@@ -643,7 +643,7 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'main_box_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [

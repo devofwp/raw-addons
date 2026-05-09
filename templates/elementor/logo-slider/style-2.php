@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $logos                  string
@@ -15,7 +15,7 @@
  */
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 ?>
-<div class="foodmenu-logo-slider">
+<div class="raw-addons-logo-slider">
     <div class="row <?php echo esc_attr( $item_space );?>">
         <?php foreach ( $logos as $logo ):
             $attr = '';

@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Control_Box_Shadow;
 use Elementor\Controls_Manager;
@@ -15,9 +15,9 @@ use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Utils;
-use TLPFoodMenu\Abstracts\ElementorBase;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\SliderTraits;
+use RawAddons\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\SliderTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,8 +35,8 @@ class Testimonial extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Testimonial Slider', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-testimonial-slider';
+		$this->raw_addons_name = esc_html__( 'Testimonial Slider', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-testimonial-slider';
 		parent::__construct( $data, $args );
 	}
 
@@ -62,7 +62,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'tlp-food-menu' ),
+				'label' => esc_html__( 'General', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -70,20 +70,20 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'type'        => 'tlp-food-menu-image-select',
-				'label'       => esc_html__( 'Choose Layout', 'tlp-food-menu' ),
-				'description' => esc_html__( 'Choose layout', 'tlp-food-menu' ),
+				'type'        => 'raw-addons-image-select',
+				'label'       => esc_html__( 'Choose Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'     => [
 					'style-1' => [
-						'title' => esc_html__( 'Layout 1', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-1.svg' ) ),
 					],
 					'style-2' => [
-						'title' => esc_html__( 'Layout 2', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-2.svg' ) ),
 					],
 					'style-3' => [
-						'title' => esc_html__( 'Layout 3', 'tlp-food-menu' ),
+						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
 						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-1.svg' ) ),
 					],
 				],
@@ -95,14 +95,14 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'presets',
 			[
-				'label'   => __( 'Preset', 'tlp-food-menu' ),
+				'label'   => __( 'Preset', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'preset-1',
 				'options' => [
-					'preset-1' => __( 'Preset # 01', 'tlp-food-menu' ),
-					'preset-2' => __( 'Preset # 02', 'tlp-food-menu' ),
-					'preset-3' => __( 'Preset # 03', 'tlp-food-menu' ),
-					'preset-4' => __( 'Preset # 04', 'tlp-food-menu' ),
+					'preset-1' => __( 'Preset # 01', 'raw-addons' ),
+					'preset-2' => __( 'Preset # 02', 'raw-addons' ),
+					'preset-3' => __( 'Preset # 03', 'raw-addons' ),
+					'preset-4' => __( 'Preset # 04', 'raw-addons' ),
 				],
 			]
 		);
@@ -110,7 +110,7 @@ class Testimonial extends ElementorBase {
 		$this->add_responsive_control(
 			'slider_column',
 			[
-				'label'          => esc_html__( 'Slider Column', 'tlp-food-menu' ),
+				'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '',
 				'tablet_default' => '',
@@ -127,7 +127,7 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'image',
 			[
-				'label'   => __( 'Choose Image', 'tlp-food-menu' ),
+				'label'   => __( 'Choose Image', 'raw-addons' ),
 				'type'    => Controls_Manager::MEDIA,
 				'default' => [
 					'url' => Utils::get_placeholder_image_src(),
@@ -138,9 +138,9 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'name',
 			[
-				'label'       => __( 'Name', 'tlp-food-menu' ),
+				'label'       => __( 'Name', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Name', 'tlp-food-menu' ),
+				'default'     => __( 'Enter Name', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
@@ -148,9 +148,9 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'designation',
 			[
-				'label'       => __( 'Designation', 'tlp-food-menu' ),
+				'label'       => __( 'Designation', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Designation', 'tlp-food-menu' ),
+				'default'     => __( 'Enter Designation', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
@@ -158,39 +158,39 @@ class Testimonial extends ElementorBase {
 		$repeater->add_control(
 			'content',
 			[
-				'label'   => __( 'Content', 'tlp-food-menu' ),
+				'label'   => __( 'Content', 'raw-addons' ),
 				'type'    => Controls_Manager::TEXTAREA,
-				'default' => __( 'Enter Designation', 'tlp-food-menu' ),
+				'default' => __( 'Enter Designation', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'items',
 			[
-				'label'       => __( 'Testimonial List', 'tlp-food-menu' ),
+				'label'       => __( 'Testimonial List', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
 					[
-						'name'        => __( 'Maria Zokatti', 'tlp-food-menu' ),
-						'designation' => __( 'CEO, PSDBOSS', 'tlp-food-menu' ),
+						'name'        => __( 'Maria Zokatti', 'raw-addons' ),
+						'designation' => __( 'CEO, PSDBOSS', 'raw-addons' ),
 						'content'     => __(
 							'Engage with our professional real estate agents sell Following buy or rent your home.Get emails directly to your area reach inbox and manage the lead with.',
-							'tlp-food-menu'
+							'raw-addons'
 						),
 					],
 					[
-						'name'        => __( 'John Doe', 'tlp-food-menu' ),
-						'designation' => __( 'WordPress Developer', 'tlp-food-menu' ),
+						'name'        => __( 'John Doe', 'raw-addons' ),
+						'designation' => __( 'WordPress Developer', 'raw-addons' ),
 						'content'     => __(
 							'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a',
-							'tlp-food-menu'
+							'raw-addons'
 						),
 					],
 					[
-						'name'        => __( 'Kent Odeldan', 'tlp-food-menu' ),
-						'designation' => __( 'Web Designer', 'tlp-food-menu' ),
-						'content'     => __( 'Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a', 'tlp-food-menu' ),
+						'name'        => __( 'Kent Odeldan', 'raw-addons' ),
+						'designation' => __( 'Web Designer', 'raw-addons' ),
+						'content'     => __( 'Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a', 'raw-addons' ),
 					],
 
 				],
@@ -201,25 +201,25 @@ class Testimonial extends ElementorBase {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'tlp-food-menu' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'tlp-food-menu' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'tlp-food-menu' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
 				'toggle'    => true,
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-testimonial' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -236,10 +236,10 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'thumbnail_visibility',
 			[
-				'label'        => __( 'Thumbnail Visibility', 'tlp-food-menu' ),
+				'label'        => __( 'Thumbnail Visibility', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'tlp-food-menu' ),
-				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'on',
 				'default'      => 'on',
 			]
@@ -248,10 +248,10 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating',
 			[
-				'label'        => __( 'Rating', 'tlp-food-menu' ),
+				'label'        => __( 'Rating', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'tlp-food-menu' ),
-				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -264,14 +264,14 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'image_style',
 			[
-				'label' => esc_html__( 'Image Style', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Image Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 		$this->add_control(
 			'thumbnail_size',
 			[
-				'label'   => esc_html__( 'Image Size', 'tlp-food-menu' ),
+				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '',
 				'options' => Fns::image_size_lists(),
@@ -281,7 +281,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'image_width',
 			[
-				'label'      => __( 'Custom Width', 'tlp-food-menu' ),
+				'label'      => __( 'Custom Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -292,7 +292,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-img img' => 'width: {{SIZE}}{{UNIT}};height:auto;',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'width: {{SIZE}}{{UNIT}};height:auto;',
 				],
 			]
 		);
@@ -300,7 +300,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'image_height',
 			[
-				'label'      => __( 'Custom Height', 'tlp-food-menu' ),
+				'label'      => __( 'Custom Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -311,7 +311,7 @@ class Testimonial extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'body {{WRAPPER}} .foodmenu-testimonial .testimonial-img img' => 'height: {{SIZE}}{{UNIT}};',
+					'body {{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -319,11 +319,11 @@ class Testimonial extends ElementorBase {
 		$this->add_responsive_control(
 			'img_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -332,7 +332,7 @@ class Testimonial extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'image_box_shadow',
-				'selector' => '{{WRAPPER}} .foodmenu-testimonial .testimonial-img img',
+				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-img img',
 			]
 		);
 
@@ -340,8 +340,8 @@ class Testimonial extends ElementorBase {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'image_border',
-				'label'    => __( 'Icon Border', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-testimonial .testimonial-img img',
+				'label'    => __( 'Icon Border', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-img img',
 			]
 		);
 
@@ -357,7 +357,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'content_style',
 			[
-				'label' => esc_html__( 'Content Style', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Content Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -365,7 +365,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'name_style_heading',
 			[
-				'label'     => __( 'Name Style', 'tlp-food-menu' ),
+				'label'     => __( 'Name Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -375,8 +375,8 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Name Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-testimonial .testimonial-content .item-title',
+				'label'    => esc_html__( 'Name Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .item-title',
 			]
 		);
 
@@ -384,9 +384,9 @@ class Testimonial extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Name Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Name Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .item-title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .item-title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -394,7 +394,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'designation_style_heading',
 			[
-				'label'     => __( 'Designation Style', 'tlp-food-menu' ),
+				'label'     => __( 'Designation Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -404,18 +404,18 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'designation_typo',
-				'label'    => esc_html__( 'Designation Typo', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-testimonial .testimonial-content .designation',
+				'label'    => esc_html__( 'Designation Typo', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation',
 			]
 		);
 
 		$this->add_control(
 			'des_dots',
 			[
-				'label'        => __( 'Enable Dots?', 'tlp-food-menu' ),
+				'label'        => __( 'Enable Dots?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'tlp-food-menu' ),
-				'label_off'    => __( 'Hide', 'tlp-food-menu' ),
+				'label_on'     => __( 'Show', 'raw-addons' ),
+				'label_off'    => __( 'Hide', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => false,
 				'prefix_class' => 'is-dots-',
@@ -426,9 +426,9 @@ class Testimonial extends ElementorBase {
 			'designation_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Designation Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Designation Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .designation' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -437,9 +437,9 @@ class Testimonial extends ElementorBase {
 			'des_dots_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Dots Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .designation span::before' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation span::before' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'des_dots' => 'yes',
@@ -450,7 +450,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'desc_style_heading',
 			[
-				'label'     => __( 'Description Style', 'tlp-food-menu' ),
+				'label'     => __( 'Description Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -460,8 +460,8 @@ class Testimonial extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typo',
-				'label'    => esc_html__( 'Description Typography', 'tlp-food-menu' ),
-				'selector' => '{{WRAPPER}} .foodmenu-testimonial .testimonial-content .description',
+				'label'    => esc_html__( 'Description Typography', 'raw-addons' ),
+				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .description',
 			]
 		);
 
@@ -469,9 +469,9 @@ class Testimonial extends ElementorBase {
 			'content_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Description Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Description Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .description' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .description' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -479,7 +479,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating_style_heading',
 			[
-				'label'     => __( 'Rating Style', 'tlp-food-menu' ),
+				'label'     => __( 'Rating Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -492,9 +492,9 @@ class Testimonial extends ElementorBase {
 			'rating_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Rating Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Rating Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .star-rating' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .star-rating' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'rating' => 'yes',
@@ -505,14 +505,14 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'rating_size',
 			[
-				'label'     => __( 'Rating Size', 'tlp-food-menu' ),
+				'label'     => __( 'Rating Size', 'raw-addons' ),
 				'type'      => Controls_Manager::NUMBER,
 				'min'       => 10,
 				'max'       => 50,
 				'step'      => 1,
 				'default'   => 20,
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-content .star-rating' => 'font-size: {{VALUE}}px',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .star-rating' => 'font-size: {{VALUE}}px',
 				],
 				'condition' => [
 					'rating' => 'yes',
@@ -532,7 +532,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_section(
 			'common_style',
 			[
-				'label' => __( 'Common', 'tlp-food-menu' ),
+				'label' => __( 'Common', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -540,7 +540,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'card_style',
 			[
-				'label'     => esc_html__( 'Card Style', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -549,11 +549,11 @@ class Testimonial extends ElementorBase {
 		$this->add_responsive_control(
 			'card_radius',
 			[
-				'label'      => __( 'Item Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Item Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-inner-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -561,11 +561,11 @@ class Testimonial extends ElementorBase {
 		$this->add_responsive_control(
 			'card_padding',
 			[
-				'label'      => __( 'Card Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Card Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-testimonial .testimonial-inner-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -579,7 +579,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_tab(
 			'load_post_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'foodmenu-core' ),
+				'label' => __( 'Normal', 'raw-addons-core' ),
 			]
 		);
 		$this->box_tab_style();
@@ -590,7 +590,7 @@ class Testimonial extends ElementorBase {
 		$this->start_controls_tab(
 			'load_post_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'foodmenu-core' ),
+				'label' => __( 'Hover', 'raw-addons-core' ),
 			]
 		);
 		$this->box_tab_style( 'hover' );
@@ -603,7 +603,7 @@ class Testimonial extends ElementorBase {
 		$this->add_control(
 			'main_wrap_style',
 			[
-				'label'     => esc_html__( 'Card Style', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -613,26 +613,26 @@ class Testimonial extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'main_wrap_bg',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Main Wrapper Background', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Main Wrapper Background', 'raw-addons' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .foodmenu-testimonial',
+				'selector'       => '{{WRAPPER}} .raw-addons-testimonial',
 			]
 		);
 
 		$this->add_responsive_control(
 			'wrapper_padding',
 			[
-				'label'      => __( 'Main Wrapper Padding', 'tlp-food-menu' ),
+				'label'      => __( 'Main Wrapper Padding', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-testimonial' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .raw-addons-testimonial' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
 		);
@@ -641,13 +641,13 @@ class Testimonial extends ElementorBase {
 	}
 
 	protected function box_tab_style( $context = '' ) {
-		$label = ( $context === 'hover' ) ? __( ':hover', 'tlp-food-menu' ) : '';
+		$label = ( $context === 'hover' ) ? __( ':hover', 'raw-addons' ) : '';
 
 		$this->add_control(
 			"item_color$context",
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Text Color$label", 'tlp-food-menu' ),
+				'label'     => __( "Text Color$label", 'raw-addons' ),
 				'separator' => '',
 				'selectors' => [
 					"{{WRAPPER}} .testimonial-inner-wrap$label .testimonial-content > *" => 'color: {{VALUE}};',
@@ -659,10 +659,10 @@ class Testimonial extends ElementorBase {
 			"item_bg_color$context",
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Background Color$label", 'tlp-food-menu' ),
+				'label'     => __( "Background Color$label", 'raw-addons' ),
 				'separator' => '',
 				'selectors' => [
-					"{{WRAPPER}} .foodmenu-testimonial .testimonial-inner-wrap$label" => 'background-color: {{VALUE}};',
+					"{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label" => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -671,7 +671,7 @@ class Testimonial extends ElementorBase {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => "item_shadow$context",
-				'selector' => "{{WRAPPER}} .foodmenu-testimonial .testimonial-inner-wrap$label",
+				'selector' => "{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label",
 			]
 		);
 
@@ -679,8 +679,8 @@ class Testimonial extends ElementorBase {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => "item_border$context",
-				'label'    => __( 'Item Border', 'tlp-food-menu' ),
-				'selector' => "{{WRAPPER}} .foodmenu-testimonial .testimonial-inner-wrap$label",
+				'label'    => __( 'Item Border', 'raw-addons' ),
+				'selector' => "{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label",
 			]
 		);
 	}
@@ -709,7 +709,7 @@ class Testimonial extends ElementorBase {
 			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;
 		}
 		?>
-		<div class="foodmenu-testimonial-slider <?php echo esc_attr( $wrapper_class ); ?>">
+		<div class="raw-addons-testimonial-slider <?php echo esc_attr( $wrapper_class ); ?>">
 			<div class="slider-wrap">
 				<div class="testimonial-carousel">
 					<div class="raw-slick"

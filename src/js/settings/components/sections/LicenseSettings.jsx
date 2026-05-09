@@ -19,7 +19,7 @@ const LicenseSettings = () => {
 							Unlock Pro Features
 						</h2>
 						<p className="text-body text-sm leading-relaxed max-w-md mx-auto mb-6">
-							Upgrade to Food Menu Pro to access premium
+							Upgrade to Raw Addons Pro to access premium
 							features including online ordering, advanced
 							layouts, and much more.
 						</p>
@@ -44,7 +44,7 @@ const LicenseSettings = () => {
 						</div>
 
 						<a
-							href="https://www.radiustheme.com/downloads/food-menu-pro-wordpress/"
+							href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-semibold text-sm no-underline hover:bg-primary-dark transition-all"
@@ -53,7 +53,7 @@ const LicenseSettings = () => {
 									'0 4px 12px -2px hsla(var(--primary), 0.35)',
 							}}
 						>
-							Get Food Menu Pro
+							Get Raw Addons Pro
 							<ExternalLink size={14} />
 						</a>
 					</div>

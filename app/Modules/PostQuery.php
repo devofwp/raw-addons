@@ -1,8 +1,8 @@
 <?php
 
-namespace TLPFoodMenu\Modules;
+namespace RawAddons\Modules;
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 use WP_Query;
 
 /**
@@ -271,7 +271,7 @@ class PostQuery {
 			$args,
 			[
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_key' => TLPFoodMenu()->postMetaCountKey,
+				'meta_key' => RawAddons()->postMetaCountKey,
 				'orderby'  => 'meta_value_num',
 				'order'    => 'DESC',
 			]

@@ -27,7 +27,7 @@ Section Title
         font-family: cursive, sans-serif;
         font-size: 100px;
         line-height: 130px;
-        color: var(--foodmenu-primary-light2);
+        color: var(--raw-addons-primary-light2);
         pointer-events: none;
         word-break: break-all;
         font-weight: bold;
@@ -54,7 +54,7 @@ Section Title
         line-height: 25px;
         align-items: center;
         margin-bottom: 10px;
-        font-family: var(--foodmenu-heading-font);
+        font-family: var(--raw-addons-heading-font);
         text-transform: uppercase;
         color: $primary_color;
         font-weight: 500;
@@ -114,5 +114,137 @@ Section Title
     }
 }
 
+
+/*===============================
+  Style 1 — Classic (default)
+  Clean layout, no extra decoration.
+================================*/
+.layout-1 .section-title-wrapper {
+    .top-sub-title {
+        letter-spacing: 2px;
+    }
+}
+
+/*===============================
+  Style 2 — Centered with underline accent
+================================*/
+.layout-2 .section-title-wrapper {
+    text-align: center;
+
+    .top-sub-title-wrap {
+        display: block;
+    }
+
+    .top-sub-title {
+        justify-content: center;
+    }
+
+    .main-title {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: $primary_color;
+            border-radius: 2px;
+        }
+    }
+}
+
+/*===============================
+  Style 3 — Left border accent
+================================*/
+.layout-3 .section-title-wrapper {
+    .title-inner-wrapper {
+        padding-left: 20px;
+        border-left: 3px solid $primary_color;
+    }
+
+    .top-sub-title {
+        margin-bottom: 5px;
+    }
+
+    .main-title {
+        margin-bottom: 10px;
+    }
+}
+
+/*===============================
+  Style 4 — Top bar + centered
+================================*/
+.layout-4 .section-title-wrapper {
+    text-align: center;
+
+    .top-sub-title-wrap {
+        display: block;
+    }
+
+    .top-sub-title {
+        justify-content: center;
+
+        &::before,
+        &::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: currentColor;
+            vertical-align: middle;
+            opacity: 0.4;
+        }
+    }
+
+    .main-title {
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+
+    .description {
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/*===============================
+  Style 5 — Subtitle badge / pill
+================================*/
+.layout-5 .section-title-wrapper {
+    text-align: center;
+
+    .top-sub-title-wrap {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .top-sub-title {
+        display: inline-flex;
+        background: color-mix(in srgb, $primary_color 10%, transparent);
+        color: $primary_color;
+        padding: 4px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        margin-bottom: 0;
+    }
+
+    .main-title {
+        margin-bottom: 12px;
+    }
+
+    .description {
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
 
 /* End Section Title */

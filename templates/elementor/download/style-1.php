@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $title              string
@@ -11,7 +11,7 @@
  * @var $duration           string
  */
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 ?>
 
@@ -33,7 +33,7 @@ use TLPFoodMenu\Helper\Fns;
 	                <?php \Elementor\Icons_Manager::render_icon( $item['list_icon'] ) ; ?>
 	                <?php Fns::html( $item['title'], 'title' );?>
                 </span>
-                <span class="icon"><i class="icon-foodmenu-download"></i></span>
+                <span class="icon"><i class="icon-raw-addons-download"></i></span>
             </a>
         </div>
 	<?php endforeach; ?>

@@ -3,12 +3,12 @@
  * Abstract base class for all RawAdd Gutenberg blocks.
  *
  * @package RawAddCore\Abstracts
- * @author  RadiusTheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Abstracts;
+namespace RawAddons\Abstracts;
 
 /**
  * Class BlockBase

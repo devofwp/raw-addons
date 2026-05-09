@@ -82,8 +82,8 @@
 
 	.cat-different-color & .taxonomy-links {
 		a.has-bg {
-			background: var(--foodmenu-cat-color);
-			border-color: var(--foodmenu-cat-color);
+			background: var(--raw-addons-cat-color);
+			border-color: var(--raw-addons-cat-color);
 			color: $white_color;
 
 			&.bright-bg {

@@ -2,7 +2,7 @@
 // Marquee slider
 
 
-.foodmenu-marquee-slider {
+.raw-addons-marquee-slider {
     --marqueBg: #FFFFFF;
     --titleColor: #212121;
     --iconColor: #212121;
@@ -19,7 +19,7 @@
         --titleColor: #FFFFFF;
     }
 
-    .foodmenu-marquee-inner {
+    .raw-addons-marquee-inner {
         width: 100%;
         overflow: hidden;
         white-space: nowrap;
@@ -28,27 +28,27 @@
         line-height: 1;
 
         &.marquee-left {
-            .foodmenu-marquee-item {
+            .raw-addons-marquee-item {
                 will-change: transform;
                 animation: marquee_left var(--animationSpeed) linear infinite;
             }
         }
 
         &.marquee-right {
-            .foodmenu-marquee-item {
+            .raw-addons-marquee-item {
                 will-change: transform;
                 animation: marquee_right var(--animationSpeed) linear infinite;
             }
         }
 
         &:hover {
-            .foodmenu-marquee-item {
+            .raw-addons-marquee-item {
                 animation-play-state: paused;
             }
         }
     }
 
-    .foodmenu-marquee-item {
+    .raw-addons-marquee-item {
         display: inline-flex;
         align-items: center;
         gap: var(--itemGap);

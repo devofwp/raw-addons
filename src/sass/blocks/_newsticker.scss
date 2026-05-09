@@ -3,11 +3,11 @@
 $tickerPrimary: var(--ticker-primary-color, $primary_color);
 $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
-.foodmenu-newsticker {
+.raw-addons-newsticker {
     opacity: 0;
 }
 
-.foodmenu-breaking-news-ticker {
+.raw-addons-breaking-news-ticker {
     display: block;
     width: 100%;
     background: #FFFFFF;
@@ -122,7 +122,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
     }
 
     .ticker-controls {
-        right: var(--foodmenu-ticker-pos, 0);
+        right: var(--raw-addons-ticker-pos, 0);
         bottom: 0;
         top: 0;
         display: flex;
@@ -200,7 +200,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
     .ticker-controls {
         right: auto;
-        left: var(--foodmenu-ticker-pos, 0);
+        left: var(--raw-addons-ticker-pos, 0);
     }
 }
 
@@ -227,14 +227,14 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
 
 //Style 1
-.ticker-style-1 .foodmenu-breaking-news-ticker {
+.ticker-style-1 .raw-addons-breaking-news-ticker {
     .ticker-label {
         font-size: .9em;
     }
 }
 
 //Style 2
-.ticker-style-2 .foodmenu-breaking-news-ticker {
+.ticker-style-2 .raw-addons-breaking-news-ticker {
 
     height: 40px;
 
@@ -259,7 +259,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 }
 
 //Style 3
-.ticker-style-3 .foodmenu-breaking-news-ticker {
+.ticker-style-3 .raw-addons-breaking-news-ticker {
     background: #EDF6F9;
     height: 40px;
     border-radius: 6px !important;
@@ -275,7 +275,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
 //Style 4
 .ticker-style-4 {
-    .foodmenu-breaking-news-ticker {
+    .raw-addons-breaking-news-ticker {
         background: #fff1f1;
         height: 40px;
         border-radius: 30px !important;
@@ -298,7 +298,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 }
 
 //Style 5
-.ticker-style-5 .foodmenu-breaking-news-ticker {
+.ticker-style-5 .raw-addons-breaking-news-ticker {
     background: #F2F7F9;
     height: 40px;
     border-radius: 30px !important;
@@ -320,7 +320,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 }
 
 //Style 6
-.ticker-style-6 .foodmenu-breaking-news-ticker {
+.ticker-style-6 .raw-addons-breaking-news-ticker {
     background: #F2F2F2;
     height: 40px;
     border-radius: 30px !important;
@@ -361,13 +361,13 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 //Style 7
 .ticker-style-7 {
     --ticker-secondary-color: #a90000;
-    .foodmenu-breaking-news-ticker {
+    .raw-addons-breaking-news-ticker {
         background: $tickerPrimary;
         height: 40px;
         border-radius: 8px !important;
 
         .ticker-controls {
-            right: var(--foodmenu-ticker-pos, 6px);
+            right: var(--raw-addons-ticker-pos, 6px);
         }
 
         .ticker-label {
@@ -407,7 +407,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 .ticker-style-8 {
     --ticker-secondary-color: yellow;
 
-    .foodmenu-breaking-news-ticker {
+    .raw-addons-breaking-news-ticker {
         background: none;
 
         &:before {

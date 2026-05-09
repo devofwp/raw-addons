@@ -1,14 +1,14 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * Ajax Search
  */
 
-namespace TLPFoodMenu\Ajax;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\SingletonTraits;
+namespace RawAddons\Ajax;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\SingletonTraits;
 
 /**
  * AjaxSearch Class
@@ -21,11 +21,11 @@ class Ajax {
 	 * Class Construct
 	 */
 	function __construct() {
-		add_action( 'wp_ajax_foodmenu_data_fetch', [ $this, 'data_fetch' ] );
-		add_action( 'wp_ajax_nopriv_foodmenu_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_raw_addons_data_fetch', [ $this, 'data_fetch' ] );
+		add_action( 'wp_ajax_nopriv_raw_addons_data_fetch', [ $this, 'data_fetch' ] );
 
-		add_action( 'wp_ajax_foodmenu_ajax_filter', [ $this, 'ajax_filter' ] );
-		add_action( 'wp_ajax_nopriv_foodmenu_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_raw_addons_ajax_filter', [ $this, 'ajax_filter' ] );
+		add_action( 'wp_ajax_nopriv_raw_addons_ajax_filter', [ $this, 'ajax_filter' ] );
 	}
 
 	/**
@@ -35,7 +35,7 @@ class Ajax {
 	 */
 	public function ajax_filter() {
 		// Checking nonce.
-		check_ajax_referer( 'foodmenu-listpress-nonce', 'nonce' );
+		check_ajax_referer( 'raw-addons-listpress-nonce', 'nonce' );
 
 		$args          = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
 		$settings      = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
@@ -53,7 +53,7 @@ class Ajax {
 		}
 
 		$query = new \WP_Query( $args );
-		do_action( 'food_menu_before_post_grid', $settings );
+		do_action( 'raw_addons_before_post_grid', $settings );
 		if ( $query->have_posts() ) :
 			$count = 1;
 			while ( $query->have_posts() ) : $query->the_post();
@@ -70,10 +70,10 @@ class Ajax {
 				$count ++;
 			endwhile;
 		else: ?>
-			<p><?php echo esc_html__( 'No posts found', 'tlp-food-menu' ); ?></p>
+			<p><?php echo esc_html__( 'No posts found', 'raw-addons' ); ?></p>
 		<?php endif; ?>
 		<?php wp_reset_postdata();
-		do_action( 'food_menu_after_post_grid', $settings );
+		do_action( 'raw_addons_after_post_grid', $settings );
 
 		die();
 	}
@@ -85,7 +85,7 @@ class Ajax {
 	 */
 	public function data_fetch() {
 		// Checking nonce.
-		check_ajax_referer( 'foodmenu-listpress-nonce', 'security' );
+		check_ajax_referer( 'raw-addons-listpress-nonce', 'security' );
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,
@@ -97,9 +97,9 @@ class Ajax {
 		if ( $the_query->have_posts() ) :
 			while ( $the_query->have_posts() ):
 				$the_query->the_post(); ?>
-				<div class="foodmenu-search-result-list">
-					<a class="foodmenu-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-foodmenu-arrow-right-1"></i><?php the_title(); ?></a>
-					<ul class="foodmenu-search-breadcrumb">
+				<div class="raw-addons-search-result-list">
+					<a class="raw-addons-top-title" href="<?php echo esc_url( get_permalink() ); ?>"><i class="icon-raw-addons-arrow-right-1"></i><?php the_title(); ?></a>
+					<ul class="raw-addons-search-breadcrumb">
 						<?php
 						$term_lists = get_the_terms( get_the_ID(), 'category' );
 						if ( $term_lists ) {
@@ -110,18 +110,18 @@ class Ajax {
 							}
 						}
 						$terms             = get_terms( [ 'taxonomy' => 'category' ] );
-						$category_dropdown = [ 0 => __( 'All Category', 'tlp-food-menu' ) ];
+						$category_dropdown = [ 0 => __( 'All Category', 'raw-addons' ) ];
 						foreach ( $terms as $category ) {
 							$category_dropdown[ $category->slug ] = $category->name;
 						}
 						?>
-						<li><i class="icon-foodmenu-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
+						<li><i class="icon-raw-addons-chevron-right"></i> <a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></li>
 					</ul>
 				</div>
 			<?php endwhile;
 			wp_reset_postdata();
 		else: ?>
-			<h3 class="foodmenu-no-found"><?php esc_html_e( 'No Results Found', 'tlp-food-menu' ); ?></h3>
+			<h3 class="raw-addons-no-found"><?php esc_html_e( 'No Results Found', 'raw-addons' ); ?></h3>
 		<?php endif;
 		die();
 	}

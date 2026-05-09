@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Abstracts;
+namespace RawAddons\Abstracts;
 
 use Elementor\Widget_Base;
 
@@ -16,32 +16,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class ElementorBase extends Widget_Base {
 
 	public $prefix;
-	public $foodmenu_name;
-	public $foodmenu_base;
-	public $foodmenu_category;
-	public $foodmenu_icon;
-	public $foodmenu_translate;
+	public $raw_addons_name;
+	public $raw_addons_base;
+	public $raw_addons_category;
+	public $raw_addons_icon;
+	public $raw_addons_translate;
 
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_category = TLP_FOOD_MENU_PREFIX . '-widgets'; // Category /@dev
-		$this->foodmenu_icon     = 'rdtheme-el-custom';
+		$this->raw_addons_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
+		$this->raw_addons_icon     = 'rdtheme-el-custom';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_name() {
-		return $this->foodmenu_base;
+		return $this->raw_addons_base;
 	}
 
 	public function get_title() {
-		return $this->foodmenu_name;
+		return $this->raw_addons_name;
 	}
 
 	public function get_icon() {
-		return $this->foodmenu_icon;
+		return $this->raw_addons_icon;
 	}
 
 	public function get_categories() {
-		return [ $this->foodmenu_category ];
+		return [ $this->raw_addons_category ];
 	}
 
 	function custom_split_with_space_after( $str ) {

@@ -3,7 +3,7 @@
  * SliderTraits
  */
 
-namespace TLPFoodMenu\Traits;
+namespace RawAddons\Traits;
 
 // Do not allow directly accessing this file.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,7 +28,7 @@ trait SliderTraits {
 		$this->start_controls_section(
 			'slider_settings',
 			[
-				'label' => __( 'Slider Settings', 'tlp-food-menu' ),
+				'label' => __( 'Slider Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -36,18 +36,18 @@ trait SliderTraits {
 		$this->add_control(
 			'fade',
 			[
-				'label'        => esc_html__( 'Fade?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Fade?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => false,
 				'return_value' => 'yes',
-				'description'  => esc_html__( 'This option works only for the single column.', 'tlp-food-menu' ),
+				'description'  => esc_html__( 'This option works only for the single column.', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'dots',
 			[
-				'label'        => esc_html__( 'Dots?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Dots?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -58,7 +58,7 @@ trait SliderTraits {
 		$this->add_control(
 			'arrows',
 			[
-				'label'        => esc_html__( 'Arrows?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Arrows?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -69,7 +69,7 @@ trait SliderTraits {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'        => esc_html__( 'Autoplay?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Autoplay?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -79,7 +79,7 @@ trait SliderTraits {
 		$this->add_control(
 			'adaptiveHeight',
 			[
-				'label'        => esc_html__( 'AdaptiveHeight?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'AdaptiveHeight?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -89,7 +89,7 @@ trait SliderTraits {
 		$this->add_control(
 			'infinite',
 			[
-				'label'        => esc_html__( 'Infinite?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Infinite?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -98,7 +98,7 @@ trait SliderTraits {
 		$this->add_control(
 			'draggable',
 			[
-				'label'        => esc_html__( 'Draggable?', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Draggable?', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -109,7 +109,7 @@ trait SliderTraits {
 		$this->add_control(
 			'speed',
 			[
-				'label'   => __( 'speed', 'tlp-food-menu' ),
+				'label'   => __( 'speed', 'raw-addons' ),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 300,
 			]
@@ -118,7 +118,7 @@ trait SliderTraits {
 		$this->add_control(
 			'autoplaySpeed',
 			[
-				'label'     => __( 'autoplaySpeed', 'tlp-food-menu' ),
+				'label'     => __( 'autoplaySpeed', 'raw-addons' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 3000,
 				'condition' => [
@@ -130,7 +130,7 @@ trait SliderTraits {
 		$this->add_control(
 			'slider_style',
 			[
-				'label'   => __( 'Slider Style', 'tlp-food-menu' ),
+				'label'   => __( 'Slider Style', 'raw-addons' ),
 				'type'    => Controls_Manager::HEADING,
 				'classes' => 'main-heading',
 			]
@@ -140,7 +140,7 @@ trait SliderTraits {
 		$this->add_control(
 			'arrow_style',
 			[
-				'label'     => __( 'Arrow Style', 'tlp-food-menu' ),
+				'label'     => __( 'Arrow Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'condition' => [
 					'arrows' => 'yes'
@@ -151,14 +151,14 @@ trait SliderTraits {
 		$this->add_control(
 			'arrow_position',
 			[
-				'label'        => esc_html__( 'Arrow Position', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Arrow Position', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'default'    => esc_html__( 'Center Inside', 'tlp-food-menu' ),
-					'outside'    => esc_html__( 'Center Outside', 'tlp-food-menu' ),
-					'top-left'   => esc_html__( 'Top Left', 'tlp-food-menu' ),
-					'top-center' => esc_html__( 'Top Center', 'tlp-food-menu' ),
-					'top-right'  => esc_html__( 'Top Right', 'tlp-food-menu' ),
+					'default'    => esc_html__( 'Center Inside', 'raw-addons' ),
+					'outside'    => esc_html__( 'Center Outside', 'raw-addons' ),
+					'top-left'   => esc_html__( 'Top Left', 'raw-addons' ),
+					'top-center' => esc_html__( 'Top Center', 'raw-addons' ),
+					'top-right'  => esc_html__( 'Top Right', 'raw-addons' ),
 				],
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
@@ -172,11 +172,11 @@ trait SliderTraits {
 		$this->add_control(
 			'arrow_show_on_hover',
 			[
-				'label'        => esc_html__( 'Arrow Show On', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Arrow Show On', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'show-on-hover' => esc_html__( 'Show on Hover', 'tlp-food-menu' ),
-					'show-always'   => esc_html__( 'Always Show', 'tlp-food-menu' ),
+					'show-on-hover' => esc_html__( 'Show on Hover', 'raw-addons' ),
+					'show-always'   => esc_html__( 'Always Show', 'raw-addons' ),
 				],
 				'prefix_class' => 'arrow-',
 				'render_type'  => 'template',
@@ -191,7 +191,7 @@ trait SliderTraits {
 		$this->add_responsive_control(
 			'arrow_size',
 			[
-				'label'      => __( 'Arrow Size', 'tlp-food-menu' ),
+				'label'      => __( 'Arrow Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -214,7 +214,7 @@ trait SliderTraits {
 		$this->add_responsive_control(
 			'arrow_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -236,7 +236,7 @@ trait SliderTraits {
 		$this->start_controls_tab(
 			'arrow_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -244,7 +244,7 @@ trait SliderTraits {
 			'arrow_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Arrow Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .navigation .slick-arrow:before' => 'background: {{VALUE}}',
 				],
@@ -255,7 +255,7 @@ trait SliderTraits {
 			'arrow_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Background', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Arrow Background', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .navigation .slick-arrow' => 'background-color: {{VALUE}}',
 				],
@@ -274,7 +274,7 @@ trait SliderTraits {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'arrow_border',
-				'label'    => __( 'Icon Border', 'tlp-food-menu' ),
+				'label'    => __( 'Icon Border', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .navigation .slick-arrow',
 			]
 		);
@@ -284,7 +284,7 @@ trait SliderTraits {
 		$this->start_controls_tab(
 			'arrow_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -292,7 +292,7 @@ trait SliderTraits {
 			'arrow_color_h',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Color:hover', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Arrow Color:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .navigation .slick-arrow:hover:before' => 'background: {{VALUE}}',
 				],
@@ -303,7 +303,7 @@ trait SliderTraits {
 			'arrow_bg_h',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Arrow Background:hover', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Arrow Background:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .navigation .slick-arrow:hover' => 'background-color: {{VALUE}}',
 				],
@@ -322,7 +322,7 @@ trait SliderTraits {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'arrow_border_hover',
-				'label'    => __( 'Icon Border:hover', 'tlp-food-menu' ),
+				'label'    => __( 'Icon Border:hover', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .navigation .slick-arrow',
 			]
 		);
@@ -334,7 +334,7 @@ trait SliderTraits {
 		$this->add_control(
 			'dots_style',
 			[
-				'label'     => __( 'Dots Style', 'tlp-food-menu' ),
+				'label'     => __( 'Dots Style', 'raw-addons' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -346,7 +346,7 @@ trait SliderTraits {
 		$this->add_responsive_control(
 			'dots_size',
 			[
-				'label'      => __( 'Dots Size', 'tlp-food-menu' ),
+				'label'      => __( 'Dots Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -368,7 +368,7 @@ trait SliderTraits {
 		$this->add_responsive_control(
 			'dots_radius',
 			[
-				'label'      => __( 'Border Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
@@ -384,7 +384,7 @@ trait SliderTraits {
 			'dots_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Dots Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button' => 'background-color: {{VALUE}};opacity:1;',
 				],
@@ -398,7 +398,7 @@ trait SliderTraits {
 			'dots_bg_active',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Active', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Dots Active', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) button:hover, {{WRAPPER}} .slick-dots:not(.post-thumbnail .slick-dots) .slick-active button' => 'background-color: {{VALUE}};opacity:1;',
 				],

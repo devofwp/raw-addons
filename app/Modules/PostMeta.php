@@ -1,8 +1,8 @@
 <?php
 
-namespace TLPFoodMenu\Modules;
+namespace RawAddons\Modules;
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 /**
  * PostMeta Class
@@ -44,7 +44,7 @@ class PostMeta {
 
 		$comments_number = get_comments_number();
 		/* translators: used comment as singular and plular */
-		$comments_text = sprintf( _n( '%s Comment', '%s Comments', $comments_number, 'tlp-food-menu' ), number_format_i18n( $comments_number ) );
+		$comments_text = sprintf( _n( '%s Comment', '%s Comments', $comments_number, 'raw-addons' ), number_format_i18n( $comments_number ) );
 
 		$_meta_data = [];
 		$output     = '';
@@ -88,7 +88,7 @@ class PostMeta {
 			$meta  = $_meta_data[ $key ];
 			$icons = self::get_icon( $key );
 			if ( $args['author_avatar'] && 'author' === $key ) {
-				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', esc_html__( 'Avatar Image', 'tlp-food-menu' ) );
+				$icons = get_avatar( get_the_author_meta( 'ID' ), $args['avatar_size'], '', esc_html__( 'Avatar Image', 'raw-addons' ) );
 			}
 
 			$output .= ( $args['with_list'] ) ? '<li class="' . $key . '">' : '';
@@ -125,7 +125,7 @@ class PostMeta {
 
 		return sprintf(
 		// Translators: %1$s is the prefix, %2$s is the author's byline.
-			esc_html__( '%1$s %2$s', 'tlp-food-menu' ),
+			esc_html__( '%1$s %2$s', 'raw-addons' ),
 			$prefix ? '<span class="prefix">' . $prefix . '</span>' : '',
 			'<span class="byline"><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" rel="author">' . esc_html( get_the_author() ) . '</a></span>'
 		);
@@ -150,7 +150,7 @@ class PostMeta {
 	/*	public static function posted_in_old( $tax_id = 'category' ) {
 			$tax = get_the_term_list( 0, $tax_id, '', self::list_item_separator(), '' );
 
-			$meta_color = get_term_meta( $term->term_id, 'foodmenu_tax_color', true );
+			$meta_color = get_term_meta( $term->term_id, 'raw_addons_tax_color', true );
 
 			if ( $tax && ! is_wp_error( $tax ) ) {
 				return sprintf(
@@ -179,9 +179,9 @@ class PostMeta {
 		$links = [];
 
 		foreach ( $terms as $term ) {
-			$meta_color      = get_term_meta( $term->term_id, 'foodmenu_tax_color', true );
+			$meta_color      = get_term_meta( $term->term_id, 'raw_addons_tax_color', true );
 			$color_pref      = Fns::isColorDark( $meta_color ) ? 'dark-bg' : 'bright-bg';
-			$meta_color_code = $meta_color ? '--foodmenu-cat-color:#' . ltrim( $meta_color, '#' ) : '';
+			$meta_color_code = $meta_color ? '--raw-addons-cat-color:#' . ltrim( $meta_color, '#' ) : '';
 			$has_bg          = $meta_color ? "has-bg $color_pref" : '';
 			$link            = get_term_link( $term, $taxonomy );
 			if ( is_wp_error( $link ) ) {
@@ -209,26 +209,26 @@ class PostMeta {
 		return sprintf(
 			"<span class='%s'>%s</span>",
 			'sp',
-			__( ', ', 'tlp-food-menu' )
+			__( ', ', 'raw-addons' )
 		);
 	}
 
 	public static function get_icon( $icon ) {
 		switch ( $icon ) {
 			case 'author':
-				return "<i class='raw-icon-user'></i>";
+				return "<i class='icon-user'></i>";
 			case 'date' :
-				return "<i class='raw-icon-calendar'></i>";
+				return "<i class='icon-calendar'></i>";
 			case 'category' :
-				return "<i class='raw-icon-folder'></i>";
+				return "<i class='icon-folder'></i>";
 			case 'post_tag' :
-				return "<i class='raw-icon-tags'></i>";
+				return "<i class='icon-tags'></i>";
 			case 'view' :
-				return "<i class='raw-icon-eye'></i>";
+				return "<i class='icon-eye'></i>";
 			case 'reading' :
-				return "<i class='raw-icon-signal-alt'></i>";
+				return "<i class='icon-signal-alt'></i>";
 			default:
-				return "<i class='raw-icon-folder-open'></i>";
+				return "<i class='icon-folder-open'></i>";
 		}
 
 	}

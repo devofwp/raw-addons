@@ -1,15 +1,15 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Core;
+namespace RawAddons\Elementor\Core;
 
 use Elementor\Controls_Manager;
 
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -44,61 +44,61 @@ class ElementorCore {
 
 	public function add_elementor_section_background_controls( $element ) {
 		$element->start_controls_section(
-			'foodmenu_section_parallax_background',
+			'raw_addons_section_parallax_background',
 			[
-				'label' => __( 'Raw Parallax', 'tlp-food-menu' ),
+				'label' => __( 'Raw Parallax', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			]
 		);
 		$element->add_control(
-			'foodmenu_section_parallax',
+			'raw_addons_section_parallax',
 			[
-				'label'        => __( 'Parallax', 'tlp-food-menu' ),
+				'label'        => __( 'Parallax', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_off'    => __( 'Off', 'tlp-food-menu' ),
-				'label_on'     => __( 'On', 'tlp-food-menu' ),
+				'label_off'    => __( 'Off', 'raw-addons' ),
+				'label_on'     => __( 'On', 'raw-addons' ),
 				'default'      => 'no',
 				'description'  => 'First you have to choose background image to enable this feature.',
-				'prefix_class' => 'foodmenu-parallax-bg-',
+				'prefix_class' => 'raw-addons-parallax-bg-',
 			]
 		);
 
 		$element->add_control(
 			'wawadd_parallax_type',
 			[
-				'label'        => esc_html__( 'Parallax Type', 'tlp-food-menu' ),
+				'label'        => esc_html__( 'Parallax Type', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'background',
 				'options'      => [
-					'background' => __( 'Background', 'tlp-food-menu' ),
-					'foreground' => __( 'Foreground', 'tlp-food-menu' ),
+					'background' => __( 'Background', 'raw-addons' ),
+					'foreground' => __( 'Foreground', 'raw-addons' ),
 				],
-				'prefix_class' => 'foodmenu-parallax-type-',
+				'prefix_class' => 'raw-addons-parallax-type-',
 				'condition'    => [
-					'foodmenu_section_parallax' => 'yes',
+					'raw_addons_section_parallax' => 'yes',
 				],
 			]
 		);
 
 		/*$element->add_control(
-			'foodmenu_parallax_direction',
+			'raw_addons_parallax_direction',
 			[
-				'label'     => __( 'Parallax Direction', 'tlp-food-menu' ),
+				'label'     => __( 'Parallax Direction', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
 				'min'       => - 5,
 				'max'       => 5,
 				'step'      => 0.1,
 				'default'   => - 0.5,
 				'condition' => [
-					'foodmenu_section_parallax' => 'yes',
+					'raw_addons_section_parallax' => 'yes',
 				],
 			]
 		);*/
 
 		$element->add_control(
-			'foodmenu_parallax_direction',
+			'raw_addons_parallax_direction',
 			[
-				'label'      => __( 'Parallax Direction', 'tlp-food-menu' ),
+				'label'      => __( 'Parallax Direction', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'default'    => [
@@ -113,23 +113,23 @@ class ElementorCore {
 					],
 				],
 				'condition'  => [
-					'foodmenu_section_parallax' => 'yes',
+					'raw_addons_section_parallax' => 'yes',
 				],
 			]
 		);
 
 		/*$element->add_control(
-			'foodmenu_parallax_transition',
+			'raw_addons_parallax_transition',
 			[
-				'label'        => __( 'Parallax Transition', 'tlp-food-menu' ),
+				'label'        => __( 'Parallax Transition', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_off'    => __( 'on', 'tlp-food-menu' ),
-				'label_on'     => __( 'Off', 'tlp-food-menu' ),
+				'label_off'    => __( 'on', 'raw-addons' ),
+				'label_on'     => __( 'Off', 'raw-addons' ),
 				'default'      => false,
 				'return_value' => 'on',
-				'prefix_class' => 'foodmenu-parallax-transition-',
+				'prefix_class' => 'raw-addons-parallax-transition-',
 				'condition'    => [
-					'foodmenu_section_parallax' => 'yes',
+					'raw_addons_section_parallax' => 'yes',
 				],
 			]
 		);*/
@@ -141,14 +141,14 @@ class ElementorCore {
 	public function render_parallax_background( $element ) {
 		$settings = $element->get_settings();
 
-		$is_paralax_enable = $settings['foodmenu_section_parallax'] ?? '';
+		$is_paralax_enable = $settings['raw_addons_section_parallax'] ?? '';
 
 		if ( 'yes' === $is_paralax_enable ) {
 			wp_enqueue_script( 'enllax' );
-			$foodmenu_parallax_direction = $settings['foodmenu_parallax_direction']['size'] ?? '';
+			$raw_addons_parallax_direction = $settings['raw_addons_parallax_direction']['size'] ?? '';
 
-			if ( $foodmenu_parallax_direction ) {
-				$element->add_render_attribute( '_wrapper', 'data-enllax-ratio', $foodmenu_parallax_direction );
+			if ( $raw_addons_parallax_direction ) {
+				$element->add_render_attribute( '_wrapper', 'data-enllax-ratio', $raw_addons_parallax_direction );
 			}
 
 			if ( $element->get_settings( 'wawadd_parallax_type' ) ) {
@@ -160,12 +160,12 @@ class ElementorCore {
 	function custom_button_control( $button, $args ) {
 		$button->add_control( 'animation_btn_enable',
 			[
-				'label'        => __( 'Animation Button', 'tlp-food-menu' ),
+				'label'        => __( 'Animation Button', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'enable',
 				'options'      => [
-					'enable'  => __( 'Enable', 'tlp-food-menu' ),
-					'disable' => __( 'Disable', 'tlp-food-menu' ),
+					'enable'  => __( 'Enable', 'raw-addons' ),
+					'disable' => __( 'Disable', 'raw-addons' ),
 				],
 				'prefix_class' => 'elementor-button-animation-',
 			]
@@ -174,7 +174,7 @@ class ElementorCore {
 		$button->add_control(
 			'button_animation_color',
 			[
-				'label'     => __( 'Hover Animation Color', 'tlp-food-menu' ),
+				'label'     => __( 'Hover Animation Color', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -190,12 +190,12 @@ class ElementorCore {
 	function custom_counter_control( $counter, $args ) {
 		$counter->add_control( 'counter_style',
 			[
-				'label'        => __( 'Counter Style', 'tlp-food-menu' ),
+				'label'        => __( 'Counter Style', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'default-style',
 				'options'      => [
-					'default-style' => __( 'Default', 'tlp-food-menu' ),
-					'circle-style'  => __( 'Circle BG', 'tlp-food-menu' ),
+					'default-style' => __( 'Default', 'raw-addons' ),
+					'circle-style'  => __( 'Circle BG', 'raw-addons' ),
 				],
 				'prefix_class' => 'elementor-counter-',
 			]
@@ -204,7 +204,7 @@ class ElementorCore {
 		$counter->add_control(
 			'bg_width',
 			[
-				'label'      => __( 'BG Width', 'tlp-food-menu' ),
+				'label'      => __( 'BG Width', 'raw-addons' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -229,7 +229,7 @@ class ElementorCore {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'      => 'background',
-				'label'     => __( 'Background', 'tlp-food-menu' ),
+				'label'     => __( 'Background', 'raw-addons' ),
 				'types'     => [ 'gradient' ],
 				'selector'  => '{{WRAPPER}} .elementor-widget-container::before, {{WRAPPER}} .elementor-counter::before, {{WRAPPER}} .elementor-counter::after',
 				'condition' => [
@@ -241,19 +241,19 @@ class ElementorCore {
 		$counter->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'tlp-food-menu' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start;text-align:left;' => [
-						'title' => __( 'Left', 'tlp-food-menu' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center;text-align:center;'   => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'flex-end;text-align:right;'  => [
-						'title' => __( 'Right', 'tlp-food-menu' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],

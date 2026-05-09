@@ -1,7 +1,7 @@
 @use '../abstract' as *;
 
 
-.foodmenu-team-wrapper {
+.raw-addons-team-wrapper {
     .team-block {
         position: relative;
     }
@@ -237,7 +237,7 @@
 
 /*team style 1 css*/
 
-.team-style-1 .foodmenu-team-wrapper {
+.team-style-1 .raw-addons-team-wrapper {
     .team-block {
         padding: 24px;
         background-color: #fff;
@@ -255,7 +255,7 @@
 
 
 /*Style 2*/
-.team-style-2 .foodmenu-team-wrapper {
+.team-style-2 .raw-addons-team-wrapper {
 
     .team-block .team-img {
         border-radius: 50% 50% 50% 0;
@@ -304,7 +304,7 @@
 
 
 /*Style 2*/
-.team-style-3 .foodmenu-team-wrapper {
+.team-style-3 .raw-addons-team-wrapper {
 
     .team-img {
         margin-left: 38px;

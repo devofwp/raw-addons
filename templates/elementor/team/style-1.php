@@ -1,16 +1,16 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
 use Elementor\Group_Control_Image_Size;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 ?>
 
-<div class="foodmenu-team-wrapper">
+<div class="raw-addons-team-wrapper">
 
     <div class="team-block">
         <div class="team-img">
@@ -28,7 +28,7 @@ use TLPFoodMenu\Helper\Fns;
 
 			<?php if ( $data['team_phone'] ) : ?>
                 <div class="team-contact">
-                    <i class="raw-icon-phone-flip"></i>
+                    <i class="icon-phone-flip"></i>
 
                     <a href="tel:<?php echo esc_html( $data['team_phone'] ) ?>">
 	                    <?php echo esc_html( $data['team_phone'] )?>

@@ -13,19 +13,19 @@ const PluginSettings = () => {
 						Post Type Settings
 					</h3>
 					<p className="text-sm text-body mb-4">
-						Configure the food menu custom post type behavior.
+						Configure the raw addons custom post type behavior.
 					</p>
 				</div>
 
 				<SettingsField
 					label="Post Type Slug"
 					htmlFor="fmp_post_type_slug"
-					description="The URL slug for food menu items. After changes, re-save permalinks."
+					description="The URL slug for raw addons items. After changes, re-save permalinks."
 				>
 					<input
 						type="text"
 						id="fmp_post_type_slug"
-						value={v('fmp_post_type_slug', 'food-menu')}
+						value={v('fmp_post_type_slug', 'raw-addons')}
 						onChange={(e) =>
 							onChange(
 								'fmp_post_type_slug',
@@ -39,12 +39,12 @@ const PluginSettings = () => {
 				<SettingsField
 					label="Category Slug"
 					htmlFor="fmp_category_slug"
-					description="The URL slug for food menu categories."
+					description="The URL slug for raw addons categories."
 				>
 					<input
 						type="text"
 						id="fmp_category_slug"
-						value={v('fmp_category_slug', 'food-category')}
+						value={v('fmp_category_slug', 'rawaddons-category')}
 						onChange={(e) =>
 							onChange(
 								'fmp_category_slug',
@@ -58,7 +58,7 @@ const PluginSettings = () => {
 				<SettingsField
 					label="Excerpt Length"
 					htmlFor="fmp_excerpt_length"
-					description="Number of words to show in food item excerpts."
+					description="Number of words to show in raw addons item excerpts."
 				>
 					<input
 						type="number"
@@ -83,14 +83,14 @@ const PluginSettings = () => {
 						Detail Page
 					</h3>
 					<p className="text-sm text-body mb-4">
-						Configure what is shown on the single food menu item page.
+						Configure what is shown on the single raw addons item page.
 					</p>
 				</div>
 
 				<SettingsField
 					label="Show Featured Image"
 					htmlFor="fmp_detail_featured_image"
-					description="Display the featured image on the single food item page."
+					description="Display the featured image on the single raw addons item page."
 				>
 					<Toggle
 						id="fmp_detail_featured_image"
@@ -110,7 +110,7 @@ const PluginSettings = () => {
 				<SettingsField
 					label="Show Price"
 					htmlFor="fmp_detail_price"
-					description="Display the price on the single food item page."
+					description="Display the price on the single raw addons item page."
 				>
 					<Toggle
 						id="fmp_detail_price"
@@ -129,7 +129,7 @@ const PluginSettings = () => {
 				<SettingsField
 					label="Show Category"
 					htmlFor="fmp_detail_category"
-					description="Display the category on the single food item page."
+					description="Display the category on the single raw addons item page."
 				>
 					<Toggle
 						id="fmp_detail_category"
@@ -148,7 +148,7 @@ const PluginSettings = () => {
 				<SettingsField
 					label="Show Description"
 					htmlFor="fmp_detail_description"
-					description="Display the full description on the single food item page."
+					description="Display the full description on the single raw addons item page."
 				>
 					<Toggle
 						id="fmp_detail_description"
@@ -189,7 +189,7 @@ const PluginSettings = () => {
 						}
 						rows={8}
 						className="!w-full !px-3 !py-2 rounded-lg border border-border text-sm font-mono"
-						placeholder=".food-menu-item { /* your styles */ }"
+						placeholder=".raw-addons-item { /* your styles */ }"
 					/>
 				</SettingsField>
 			</div>

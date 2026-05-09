@@ -7,20 +7,20 @@
  * @var $image
  * @var $items
  * @var $gradient_display
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 ?>
-<div class="foodmenu-marquee-slider">
-	<div class="foodmenu-marquee-inner <?php echo esc_attr( $marquee_direction ); ?>">
+<div class="raw-addons-marquee-slider">
+	<div class="raw-addons-marquee-inner <?php echo esc_attr( $marquee_direction ); ?>">
 		<?php for ( $i = 1; $i <= 2; $i++ ) : ?>
 
-			<div class="foodmenu-marquee-item">
+			<div class="raw-addons-marquee-item">
 				<?php
 				foreach ( $items as $item ) :
 

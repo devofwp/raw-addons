@@ -1,8 +1,8 @@
 @use '../abstract' as *;
 // Footer builder
-.elementor-widget-foodmenu-site-logo {
+.elementor-widget-raw-addons-site-logo {
 	.site-branding {
-		.foodmenu-mobile-logo, .foodmenu-site-logo {
+		.raw-addons-mobile-logo, .raw-addons-site-logo {
 			display: none !important;
 		}
 		&.dark {

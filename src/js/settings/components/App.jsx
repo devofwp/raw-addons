@@ -182,7 +182,7 @@ const App = () => {
 	// Derive breadcrumb from current route.
 	const breadcrumbs = useMemo(() => {
 		const currentPath = location.pathname.replace(/^\//, '');
-		const segments = [{ label: 'Food Menu' }, { label: 'Settings' }];
+		const segments = [{ label: 'Raw Addons' }, { label: 'Settings' }];
 
 		for (const item of NAV_ITEMS) {
 			if (item.key === currentPath) {
@@ -242,7 +242,7 @@ const App = () => {
 						</div>
 						<div className="min-w-0 flex-1">
 							<div className="text-[15px] font-bold text-ink-900 leading-tight tracking-tight">
-								Food Menu
+								Raw Addons
 							</div>
 							<div className="text-[12px] text-ink-400 font-medium mt-0.5">
 								Settings
@@ -440,7 +440,7 @@ const App = () => {
 						}}
 					>
 						<a
-							href="https://www.radiustheme.com/downloads/food-menu-pro-wordpress/"
+							href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="fmp-license-card no-underline"
@@ -496,7 +496,7 @@ const App = () => {
 						{/* Right Actions */}
 						<div className="flex items-center gap-2.5 ml-4 flex-shrink-0 ml-auto">
 							<a
-								href="https://www.radiustheme.com/docs/food-menu/"
+								href="https://www.devofwp.com/docs/raw-addons/"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="fmp-icon-btn no-underline hidden md:grid"
@@ -506,7 +506,7 @@ const App = () => {
 							</a>
 
 							<a
-								href="https://www.radiustheme.com/contact/"
+								href="https://www.devofwp.com/contact/"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="fmp-icon-btn no-underline hidden md:grid"
@@ -610,7 +610,7 @@ const App = () => {
 												)}
 											</ul>
 											<a
-												href="https://www.radiustheme.com/downloads/food-menu-pro-wordpress/"
+												href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
 												target="_blank"
 												rel="noopener noreferrer"
 												className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-[14px] font-medium hover:bg-primary-light transition-all no-underline shadow-sm"

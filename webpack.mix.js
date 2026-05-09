@@ -6,18 +6,16 @@ const emojic = require('emojic')
 const wpPot = require('wp-pot')
 const archiver = require('archiver')
 const min = mix.inProduction() ? '.min' : ''
-
 const package_path = path.resolve(__dirname)
 const package_slug = path.basename(path.resolve(package_path))
 const temDirectory = package_path + '/build'
-
-require('@tinypixelco/laravel-mix-wp-blocks')
 
 // Autloading jQuery to make it accessible to all the packages, because, you know, reasons
 // You can comment this line if you don't need jQuery.
 mix.autoload({
     jquery: ['$', 'window.jQuery', 'jQuery'],
 })
+
 
 if (mix.inProduction()) {
     let languages = path.resolve('languages')
@@ -26,11 +24,11 @@ if (mix.inProduction()) {
             return console.error(err)
         } // if file or folder does not exist
         wpPot({
-            package: 'Food Menu',
+            package: 'Raw Addons',
             bugReport: '',
             src: '**/*.php',
-            domain: 'tlp-food-menu',
-            destFile: 'languages/tlp-food-menu.pot',
+            domain: 'raw-addons',
+            destFile: 'languages/raw-addons.pot',
         })
     })
 } else {
@@ -49,10 +47,7 @@ mix.postCss('src/js/settings/styles.css', 'assets/css/admin/settings.css', [
 ])
 
 mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
-    .sass('src/sass/gutenberg.scss', `assets/css/gutenberg.css`)
-    .sass('src/sass/settings.scss', `assets/css/admin/settings-legacy.css`)
     .sass('src/sass/admin.scss', `assets/css/admin/admin.css`)
-    .sass('src/sass/fonts/raw-icons.scss', `assets/css/raw-icons.css`)
     .sass('src/sass/admin/el-editor.scss', `assets/css/admin/el-editor.css`)
     .sass('src/sass/admin/el-image-selector.scss', `assets/css/admin/el-image-selector.css`)
     .options({
@@ -66,6 +61,7 @@ mix.sass('src/sass/style.scss', `assets/css/style${min}.css`)
 
 //Front-end
 mix.scripts('src/js/frontend/scripts.js', `assets/js/frontend/scripts${min}.js`)
+mix.scripts('src/js/frontend/gsap-scrolltrigger.js', `assets/js/frontend/gsap-scrolltrigger${min}.js`)
 
 //Admin js
 mix.scripts('src/js/admin/admin.js', `assets/js/admin/admin${min}.js`)
@@ -82,20 +78,20 @@ mix.scripts('src/js/admin/el-editor.js', `assets/js/admin/el-editor.js`)
 // mix.scripts('src/lib/newsticker.js', `assets/js/lib/newsticker.min.js`)
 
 //Lib admin (commented out - lib files not present in repo)
-// mix.scripts('src/lib/foodmenu-color-picker.js', `assets/js/lib/foodmenu-color-picker.js`)
+// mix.scripts('src/lib/raw-addons-color-picker.js', `assets/js/lib/raw-addons-color-picker.js`)
 // mix.scripts('src/lib/jquery.timepicker.js', `assets/js/lib/jquery.timepicker.js`)
 // mix.scripts('src/lib/select2.js', `assets/js/lib/select2.min.js`)
 
 //Settings js
 // mix.scripts('src/lib/sweetalert.js', `assets/js/lib/sweetalert.js`)
-// mix.scripts('src/js/admin/foodmenu-admin-settings.js', 'assets/js/admin/foodmenu-admin-settings.js')
+// mix.scripts('src/js/admin/raw-addons-admin-settings.js', 'assets/js/admin/raw-addons-admin-settings.js')
 // mix.scripts([
 //     'src/lib/sweetalert.js',
-//     'src/js/admin/foodmenu-admin-settings.js',
-// ], 'assets/js/admin/foodmenu-admin-settings.js')
+//     'src/js/admin/raw-addons-admin-settings.js',
+// ], 'assets/js/admin/raw-addons-admin-settings.js')
 
 //Merge all front-end js file
-if (mix.inProduction()) {
+/*if (mix.inProduction()) {
     mix.scripts([
         'src/lib/waypoints.js',
         'src/lib/slick.js',
@@ -106,7 +102,7 @@ if (mix.inProduction()) {
         'src/lib/smooth-scroll.js',
         'src/js/frontend/scripts.js',
     ], 'assets/js/frontend/frontend.min.js')
-}
+}*/
 
 // Make package
 if (process.env.npm_config_package) {

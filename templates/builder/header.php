@@ -6,7 +6,7 @@
  *
  * @link https://developer.wordpress.org/themes/basics/template-files/#template-partials
  *
- * @package food_menu
+ * @package raw_addons
  */
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -19,12 +19,12 @@
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class('food_menu-header-footer'); ?>>
+<body <?php body_class('raw_addons-header-footer'); ?>>
 <?php wp_body_open(); ?>
 
 <div id="page" class="site">
 
-	<?php do_action( 'foodmenu_hf_header_markup' ); ?>
+	<?php do_action( 'raw_addons_hf_header_markup' ); ?>
 
     <div id="content" class="site-content">
 		<?php get_template_part( 'views/content', 'banner' ); ?>

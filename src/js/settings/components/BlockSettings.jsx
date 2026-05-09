@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import BlockEnableDisable from "./BlockEnableDisable";
-const allBlocks = foodmenuAdminSettings.all_blocks;
+const allBlocks = rawaddonsAdminSettings.all_blocks;
 
 
 const BlockSettings = (props) => {
@@ -36,27 +36,27 @@ const BlockSettings = (props) => {
 	}
 
 	return (
-		<div className="foodmenu-block-settings-wrap">
+		<div className="raw-addons-block-settings-wrap">
 
-			<div className="foodmenu-bs-header-area">
-				<div className="foodmenu-bs-header">
-					<h2 className="foodmenu-title">Enable/ Disable Blocks</h2>
-					<p className="foodmenu-description">Disable unused blocks to minimize resources and optimize loading.</p>
+			<div className="raw-addons-bs-header-area">
+				<div className="raw-addons-bs-header">
+					<h2 className="raw-addons-title">Enable/ Disable Blocks</h2>
+					<p className="raw-addons-description">Disable unused blocks to minimize resources and optimize loading.</p>
 				</div>
-				<div className="foodmenu-button-wrapper">
-					<button type="button" className="foodmenu-button foodmenu-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
-					<button type="button" className="foodmenu-button foodmenu-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
+				<div className="raw-addons-button-wrapper">
+					<button type="button" className="raw-addons-button raw-addons-enable-button" onClick={onClickEnableAllBlocks}>Enable all Blocks</button>
+					<button type="button" className="raw-addons-button raw-addons-disable-button" onClick={onClickDisableAllBlocks}>Disable All Blocks</button>
 				</div>
 			</div>
 
 			{Object.keys(blocks).length ?
-				<div className="foodmenu-bs-content-area">
+				<div className="raw-addons-bs-content-area">
 					{Object.values(blocks).map((item, index) => (<BlockEnableDisable key={index} item={item} onSwitchChange={onSwitchChange} />))}
 				</div>
 				: ''}
 
-			<div id="foodmenu-admin-settings-save-btn" className="foodmenu-button-wrapper">
-				<button type="button" className="foodmenu-button">Save</button>
+			<div id="raw-addons-admin-settings-save-btn" className="raw-addons-button-wrapper">
+				<button type="button" className="raw-addons-button">Save</button>
 			</div>
 
 		</div>

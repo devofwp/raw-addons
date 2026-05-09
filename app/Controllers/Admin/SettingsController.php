@@ -1,13 +1,13 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Controllers\Admin;
+namespace RawAddons\Controllers\Admin;
 
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -20,20 +20,20 @@ class SettingsController {
 	use SingletonTraits;
 
 	public function __construct() {
-		add_action( 'wp_ajax_foodmenu_save_block_settings', [ $this, 'foodmenu_save_block_settings' ] );
+		add_action( 'wp_ajax_raw_addons_save_block_settings', [ $this, 'raw_addons_save_block_settings' ] );
 		add_action( 'wp_ajax_fmp_save_settings', [ $this, 'save_settings' ] );
 	}
 
-	public function foodmenu_save_block_settings() {
+	public function raw_addons_save_block_settings() {
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			die( 'Verify nonce security' );
 		}
 
-		check_ajax_referer( TLPFoodMenu()->nonceText, TLPFoodMenu()->nonceId );
+		check_ajax_referer( RawAddons()->nonceText, RawAddons()->nonceId );
 
 		$all_blocks = ! empty( $_POST['all_blocks'] ) ? map_deep( $_POST['all_blocks'], 'sanitize_text_field' ) : [];
-		update_option( 'foodmenu_all_blocks', $all_blocks );
+		update_option( 'raw_addons_all_blocks', $all_blocks );
 
 		wp_send_json_success();
 	}
@@ -46,10 +46,10 @@ class SettingsController {
 			wp_send_json( [ 'error' => true, 'msg' => 'Permission denied.' ] );
 		}
 
-		check_ajax_referer( TLPFoodMenu()->nonceText, TLPFoodMenu()->nonceId );
+		check_ajax_referer( RawAddons()->nonceText, RawAddons()->nonceId );
 
 		$settings = [];
-		$excluded = [ 'action', TLPFoodMenu()->nonceId, '_wp_http_referer' ];
+		$excluded = [ 'action', RawAddons()->nonceId, '_wp_http_referer' ];
 
 		foreach ( $_POST as $key => $value ) {
 			if ( in_array( $key, $excluded, true ) ) {
@@ -60,16 +60,16 @@ class SettingsController {
 				: sanitize_text_field( $value );
 		}
 
-		update_option( 'food_menu_settings', $settings );
+		update_option( 'raw_addons_settings', $settings );
 
 		wp_send_json( [
 			'error' => false,
-			'msg'   => esc_html__( 'Settings saved successfully.', 'tlp-food-menu' ),
+			'msg'   => esc_html__( 'Settings saved successfully.', 'raw-addons' ),
 		] );
 	}
 
 	public static function fetch_options() {
-		$options_val = get_option( 'food_menu_settings', [] );
+		$options_val = get_option( 'raw_addons_settings', [] );
 		wp_send_json_success( (object) $options_val );
 	}
 }

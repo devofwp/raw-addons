@@ -1,5 +1,5 @@
 .elementor-element .icon .rdtheme-el-custom {
-    content: url('../../../assets/images/icon.png');
+    content: url('../../assets/images/icon.png');
     width: 28px;
 }
 
@@ -58,10 +58,10 @@
 
 /*Custom Order field */
 
-.elementor-control.foodmenuon-order-repeater .elementor-repeater-tool-duplicate,
-.elementor-control.foodmenuon-order-repeater .elementor-repeater-tool-remove,
-.elementor-control.foodmenuon-order-repeater .elementor-repeater-row-controls,
-.elementor-control.foodmenuon-order-repeater .elementor-button-wrapper {
+.elementor-control.rawaddonson-order-repeater .elementor-repeater-tool-duplicate,
+.elementor-control.rawaddonson-order-repeater .elementor-repeater-tool-remove,
+.elementor-control.rawaddonson-order-repeater .elementor-repeater-row-controls,
+.elementor-control.rawaddonson-order-repeater .elementor-button-wrapper {
     pointer-events: none;
     display: none;
     width: 0;
@@ -70,7 +70,7 @@
     text-indent: -999999px;
 }
 
-.elementor-control.foodmenuon-order-repeater .elementor-repeater-fields:last-child {
+.elementor-control.rawaddonson-order-repeater .elementor-repeater-fields:last-child {
     display: none;
     width:0;
     height:0;
@@ -80,12 +80,214 @@
     pointer-events: none;
 }
 
-.elementor-control.foodmenuon-order-repeater .elementor-repeater-row-tools {
+.elementor-control.rawaddonson-order-repeater .elementor-repeater-row-tools {
     height: 32px;
 }
-.elementor-control.foodmenuon-order-repeate .elementor-repeater-row-item-title:focus {
+.elementor-control.rawaddonson-order-repeate .elementor-repeater-row-item-title:focus {
     background: none !important;
 }
-.elementor-control-type-repeater.foodmenuon-order-repeate .elementor-repeater-row-tools > button:focus {
+.elementor-control-type-repeater.rawaddonson-order-repeate .elementor-repeater-row-tools > button:focus {
     background-color: transparent !important;
 }
+
+.elementor-icons-manager__tab__item__icon {
+    font-size: 25px !important;
+}
+
+
+/* ================================
+	Image Selector Control CSS.
+===================================*/
+.elementor-label-block .elementor-control-image-selector-wrapper {
+    width: 100%;
+    margin-top: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #d9d9d9;
+    border: 1px solid #d9d9d9;
+}
+
+.raw-addons-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    margin-right: 1px;
+}
+
+.elementor-label-block .elementor-control-image-selector-wrapper .image-selector-inner {
+    background: #FFFFFF;
+}
+
+.elementor-control-image-selector-wrapper input[type=radio] {
+    display: none;
+}
+
+.elementor-control-image-selector-wrapper .elementor-image-selector-label {
+    display: flex;
+    border: 2px solid transparent;
+    outline: 0.5px solid transparent;
+    outline-offset: -3px;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+    will-change: transform;
+    -webkit-transition: -webkit-transform 0.3s;
+    transition: -webkit-transform 0.3s;
+    transition: 0.3s;
+    overflow: hidden;
+    min-height: 40px;
+}
+
+.elementor-control-image-selector-wrapper .elementor-image-selector-label img {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.elementor-control-image-selector-wrapper .elementor-image-selector-label:hover,
+.elementor-control-image-selector-wrapper input:checked + .elementor-image-selector-label {
+    border-color: #df0a5f;
+    outline-color: #FFF;
+}
+
+.elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro {
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.elementor-control.raw-addons-pro-field::before, .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    background: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    pointer-events: none;
+    z-index: 99;
+    -webkit-transition: all 0.3s;
+    transition: all 0.3s;
+}
+
+.elementor-control.raw-addons-pro-field::before {
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    top: 0;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.elementor-control.elementor-control-filter_promo::before {
+    content: "";
+}
+
+.elementor-control.raw-addons-pro-field {
+    overflow: hidden;
+}
+
+.elementor-control.raw-addons-pro-field.is-pro::before {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.elementor-control.raw-addons-pro-field > .elementor-control-content {
+    pointer-events: none;
+}
+
+.elementor-control.raw-addons-pro-field > .elementor-control-content > .elementor-control-field > .elementor-control-title {
+    padding-left: 12px;
+}
+
+.elementor-control.raw-addons-pro-field > .elementor-control-content::after {
+    content: "PRO";
+    font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
+    position: absolute;
+    color: #fff;
+    z-index: 100;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    background: #93003c;
+    font-weight: 500;
+    font-size: 9px;
+    padding: 0 5px;
+    border-radius: 3px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.elementor-control .elementor-repeater-fields .raw-addons-pro-field > .elementor-control-content::after {
+    top: 5px;
+    left: -45px;
+}
+
+.elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::after {
+    content: "PRO";
+    font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
+    position: absolute;
+    color: #fff;
+    z-index: 100;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    background: #93003c;
+    font-weight: 500;
+    font-size: 9px;
+    padding: 0 5px;
+    border-radius: 3px;
+    right: 0;
+    top: 0;
+}
+
+.raw-addons-pro-field.is-pro::after, .raw-addons-pro.is-pro {
+    -webkit-animation: raw-addons-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    animation: raw-addons-shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+}
+
+@-webkit-keyframes raw-addons-shake {
+    10%, 90% {
+        -webkit-transform: translate3d(-1px, 0, 0);
+        transform: translate3d(-1px, 0, 0);
+    }
+    20%, 80% {
+        -webkit-transform: translate3d(2px, 0, 0);
+        transform: translate3d(2px, 0, 0);
+    }
+    30%, 50%, 70% {
+        -webkit-transform: translate3d(-4px, 0, 0);
+        transform: translate3d(-4px, 0, 0);
+    }
+    40%, 60% {
+        -webkit-transform: translate3d(4px, 0, 0);
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+@keyframes raw-addons-shake {
+    10%, 90% {
+        -webkit-transform: translate3d(-1px, 0, 0);
+        transform: translate3d(-1px, 0, 0);
+    }
+    20%, 80% {
+        -webkit-transform: translate3d(2px, 0, 0);
+        transform: translate3d(2px, 0, 0);
+    }
+    30%, 50%, 70% {
+        -webkit-transform: translate3d(-4px, 0, 0);
+        transform: translate3d(-4px, 0, 0);
+    }
+    40%, 60% {
+        -webkit-transform: translate3d(4px, 0, 0);
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+//End El Imeage Select css

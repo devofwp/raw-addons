@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $post_limit                 string
@@ -29,10 +29,10 @@
  */
 
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 $args = array(
-	'post_type'      	=> 'foodmenu-project',
+	'post_type'      	=> 'raw-addons-project',
 	'posts_per_page' 	=> $post_limit,
 	'order' 			=> $post_ordering,
 	'orderby' 			=> $post_orderby,
@@ -42,7 +42,7 @@ if( !empty( $cat_id ) ){
 	if( $query_type == 'category'){
 		$args['tax_query'] = [
 			[
-				'taxonomy' => 'foodmenu-project-category',
+				'taxonomy' => 'raw-addons-project-category',
 				'field' => 'term_id',
 				'terms' => $cat_id,
 			],
@@ -59,21 +59,21 @@ $thumb_size = '';
 if( $project_thumbnail_size ) {
     $thumb_size = $project_thumbnail_size;
 } else {
-	$thumb_size = 'food_menu-size3';
+	$thumb_size = 'raw_addons-size3';
 }
 
 $query = new WP_Query( $args );
 
 ?>
-<div class="foodmenu-project-default foodmenu-project-multi-layout-6 project-grid-<?php echo esc_attr( $layout );?> <?php if ( $all_button == 'hide' ) {?>hide-all<?php } ?> foodmenu-isotope-wrapper">
-    <div class="foodmenu-project-tab foodmenu-isotope-tab">
+<div class="raw-addons-project-default raw-addons-project-multi-layout-6 project-grid-<?php echo esc_attr( $layout );?> <?php if ( $all_button == 'hide' ) {?>hide-all<?php } ?> raw-addons-isotope-wrapper">
+    <div class="raw-addons-project-tab raw-addons-isotope-tab">
         <div class="case-cat-tab <?php if ( $tab_separator_display == 'yes' ) { ?>separator<?php } ?>">
 			<?php if ( $all_button == 'show' ) { ?>
-                <a href="#" data-filter="*" class="current"><?php esc_html_e( 'See All', 'tlp-food-menu' );?></a>
+                <a href="#" data-filter="*" class="current"><?php esc_html_e( 'See All', 'raw-addons' );?></a>
 			<?php } ?>
 			<?php
 			$terms = get_terms( array(
-				'taxonomy' => 'foodmenu-project-category',
+				'taxonomy' => 'raw-addons-project-category',
 				'include'  => $cat_id,
 				'orderby' => 'include',
 			) );
@@ -85,7 +85,7 @@ $query = new WP_Query( $args );
 			?>
         </div>
     </div>
-    <div class="row <?php echo esc_attr( $item_space );?> foodmenu-isotope-content foodmenu-masonry-grid">
+    <div class="row <?php echo esc_attr( $item_space );?> raw-addons-isotope-content raw-addons-masonry-grid">
 		<?php $count = 1; if ( $query->have_posts() ) {
 			while ( $query->have_posts() ) {
 				$query->the_post();
@@ -99,7 +99,7 @@ $query = new WP_Query( $args );
 				$content = wp_trim_words( $content, $content_count, '' );
 				$content = "$content";
 
-                $item_terms = get_the_terms( get_the_ID(), 'foodmenu-project-category' );
+                $item_terms = get_the_terms( get_the_ID(), 'raw-addons-project-category' );
                 $term_links = array();
                 $terms_of_item = '';
                 foreach ( $item_terms as $term ) {
@@ -122,7 +122,7 @@ $query = new WP_Query( $args );
                 <div class="col-lg-<?php echo esc_attr($cols) ?> blog-post-card <?php echo esc_attr( $terms_of_item ); ?>">
                     <div class="project-item">
                         <div class="project-thumbs <?php echo esc_attr( $grayscale_display );?>">
-			                <?php food_menu_post_thumbnail( esc_attr( $thumb_size ) ); ?>
+			                <?php raw_addons_post_thumbnail( esc_attr( $thumb_size ) ); ?>
                         </div>
                         <div class="project-content d-flex gap-15 align-items-center justify-content-between">
                             <div class="project-info">
@@ -130,10 +130,10 @@ $query = new WP_Query( $args );
 			                <?php if ( $category_display ) { ?>
                                 <span class="project-cat"><?php
 					                $i = 1;
-					                $term_lists = get_the_terms( get_the_ID(), 'foodmenu-project-category' );
+					                $term_lists = get_the_terms( get_the_ID(), 'raw-addons-project-category' );
 					                if( $term_lists ) {
 						                foreach ( $term_lists as $term_list ){
-							                $link = get_term_link( $term_list->term_id, 'foodmenu-project-category' ); ?>
+							                $link = get_term_link( $term_list->term_id, 'raw-addons-project-category' ); ?>
 							                <?php if ( $i > 1 ){ echo esc_html( ', ' ); } ?><a href="<?php echo esc_url( $link ); ?>">
 							                <?php echo esc_html( $term_list->name ); ?></a><?php $i++; } } ?></span>
 			                <?php } if ( $content_display == 'yes' ) { ?>

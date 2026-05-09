@@ -2,13 +2,13 @@
  * Elementor Editor Script
  */
 
-/* global rtsbTemplateBuilderEditorScript, foodmenuSelect2Obj */
+/* global rtsbTemplateBuilderEditorScript, rawaddonsSelect2Obj */
 
 'use strict';
 
 
 (function ($, elementor) {
-    $(document).on('foodmenu_select2_event', function (event, obj) {
+    $(document).on('raw_addons_select2_event', function (event, obj) {
         rawEditorHelpers.rawSelect2Init(event, obj, $);
     });
 })(jQuery, window.elementor);
@@ -19,7 +19,7 @@ const rawEditorHelpers = {
     rawSelect2Init: (event, obj, $) => {
         const rawSelect = '#elementor-control-default-' + obj.data._cid;
 
-        console.log(foodmenuSelect2Obj.ajaxurl)
+        console.log(rawaddonsSelect2Obj.ajaxurl)
 
         setTimeout(function () {
             const IDSelect2 = $(rawSelect).select2({
@@ -27,13 +27,13 @@ const rawEditorHelpers = {
                 maximumSelectionLength: obj.data.maximum_selection_length ?? -1,
                 allowClear: true,
                 ajax: {
-                    url: foodmenuSelect2Obj.ajaxurl,
+                    url: rawaddonsSelect2Obj.ajaxurl,
                     dataType: 'json',
                     delay: 250,
                     method: 'POST',
                     data(params) {
                         return {
-                            action: 'foodmenu_select2_object_search',
+                            action: 'raw_addons_select2_object_search',
                             post_type: obj.data.source_type,
                             source_name: obj.data.source_name,
                             search: params.term,
@@ -43,7 +43,7 @@ const rawEditorHelpers = {
                 },
                 initSelection(element, callback) {
                     if (!obj.multiple) {
-                        callback({id: '', text: foodmenuSelect2Obj.search_text});
+                        callback({id: '', text: rawaddonsSelect2Obj.search_text});
                     } else {
                         callback({id: 9999, text: 'search'});
                     }
@@ -68,8 +68,8 @@ const rawEditorHelpers = {
                         $.ajax({
                             method: 'POST',
                             url:
-                                foodmenuSelect2Obj.ajaxurl +
-                                '?action=foodmenu_select2_get_title',
+                                rawaddonsSelect2Obj.ajaxurl +
+                                '?action=raw_addons_select2_get_title',
                             data: {
                                 post_type: obj.data.source_type,
                                 source_name: obj.data.source_name,

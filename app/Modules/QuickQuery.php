@@ -1,6 +1,6 @@
 <?php
 
-namespace TLPFoodMenu\Modules;
+namespace RawAddons\Modules;
 
 /**
  * Handles predefined "quick" WP_Query argument modifications.
@@ -73,7 +73,7 @@ class QuickQuery {
 	 * Add arguments to fetch popular posts by view count.
 	 */
 	protected static function apply_popular_post_filter( $query_type, $args ) {
-		$args['meta_key'] = TLPFoodMenu()->postMetaCountKey;
+		$args['meta_key'] = RawAddons()->postMetaCountKey;
 		$args['orderby']  = 'meta_value_num';
 		$args['order']    = 'DESC';
 

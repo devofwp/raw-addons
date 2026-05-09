@@ -1,7 +1,7 @@
 @use '../abstract' as *;
 // Start Pricing Table
 
-.foodmenu-pricing-box {
+.raw-addons-pricing-box {
     border: 1px solid #e5e5e5;
     padding: 40px;
     border-radius: 10px;
@@ -188,14 +188,14 @@
 
 
 //Style
-.foodmenu-pricing-box {
+.raw-addons-pricing-box {
     &.style-2 {
 
     }
 }
 
 //Presets
-.foodmenu-pricing-box {
+.raw-addons-pricing-box {
     &.preset-1 {
         .pricing-btn {
             display: flex;
@@ -281,8 +281,8 @@
         padding-bottom: 70px;
         margin-top: -30px;
 
-        --foodmenu-title-color: #e8e8e8;
-        --foodmenu-meta-color: #afafaf;
+        --raw-addons-title-color: #e8e8e8;
+        --raw-addons-meta-color: #afafaf;
         --pricing-list-border: #ffffff38;
 
         .hr-line {

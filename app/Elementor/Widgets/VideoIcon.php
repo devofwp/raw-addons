@@ -1,17 +1,17 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Abstracts\ElementorBase;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,17 +31,17 @@ class VideoIcon extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Video Button', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-video-icon';
+		$this->raw_addons_name = esc_html__( 'Video Button', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-video-icon';
 		parent::__construct( $data, $args );
 	}
 
 	public function get_script_depends() {
-		return [ 'foodmenu-magnific-popup' ];
+		return [ 'raw-addons-magnific-popup' ];
 	}
 
 	public function get_style_depends() {
-		return [ 'foodmenu-magnific-popup' ];
+		return [ 'raw-addons-magnific-popup' ];
 	}
 
 	/**
@@ -63,7 +63,7 @@ class VideoIcon extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'tlp-food-menu' ),
+				'label' => esc_html__( 'General', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -71,12 +71,12 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'style',
 			[
-				'label'        => __( 'Style', 'tlp-food-menu' ),
+				'label'        => __( 'Style', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'backgrounded',
 				'options'      => [
-					'backgrounded' => esc_html__( 'Backgrounded', 'tlp-food-menu' ),
-					'bordered'     => esc_html__( 'Bordered', 'tlp-food-menu' ),
+					'backgrounded' => esc_html__( 'Backgrounded', 'raw-addons' ),
+					'bordered'     => esc_html__( 'Bordered', 'raw-addons' ),
 				],
 				'prefix_class' => 'ripple-',
 			]
@@ -86,9 +86,9 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'video_url',
 			[
-				'label'       => __( 'Video URL', 'tlp-food-menu' ),
+				'label'       => __( 'Video URL', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter your URL', 'tlp-food-menu' ),
+				'placeholder' => __( 'Enter your URL', 'raw-addons' ),
 				'default'     => 'https://www.youtube.com/watch?v=1iIZeIy7TqM',
 				'label_block' => true,
 			]
@@ -97,9 +97,9 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'button_text',
 			[
-				'label'       => __( 'Button Text', 'tlp-food-menu' ),
+				'label'       => __( 'Button Text', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'Enter button text', 'tlp-food-menu' ),
+				'placeholder' => __( 'Enter button text', 'raw-addons' ),
 				'label_block' => true,
 			]
 		);
@@ -108,25 +108,25 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'text_align',
 			[
-				'label'     => __( 'Alignment', 'tlp-food-menu' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => __( 'Left', 'tlp-food-menu' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'tlp-food-menu' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'tlp-food-menu' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
 				'toggle'    => true,
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -138,7 +138,7 @@ class VideoIcon extends ElementorBase {
 		$this->start_controls_section(
 			'image_settings',
 			[
-				'label'     => esc_html__( 'Image Style', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Image Style', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -147,11 +147,11 @@ class VideoIcon extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'video',
-				'label'          => __( 'Background Image', 'tlp-food-menu' ),
+				'label'          => __( 'Background Image', 'raw-addons' ),
 				'types'          => [ 'classic' ],
 				'fields_options' => [
 					'background' => [
-						'label'   => esc_html__( 'Choose Image', 'tlp-food-menu' ),
+						'label'   => esc_html__( 'Choose Image', 'raw-addons' ),
 					],
 					'position' => [
 						'default' => 'center center',
@@ -161,7 +161,7 @@ class VideoIcon extends ElementorBase {
 					],
 				],
 				'exclude'        => [ 'gradient', 'video', 'color' ],
-				'selector'       => '{{WRAPPER}} .foodmenu-video-icon-wrapper',
+				'selector'       => '{{WRAPPER}} .raw-addons-video-icon-wrapper',
 			]
 		);
 
@@ -169,7 +169,7 @@ class VideoIcon extends ElementorBase {
 			'image_height',
 			[
 				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image Height', 'tlp-food-menu' ),
+				'label'      => esc_html__( 'Image Height', 'raw-addons' ),
 				'size_units' => [ 'px', 'vh' ],
 				'range'      => [
 					'px' => [
@@ -185,7 +185,7 @@ class VideoIcon extends ElementorBase {
 					'video_image[url]!' => ''
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper.has-image' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper.has-image' => 'height: {{SIZE}}{{UNIT}};',
 				],
 				'separator'  => 'before',
 			]
@@ -194,11 +194,11 @@ class VideoIcon extends ElementorBase {
 		$this->add_responsive_control(
 			'image_radius',
 			[
-				'label'      => __( 'Radius', 'tlp-food-menu' ),
+				'label'      => __( 'Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
 				],
 			]
 		);
@@ -207,15 +207,15 @@ class VideoIcon extends ElementorBase {
 			\Elementor\Group_Control_Background::get_type(),
 			[
 				'name'           => 'image_overlay',
-				'label'          => __( 'Background', 'tlp-food-menu' ),
+				'label'          => __( 'Background', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__( 'Overlay', 'tlp-food-menu' ),
+						'label' => esc_html__( 'Overlay', 'raw-addons' ),
 					],
 				],
 				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .foodmenu-video-icon-wrapper.has-image::before',
+				'selector'       => '{{WRAPPER}} .raw-addons-video-icon-wrapper.has-image::before',
 				'condition'  => [
 					'video_image[url]!' => ''
 				],
@@ -226,8 +226,8 @@ class VideoIcon extends ElementorBase {
 		    Group_Control_Border::get_type(),
 		    [
 		        'name'     => 'video-border',
-		        'label'    => __( 'Video Border', 'tlp-food-menu' ),
-		        'selector' => '{{WRAPPER}} .foodmenu-video-icon-wrapper',
+		        'label'    => __( 'Video Border', 'raw-addons' ),
+		        'selector' => '{{WRAPPER}} .raw-addons-video-icon-wrapper',
 		    ]
 		);
 
@@ -235,7 +235,7 @@ class VideoIcon extends ElementorBase {
 		    \Elementor\Group_Control_Box_Shadow::get_type(),
 		    [
 		        'name' => 'video_box_shadow',
-		        'selector' => '{{WRAPPER}} .foodmenu-video-icon-wrapper',
+		        'selector' => '{{WRAPPER}} .raw-addons-video-icon-wrapper',
 		    ]
 		);
 
@@ -251,7 +251,7 @@ class VideoIcon extends ElementorBase {
 		$this->start_controls_section(
 			'button_style',
 			[
-				'label' => esc_html__( 'Play Button Style', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Play Button Style', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -259,7 +259,7 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'button_size',
 			[
-				'label'      => __( 'Button Size', 'tlp-food-menu' ),
+				'label'      => __( 'Button Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -270,7 +270,7 @@ class VideoIcon extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .video-popup-icon' => 'width:{{SIZE}}px;height:{{SIZE}}px;',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .video-popup-icon' => 'width:{{SIZE}}px;height:{{SIZE}}px;',
 				],
 			]
 		);
@@ -278,7 +278,7 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'button_icon',
 			[
-				'label' => esc_html__( 'Choose Icon', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Choose Icon', 'raw-addons' ),
 				'type' => \Elementor\Controls_Manager::ICONS,
 			]
 		);
@@ -290,7 +290,7 @@ class VideoIcon extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'tlp-food-menu' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -298,9 +298,9 @@ class VideoIcon extends ElementorBase {
 			'icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Play Icon Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Play Icon Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .video-popup-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .video-popup-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -309,9 +309,9 @@ class VideoIcon extends ElementorBase {
 			'icon_bg_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Button Background', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Button Background', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .video-popup-icon' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .video-popup-icon' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -321,7 +321,7 @@ class VideoIcon extends ElementorBase {
 		$this->start_controls_tab(
 			'button_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'tlp-food-menu' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -329,9 +329,9 @@ class VideoIcon extends ElementorBase {
 			'button_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Play Icon Hover', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Play Icon Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .video-popup-icon:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .video-popup-icon:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -340,9 +340,9 @@ class VideoIcon extends ElementorBase {
 			'button_bg_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Button Background Hover', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Button Background Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .video-popup-icon:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .video-popup-icon:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -354,7 +354,7 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'ripple_style',
 			[
-				'label'     => __( 'Ripple Style', 'tlp-food-menu' ),
+				'label'     => __( 'Ripple Style', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -365,7 +365,7 @@ class VideoIcon extends ElementorBase {
 			'ripple_circle_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Ripple Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Ripple Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}}.ripple-backgrounded .ripple-circle' => '--rippleColor: {{VALUE}}',
 					'{{WRAPPER}}.ripple-bordered .video-popup-icon' => '--rippleColor2: {{VALUE}}',
@@ -379,7 +379,7 @@ class VideoIcon extends ElementorBase {
 		$this->add_control(
 			'text_style',
 			[
-				'label'     => __( 'Text Style', 'tlp-food-menu' ),
+				'label'     => __( 'Text Style', 'raw-addons' ),
 				'type'      => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -392,8 +392,8 @@ class VideoIcon extends ElementorBase {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name'      => 'content_typography',
-				'label'     => __( 'Text Typography', 'tlp-food-menu' ),
-				'selector'  => '{{WRAPPER}} .foodmenu-video-icon-wrapper .button-text',
+				'label'     => __( 'Text Typography', 'raw-addons' ),
+				'selector'  => '{{WRAPPER}} .raw-addons-video-icon-wrapper .button-text',
 				'condition' => [
 					'button_text!' => ''
 				]
@@ -404,9 +404,9 @@ class VideoIcon extends ElementorBase {
 			'text_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text Color', 'tlp-food-menu' ),
+				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .foodmenu-video-icon-wrapper .button-text' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-video-icon-wrapper .button-text' => 'color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_text!' => ''

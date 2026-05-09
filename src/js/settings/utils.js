@@ -52,7 +52,7 @@ export const PAGE_META = {
 	general: {
 		title: 'General Settings',
 		description:
-			'Configure the foundational preferences for your food menu plugin — branding, colors and display options.',
+			'Configure the foundational preferences for your raw addons plugin — branding, colors and display options.',
 	},
 	modules: {
 		title: 'Module Settings',
@@ -67,11 +67,11 @@ export const PAGE_META = {
 	'setup-wizard': {
 		title: 'Setup Wizard',
 		description:
-			'Quickly configure the essential settings for your food menu plugin.',
+			'Quickly configure the essential settings for your raw addons plugin.',
 	},
 	license: {
 		title: 'License',
-		description: 'Manage your Food Menu Pro license activation and status.',
+		description: 'Manage your Raw Addons Pro license activation and status.',
 	},
 };
 
@@ -82,7 +82,7 @@ const SEARCH_GROUPS = [
 		items: [
 			'Primary Color',
 			'Enable Preloader',
-			'Food Menu Slug',
+			'Raw Addons Slug',
 		],
 	},
 	{

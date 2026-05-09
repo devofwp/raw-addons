@@ -1,6 +1,6 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  * @var $gallery                        string
@@ -29,12 +29,12 @@ use Elementor\Icons_Manager;
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 
 ?>
-<div class="foodmenu-image-gallery">
+<div class="raw-addons-image-gallery">
     <div class="row <?php echo esc_attr( $gallery_masonry );?> <?php echo esc_attr( $item_space );?>">
         <?php $ade = $delay; $adu = $duration;
         foreach ( $gallery as $image ) { ?>
         <div class="<?php echo esc_attr( $col_class );?> blog-post-card">
-            <div class="foodmenu-gallery-item">
+            <div class="raw-addons-gallery-item">
                 <?php if( $gallery_link == 'file' ) { ?>
                 <a style="line-height: 0; display: block" class="image-link" href="<?php echo wp_get_attachment_url( $image['id'] ); ?>"
                     <?php if( $open_lightbox == 'yes' ) { ?>
@@ -51,7 +51,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
                 </a>
                 <?php } ?>
 	            <?php if( $gallery_display_caption == '' ) { ?>
-                <div class="foodmenu-caption-text foodmenu-gallery-caption"><?php echo wp_get_attachment_caption($image['id']); ?></div>
+                <div class="raw-addons-caption-text raw-addons-gallery-caption"><?php echo wp_get_attachment_caption($image['id']); ?></div>
 	            <?php } ?>
             </div>
         </div>

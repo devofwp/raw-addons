@@ -31,7 +31,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     --flex-border-style: dashed;
 }
 
-.foodmenu-flex-wrapper-main {
+.raw-addons-flex-wrapper-main {
     .blog-post-card {
         overflow: hidden;
     }
@@ -214,7 +214,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
 
 
-    &.foodmenu-preset-2 {
+    &.raw-addons-preset-2 {
         .blog-post-card {
             &:nth-child(1) {
                 grid-column: 2 / 4;
@@ -222,7 +222,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
-    &.foodmenu-preset-4 {
+    &.raw-addons-preset-4 {
         .blog-post-card {
             .article-inner-wrapper {
                 border: 1px solid $flex_border;
@@ -233,7 +233,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
-    &.foodmenu-preset-3 {
+    &.raw-addons-preset-3 {
         .blog-post-card {
             &:nth-child(1) {
                 grid-column: -1 / -3;
@@ -319,7 +319,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
 
     //Preset-2
-    &.foodmenu-preset-2 .blog-post-card {
+    &.raw-addons-preset-2 .blog-post-card {
         @media (min-width: 992px) {
 
             &:nth-child(1) {
@@ -331,7 +331,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
 
     //Preset-3
-    &.foodmenu-preset-3 .flex-list-layout {
+    &.raw-addons-preset-3 .flex-list-layout {
         .article-inner-wrapper {
             border: 1px solid $flex_border;
             border-radius: 5px;
@@ -351,7 +351,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
-    &.foodmenu-preset-4 .flex-list-layout {
+    &.raw-addons-preset-4 .flex-list-layout {
         .article-inner-wrapper {
             flex-direction: row-reverse;
 
@@ -406,7 +406,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
 
     //Preset-2
-    &.foodmenu-preset-2 {
+    &.raw-addons-preset-2 {
         .blog-post-card:nth-child(1) {
             @media (min-width: 1220px) {
                 grid-column: 2 / 3;
@@ -414,7 +414,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
-    &.foodmenu-preset-3 {
+    &.raw-addons-preset-3 {
         .blog-post-card:nth-child(1) {
             @media (min-width: 1220px) {
                 grid-column: -1 / -2;
@@ -422,7 +422,7 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
-    &.foodmenu-preset-4 {
+    &.raw-addons-preset-4 {
         .blog-post-card .article-inner-wrapper {
             border: 1px solid $flex_border;
             padding: 15px;

@@ -3,15 +3,15 @@
  * @var $list
  * @var $icon_display
  * @version 1.0
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  */
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
 ?>
-<div class="foodmenu-icon-list">
+<div class="raw-addons-icon-list">
 	<ul class="list-items">
 		<?php
 		foreach ( $list as $item ) {

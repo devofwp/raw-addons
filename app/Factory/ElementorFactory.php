@@ -4,12 +4,12 @@
  * ElementorFactor
  */
 
-namespace TLPFoodMenu\Factory;
+namespace RawAddons\Factory;
 
 use Elementor\Plugin;
-use TLPFoodMenu\Ajax\ElementorAjax;
-use TLPFoodMenu\Elementor\Controls\ImageSelectorControl;
-use TLPFoodMenu\Elementor\Controls\Select2AjaxControl;
+use RawAddons\Ajax\ElementorAjax;
+use RawAddons\Elementor\Controls\ImageSelectorControl;
+use RawAddons\Elementor\Controls\Select2AjaxControl;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -26,7 +26,9 @@ class ElementorFactory {
 	 */
 	public static function register_widget( $widgets ) {
 		foreach ( $widgets as $class ) {
-			$class = "TLPFoodMenu\\Elementor\\Widgets\\" . $class;
+			if ( strpos( $class, '\\' ) === false ) {
+				$class = "RawAddons\\Elementor\\Widgets\\" . $class;
+			}
 			if ( class_exists( $class ) ) {
 				Plugin::instance()->widgets_manager->register( new $class );
 			}

@@ -5,9 +5,9 @@
  * @package RT\ThePostGrid\Controllers\Api
  */
 
-namespace TLPFoodMenu\Api;
+namespace RawAddons\Api;
 
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Traits\SingletonTraits;
 
 /**
  * Class ImageSizeRestApi
@@ -35,7 +35,7 @@ class ImageSizeRestApi {
 	 */
 	public function register_image_size_route() {
 		register_rest_route(
-			'foodmenu/v2', 'image-size',
+			'rawaddons/v2', 'image-size',
 			[
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'get_image_sizes' ),
@@ -62,7 +62,7 @@ class ImageSizeRestApi {
 
 		$image_sizes[] = [
 			'value' => 'full',
-			'label' => esc_html__( 'Full', 'foodmenu-core' ),
+			'label' => esc_html__( 'Full', 'raw-addons-core' ),
 		];
 
 		foreach ( $sizes as $size ) {

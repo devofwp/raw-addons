@@ -5,17 +5,17 @@
 
         initialize: function () {
             app.tabs()
-            $(document).on('click', '#foodmenu-admin-settings-save-btn > button', app.saveSettings)
+            $(document).on('click', '#raw-addons-admin-settings-save-btn > button', app.saveSettings)
         },
 
         tabs: function () {
-            $('.foodmenu-tab-list li a').on('click', function (e) {
+            $('.raw-addons-tab-list li a').on('click', function (e) {
                 e.preventDefault()
-                $('.foodmenu-tab-list li a').removeClass('active')
+                $('.raw-addons-tab-list li a').removeClass('active')
                 $(this).addClass('active')
                 var tab = $(this).attr('href')
-                $('.foodmenu-settings-tab-content').removeClass('active')
-                $('.foodmenu-settings-tabs-wrap').find(tab).addClass('active')
+                $('.raw-addons-settings-tab-content').removeClass('active')
+                $('.raw-addons-settings-tabs-wrap').find(tab).addClass('active')
             })
         },
 
@@ -24,12 +24,12 @@
             e.preventDefault()
 
             $.ajax({
-                url: foodmenuAdminSettings.ajaxurl,
+                url: rawaddonsAdminSettings.ajaxurl,
                 type: 'post',
                 data: {
-                    action: 'foodmenu_save_block_settings',
-                    _wpnonce: foodmenuAdminSettings.nonce,
-                    all_blocks: foodmenuAdminSettings.all_blocks,
+                    action: 'raw_addons_save_block_settings',
+                    _wpnonce: rawaddonsAdminSettings.nonce,
+                    all_blocks: rawaddonsAdminSettings.all_blocks,
                 },
                 success: function (data) {
                     swal({

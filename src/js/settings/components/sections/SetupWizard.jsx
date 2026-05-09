@@ -17,7 +17,7 @@ const STEPS = [
 		key: 'welcome',
 		label: 'Welcome',
 		icon: Sparkles,
-		description: 'Get started with Food Menu',
+		description: 'Get started with Raw Addons',
 	},
 	{
 		key: 'basics',
@@ -131,11 +131,11 @@ const SetupWizard = () => {
 							/>
 						</div>
 						<h2 className="text-2xl font-bold text-title mb-3">
-							Welcome to Food Menu
+							Welcome to Raw Addons
 						</h2>
 						<p className="text-body text-sm leading-relaxed mb-6">
 							This wizard will help you configure the
-							essential settings for your food menu plugin.
+							essential settings for your raw addons plugin.
 							It only takes a minute to get started.
 						</p>
 						<button
@@ -158,14 +158,14 @@ const SetupWizard = () => {
 							Basic Settings
 						</h3>
 						<p className="text-sm text-body mb-6">
-							Configure the core settings for your food menu.
+							Configure the core settings for your raw addons.
 						</p>
 
 						<div className="space-y-0 divide-y divide-border">
 							<div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-0 py-4">
 								<div className="sm:w-[220px] flex-shrink-0">
 									<label className="text-sm font-medium text-title block">
-										Food Menu Slug
+										Raw Addons Slug
 									</label>
 								</div>
 								<div className="flex-1 min-w-0">
@@ -173,7 +173,7 @@ const SetupWizard = () => {
 										type="text"
 										value={v(
 											'slug',
-											'food-menu'
+											'raw-addons'
 										)}
 										onChange={(e) =>
 											onChange(
@@ -184,7 +184,7 @@ const SetupWizard = () => {
 										className="!w-full max-w-xs !px-3 !py-2 rounded-lg border border-border text-sm"
 									/>
 									<p className="text-xs text-body mt-1">
-										URL slug for food menu items.
+										URL slug for raw addons items.
 									</p>
 								</div>
 							</div>
@@ -255,7 +255,7 @@ const SetupWizard = () => {
 							Appearance
 						</h3>
 						<p className="text-sm text-body mb-6">
-							Customize the visual appearance of your food menu.
+							Customize the visual appearance of your raw addons.
 						</p>
 
 						<div className="space-y-0 divide-y divide-border">
@@ -330,7 +330,7 @@ const SetupWizard = () => {
 							You're All Set!
 						</h2>
 						<p className="text-body text-sm leading-relaxed mb-6">
-							Your food menu plugin is configured and ready
+							Your raw addons plugin is configured and ready
 							to use. You can always come back to these
 							settings to fine-tune your configuration.
 						</p>

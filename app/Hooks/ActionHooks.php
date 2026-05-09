@@ -1,35 +1,35 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Hooks;
+namespace RawAddons\Hooks;
 
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Traits\SingletonTraits;
 
 class ActionHooks {
 	use SingletonTraits;
 
 	public function __construct() {
-		add_action( 'food_menu_daily_scheduled_events', [ __CLASS__, 'daily_scheduled_events' ] );
+		add_action( 'raw_addons_daily_scheduled_events', [ __CLASS__, 'daily_scheduled_events' ] );
 		add_filter( 'wp_head', [ __CLASS__, 'set_post_view_count' ], 9999 );
-		add_action( 'food_menu_before_post_grid', [ __CLASS__, 'food_menu_before_post_grid' ] );
-		add_action( 'food_menu_after_post_grid', [ __CLASS__, 'food_menu_after_post_grid' ] );
+		add_action( 'raw_addons_before_post_grid', [ __CLASS__, 'raw_addons_before_post_grid' ] );
+		add_action( 'raw_addons_after_post_grid', [ __CLASS__, 'raw_addons_after_post_grid' ] );
 	}
 
-	public static function food_menu_before_post_grid( $data ) {
+	public static function raw_addons_before_post_grid( $data ) {
 		$layout = $data['layout'] ?? '';
 		if ( str_contains( $layout, 'hover' ) ) {
-			add_filter( 'food_menu_can_show_post_thumbnail', '__return_true' );
+			add_filter( 'raw_addons_can_show_post_thumbnail', '__return_true' );
 		}
 	}
 
-	public static function food_menu_after_post_grid( $data ) {
+	public static function raw_addons_after_post_grid( $data ) {
 		$layout = $data['layout'] ?? '';
 		if ( str_contains( $layout, 'hover' ) ) {
-			remove_filter( 'food_menu_can_show_post_thumbnail', '__return_false' );
+			remove_filter( 'raw_addons_can_show_post_thumbnail', '__return_false' );
 		}
 	}
 
@@ -45,7 +45,7 @@ class ActionHooks {
 			$expired = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout%' AND option_value < UNIX_TIMESTAMP()" );
 
 			foreach ( $expired as $transient ) {
-				$key = str_replace( '_transient_timeout_food_menu_cache_', 'food_menu_cache_', $transient );
+				$key = str_replace( '_transient_timeout_raw_addons_cache_', 'raw_addons_cache_', $transient );
 				delete_transient( $key );
 			}
 		} catch ( \Exception $e ) {
@@ -69,7 +69,7 @@ class ActionHooks {
 			}
 
 			$user_ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ); // retrieve the current IP address of the visitor.
-			$key     = 'food_menu_cache_' . $user_ip . '_' . $post_id;
+			$key     = 'raw_addons_cache_' . $user_ip . '_' . $post_id;
 			$value   = [ $user_ip, $post_id ];
 			$visited = get_transient( $key );
 
@@ -78,7 +78,7 @@ class ActionHooks {
 				set_transient( $key, $value, HOUR_IN_SECONDS * 12 ); // store the unique key, Post ID & IP address for 12 hours if it does not exist.
 
 				// now run post views function.
-				$count_key = TLPFoodMenu()->postMetaCountKey;// 'foodmenu_post_views';
+				$count_key = RawAddons()->postMetaCountKey;// 'raw_addons_post_views';
 				$count     = get_post_meta( $post_id, $count_key, true );
 
 				if ( '' == $count ) {

@@ -46,7 +46,7 @@ export default function Edit({attributes, setAttributes}) {
     }
 
     const fetch_all_image_size = () => {
-        apiFetch({path: '/foodmenu/v2/image-size', signal: controller?.signal}).then((imageSizes) => {
+        apiFetch({path: '/rawaddons/v2/image-size', signal: controller?.signal}).then((imageSizes) => {
             setAllImgSizes(imageSizes)
         })
     }
@@ -61,7 +61,7 @@ export default function Edit({attributes, setAttributes}) {
         setLoading(true);
 
         apiFetch({
-            path: 'foodmenu/v2/posts',
+            path: 'rawaddons/v2/posts',
             method: 'POST',
             data: {
                 postType: postType || 'post',
@@ -105,7 +105,7 @@ export default function Edit({attributes, setAttributes}) {
             />
             {
                 loading || !htmlContent
-                    ? <Spinner className={'foodmenu-spinner'}/>
+                    ? <Spinner className={'raw-addons-spinner'}/>
                     : <div dangerouslySetInnerHTML={{__html: htmlContent}}/>
             }
         </div>

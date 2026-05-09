@@ -6,6 +6,7 @@ import './styles.css';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const container = document.getElementById('fmp-settings-root');
+
 	if (container) {
 		render(
 			<HashRouter>

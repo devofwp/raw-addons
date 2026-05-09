@@ -1,6 +1,6 @@
 @use '../abstract' as *;
 
-.foodmenu-post-ajax-filter {
+.raw-addons-post-ajax-filter {
 
     .section-title-wrapper {
         display: flex;
@@ -19,7 +19,7 @@
         margin-bottom: 1rem;
     }
 
-    .foodmenu-ajax-filter-tab {
+    .raw-addons-ajax-filter-tab {
         display: inline-flex;
         flex-wrap: nowrap;
         gap: 10px;
@@ -41,7 +41,7 @@
             gap: 5px;
         }
 
-        .foodmenu-ajax-nav-icon {
+        .raw-addons-ajax-nav-icon {
             width: auto;
             padding: 0;
             border-radius: 3px;
@@ -110,7 +110,7 @@
 
     }
 
-    .foodmenu-ajax-nav-icon {
+    .raw-addons-ajax-nav-icon {
 
         &.finish {
             opacity: .5;
@@ -135,7 +135,7 @@
         text-align: center;
         padding: 30px 0;
 
-        .foodmenu-ajax-nav-icon {
+        .raw-addons-ajax-nav-icon {
             background: $white_color;
             color: $meta_color;
             border: 1px solid $meta_light;
@@ -151,7 +151,7 @@
                 color: $white_color;
             }
 
-            [class*=foodmenu-icon] {
+            [class*=raw-addons-icon] {
                 font-size: 90%;
             }
         }
@@ -162,25 +162,25 @@
     }
 }
 
-.has-foodmenu-loader {
+.has-raw-addons-loader {
     position: relative;
 
     &.has-loader {
-        .foodmenu-loader {
+        .raw-addons-loader {
             opacity: 1;
             visibility: visible;
         }
 
-        *:not(.foodmenu-loader) {
+        *:not(.raw-addons-loader) {
             opacity: 0.9;
         }
 
-        + .load-post-button .loadmore-btn .foodmenu-icon-load {
+        + .load-post-button .loadmore-btn .raw-addons-icon-load {
             animation: spin 1s linear forwards;
         }
     }
 
-    .foodmenu-loader {
+    .raw-addons-loader {
         position: absolute;
         top: 40%;
         left: 50%;
@@ -191,8 +191,8 @@
     }
 }
 
-.foodmenu-filter-border {
-    .foodmenu-ajax-filter-tab {
+.raw-addons-filter-border {
+    .raw-addons-ajax-filter-tab {
         > * {
             border: 1px solid $border_color;
             padding: 5px 10px;
@@ -208,10 +208,10 @@
             }
         }
 
-        .foodmenu-ajax-nav-icon {
+        .raw-addons-ajax-nav-icon {
             transform: translateY(0px);
 
-            [class*=foodmenu-icon] {
+            [class*=raw-addons-icon] {
                 font-size: 12px;
             }
 

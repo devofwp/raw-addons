@@ -1,8 +1,8 @@
-# Copyright (C) 2025 Food Menu
-# This file is distributed under the same license as the Food Menu package.
+# Copyright (C) 2025 Raw Addons
+# This file is distributed under the same license as the Raw Addons package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Food Menu\n"
+"Project-Id-Version: Raw Addons\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ../app/Controllers/ElementorController.php:154
-msgid "Food Menu"
+msgid "Raw Addons"
 msgstr ""
 
 #: ../app/Controllers/ElementorController.php:180

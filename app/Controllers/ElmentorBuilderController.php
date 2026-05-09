@@ -2,21 +2,21 @@
 /**
  * Elmentor Header Footer Builder Controller
  *
- * @package tlp-food-menu
+ * @package raw-addons
  */
 
-namespace TLPFoodMenu\Controllers;
+namespace RawAddons\Controllers;
 
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\SingletonTraits;
-use TLPFoodMenu\Builder\Builder;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\SingletonTraits;
+use RawAddons\Builder\Builder;
 
 class ElmentorBuilderController {
 	use SingletonTraits;
 
-	public $nonce_action = 'foodmenu_metabox_nonce';
-	public $nonce_field = 'foodmenu_metabox_nonce_secret';
-	public static $post_type = 'elementor-food_menu';
+	public $nonce_action = 'raw_addons_metabox_nonce';
+	public $nonce_field = 'raw_addons_metabox_nonce_secret';
+	public static $post_type = 'elementor-raw_addons';
 
 	/**
 	 * register default hooks and actions for WordPress
@@ -24,7 +24,7 @@ class ElmentorBuilderController {
 	 */
 	public function __construct() {
 		add_action( 'init', [ $this, 'header_footer_posttype' ] );
-		//add_action( "save_post_{self::$post_type}", [ $this, 'save_el_food_menu' ] );
+		//add_action( "save_post_{self::$post_type}", [ $this, 'save_el_raw_addons' ] );
 		add_filter( 'single_template', [ $this, 'load_canvas_template' ] );
 		add_action( 'wp', [ $this, 'header_footer_builder_init' ] );
 		//Overwrite header and footer template
@@ -35,11 +35,11 @@ class ElmentorBuilderController {
 
 		if ( Builder::check_builder_visibility( 'header' ) ) {
 			add_action( 'get_header', [ $this, 'override_header' ] );
-			add_action( 'foodmenu_hf_header_markup', [ $this, 'hfe_render_header' ] );
+			add_action( 'raw_addons_hf_header_markup', [ $this, 'hfe_render_header' ] );
 		}
 		if ( Builder::check_builder_visibility( 'footer' ) ) {
 			add_action( 'get_footer', [ $this, 'override_footer' ] );
-			add_action( 'foodmenu_hf_footer_markup', [ $this, 'hfe_render_footer' ] );
+			add_action( 'raw_addons_hf_footer_markup', [ $this, 'hfe_render_footer' ] );
 		}
 	}
 
@@ -53,20 +53,20 @@ class ElmentorBuilderController {
 	 */
 	public function header_footer_posttype() {
 		$labels = [
-			'name'               => __( 'Header & Footer Builder', 'tlp-food-menu' ),
-			'singular_name'      => __( 'Header & Footer Builder', 'tlp-food-menu' ),
-			'menu_name'          => __( 'Header & Footer Builder', 'tlp-food-menu' ),
-			'name_admin_bar'     => __( 'Header & Footer Builder', 'tlp-food-menu' ),
-			'add_new'            => __( 'Add New', 'tlp-food-menu' ),
-			'add_new_item'       => __( 'Add New Header or Footer', 'tlp-food-menu' ),
-			'new_item'           => __( 'New Template', 'tlp-food-menu' ),
-			'edit_item'          => __( 'Edit Template', 'tlp-food-menu' ),
-			'view_item'          => __( 'View Template', 'tlp-food-menu' ),
-			'all_items'          => __( 'All Templates', 'tlp-food-menu' ),
-			'search_items'       => __( 'Search Templates', 'tlp-food-menu' ),
-			'parent_item_colon'  => __( 'Parent Templates:', 'tlp-food-menu' ),
-			'not_found'          => __( 'No Templates found.', 'tlp-food-menu' ),
-			'not_found_in_trash' => __( 'No Templates found in Trash.', 'tlp-food-menu' ),
+			'name'               => __( 'Header & Footer Builder', 'raw-addons' ),
+			'singular_name'      => __( 'Header & Footer Builder', 'raw-addons' ),
+			'menu_name'          => __( 'Header & Footer Builder', 'raw-addons' ),
+			'name_admin_bar'     => __( 'Header & Footer Builder', 'raw-addons' ),
+			'add_new'            => __( 'Add New', 'raw-addons' ),
+			'add_new_item'       => __( 'Add New Header or Footer', 'raw-addons' ),
+			'new_item'           => __( 'New Template', 'raw-addons' ),
+			'edit_item'          => __( 'Edit Template', 'raw-addons' ),
+			'view_item'          => __( 'View Template', 'raw-addons' ),
+			'all_items'          => __( 'All Templates', 'raw-addons' ),
+			'search_items'       => __( 'Search Templates', 'raw-addons' ),
+			'parent_item_colon'  => __( 'Parent Templates:', 'raw-addons' ),
+			'not_found'          => __( 'No Templates found.', 'raw-addons' ),
+			'not_found_in_trash' => __( 'No Templates found in Trash.', 'raw-addons' ),
 		];
 
 		$args = [
@@ -86,7 +86,7 @@ class ElmentorBuilderController {
 
 	}
 
-	public function save_el_food_menu( $post_id ) {
+	public function save_el_raw_addons( $post_id ) {
 		if ( empty( $_POST[ $this->nonce_field ] ) || ! check_admin_referer( $this->nonce_action, $this->nonce_field ) ) {
 			return $post_id;
 		}
@@ -97,11 +97,11 @@ class ElmentorBuilderController {
 			return $post_id;
 		}
 
-		if ( ! isset( $_POST['foodmenu_el_builder_meta']['template_type'] ) ) {
+		if ( ! isset( $_POST['raw_addons_el_builder_meta']['template_type'] ) ) {
 			return $post_id;
 		}
 
-		$template_type_request = $_POST['foodmenu_el_builder_meta']['template_type'];
+		$template_type_request = $_POST['raw_addons_el_builder_meta']['template_type'];
 
 		if ( 'default' === $template_type_request ) {
 			self::unset_hf_default( 'header', $post_id );
@@ -119,8 +119,8 @@ class ElmentorBuilderController {
 
 	function save_hf_builder_ids( $type, $post_id ) {
 		//Swap header-footer builder key by $type
-		$header_key = $type === 'header' ? 'foodmenu_hf_header' : 'foodmenu_hf_footer';
-		$foote_keys = $type === 'header' ? 'foodmenu_hf_footer' : 'foodmenu_hf_header';
+		$header_key = $type === 'header' ? 'raw_addons_hf_header' : 'raw_addons_hf_footer';
+		$foote_keys = $type === 'header' ? 'raw_addons_hf_footer' : 'raw_addons_hf_header';
 
 		//get header-footer ids. It can change by depend on the $type
 		$footer_ids = get_option( $foote_keys );
@@ -154,7 +154,7 @@ class ElmentorBuilderController {
 	}
 
 	public function unset_hf_default( $type, $post_id ) {
-		$_key   = $type === 'header' ? 'foodmenu_hf_header' : 'foodmenu_hf_footer';
+		$_key   = $type === 'header' ? 'raw_addons_hf_header' : 'raw_addons_hf_footer';
 		$hf_ids = get_option( $_key );
 		//Check is the valued exist in footer template
 		if ( ! empty( $hf_ids ) ) {
@@ -186,7 +186,7 @@ class ElmentorBuilderController {
 	}
 
 	public function override_header() {
-		require TLP_FOOD_MENU_BASE_DIR . 'templates/builder/header.php';
+		require RAW_ADDONS_BASE_DIR . 'templates/builder/header.php';
 		$templates   = [];
 		$templates[] = 'header.php';
 		// Avoid running wp_head hooks again.
@@ -197,7 +197,7 @@ class ElmentorBuilderController {
 	}
 
 	public function override_footer() {
-		require TLP_FOOD_MENU_BASE_DIR . 'templates/builder/footer.php';
+		require RAW_ADDONS_BASE_DIR . 'templates/builder/footer.php';
 		$templates   = [];
 		$templates[] = 'footer.php';
 		// Avoid running wp_footer hooks again.
@@ -208,12 +208,12 @@ class ElmentorBuilderController {
 	}
 
 	function hfe_render_header() {
-		if ( false === apply_filters( 'food_menu_header_builder_enable', true ) ) {
+		if ( false === apply_filters( 'raw_addons_header_builder_enable', true ) ) {
 			return;
 		}
 
 		?>
-        <header id="masthead" class="site-header food_menu-header-builder" role="banner">
+        <header id="masthead" class="site-header raw_addons-header-builder" role="banner">
 			<?php Builder::get_elementor_content( 'header' ); ?>
         </header>
 
@@ -223,11 +223,11 @@ class ElmentorBuilderController {
 
 	function hfe_render_footer() {
 
-		if ( false === apply_filters( 'food_menu_footer_builder_enable', true ) ) {
+		if ( false === apply_filters( 'raw_addons_footer_builder_enable', true ) ) {
 			return;
 		}
 		?>
-        <footer class="site-footer food_menu-footer-builder" role="contentinfo">
+        <footer class="site-footer raw_addons-footer-builder" role="contentinfo">
 			<?php Builder::get_elementor_content( 'footer' ); ?>
         </footer>
 		<?php

@@ -1,15 +1,15 @@
 <?php
 /**
- * @author  RadiusTheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  *
  * @var $args;
  */
 
-namespace radiustheme\HomListi_Core;
+namespace devofwp\HomListi_Core;
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 $image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'large';
 ?>
 <div class="item">

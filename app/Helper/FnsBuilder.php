@@ -1,6 +1,6 @@
 <?php
 
-namespace TLPFoodMenu\Helper;
+namespace RawAddons\Helper;
 
 class FnsBuilder {
 
@@ -11,37 +11,37 @@ class FnsBuilder {
 	public static function get_builder_type() {
 
 		$allPost = [
-			'post' => __( 'Post', 'tlp-food-menu' ),
-			'page' => __( 'Post', 'tlp-food-menu' ),
+			'post' => __( 'Post', 'raw-addons' ),
+			'page' => __( 'Post', 'raw-addons' ),
 		];
-		if ( defined( 'TLP_FOOD_MENU_VERSION' ) ) {
+		if ( defined( 'RAW_ADDONS_VERSION' ) ) {
 			$allPost = Fns::get_post_types();
 		}
 
 		$default_pages = [
-			'is_front_page' => __( 'Front Page', 'tlp-food-menu' ),
-			'is_home'       => __( 'Blog / Posts Page', 'tlp-food-menu' ),
-			'is_search'     => __( 'Search Page', 'tlp-food-menu' ),
-			'is_archive'    => __( 'Archive', 'tlp-food-menu' ),
-			'is_404'        => __( '404 Page', 'tlp-food-menu' ),
+			'is_front_page' => __( 'Front Page', 'raw-addons' ),
+			'is_home'       => __( 'Blog / Posts Page', 'raw-addons' ),
+			'is_search'     => __( 'Search Page', 'raw-addons' ),
+			'is_archive'    => __( 'Archive', 'raw-addons' ),
+			'is_404'        => __( '404 Page', 'raw-addons' ),
 		];
 
 		if ( class_exists( 'WooCommerce' ) ) {
-			$default_pages['is_shop'] = __( 'WooCommerce Shop Page', 'tlp-food-menu' );
+			$default_pages['is_shop'] = __( 'WooCommerce Shop Page', 'raw-addons' );
 		}
 
 		$selection_options = [
 			'sitewide' => [
-				'label' => __( 'Sitewide', 'tlp-food-menu' ),
+				'label' => __( 'Sitewide', 'raw-addons' ),
 				'value' => [
-					'sitewide-global'    => __( 'Entire Website', 'tlp-food-menu' ),
-					'sitewide-singulars' => __( 'All Singulars', 'tlp-food-menu' ),
-					'sitewide-archives'  => __( 'All Archives', 'tlp-food-menu' ),
+					'sitewide-global'    => __( 'Entire Website', 'raw-addons' ),
+					'sitewide-singulars' => __( 'All Singulars', 'raw-addons' ),
+					'sitewide-archives'  => __( 'All Archives', 'raw-addons' ),
 				],
 			],
 
 			'default-pages' => [
-				'label' => __( 'Default Pages', 'tlp-food-menu' ),
+				'label' => __( 'Default Pages', 'raw-addons' ),
 				'value' => $default_pages,
 			],
 		];
@@ -50,11 +50,11 @@ class FnsBuilder {
 		foreach ( $allPost as $post_type => $post_type_name ) {
 			$pTypeVal = [];
 			if ( $post_type === 'page' ) {
-				$pTypeVal['single|page'] = __( "All Pages", "tlp-food-menu" );
+				$pTypeVal['single|page'] = __( "All Pages", "raw-addons" );
 			} else {
 				$pTypeVal = [
-					"single-$post_type"  => sprintf( __( 'All %s Single', 'tlp-food-menu' ), $post_type_name ),
-					"archive-$post_type" => sprintf( __( 'All %s Archive', 'tlp-food-menu' ), $post_type_name ),
+					"single-$post_type"  => sprintf( __( 'All %s Single', 'raw-addons' ), $post_type_name ),
+					"archive-$post_type" => sprintf( __( 'All %s Archive', 'raw-addons' ), $post_type_name ),
 				];
 			}
 
@@ -80,13 +80,13 @@ class FnsBuilder {
 
 		/*//Custom Page / Post
 		$selection_options['custom'] = [
-			'label' => __( 'Custom Page / Post', 'tlp-food-menu' ),
+			'label' => __( 'Custom Page / Post', 'raw-addons' ),
 			'value' => [
-				'custom' => __( 'Choose custom page / post', 'tlp-food-menu' )
+				'custom' => __( 'Choose custom page / post', 'raw-addons' )
 			]
 		];*/
 
-		return apply_filters( 'food_menu_builder_type', $selection_options );
+		return apply_filters( 'raw_addons_builder_type', $selection_options );
 
 	}
 
@@ -184,7 +184,7 @@ class FnsBuilder {
 	 */
 	public static function get_template_type( $type ) {
 		return get_posts( [
-			'post_type'      => 'elementor-food_menu',
+			'post_type'      => 'elementor-raw_addons',
 			'posts_per_page' => - 1,
 			'post_status'    => 'publish',
 			'fields'         => 'ids',

@@ -1,8 +1,8 @@
 <?php
 
-namespace TLPFoodMenu\Modules;
+namespace RawAddons\Modules;
 
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Helper\Fns;
 
 /**
  * Thumbnail Class
@@ -26,14 +26,14 @@ class Thumbnail {
 		}
 		$size                = $thumbnail['thumbnail_size'];
 		$post_id             = get_the_ID();
-		$post_format         = get_post_meta( $post_id, 'foodmenu_post_format', true );
-		$foodmenu_img_position = get_post_meta( $post_id, 'foodmenu_img_position', true );
+		$post_format         = get_post_meta( $post_id, 'raw_addons_post_format', true );
+		$raw_addons_img_position = get_post_meta( $post_id, 'raw_addons_img_position', true );
 
 		$classes = Fns::class_list(
 			[
 				'thumbnail-' . ( $post_format ?: 'standard' ),
 				'post-' . ( $single ? 'single' : 'grid' ),
-				$foodmenu_img_position,
+				$raw_addons_img_position,
 			]
 		);
 
@@ -70,7 +70,7 @@ class Thumbnail {
 	 */
 	public static function gallery_thumbnail() {
 		extract( self::$args );
-		$gallery_meta = get_post_meta( get_the_ID(), 'foodmenu_gallery', 'true' );
+		$gallery_meta = get_post_meta( get_the_ID(), 'raw_addons_gallery', 'true' );
 		$gallery_ids  = explode( ',', $gallery_meta );
 		$thumb_id     = get_post_thumbnail_id( get_the_ID() );
 		if ( $thumb_id ) {
@@ -111,7 +111,7 @@ class Thumbnail {
 					);
 				}
 				?>
-				<div class="raw-slick foodmenu-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
+				<div class="raw-slick raw-addons-carousel" data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( $dataSlick ) ) ); ?>">
 					<?php foreach ( $gallery_ids as $id ) : ?>
 						<div class="item">
 							<?php if ( ! $single ) : ?>
@@ -158,10 +158,10 @@ class Thumbnail {
 		extract( self::$args );
 
 		if ( 'video' === $post_format ) {
-			$media_url  = get_post_meta( get_the_ID(), 'foodmenu_video_url', 'true' );
+			$media_url  = get_post_meta( get_the_ID(), 'raw_addons_video_url', 'true' );
 			$media_icon = 'play';
 		} else {
-			$media_url  = get_post_meta( get_the_ID(), 'foodmenu_audio_url', 'true' );
+			$media_url  = get_post_meta( get_the_ID(), 'raw_addons_audio_url', 'true' );
 			$media_icon = 'audio';
 		}
 
@@ -186,8 +186,8 @@ class Thumbnail {
 						]
 					);
 					?>
-					<a class="foodmenu-popup-video" href="<?php echo esc_url( $media_url ); ?>">
-						<i class="raw-icon-video-camera-alt"></i>
+					<a class="raw-addons-popup-video" href="<?php echo esc_url( $media_url ); ?>">
+						<i class="icon-video-camera-alt"></i>
 					</a>
 					<?php
 				} else {
@@ -284,7 +284,7 @@ class Thumbnail {
 		if ( wp_get_attachment_caption( $image_id ) ) :
 			?>
 			<figcaption class="wp-caption-text">
-				<i class="raw-icon-camera"></i>
+				<i class="icon-camera"></i>
 				<span><?php listpress_html( wp_get_attachment_caption( $image_id ) ); ?></span>
 			</figcaption>
 			<?php
@@ -298,7 +298,7 @@ class Thumbnail {
 	 */
 	public static function can_show_post_thumbnail() {
 		return apply_filters(
-			'food_menu_can_show_post_thumbnail',
+			'raw_addons_can_show_post_thumbnail',
 			! post_password_required() && ! is_attachment() && has_post_thumbnail()
 		);
 	}
@@ -309,6 +309,6 @@ class Thumbnail {
 	 * @return void
 	 */
 	public static function edit_post_link() {
-		edit_post_link( esc_html__( 'Edit', 'tlp-food-menu' ) );
+		edit_post_link( esc_html__( 'Edit', 'raw-addons' ) );
 	}
 }

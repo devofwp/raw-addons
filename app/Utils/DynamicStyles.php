@@ -1,9 +1,9 @@
 <?php
 
-namespace TLPFoodMenu\Utils;
+namespace RawAddons\Utils;
 
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Traits\SingletonTraits;
+use RawAddons\Helper\Fns;
+use RawAddons\Traits\SingletonTraits;
 
 /**
  * DynamicStyles Class
@@ -28,9 +28,9 @@ class DynamicStyles {
 	 */
 	public function enqueue_scripts() {
 		$dynamic_css = $this->inline_style();
-		wp_register_style( 'foodmenu-dynamic', false, 'foodmenu-main' );
-		wp_enqueue_style( 'foodmenu-dynamic' );
-		wp_add_inline_style( 'foodmenu-dynamic', $this->minify_css( $dynamic_css ) );
+		wp_register_style( 'raw-addons-dynamic', false, 'raw-addons-main' );
+		wp_enqueue_style( 'raw-addons-dynamic' );
+		wp_add_inline_style( 'raw-addons-dynamic', $this->minify_css( $dynamic_css ) );
 	}
 
 	/**
@@ -63,10 +63,10 @@ class DynamicStyles {
 		ob_start(); ?>
 
         :root {
-        --foodmenu-primary-color: <?php echo esc_html( $primary_color ); ?>;
-        --foodmenu-primary-dark: <?php echo esc_html( $primary_dark ); ?>;
-        --foodmenu-primary-light: <?php echo esc_html( $primary_light ); ?>;
-        --foodmenu-secondary-color: <?php echo esc_html( $secondary_color ); ?>;
+        --raw-addons-primary-color: <?php echo esc_html( $primary_color ); ?>;
+        --raw-addons-primary-dark: <?php echo esc_html( $primary_dark ); ?>;
+        --raw-addons-primary-light: <?php echo esc_html( $primary_light ); ?>;
+        --raw-addons-secondary-color: <?php echo esc_html( $secondary_color ); ?>;
         }
 		<?php
 		return ob_get_clean();

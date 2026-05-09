@@ -1,15 +1,15 @@
 <?php
 
-namespace TLPFoodMenu\Blocks;
+namespace RawAddons\Blocks;
 
-use TLPFoodMenu\Blocks\Renderer\PostRenderer;
-use TLPFoodMenu\Traits\SingletonTraits;
-use TLPFoodMenu\Abstracts\BlockBase;
+use RawAddons\Blocks\Renderer\PostRenderer;
+use RawAddons\Traits\SingletonTraits;
+use RawAddons\Abstracts\BlockBase;
 
 /**
  * Class PostGrid
  *
- * Handles registration and rendering of the "foodmenu/post-block" Gutenberg block.
+ * Handles registration and rendering of the "rawaddons/post-block" Gutenberg block.
  */
 class PostGrid extends BlockBase {
 	/**
@@ -36,7 +36,7 @@ class PostGrid extends BlockBase {
 			return;
 		}
 		register_block_type(
-			'foodmenu/post-block',
+			'rawaddons/post-block',
 			[
 				'attributes'      => $this->get_attributes(),
 				'render_callback' => [ $this, 'render_block' ],

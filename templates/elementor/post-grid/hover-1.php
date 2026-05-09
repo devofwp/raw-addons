@@ -1,7 +1,7 @@
 <?php
 /**
  * Hover Layout 1
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  *
@@ -15,8 +15,8 @@
  * @var  $entry_footer
  */
 
-use TLPFoodMenu\Modules\Thumbnail;
-use TLPFoodMenu\Helper\Fns;
+use RawAddons\Modules\Thumbnail;
+use RawAddons\Helper\Fns;
 
 ?>
 

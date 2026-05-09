@@ -31,8 +31,8 @@
 		padding-top: $borderPadding;
 	}
 
-	&.foodmenu-flex-1,
-	&.foodmenu-flex-2 {
+	&.raw-addons-flex-1,
+	&.raw-addons-flex-2 {
 
 		@media (min-width: 992px) {
 			.blog-post-card {
@@ -42,74 +42,74 @@
 				}
 			}
 
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left_right();
 			}
-			&.foodmenu-preset-3 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-3 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
-	&.foodmenu-flex-2 {
-		&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+	&.raw-addons-flex-2 {
+		&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 			padding-right: 0;
 			border-right: none;
 		}
 	}
 
 
-	&.foodmenu-flex-3 {
+	&.raw-addons-flex-3 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5) {
 					@include flex_border_bottom();
 				}
 			}
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_left_right();
 			}
 
-			&.foodmenu-preset-3 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-3 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
 
-	&.foodmenu-flex-4 {
+	&.raw-addons-flex-4 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3) {
 					@include flex_border_bottom();
 				}
 			}
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_left_right();
 			}
 
-			&.foodmenu-preset-3 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-3 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
 
-	&.foodmenu-flex-5 {
+	&.raw-addons-flex-5 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5) {
@@ -117,22 +117,22 @@
 				}
 			}
 
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left_right();
 			}
 
-			&.foodmenu-preset-3 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-3 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
-	&.foodmenu-flex-7 {
+	&.raw-addons-flex-7 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3) {
@@ -140,22 +140,22 @@
 				}
 			}
 
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left_right();
 			}
 
-			&.foodmenu-preset-3 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-3 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
-	&.foodmenu-flex-8 {
+	&.raw-addons-flex-8 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(3) {
@@ -164,21 +164,21 @@
 				}
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
-	&.foodmenu-flex-9 {
+	&.raw-addons-flex-9 {
 		@media (min-width: 1220px) {
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 		}
 	}
 
-	&.foodmenu-flex-10 {
+	&.raw-addons-flex-10 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2) {
@@ -186,16 +186,16 @@
 				}
 			}
 
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1),
-			&.foodmenu-preset-4 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1),
+			&.raw-addons-preset-4 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
-			&.foodmenu-preset-3,
-			&.foodmenu-preset-4 {
+			&.raw-addons-preset-3,
+			&.raw-addons-preset-4 {
 				.blog-post-card {
 					&:nth-child(2){
 						border-bottom: none;
@@ -212,7 +212,7 @@
 		}
 	}
 
-	&.foodmenu-flex-12 {
+	&.raw-addons-flex-12 {
 		@media (min-width: 768px) {
 			.blog-post-card {
 				&:nth-child(2) {
@@ -220,11 +220,11 @@
 				}
 			}
 
-			&.foodmenu-preset-1 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-1 .blog-post-card:nth-child(1) {
 				@include flex_border_right();
 			}
 
-			&.foodmenu-preset-2 .blog-post-card:nth-child(1) {
+			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 				@include flex_border_left();
 			}
 

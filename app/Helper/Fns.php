@@ -1,11 +1,11 @@
 <?php
 
-namespace TLPFoodMenu\Helper;
+namespace RawAddons\Helper;
 
 use Elementor\Icons_Manager;
-use TLPFoodMenu\Modules\PostMeta;
-use TLPFoodMenu\Modules\QuickQuery;
-use TLPFoodMenu\Modules\Svg;
+use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\QuickQuery;
+use RawAddons\Modules\Svg;
 
 class Fns {
 
@@ -26,22 +26,22 @@ class Fns {
 		$template_name = $template_name . ".php";
 
 		if ( ! $template_path ) {
-			$template_path = $pro_check ? 'tlp-food-menu-pro' : 'tlp-food-menu';
+			$template_path = $pro_check ? 'raw-addons-pro' : 'raw-addons';
 		}
 
 		if ( ! $default_path ) {
-			$default_path = untrailingslashit( $pro_check ? TLP_FOOD_MENU_PRO_BASE_DIR : TLP_FOOD_MENU_BASE_DIR ) . '/templates/';
+			$default_path = untrailingslashit( $pro_check ? RAW_ADDONS_PRO_BASE_DIR : RAW_ADDONS_BASE_DIR ) . '/templates/';
 		}
 
 		$template_files = trailingslashit( $template_path ) . $template_name;
 
-		$template = locate_template( apply_filters( 'foodmenu_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
+		$template = locate_template( apply_filters( 'raw_addons_locate_template_files', $template_files, $template_name, $template_path, $default_path ) );
 
 		if ( ! $template ) {
 			$template = trailingslashit( $default_path ) . $template_name;
 		}
 
-		return apply_filters( 'foodmenu_locate_template', $template, $template_name );
+		return apply_filters( 'raw_addons_locate_template', $template, $template_name );
 	}
 
 	/**
@@ -61,19 +61,19 @@ class Fns {
 
 		if ( ! file_exists( $located ) ) {
 			// translators: %s template
-			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'tlp-food-menu' ), '<code>' . $located . '</code>' ), '1.0' );
+			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'raw-addons' ), '<code>' . $located . '</code>' ), '1.0' );
 
 			return;
 		}
 
 		// Allow 3rd party plugin filter template file from their plugin.
-		$located = apply_filters( 'foodmenu_get_template', $located, $template_name, $args );
+		$located = apply_filters( 'raw_addons_get_template', $located, $template_name, $args );
 
-		do_action( 'foodmenu_before_template_part', $template_name, $located, $args );
+		do_action( 'raw_addons_before_template_part', $template_name, $located, $args );
 
 		include $located;
 
-		do_action( 'foodmenu_after_template_part', $template_name, $located, $args );
+		do_action( 'raw_addons_after_template_part', $template_name, $located, $args );
 	}
 
 	/**
@@ -82,7 +82,7 @@ class Fns {
 	 * @return string
 	 */
 	public static function get_assets_url( $path = null ) {
-		return TLP_FOOD_MENU_BASE_URL . 'assets/' . $path;
+		return RAW_ADDONS_BASE_URL . 'assets/' . $path;
 	}
 
 	/**
@@ -115,9 +115,9 @@ class Fns {
 			'revision',
 			'nav_menu_item',
 			'elementor_library',
-			'foodmenu_builder',
+			'raw_addons_builder',
 			'e-landing-page',
-			'elementor-food_menu',
+			'elementor-raw_addons',
 		];
 		if ( $exc ) {
 			$exclude = array_merge( $exclude, $exc );
@@ -203,7 +203,7 @@ class Fns {
 	public static function nav_menu_list() {
 		$nav_menus     = wp_get_nav_menus();
 		$nav_list      = [];
-		$nav_list['0'] = __( 'Select A Menu', 'tlp-food-menu' );
+		$nav_list['0'] = __( 'Select A Menu', 'raw-addons' );
 		foreach ( (array) $nav_menus as $_nav_menu ) {
 			$nav_list[ $_nav_menu->term_id ] = $_nav_menu->name;
 		}
@@ -219,7 +219,7 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function el_link( $link, $context = 'start', $class = 'foodmenu-link', $empty_check = false ) {
+	public static function el_link( $link, $context = 'start', $class = 'raw-addons-link', $empty_check = false ) {
 		if ( $empty_check && empty( $link['url'] ) ) {
 			return;
 		}
@@ -298,7 +298,7 @@ class Fns {
 			return;
 		}
 
-		$allowed_tags = apply_filters( 'food_menu_allowed_html_headings_tag', [
+		$allowed_tags = apply_filters( 'raw_addons_allowed_html_headings_tag', [
 			'h1',
 			'h2',
 			'h3',
@@ -363,38 +363,38 @@ class Fns {
 	 */
 	public static function el_animation() {
 		return [
-			""                       => __( "None", "foodmenu-core" ),
-			'toptobottom'            => __( 'Top to Bottom', 'foodmenu-core' ),
-			'bottomtotop'            => __( 'Bottom to Top', 'foodmenu-core' ),
-			'lefttoright'            => __( 'Left to Right', 'foodmenu-core' ),
-			'righttoleft'            => __( 'Right to Left', 'foodmenu-core' ),
-			"grow"                   => __( "Grow", "foodmenu-core" ),
-			"shrink"                 => __( "Shrink", "foodmenu-core" ),
-			"pulse"                  => __( "Pulse", "foodmenu-core" ),
-			"pulse-grow"             => __( "Pulse Grow", "foodmenu-core" ),
-			"pulse-shrink"           => __( "Pulse Shrink", "foodmenu-core" ),
-			"push"                   => __( "Push", "foodmenu-core" ),
-			"pop"                    => __( "Pop", "foodmenu-core" ),
-			"bounce-in"              => __( "Bounce In", "foodmenu-core" ),
-			"bounce-out"             => __( "Bounce Out", "foodmenu-core" ),
-			"rotate"                 => __( "Rotate", "foodmenu-core" ),
-			"grow-rotate"            => __( "Grow Rotate", "foodmenu-core" ),
-			"float"                  => __( "Float", "foodmenu-core" ),
-			"sink"                   => __( "Sink", "foodmenu-core" ),
-			"bob"                    => __( "Bob", "foodmenu-core" ),
-			"hang"                   => __( "Hang", "foodmenu-core" ),
-			"skew"                   => __( "Skew", "foodmenu-core" ),
-			"skew-forward"           => __( "Skew Forward", "foodmenu-core" ),
-			"skew-backward"          => __( "Skew Backward", "foodmenu-core" ),
-			"wobble-vertical"        => __( "Wobble Vertical", "foodmenu-core" ),
-			"wobble-horizontal"      => __( "Wobble Horizontal", "foodmenu-core" ),
-			"wobble-to-bottom-right" => __( "Wobble To Bottom Right", "foodmenu-core" ),
-			"wobble-to-top-right"    => __( "Wobble To Top Right", "foodmenu-core" ),
-			"wobble-top"             => __( "Wobble Top", "foodmenu-core" ),
-			"wobble-bottom"          => __( "Wobble Bottom", "foodmenu-core" ),
-			"wobble-skew"            => __( "Wobble Skew", "foodmenu-core" ),
-			"buzz"                   => __( "Buzz", "foodmenu-core" ),
-			"buzz-out"               => __( "Buzz Out", "foodmenu-core" ),
+			""                       => __( "None", "raw-addons-core" ),
+			'toptobottom'            => __( 'Top to Bottom', 'raw-addons-core' ),
+			'bottomtotop'            => __( 'Bottom to Top', 'raw-addons-core' ),
+			'lefttoright'            => __( 'Left to Right', 'raw-addons-core' ),
+			'righttoleft'            => __( 'Right to Left', 'raw-addons-core' ),
+			"grow"                   => __( "Grow", "raw-addons-core" ),
+			"shrink"                 => __( "Shrink", "raw-addons-core" ),
+			"pulse"                  => __( "Pulse", "raw-addons-core" ),
+			"pulse-grow"             => __( "Pulse Grow", "raw-addons-core" ),
+			"pulse-shrink"           => __( "Pulse Shrink", "raw-addons-core" ),
+			"push"                   => __( "Push", "raw-addons-core" ),
+			"pop"                    => __( "Pop", "raw-addons-core" ),
+			"bounce-in"              => __( "Bounce In", "raw-addons-core" ),
+			"bounce-out"             => __( "Bounce Out", "raw-addons-core" ),
+			"rotate"                 => __( "Rotate", "raw-addons-core" ),
+			"grow-rotate"            => __( "Grow Rotate", "raw-addons-core" ),
+			"float"                  => __( "Float", "raw-addons-core" ),
+			"sink"                   => __( "Sink", "raw-addons-core" ),
+			"bob"                    => __( "Bob", "raw-addons-core" ),
+			"hang"                   => __( "Hang", "raw-addons-core" ),
+			"skew"                   => __( "Skew", "raw-addons-core" ),
+			"skew-forward"           => __( "Skew Forward", "raw-addons-core" ),
+			"skew-backward"          => __( "Skew Backward", "raw-addons-core" ),
+			"wobble-vertical"        => __( "Wobble Vertical", "raw-addons-core" ),
+			"wobble-horizontal"      => __( "Wobble Horizontal", "raw-addons-core" ),
+			"wobble-to-bottom-right" => __( "Wobble To Bottom Right", "raw-addons-core" ),
+			"wobble-to-top-right"    => __( "Wobble To Top Right", "raw-addons-core" ),
+			"wobble-top"             => __( "Wobble Top", "raw-addons-core" ),
+			"wobble-bottom"          => __( "Wobble Bottom", "raw-addons-core" ),
+			"wobble-skew"            => __( "Wobble Skew", "raw-addons-core" ),
+			"buzz"                   => __( "Buzz", "raw-addons-core" ),
+			"buzz-out"               => __( "Buzz Out", "raw-addons-core" ),
 		];
 	}
 
@@ -405,16 +405,16 @@ class Fns {
 	 */
 	public static function column_list() {
 		$columns = [
-			''   => __( '-Select-', 'tlp-food-menu' ),
-			'2'  => __( '6 Columns', 'tlp-food-menu' ),
-			'20' => __( '5 Columns', 'tlp-food-menu' ),
-			'3'  => __( '4 Columns', 'tlp-food-menu' ),
-			'4'  => __( '3 Columns', 'tlp-food-menu' ),
-			'6'  => __( '2 Columns', 'tlp-food-menu' ),
-			'12' => __( '1 Columns', 'tlp-food-menu' ),
+			''   => __( '-Select-', 'raw-addons' ),
+			'2'  => __( '6 Columns', 'raw-addons' ),
+			'20' => __( '5 Columns', 'raw-addons' ),
+			'3'  => __( '4 Columns', 'raw-addons' ),
+			'4'  => __( '3 Columns', 'raw-addons' ),
+			'6'  => __( '2 Columns', 'raw-addons' ),
+			'12' => __( '1 Columns', 'raw-addons' ),
 		];
 
-		return apply_filters( 'food_menu_gird_columns', $columns );
+		return apply_filters( 'raw_addons_gird_columns', $columns );
 	}
 
 	/**
@@ -424,20 +424,20 @@ class Fns {
 	 */
 	public static function slider_list() {
 		$columns = [
-			''   => __( '--Select--', 'tlp-food-menu' ),
-			'1'  => __( '1 Columns', 'tlp-food-menu' ),
-			'2'  => __( '2 Columns', 'tlp-food-menu' ),
-			'3'  => __( '3 Columns', 'tlp-food-menu' ),
-			'4'  => __( '4 Columns', 'tlp-food-menu' ),
-			'5'  => __( '5 Columns', 'tlp-food-menu' ),
-			'6'  => __( '6 Columns', 'tlp-food-menu' ),
-			'7'  => __( '7 Columns', 'tlp-food-menu' ),
-			'8'  => __( '8 Columns', 'tlp-food-menu' ),
-			'9'  => __( '9 Columns', 'tlp-food-menu' ),
-			'10' => __( '10 Columns', 'tlp-food-menu' ),
+			''   => __( '--Select--', 'raw-addons' ),
+			'1'  => __( '1 Columns', 'raw-addons' ),
+			'2'  => __( '2 Columns', 'raw-addons' ),
+			'3'  => __( '3 Columns', 'raw-addons' ),
+			'4'  => __( '4 Columns', 'raw-addons' ),
+			'5'  => __( '5 Columns', 'raw-addons' ),
+			'6'  => __( '6 Columns', 'raw-addons' ),
+			'7'  => __( '7 Columns', 'raw-addons' ),
+			'8'  => __( '8 Columns', 'raw-addons' ),
+			'9'  => __( '9 Columns', 'raw-addons' ),
+			'10' => __( '10 Columns', 'raw-addons' ),
 		];
 
-		return apply_filters( 'food_menu_slider_columns', $columns );
+		return apply_filters( 'raw_addons_slider_columns', $columns );
 	}
 
 	/**
@@ -546,7 +546,7 @@ class Fns {
 			];
 		}
 
-		return apply_filters( 'food_menu_swiper_args', $swiper_options );
+		return apply_filters( 'raw_addons_swiper_args', $swiper_options );
 	}
 
 	/**
@@ -621,14 +621,19 @@ class Fns {
 	 *
 	 * @param $data
 	 * TODO: Should remove later......
+	 *
 	 * @return array
 	 */
 	public static function query_args( $data ) {
-		if ( 'on' === $data['multi_post_type'] ) {
+		if ( ! empty( $data['multi_post_type'] ) && 'on' === $data['multi_post_type'] ) {
 			$_post_types = ! empty( $data['post_types'] ) ? Fns::array_sanitize( $data['post_types'] ) : [ 'post' ];
 			$post_type   = self::post_types_permission( $_post_types );
 		} else {
-			$_post_type = ! empty( $data['post_type'] ) ? esc_html( $data['post_type'] ) : 'post';
+			$raw_post_type = $data['post_type'] ?? 'post';
+			if ( is_array( $raw_post_type ) ) {
+				$raw_post_type = reset( $raw_post_type ) ?: 'post';
+			}
+			$_post_type = ! empty( $raw_post_type ) ? esc_html( (string) $raw_post_type ) : 'post';
 			$post_type  = Fns::post_type_permission( $_post_type );
 		}
 
@@ -690,7 +695,7 @@ class Fns {
 			$args['offset'] = $data['offset'];
 		}
 
-		if ( ! empty( $data['date_range'] ) ) {
+		if ( ! empty( $data['date_range'] ) && is_string( $data['date_range'] ) ) {
 			if ( strpos( $data['date_range'], 'to' ) ) {
 				$date_range         = explode( 'to', esc_html( $data['date_range'] ) );
 				$args['date_query'] = [
@@ -714,7 +719,7 @@ class Fns {
 		return $args;
 	}
 
-	public static function foodmenu_get_users() {
+	public static function raw_addons_get_users() {
 		$users = [];
 		$u     = get_users( apply_filters( 'tpg_author_arg', [] ) );
 
@@ -823,15 +828,15 @@ class Fns {
 	public static function image_size_lists() {
 		global $_wp_additional_image_sizes;
 		$image_sizes = [
-			''          => __( '--Select--', 'tlp-food-menu' ),
-			'full'      => __( 'Full', 'tlp-food-menu' ),
-			'large'     => __( 'Large', 'tlp-food-menu' ),
-			'medium'    => __( 'Medium', 'tlp-food-menu' ),
-			'thumbnail' => __( 'Thumbnail', 'tlp-food-menu' ),
+			''          => __( '--Select--', 'raw-addons' ),
+			'full'      => __( 'Full', 'raw-addons' ),
+			'large'     => __( 'Large', 'raw-addons' ),
+			'medium'    => __( 'Medium', 'raw-addons' ),
+			'thumbnail' => __( 'Thumbnail', 'raw-addons' ),
 		];
 		if ( ! empty( $_wp_additional_image_sizes ) ) {
 			foreach ( $_wp_additional_image_sizes as $index => $item ) {
-				$image_sizes[ $index ] = __( ucwords( $index . ' - ' . $item['width'] . 'x' . $item['height'] ), 'tlp-food-menu' );
+				$image_sizes[ $index ] = __( ucwords( $index . ' - ' . $item['width'] . 'x' . $item['height'] ), 'raw-addons' );
 			}
 		}
 
@@ -900,7 +905,7 @@ class Fns {
 	}
 
 	public static function loader_spin() {
-		echo '<div class="foodmenu-loader"><div></div><div></div></div>';
+		echo '<div class="raw-addons-loader"><div></div><div></div></div>';
 	}
 
 	public static function html_all( $html, $all_html = false, $echo = true ) {
@@ -1190,13 +1195,13 @@ class Fns {
 	 */
 	public static function post_general_meta() {
 		return [
-			'author'  => __( 'Author', 'tlp-food-menu' ),
-			'date'    => __( 'Date', 'tlp-food-menu' ),
-			//			'category' => __( 'Category', 'tlp-food-menu' ),
-			//			'tag'      => __( 'Tag', 'tlp-food-menu' ),
-			'comment' => __( 'Comment', 'tlp-food-menu' ),
-			'reading' => __( 'Reading', 'tlp-food-menu' ),
-			'view'    => __( 'Views', 'tlp-food-menu' ),
+			'author'  => __( 'Author', 'raw-addons' ),
+			'date'    => __( 'Date', 'raw-addons' ),
+			//			'category' => __( 'Category', 'raw-addons' ),
+			//			'tag'      => __( 'Tag', 'raw-addons' ),
+			'comment' => __( 'Comment', 'raw-addons' ),
+			'reading' => __( 'Reading', 'raw-addons' ),
+			'view'    => __( 'Views', 'raw-addons' ),
 		];
 	}
 
@@ -1245,8 +1250,8 @@ class Fns {
 				'with_list'     => false,
 				'with_icon'     => false,
 				'meta_ordering' => $meta_order,
-				'general_meta'  => $post_meta['separate_general_meta']??[],
-				'taxonomy_meta' => $post_meta['separate_tax_meta']??[],
+				'general_meta'  => $post_meta['separate_general_meta'] ?? [],
+				'taxonomy_meta' => $post_meta['separate_tax_meta'] ?? [],
 			] );
 			?>
         </div>
@@ -1275,7 +1280,10 @@ class Fns {
 		$limit        = isset( $entry_content['content_limit'] ) ? absint( $entry_content['content_limit'] ) : 55;
 		$excerpt_more = $entry_content['excerpt_more'];
 		$excerpt_type = $entry_content['excerpt_type'];
-		$allowed_tags = ! empty( $entry_content['allow_excerpt_html'] ) ? $entry_content['allow_excerpt_html'] : [ 'a', 'strong' ];
+		$allowed_tags = ! empty( $entry_content['allow_excerpt_html'] ) ? $entry_content['allow_excerpt_html'] : [
+			'a',
+			'strong'
+		];
 
 		// Sanitize and trim
 		if ( 'plain' == $excerpt_type ) {
@@ -1293,7 +1301,12 @@ class Fns {
 		echo '</div>';
 	}
 
-	public static function trim_words_with_allowed_tags( $text, $num_words = 55, $more = '', $allowed_tags = [ 'a', 'strong' ] ) {
+	public static function trim_words_with_allowed_tags(
+		$text, $num_words = 55, $more = '', $allowed_tags = [
+		'a',
+		'strong'
+	]
+	) {
 		// Remove shortcodes
 		$text = strip_shortcodes( $text );
 
@@ -1374,7 +1387,7 @@ class Fns {
 					if ( ! empty( $btn_icon['value'] ) ) {
 						Icons_Manager::render_icon( $btn_icon );
 					} else {
-						echo "<i class='raw-icon-arrow-right'></i>";
+						echo "<i class='icon-arrow-right'></i>";
 					}
 				}
 				?>
@@ -1407,11 +1420,11 @@ class Fns {
 		$suffix = $reading_suffix ? ' ' . $reading_suffix : null;
 
 		/* translators: used time as singular and plular */
-		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'foodmenu' ), $m );
+		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'rawaddons' ), $m );
 
 		if ( $m < 1 ) {
 			/* translators: used time as singular and plular */
-			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'foodmenu' ), $s );
+			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'rawaddons' ), $s );
 		}
 
 		return $text . $suffix;
@@ -1422,7 +1435,7 @@ class Fns {
 			$post_id = get_the_ID();
 		}
 		$views_class = '';
-		$count_key   = TLPFoodMenu()->postMetaCountKey;
+		$count_key   = RawAddons()->postMetaCountKey;
 		$view_count  = get_post_meta( $post_id, $count_key, true );
 
 		if ( ! empty( $view_count ) ) {
@@ -1440,11 +1453,11 @@ class Fns {
 		}
 
 		if ( $view_count == 1 ) {
-			$listpress_view_html = esc_html__( 'View', 'tlp-food-menu' );
+			$listpress_view_html = esc_html__( 'View', 'raw-addons' );
 		} else {
-			$listpress_view_html = esc_html__( 'Views', 'tlp-food-menu' );
+			$listpress_view_html = esc_html__( 'Views', 'raw-addons' );
 		}
-		$view_count        = number_format_i18n( (int) $view_count );
+		$view_count           = number_format_i18n( (int) $view_count );
 		$listpress_views_html = '<span class="view-number" >' . $view_count . '</span> ' . $listpress_view_html;
 
 		return '<span class="meta-views meta-item ' . $views_class . '">' . $listpress_views_html . '</span> ';
@@ -1614,7 +1627,7 @@ class Fns {
         <ul class="team-social">
             <li class="social-item-wrap">
                 <a href="#" class="social-hover-icon social-link">
-                    <i class="raw-icon-share"></i>
+                    <i class="icon-share"></i>
                 </a>
                 <ul class="team-social-dropdown">
 					<?php foreach ( $social_links as $icon ) : ?>

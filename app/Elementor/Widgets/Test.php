@@ -1,11 +1,11 @@
 <?php
 /**
- * @author  radiustheme
+ * @author  devofwp
  * @since   1.0
  * @version 1.0
  */
 
-namespace TLPFoodMenu\Elementor\Widgets;
+namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Embed;
@@ -15,8 +15,8 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use TLPFoodMenu\Helper\Fns;
-use TLPFoodMenu\Abstracts\ElementorBase;
+use RawAddons\Helper\Fns;
+use RawAddons\Abstracts\ElementorBase;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,17 +36,17 @@ class Test extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->foodmenu_name = esc_html__( 'Test Box', 'tlp-food-menu' );
-		$this->foodmenu_base = 'foodmenu-test-box';
+		$this->raw_addons_name = esc_html__( 'Test Box', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-test-box';
 		parent::__construct( $data, $args );
 	}
 
 
 	protected function register_controls() {
 		$this->start_controls_section(
-			'foodmenu_test_box',
+			'raw_addons_test_box',
 			[
-				'label' => esc_html__( 'Test Box', 'tlp-food-menu' ),
+				'label' => esc_html__( 'Test Box', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -55,7 +55,7 @@ class Test extends ElementorBase {
 //			Group_Control_Background::get_type(),
 //			[
 //				'name'           => 'background',
-//				'label'          => esc_html__( 'Overlay Background', 'tlp-food-menu' ),
+//				'label'          => esc_html__( 'Overlay Background', 'raw-addons' ),
 //				'types'          => [ 'classic', 'gradient', 'video' ],
 //				'selector'       => '{{WRAPPER}} .dowp-test-widge',
 //			]
@@ -94,12 +94,12 @@ class Test extends ElementorBase {
 		$video_properties = Embed::get_video_properties( $settings['background_video_link'] );
 		?>
 		<?php if ( $video_properties['provider'] === 'youtube' ) : ?>
-            <!--            <iframe class="foodmenu-bg-video" src="https://www.youtube.com/embed/--><?php //echo esc_attr($video_properties['video_id'])?><!--?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&mute=1" frameborder="0" allowfullscreen></iframe>-->
+            <!--            <iframe class="raw-addons-bg-video" src="https://www.youtube.com/embed/--><?php //echo esc_attr($video_properties['video_id'])?><!--?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&mute=1" frameborder="0" allowfullscreen></iframe>-->
 		<?php endif; ?>
 
         <div class="video-container">
             <iframe
-                    class="foodmenu-bg-video"
+                    class="raw-addons-bg-video"
                     src="https://www.youtube.com/embed/<?php echo esc_attr( $video_properties['video_id'] ) ?>?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&mute=1"
                     frameborder="0"
                     allow="autoplay; fullscreen"
@@ -111,7 +111,7 @@ class Test extends ElementorBase {
 
         <style>
 
-            .foodmenu-bg-video {
+            .raw-addons-bg-video {
                 position: absolute;
                 top: 0;
                 left: 0;
