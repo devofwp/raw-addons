@@ -181,7 +181,7 @@ class ScriptController {
 
 			wp_enqueue_style(
 				'raw-settings',
-				RAW_ADDONS_BASE_URL . 'assets/dist/css/settings.css',
+				RAW_ADDONS_BASE_URL . 'build/css/settings.css',
 				[],
 				self::get_version()
 			);

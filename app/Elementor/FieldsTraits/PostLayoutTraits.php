@@ -40,7 +40,7 @@ trait PostLayoutTraits {
 		}
 
 		$this->add_control(
-			'layout-1',
+			'layout',
 			[
 				'type'         => 'raw-addons-image-select',
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
@@ -52,19 +52,6 @@ trait PostLayoutTraits {
 			]
 		);
 
-		$this->add_control(
-			'layout',
-			[
-				'label' => esc_html__( 'Layout', 'textdomain' ),
-				'type' => \Elementor\Controls_Manager::VISUAL_CHOICE,
-				'label_block' => true,
-				'options' => $layouts,
-				'default' => $layouts_default,
-				'columns' => 3,
-				'render_type' => 'template',
-				'prefix_class' => 'some-layout-',
-			]
-		);
 
 		if ( 'flex' == $this->prefix ) {
 			$conditional_presets = [ 'flex-8', 'flex-9', 'flex-12' ];
@@ -74,10 +61,10 @@ trait PostLayoutTraits {
 					'label'        => __( 'Presets', 'raw-addons' ),
 					'type'         => Controls_Manager::SELECT,
 					'options'      => [
-						'preset-1'                 => __( 'Preset 1', 'raw-addons' ),
-						'preset-2'                 => __( 'Preset 2', 'raw-addons' ),
+						'preset-1'                     => __( 'Preset 1', 'raw-addons' ),
+						'preset-2'                     => __( 'Preset 2', 'raw-addons' ),
 						'preset-2 raw-addons-preset-3' => __( 'Preset 3', 'raw-addons' ),
-						'preset-4'                 => __( 'Preset 4', 'raw-addons' ),
+						'preset-4'                     => __( 'Preset 4', 'raw-addons' ),
 					],
 					'default'      => 'preset-1',
 					'prefix_class' => 'raw-addons-',
@@ -349,8 +336,9 @@ trait PostLayoutTraits {
 	 */
 	public static function make_layout( $num, $svg_name = null, $is_pro = false ) {
 		return [
-			'title'  => esc_html__( "Layout {$num}", 'raw-addons' ), // phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
-			'image'    => esc_url( Fns::get_assets_url( 'images/layout/' . ( $svg_name ?: "flex-{$num}.svg" ) ) ),
+			'title'  => esc_html__( "Layout {$num}", 'raw-addons' ),
+			// phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
+			'url'  => esc_url( Fns::get_assets_url( 'images/layout/' . ( $svg_name ?: "flex-{$num}.svg" ) ) ),
 			'is_pro' => $is_pro && ! RawAddons()->has_pro(),
 		];
 	}

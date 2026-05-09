@@ -99,13 +99,13 @@
 	Image Selector Control CSS.
 ===================================*/
 .elementor-label-block .elementor-control-image-selector-wrapper {
+    background: #ffffff;
+    border: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
     width: 100%;
     margin-top: 5px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: #d9d9d9;
-    border: 1px solid #d9d9d9;
 }
 
 .raw-addons-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
@@ -114,7 +114,11 @@
 }
 
 .elementor-label-block .elementor-control-image-selector-wrapper .image-selector-inner {
-    background: #FFFFFF;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 0;
+    overflow: hidden;
 }
 
 .elementor-control-image-selector-wrapper input[type=radio] {
@@ -144,7 +148,7 @@
 
 .elementor-control-image-selector-wrapper .elementor-image-selector-label:hover,
 .elementor-control-image-selector-wrapper input:checked + .elementor-image-selector-label {
-    border-color: #df0a5f;
+    border-color: var(--e-a-btn-bg-accent, #93003f);
     outline-color: #FFF;
 }
 
