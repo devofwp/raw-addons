@@ -129,7 +129,7 @@
     display: flex;
     border: 2px solid transparent;
     outline: 0.5px solid transparent;
-    outline-offset: -3px;
+    outline-offset: -2px;
     cursor: pointer;
     position: relative;
     background: #fff;
@@ -139,6 +139,7 @@
     transition: 0.3s;
     overflow: hidden;
     min-height: 40px;
+    border-radius: 4px;
 }
 
 .elementor-control-image-selector-wrapper .elementor-image-selector-label img {

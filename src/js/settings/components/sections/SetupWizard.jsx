@@ -200,13 +200,13 @@ const SetupWizard = () => {
 										id="wizard_preloader"
 										checked={
 											v(
-												'fmp_preloader',
+												'rawadd_preloader',
 												'1'
 											) === '1'
 										}
 										onChange={(checked) =>
 											onChange(
-												'fmp_preloader',
+												'rawadd_preloader',
 												checked ? '1' : ''
 											)
 										}
@@ -227,12 +227,12 @@ const SetupWizard = () => {
 									<input
 										type="number"
 										value={v(
-											'fmp_excerpt_length',
+											'rawadd_excerpt_length',
 											'20'
 										)}
 										onChange={(e) =>
 											onChange(
-												'fmp_excerpt_length',
+												'rawadd_excerpt_length',
 												e.target.value
 											)
 										}
@@ -269,12 +269,12 @@ const SetupWizard = () => {
 									<ColorPicker
 										id="wizard_primary_color"
 										value={v(
-											'fm_primary_color',
+											'rawadd_primary_color',
 											'#16a34a'
 										)}
 										onChange={(val) =>
 											onChange(
-												'fm_primary_color',
+												'rawadd_primary_color',
 												val
 											)
 										}
@@ -297,13 +297,13 @@ const SetupWizard = () => {
 										id="wizard_featured_image"
 										checked={
 											v(
-												'fmp_detail_featured_image',
+												'rawadd_detail_featured_image',
 												'1'
 											) === '1'
 										}
 										onChange={(checked) =>
 											onChange(
-												'fmp_detail_featured_image',
+												'rawadd_detail_featured_image',
 												checked ? '1' : ''
 											)
 										}

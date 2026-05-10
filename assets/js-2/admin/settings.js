@@ -5232,7 +5232,7 @@ var App = function App() {
 
   // Live-update CSS variables when primary color changes.
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_11__.useEffect)(function () {
-    var hex = settings.fm_primary_color;
+    var hex = settings.rawadd_primary_color;
     if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return;
     var r = parseInt(hex.slice(1, 3), 16) / 255;
     var g = parseInt(hex.slice(3, 5), 16) / 255;
@@ -5258,7 +5258,7 @@ var App = function App() {
     root.style.setProperty('--primary-light', "".concat(hR, ", ").concat(sR, "%, ").concat(Math.min(100, lR + 10), "%"));
     root.style.setProperty('--primary-soft', "".concat(hR, ", ").concat(sR, "%, 97%"));
     root.style.setProperty('--ring', "".concat(hR, ", ").concat(sR, "%, ").concat(lR, "%"));
-  }, [settings.fm_primary_color]);
+  }, [settings.rawadd_primary_color]);
 
   // Close search on outside click.
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_11__.useEffect)(function () {
@@ -5378,7 +5378,7 @@ var App = function App() {
     return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("button", {
       onClick: handleSave,
       disabled: saving,
-      className: "fmp-save-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[14px] font-bold hover:bg-primary-dark transition-all disabled:opacity-50 border-none cursor-pointer flex-shrink-0",
+      className: "rawadd-save-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[14px] font-bold hover:bg-primary-dark transition-all disabled:opacity-50 border-none cursor-pointer flex-shrink-0",
       style: {
         boxShadow: '0 1px 0 rgba(255,255,255,.15) inset, 0 4px 12px -2px hsla(var(--primary), 0.35)'
       },
@@ -5391,13 +5391,13 @@ var App = function App() {
     });
   };
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-    className: "fmp-settings min-h-screen bg-background",
+    className: "rawadd-settings min-h-screen bg-background",
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("aside", {
-      className: "fmp-sidebar ".concat(sidebarCollapsed ? 'fmp-sidebar--collapsed' : ''),
+      className: "rawadd-sidebar ".concat(sidebarCollapsed ? 'rawadd-sidebar--collapsed' : ''),
       children: [!sidebarCollapsed ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-        className: "fmp-brand",
+        className: "rawadd-brand",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
-          className: "fmp-brand-logo",
+          className: "rawadd-brand-logo",
           "aria-hidden": "true",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
             className: "w-[40px] h-[40px] rounded-[10px] bg-primary flex items-center justify-center text-white font-bold text-lg",
@@ -5445,7 +5445,7 @@ var App = function App() {
           })
         })]
       }), !sidebarCollapsed && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-        className: "fmp-search",
+        className: "rawadd-search",
         ref: searchRef,
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
           className: "relative",
@@ -5466,9 +5466,9 @@ var App = function App() {
             },
             onKeyDown: handleSearchKeyDown,
             placeholder: "Search settings...",
-            className: "fmp-search-input !pl-[36px] !min-h-[36px] !rounded-[10px]"
+            className: "rawadd-search-input !pl-[36px] !min-h-[36px] !rounded-[10px]"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
-            className: "fmp-search-kbd",
+            className: "rawadd-search-kbd",
             children: "\u2318K"
           })]
         }), searchOpen && searchQuery.trim() && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
@@ -5500,9 +5500,9 @@ var App = function App() {
           });
           if (groupItems.length === 0) return null;
           return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-            className: "fmp-nav-group",
+            className: "rawadd-nav-group",
             children: [!sidebarCollapsed && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
-              className: "fmp-nav-group-label",
+              className: "rawadd-nav-group-label",
               children: group
             }), groupItems.map(function (tab) {
               var Icon = tab.icon;
@@ -5514,7 +5514,7 @@ var App = function App() {
                     return navigate("/".concat(tab.key));
                   },
                   title: sidebarCollapsed ? tab.label : undefined,
-                  className: "fmp-nav-item w-full flex items-center font-medium h-[38px] text-left text-[14px] border-none rounded-lg mb-0.5 transition-all ".concat(sidebarCollapsed ? 'justify-center px-0' : 'gap-[11px] px-3', " cursor-pointer ").concat(isActive ? 'fmp-nav-active bg-primary-soft text-primary' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-900 bg-transparent'),
+                  className: "rawadd-nav-item w-full flex items-center font-medium h-[38px] text-left text-[14px] border-none rounded-lg mb-0.5 transition-all ".concat(sidebarCollapsed ? 'justify-center px-0' : 'gap-[11px] px-3', " cursor-pointer ").concat(isActive ? 'rawadd-nav-active bg-primary-soft text-primary' : 'text-ink-700 hover:bg-ink-50 hover:text-ink-900 bg-transparent'),
                   style: {
                     transitionTimingFunction: 'var(--ease)'
                   },
@@ -5547,9 +5547,9 @@ var App = function App() {
           href: "https://www.devofwp.com/downloads/raw-addons-pro-wordpress/",
           target: "_blank",
           rel: "noopener noreferrer",
-          className: "fmp-license-card no-underline",
+          className: "rawadd-license-card no-underline",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
-            className: "fmp-license-icon",
+            className: "rawadd-license-icon",
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_18__["default"], {
               size: 16
             })
@@ -5569,13 +5569,13 @@ var App = function App() {
         })
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-      className: "fmp-main-area",
+      className: "rawadd-main-area",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("header", {
-        className: "fmp-header bg-white border-b border-border sticky z-50 !shadow-none",
+        className: "rawadd-header bg-white border-b border-border sticky z-50 !shadow-none",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
           className: "flex items-center justify-between px-8 h-[63px]",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-            className: "fmp-breadcrumb",
+            className: "rawadd-breadcrumb",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"], {
               size: 14
             }), breadcrumbs.map(function (crumb, idx) {
@@ -5596,7 +5596,7 @@ var App = function App() {
               href: "https://www.devofwp.com/docs/raw-addons/",
               target: "_blank",
               rel: "noopener noreferrer",
-              className: "fmp-icon-btn no-underline hidden md:grid",
+              className: "rawadd-icon-btn no-underline hidden md:grid",
               title: "Documentation",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"], {
                 size: 17
@@ -5605,13 +5605,13 @@ var App = function App() {
               href: "https://www.devofwp.com/contact/",
               target: "_blank",
               rel: "noopener noreferrer",
-              className: "fmp-icon-btn no-underline hidden md:grid",
+              className: "rawadd-icon-btn no-underline hidden md:grid",
               title: "Support",
               children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"], {
                 size: 17
               })
             }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
-              className: "fmp-avatar",
+              className: "rawadd-avatar",
               children: userName.charAt(0).toUpperCase()
             })]
           })]
@@ -5619,13 +5619,13 @@ var App = function App() {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
         className: "px-8 py-8 settings-content-inner",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-          className: "fmp-page-header",
+          className: "rawadd-page-header",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("h1", {
-              className: "fmp-page-title",
+              className: "rawadd-page-title",
               children: currentPageMeta.title
             }), currentPageMeta.description && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("p", {
-              className: "fmp-page-desc",
+              className: "rawadd-page-desc",
               children: currentPageMeta.description
             })]
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(SaveButton, {})]
@@ -5777,13 +5777,13 @@ var GeneralSettings = function GeneralSettings() {
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_0__["default"], {
         label: "Enable Preloader",
-        htmlFor: "fmp_preloader",
+        htmlFor: "rawadd_preloader",
         description: "Show a loading animation while content is being fetched.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_1__["default"], {
-          id: "fmp_preloader",
-          checked: v('fmp_preloader', '1') === '1',
+          id: "rawadd_preloader",
+          checked: v('rawadd_preloader', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_preloader', checked ? '1' : '');
+            return _onChange('rawadd_preloader', checked ? '1' : '');
           }
         })
       })]
@@ -5800,13 +5800,13 @@ var GeneralSettings = function GeneralSettings() {
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_0__["default"], {
         label: "Primary Color",
-        htmlFor: "fm_primary_color",
+        htmlFor: "rawadd_primary_color",
         description: "Main accent color for the dashboard (buttons, active states, links). This color is applied across the entire settings UI.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_ui_ColorPicker__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: "fm_primary_color",
-          value: v('fm_primary_color', '#16a34a'),
+          id: "rawadd_primary_color",
+          value: v('rawadd_primary_color', '#16a34a'),
           onChange: function onChange(val) {
-            return _onChange('fm_primary_color', val);
+            return _onChange('rawadd_primary_color', val);
           }
         })
       })]
@@ -5977,29 +5977,29 @@ var MODULE_GROUPS = [{
   label: 'Post Widgets',
   description: 'Widgets for displaying raw addons posts and categories.',
   modules: [{
-    key: 'fmp_module_post_grid',
+    key: 'rawadd_module_post_grid',
     label: 'Post Grid',
     description: 'Display raw addons items in a responsive grid layout.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_4__["default"]
   }, {
-    key: 'fmp_module_post_slider',
+    key: 'rawadd_module_post_slider',
     label: 'Post Slider',
     description: 'Showcase raw addons items in a sliding carousel.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_5__["default"],
     pro: true
   }, {
-    key: 'fmp_module_post_flex',
+    key: 'rawadd_module_post_flex',
     label: 'Post Flex',
     description: 'Flexible layout for raw addons item display.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_6__["default"],
     pro: true
   }, {
-    key: 'fmp_module_category_block',
+    key: 'rawadd_module_category_block',
     label: 'Category Block',
     description: 'Display raw addons categories with images and links.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_7__["default"]
   }, {
-    key: 'fmp_module_ajax_search',
+    key: 'rawadd_module_ajax_search',
     label: 'Ajax Search',
     description: 'Live search functionality for raw addons items.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_8__["default"]
@@ -6008,32 +6008,32 @@ var MODULE_GROUPS = [{
   label: 'Content Widgets',
   description: 'General-purpose content display widgets.',
   modules: [{
-    key: 'fmp_module_section_title',
+    key: 'rawadd_module_section_title',
     label: 'Section Title',
     description: 'Styled section titles with subtitles.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_9__["default"]
   }, {
-    key: 'fmp_module_button',
+    key: 'rawadd_module_button',
     label: 'Button',
     description: 'Customizable button with multiple styles.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_10__["default"]
   }, {
-    key: 'fmp_module_info_box',
+    key: 'rawadd_module_info_box',
     label: 'Info Box',
     description: 'Information boxes with icons and text.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_11__["default"]
   }, {
-    key: 'fmp_module_pricing_table',
+    key: 'rawadd_module_pricing_table',
     label: 'Pricing Table',
     description: 'Display pricing plans in a table format.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_12__["default"]
   }, {
-    key: 'fmp_module_list_item',
+    key: 'rawadd_module_list_item',
     label: 'List Item',
     description: 'Styled list items with icons.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_13__["default"]
   }, {
-    key: 'fmp_module_download',
+    key: 'rawadd_module_download',
     label: 'Download',
     description: 'Download button with file attachments.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_14__["default"]
@@ -6042,22 +6042,22 @@ var MODULE_GROUPS = [{
   label: 'Slider & Animation',
   description: 'Sliders, carousels, and animated effects.',
   modules: [{
-    key: 'fmp_module_slider',
+    key: 'rawadd_module_slider',
     label: 'Slider',
     description: 'General-purpose slider widget.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_15__["default"]
   }, {
-    key: 'fmp_module_marquee',
+    key: 'rawadd_module_marquee',
     label: 'Marquee',
     description: 'Scrolling text or image marquee effects.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_16__["default"]
   }, {
-    key: 'fmp_module_news_ticker',
+    key: 'rawadd_module_news_ticker',
     label: 'News Ticker',
     description: 'Scrolling news ticker for announcements.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_17__["default"]
   }, {
-    key: 'fmp_module_particles',
+    key: 'rawadd_module_particles',
     label: 'Particles',
     description: 'Animated particle background effects.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_18__["default"]
@@ -6066,47 +6066,47 @@ var MODULE_GROUPS = [{
   label: 'ScrollTrigger (GSAP)',
   description: 'Advanced scroll-driven animations powered by GSAP ScrollTrigger.',
   modules: [{
-    key: 'fmp_module_animated_heading',
+    key: 'rawadd_module_animated_heading',
     label: 'Animated Heading',
     description: 'Text reveal animations with split text on scroll.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_19__["default"]
   }, {
-    key: 'fmp_module_scroll_reveal',
+    key: 'rawadd_module_scroll_reveal',
     label: 'Scroll Reveal',
     description: 'Reveal content with scroll-triggered animations.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_20__["default"]
   }, {
-    key: 'fmp_module_parallax_image',
+    key: 'rawadd_module_parallax_image',
     label: 'Parallax Image',
     description: 'Multi-layer parallax scrolling images.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_21__["default"],
     pro: true
   }, {
-    key: 'fmp_module_image_reveal',
+    key: 'rawadd_module_image_reveal',
     label: 'Image Reveal',
     description: 'Curtain/mask image reveal animations.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_22__["default"],
     pro: true
   }, {
-    key: 'fmp_module_horizontal_scroll',
+    key: 'rawadd_module_horizontal_scroll',
     label: 'Horizontal Scroll',
     description: 'Pinned horizontal scrolling section panels.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_23__["default"],
     pro: true
   }, {
-    key: 'fmp_module_animated_counter',
+    key: 'rawadd_module_animated_counter',
     label: 'Animated Counter',
     description: 'Number counting animation triggered on scroll.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_24__["default"],
     pro: true
   }, {
-    key: 'fmp_module_before_after',
+    key: 'rawadd_module_before_after',
     label: 'Before After',
     description: 'Image comparison slider with drag handle.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_25__["default"],
     pro: true
   }, {
-    key: 'fmp_module_svg_drawing',
+    key: 'rawadd_module_svg_drawing',
     label: 'SVG Drawing',
     description: 'SVG stroke path drawing animation on scroll.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_26__["default"],
@@ -6116,17 +6116,17 @@ var MODULE_GROUPS = [{
   label: 'Social Proof',
   description: 'Team, testimonials, and media widgets.',
   modules: [{
-    key: 'fmp_module_team',
+    key: 'rawadd_module_team',
     label: 'Team',
     description: 'Display team members with photos and details.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_27__["default"]
   }, {
-    key: 'fmp_module_testimonial',
+    key: 'rawadd_module_testimonial',
     label: 'Testimonial',
     description: 'Customer testimonials and reviews.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_28__["default"]
   }, {
-    key: 'fmp_module_video_icon',
+    key: 'rawadd_module_video_icon',
     label: 'Video Icon',
     description: 'Video play button with lightbox popup.',
     icon: lucide_react__WEBPACK_IMPORTED_MODULE_29__["default"]
@@ -6172,7 +6172,7 @@ var ModuleSettings = function ModuleSettings() {
             children: "Toggle all Elementor widgets on or off at once."
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_1__["default"], {
-          id: "fmp_enable_all_widgets",
+          id: "rawadd_enable_all_widgets",
           checked: allEnabled,
           onChange: handleEnableAll
         })]
@@ -6242,13 +6242,13 @@ var ModuleSettings = function ModuleSettings() {
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_2__["default"], {
         label: "Enable Gutenberg Blocks",
-        htmlFor: "fmp_gutenberg_blocks",
+        htmlFor: "rawadd_gutenberg_blocks",
         description: "Toggle Gutenberg block editor support for raw addons items.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_1__["default"], {
-          id: "fmp_gutenberg_blocks",
-          checked: v('fmp_gutenberg_blocks', '1') === '1',
+          id: "rawadd_gutenberg_blocks",
+          checked: v('rawadd_gutenberg_blocks', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_gutenberg_blocks', checked ? '1' : '');
+            return _onChange('rawadd_gutenberg_blocks', checked ? '1' : '');
           }
         })
       })]
@@ -6297,40 +6297,40 @@ var PluginSettings = function PluginSettings() {
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Post Type Slug",
-        htmlFor: "fmp_post_type_slug",
+        htmlFor: "rawadd_post_type_slug",
         description: "The URL slug for raw addons items. After changes, re-save permalinks.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
           type: "text",
-          id: "fmp_post_type_slug",
-          value: v('fmp_post_type_slug', 'raw-addons'),
+          id: "rawadd_post_type_slug",
+          value: v('rawadd_post_type_slug', 'raw-addons'),
           onChange: function onChange(e) {
-            return _onChange('fmp_post_type_slug', e.target.value);
+            return _onChange('rawadd_post_type_slug', e.target.value);
           },
           className: "!w-full max-w-xs !px-3 !py-2 rounded-lg border border-border text-sm"
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Category Slug",
-        htmlFor: "fmp_category_slug",
+        htmlFor: "rawadd_category_slug",
         description: "The URL slug for raw addons categories.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
           type: "text",
-          id: "fmp_category_slug",
-          value: v('fmp_category_slug', 'rawaddons-category'),
+          id: "rawadd_category_slug",
+          value: v('rawadd_category_slug', 'rawaddons-category'),
           onChange: function onChange(e) {
-            return _onChange('fmp_category_slug', e.target.value);
+            return _onChange('rawadd_category_slug', e.target.value);
           },
           className: "!w-full max-w-xs !px-3 !py-2 rounded-lg border border-border text-sm"
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Excerpt Length",
-        htmlFor: "fmp_excerpt_length",
+        htmlFor: "rawadd_excerpt_length",
         description: "Number of words to show in raw addons item excerpts.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
           type: "number",
-          id: "fmp_excerpt_length",
-          value: v('fmp_excerpt_length', '20'),
+          id: "rawadd_excerpt_length",
+          value: v('rawadd_excerpt_length', '20'),
           onChange: function onChange(e) {
-            return _onChange('fmp_excerpt_length', e.target.value);
+            return _onChange('rawadd_excerpt_length', e.target.value);
           },
           className: "!w-20 !px-3 !py-2 rounded-lg border border-border text-sm text-center",
           min: "5",
@@ -6350,46 +6350,46 @@ var PluginSettings = function PluginSettings() {
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Show Featured Image",
-        htmlFor: "fmp_detail_featured_image",
+        htmlFor: "rawadd_detail_featured_image",
         description: "Display the featured image on the single raw addons item page.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: "fmp_detail_featured_image",
-          checked: v('fmp_detail_featured_image', '1') === '1',
+          id: "rawadd_detail_featured_image",
+          checked: v('rawadd_detail_featured_image', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_detail_featured_image', checked ? '1' : '');
+            return _onChange('rawadd_detail_featured_image', checked ? '1' : '');
           }
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Show Price",
-        htmlFor: "fmp_detail_price",
+        htmlFor: "rawadd_detail_price",
         description: "Display the price on the single raw addons item page.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: "fmp_detail_price",
-          checked: v('fmp_detail_price', '1') === '1',
+          id: "rawadd_detail_price",
+          checked: v('rawadd_detail_price', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_detail_price', checked ? '1' : '');
+            return _onChange('rawadd_detail_price', checked ? '1' : '');
           }
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Show Category",
-        htmlFor: "fmp_detail_category",
+        htmlFor: "rawadd_detail_category",
         description: "Display the category on the single raw addons item page.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: "fmp_detail_category",
-          checked: v('fmp_detail_category', '1') === '1',
+          id: "rawadd_detail_category",
+          checked: v('rawadd_detail_category', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_detail_category', checked ? '1' : '');
+            return _onChange('rawadd_detail_category', checked ? '1' : '');
           }
         })
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Show Description",
-        htmlFor: "fmp_detail_description",
+        htmlFor: "rawadd_detail_description",
         description: "Display the full description on the single raw addons item page.",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_2__["default"], {
-          id: "fmp_detail_description",
-          checked: v('fmp_detail_description', '1') === '1',
+          id: "rawadd_detail_description",
+          checked: v('rawadd_detail_description', '1') === '1',
           onChange: function onChange(checked) {
-            return _onChange('fmp_detail_description', checked ? '1' : '');
+            return _onChange('rawadd_detail_description', checked ? '1' : '');
           }
         })
       })]
@@ -6406,14 +6406,14 @@ var PluginSettings = function PluginSettings() {
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_SettingsField__WEBPACK_IMPORTED_MODULE_1__["default"], {
         label: "Custom CSS",
-        htmlFor: "fmp_custom_css",
+        htmlFor: "rawadd_custom_css",
         description: "Add custom CSS rules to override plugin styles.",
         direction: "vertical",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("textarea", {
-          id: "fmp_custom_css",
-          value: v('fmp_custom_css', ''),
+          id: "rawadd_custom_css",
+          value: v('rawadd_custom_css', ''),
           onChange: function onChange(e) {
-            return _onChange('fmp_custom_css', e.target.value);
+            return _onChange('rawadd_custom_css', e.target.value);
           },
           rows: 8,
           className: "!w-full !px-3 !py-2 rounded-lg border border-border text-sm font-mono",
@@ -6611,9 +6611,9 @@ var SetupWizard = function SetupWizard() {
               className: "flex-1 min-w-0",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_1__["default"], {
                 id: "wizard_preloader",
-                checked: v('fmp_preloader', '1') === '1',
+                checked: v('rawadd_preloader', '1') === '1',
                 onChange: function onChange(checked) {
-                  return _onChange('fmp_preloader', checked ? '1' : '');
+                  return _onChange('rawadd_preloader', checked ? '1' : '');
                 }
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
                 className: "text-xs text-body mt-1",
@@ -6632,9 +6632,9 @@ var SetupWizard = function SetupWizard() {
               className: "flex-1 min-w-0",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
                 type: "number",
-                value: v('fmp_excerpt_length', '20'),
+                value: v('rawadd_excerpt_length', '20'),
                 onChange: function onChange(e) {
-                  return _onChange('fmp_excerpt_length', e.target.value);
+                  return _onChange('rawadd_excerpt_length', e.target.value);
                 },
                 className: "!w-20 !px-3 !py-2 rounded-lg border border-border text-sm text-center",
                 min: "5",
@@ -6667,9 +6667,9 @@ var SetupWizard = function SetupWizard() {
               className: "flex-1 min-w-0",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_ColorPicker__WEBPACK_IMPORTED_MODULE_2__["default"], {
                 id: "wizard_primary_color",
-                value: v('fm_primary_color', '#16a34a'),
+                value: v('rawadd_primary_color', '#16a34a'),
                 onChange: function onChange(val) {
-                  return _onChange('fm_primary_color', val);
+                  return _onChange('rawadd_primary_color', val);
                 }
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
                 className: "text-xs text-body mt-1",
@@ -6688,9 +6688,9 @@ var SetupWizard = function SetupWizard() {
               className: "flex-1 min-w-0",
               children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ui_Toggle__WEBPACK_IMPORTED_MODULE_1__["default"], {
                 id: "wizard_featured_image",
-                checked: v('fmp_detail_featured_image', '1') === '1',
+                checked: v('rawadd_detail_featured_image', '1') === '1',
                 onChange: function onChange(checked) {
-                  return _onChange('fmp_detail_featured_image', checked ? '1' : '');
+                  return _onChange('rawadd_detail_featured_image', checked ? '1' : '');
                 }
               }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
                 className: "text-xs text-body mt-1",
@@ -6831,7 +6831,7 @@ var ColorPicker = function ColorPicker(_ref) {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
       className: "flex items-center gap-4",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
-        className: "fmp-color-pill",
+        className: "rawadd-color-pill",
         style: {
           '--swatch-color': value || 'transparent'
         },
@@ -6840,19 +6840,19 @@ var ColorPicker = function ColorPicker(_ref) {
           onClick: function onClick() {
             return setIsOpen(!isOpen);
           },
-          className: "fmp-color-swatch",
+          className: "rawadd-color-swatch",
           "aria-label": "Pick color"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
           type: "text",
           value: inputValue.toUpperCase(),
           onChange: handleTextChange,
           placeholder: "#000000",
-          className: "fmp-color-input",
+          className: "rawadd-color-input",
           maxLength: 7
         }), value && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("button", {
           type: "button",
           onClick: handleClear,
-          className: "fmp-color-clear",
+          className: "rawadd-color-clear",
           "aria-label": "Clear color",
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(lucide_react__WEBPACK_IMPORTED_MODULE_2__["default"], {
             size: 14
@@ -6867,7 +6867,7 @@ var ColorPicker = function ColorPicker(_ref) {
             onClick: function onClick() {
               return handlePresetClick(preset);
             },
-            className: "fmp-color-preset ".concat(isActive ? 'fmp-color-preset-active' : ''),
+            className: "rawadd-color-preset ".concat(isActive ? 'rawadd-color-preset-active' : ''),
             style: {
               '--preset-color': preset
             },
@@ -6966,7 +6966,7 @@ var Toggle = function Toggle(_ref) {
     _ref$disabled = _ref.disabled,
     disabled = _ref$disabled === void 0 ? false : _ref$disabled;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("label", {
-    className: "fmp-toggle ".concat(disabled ? 'opacity-50 pointer-events-none' : ''),
+    className: "rawadd-toggle ".concat(disabled ? 'opacity-50 pointer-events-none' : ''),
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("input", {
       type: "checkbox",
       id: id,
@@ -7152,7 +7152,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 document.addEventListener('DOMContentLoaded', function () {
-  var container = document.getElementById('fmp-settings-root');
+  var container = document.getElementById('rawadd-settings-root');
   if (container) {
     (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_4__.render)(/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.HashRouter, {
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_context_SettingsContext__WEBPACK_IMPORTED_MODULE_0__.SettingsProvider, {
@@ -7292,7 +7292,7 @@ var SEARCH_INDEX = SEARCH_GROUPS.flatMap(function (_ref) {
 var PRO_FEATURES = ['Online Ordering', 'Product Addon', 'Pickup & Delivery', 'Table Reservation', '20+ Menu Layouts', 'Special Menu', 'More Features...'];
 var buildFormData = function buildFormData(data, nonceId, nonce) {
   var formData = new FormData();
-  formData.append('action', 'fmp_save_settings');
+  formData.append('action', 'rawadd_save_settings');
   formData.append(nonceId, nonce);
   var _appendToFormData = function appendToFormData(formData, key, value) {
     if (value === null || value === undefined) {

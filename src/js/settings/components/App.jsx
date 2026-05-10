@@ -70,7 +70,7 @@ const App = () => {
 
 	// Live-update CSS variables when primary color changes.
 	useEffect(() => {
-		const hex = settings.fm_primary_color;
+		const hex = settings.rawadd_primary_color;
 		if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return;
 
 		const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -107,7 +107,7 @@ const App = () => {
 		);
 		root.style.setProperty('--primary-soft', `${hR}, ${sR}%, 97%`);
 		root.style.setProperty('--ring', `${hR}, ${sR}%, ${lR}%`);
-	}, [settings.fm_primary_color]);
+	}, [settings.rawadd_primary_color]);
 
 	// Close search on outside click.
 	useEffect(() => {
@@ -208,7 +208,7 @@ const App = () => {
 		<button
 			onClick={handleSave}
 			disabled={saving}
-			className="fmp-save-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[14px] font-bold hover:bg-primary-dark transition-all disabled:opacity-50 border-none cursor-pointer flex-shrink-0"
+			className="rawadd-save-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[14px] font-bold hover:bg-primary-dark transition-all disabled:opacity-50 border-none cursor-pointer flex-shrink-0"
 			style={{
 				boxShadow:
 					'0 1px 0 rgba(255,255,255,.15) inset, 0 4px 12px -2px hsla(var(--primary), 0.35)',
@@ -224,16 +224,16 @@ const App = () => {
 	);
 
 	return (
-		<div className="fmp-settings min-h-screen bg-background">
+		<div className="rawadd-settings min-h-screen bg-background">
 			{/* ==================== SIDEBAR ==================== */}
 			<aside
-				className={`fmp-sidebar ${sidebarCollapsed ? 'fmp-sidebar--collapsed' : ''}`}
+				className={`rawadd-sidebar ${sidebarCollapsed ? 'rawadd-sidebar--collapsed' : ''}`}
 			>
 				{/* Brand Header */}
 				{!sidebarCollapsed ? (
-					<div className="fmp-brand">
+					<div className="rawadd-brand">
 						<div
-							className="fmp-brand-logo"
+							className="rawadd-brand-logo"
 							aria-hidden="true"
 						>
 							<div className="w-[40px] h-[40px] rounded-[10px] bg-primary flex items-center justify-center text-white font-bold text-lg">
@@ -280,7 +280,7 @@ const App = () => {
 
 				{/* Sidebar Search */}
 				{!sidebarCollapsed && (
-					<div className="fmp-search" ref={searchRef}>
+					<div className="rawadd-search" ref={searchRef}>
 						<div className="relative">
 							<Search
 								size={15}
@@ -298,9 +298,9 @@ const App = () => {
 								onFocus={() => setSearchOpen(true)}
 								onKeyDown={handleSearchKeyDown}
 								placeholder="Search settings..."
-								className="fmp-search-input !pl-[36px] !min-h-[36px] !rounded-[10px]"
+								className="rawadd-search-input !pl-[36px] !min-h-[36px] !rounded-[10px]"
 							/>
-							<span className="fmp-search-kbd">
+							<span className="rawadd-search-kbd">
 								&#8984;K
 							</span>
 						</div>
@@ -352,9 +352,9 @@ const App = () => {
 						if (groupItems.length === 0) return null;
 
 						return (
-							<div key={group} className="fmp-nav-group">
+							<div key={group} className="rawadd-nav-group">
 								{!sidebarCollapsed && (
-									<div className="fmp-nav-group-label">
+									<div className="rawadd-nav-group-label">
 										{group}
 									</div>
 								)}
@@ -382,13 +382,13 @@ const App = () => {
 														? tab.label
 														: undefined
 												}
-												className={`fmp-nav-item w-full flex items-center font-medium h-[38px] text-left text-[14px] border-none rounded-lg mb-0.5 transition-all ${
+												className={`rawadd-nav-item w-full flex items-center font-medium h-[38px] text-left text-[14px] border-none rounded-lg mb-0.5 transition-all ${
 													sidebarCollapsed
 														? 'justify-center px-0'
 														: 'gap-[11px] px-3'
 												} cursor-pointer ${
 													isActive
-														? 'fmp-nav-active bg-primary-soft text-primary'
+														? 'rawadd-nav-active bg-primary-soft text-primary'
 														: 'text-ink-700 hover:bg-ink-50 hover:text-ink-900 bg-transparent'
 												}`}
 												style={{
@@ -443,9 +443,9 @@ const App = () => {
 							href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="fmp-license-card no-underline"
+							className="rawadd-license-card no-underline"
 						>
-							<div className="fmp-license-icon">
+							<div className="rawadd-license-icon">
 								<Sparkles size={16} />
 							</div>
 							<div className="flex-1 min-w-0 relative z-[1]">
@@ -466,12 +466,12 @@ const App = () => {
 			</aside>
 
 			{/* ==================== MAIN AREA ==================== */}
-			<div className="fmp-main-area">
+			<div className="rawadd-main-area">
 				{/* Header / Topbar */}
-				<header className="fmp-header bg-white border-b border-border sticky z-50 !shadow-none">
+				<header className="rawadd-header bg-white border-b border-border sticky z-50 !shadow-none">
 					<div className="flex items-center justify-between px-8 h-[63px]">
 						{/* Breadcrumb */}
-						<div className="fmp-breadcrumb">
+						<div className="rawadd-breadcrumb">
 							<Home size={14} />
 							{breadcrumbs.map((crumb, idx) => (
 								<span
@@ -499,7 +499,7 @@ const App = () => {
 								href="https://www.devofwp.com/docs/raw-addons/"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="fmp-icon-btn no-underline hidden md:grid"
+								className="rawadd-icon-btn no-underline hidden md:grid"
 								title="Documentation"
 							>
 								<HelpCircle size={17} />
@@ -509,13 +509,13 @@ const App = () => {
 								href="https://www.devofwp.com/contact/"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="fmp-icon-btn no-underline hidden md:grid"
+								className="rawadd-icon-btn no-underline hidden md:grid"
 								title="Support"
 							>
 								<LifeBuoy size={17} />
 							</a>
 
-							<div className="fmp-avatar">
+							<div className="rawadd-avatar">
 								{userName.charAt(0).toUpperCase()}
 							</div>
 						</div>
@@ -525,13 +525,13 @@ const App = () => {
 				{/* Content Body */}
 				<div className="px-8 py-8 settings-content-inner">
 					{/* Page Header */}
-					<div className="fmp-page-header">
+					<div className="rawadd-page-header">
 						<div>
-							<h1 className="fmp-page-title">
+							<h1 className="rawadd-page-title">
 								{currentPageMeta.title}
 							</h1>
 							{currentPageMeta.description && (
-								<p className="fmp-page-desc">
+								<p className="rawadd-page-desc">
 									{currentPageMeta.description}
 								</p>
 							)}

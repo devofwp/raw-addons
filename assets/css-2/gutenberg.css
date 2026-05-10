@@ -1414,10 +1414,10 @@ article:hover .blog-post-meta ul li.edit-link {
   padding-bottom: 0;
 }
 .blog-post-meta ul li a:hover {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .blog-post-meta ul li.author a {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .blog-post-meta ul li.author a:hover {
   color: var(--raw-addons-primary-dark, #da0c0c);
@@ -1437,17 +1437,17 @@ article:hover .blog-post-meta ul li.edit-link {
   gap: 5px;
 }
 .meta-style-border .blog-post-meta ul li:not(.category, .tag) {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
   border: 1px solid var(--raw-addons-border-color, #e7e7e7);
   border-radius: 6px;
   min-height: 32px;
   padding: 0 12px;
 }
 .meta-style-border .blog-post-meta ul li:not(.category, .tag) a {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-border .blog-post-meta ul li:not(.category, .tag) a:hover {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-border .blog-post-meta ul li:is(.category, .tag) {
   padding: 0;
@@ -1467,10 +1467,10 @@ article:hover .blog-post-meta ul li.edit-link {
   font-size: 14px;
   font-weight: 500;
   padding: 4px 12px;
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-border .blog-post-meta ul li:is(.category, .tag) a:hover {
-  background-color: var(--raw-addons-primary-color, #dd3333);
+  background-color: var(--rawadd-primary-color, #dd3333);
   color: #FFFFFF;
 }
 .meta-style-pipe .blog-post-meta li:not(:last-child)::after {
@@ -1499,13 +1499,13 @@ article:hover .blog-post-meta ul li.edit-link {
   padding: 4px 12px;
   margin: 0;
   transition: all 320ms ease;
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-dash-bg .blog-post-meta li:not(.category, .tag):before {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-dash-bg .blog-post-meta li:not(.category, .tag) a {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-dash-bg .blog-post-meta li:not(.category, .tag) a:hover {
   color: var(--raw-addons-title-color, #111111);
@@ -1521,10 +1521,10 @@ article:hover .blog-post-meta ul li.edit-link {
   position: relative;
   background-color: var(--raw-addons-gray10, #f8f8f8);
   border-radius: 6px;
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .meta-style-dash-bg .blog-post-meta li:is(.category, .tag) a:hover {
-  background-color: var(--raw-addons-primary-color, #dd3333);
+  background-color: var(--rawadd-primary-color, #dd3333);
   color: #FFFFFF;
 }
 .meta-style-dash-bg .blog-post-meta li:is(.category, .tag)::before {
@@ -1546,7 +1546,7 @@ article:hover .blog-post-meta ul li.edit-link {
   font-size: 24px;
 }
 .pagination-list li.active a {
-  background-color: var(--raw-addons-primary-color, #dd3333);
+  background-color: var(--rawadd-primary-color, #dd3333);
   color: #FFFFFF;
 }
 .pagination-list a {
@@ -1562,7 +1562,7 @@ article:hover .blog-post-meta ul li.edit-link {
   border-radius: 50%;
 }
 .pagination-list a:hover {
-  background-color: var(--raw-addons-primary-color, #dd3333);
+  background-color: var(--rawadd-primary-color, #dd3333);
   color: #FFFFFF;
 }
 
@@ -1611,7 +1611,7 @@ article:hover .blog-post-meta ul li.edit-link {
 }
 .separate-meta .meta-inner:not(.taxonomy) a:hover,
 .separate-meta .meta-inner.taxonomy a a:hover {
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .separate-meta .taxonomy-links a {
   position: relative;
@@ -1646,14 +1646,14 @@ article:hover .blog-post-meta ul li.edit-link {
 }
 .above-meta-style-border .separate-meta a {
   height: 100%;
-  border: 1px solid var(--raw-addons-primary-color, #dd3333);
+  border: 1px solid var(--rawadd-primary-color, #dd3333);
   padding: 4px 10px;
   line-height: 1.2;
   background: #FFFFFF;
-  color: var(--raw-addons-primary-color, #dd3333);
+  color: var(--rawadd-primary-color, #dd3333);
 }
 .above-meta-style-border .separate-meta a:hover {
-  background-color: var(--raw-addons-primary-color, #dd3333);
+  background-color: var(--rawadd-primary-color, #dd3333);
   color: #FFFFFF;
 }
 
@@ -1775,7 +1775,7 @@ article:hover .blog-post-meta ul li.edit-link {
 }
 .post-thumbnail-wrap .post-thumbnail .raw-addons-popup-video:hover {
   color: #FFFFFF;
-  background: var(--raw-addons-primary-color, #dd3333);
+  background: var(--rawadd-primary-color, #dd3333);
 }
 .post-thumbnail-wrap .post-thumbnail .raw-addons-popup-video i {
   margin-left: 4px;
@@ -1960,7 +1960,7 @@ article:hover .blog-post-meta ul li.edit-link {
   width: 30px;
   height: 4px;
   border-radius: 10px;
-  background: var(--raw-addons-primary-color, #dd3333);
+  background: var(--rawadd-primary-color, #dd3333);
   position: absolute;
   left: 0;
   bottom: 0;

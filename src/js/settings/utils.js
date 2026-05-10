@@ -137,7 +137,7 @@ export const PRO_FEATURES = [
 
 export const buildFormData = (data, nonceId, nonce) => {
 	const formData = new FormData();
-	formData.append('action', 'fmp_save_settings');
+	formData.append('action', 'rawadd_save_settings');
 	formData.append(nonceId, nonce);
 
 	const appendToFormData = (formData, key, value) => {

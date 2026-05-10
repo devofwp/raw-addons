@@ -19,7 +19,7 @@ $breakpoints: ('sm': $sm, 'md': $md, 'lg': $lg, 'xl': $xl);
 //Colours
 //TODO: Need to implementor color from plugin settings later
 
-$primary_color: var(--raw-addons-primary-color, #dd3333);
+$primary_color: var(--rawadd-primary-color, #dd3333);
 $secondary_color: var(--raw-addons-secondary-color, #111111);
 $primary_dark: var(--raw-addons-primary-dark, #da0c0c);
 $primary_light: var(--raw-addons-primary-light, #ff3838);

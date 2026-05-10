@@ -21,7 +21,7 @@ class SettingsController {
 
 	public function __construct() {
 		add_action( 'wp_ajax_raw_addons_save_block_settings', [ $this, 'raw_addons_save_block_settings' ] );
-		add_action( 'wp_ajax_fmp_save_settings', [ $this, 'save_settings' ] );
+		add_action( 'wp_ajax_rawadd_save_settings', [ $this, 'save_settings' ] );
 	}
 
 	public function raw_addons_save_block_settings() {

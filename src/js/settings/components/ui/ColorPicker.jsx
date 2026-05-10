@@ -60,13 +60,13 @@ const ColorPicker = ({ id, value = '', onChange }) => {
 		<div ref={wrapperRef} className="relative inline-block" id={id}>
 			<div className="flex items-center gap-4">
 				<div
-					className="fmp-color-pill"
+					className="rawadd-color-pill"
 					style={{ '--swatch-color': value || 'transparent' }}
 				>
 					<button
 						type="button"
 						onClick={() => setIsOpen(!isOpen)}
-						className="fmp-color-swatch"
+						className="rawadd-color-swatch"
 						aria-label="Pick color"
 					/>
 					<input
@@ -74,14 +74,14 @@ const ColorPicker = ({ id, value = '', onChange }) => {
 						value={inputValue.toUpperCase()}
 						onChange={handleTextChange}
 						placeholder="#000000"
-						className="fmp-color-input"
+						className="rawadd-color-input"
 						maxLength={7}
 					/>
 					{value && (
 						<button
 							type="button"
 							onClick={handleClear}
-							className="fmp-color-clear"
+							className="rawadd-color-clear"
 							aria-label="Clear color"
 						>
 							<X size={14} />
@@ -97,7 +97,7 @@ const ColorPicker = ({ id, value = '', onChange }) => {
 								key={preset}
 								type="button"
 								onClick={() => handlePresetClick(preset)}
-								className={`fmp-color-preset ${isActive ? 'fmp-color-preset-active' : ''}`}
+								className={`rawadd-color-preset ${isActive ? 'rawadd-color-preset-active' : ''}`}
 								style={{ '--preset-color': preset }}
 								aria-label={`Select ${preset}`}
 							/>

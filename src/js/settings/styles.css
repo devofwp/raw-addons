@@ -88,7 +88,7 @@
 }
 
 @layer base {
-	.fmp-settings * {
+	.rawadd-settings * {
 		@apply border-border;
 		box-sizing: border-box;
 	}
@@ -98,7 +98,7 @@
    Layout & Wrapper
    ============================================ */
 
-.fmp-settings {
+.rawadd-settings {
 	font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 		"Helvetica Neue", Arial, sans-serif;
 	font-size: 14px;
@@ -109,7 +109,7 @@
 }
 
 /* Full-width: remove WP default content padding */
-#fmp-settings-root {
+#rawadd-settings-root {
 	margin-left: -20px;
 
 	@media (max-width:782px) {
@@ -120,14 +120,14 @@
 /*Position Fixed Style*/
 
 @media (min-width: 960px) {
-	#fmp-settings-root {
+	#rawadd-settings-root {
 		position: fixed;
 		width: calc(100% - 160px);
 
 		.folded & {
 			width: calc(100% - 36px);
 		}
-		.fmp-main-area {
+		.rawadd-main-area {
 			height: calc(100vh - 32px);
 			display: flex;
 			flex-direction: column;
@@ -146,12 +146,12 @@
    Sidebar & Main Area
    ============================================ */
 
-.fmp-settings {
+.rawadd-settings {
 	display: flex;
 	min-height: calc(100vh - 32px);
 }
 
-.fmp-sidebar {
+.rawadd-sidebar {
 	position: sticky;
 	top: 32px;
 	width: var(--sidebar-w);
@@ -172,7 +172,7 @@
 	}
 }
 
-.fmp-sidebar.fmp-sidebar--collapsed {
+.rawadd-sidebar.rawadd-sidebar--collapsed {
 	width: 64px;
 }
 
@@ -180,7 +180,7 @@
    Sidebar Brand Header
    ============================================ */
 
-.fmp-brand {
+.rawadd-brand {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -189,7 +189,7 @@
 	flex-shrink: 0;
 }
 
-.fmp-brand-logo {
+.rawadd-brand-logo {
 	width: 40px;
 	height: 40px;
 	border-radius: 10px;
@@ -200,7 +200,7 @@
 	position: relative;
 }
 
-.fmp-brand-logo::after {
+.rawadd-brand-logo::after {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -213,12 +213,12 @@
    Sidebar Search
    ============================================ */
 
-.fmp-search {
+.rawadd-search {
 	padding: 14px 16px 6px;
 	flex-shrink: 0;
 }
 
-.fmp-search-input {
+.rawadd-search-input {
 	width: 100%;
 	height: 38px;
 	padding: 0 40px 0 36px;
@@ -233,15 +233,15 @@
 	outline: none;
 }
 
-.fmp-search-input::placeholder { color: hsl(var(--muted-foreground)); }
+.rawadd-search-input::placeholder { color: hsl(var(--muted-foreground)); }
 
-.fmp-search-input:focus {
+.rawadd-search-input:focus {
 	background: white;
 	border-color: hsla(var(--primary), 0.3);
 	box-shadow: 0 0 0 3px hsla(var(--primary), 0.08);
 }
 
-.fmp-search-kbd {
+.rawadd-search-kbd {
 	position: absolute;
 	right: 10px;
 	top: 50%;
@@ -261,15 +261,15 @@
    Nav Groups
    ============================================ */
 
-.fmp-nav-group {
+.rawadd-nav-group {
 	margin-top: 14px;
 }
 
-.fmp-nav-group:first-child {
+.rawadd-nav-group:first-child {
 	margin-top: 6px;
 }
 
-.fmp-nav-group-label {
+.rawadd-nav-group-label {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -281,7 +281,7 @@
 	color: hsl(var(--muted-foreground));
 }
 
-.fmp-nav-group-label::after {
+.rawadd-nav-group-label::after {
 	content: '';
 	flex: 1;
 	height: 1px;
@@ -292,11 +292,11 @@
    Nav Item Active Indicator
    ============================================ */
 
-.fmp-nav-active {
+.rawadd-nav-active {
 	position: relative;
 }
 
-.fmp-nav-active::before {
+.rawadd-nav-active::before {
 	content: '';
 	position: absolute;
 	left: -10px;
@@ -311,7 +311,7 @@
    License Footer Card
    ============================================ */
 
-.fmp-license-card {
+.rawadd-license-card {
 	padding: 12px 12px 12px 13px;
 	border-radius: var(--radius-lg);
 	background: white;
@@ -324,7 +324,7 @@
 	overflow: hidden;
 }
 
-.fmp-license-card::before {
+.rawadd-license-card::before {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -332,7 +332,7 @@
 	pointer-events: none;
 }
 
-.fmp-license-icon {
+.rawadd-license-icon {
 	width: 34px;
 	height: 34px;
 	border-radius: 9px;
@@ -350,7 +350,7 @@
    Breadcrumb
    ============================================ */
 
-.fmp-breadcrumb {
+.rawadd-breadcrumb {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -362,7 +362,7 @@
 	}
 }
 
-.fmp-breadcrumb .here {
+.rawadd-breadcrumb .here {
 	color: hsl(var(--title));
 	font-weight: 600;
 }
@@ -371,7 +371,7 @@
    Page Header
    ============================================ */
 
-.fmp-page-header {
+.rawadd-page-header {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -384,7 +384,7 @@
 	}
 }
 
-.fmp-page-title {
+.rawadd-page-title {
 	font-size: 26px;
 	font-weight: 800;
 	color: hsl(var(--title));
@@ -393,7 +393,7 @@
 	margin: 0;
 }
 
-.fmp-page-desc {
+.rawadd-page-desc {
 	color: hsl(var(--muted-foreground));
 	font-size: 14px;
 	margin-top: 6px;
@@ -404,7 +404,7 @@
    Icon Button (header)
    ============================================ */
 
-.fmp-icon-btn {
+.rawadd-icon-btn {
 	width: 36px;
 	height: 36px;
 	border-radius: 9px;
@@ -418,7 +418,7 @@
 	position: relative;
 }
 
-.fmp-icon-btn:hover {
+.rawadd-icon-btn:hover {
 	border-color: hsl(var(--muted-foreground));
 	color: hsl(var(--title));
 }
@@ -427,7 +427,7 @@
    User Avatar
    ============================================ */
 
-.fmp-avatar {
+.rawadd-avatar {
 	width: 36px;
 	height: 36px;
 	border-radius: 50%;
@@ -446,15 +446,15 @@
    Chevron Animation
    ============================================ */
 
-.fmp-chevron {
+.rawadd-chevron {
 	transition: transform .22s var(--ease);
 }
 
-.fmp-chevron-open {
+.rawadd-chevron-open {
 	transform: rotate(90deg);
 }
 
-.fmp-main-area {
+.rawadd-main-area {
 	flex: 1;
 	min-width: 0;
 }
@@ -479,7 +479,7 @@
    Header
    ============================================ */
 
-.fmp-header {
+.rawadd-header {
 	top: 32px;
 	@media (max-width: 782px) {
 		top: 46px;
@@ -494,13 +494,13 @@
    Form Elements
    ============================================ */
 
-.fmp-settings input[type="text"],
-.fmp-settings input[type="number"],
-.fmp-settings input[type="email"],
-.fmp-settings input[type="url"],
-.fmp-settings input[type="search"],
-.fmp-settings textarea,
-.fmp-settings select {
+.rawadd-settings input[type="text"],
+.rawadd-settings input[type="number"],
+.rawadd-settings input[type="email"],
+.rawadd-settings input[type="url"],
+.rawadd-settings input[type="search"],
+.rawadd-settings textarea,
+.rawadd-settings select {
 	border-color: hsl(var(--border));
 	box-shadow: none;
 	height: auto;
@@ -509,20 +509,20 @@
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.fmp-settings input[type="text"]:focus,
-.fmp-settings input[type="number"]:focus,
-.fmp-settings input[type="email"]:focus,
-.fmp-settings input[type="url"]:focus,
-.fmp-settings textarea:focus,
-.fmp-settings select:focus {
+.rawadd-settings input[type="text"]:focus,
+.rawadd-settings input[type="number"]:focus,
+.rawadd-settings input[type="email"]:focus,
+.rawadd-settings input[type="url"]:focus,
+.rawadd-settings textarea:focus,
+.rawadd-settings select:focus {
 	border-color: hsl(var(--ring));
 	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
 	outline: none;
 }
 
-.fmp-settings button,
-.fmp-settings a,
-.fmp-settings select {
+.rawadd-settings button,
+.rawadd-settings a,
+.rawadd-settings select {
 	transition: all 0.15s ease;
 }
 
@@ -530,11 +530,11 @@
    Save Button
    ============================================ */
 
-.fmp-save-btn {
+.rawadd-save-btn {
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.fmp-save-btn:hover:not(:disabled) {
+.rawadd-save-btn:hover:not(:disabled) {
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
@@ -542,17 +542,17 @@
    Scrollbar
    ============================================ */
 
-.fmp-settings ::-webkit-scrollbar {
+.rawadd-settings ::-webkit-scrollbar {
 	width: 6px;
 	height: 6px;
 }
 
-.fmp-settings ::-webkit-scrollbar-track {
+.rawadd-settings ::-webkit-scrollbar-track {
 	background: hsl(var(--muted));
 	border-radius: 3px;
 }
 
-.fmp-settings ::-webkit-scrollbar-thumb {
+.rawadd-settings ::-webkit-scrollbar-thumb {
 	background: #cbd5e1;
 	border-radius: 3px;
 }
@@ -561,7 +561,7 @@
    Toggle Switch
    ============================================ */
 
-.fmp-toggle {
+.rawadd-toggle {
 	position: relative;
 	display: inline-block;
 	width: 40px;
@@ -569,13 +569,13 @@
 	flex-shrink: 0;
 }
 
-.fmp-toggle input {
+.rawadd-toggle input {
 	opacity: 0;
 	width: 0;
 	height: 0;
 }
 
-.fmp-toggle .slider {
+.rawadd-toggle .slider {
 	position: absolute;
 	cursor: pointer;
 	inset: 0;
@@ -584,7 +584,7 @@
 	border-radius: 22px;
 }
 
-.fmp-toggle .slider::before {
+.rawadd-toggle .slider::before {
 	position: absolute;
 	content: "";
 	height: 18px;
@@ -597,16 +597,16 @@
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.fmp-toggle input:checked + .slider {
+.rawadd-toggle input:checked + .slider {
 	background-color: hsl(var(--primary));
 	box-shadow: 0 0 0 3px hsla(var(--primary), 0.08);
 }
 
-.fmp-toggle input:checked + .slider::before {
+.rawadd-toggle input:checked + .slider::before {
 	transform: translateX(18px);
 }
 
-.fmp-toggle input:focus + .slider {
+.rawadd-toggle input:focus + .slider {
 	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
 }
 
@@ -614,25 +614,25 @@
    Color Picker (react-colorful)
    ============================================ */
 
-.fmp-settings .react-colorful {
+.rawadd-settings .react-colorful {
 	width: 220px;
 	height: auto;
 	gap: 8px;
 }
 
-.fmp-settings .react-colorful__saturation {
+.rawadd-settings .react-colorful__saturation {
 	height: 160px;
 	border-radius: 8px;
 	border-bottom: none;
 }
 
-.fmp-settings .react-colorful__hue {
+.rawadd-settings .react-colorful__hue {
 	height: 12px;
 	border-radius: 6px;
 }
 
-.fmp-settings .react-colorful__saturation-pointer,
-.fmp-settings .react-colorful__hue-pointer {
+.rawadd-settings .react-colorful__saturation-pointer,
+.rawadd-settings .react-colorful__hue-pointer {
 	width: 18px;
 	height: 18px;
 	border: 2px solid white;
@@ -641,7 +641,7 @@
 
 /* Color Picker - Pill Input */
 
-.fmp-color-pill {
+.rawadd-color-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0;
@@ -653,12 +653,12 @@
 	transition: border-color 0.15s ease;
 }
 
-.fmp-color-pill:focus-within {
+.rawadd-color-pill:focus-within {
 	border-color: hsl(var(--ring));
 	box-shadow: 0 0 0 3px hsla(var(--ring), 0.1);
 }
 
-.fmp-color-swatch {
+.rawadd-color-swatch {
 	width: 40px;
 	height: 32px;
 	border-radius: 999px 0 0 999px;
@@ -670,11 +670,11 @@
 	transition: opacity 0.15s ease;
 }
 
-.fmp-color-swatch:hover {
+.rawadd-color-swatch:hover {
 	opacity: 0.85;
 }
 
-.fmp-color-input {
+.rawadd-color-input {
 	width: 82px !important;
 	border: none !important;
 	background: transparent !important;
@@ -690,12 +690,12 @@
 	line-height: normal !important;
 }
 
-.fmp-color-input::placeholder {
+.rawadd-color-input::placeholder {
 	color: hsl(var(--muted-foreground));
 	text-transform: none;
 }
 
-.fmp-color-clear {
+.rawadd-color-clear {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -711,14 +711,14 @@
 	transition: color 0.15s ease, background 0.15s ease;
 }
 
-.fmp-color-clear:hover {
+.rawadd-color-clear:hover {
 	color: hsl(var(--destructive));
 	background: hsl(var(--muted));
 }
 
 /* Color Picker - Preset Swatches */
 
-.fmp-color-preset {
+.rawadd-color-preset {
 	width: 32px;
 	height: 32px;
 	border-radius: 6px;
@@ -731,11 +731,11 @@
 	outline: none;
 }
 
-.fmp-color-preset:hover {
+.rawadd-color-preset:hover {
 	transform: scale(1.1);
 }
 
-.fmp-color-preset-active {
+.rawadd-color-preset-active {
 	border-color: hsl(var(--muted));
 	box-shadow: 0 0 0 2px var(--preset-color), 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -744,11 +744,11 @@
    Content Transition
    ============================================ */
 
-.fmp-settings main > * {
-	animation: fmp-fade-in 0.15s ease;
+.rawadd-settings main > * {
+	animation: rawadd-fade-in 0.15s ease;
 }
 
-@keyframes fmp-fade-in {
+@keyframes rawadd-fade-in {
 	from {
 		opacity: 0;
 	}
@@ -761,11 +761,11 @@
    Wizard Steps
    ============================================ */
 
-.fmp-wizard-step {
+.rawadd-wizard-step {
 	position: relative;
 }
 
-.fmp-wizard-step::before {
+.rawadd-wizard-step::before {
 	content: '';
 	position: absolute;
 	left: 19px;
@@ -775,10 +775,10 @@
 	background: hsl(var(--border));
 }
 
-.fmp-wizard-step:last-child::before {
+.rawadd-wizard-step:last-child::before {
 	display: none;
 }
 
-.fmp-wizard-step-done::before {
+.rawadd-wizard-step-done::before {
 	background: hsl(var(--primary));
 }

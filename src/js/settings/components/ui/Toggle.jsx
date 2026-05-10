@@ -1,6 +1,6 @@
 const Toggle = ({ id, checked, onChange, disabled = false }) => {
 	return (
-		<label className={`fmp-toggle ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>
+		<label className={`rawadd-toggle ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>
 			<input
 				type="checkbox"
 				id={id}

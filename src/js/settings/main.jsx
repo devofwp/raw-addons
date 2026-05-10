@@ -5,7 +5,7 @@ import App from './components/App';
 import './styles.css';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const container = document.getElementById('fmp-settings-root');
+	const container = document.getElementById('rawadd-settings-root');
 
 	if (container) {
 		render(

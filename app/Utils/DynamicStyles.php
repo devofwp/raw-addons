@@ -63,7 +63,7 @@ class DynamicStyles {
 		ob_start(); ?>
 
         :root {
-        --raw-addons-primary-color: <?php echo esc_html( $primary_color ); ?>;
+        --rawadd-primary-color: <?php echo esc_html( $primary_color ); ?>;
         --raw-addons-primary-dark: <?php echo esc_html( $primary_dark ); ?>;
         --raw-addons-primary-light: <?php echo esc_html( $primary_light ); ?>;
         --raw-addons-secondary-color: <?php echo esc_html( $secondary_color ); ?>;

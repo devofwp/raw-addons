@@ -27,7 +27,7 @@ Section Title
         font-family: cursive, sans-serif;
         font-size: 100px;
         line-height: 130px;
-        color: var(--raw-addons-primary-light2);
+        color: var(--rawadd-primary-color);
         pointer-events: none;
         word-break: break-all;
         font-weight: bold;
@@ -45,28 +45,22 @@ Section Title
         -webkit-text-stroke-width: 1px;
     }
 
-    .top-sub-title-wrap {
-        display: inline-block;
-    }
 
     .top-sub-title {
         font-size: 15px;
         line-height: 25px;
-        align-items: center;
         margin-bottom: 10px;
-        font-family: var(--raw-addons-heading-font);
         text-transform: uppercase;
         color: $primary_color;
         font-weight: 500;
         letter-spacing: 1.1px;
         gap: 5px;
-        display: flex;
+        i {
+            font-size: 7px;
+            margin-right: 5px;
+        }
     }
 
-    .top-sub-title i {
-        font-size: 7px;
-        margin-right: 5px;
-    }
 
     .main-title {
         font-size: 28px;
@@ -117,7 +111,6 @@ Section Title
 
 /*===============================
   Style 1 — Classic (default)
-  Clean layout, no extra decoration.
 ================================*/
 .layout-1 .section-title-wrapper {
     .top-sub-title {
@@ -128,15 +121,14 @@ Section Title
 /*===============================
   Style 2 — Centered with underline accent
 ================================*/
-.layout-2 .section-title-wrapper {
-    text-align: center;
-
-    .top-sub-title-wrap {
-        display: block;
+.layout-2 {
+    .section-title-wrapper {
+        text-align: center;
     }
 
-    .top-sub-title {
-        justify-content: center;
+    .top-sub-title,
+    .top-sub-title-wrap {
+        display: block;
     }
 
     .main-title {
@@ -157,6 +149,18 @@ Section Title
             border-radius: 2px;
         }
     }
+
+    &.align-left .main-title::after{
+        left: 0;
+        right: auto;
+        transform: translateX(0);
+    }
+
+    &.align-right .main-title::after{
+        left: auto;
+        right: 0;
+        transform: translateX(0);
+    }
 }
 
 /*===============================
@@ -175,6 +179,7 @@ Section Title
     .main-title {
         margin-bottom: 10px;
     }
+
 }
 
 /*===============================
@@ -207,10 +212,9 @@ Section Title
         margin-bottom: 10px;
     }
 
-    .description {
+    .description p {
         max-width: 640px;
-        margin-left: auto;
-        margin-right: auto;
+        display: inline-block;
     }
 }
 
@@ -240,10 +244,9 @@ Section Title
         margin-bottom: 12px;
     }
 
-    .description {
+    .description p {
         max-width: 640px;
-        margin-left: auto;
-        margin-right: auto;
+        display: inline-block;
     }
 }
 

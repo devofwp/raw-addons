@@ -24,26 +24,30 @@ export function cssSourceMap(scssEntries: Record<string, string> = {}): Plugin {
                 const cssFilePath = path.resolve(outDir, cssFileName);
                 const mapFilePath = `${cssFilePath}.map`;
 
-                // Skip if source map already exists
-                if (fs.existsSync(mapFilePath)) {
-                    continue;
-                }
-
                 const entryKey = cssFileName.replace(/\.css$/, "");
                 const scssSrc = scssEntries[entryKey];
 
                 if (scssSrc) {
-                    // Standalone SCSS entry: compile with source maps
+                    // Always recompile from SCSS — never trust a leftover .map.
+                    // Vite's CSS pipeline (LightningCSS) rewrites the emitted
+                    // .css after sass runs, so a previous build's .map describes
+                    // bytes that no longer exist on disk. Overwrite both files
+                    // from the same sass.compile() so they stay in lockstep.
                     const result = sass.compile(path.resolve(scssSrc), {
                         sourceMap: true,
                         sourceMapIncludeSources: true,
                         style: "compressed",
                     });
 
+                    fs.writeFileSync(cssFilePath, result.css);
+
                     if (result.sourceMap) {
                         fs.writeFileSync(mapFilePath, JSON.stringify(result.sourceMap));
                     }
                 } else {
+                    if (fs.existsSync(mapFilePath)) {
+                        continue;
+                    }
                     // CSS extracted from JS entry: generate identity source map
                     const cssContent = fs.readFileSync(cssFilePath, "utf-8");
                     const lines = cssContent.split("\n");
