@@ -1,6 +1,4 @@
-import {Button, Checkbox, Space, Spin, Switch} from "antd";
 import React, {useEffect, useState} from "react";
-import {Tabs} from 'antd';
 import {toast} from "sonner";
 import {TabPanel} from "@wordpress/components";
 import GeneralSettings from './tab/GeneralSettings'

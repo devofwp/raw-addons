@@ -1,28 +1,38 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import path, {resolve} from 'path'
-
-const isWatch = process.argv.includes('--watch')
-console.log({isWatch})
+// @ts-ignore
+import path from "path"
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+import { viteStaticCopy } from "vite-plugin-static-copy";
+import { cssSourceMap } from "./devTools/vitePlugin/cssSourceMap";
+import { wrapSpecificFilesInIIFE } from "./devTools/vitePlugin/wrapIIFE";
 
 export default defineConfig({
     plugins: [
-        react()
+        react(),
+        tailwindcss(),
+       /* viteStaticCopy({
+            targets: [
+                {
+                    src: "src/images/",   // source folder
+                    dest: "./",            // destination inside "assets/"
+                },
+            ],
+        }),*/
+        //wrapSpecificFilesInIIFE(["admin/js/settings"]),
+        cssSourceMap({
+            "css/style": "src/sass/style.scss",
+            "css/el-editor": "src/sass/admin/el-editor.scss",
+        }),
     ],
-    publicDir: false,
-    resolve: {
-        alias: {
-            '@': resolve(__dirname, 'src'),
-        },
-    },
     build: {
-        manifest: 'manifest.json',
-        outDir: 'build',
         sourcemap: true,
-        cssCodeSplit: true,
-        emptyOutDir: true,
-        assetsInlineLimit: 0,
+        outDir: 'build', // compiled files output
         rollupOptions: {
+            onwarn(warning, warn) {
+                if (warning.code === 'FILE_NAME_CONFLICT') return;
+                warn(warning);
+            },
             input: {
                 settings: path.resolve(__dirname, 'src/js/settings/main.jsx'),
                 'admin-js': path.resolve(__dirname, 'src/js/admin/admin.js'),
@@ -31,10 +41,8 @@ export default defineConfig({
                 'gsap-scrolltrigger': path.resolve(__dirname, 'src/js/frontend/gsap-scrolltrigger.js'),
 
                 'style': path.resolve(__dirname, 'src/sass/style.scss'), //main style
-                //'meta-style': path.resolve(__dirname, 'src/sass/meta-style.scss'), //meta
                 'el-editor': path.resolve(__dirname, 'src/sass/admin/el-editor.scss'), //elementor editor
             },
-
             output: {
                 entryFileNames: 'js/[name].js',
 
@@ -50,15 +58,9 @@ export default defineConfig({
             },
         },
     },
-
-    css: {
-        devSourcemap: true,
-        url: false,
-        preprocessorOptions: {
-            scss: {
-                sourceMap: isWatch,
-                sourceMapIncludeSources: isWatch,
-            },
+    resolve: {
+        alias: {
+            '@': path.resolve(__dirname, 'src'),
         },
     },
-})
+});

@@ -1,44 +1,90 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4 — preflight intentionally NOT imported (matches old v3 corePlugins.preflight:false) */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-@layer base {
-	:root {
-		--title: 220, 15%, 13%;
-		--body: 215, 15%, 30%;
-		--background: 240deg 25% 96.86%;
-		--foreground: 222.2 84% 4.9%;
-		--card: 0 0% 100%;
-		--card-foreground: 222.2 84% 4.9%;
-		--popover: 0 0% 100%;
-		--popover-foreground: 222.2 84% 4.9%;
-		--primary: 142, 71%, 35%;
-		--primary-dark: 142, 71%, 30%;
-		--primary-light: 142deg 71% 45%;
-		--primary-soft: 142, 76%, 96%;
-		--primary-foreground: 0 0% 100%;
-		--secondary: 210 40% 96.1%;
-		--secondary-foreground: 222.2 47.4% 11.2%;
-		--muted: 220, 20%, 96%;
-		--muted-foreground: 215.4 16.3% 46.9%;
-		--accent: 210 40% 96.1%;
-		--accent-foreground: 222.2 47.4% 11.2%;
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 210 40% 98%;
-		--border: 246.67deg 20% 91.18%;
-		--input: 214.3 31.8% 91.4%;
-		--ring: 142, 71%, 35%;
-		--radius: 10px;
-		--radius-lg: 14px;
-		--radius-sm: 8px;
-		--success: 152, 69%, 31%;
+@theme inline {
+	--color-border: hsl(var(--border));
+	--color-input: hsl(var(--input));
+	--color-ring: hsl(var(--ring));
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
 
-		/* Layout */
-		--sidebar-w: 288px;
+	--color-primary: hsl(var(--primary));
+	--color-primary-foreground: hsl(var(--primary-foreground));
+	--color-primary-dark: hsl(var(--primary-dark));
+	--color-primary-light: hsl(var(--primary-light));
+	--color-primary-soft: hsl(var(--primary-soft));
 
-		/* Motion */
-		--ease: cubic-bezier(.22,.61,.36,1);
-	}
+	--color-secondary: hsl(var(--secondary));
+	--color-secondary-foreground: hsl(var(--secondary-foreground));
+
+	--color-destructive: hsl(var(--destructive));
+	--color-destructive-foreground: hsl(var(--destructive-foreground));
+
+	--color-muted: hsl(var(--muted));
+	--color-muted-foreground: hsl(var(--muted-foreground));
+
+	--color-accent: hsl(var(--accent));
+	--color-accent-foreground: hsl(var(--accent-foreground));
+
+	--color-card: hsl(var(--card));
+	--color-card-foreground: hsl(var(--card-foreground));
+
+	--color-title: hsl(var(--title));
+	--color-body: hsl(var(--body));
+
+	--color-ink-50: #f8fafc;
+	--color-ink-100: #f1f5f9;
+	--color-ink-200: #e2e8f0;
+	--color-ink-300: #cbd5e1;
+	--color-ink-400: #94a3b8;
+	--color-ink-500: #64748b;
+	--color-ink-600: #475569;
+	--color-ink-700: #334155;
+	--color-ink-800: #1e293b;
+	--color-ink-900: #0f172a;
+
+	--radius-sm: 8px;
+	--radius-md: 10px;
+	--radius-lg: 14px;
+}
+
+:root {
+	--title: 220, 15%, 13%;
+	--body: 215, 15%, 30%;
+	--background: 240deg 25% 96.86%;
+	--foreground: 222.2 84% 4.9%;
+	--card: 0 0% 100%;
+	--card-foreground: 222.2 84% 4.9%;
+	--popover: 0 0% 100%;
+	--popover-foreground: 222.2 84% 4.9%;
+	--primary: 142, 71%, 35%;
+	--primary-dark: 142, 71%, 30%;
+	--primary-light: 142deg 71% 45%;
+	--primary-soft: 142, 76%, 96%;
+	--primary-foreground: 0 0% 100%;
+	--secondary: 210 40% 96.1%;
+	--secondary-foreground: 222.2 47.4% 11.2%;
+	--muted: 220, 20%, 96%;
+	--muted-foreground: 215.4 16.3% 46.9%;
+	--accent: 210 40% 96.1%;
+	--accent-foreground: 222.2 47.4% 11.2%;
+	--destructive: 0 84.2% 60.2%;
+	--destructive-foreground: 210 40% 98%;
+	--border: 246.67deg 20% 91.18%;
+	--input: 214.3 31.8% 91.4%;
+	--ring: 142, 71%, 35%;
+	--radius: 10px;
+	--radius-lg: 14px;
+	--radius-sm: 8px;
+	--success: 152, 69%, 31%;
+
+	/* Layout */
+	--sidebar-w: 288px;
+
+	/* Motion */
+	--ease: cubic-bezier(.22,.61,.36,1);
 }
 
 @layer base {
