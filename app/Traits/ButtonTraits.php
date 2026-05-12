@@ -108,7 +108,7 @@ trait ButtonTraits {
 					],
 
 				],
-				'classes'      => 'raw-addons-col-3',
+				'classes'      => 'raw-addons-col-2',
 				'default'      => 'default',
 				'prefix_class' => 'raw-addons-btn-',
 				'render_type'  => 'template',
@@ -352,6 +352,44 @@ trait ButtonTraits {
 				'size_units' => [ 'px' ],
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-btn' => '--btnBorderRadius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
+			]
+		);
+
+		$object->add_responsive_control(
+			'btn_width',
+			[
+				'label'      => __( 'Button Width', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 20,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .raw-addons-btn' => 'width:{{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$object->add_responsive_control(
+			'btn_height',
+			[
+				'label'      => __( 'Button Height', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 20,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .raw-addons-btn' => 'height:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -645,6 +683,7 @@ trait ButtonTraits {
 					'right' => esc_html__( 'Right', 'raw-addons' ),
 					'both'  => esc_html__( 'Both', 'raw-addons' ),
 				],
+                'prefix_class' => 'btn-position-',
 				'condition' => [
 					'btn_icon[value]!' => '',
 					'layout!'          => 'creative'
@@ -690,13 +729,13 @@ trait ButtonTraits {
 			]
 		);
 		$object->add_control(
-			'icon_translate_hover',
+			'btn_icon_translate_hover',
 			[
 				'label'        => esc_html__( 'Move Icon Hover', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'no',
 				'return_value' => 'yes',
-				'prefix_class' => 'icon-move-x-',
+				'prefix_class' => 'btn-icon-move-',
 				'condition'    => [
 					'btn_icon[value]!' => '',
 				]
@@ -738,17 +777,21 @@ trait ButtonTraits {
 		if ( 'creative' == $data['layout'] ) {
 			if ( empty( $icon['value'] ) ) {
 				$icon['value']   = 'icon-arrow-small-right';
-				$icon['library'] = 'raw-icons';
+				$icon['library'] = 'lucide-icons';
 			}
 			$data['icon_position'] = 'right';
 		}
 
 		if ( $context === 'left' && in_array( $data['icon_position'], [ 'both', 'left' ], true ) ) {
-			Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+			echo "<span class='elementor-icon'>";
+            Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+            echo "</span>";
 		}
 
 		if ( $context === 'right' && in_array( $data['icon_position'], [ 'both', 'right' ], true ) ) {
+			echo "<span class='elementor-icon'>";
 			Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+            echo "</span>";
 		}
 	}
 
@@ -760,9 +803,6 @@ trait ButtonTraits {
 
 		if ( ! empty( $data['btn_size'] ) ) {
 			$btn_class .= " btn-size-" . $data['btn_size'];
-		}
-		if ( empty( $button_text ) ) {
-			return;
 		}
 
 		$align = 'elementor-align-' . $data['align'];
@@ -777,7 +817,9 @@ trait ButtonTraits {
 					//Print left button conditionally
 					$this->button_icon( $data );
 					?>
-                    <span class="btn-label"><?php echo esc_html( $button_text ); ?></span>
+                    <?php if( $button_text ) : ?>
+                        <span class="btn-label"><?php echo esc_html( $button_text ); ?></span>
+                    <?php endif; ?>
 
 					<?php if ( $button_text2 && in_array( $layout, $this->dual_layout ) ) : ?>
                         <span class="dual-label"><?php echo esc_html( $button_text2 ); ?></span>

@@ -25,7 +25,29 @@ class ScriptController {
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_and_scripts' ] );
 //		add_action( 'admin_enqueue_scripts', [ $this, 'load_meta_scripts' ] ); //TODO should move to core plugins
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_gutenberg_style' ] ); //Gutenberg compatibility
+		add_filter( 'script_loader_tag', [ $this, 'as_module' ], 10, 3 );
 		$this->min_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+	}
+
+	/**
+	 * Output Vite-built bundles as ES modules so their `import` statements work.
+	 */
+	public function as_module( $tag, $handle, $src ) {
+		$module_handles = [
+			'raw-addons-main',
+			'raw-settings',
+			'raw-addons-editor-script',
+		];
+
+		if ( ! in_array( $handle, $module_handles, true ) ) {
+			return $tag;
+		}
+
+		return sprintf(
+			'<script type="module" src="%s" id="%s-js"></script>' . "\n",
+			esc_url( $src ),
+			esc_attr( $handle )
+		);
 	}
 
 	public static function get_version() {
@@ -61,7 +83,7 @@ class ScriptController {
 			],
 
 			'raw-addons-main' => [
-				'src'  => RAW_ADDONS_BASE_URL . "dist/js/frontend.js",
+				'src'  => RAW_ADDONS_BASE_URL . "build/js/frontend.js",
 				'deps' => [ 'jquery', 'imagesloaded' ],
 			],
 		];

@@ -546,8 +546,8 @@
             var counterContainer = $('.raw-addons-counter-trigger');
             if (counterContainer.length) {
                 counterContainer.counterUp({
-                    delay: counterContainer.data('rawaddonssteps'),
-                    time: counterContainer.data('rawaddonsspeed')
+                    delay: counterContainer.data('steps'),
+                    time: counterContainer.data('speed')
                 });
             }
         },

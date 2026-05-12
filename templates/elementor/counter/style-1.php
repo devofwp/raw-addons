@@ -24,8 +24,8 @@ use RawAddons\Helper\Fns;
         <div class="counter-number">
             <span class="counter raw-addons-counter-trigger"
                   data-num="<?php echo esc_html( $number ); ?>"
-                  data-rawaddonsspeed="<?php echo esc_attr( $speed ); ?>"
-                  data-rawaddonssteps="<?php echo esc_attr( absint(max($steps, 1)) ); ?>">
+                  data-speed="<?php echo esc_attr( $speed ); ?>"
+                  data-steps="<?php echo esc_attr( absint(max($steps, 1)) ); ?>">
                 <?php echo esc_html( $number ); ?>
             </span>
 			<?php if ( $unit ) : ?>

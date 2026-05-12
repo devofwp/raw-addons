@@ -8,6 +8,9 @@ import { cssSourceMap } from "./devTools/vitePlugin/cssSourceMap";
 import { wrapSpecificFilesInIIFE } from "./devTools/vitePlugin/wrapIIFE";
 
 export default defineConfig({
+    css: {
+        devSourcemap: true, // Enable CSS source maps during development
+    },
     plugins: [
         react(),
         tailwindcss(),
@@ -46,14 +49,20 @@ export default defineConfig({
             output: {
                 entryFileNames: 'js/[name].js',
 
-                chunkFileNames: 'js/[name].js',
+                //chunkFileNames: 'js/[name].js',
 
-                assetFileNames: ({ name }) => {
-                    if (/\.css$/.test(name ?? '')) {
-                        return 'css/[name][extname]'
+                assetFileNames: (assetInfo) => {
+                    // Rollup 4+ uses `names` instead of deprecated `name`
+                    const names = assetInfo.names || [];
+                    const firstName = names[0] || ""; // handle array safely
+                    if (firstName.endsWith(".css")) {
+                        if (firstName.includes("settings")) {
+                            // Force this CSS to admin/css folder
+                            return "admin/css/settings.css";
+                        }
+                        return "css/[name].css";
                     }
-
-                    return 'assets/[name][extname]'
+                    return "[name][extname]";
                 },
             },
         },

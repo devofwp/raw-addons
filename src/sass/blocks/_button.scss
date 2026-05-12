@@ -11,6 +11,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     .elementor-align-justify & {
         width: 100%;
     }
+
 }
 
 .raw-addons-btn {
@@ -30,14 +31,28 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     transition: 0.4s;
     background: $buttonPrimary;
     color: $white_color;
-    width: 100%;
+
+    .elementor-align-justify & {
+        width: 100%;
+    }
 
     &:hover {
         color: $white_color;
     }
 
+    .elementor-icon {
+        font-size: 1.2em;
+        color: currentColor;
+    }
     :is(i, svg) {
+        width: 1em;
+        height: 1em;
+        flex-shrink: 0;
         transition: transform 0.4s ease-in;
+    }
+
+    .btn-label {
+        flex-shrink: 0;
     }
 
     &.btn-size-xs {
@@ -68,12 +83,18 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 /** General Style
  *****************/
 
-.icon-move-x-yes .raw-addons-btn:hover :is(i, svg) {
+.btn-icon-move-yes.btn-position-right .raw-addons-btn:hover .elementor-icon {
     transform: translateX(8px);
 }
-
-[dir="rtl"] .icon-move-x-yes .raw-addons-btn:hover :is(i, svg) {
+.btn-icon-move-yes.btn-position-left .raw-addons-btn:hover .elementor-icon {
     transform: translateX(-8px);
+}
+
+[dir="rtl"] .btn-icon-move-yes.btn-position-right .raw-addons-btn:hover .elementor-icon {
+    transform: translateX(-8px);
+}
+[dir="rtl"] .btn-icon-move-yes.btn-position-left .raw-addons-btn:hover .elementor-icon {
+    transform: translateX(8px);
 }
 
 /** Animation
@@ -170,7 +191,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
     }
 }
 
-/* Button Ripple
+/* Button
  ***************************/
 .raw-addons-btn-default .raw-addons-btn {
     background: $buttonPrimary;
@@ -202,8 +223,8 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
 @keyframes rippleAnimation {
     0% {
-        width: 0px;
-        height: 0px;
+        width: 0;
+        height: 0;
         opacity: 0.5;
     }
     100% {
