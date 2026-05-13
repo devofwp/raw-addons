@@ -266,3 +266,229 @@
 .icon-shape-square {
     @include infoIconShape(6px);
 }
+
+//Style 4 - Bordered card with hover accent
+.raw-addons-info-box-wrapper.style-4 {
+    padding: 30px;
+    border: 2px solid #EEEEEE;
+    border-radius: 8px;
+    transition: border-color 0.4s, transform 0.4s;
+
+    &:hover {
+        border-color: $primary_color;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        color: $primary_color;
+    }
+}
+
+//Style 5 - Left accent bar
+.raw-addons-info-box-wrapper.style-5 {
+    padding: 24px 24px 24px 30px;
+    background: #fff;
+    border-radius: 6px;
+    border-left: 4px solid $primary_color;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.4s;
+
+    &:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-left-width: 8px;
+    }
+}
+
+//Style 6 - Floating icon over card
+.raw-addons-info-box-wrapper.style-6 {
+    padding: 50px 30px 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    margin-top: 40px;
+
+    .icon-holder {
+        margin-top: -80px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        background: $primary_color;
+        color: $white_color;
+        padding: 22px;
+        border-radius: 50%;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+}
+
+//Style 7 - Gradient background
+.raw-addons-info-box-wrapper.style-7 {
+    padding: 35px 30px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, $primary_color 0%, var(--rawadd-primary-dark, #b21f1f) 100%);
+    color: $white_color;
+    overflow: hidden;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+    }
+
+    .info-title,
+    .info-title a,
+    .subtitle,
+    .text,
+    .readmore {
+        color: $white_color;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        color: $white_color;
+        fill: $white_color;
+    }
+}
+
+//Style 8 - Icon badge with halo ring
+.raw-addons-info-box-wrapper.style-8 {
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+
+    .icon-shape-default & .elementor-icon {
+        background: $primary_color;
+        color: $white_color;
+        padding: 20px;
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.04),
+                    0 0 0 16px rgba(0, 0, 0, 0.02);
+    }
+}
+
+//Style 9 - Underline reveal on hover
+.raw-addons-info-box-wrapper.style-9 {
+    padding: 26px 0;
+    border-bottom: 1px solid #EEEEEE;
+    position: relative;
+    transition: 0.4s;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 0;
+        height: 2px;
+        background: $primary_color;
+        transition: width 0.4s ease;
+    }
+
+    &:hover::after {
+        width: 100%;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        color: $primary_color;
+    }
+}
+
+//Style 10 - Diagonal corner ribbon
+.raw-addons-info-box-wrapper.style-10 {
+    padding: 32px 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 80px;
+        height: 80px;
+        background: $primary_color;
+        clip-path: polygon(100% 0, 0 0, 100% 100%);
+        opacity: 0.85;
+        transition: 0.4s;
+    }
+
+    &:hover::before {
+        width: 110px;
+        height: 110px;
+    }
+
+    .content-holder,
+    .icon-holder {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+//Style 11 - Hover lift
+.raw-addons-info-box-wrapper.style-11 {
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-shape-default & .elementor-icon {
+        color: $primary_color;
+        transition: transform 0.4s ease;
+    }
+
+    &:hover .elementor-icon {
+        transform: scale(1.1);
+    }
+}
+
+//Style 12 - Split (white top / colored bottom)
+.raw-addons-info-box-wrapper.style-12 {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    background: #fff;
+
+    .service-box {
+        padding: 35px 30px 25px;
+        background: #fff;
+    }
+
+    .text,
+    .info-footer {
+        padding: 20px 30px;
+        background: $primary_color;
+        color: $white_color;
+        margin: 0;
+    }
+
+    .info-footer {
+        padding-top: 0;
+    }
+
+    .readmore,
+    .readmore .elementor-icon {
+        color: $white_color;
+        fill: $white_color;
+    }
+
+    .icon-shape-default & .elementor-icon {
+        color: $primary_color;
+    }
+}

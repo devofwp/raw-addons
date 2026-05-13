@@ -75,14 +75,22 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
+				'label'   => esc_html__( 'Layout', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'style-1',
 				'options' => [
-					'style-1' => __( 'Style 1', 'raw-addons' ),
-					'style-2' => __( 'Style 2', 'raw-addons' ),
-					'style-3' => __( 'Style 3', 'raw-addons' ),
-					'style-4' => __( 'Style 4', 'raw-addons' ),
+					'style-1'  => __( 'Style 1', 'raw-addons' ),
+					'style-2'  => __( 'Style 2', 'raw-addons' ),
+					'style-3'  => __( 'Style 3', 'raw-addons' ),
+					'style-4'  => __( 'Style 4', 'raw-addons' ),
+					'style-5'  => __( 'Style 5', 'raw-addons' ),
+					'style-6'  => __( 'Style 6', 'raw-addons' ),
+					'style-7'  => __( 'Style 7', 'raw-addons' ),
+					'style-8'  => __( 'Style 8', 'raw-addons' ),
+					'style-9'  => __( 'Style 9', 'raw-addons' ),
+					'style-10' => __( 'Style 10', 'raw-addons' ),
+					'style-11' => __( 'Style 11', 'raw-addons' ),
+					'style-12' => __( 'Style 12', 'raw-addons' ),
 				],
 
 			]

@@ -1,0 +1,63 @@
+<?php
+/**
+ * @author  devofwp
+ * @since   1.0
+ * @version 1.0
+ */
+
+use RawAddons\Helper\Fns;
+use Elementor\Icons_Manager;
+$thumbnail_size = 'full';
+?>
+
+<div class="raw-addons-info-box-wrapper <?php echo esc_attr( $layout ); ?>">
+	<div class="service-box">
+		<header class="icon-holder">
+			<?php
+			if ( 'image' == $icon_type ) {
+				echo "<div class='img-wrap animate-trigger'>";
+				echo wp_get_attachment_image( $image['id'], $thumbnail_size );
+				echo '</div>';
+			} else {
+				echo "<div class='elementor-icon animate-trigger'>";
+				Icons_Manager::render_icon( $info_icon );
+				echo '</div>';
+			}
+			?>
+		</header>
+
+		<div class="content-holder">
+			<?php if ( $title ) : ?>
+				<h3 class="info-title">
+					<?php Fns::link_button( $link, $title ); ?>
+				</h3>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $subtitle ) ) : ?>
+				<div class="subtitle"><?php echo wp_kses_post( $subtitle ); ?></div>
+			<?php endif; ?>
+		</div>
+	</div>
+
+	<?php if ( ! empty( $content ) ) : ?>
+		<div class="text"><?php echo wp_kses_post( $content ); ?></div>
+	<?php endif; ?>
+
+	<?php if ( 'hide' !== $btn_visibility ) : ?>
+		<footer class="info-footer <?php echo esc_attr( $btn_visibility ); ?>">
+			<?php
+			if ( ! empty( $link['url'] ) ) :
+				$class = 'readmore ' . $button_style;
+				?>
+				<a class="<?php echo esc_attr( $class ); ?>" <?php Fns::link_attr( $link ); ?>>
+					<span class="button-text"><?php echo esc_html( $read_more_btn ); ?></span>
+					<?php if ( $show_btn_icon ) : ?>
+						<span class="elementor-icon">
+							<?php Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] ); ?>
+						</span>
+					<?php endif; ?>
+				</a>
+			<?php endif; ?>
+		</footer>
+	<?php endif; ?>
+</div>
