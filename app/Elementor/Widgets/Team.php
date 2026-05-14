@@ -1,4 +1,6 @@
 <?php
+
+
 /**
  * @author  devofwp
  * @since   1.0
@@ -10,6 +12,7 @@ namespace RawAddons\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
@@ -38,812 +41,581 @@ class Team extends ElementorBase {
 		parent::__construct( $data, $args );
 	}
 
+	/*	public function get_icon() {
+			return 'eicon-person';
+		}
+
+		public function get_categories() {
+			return [ 'mew' ];
+		}*/
+
+	public function get_keywords() {
+		return [ 'team', 'member', 'staff', 'people', 'slider', 'carousel' ];
+	}
+
+	public function get_script_depends() {
+		return [ 'swiper' ];
+	}
+
+	public function get_style_depends() {
+		return [ 'e-swiper' ];
+	}
+
 	protected function register_controls() {
-		$this->team_grid();
-		$this->box_settings();
-		$this->image_settings();
-		$this->name_style();
-		$this->designation_style();
-		$this->contact_style();
-		$this->social_icon();
-	}
 
-	protected function team_grid() {
-		$this->start_controls_section(
-			'raw_addons_team_grid',
-			[
-				'label' => esc_html__( 'Team Grid', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
+		/* =========================================================
+		   CONTENT TAB
+		   ========================================================= */
+		$this->start_controls_section( 'sec_content', [
+			'label' => __( 'Content', 'mew' ),
+		] );
 
-		$this->add_control(
-			'layout',
-			[
-				'label'        => esc_html__( 'Style', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT,
-				'default'      => 'style-1',
-				'options'      => [
-					'style-1' => __( 'Style 1', 'raw-addons' ),
-					'style-2' => __( 'Style 2', 'raw-addons' ),
-					'style-3' => __( 'Style 3', 'raw-addons' ),
+		$this->add_control( 'layout', [
+			'label'   => __( 'Layout Style', 'mew' ),
+			'type'    => Controls_Manager::SELECT,
+			'default' => 'l1',
+			'options' => [
+				'l1'  => 'Layout 01 — Hover Overlay',
+				'l2'  => 'Layout 02 — Circular Minimal',
+				'l3'  => 'Layout 03 — Diagonal Split',
+				'l4'  => 'Layout 04 — Floating Info',
+				'l5'  => 'Layout 05 — Polaroid',
+				'l6'  => 'Layout 06 — Glassmorphism',
+				'l7'  => 'Layout 07 — Slide Reveal',
+				'l8'  => 'Layout 08 — Horizontal Card',
+				'l9'  => 'Layout 09 — Hexagon Shape',
+				'l10' => 'Layout 10 — Gradient Frame',
+				'l11' => 'Layout 11 — Neon Dark',
+				'l12' => 'Layout 12 — Magazine Style',
+			],
+		] );
+
+		$this->add_control( 'columns', [
+			'label'     => __( 'Columns', 'mew' ),
+			'type'      => Controls_Manager::SELECT,
+			'default'   => '3',
+			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+			'condition' => [ 'enable_slider!' => 'yes' ],
+		] );
+
+		$rep = new Repeater();
+		$rep->add_control( 'image', [
+			'label'   => __( 'Photo', 'mew' ),
+			'type'    => Controls_Manager::MEDIA,
+			'default' => [ 'url' => 'https://i.pravatar.cc/600?img=12' ],
+		] );
+		$rep->add_control( 'name', [
+			'label'   => __( 'Name', 'mew' ),
+			'type'    => Controls_Manager::TEXT,
+			'default' => 'Jane Cooper',
+		] );
+		$rep->add_control( 'role', [
+			'label'   => __( 'Role', 'mew' ),
+			'type'    => Controls_Manager::TEXT,
+			'default' => 'Product Designer',
+		] );
+		$rep->add_control( 'bio', [
+			'label'   => __( 'Short Bio', 'mew' ),
+			'type'    => Controls_Manager::TEXTAREA,
+			'default' => 'Crafting human-centered experiences with a passion for clarity.',
+		] );
+		$rep->add_control( 'facebook', [ 'label' => 'Facebook URL', 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'twitter', [ 'label' => 'Twitter URL', 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'linkedin', [ 'label' => 'LinkedIn URL', 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'instagram', [ 'label' => 'Instagram URL', 'type' => Controls_Manager::URL ] );
+
+		$this->add_control( 'members', [
+			'label'       => __( 'Team Members', 'mew' ),
+			'type'        => Controls_Manager::REPEATER,
+			'fields'      => $rep->get_controls(),
+			'title_field' => '{{{ name }}}',
+			'default'     => [
+				[
+					'name'  => 'Jane Cooper',
+					'role'  => 'Product Designer',
+					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=47' ],
+					'bio'   => 'Designs that make sense — clean, useful, delightful.'
 				],
-				'prefix_class' => 'team-',
-				'render_type'  => 'template',
-			]
-		);
-
-		/*$this->add_control(
-			'presets',
-			[
-				'label'   => esc_html__( 'Presets', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'preset-1',
-				'options' => [
-					'preset-1' => __( 'Preset 1', 'raw-addons' ),
-					'preset-2' => __( 'Preset 2', 'raw-addons' ),
-					'preset-3' => __( 'Preset 3', 'raw-addons' ),
-					'preset-4' => __( 'Preset 4', 'raw-addons' ),
+				[
+					'name'  => 'Alex Morgan',
+					'role'  => 'Lead Developer',
+					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=12' ],
+					'bio'   => 'Code that scales. Coffee that fuels.'
 				],
-				'prefix_class' => 'team-',
-				'render_type' => 'template',
-			]
-		);*/
-
-		$this->add_control(
-			'image',
-			[
-				'label'   => __( 'Team Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [
-					'url' => Utils::get_placeholder_image_src(),
+				[
+					'name'  => 'Sara Lin',
+					'role'  => 'Marketing Head',
+					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=32' ],
+					'bio'   => 'Storytelling for brands that mean something.'
 				],
-			]
-		);
+			],
+		] );
 
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'    => 'thumbnail',
-				'exclude' => [ 'custom' ],
-				'include' => [],
-				'default' => 'large',
-			]
-		);
+		$this->end_controls_section();
 
-		$this->add_control(
-			'team_name',
-			[
-				'label'       => __( 'Team Name', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. John Doe', 'raw-addons' ),
-				'default'     => __( 'John Doe', 'raw-addons' ),
-			]
-		);
+		/* =========================================================
+		   SLIDER TAB
+		   ========================================================= */
+		$this->start_controls_section( 'sec_slider', [
+			'label' => __( 'Slider', 'mew' ),
+		] );
 
-		$this->add_control(
-			'designation',
-			[
-				'label'       => __( 'Designation', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. Creative Designer', 'raw-addons' ),
-				'default'     => __( 'Creative Designer', 'raw-addons' ),
-			]
-		);
+		$this->add_control( 'enable_slider', [
+			'label'        => __( 'Enable Slider', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'label_on'     => __( 'Yes', 'mew' ),
+			'label_off'    => __( 'No', 'mew' ),
+			'return_value' => 'yes',
+			'default'      => '',
+		] );
 
-		$this->add_control(
-			'company_name',
-			[
-				'label'       => __( 'Company Name', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( 'E.g. Eco Builders', 'raw-addons' ),
-				'default'     => __( 'Eco Builders', 'raw-addons' ),
-			]
-		);
+		$this->add_control( 'slides_per_view', [
+			'label'     => __( 'Slides Per View (Desktop)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 6,
+			'step'      => 1,
+			'default'   => 3,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$this->add_control(
-			'company_url',
-			[
-				'label'         => __( 'Company Link', 'raw-addons' ),
-				'type'          => Controls_Manager::URL,
-				'placeholder'   => __( 'Company link', 'raw-addons' ),
-				'show_external' => true,
-				'default'       => [
-					'url'         => '',
-					'is_external' => true,
-					'nofollow'    => true,
-				],
-				'condition'     => [
-					'company_name!' => '',
-				],
-			]
-		);
+		$this->add_control( 'slides_per_view_tablet', [
+			'label'     => __( 'Slides Per View (Tablet)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 6,
+			'step'      => 1,
+			'default'   => 2,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
 
+		$this->add_control( 'slides_per_view_mobile', [
+			'label'     => __( 'Slides Per View (Mobile)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 4,
+			'step'      => 1,
+			'default'   => 1,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$this->add_control(
-			'team_phone',
-			[
-				'label'       => __( 'Phone', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder' => __( '+121 456 8976', 'raw-addons' ),
-				'default'     => __( '+121 456 8976', 'raw-addons' ),
-			]
-		);
+		$this->add_control( 'space_between', [
+			'label'     => __( 'Space Between Slides (px)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 0,
+			'max'       => 100,
+			'step'      => 1,
+			'default'   => 30,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$repeater = new Repeater();
+		$this->add_control( 'slider_speed', [
+			'label'     => __( 'Transition Speed (ms)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 100,
+			'max'       => 5000,
+			'step'      => 100,
+			'default'   => 600,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$repeater->add_control(
-			'social_title', [
-				'label'   => __( 'Title', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => __( 'List Title', 'raw-addons' ),
-			]
-		);
+		$this->add_control( 'slider_loop', [
+			'label'        => __( 'Infinite Loop', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$repeater->add_control(
-			'social_icon',
-			[
-				'label'   => __( 'Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [
-					'value'   => 'fab fa-facebook-f',
-					'library' => 'fa-brands',
-				],
-			]
-		);
+		$this->add_control( 'slider_autoplay', [
+			'label'        => __( 'Autoplay', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
 
-		$repeater->add_control(
-			'social_link', [
-				'label'       => __( 'Link ', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'label_block' => true,
-			]
-		);
+		$this->add_control( 'autoplay_delay', [
+			'label'     => __( 'Autoplay Delay (ms)', 'mew' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 500,
+			'max'       => 15000,
+			'step'      => 100,
+			'default'   => 4000,
+			'condition' => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+		] );
 
+		$this->add_control( 'pause_on_hover', [
+			'label'        => __( 'Pause On Hover', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+		] );
 
-		$this->add_control(
-			'social_icon_list',
-			[
-				'label'       => __( 'Social Icon List', 'raw-addons' ),
-				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $repeater->get_controls(),
-				'default'     => [
-					[
-						'social_title' => __( 'Facebook', 'raw-addons' ),
-						'social_icon'  => [
-							'value'   => 'fab fa-facebook-f',
-							'library' => 'fa-brands',
-						],
-						'social_link'  => '#',
-					],
-					[
-						'social_title' => __( 'Twitter', 'raw-addons' ),
-						'social_icon'  => [
-							'value'   => 'fab fa-x-twitter',
-							'library' => 'fa-brands',
-						],
-						'social_link'  => '#',
-					],
-					[
-						'social_title' => __( 'linkedin', 'raw-addons' ),
-						'social_icon'  => [
-							'value'   => 'fab fa-linkedin-in',
-							'library' => 'fa-brands',
-						],
-						'social_link'  => '#',
-					],
-				],
-				'title_field' => '{{{ social_title }}}',
-			]
-		);
+		$this->add_control( 'show_pagination', [
+			'label'        => __( 'Show Pagination', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
 
+		$this->add_control( 'show_navigation', [
+			'label'        => __( 'Show Navigation Arrows', 'mew' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — CARD
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_card', [
+			'label' => __( 'Card', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'accent_color', [
+			'label'     => __( 'Accent Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-team' => '--mew-accent: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'card_bg', [
+			'label'     => __( 'Card Background', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-team-card' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_responsive_control( 'card_padding', [
+			'label'      => __( 'Padding', 'mew' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .mew-team-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'card_radius', [
+			'label'      => __( 'Border Radius', 'mew' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .mew-team-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;' ],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'card_border',
+			'selector' => '{{WRAPPER}} .mew-team-card',
+		] );
+
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+			'name'     => 'card_shadow',
+			'selector' => '{{WRAPPER}} .mew-team-card',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — IMAGE
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_image', [
+			'label' => __( 'Image', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_responsive_control( 'image_height', [
+			'label'      => __( 'Image Height', 'mew' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'vh' ],
+			'range'      => [ 'px' => [ 'min' => 80, 'max' => 600 ] ],
+			'selectors'  => [ '{{WRAPPER}} .mew-team-photo' => 'height: {{SIZE}}{{UNIT}}; aspect-ratio: auto;' ],
+		] );
+
+		$this->add_responsive_control( 'image_radius', [
+			'label'      => __( 'Image Border Radius', 'mew' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .mew-team-photo, {{WRAPPER}} .mew-team-photo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — NAME
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_name', [
+			'label' => __( 'Name', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'name_color', [
+			'label'     => __( 'Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-team-name' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'name_typography',
+			'selector' => '{{WRAPPER}} .mew-team-name',
+		] );
+
+		$this->add_responsive_control( 'name_margin', [
+			'label'      => __( 'Margin', 'mew' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em' ],
+			'selectors'  => [ '{{WRAPPER}} .mew-team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — ROLE
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_role', [
+			'label' => __( 'Role', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'role_color', [
+			'label'     => __( 'Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-team-role' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'role_typography',
+			'selector' => '{{WRAPPER}} .mew-team-role',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — BIO
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_bio', [
+			'label' => __( 'Bio', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'bio_color', [
+			'label'     => __( 'Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-team-bio' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'bio_typography',
+			'selector' => '{{WRAPPER}} .mew-team-bio',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — SOCIAL ICONS
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_social', [
+			'label' => __( 'Social Icons', 'mew' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'social_size', [
+			'label'      => __( 'Size', 'mew' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 20, 'max' => 80 ] ],
+			'selectors'  => [ '{{WRAPPER}} .mew-soc' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_control( 'social_color', [
+			'label'     => __( 'Icon Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-soc' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'social_bg', [
+			'label'     => __( 'Background', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-soc' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'social_hover_color', [
+			'label'     => __( 'Hover Icon Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-soc:hover' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'social_hover_bg', [
+			'label'     => __( 'Hover Background', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-soc:hover' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — SLIDER NAV / PAGINATION
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_slider', [
+			'label'     => __( 'Slider Controls', 'mew' ),
+			'tab'       => Controls_Manager::TAB_STYLE,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'arrow_color', [
+			'label'     => __( 'Arrow Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#ffffff',
+			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'arrow_bg', [
+			'label'     => __( 'Arrow Background', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'arrow_size', [
+			'label'      => __( 'Arrow Size', 'mew' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 24, 'max' => 80 ] ],
+			'default'    => [ 'size' => 44 ],
+			'selectors'  => [
+				'{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .mew-swiper .swiper-button-next::after, {{WRAPPER}} .mew-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
+			],
+		] );
+
+		$this->add_control( 'dot_color', [
+			'label'     => __( 'Pagination Dot Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#cbd5e1',
+			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
+		] );
+
+		$this->add_control( 'dot_active_color', [
+			'label'     => __( 'Pagination Active Dot Color', 'mew' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#6366f1',
+			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
+		] );
 
 		$this->end_controls_section();
 	}
 
-	protected function image_settings() {
-		$this->start_controls_section(
-			'image_settings',
-			[
-				'label' => esc_html__( 'Image Settings', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
+	private function social_icons( $m ) {
+		$out      = '';
+		$networks = [ 'facebook' => 'f', 'twitter' => 't', 'linkedin' => 'in', 'instagram' => 'ig' ];
+		foreach ( $networks as $key => $label ) {
+			if ( ! empty( $m[ $key ]['url'] ) ) {
+				$out .= sprintf(
+					'<a href="%s" class="mew-soc mew-soc-%s" target="_blank" rel="noopener" aria-label="%s">%s</a>',
+					esc_url( $m[ $key ]['url'] ), esc_attr( $key ), esc_attr( $key ), esc_html( strtoupper( $label ) )
+				);
+			}
+		}
+		if ( ! $out ) {
+			$out = '<a href="#" class="mew-soc mew-soc-facebook"  aria-label="Facebook">F</a>';
+			$out .= '<a href="#" class="mew-soc mew-soc-twitter"   aria-label="Twitter">T</a>';
+			$out .= '<a href="#" class="mew-soc mew-soc-linkedin"  aria-label="LinkedIn">IN</a>';
+			$out .= '<a href="#" class="mew-soc mew-soc-instagram" aria-label="Instagram">IG</a>';
+		}
 
-		$this->add_responsive_control(
-			'image_margin',
-			[
-				'label'      => __( 'Image Spacing', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'image_padding',
-			[
-				'label'      => __( 'Image Padding', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'image_radius',
-			[
-				'label'      => __( 'Image Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper :is(.team-img, img)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};overflow:hidden;',
-				],
-			]
-		);
-
-
-		$this->add_responsive_control(
-			'image_height',
-			[
-				'label'      => esc_html__( 'Custom Image Height', 'elementor' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', '%', 'custom' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 1000,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			[
-				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .raw-addons-team-wrapper .team-img img',
-				'separator' => 'before',
-			]
-		);
-
-
-		$this->start_controls_tabs( 'image_effects' );
-
-		$this->start_controls_tab( 'normal',
-			[
-				'label' => esc_html__( 'Normal', 'elementor' ),
-			]
-		);
-
-		$this->add_control(
-			'image_bg',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Css_Filter::get_type(),
-			[
-				'name'     => 'css_filters',
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .team-img img',
-			]
-		);
-
-		$this->add_control(
-			'image_opacity',
-			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => [
-					'px' => [
-						'max'  => 1,
-						'min'  => 0.10,
-						'step' => 0.01,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img img' => 'opacity: {{SIZE}};',
-				],
-			]
-		);
-
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab( 'hover',
-			[
-				'label' => esc_html__( 'Hover', 'elementor' ),
-			]
-		);
-
-		$this->add_control(
-			'image_bg_hover',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Background Color:hover', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img:hover' => 'background-color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Css_Filter::get_type(),
-			[
-				'name'     => 'css_filters_hover',
-				'selector' => '{{WRAPPER}}:hover .raw-addons-team-wrapper .team-img img',
-			]
-		);
-
-		$this->add_control(
-			'image_opacity_hover',
-			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => [
-					'px' => [
-						'max'  => 1,
-						'min'  => 0.10,
-						'step' => 0.01,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-img:hover img' => 'opacity: {{SIZE}};',
-				],
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->end_controls_section();
+		return $out;
 	}
 
-	protected function name_style() {
-		$this->start_controls_section(
-			'name_style',
-			[
-				'label' => __( 'Name Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'name_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .team-name',
-			]
-		);
-
-		$this->add_control(
-			'name_spacing',
-			[
-				'label'              => __( 'Name Spacing', 'raw-addons' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
-					'top'      => '',
-					'right'    => '',
-					'bottom'   => '',
-					'left'     => '',
-					'isLinked' => false,
-				],
-			]
-		);
-
-		$this->add_control(
-			'name_color',
-			[
-				'label'     => __( 'Name Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-name' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
+	private function render_member_card( $m ) {
+		$img    = ! empty( $m['image']['url'] ) ? $m['image']['url'] : 'https://i.pravatar.cc/600?img=5';
+		$name   = $m['name'];
+		$role   = $m['role'];
+		$bio    = $m['bio'];
+		$social = $this->social_icons( $m );
+		?>
+        <div class="mew-team-card">
+            <div class="mew-team-photo">
+                <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
+                <div class="mew-team-photo-overlay"></div>
+                <div class="mew-team-social"><?php echo $social; ?></div>
+            </div>
+            <div class="mew-team-info">
+                <h3 class="mew-team-name"><?php echo esc_html( $name ); ?></h3>
+                <span class="mew-team-role"><?php echo esc_html( $role ); ?></span>
+				<?php if ( $bio ) : ?><p class="mew-team-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>
+                <div class="mew-team-social-inline"><?php echo $social; ?></div>
+            </div>
+        </div>
+		<?php
 	}
 
-	protected function designation_style() {
-		$this->start_controls_section(
-			'desig_style',
-			[
-				'label' => __( 'Designation Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
+	private function swiper_options( $s ) {
+		$opts = [
+			'slidesPerView' => (int) ( $s['slides_per_view_mobile'] ?: 1 ),
+			'spaceBetween'  => (int) ( $s['space_between'] ?: 30 ),
+			'speed'         => (int) ( $s['slider_speed'] ?: 600 ),
+			'loop'          => ( 'yes' === $s['slider_loop'] ),
+			'breakpoints'   => [
+				768  => [ 'slidesPerView' => (int) ( $s['slides_per_view_tablet'] ?: 2 ) ],
+				1025 => [ 'slidesPerView' => (int) ( $s['slides_per_view'] ?: 3 ) ],
+			],
+			'__pagination'  => ( 'yes' === $s['show_pagination'] ),
+			'__navigation'  => ( 'yes' === $s['show_navigation'] ),
+		];
+		if ( 'yes' === $s['slider_autoplay'] ) {
+			$opts['autoplay'] = [
+				'delay'                => (int) ( $s['autoplay_delay'] ?: 4000 ),
+				'disableOnInteraction' => false,
+				'pauseOnMouseEnter'    => ( 'yes' === $s['pause_on_hover'] ),
+			];
+		}
 
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'desig_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .item-subtitle',
-			]
-		);
-
-		$this->add_control(
-			'desig_spacing',
-			[
-				'label'              => __( 'Company Spacing', 'raw-addons' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => [ 'px' ],
-				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .item-subtitle' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-				'allowed_dimensions' => 'vertical',
-				'default'            => [
-					'top'      => '',
-					'right'    => '',
-					'bottom'   => '',
-					'left'     => '',
-					'isLinked' => false,
-				],
-			]
-		);
-
-		$this->add_control(
-			'desig_color',
-			[
-				'label'     => __( 'Company Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .item-subtitle, {{WRAPPER}} .raw-addons-team-wrapper .item-subtitle a' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	protected function contact_style() {
-		$this->start_controls_section(
-			'contact_style',
-			[
-				'label' => __( 'Contact Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'contact_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .team-contact .item-phn-no',
-			]
-		);
-
-		$this->add_control(
-			'contact_color',
-			[
-				'label'     => __( 'Contact Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-contact .item-phn-no' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'contact_icon_color',
-			[
-				'label'     => __( 'Contact Icon Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-content .team-contact .item-icon' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	protected function social_icon() {
-		$this->start_controls_section(
-			'social_icon_style_section',
-			[
-				'label' => __( 'Social Icon Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'social_icon_style',
-			[
-				'label'        => esc_html__( 'Social Icon Style', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT,
-				'default'      => 'circle',
-				'options'      => [
-					'default' => __( 'Default', 'raw-addons' ),
-					'circle'  => __( 'Circle', 'raw-addons' ),
-					'square'  => __( 'Square', 'raw-addons' ),
-				],
-				'prefix_class' => 'social-style-',
-				'render_type'  => 'template'
-			]
-		);
-
-		$this->add_control(
-			'social_icon_pos',
-			[
-				'label'        => esc_html__( 'Social Icon Position', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT,
-				'default'      => 'default',
-				'options'      => [
-					'default'   => __( 'Default', 'raw-addons' ),
-					'top-right' => __( 'Top Right', 'raw-addons' ),
-					'top-left'  => __( 'Top Left', 'raw-addons' ),
-				],
-				'prefix_class' => 'social-pos-',
-				'render_type'  => 'template'
-			]
-		);
-		$this->add_responsive_control(
-			'icon_x_pos',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Horizontal Offset', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 1000,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social' => 'left: {{SIZE}}{{UNIT}}!important;',
-				],
-				'condition'  => [
-					'social_icon_pos' => [ 'top-right', 'top-left' ]
-				]
-			]
-		);
-
-		$this->add_responsive_control(
-			'icon_y_pos',
-			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Vertical Offset', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
-					'%'  => [
-						'min' => 0,
-						'max' => 100,
-					],
-					'px' => [
-						'min' => 0,
-						'max' => 1000,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social' => 'top: {{SIZE}}{{UNIT}}!important;',
-				],
-				'condition'  => [
-					'social_icon_pos' => [ 'top-right', 'top-left' ]
-				]
-			]
-		);
-
-
-		$this->add_control(
-			'social_icon_size',
-			[
-				'label'      => __( 'Icon Size', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 10,
-						'max'  => 60,
-						'step' => 1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 16,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .social-item .elementor-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-
-		$this->start_controls_tabs(
-			'social_icon_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'social_icon_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'social_icon_color',
-			[
-				'label'     => __( 'Social Icon Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social-dropdown .social-link' => 'color: {{VALUE}} !important',
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-name:after'                   => 'color: {{VALUE}} !important',
-				],
-			]
-		);
-
-		$this->add_control(
-			'social_icon_bg_color',
-			[
-				'label'     => __( 'Social Icon Background', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social-dropdown .social-link' => 'background-color: {{VALUE}} !important',
-				],
-				'condition'    => [
-				    'social_icon_style!' => 'default'
-				]
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'social_icon_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'social_icon_color_hover',
-			[
-				'label'     => __( 'Social Icon Color Hover', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social-dropdown .social-link:hover' => 'color: {{VALUE}} !important',
-				],
-			]
-		);
-
-		$this->add_control(
-			'social_icon_bg_color_hoer',
-			[
-				'label'     => __( 'Social Icon Background Hover', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-social-dropdown  .social-link:hover' => 'background-color: {{VALUE}} !important',
-				],
-				'condition'    => [
-					'social_icon_style!' => 'default'
-				]
-			]
-		);
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->end_controls_section();
-	}
-
-	protected function box_settings() {
-
-		$this->start_controls_section(
-			'box_settings',
-			[
-				'label' => esc_html__( 'Box Settings', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-
-		$this->add_responsive_control(
-			'text_align',
-			[
-				'label'        => __( 'Alignment', 'raw-addons' ),
-				'type'         => Controls_Manager::CHOOSE,
-				'options'      => [
-					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-center',
-					],
-					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-right',
-					],
-				],
-				'prefix_class' => 'text-',
-				'toggle'       => true,
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => 'card_box_shadow',
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .team-block',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'           => 'card_bg_color',
-				'label'          => __( 'Background', 'raw-addons' ),
-				'types'          => [ 'classic', 'gradient' ],
-				'fields_options' => [
-					'background' => [
-						'label' => esc_html__( 'Background', 'raw-addons' ),
-					],
-				],
-				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .raw-addons-team-wrapper .team-block',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name'     => 'card_border',
-				'label'    => __( 'Card Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-team-wrapper .team-block',
-			]
-		);
-
-		$this->add_responsive_control(
-			'box_radius',
-			[
-				'label'      => __( 'Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-team-wrapper .team-block' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-		$this->end_controls_section();
+		return $opts;
 	}
 
 	protected function render() {
-		$data = $this->get_settings();
+		$s       = $this->get_settings_for_display();
+		$layout  = $s['layout'] ?: 'l1';
+		$cols    = $s['columns'] ?: '3';
+		$members = $s['members'];
+		if ( empty( $members ) ) {
+			return;
+		}
 
-		Fns::get_template( "elementor/team/{$data['layout']}", [ 'data' => $data ] );
+		$is_slider = ( 'yes' === $s['enable_slider'] );
+
+		if ( $is_slider ) {
+			$opts = wp_json_encode( $this->swiper_options( $s ) );
+			?>
+            <div class="mew-team mew-team-<?php echo esc_attr( $layout ); ?> mew-is-slider swiper mew-swiper"
+                 data-mew-swiper="<?php echo esc_attr( $opts ); ?>">
+                <div class="swiper-wrapper">
+					<?php foreach ( $members as $m ) : ?>
+                        <div class="mew-team-item swiper-slide">
+							<?php $this->render_member_card( $m ); ?>
+                        </div>
+					<?php endforeach; ?>
+                </div>
+				<?php if ( 'yes' === $s['show_pagination'] ) : ?>
+                    <div class="swiper-pagination"></div>
+				<?php endif; ?>
+				<?php if ( 'yes' === $s['show_navigation'] ) : ?>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+				<?php endif; ?>
+            </div>
+			<?php
+		} else {
+			?>
+            <div class="mew-team mew-team-<?php echo esc_attr( $layout ); ?>"
+                 data-cols="<?php echo esc_attr( $cols ); ?>" style="--mew-cols: <?php echo (int) $cols; ?>;">
+				<?php foreach ( $members as $m ) : ?>
+                    <div class="mew-team-item">
+						<?php $this->render_member_card( $m ); ?>
+                    </div>
+				<?php endforeach; ?>
+            </div>
+			<?php
+		}
 	}
-
 }

@@ -1,356 +1,887 @@
-@use '../abstract' as *;
+/* =========================================================
+   Modern Elementor Widgets — Team
+   12 distinct modern layouts. Optional Swiper slider mode.
+   ========================================================= */
 
-
-.raw-addons-team-wrapper {
-    .team-block {
-        position: relative;
-    }
-
-
-    .team-img {
-        position: relative;
-        margin-bottom: 10px;
-        overflow: hidden;
-
-        a img {
-            transform: scale(1);
-            transition: all 0.3s ease-in-out;
-        }
-
-        img {
-            width: 100%;
-            transition: 0.4s;
-            display: block;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        &:hover img {
-            transform: scale(1.1);
-        }
-    }
-
-
-    //Team Social
-    .social-pos-top-right & .team-social {
-        left: calc(100% - 70px);
-    }
-
-    .social-pos-top-left & .team-social {
-        left: 20px;
-    }
-
-    .social-pos-top-right & .team-social,
-    .social-pos-top-left & .team-social {
-        position: absolute;
-        top: 20px;
-
-        .team-social-dropdown {
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .social-hover-icon {
-            height: 36px;
-            width: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: rgba(0, 0, 0, .2);
-            color: #fff;
-            font-size: 14px;
-            border: none;
-            border-radius: 50%;
-            transition: all 0.4s ease-in-out;
-        }
-
-        .team-social-dropdown {
-            position: absolute;
-            top: 44px;
-            left: 0;
-            padding: 0;
-            width: 100%;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .team-social-dropdown li {
-            visibility: hidden;
-            opacity: 0;
-            transition: all 0.4s ease-in-out;
-            transform: translateY(-20px);
-        }
-
-        > li:hover .team-social-dropdown li {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        @for $i from 1 through 6 {
-            .social-item:nth-child(#{$i}) {
-                transition-delay: #{0.05s * ($i - 1)};
-            }
-        }
-
-        .team-social-dropdown .social-item {
-            display: block;
-            margin-bottom: 4px;
-        }
-    }
-
-    .team-social {
-        margin: 15px 0 0;
-
-        .social-hover-icon {
-            display: none;
-        }
-
-        .team-social-dropdown {
-            display: inline-flex;
-            list-style: none;
-            padding: 0;
-            gap: 5px;
-        }
-
-        &, .social-item {
-            list-style: none;
-            padding: 0;
-        }
-
-        .elementor-icon {
-            color: #FFFFFF;
-        }
-
-        .social-item-wrap {
-            position: relative;
-
-            &:hover .social-hover-icon {
-                background: $primary_color;
-                color: #FFFFFF;
-            }
-        }
-
-
-        .team-social-dropdown {
-            gap: 15px;
-        }
-
-        .social-link {
-            color: $title_color;
-            font-size: 14px;
-
-            &:hover {
-                color: $primary_color;
-            }
-        }
-
-        .elementor-icon {
-            font-size: 12px;
-            color: currentColor;
-        }
-    }
-
-
-    .social-style-square & .team-social-dropdown,
-    .social-style-circle & .team-social-dropdown {
-        gap: 5px;
-
-        .social-link {
-            height: 30px;
-            width: 30px;
-            background-color: rgba(0, 0, 0, 0.5);
-            color: $white_color;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: none;
-
-            &:hover {
-                background-color: $primary_color;
-                color: $white_color
-            }
-        }
-    }
-
-    .social-style-square & .team-social .social-hover-icon,
-    .social-style-square & .team-social-dropdown  .social-link {
-        border-radius: 6px;
-    }
-    .team-name {
-        font-size: 22px;
-        font-weight: 600;
-        line-height: 36px;
-        margin-bottom: 5px;
-
-        a {
-            color: #212121;
-            transition: all 0.3s ease-in-out;
-        }
-
-        a:hover {
-            color: $primary_color;
-        }
-    }
-
-
-    .team-desig {
-        font-size: 15px;
-        margin-bottom: 5px;
-        color: #788593;
-
-        a {
-            color: inherit;
-
-            &:hover {
-                color: $primary_color;
-            }
-        }
-    }
-
-
-    .team-content .team-contact {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 15px;
-        color: #788593;
-
-        .item-icon {
-            font-size: 14px;
-        }
-
-
-        .item-phn-no a {
-            color: inherit;
-        }
-
-        .item-phn-no a:hover {
-            color: $primary_color;
-        }
-    }
-
-
+.mew-team {
+    --mew-bg: #ffffff;
+    --mew-text: #0f172a;
+    --mew-muted: #64748b;
+    --mew-border: #e5e7eb;
+    --mew-radius: 18px;
+    --mew-cols: 3;
+    display: grid;
+    grid-template-columns:repeat(var(--mew-cols), minmax(0, 1fr));
+    gap: 30px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--mew-text);
 }
 
-
-/*team style 1 css*/
-
-.team-style-1 .raw-addons-team-wrapper {
-    .team-block {
-        padding: 24px;
-        background-color: #fff;
-        box-shadow: 0 4px 18px 0 rgba(194, 200, 213, 0.3);
-        border-radius: 8px;
-    }
-
-    .team-block .team-img img {
-        min-width: inherit;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
+@media (max-width: 1024px) {
+    .mew-team:not(.mew-is-slider) {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
     }
 }
 
-
-/*Style 2*/
-.team-style-2 .raw-addons-team-wrapper {
-
-    .team-block .team-img {
-        border-radius: 50% 50% 50% 0;
-    }
-
-    .team-block .team-img a,
-    .team-block .team-img a img {
-        width: 100%;
-    }
-
-    .team-content .team-contact .item-phn-no {
-        font-size: 15px;
-    }
-
-    .team-content .team-contact .item-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        color: $primary_color;
-        background-color: #efefef;
-        text-align: center;
-        line-height: 34px;
-        padding-left: 2px;
-    }
-
-    @media (max-width: 767px) {
-        .team-block {
-            padding-left: 15px;
-            padding-right: 15px;
-        }
-    }
-
-
-    @media (min-width: 1200px) {
-        .team-block .team-img {
-            width: 80%;
-        }
-    }
-
-    @media (max-width: 1199px) {
-        .team-block .team-img {
-            width: 95%;
-        }
+@media (max-width: 640px) {
+    .mew-team:not(.mew-is-slider) {
+        grid-template-columns:1fr;
     }
 }
 
+/* ---------- Slider mode overrides ---------- */
+.mew-team.mew-is-slider {
+    display: block;
+    position: relative;
+    padding: 0 0 50px;
+}
 
-/*Style 2*/
-.team-style-3 .raw-addons-team-wrapper {
+.mew-team.mew-is-slider .swiper-wrapper {
+    display: flex;
+}
 
-    .team-img {
-        margin-left: 38px;
-        margin-bottom: 0;
+.mew-team.mew-is-slider .mew-team-item {
+    height: auto;
+}
+
+.mew-team.mew-is-slider .mew-team-card {
+    height: 100%;
+}
+
+.mew-team.mew-is-slider .swiper-button-prev,
+.mew-team.mew-is-slider .swiper-button-next {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--rawadd-primary-color);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+    transition: .25s ease;
+}
+
+.mew-team.mew-is-slider .swiper-button-prev::after,
+.mew-team.mew-is-slider .swiper-button-next::after {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mew-team.mew-is-slider .swiper-button-prev:hover,
+.mew-team.mew-is-slider .swiper-button-next:hover {
+    transform: scale(1.05);
+}
+
+.mew-team.mew-is-slider .swiper-pagination {
+    bottom: 0;
+}
+
+.mew-team.mew-is-slider .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #cbd5e1;
+    opacity: 1;
+    transition: .25s ease;
+}
+
+.mew-team.mew-is-slider .swiper-pagination-bullet-active {
+    background: var(--rawadd-primary-color);
+    width: 28px;
+    border-radius: 5px;
+}
+
+/* ---------- Swiper loader (shown until Swiper.init() adds .swiper-initialized) ---------- */
+.mew-swiper {
+    position: relative;
+}
+
+.mew-swiper:not(.swiper-initialized) {
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #f1f5f9 8%, #f8fafc 18%, #f1f5f9 33%);
+    background-size: 200% 100%;
+    animation: mew-swiper-shimmer 1.6s linear infinite;
+}
+
+.mew-swiper:not(.swiper-initialized) > * {
+    visibility: hidden;
+}
+
+.mew-swiper:not(.swiper-initialized)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border: 3px solid rgba(15, 23, 42, .08);
+    border-top-color: var(--rawadd-primary-color, #6366f1);
+    border-radius: 50%;
+    animation: mew-swiper-spin .8s linear infinite;
+    visibility: visible;
+}
+
+.mew-swiper.swiper-initialized {
+    animation: none;
+    background: none;
+    min-height: 0;
+}
+
+@keyframes mew-swiper-shimmer {
+    0% {
+        background-position: 200% 0;
     }
-
-    .team-block {
-        border-radius: 10px;
-        padding: 15px;
-        box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.1);
+    100% {
+        background-position: -200% 0;
     }
+}
 
-    .team-name {
-        font-size: 15px;
-
-        &:after {
-            content: " / ";
-            margin: 0 10px;
-            color: $primary_color;
-        }
+@keyframes mew-swiper-spin {
+    to {
+        transform: rotate(360deg);
     }
+}
 
-    .team-contact {
-        margin-bottom: 10px;
+/* Polaroid tilt looks broken inside a slider — flatten it */
+.mew-team.mew-is-slider.mew-team-l5 .mew-team-card,
+.mew-team.mew-is-slider.mew-team-l5 .mew-team-item:nth-child(even) .mew-team-card {
+    transform: none;
+}
+
+/* Horizontal card uses a special 2-col grid — neutralize when sliding */
+.mew-team.mew-is-slider.mew-team-l8 {
+    grid-template-columns:none;
+}
+
+/* Centered minimal & magazine grids — neutralize when sliding */
+.mew-team.mew-is-slider.mew-team-l12 {
+    grid-template-columns:none;
+}
+
+.mew-team * {
+    box-sizing: border-box;
+}
+
+.mew-team img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+
+/* Social — shared base */
+.mew-team .mew-soc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--mew-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    text-decoration: none;
+    transition: .25s ease;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+}
+
+.mew-team .mew-soc:hover {
+    background: var(--rawadd-primary-color);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.mew-team .mew-team-social, .mew-team .mew-team-social-inline {
+    display: flex;
+    gap: 8px;
+}
+
+.mew-team-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+
+.mew-team-role {
+    font-size: 13px;
+    color: var(--mew-muted);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.mew-team-bio {
+    font-size: 14px;
+    color: var(--mew-muted);
+    line-height: 1.6;
+    margin: 10px 0 0;
+}
+
+/* hide defaults; layouts opt in */
+.mew-team .mew-team-social,
+.mew-team .mew-team-social-inline,
+.mew-team .mew-team-photo-overlay,
+.mew-team .mew-team-bio {
+    display: none;
+}
+
+
+/* =========================================================
+   L1 — Hover Overlay (clean card, dark gradient slides up)
+   ========================================================= */
+.mew-team-l1 .mew-team-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--mew-radius);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    transition: .4s ease;
+}
+
+.mew-team-l1 .mew-team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .16);
+}
+
+.mew-team-l1 .mew-team-photo {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+}
+
+.mew-team-l1 .mew-team-photo img {
+    transition: 1s ease;
+}
+
+.mew-team-l1 .mew-team-card:hover img {
+    transform: scale(1.08);
+}
+
+.mew-team-l1 .mew-team-photo-overlay {
+    display: block;
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(15, 23, 42, .92), transparent);
+    opacity: 0;
+    transition: .4s ease;
+}
+
+.mew-team-l1 .mew-team-card:hover .mew-team-photo-overlay {
+    opacity: 1;
+}
+
+.mew-team-l1 .mew-team-social {
+    display: flex;
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    gap: 8px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: .45s ease;
+}
+
+.mew-team-l1 .mew-team-card:hover .mew-team-social {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.mew-team-l1 .mew-team-info {
+    padding: 22px 24px 26px;
+}
+
+/* =========================================================
+   L2 — Circular Minimal
+   ========================================================= */
+.mew-team-l2 .mew-team-card {
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: var(--mew-radius);
+    background: #fff;
+    border: 1px solid var(--mew-border);
+    transition: .35s ease;
+}
+
+.mew-team-l2 .mew-team-card:hover {
+    border-color: var(--rawadd-primary-color);
+    transform: translateY(-4px);
+}
+
+.mew-team-l2 .mew-team-photo {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    padding: 4px;
+    background: conic-gradient(from 180deg, var(--rawadd-primary-color), transparent 60%, var(--rawadd-primary-color));
+}
+
+.mew-team-l2 .mew-team-photo img {
+    border-radius: 50%;
+}
+
+.mew-team-l2 .mew-team-social-inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.mew-team-l2 .mew-team-bio {
+    display: block;
+}
+
+/* =========================================================
+   L3 — Diagonal Split (image clipped, info beside on hover)
+   ========================================================= */
+.mew-team-l3 .mew-team-card {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: var(--mew-radius);
+    background: #0f172a;
+    isolation: isolate;
+}
+
+.mew-team-l3 .mew-team-photo {
+    position: absolute;
+    inset: 0;
+}
+
+.mew-team-l3 .mew-team-photo img {
+    transition: .6s ease;
+}
+
+.mew-team-l3 .mew-team-photo-overlay {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 50%, rgba(15, 23, 42, .95) 50%);
+    transition: .5s ease;
+}
+
+.mew-team-l3 .mew-team-card:hover .mew-team-photo-overlay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, .4) 0%, rgba(15, 23, 42, .95) 100%);
+}
+
+.mew-team-l3 .mew-team-info {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    text-align: right;
+}
+
+.mew-team-l3 .mew-team-name {
+    color: #fff;
+}
+
+.mew-team-l3 .mew-team-role {
+    color: rgba(255, 255, 255, .7);
+}
+
+.mew-team-l3 .mew-team-social-inline {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: .35s ease;
+}
+
+.mew-team-l3 .mew-team-card:hover .mew-team-social-inline {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================================================
+   L4 — Floating Info Card (info card lifts off the photo)
+   ========================================================= */
+.mew-team-l4 .mew-team-card {
+    position: relative;
+    padding-bottom: 60px;
+}
+
+.mew-team-l4 .mew-team-photo {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .25);
+}
+
+.mew-team-l4 .mew-team-photo img {
+    transition: .6s ease;
+}
+
+.mew-team-l4 .mew-team-card:hover img {
+    transform: scale(1.06);
+}
+
+.mew-team-l4 .mew-team-info {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .12);
+    text-align: center;
+    transition: .35s ease;
+}
+
+.mew-team-l4 .mew-team-card:hover .mew-team-info {
+    transform: translateY(-6px);
+}
+
+.mew-team-l4 .mew-team-role {
+    color: var(--rawadd-primary-color);
+}
+
+/* =========================================================
+   L5 — Polaroid (slight tilt, paper feel)
+   ========================================================= */
+.mew-team-l5 .mew-team-card {
+    background: #fff;
+    padding: 14px 14px 22px;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .12);
+    transform: rotate(-1.5deg);
+    transition: .4s ease;
+}
+
+.mew-team-l5 .mew-team-item:nth-child(even) .mew-team-card {
+    transform: rotate(2deg);
+}
+
+.mew-team-l5 .mew-team-card:hover {
+    transform: rotate(0) translateY(-6px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, .18);
+}
+
+.mew-team-l5 .mew-team-photo {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+}
+
+.mew-team-l5 .mew-team-photo img {
+    filter: grayscale(.15);
+    transition: .6s ease;
+}
+
+.mew-team-l5 .mew-team-card:hover img {
+    filter: none;
+}
+
+.mew-team-l5 .mew-team-info {
+    text-align: center;
+    padding-top: 18px;
+}
+
+.mew-team-l5 .mew-team-name {
+    font-family: 'Caveat', cursive, 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   L6 — Glassmorphism (frosted card on gradient)
+   ========================================================= */
+.mew-team-l6 .mew-team-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #a5b4fc 0%, #f0abfc 50%, #fda4af 100%);
+    padding: 36px 22px;
+    text-align: center;
+}
+
+.mew-team-l6 .mew-team-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 60% at 20% 10%, rgba(255, 255, 255, .5), transparent 60%);
+}
+
+.mew-team-l6 .mew-team-photo {
+    position: relative;
+    z-index: 2;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, .6);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .18);
+}
+
+.mew-team-l6 .mew-team-info {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.mew-team-l6 .mew-team-name {
+    color: #0f172a;
+}
+
+.mew-team-l6 .mew-team-role {
+    color: #1e293b;
+}
+
+.mew-team-l6 .mew-team-social-inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* =========================================================
+   L7 — Slide Reveal (info slides up to cover photo)
+   ========================================================= */
+.mew-team-l7 .mew-team-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    border-radius: var(--mew-radius);
+    background: #0f172a;
+}
+
+.mew-team-l7 .mew-team-photo {
+    position: absolute;
+    inset: 0;
+}
+
+.mew-team-l7 .mew-team-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    padding: 22px 24px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    transition: .5s cubic-bezier(.22, .61, .36, 1);
+    max-height: 90px;
+    overflow: hidden;
+}
+
+.mew-team-l7 .mew-team-card:hover .mew-team-info {
+    max-height: 80%;
+}
+
+.mew-team-l7 .mew-team-bio {
+    display: block;
+}
+
+.mew-team-l7 .mew-team-social-inline {
+    display: flex;
+    margin-top: 14px;
+}
+
+.mew-team-l7 .mew-team-role {
+    color: var(--rawadd-primary-color);
+}
+
+/* =========================================================
+   L8 — Horizontal Card (image left, info right)
+   ========================================================= */
+.mew-team-l8 {
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+    .mew-team-l8 {
+        grid-template-columns:1fr;
     }
+}
 
-    .team-social {
-        margin: 0;
+.mew-team-l8 .mew-team-card {
+    display: grid;
+    grid-template-columns:160px 1fr;
+    gap: 0;
+    background: #fff;
+    border-radius: var(--mew-radius);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    overflow: hidden;
+    transition: .35s ease;
+}
+
+.mew-team-l8 .mew-team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .16);
+}
+
+.mew-team-l8 .mew-team-photo {
+    height: 100%;
+}
+
+.mew-team-l8 .mew-team-info {
+    padding: 22px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mew-team-l8 .mew-team-bio {
+    display: block;
+}
+
+.mew-team-l8 .mew-team-social-inline {
+    display: flex;
+    margin-top: 14px;
+}
+
+@media (max-width: 540px) {
+    .mew-team-l8 .mew-team-card {
+        grid-template-columns:120px 1fr;
     }
+}
 
-    .team-title-section {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 0;
-        transform: rotate(-90deg);
-        transform-origin: top left;
-        margin-bottom: 0px;
+/* =========================================================
+   L9 — Hexagon Shape
+   ========================================================= */
+.mew-team-l9 .mew-team-card {
+    text-align: center;
+    padding: 8px;
+}
 
-        > * {
-            line-height: 1;
-            margin: 0;
-        }
+.mew-team-l9 .mew-team-photo {
+    width: 200px;
+    height: 230px;
+    margin: 0 auto 18px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(135deg, var(--rawadd-primary-color), #22d3ee);
+    padding: 4px;
+    position: relative;
+    transition: .4s ease;
+}
 
-        .team-desig {
-            margin: 0;
-        }
+.mew-team-l9 .mew-team-photo::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: #fff;
+}
+
+.mew-team-l9 .mew-team-photo img {
+    position: relative;
+    z-index: 1;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.mew-team-l9 .mew-team-card:hover .mew-team-photo {
+    transform: rotate(60deg);
+}
+
+.mew-team-l9 .mew-team-card:hover .mew-team-photo img {
+    transform: rotate(-60deg);
+}
+
+.mew-team-l9 .mew-team-photo img {
+    transition: .4s ease;
+}
+
+.mew-team-l9 .mew-team-social-inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* =========================================================
+   L10 — Gradient Frame (animated border)
+   ========================================================= */
+.mew-team-l10 .mew-team-card {
+    position: relative;
+    border-radius: 24px;
+    padding: 4px;
+    background: conic-gradient(from var(--ang, 0deg), var(--rawadd-primary-color), #22d3ee, #f472b6, var(--rawadd-primary-color));
+    animation: mewSpin 8s linear infinite;
+}
+
+@property --ang {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes mewSpin {
+    to {
+        --ang: 360deg;
     }
+}
+
+.mew-team-l10 .mew-team-photo,
+.mew-team-l10 .mew-team-info {
+    background: #fff;
+}
+
+.mew-team-l10 .mew-team-photo {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.mew-team-l10 .mew-team-info {
+    padding: 22px 22px 26px;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.mew-team-l10 .mew-team-role {
+    color: var(--rawadd-primary-color);
+}
+
+.mew-team-l10 .mew-team-social-inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* =========================================================
+   L11 — Neon Dark (glow accent)
+   ========================================================= */
+.mew-team-l11 {
+    --rawadd-primary-color: #22d3ee;
+}
+
+.mew-team-l11 .mew-team-card {
+    position: relative;
+    background: #0b1220;
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid rgba(34, 211, 238, .25);
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+    transition: .35s ease;
+}
+
+.mew-team-l11 .mew-team-card:hover {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, .12), 0 20px 50px rgba(34, 211, 238, .18);
+    border-color: rgba(34, 211, 238, .65);
+    transform: translateY(-4px);
+}
+
+.mew-team-l11 .mew-team-photo {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px #0b1220, 0 0 0 4px var(--rawadd-primary-color);
+}
+
+.mew-team-l11 .mew-team-name {
+    color: #fff;
+}
+
+.mew-team-l11 .mew-team-role {
+    color: var(--rawadd-primary-color);
+    letter-spacing: 1.2px;
+}
+
+.mew-team-l11 .mew-team-bio {
+    display: block;
+    color: #94a3b8;
+}
+
+.mew-team-l11 .mew-team-social-inline {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.mew-team-l11 .mew-soc {
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    box-shadow: none;
+}
+
+.mew-team-l11 .mew-soc:hover {
+    background: var(--rawadd-primary-color);
+    color: #0b1220;
+}
+
+/* =========================================================
+   L12 — Magazine Style (oversize index number)
+   ========================================================= */
+.mew-team-l12 {
+    counter-reset: mew;
+}
+
+.mew-team-l12 .mew-team-item {
+    counter-increment: mew;
+}
+
+.mew-team-l12 .mew-team-card {
+    position: relative;
+    padding: 0 0 22px;
+    background: transparent;
+}
+
+.mew-team-l12 .mew-team-card::before {
+    content: counter(mew, decimal-leading-zero);
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 88px;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--rawadd-primary-color);
+    font-family: 'Inter', sans-serif;
+    pointer-events: none;
+}
+
+.mew-team-l12 .mew-team-photo {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    filter: grayscale(.2);
+    transition: .4s ease;
+}
+
+.mew-team-l12 .mew-team-card:hover .mew-team-photo {
+    filter: none;
+}
+
+.mew-team-l12 .mew-team-photo img {
+    transition: .6s ease;
+}
+
+.mew-team-l12 .mew-team-card:hover img {
+    transform: scale(1.05);
+}
+
+.mew-team-l12 .mew-team-name {
+    font-size: 24px;
+}
+
+.mew-team-l12 .mew-team-role {
+    color: var(--rawadd-primary-color);
+}
+
+.mew-team-l12 .mew-team-bio {
+    display: block;
+}
+
+.mew-team-l12 .mew-team-social-inline {
+    display: flex;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--mew-border);
 }

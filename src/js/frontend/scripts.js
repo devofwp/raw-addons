@@ -17,6 +17,10 @@ import * as filterMenu from './modules/filter-menu.js';
 import * as video from './modules/video.js';
 import * as particles from './modules/particles.js';
 import * as imageHover from './modules/image-hover.js';
+import * as teamTestimonialSlider from './modules/team-testimonial-slider.js';
+import * as skillBars from './modules/skill-bars.js';
+import * as imageAccordion from './modules/image-accordion.js';
+import * as imageGrid from './modules/image-grid.js';
 
 const modules = [
     ajaxFilter,
@@ -37,6 +41,10 @@ const modules = [
     video,
     particles,
     imageHover,
+    teamTestimonialSlider,
+    skillBars,
+    imageAccordion,
+    imageGrid,
 ];
 
 const RawAddons = {

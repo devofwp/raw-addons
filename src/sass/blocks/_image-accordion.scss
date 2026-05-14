@@ -1,0 +1,294 @@
+/* =========================================================
+   Modern Elementor Widgets — Image Accordion
+   12 distinct layouts.
+   ========================================================= */
+
+.mew-ia {
+	--mew-accent: #6366f1;
+	--mew-text: #0f172a;
+	--mew-bg: #ffffff;
+	--mew-muted: #64748b;
+	--mew-radius: 16px;
+	--mew-height: 480px;
+	display: flex;
+	gap: 8px;
+	height: var(--mew-height);
+	overflow: hidden;
+	border-radius: var(--mew-radius);
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mew-ia * { box-sizing: border-box; }
+
+.mew-ia-item {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	transition: flex .6s cubic-bezier(.22, .61, .36, 1);
+	overflow: hidden;
+	cursor: pointer;
+	background: #000;
+	border-radius: inherit;
+}
+
+.mew-ia[data-trigger="hover"] .mew-ia-item:hover,
+.mew-ia[data-trigger="click"] .mew-ia-item.is-active {
+	flex: 4 1 0;
+}
+
+.mew-ia-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .6s ease, filter .4s ease;
+}
+
+.mew-ia-content {
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	padding: 24px 26px;
+	color: #fff;
+	background: linear-gradient(to top, rgba(0,0,0,.88) 10%, rgba(0,0,0,0));
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity .45s ease, transform .45s ease;
+	z-index: 3;
+}
+
+.mew-ia[data-trigger="hover"] .mew-ia-item:hover .mew-ia-content,
+.mew-ia[data-trigger="click"] .mew-ia-item.is-active .mew-ia-content {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.mew-ia-title {
+	font-size: 22px;
+	font-weight: 700;
+	margin: 0 0 8px;
+	color: #fff;
+	line-height: 1.25;
+}
+
+.mew-ia-desc {
+	font-size: 14px;
+	margin: 0;
+	line-height: 1.6;
+	color: rgba(255,255,255,.85);
+}
+
+.mew-ia-btn {
+	display: inline-block;
+	margin-top: 14px;
+	padding: 8px 18px;
+	background: var(--mew-accent);
+	color: #fff !important;
+	text-decoration: none;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	transition: opacity .2s ease, transform .2s ease;
+}
+.mew-ia-btn:hover { transform: translateY(-1px); opacity: .92; }
+
+
+/* =========================================================
+   L1 — Horizontal Classic (defaults above)
+   ========================================================= */
+
+
+/* =========================================================
+   L2 — Vertical Stack
+   ========================================================= */
+.mew-ia-l2 {
+	flex-direction: column;
+	height: calc(var(--mew-height) * 1.4);
+}
+
+
+/* =========================================================
+   L3 — Skewed Slats
+   ========================================================= */
+.mew-ia-l3 {
+	gap: 0;
+	padding: 0 30px;
+}
+.mew-ia-l3 .mew-ia-item {
+	transform: skewX(-8deg);
+	margin: 0 -18px;
+}
+.mew-ia-l3 .mew-ia-img,
+.mew-ia-l3 .mew-ia-content {
+	transform: skewX(8deg);
+}
+.mew-ia-l3 .mew-ia-img { width: calc(100% + 60px); left: -30px; }
+
+
+/* =========================================================
+   L4 — Rounded Slats
+   ========================================================= */
+.mew-ia-l4 { gap: 14px; }
+.mew-ia-l4 .mew-ia-item { border-radius: 28px; }
+
+
+/* =========================================================
+   L5 — Dark Frame
+   ========================================================= */
+.mew-ia-l5 {
+	background: #0b1220;
+	padding: 12px;
+	gap: 6px;
+}
+.mew-ia-l5 .mew-ia-item { border-radius: 12px; }
+
+
+/* =========================================================
+   L6 — Bottom Caption (always visible)
+   ========================================================= */
+.mew-ia-l6 .mew-ia-content {
+	opacity: 1;
+	transform: translateY(0);
+	padding: 16px 20px;
+	background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0) 90%);
+}
+.mew-ia-l6 .mew-ia-desc,
+.mew-ia-l6 .mew-ia-btn {
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity .35s ease, transform .35s ease;
+}
+.mew-ia-l6[data-trigger="hover"] .mew-ia-item:hover .mew-ia-desc,
+.mew-ia-l6[data-trigger="hover"] .mew-ia-item:hover .mew-ia-btn,
+.mew-ia-l6[data-trigger="click"] .mew-ia-item.is-active .mew-ia-desc,
+.mew-ia-l6[data-trigger="click"] .mew-ia-item.is-active .mew-ia-btn {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+
+/* =========================================================
+   L7 — Rotated Title (sideways when collapsed)
+   ========================================================= */
+.mew-ia-l7 .mew-ia-content {
+	opacity: 1;
+	transform: none;
+	background: none;
+	padding: 0;
+}
+.mew-ia-l7 .mew-ia-title {
+	position: absolute;
+	left: 18px;
+	bottom: 18px;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	margin: 0;
+	text-shadow: 0 2px 8px rgba(0,0,0,.6);
+	transition: all .4s ease;
+}
+.mew-ia-l7 .mew-ia-desc,
+.mew-ia-l7 .mew-ia-btn { display: none; }
+.mew-ia-l7[data-trigger="hover"] .mew-ia-item:hover .mew-ia-title,
+.mew-ia-l7[data-trigger="click"] .mew-ia-item.is-active .mew-ia-title {
+	writing-mode: horizontal-tb;
+	transform: rotate(0);
+	left: 24px; bottom: 24px;
+}
+.mew-ia-l7[data-trigger="hover"] .mew-ia-item:hover .mew-ia-desc,
+.mew-ia-l7[data-trigger="hover"] .mew-ia-item:hover .mew-ia-btn,
+.mew-ia-l7[data-trigger="click"] .mew-ia-item.is-active .mew-ia-desc,
+.mew-ia-l7[data-trigger="click"] .mew-ia-item.is-active .mew-ia-btn {
+	display: block;
+	position: absolute;
+	left: 24px; right: 24px;
+}
+.mew-ia-l7[data-trigger="hover"] .mew-ia-item:hover .mew-ia-desc,
+.mew-ia-l7[data-trigger="click"] .mew-ia-item.is-active .mew-ia-desc {
+	bottom: 60px;
+	color: rgba(255,255,255,.9);
+	text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+
+
+/* =========================================================
+   L8 — Dim Overlay (everything dim, hovered is clear)
+   ========================================================= */
+.mew-ia-l8 .mew-ia-img { filter: brightness(.55); transition: filter .4s ease; }
+.mew-ia-l8[data-trigger="hover"] .mew-ia-item:hover .mew-ia-img,
+.mew-ia-l8[data-trigger="click"] .mew-ia-item.is-active .mew-ia-img {
+	filter: brightness(1);
+}
+
+
+/* =========================================================
+   L9 — Gradient Veil
+   ========================================================= */
+.mew-ia-l9 .mew-ia-item::before {
+	content: '';
+	position: absolute; inset: 0;
+	background: linear-gradient(135deg, rgba(99,102,241,.55), rgba(236,72,153,.55));
+	z-index: 1;
+	transition: opacity .45s ease;
+}
+.mew-ia-l9[data-trigger="hover"] .mew-ia-item:hover::before,
+.mew-ia-l9[data-trigger="click"] .mew-ia-item.is-active::before {
+	opacity: 0;
+}
+
+
+/* =========================================================
+   L10 — Bordered Tiles
+   ========================================================= */
+.mew-ia-l10 {
+	gap: 0;
+	padding: 6px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+}
+.mew-ia-l10 .mew-ia-item {
+	border: 4px solid #fff;
+	border-radius: 8px;
+}
+
+
+/* =========================================================
+   L11 — Hover Zoom (no expand, only image scales)
+   ========================================================= */
+.mew-ia-l11 .mew-ia-item,
+.mew-ia-l11[data-trigger="hover"] .mew-ia-item:hover,
+.mew-ia-l11[data-trigger="click"] .mew-ia-item.is-active {
+	flex: 1 1 0;
+}
+.mew-ia-l11[data-trigger="hover"] .mew-ia-item:hover .mew-ia-img,
+.mew-ia-l11[data-trigger="click"] .mew-ia-item.is-active .mew-ia-img {
+	transform: scale(1.08);
+}
+
+
+/* =========================================================
+   L12 — Vertical Strips
+   ========================================================= */
+.mew-ia-l12 {
+	flex-direction: column;
+	height: calc(var(--mew-height) * 1.6);
+	gap: 4px;
+}
+.mew-ia-l12 .mew-ia-item { min-height: 60px; }
+.mew-ia-l12[data-trigger="hover"] .mew-ia-item:hover,
+.mew-ia-l12[data-trigger="click"] .mew-ia-item.is-active {
+	flex: 5 1 0;
+}
+
+
+/* =========================================================
+   Click trigger — disable hover state
+   ========================================================= */
+.mew-ia[data-trigger="click"] .mew-ia-item:hover { flex: 1 1 0; }
+.mew-ia[data-trigger="click"] .mew-ia-item:hover .mew-ia-content {
+	opacity: 0;
+	transform: translateY(16px);
+}
+.mew-ia[data-trigger="click"] .mew-ia-item.is-active .mew-ia-content {
+	opacity: 1;
+	transform: translateY(0);
+}

@@ -74,15 +74,21 @@ class ElementorController {
 				'InfoBox',
 				'PricingTable',
 				'Testimonial',
+				'Testimonial2',
 				'PostGrid',
 				'CategoryBlock',
 				'VideoIcon',
+				'Video',
 				'AjaxSearch',
 				'Download',
 				'ListsItem',
 				'NewsTicker',
 				'Team',
 				'Particals',
+				'SkillBars',
+				'AdvancedHeading',
+				'ImageAccordion',
+				'ImageGrid',
 			]
 		);
 
@@ -118,6 +124,10 @@ class ElementorController {
 			'NewsTicker'       => 'rawadd_module_news_ticker',
 			'Team'             => 'rawadd_module_team',
 			'Particals'        => 'rawadd_module_particles',
+			'SkillBars'        => 'rawadd_module_skill_bars',
+			'AdvancedHeading'  => 'rawadd_module_advanced_heading',
+			'ImageAccordion'   => 'rawadd_module_image_accordion',
+			'ImageGrid'        => 'rawadd_module_image_grid',
 			// ScrollTrigger Widgets.
 			'AnimatedHeading'  => 'rawadd_module_animated_heading',
 			'ScrollReveal'     => 'rawadd_module_scroll_reveal',
