@@ -106,7 +106,7 @@ class Thumbnail {
 						$size,
 						[
 							'loading' => 'lazy',
-							'class'   => 'listpress-post-image',
+							'class'   => 'rawadd-post-image',
 						]
 					);
 				}
@@ -123,7 +123,7 @@ class Thumbnail {
 									$size,
 									[
 										'loading' => 'lazy',
-										'class'   => 'listpress-post-image',
+										'class'   => 'rawadd-post-image',
 									]
 								);
 								?>
@@ -205,7 +205,7 @@ class Thumbnail {
 						</audio>
 						<?php
 					} else {
-						listpress_html_all( wp_oembed_get( $media_url ) );
+						Fns::html_all( wp_oembed_get( $media_url ) );
 					}
 					echo '</div>';
 				}
@@ -285,11 +285,12 @@ class Thumbnail {
 			?>
 			<figcaption class="wp-caption-text">
 				<i class="icon-camera"></i>
-				<span><?php listpress_html( wp_get_attachment_caption( $image_id ) ); ?></span>
+				<span><?php Fns::html_all( wp_get_attachment_caption( $image_id ) ); ?></span>
 			</figcaption>
 			<?php
 		endif;
 	}
+
 
 	/**
 	 * Filters whether post thumbnail can be displayed.

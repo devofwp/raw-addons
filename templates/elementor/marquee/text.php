@@ -35,7 +35,7 @@ use RawAddons\Helper\Fns;
 					}
 					?>
 
-                    <<?php echo esc_attr( $heading_tag ); ?> class="entry-title">
+                    <<?php echo esc_attr( $heading_tag ); ?> class="post-title">
                         <span class="icon-holder">
                         <?php Icons_Manager::render_icon( $marquee_icon ); ?>
                     </span>

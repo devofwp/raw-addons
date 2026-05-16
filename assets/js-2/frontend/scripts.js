@@ -263,7 +263,7 @@
         ajaxFunc: function (data, articleWrapper, mode = '') {
 
             data.action = 'raw_addons_ajax_filter';
-            data.nonce = RawObj.listpressNonce;
+            data.nonce = RawObj.rawaddNonce;
 
             $.ajax({
                 url: RawObj.ajaxURL,

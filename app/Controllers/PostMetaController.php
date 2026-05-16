@@ -54,7 +54,7 @@ class PostMetaController {
 		$audio_url    = get_post_meta( $post->ID, self::META_AUDIO, true );
 		$gallery      = get_post_meta( $post->ID, self::META_GALLERY, true );
 		$img_position = get_post_meta( $post->ID, self::META_IMG_POSITION, true )
-			?: apply_filters( 'listpress_default_thumb_position', 'center-center' );
+			?: apply_filters( 'rawadd_default_thumb_position', 'center-center' );
 
 		$gallery_ids = is_array( $gallery )
 			? array_map( 'absint', $gallery )
@@ -67,7 +67,7 @@ class PostMetaController {
 			'gallery'  => __( 'Gallery', 'raw-addons' ),
 		];
 
-		$positions = apply_filters( 'listpress_single_image_position', [
+		$positions = apply_filters( 'rawadd_single_image_position', [
 			'center-center' => __( 'Center Center', 'raw-addons' ),
 			'center-top'    => __( 'From Top', 'raw-addons' ),
 			'center-bottom' => __( 'From Bottom', 'raw-addons' ),

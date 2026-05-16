@@ -339,9 +339,9 @@ class Fns {
 	 *
 	 * @return void
 	 */
-	public static function print_title_with_tag( $title_tag, $content = '', $class = 'entry-title default-max-width' ) {
+	public static function print_title_with_tag( $title_tag, $content = '', $class = 'post-title default-max-width' ) {
 		$title = sprintf( "<a href='%s'>%s</a>", get_permalink(), get_the_title() );
-		Fns::allow_html_tag( $title, $title_tag, 'entry-title default-max-width' );
+		Fns::allow_html_tag( $title, $title_tag, 'post-title default-max-width' );
 	}
 
 	/**
@@ -1296,7 +1296,7 @@ class Fns {
 		}
 
 		// Output
-		echo '<div class="entry-content">';
+		echo '<div class="post-content">';
 		self::html( $trimmed );
 		echo '</div>';
 	}
@@ -1453,14 +1453,14 @@ class Fns {
 		}
 
 		if ( $view_count == 1 ) {
-			$listpress_view_html = esc_html__( 'View', 'raw-addons' );
+			$rawadd_view_html = esc_html__( 'View', 'raw-addons' );
 		} else {
-			$listpress_view_html = esc_html__( 'Views', 'raw-addons' );
+			$rawadd_view_html = esc_html__( 'Views', 'raw-addons' );
 		}
 		$view_count           = number_format_i18n( (int) $view_count );
-		$listpress_views_html = '<span class="view-number" >' . $view_count . '</span> ' . $listpress_view_html;
+		$rawadd_views_html = '<span class="view-number" >' . $view_count . '</span> ' . $rawadd_view_html;
 
-		return '<span class="meta-views meta-item ' . $views_class . '">' . $listpress_views_html . '</span> ';
+		return '<span class="meta-views meta-item ' . $views_class . '">' . $rawadd_views_html . '</span> ';
 	}
 
 	public static function isColorDark( $hex = '' ) {

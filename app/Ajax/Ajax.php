@@ -35,7 +35,7 @@ class Ajax {
 	 */
 	public function ajax_filter() {
 		// Checking nonce.
-		check_ajax_referer( 'raw-addons-listpress-nonce', 'nonce' );
+		check_ajax_referer( 'raw-addons-rawadd-nonce', 'nonce' );
 
 		$args          = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
 		$settings      = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
@@ -85,7 +85,7 @@ class Ajax {
 	 */
 	public function data_fetch() {
 		// Checking nonce.
-		check_ajax_referer( 'raw-addons-listpress-nonce', 'security' );
+		check_ajax_referer( 'raw-addons-rawadd-nonce', 'security' );
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,

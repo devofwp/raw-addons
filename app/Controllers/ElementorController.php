@@ -74,7 +74,6 @@ class ElementorController {
 				'InfoBox',
 				'PricingTable',
 				'Testimonial',
-				'Testimonial2',
 				'PostGrid',
 				'CategoryBlock',
 				'VideoIcon',

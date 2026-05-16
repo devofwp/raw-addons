@@ -55,10 +55,10 @@ class DynamicStyles {
 	 */
 	private function inline_style() {
 
-		$primary_color   = listpress_option( 'listpress_primary_color', '#FF1212' );
-		$primary_dark    = listpress_option( 'listpress_primary_dark', '#da0c0c' );
-		$primary_light   = listpress_option( 'listpress_primary_light', '#ff3838' );
-		$secondary_color = listpress_option( 'listpress_secondary_color', '#111111' );
+		$primary_color   = rawadd_option( 'rawadd_primary_color', '#FF1212' );
+		$primary_dark    = rawadd_option( 'rawadd_primary_dark', '#da0c0c' );
+		$primary_light   = rawadd_option( 'rawadd_primary_light', '#ff3838' );
+		$secondary_color = rawadd_option( 'rawadd_secondary_color', '#111111' );
 
 		ob_start(); ?>
 
@@ -78,29 +78,29 @@ class DynamicStyles {
 	 * @return void
 	 */
 	protected function topbar_css() {
-		$_topbar_active_color = listpress_option( 'listpress_topbar_active_color' );
-		echo self::css( 'body .site-header .listpress-topbar .topbar-container *:not(.dropdown-menu *)', 'color', 'listpress_topbar_color' );
-		echo self::css( 'body .site-header .listpress-topbar .topbar-container svg:not(.dropdown-menu svg)', 'fill', 'listpress_topbar_color' );
+		$_topbar_active_color = rawadd_option( 'rawadd_topbar_active_color' );
+		echo self::css( 'body .site-header .rawadd-topbar .topbar-container *:not(.dropdown-menu *)', 'color', 'rawadd_topbar_color' );
+		echo self::css( 'body .site-header .rawadd-topbar .topbar-container svg:not(.dropdown-menu svg)', 'fill', 'rawadd_topbar_color' );
 
 		if ( ! empty( $_topbar_active_color ) ) : ?>
-            body .site-header .listpress-topbar .topbar-container a:hover:not(.dropdown-menu a:hover),
-            body .listpress-topbar #topbar-menu ul ul li.current_page_item > a,
-            body .listpress-topbar #topbar-menu ul ul li.current-menu-ancestor > a,
-            body .listpress-topbar #topbar-menu ul.listpress-topbar-menu > li.current-menu-item > a,
-            body .listpress-topbar #topbar-menu ul.listpress-topbar-menu > li.current-menu-ancestor > a {
+            body .site-header .rawadd-topbar .topbar-container a:hover:not(.dropdown-menu a:hover),
+            body .rawadd-topbar #topbar-menu ul ul li.current_page_item > a,
+            body .rawadd-topbar #topbar-menu ul ul li.current-menu-ancestor > a,
+            body .rawadd-topbar #topbar-menu ul.rawadd-topbar-menu > li.current-menu-item > a,
+            body .rawadd-topbar #topbar-menu ul.rawadd-topbar-menu > li.current-menu-ancestor > a {
             color: <?php echo esc_attr( $_topbar_active_color ); ?>;
             }
 
-            body .site-header .listpress-topbar .topbar-container a:hover:not(.dropdown-menu a:hover svg) svg,
-            body .listpress-topbar #topbar-menu ul ul li.current-menu-ancestor > a svg,
-            body .listpress-topbar #topbar-menu ul.listpress-topbar-menu > li.current-menu-item > a svg,
-            body .listpress-topbar #topbar-menu ul.listpress-topbar-menu > li.current-menu-ancestor > a svg {
+            body .site-header .rawadd-topbar .topbar-container a:hover:not(.dropdown-menu a:hover svg) svg,
+            body .rawadd-topbar #topbar-menu ul ul li.current-menu-ancestor > a svg,
+            body .rawadd-topbar #topbar-menu ul.rawadd-topbar-menu > li.current-menu-item > a svg,
+            body .rawadd-topbar #topbar-menu ul.rawadd-topbar-menu > li.current-menu-ancestor > a svg {
             fill: <?php echo esc_attr( $_topbar_active_color ); ?>;
             }
 		<?php endif; ?>
 
 		<?php
-		echo self::css( 'body .listpress-topbar', 'background-color', 'listpress_topbar_bg_color' );
+		echo self::css( 'body .rawadd-topbar', 'background-color', 'rawadd_topbar_bg_color' );
 
 	}
 
@@ -115,7 +115,7 @@ class DynamicStyles {
 	 * @return string|void
 	 */
 	public static function css( $selector, $property, $theme_mod, $after_css = '' ) {
-		$theme_mod = listpress_option( $theme_mod );
+		$theme_mod = rawadd_option( $theme_mod );
 
 		if ( ! empty( $theme_mod ) ) {
 			return sprintf( '%s { %s:%s%s; }', $selector, $property, $theme_mod, $after_css );

@@ -167,8 +167,8 @@ class PostRenderer {
 				Thumbnail::get_thumbnail( $thumbnail, null );
 				?>
 
-				<div class="entry-wrapper">
-					<header class="entry-header">
+				<div class="content-wrapper">
+					<header class="content-header">
 						<?php
 						if ( 'on' === $show_category ) {
 							// raw_addons_separate_meta( $this->attributes['postType'], [ 'category' ] );
@@ -179,7 +179,7 @@ class PostRenderer {
 							Fns::separate_meta_html( $post_meta, $this->attributes['postType'] );
 						}
 
-						the_title( sprintf( '<h3 class="entry-title default-max-width"><a href="%s">', esc_url( get_permalink() ) ), '</a></h3>' );
+						the_title( sprintf( '<h3 class="post-title default-max-width"><a href="%s">', esc_url( get_permalink() ) ), '</a></h3>' );
 						?>
 					</header>
 					<?php

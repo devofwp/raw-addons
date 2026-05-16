@@ -24,7 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Testimonial extends ElementorBase {
-	use SliderTraits;
 
 	/**
 	 * Class constructor
@@ -35,703 +34,641 @@ class Testimonial extends ElementorBase {
 	 * @throws \Exception
 	 */
 	public function __construct( $data = [], $args = null ) {
-		$this->raw_addons_name = esc_html__( 'Testimonial Slider', 'raw-addons' );
-		$this->raw_addons_base = 'raw-addons-testimonial-slider';
+		$this->raw_addons_name = esc_html__( 'Testimonial', 'raw-addons' );
+		$this->raw_addons_base = 'raw-addons-testimonial';
 		parent::__construct( $data, $args );
 	}
 
-	/**
-	 * Register Controls
-	 *
-	 * @return void
-	 */
+	public function get_icon() {
+		return 'eicon-testimonial';
+	}
+
+//	public function get_categories() {
+//		return [ 'raw-addons' ];
+//	}
+
+	public function get_keywords() {
+		return [ 'testimonial', 'review', 'feedback', 'quote', 'slider', 'carousel' ];
+	}
+
+	public function get_script_depends() {
+		return [ 'swiper' ];
+	}
+
+	public function get_style_depends() {
+		return [ 'e-swiper' ];
+
+		return [ 'e-swiper' ];
+	}
+
 	protected function register_controls() {
-		$this->general_settings();
-		$this->card_settings();
-		$this->image_settings();
-		$this->content_settings();
-		$this->slider_settings( $this );
-	}
 
-	/**
-	 * General Settings
-	 *
-	 * @return void
-	 */
-	protected function general_settings() {
-		$this->start_controls_section(
-			'sec_general',
-			[
-				'label' => esc_html__( 'General', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
+		/* =========================================================
+		   CONTENT TAB
+		   ========================================================= */
+		$this->start_controls_section( 'sec_content', [
+			'label' => __( 'Content', 'raw-addons' ),
+		] );
 
-		$this->add_control(
-			'layout',
-			[
-				'type'        => 'raw-addons-image-select',
-				'label'       => esc_html__( 'Choose Layout', 'raw-addons' ),
-				'description' => esc_html__( 'Choose layout', 'raw-addons' ),
-				'options'     => [
-					'style-1' => [
-						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-1.svg' ) ),
-					],
-					'style-2' => [
-						'title' => esc_html__( 'Layout 2', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-2.svg' ) ),
-					],
-					'style-3' => [
-						'title' => esc_html__( 'Layout 3', 'raw-addons' ),
-						'url'   => esc_url( Fns::get_assets_url( 'images/layout/testimonial-1.svg' ) ),
-					],
-				],
-				'default'     => 'style-1',
-				'render_type' => 'template',
-			]
-		);
+		$this->add_control( 'layout', [
+			'label'   => __( 'Layout Style', 'raw-addons' ),
+			'type'    => Controls_Manager::SELECT,
+			'default' => 't1',
+			'options' => [
+				't1'  => 'Layout 01 — Classic Quote',
+				't2'  => 'Layout 02 — Speech Bubble',
+				't3'  => 'Layout 03 — Centered Minimal',
+				't4'  => 'Layout 04 — Side Avatar',
+				't5'  => 'Layout 05 — Glassmorphism',
+				't6'  => 'Layout 06 — Gradient Card',
+				't7'  => 'Layout 07 — Big Quote Mark',
+				't8'  => 'Layout 08 — Polaroid Style',
+				't9'  => 'Layout 09 — Modern Rated',
+				't10' => 'Layout 10 — Dark Neon',
+				't11' => 'Layout 11 — Outline Card',
+				't12' => 'Layout 12 — Magazine Cover',
+			],
+		] );
+
+		$this->add_control( 'columns', [
+			'label'     => __( 'Columns', 'raw-addons' ),
+			'type'      => Controls_Manager::SELECT,
+			'default'   => '3',
+			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+			'condition' => [ 'enable_slider!' => 'yes' ],
+		] );
 
 		$this->add_control(
-			'presets',
+			'quote_icon',
 			[
-				'label'   => __( 'Preset', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'preset-1',
-				'options' => [
-					'preset-1' => __( 'Preset # 01', 'raw-addons' ),
-					'preset-2' => __( 'Preset # 02', 'raw-addons' ),
-					'preset-3' => __( 'Preset # 03', 'raw-addons' ),
-					'preset-4' => __( 'Preset # 04', 'raw-addons' ),
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'slider_column',
-			[
-				'label'          => esc_html__( 'Slider Column', 'raw-addons' ),
-				'type'           => Controls_Manager::SELECT,
-				'default'        => '',
-				'tablet_default' => '',
-				'mobile_default' => '',
-				'options'        => Fns::slider_list(),
-				'condition'      => [
-					'layout!' => [ 'style-2', 'style-3' ],
-				],
-			]
-		);
-
-		$repeater = new Repeater();
-
-		$repeater->add_control(
-			'image',
-			[
-				'label'   => __( 'Choose Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [
-					'url' => Utils::get_placeholder_image_src(),
-				],
-			]
-		);
-
-		$repeater->add_control(
-			'name',
-			[
-				'label'       => __( 'Name', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Name', 'raw-addons' ),
-				'label_block' => true,
-			]
-		);
-
-		$repeater->add_control(
-			'designation',
-			[
-				'label'       => __( 'Designation', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Enter Designation', 'raw-addons' ),
-				'label_block' => true,
-			]
-		);
-
-		$repeater->add_control(
-			'content',
-			[
-				'label'   => __( 'Content', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => __( 'Enter Designation', 'raw-addons' ),
-			]
-		);
-
-		$this->add_control(
-			'items',
-			[
-				'label'       => __( 'Testimonial List', 'raw-addons' ),
-				'type'        => Controls_Manager::REPEATER,
-				'fields'      => $repeater->get_controls(),
+				'label'       => esc_html__( 'Quote Icon', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::ICONS,
 				'default'     => [
-					[
-						'name'        => __( 'Maria Zokatti', 'raw-addons' ),
-						'designation' => __( 'CEO, PSDBOSS', 'raw-addons' ),
-						'content'     => __(
-							'Engage with our professional real estate agents sell Following buy or rent your home.Get emails directly to your area reach inbox and manage the lead with.',
-							'raw-addons'
-						),
-					],
-					[
-						'name'        => __( 'John Doe', 'raw-addons' ),
-						'designation' => __( 'WordPress Developer', 'raw-addons' ),
-						'content'     => __(
-							'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a',
-							'raw-addons'
-						),
-					],
-					[
-						'name'        => __( 'Kent Odeldan', 'raw-addons' ),
-						'designation' => __( 'Web Designer', 'raw-addons' ),
-						'content'     => __( 'Aliquid expedita recusandae ipsam quas fugit aperiam nihil nemo delectus laudantium? Enim est quibusdam dicta a', 'raw-addons' ),
-					],
-
+					'value'   => 'fas fa-quote-left',
+					'library' => 'fa-solid',
 				],
-				'title_field' => '{{{ name }}}',
-			]
-		);
-
-		$this->add_responsive_control(
-			'alignment',
-			[
-				'label'     => __( 'Alignment', 'raw-addons' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => [
-					'left'   => [
-						'title' => __( 'Left', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-left',
+				'recommended' => [
+					'fa-solid'   => [
+						'quote-left',
+						'quote-right',
+						'comment',
+						'comment-dots',
 					],
-					'center' => [
-						'title' => __( 'Center', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-center',
+					'fa-regular' => [
+						'comment',
+						'comment-dots',
 					],
-					'right'  => [
-						'title' => __( 'Right', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-right',
-					],
-				],
-				'toggle'    => true,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
 
-		$this->add_control(
-			'field_visibility',
-			[
-				'label'     => esc_html__( 'Fields Visibility', 'elementor' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
+		$rep = new Repeater();
+		$rep->add_control( 'avatar', [
+			'label'   => __( 'Avatar', 'raw-addons' ),
+			'type'    => Controls_Manager::MEDIA,
+			'default' => [ 'url' => 'https://i.pravatar.cc/300?img=8' ],
+		] );
+		$rep->add_control( 'name', [
+			'label'   => __( 'Name', 'raw-addons' ),
+			'type'    => Controls_Manager::TEXT,
+			'default' => 'Devon Lane',
+		] );
+		$rep->add_control( 'role', [
+			'label'   => __( 'Role / Company', 'raw-addons' ),
+			'type'    => Controls_Manager::TEXT,
+			'default' => 'CEO, Studio Co.',
+		] );
+		$rep->add_control( 'review', [
+			'label'   => __( 'Testimonial Text', 'raw-addons' ),
+			'type'    => Controls_Manager::TEXTAREA,
+			'default' => 'Working with this team felt effortless. They delivered above expectations and the result was beautifully crafted.',
+		] );
+		$rep->add_control( 'rating', [
+			'label'   => __( 'Rating (0–5)', 'raw-addons' ),
+			'type'    => Controls_Manager::NUMBER,
+			'min'     => 0,
+			'max'     => 5,
+			'step'    => 1,
+			'default' => 5,
+		] );
 
-		$this->add_control(
-			'thumbnail_visibility',
-			[
-				'label'        => __( 'Thumbnail Visibility', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'on',
-				'default'      => 'on',
-			]
-		);
+		$this->add_control( 'items', [
+			'label'       => __( 'Testimonials', 'raw-addons' ),
+			'type'        => Controls_Manager::REPEATER,
+			'fields'      => $rep->get_controls(),
+			'title_field' => '{{{ name }}}',
+			'default'     => [
+				[
+					'name'   => 'Devon Lane',
+					'role'   => 'CEO, Studio Co.',
+					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=8' ],
+					'review' => 'A genuinely outstanding experience from start to finish. Their attention to detail elevated the entire project.',
+					'rating' => 5
+				],
+				[
+					'name'   => 'Cody Fisher',
+					'role'   => 'Founder, Loop Labs',
+					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=15' ],
+					'review' => 'Sharp thinking, beautiful execution. We shipped a product we are proud of and customers immediately noticed.',
+					'rating' => 5
+				],
+				[
+					'name'   => 'Eleanor Pena',
+					'role'   => 'Director, Northwind',
+					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=23' ],
+					'review' => 'They listened deeply and translated rough ideas into a polished system that just works for our customers.',
+					'rating' => 5
+				],
+			],
+		] );
 
-		$this->add_control(
-			'rating',
-			[
-				'label'        => __( 'Rating', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-			]
-		);
+		$this->end_controls_section();
+
+		/* =========================================================
+		   SLIDER TAB
+		   ========================================================= */
+		$this->start_controls_section( 'sec_slider', [
+			'label' => __( 'Slider', 'raw-addons' ),
+		] );
+
+		$this->add_control( 'enable_slider', [
+			'label'        => __( 'Enable Slider', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'label_on'     => __( 'Yes', 'raw-addons' ),
+			'label_off'    => __( 'No', 'raw-addons' ),
+			'return_value' => 'yes',
+			'default'      => '',
+		] );
+
+		$this->add_control( 'slides_per_view', [
+			'label'     => __( 'Slides Per View (Desktop)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 6,
+			'step'      => 1,
+			'default'   => 3,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'slides_per_view_tablet', [
+			'label'     => __( 'Slides Per View (Tablet)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 6,
+			'step'      => 1,
+			'default'   => 2,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'slides_per_view_mobile', [
+			'label'     => __( 'Slides Per View (Mobile)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 1,
+			'max'       => 4,
+			'step'      => 1,
+			'default'   => 1,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'space_between', [
+			'label'     => __( 'Space Between Slides (px)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 0,
+			'max'       => 100,
+			'step'      => 1,
+			'default'   => 30,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'slider_speed', [
+			'label'     => __( 'Transition Speed (ms)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 100,
+			'max'       => 5000,
+			'step'      => 100,
+			'default'   => 600,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'slider_loop', [
+			'label'        => __( 'Infinite Loop', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'slider_autoplay', [
+			'label'        => __( 'Autoplay', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'autoplay_delay', [
+			'label'     => __( 'Autoplay Delay (ms)', 'raw-addons' ),
+			'type'      => Controls_Manager::NUMBER,
+			'min'       => 500,
+			'max'       => 15000,
+			'step'      => 100,
+			'default'   => 4000,
+			'condition' => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+		] );
+
+		$this->add_control( 'pause_on_hover', [
+			'label'        => __( 'Pause On Hover', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+		] );
+
+		$this->add_control( 'show_pagination', [
+			'label'        => __( 'Show Pagination', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'show_navigation', [
+			'label'        => __( 'Show Navigation Arrows', 'raw-addons' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'return_value' => 'yes',
+			'default'      => 'yes',
+			'condition'    => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — CARD
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_card', [
+			'label' => __( 'Card', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'accent_color', [
+			'label'     => __( 'Accent Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm' => '--rawadd-accent: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'card_bg', [
+			'label'     => __( 'Card Background', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-card' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_responsive_control( 'card_padding', [
+			'label'      => __( 'Padding', 'raw-addons' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'card_radius', [
+			'label'      => __( 'Border Radius', 'raw-addons' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Border::get_type(), [
+			'name'     => 'card_border',
+			'selector' => '{{WRAPPER}} .rawadd-tm-card',
+		] );
+
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+			'name'     => 'card_shadow',
+			'selector' => '{{WRAPPER}} .rawadd-tm-card',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — QUOTE MARK
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_quote', [
+			'label' => __( 'Quote Mark', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'quote_color', [
+			'label'     => __( 'Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .rawadd-tm-quote-mark'     => 'color: {{VALUE}};',
+				'{{WRAPPER}} .rawadd-tm-quote-mark svg' => 'fill: {{VALUE}};',
+			],
+		] );
+
+		$this->add_responsive_control( 'quote_size', [
+			'label'      => __( 'Size', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 20, 'max' => 300 ] ],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-tm-quote-mark' => 'font-size: {{SIZE}}{{UNIT}}; line-height: 1;',
+			],
+		] );
+
+		$this->add_responsive_control( 'quote_spacing', [
+			'label'      => __( 'Spacing Below', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-quote-mark' => 'margin-bottom: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — REVIEW TEXT
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_text', [
+			'label' => __( 'Review Text', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'text_color', [
+			'label'     => __( 'Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-text' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'text_typography',
+			'selector' => '{{WRAPPER}} .rawadd-tm-text',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — STARS
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_stars', [
+			'label' => __( 'Rating Stars', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'star_color', [
+			'label'     => __( 'Empty Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#d1d5db',
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-star' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'star_active_color', [
+			'label'     => __( 'Active Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#f59e0b',
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-star.is-on' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'star_size', [
+			'label'      => __( 'Size', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 10, 'max' => 50 ] ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-star' => 'font-size: {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — AVATAR
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_avatar', [
+			'label' => __( 'Avatar', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'avatar_size', [
+			'label'      => __( 'Size', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 30, 'max' => 160 ] ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-avatar' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; flex: 0 0 {{SIZE}}{{UNIT}};' ],
+		] );
+
+		$this->add_responsive_control( 'avatar_radius', [
+			'label'      => __( 'Border Radius', 'raw-addons' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-avatar, {{WRAPPER}} .rawadd-tm-avatar img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — NAME
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_name', [
+			'label' => __( 'Name', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'name_color', [
+			'label'     => __( 'Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-name' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'name_typography',
+			'selector' => '{{WRAPPER}} .rawadd-tm-name',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — ROLE
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_role', [
+			'label' => __( 'Role / Company', 'raw-addons' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		] );
+
+		$this->add_control( 'role_color', [
+			'label'     => __( 'Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-role' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [
+			'name'     => 'role_typography',
+			'selector' => '{{WRAPPER}} .rawadd-tm-role',
+		] );
+
+		$this->end_controls_section();
+
+		/* =========================================================
+		   STYLE — SLIDER CONTROLS
+		   ========================================================= */
+		$this->start_controls_section( 'sec_style_slider', [
+			'label'     => __( 'Slider Controls', 'raw-addons' ),
+			'tab'       => Controls_Manager::TAB_STYLE,
+			'condition' => [ 'enable_slider' => 'yes' ],
+		] );
+
+		$this->add_control( 'arrow_color', [
+			'label'     => __( 'Arrow Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#ffffff',
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'arrow_bg', [
+			'label'     => __( 'Arrow Background', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
+		] );
+
+		$this->add_control( 'arrow_size', [
+			'label'      => __( 'Arrow Size', 'raw-addons' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px' ],
+			'range'      => [ 'px' => [ 'min' => 24, 'max' => 80 ] ],
+			'default'    => [ 'size' => 44 ],
+			'selectors'  => [
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next::after, {{WRAPPER}} .rawadd-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
+			],
+		] );
+
+		$this->add_control( 'dot_color', [
+			'label'     => __( 'Pagination Dot Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '#cbd5e1',
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
+		] );
+
+		$this->add_control( 'dot_active_color', [
+			'label'     => __( 'Pagination Active Dot Color', 'raw-addons' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
+		] );
 
 		$this->end_controls_section();
 	}
 
-	protected function image_settings() {
-		$this->start_controls_section(
-			'image_style',
-			[
-				'label' => esc_html__( 'Image Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-		$this->add_control(
-			'thumbnail_size',
-			[
-				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => '',
-				'options' => Fns::image_size_lists(),
-			]
-		);
-
-		$this->add_control(
-			'image_width',
-			[
-				'label'      => __( 'Custom Width', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 50,
-						'max'  => 500,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'width: {{SIZE}}{{UNIT}};height:auto;',
-				],
-			]
-		);
-
-		$this->add_control(
-			'image_height',
-			[
-				'label'      => __( 'Custom Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
-					'px' => [
-						'min'  => 50,
-						'max'  => 500,
-						'step' => 1,
-					],
-				],
-				'selectors'  => [
-					'body {{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'img_radius',
-			[
-				'label'      => __( 'Border Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => 'image_box_shadow',
-				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-img img',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name'     => 'image_border',
-				'label'    => __( 'Icon Border', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-img img',
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	/**
-	 * Content Settings
-	 *
-	 * @return void
-	 */
-	protected function content_settings() {
-		$this->start_controls_section(
-			'content_style',
-			[
-				'label' => esc_html__( 'Content Style', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'name_style_heading',
-			[
-				'label'     => __( 'Name Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Name Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .item-title',
-			]
-		);
-
-		$this->add_control(
-			'title_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Name Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .item-title' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'designation_style_heading',
-			[
-				'label'     => __( 'Designation Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'designation_typo',
-				'label'    => esc_html__( 'Designation Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation',
-			]
-		);
-
-		$this->add_control(
-			'des_dots',
-			[
-				'label'        => __( 'Enable Dots?', 'raw-addons' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'raw-addons' ),
-				'label_off'    => __( 'Hide', 'raw-addons' ),
-				'return_value' => 'yes',
-				'default'      => false,
-				'prefix_class' => 'is-dots-',
-			]
-		);
-
-		$this->add_control(
-			'designation_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Designation Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'des_dots_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dots Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .designation span::before' => 'background-color: {{VALUE}}',
-				],
-				'condition' => [
-					'des_dots' => 'yes',
-				],
-			]
-		);
-
-		$this->add_control(
-			'desc_style_heading',
-			[
-				'label'     => __( 'Description Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'content_typo',
-				'label'    => esc_html__( 'Description Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-testimonial .testimonial-content .description',
-			]
-		);
-
-		$this->add_control(
-			'content_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Description Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .description' => 'color: {{VALUE}}',
-				],
-			]
-		);
-
-		$this->add_control(
-			'rating_style_heading',
-			[
-				'label'     => __( 'Rating Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-					'rating' => 'yes',
-				],
-			]
-		);
-
-		$this->add_control(
-			'rating_color',
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Rating Color', 'raw-addons' ),
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .star-rating' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'rating' => 'yes',
-				],
-			]
-		);
-
-		$this->add_control(
-			'rating_size',
-			[
-				'label'     => __( 'Rating Size', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 10,
-				'max'       => 50,
-				'step'      => 1,
-				'default'   => 20,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-content .star-rating' => 'font-size: {{VALUE}}px',
-				],
-				'condition' => [
-					'rating' => 'yes',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	/**
-	 * Box Settings
-	 *
-	 * @return void
-	 */
-	protected function card_settings() {
-		$this->start_controls_section(
-			'common_style',
-			[
-				'label' => __( 'Common', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_control(
-			'card_style',
-			[
-				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_responsive_control(
-			'card_radius',
-			[
-				'label'      => __( 'Item Radius', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'card_padding',
-			[
-				'label'      => __( 'Card Padding', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		// Start Icon Style Tab.
-		$this->start_controls_tabs(
-			'load_post_style_tabs'
-		);
-
-		// Normal Style.
-		$this->start_controls_tab(
-			'load_post_style_normal_tab',
-			[
-				'label' => __( 'Normal', 'raw-addons-core' ),
-			]
-		);
-		$this->box_tab_style();
-
-		$this->end_controls_tab();
-
-		// Hover Style
-		$this->start_controls_tab(
-			'load_post_style_hover_tab',
-			[
-				'label' => __( 'Hover', 'raw-addons-core' ),
-			]
-		);
-		$this->box_tab_style( 'hover' );
-
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-		// End Icon Style Tab.
-
-		$this->add_control(
-			'main_wrap_style',
-			[
-				'label'     => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name'           => 'main_wrap_bg',
-				'label'          => __( 'Background', 'raw-addons' ),
-				'types'          => [ 'classic', 'gradient' ],
-				'fields_options' => [
-					'background' => [
-						'label' => esc_html__( 'Main Wrapper Background', 'raw-addons' ),
-					],
-				],
-				'exclude'        => [ 'image' ],
-				'selector'       => '{{WRAPPER}} .raw-addons-testimonial',
-			]
-		);
-
-		$this->add_responsive_control(
-			'wrapper_padding',
-			[
-				'label'      => __( 'Main Wrapper Padding', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-testimonial' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	protected function box_tab_style( $context = '' ) {
-		$label = ( $context === 'hover' ) ? __( ':hover', 'raw-addons' ) : '';
-
-		$this->add_control(
-			"item_color$context",
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Text Color$label", 'raw-addons' ),
-				'separator' => '',
-				'selectors' => [
-					"{{WRAPPER}} .testimonial-inner-wrap$label .testimonial-content > *" => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			"item_bg_color$context",
-			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => __( "Background Color$label", 'raw-addons' ),
-				'separator' => '',
-				'selectors' => [
-					"{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label" => 'background-color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => "item_shadow$context",
-				'selector' => "{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label",
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			[
-				'name'     => "item_border$context",
-				'label'    => __( 'Item Border', 'raw-addons' ),
-				'selector' => "{{WRAPPER}} .raw-addons-testimonial .testimonial-inner-wrap$label",
-			]
-		);
-	}
-
-	/**
-	 * Render Content
-	 *
-	 * @return void
-	 */
-	protected function render() {
-		$data      = $this->get_settings();
-		$send_data = [
-			'thumbnail_visibility' => $data['thumbnail_visibility'],
-			'rating'               => $data['rating'],
-			'thumbnail_size'       => $data['thumbnail_size'],
-		];
-
-		$layout  = $data['layout'];
-		$presets = $data['presets'];
-		if ( 'preset-4' == $presets ) {
-			$presets .= ' preset-2 preset-3';
+	private function stars( $r ) {
+		$r   = max( 0, min( 5, (int) $r ) );
+		$out = '<div class="rawadd-tm-stars" aria-label="' . $r . ' out of 5">';
+		for ( $i = 1; $i <= 5; $i ++ ) {
+			$out .= '<span class="rawadd-tm-star ' . ( $i <= $r ? 'is-on' : '' ) . '">★</span>';
 		}
-		$wrapper_class = Fns::class_list( [ $layout, $presets ] );
+		$out .= '</div>';
 
-		if ( in_array( $layout, [ 'style-2', 'style-3' ] ) ) {
-			$data['slider_column'] = $data['slider_column_tablet'] = $data['slider_column_mobile'] = 1;
-		}
+		return $out;
+	}
+
+	private function render_item_card( $it, $s = [] ) {
+		$avatar     = ! empty( $it['avatar']['url'] ) ? $it['avatar']['url'] : 'https://i.pravatar.cc/300?img=5';
+		$item_style = sprintf( '--rawadd-bg-img: url(%s);', esc_url( $avatar ) );
+		$quote_icon = $s['quote_icon'] ?? [];
 		?>
-		<div class="raw-addons-testimonial-slider <?php echo esc_attr( $wrapper_class ); ?>">
-			<div class="slider-wrap">
-				<div class="testimonial-carousel">
-					<div class="raw-slick"
-						 data-slick="<?php echo esc_attr( htmlspecialchars( wp_json_encode( Fns::slick_args( $data ) ) ) ); ?>">
-						<?php
-						foreach ( $data['items'] as $item ) :
-							$item = array_merge( $item, $send_data );
-							Fns::get_template( "elementor/testimonial/{$layout}", [ 'args' => $item ] );
-						endforeach;
-						?>
-					</div>
-
-					<?php
-					if ( 'yes' === $data['arrows'] ) {
-						Fns::slick_nav_html();
-					}
-					?>
-				</div>
-
-			</div>
-		</div>
+        <div class="rawadd-tm-card" style="<?php echo esc_attr( $item_style ); ?>">
+            <div class="rawadd-tm-quote-mark" aria-hidden="true">
+                <span class="elementor-icon">
+				<?php
+				if ( ! empty( $quote_icon['value'] ) ) {
+					\Elementor\Icons_Manager::render_icon( $quote_icon, [ 'aria-hidden' => 'true' ] );
+				} else {
+					echo '&ldquo;';
+				}
+				?>
+                </span>
+            </div>
+            <p class="rawadd-tm-text"><?php echo esc_html( $it['review'] ); ?></p>
+			<?php echo $this->stars( $it['rating'] ); ?>
+            <div class="rawadd-tm-person">
+                <div class="rawadd-tm-avatar">
+                    <img src="<?php echo esc_url( $avatar ); ?>" alt="<?php echo esc_attr( $it['name'] ); ?>"
+                         loading="lazy">
+                </div>
+                <div class="rawadd-tm-meta">
+                    <h4 class="rawadd-tm-name"><?php echo esc_html( $it['name'] ); ?></h4>
+                    <span class="rawadd-tm-role"><?php echo esc_html( $it['role'] ); ?></span>
+                </div>
+            </div>
+        </div>
 		<?php
 	}
-}
 
+	private function swiper_options( $s ) {
+		$opts = [
+			'slidesPerView' => (int) ( $s['slides_per_view_mobile'] ?: 1 ),
+			'spaceBetween'  => (int) ( $s['space_between'] ?: 30 ),
+			'speed'         => (int) ( $s['slider_speed'] ?: 600 ),
+			'loop'          => ( 'yes' === $s['slider_loop'] ),
+			'breakpoints'   => [
+				768  => [ 'slidesPerView' => (int) ( $s['slides_per_view_tablet'] ?: 2 ) ],
+				1025 => [ 'slidesPerView' => (int) ( $s['slides_per_view'] ?: 3 ) ],
+			],
+			'__pagination'  => ( 'yes' === $s['show_pagination'] ),
+			'__navigation'  => ( 'yes' === $s['show_navigation'] ),
+		];
+		if ( 'yes' === $s['slider_autoplay'] ) {
+			$opts['autoplay'] = [
+				'delay'                => (int) ( $s['autoplay_delay'] ?: 4000 ),
+				'disableOnInteraction' => false,
+				'pauseOnMouseEnter'    => ( 'yes' === $s['pause_on_hover'] ),
+			];
+		}
+
+		return $opts;
+	}
+
+	protected function render() {
+		$s      = $this->get_settings_for_display();
+		$layout = $s['layout'] ?: 't1';
+		$cols   = $s['columns'] ?: '3';
+		$items  = $s['items'];
+		if ( empty( $items ) ) {
+			return;
+		}
+
+		$is_slider = ( 'yes' === $s['enable_slider'] );
+
+		//Slider
+		if ( $is_slider ) {
+			$opts = wp_json_encode( $this->swiper_options( $s ) );
+			?>
+            <div class="rawadd-tm rawadd-tm-<?php echo esc_attr( $layout ); ?> rawadd-is-slider swiper rawadd-swiper"
+                 data-rawadd-swiper="<?php echo esc_attr( $opts ); ?>">
+                <div class="swiper-wrapper">
+					<?php foreach ( $items as $it ) : ?>
+                        <div class="rawadd-tm-item swiper-slide">
+							<?php $this->render_item_card( $it, $s ); ?>
+                        </div>
+					<?php endforeach; ?>
+                </div>
+				<?php if ( 'yes' === $s['show_pagination'] ) : ?>
+                    <div class="swiper-pagination"></div>
+				<?php endif; ?>
+				<?php if ( 'yes' === $s['show_navigation'] ) : ?>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+				<?php endif; ?>
+            </div>
+			<?php
+		} else {
+			// Not Slider
+			?>
+            <div class="rawadd-tm rawadd-tm-<?php echo esc_attr( $layout ); ?>"
+                 data-cols="<?php echo esc_attr( $cols ); ?>"
+                 style="--rawadd-cols: <?php echo (int) $cols; ?>;">
+				<?php foreach ( $items as $it ) : ?>
+                    <div class="rawadd-tm-item">
+						<?php $this->render_item_card( $it, $s ); ?>
+                    </div>
+				<?php endforeach; ?>
+            </div>
+			<?php
+		}
+	}
+}

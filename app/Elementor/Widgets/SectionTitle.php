@@ -90,7 +90,7 @@ class SectionTitle extends ElementorBase {
 				'label'       => esc_html__( 'Top Sub Title', 'raw-addons-core' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
-				'default'     => 'Welcome to Listpress',
+				'default'     => 'Welcome to Raw Addons',
 			]
 		);
 

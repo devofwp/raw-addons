@@ -472,7 +472,7 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .post-title',
 			]
 		);
 
@@ -483,7 +483,7 @@ class Projects extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .post-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -513,7 +513,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -533,7 +533,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Title Hover Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -580,7 +580,7 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typography',
-				'selector' => '{{WRAPPER}} .article-inner-wrapper .entry-content',
+				'selector' => '{{WRAPPER}} .article-inner-wrapper .post-content',
 			]
 		);
 
@@ -591,7 +591,7 @@ class Projects extends ElementorBase {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .article-inner-wrapper .entry-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .article-inner-wrapper .post-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -610,7 +610,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Content Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .article-inner-wrapper .entry-content' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .article-inner-wrapper .post-content' => 'color: {{VALUE}}',
 				],
 			]
 		);

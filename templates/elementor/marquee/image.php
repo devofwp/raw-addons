@@ -46,7 +46,7 @@ use RawAddons\Helper\Fns;
                                 <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo $image_alt; ?>">
                             </div>
 
-                            <<?php echo esc_attr( $heading_tag ); ?> class="entry-title">
+                            <<?php echo esc_attr( $heading_tag ); ?> class="post-title">
                             <span class="title"><?php echo Fns::html( $title ); ?></span>
                             </<?php echo esc_attr( $heading_tag ); ?>>
 

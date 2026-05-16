@@ -405,7 +405,7 @@ class Marquee extends ElementorBase {
 			[
 				'name'     => 'title_typo',
 				'label'    => esc_html__( 'Title Typography', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-marquee-item .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-marquee-item .post-title',
 			]
 		);
 
@@ -437,7 +437,7 @@ class Marquee extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-marquee-item .entry-title' => '--titleStrokeWidth: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-marquee-item .post-title' => '--titleStrokeWidth: {{SIZE}}{{UNIT}};',
 				],
 				'condition'  => [
 					'title_stroke' => 'yes',

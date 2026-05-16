@@ -4,13 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import { cssSourceMap } from "./devTools/vitePlugin/cssSourceMap";
 import { wrapSpecificFilesInIIFE } from "./devTools/vitePlugin/wrapIIFE";
 
 export default defineConfig({
-    css: {
-        devSourcemap: true, // Enable CSS source maps during development
-    },
     plugins: [
         react(),
         tailwindcss(),
@@ -23,10 +19,6 @@ export default defineConfig({
             ],
         }),*/
         //wrapSpecificFilesInIIFE(["admin/js/settings"]),
-        cssSourceMap({
-            "css/style": "src/sass/style.scss",
-            "css/el-editor": "src/sass/admin/el-editor.scss",
-        }),
     ],
 build: {
     sourcemap: true,
@@ -40,7 +32,6 @@ build: {
         },
         input: {
             settings: path.resolve(__dirname, 'src/js/settings/main.jsx'),
-            'admin-js': path.resolve(__dirname, 'src/js/admin/admin.js'),
             'el-editor-js': path.resolve(__dirname, 'src/js/admin/el-editor.js'),
             'frontend': path.resolve(__dirname, 'src/js/frontend/scripts.js'),
             'gsap-scrolltrigger': path.resolve(__dirname, 'src/js/frontend/gsap-scrolltrigger.js'),

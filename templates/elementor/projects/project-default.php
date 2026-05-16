@@ -34,8 +34,8 @@ $force_exclude = false;
 	}
 	?>
 
-	<div class="entry-wrapper">
-		<header class="entry-header">
+	<div class="content-wrapper">
+		<header class="content-header">
 			<?php Fns::print_title_with_tag( $title_tag ); ?>
 		</header>
 		<?php
@@ -52,7 +52,7 @@ $force_exclude = false;
 		}
 
 		if ( $excerpt_visibility ) : ?>
-			<div class="entry-content">
+			<div class="post-content">
 				<?php Fns::entry_content( $content_limit ) ?>
 			</div>
 		<?php endif; ?>

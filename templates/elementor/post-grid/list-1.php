@@ -22,9 +22,9 @@ use RawAddons\Helper\Fns;
 <div class="article-inner-wrapper">
     <!-- Post Thumbnail -->
 	<?php Thumbnail::get_thumbnail( $thumbnail, $post_meta ); ?>
-    <div class="entry-wrapper">
+    <div class="content-wrapper">
         <!-- Entry Header -->
-        <header class="entry-header">
+        <header class="content-header">
             <!-- Separate Meta -->
 			<?php Fns::separate_meta( $post_meta ); ?>
             <!-- Post Title -->

@@ -104,7 +104,7 @@ trait PostExcerptTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'content_typography',
-				'selector' => '{{WRAPPER}} .article-inner-wrapper .entry-content',
+				'selector' => '{{WRAPPER}} .article-inner-wrapper .post-content',
 			]
 		);
 
@@ -115,7 +115,7 @@ trait PostExcerptTrait {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .article-inner-wrapper .entry-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .article-inner-wrapper .post-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -134,7 +134,7 @@ trait PostExcerptTrait {
 				'label'     => __( 'Content Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .article-inner-wrapper .entry-content' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .article-inner-wrapper .post-content' => 'color: {{VALUE}}',
 				],
 			]
 		);

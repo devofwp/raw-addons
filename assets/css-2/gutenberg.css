@@ -1893,7 +1893,7 @@ article:hover .blog-post-meta ul li.edit-link {
   visibility: visible;
 }
 
-.raw-addons-post-widget .raw-addons-post-card .entry-wrapper {
+.raw-addons-post-widget .raw-addons-post-card .content-wrapper {
   flex: 1;
 }
 .raw-addons-post-widget .blog-list .article-inner-wrapper {
@@ -1910,7 +1910,7 @@ article:hover .blog-post-meta ul li.edit-link {
 .raw-addons-post-widget .blog-list.raw-addons-post-card .article-inner-wrapper {
   gap: 15px;
 }
-.raw-addons-post-widget .raw-addons-post-card .entry-title {
+.raw-addons-post-widget .raw-addons-post-card .post-title {
   font-size: 17px;
   line-height: 1.3;
   display: -webkit-box;
@@ -1923,7 +1923,7 @@ article:hover .blog-post-meta ul li.edit-link {
 .raw-addons-post-widget .raw-addons-post-card .post-thumbnail-wrap .post-thumbnail {
   border-radius: 6px;
 }
-.raw-addons-post-widget .raw-addons-post-card .article-inner-wrapper .entry-content {
+.raw-addons-post-widget .raw-addons-post-card .article-inner-wrapper .post-content {
   margin-top: 0;
 }
 .raw-addons-post-widget .raw-addons-post-card {

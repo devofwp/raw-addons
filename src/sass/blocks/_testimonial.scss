@@ -88,6 +88,7 @@
     border-radius: 5px;
 }
 
+
 /* Centered minimal forces single column — neutralize when sliding */
 .rawadd-tm.rawadd-is-slider.rawadd-tm-t3 {
     grid-template-columns:none;
@@ -229,10 +230,6 @@
 /* =========================================================
    T3 — Centered Minimal (big quote, no card)
    ========================================================= */
-.rawadd-tm-t3 {
-    grid-template-columns:1fr;
-    gap: 60px;
-}
 
 .rawadd-tm-t3 .rawadd-tm-card {
     text-align: center;
@@ -452,6 +449,9 @@
     border-radius: 4px;
     margin-bottom: 18px;
     flex: none;
+    align-items: center;
+    justify-content: center;
+    display: flex;
 }
 
 .rawadd-tm-t8 .rawadd-tm-text {

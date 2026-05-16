@@ -75,7 +75,7 @@ class PostMeta {
 		$meta_list = array_keys( $_meta_data );
 
 		if ( $args['with_list'] ) {
-			$output .= '<div class="blog-post-meta ' . $args['class'] . '"><ul class="entry-meta">';
+			$output .= '<div class="blog-post-meta ' . $args['class'] . '"><ul class="post-meta">';
 		}
 
 		foreach ( $meta_ordering as $key ) {

@@ -71,7 +71,7 @@ trait PostTitleTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-title',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .post-title',
 			]
 		);
 
@@ -82,7 +82,7 @@ trait PostTitleTrait {
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .post-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'allowed_dimensions' => 'vertical',
 				'default'            => [
@@ -112,7 +112,7 @@ trait PostTitleTrait {
 				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -122,7 +122,7 @@ trait PostTitleTrait {
 				'label'     => __( 'Title Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a' => 'background-color: {{VALUE}};padding-left: 8px;padding-right:8px;display:inline!important ;box-decoration-break: clone;',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a' => 'background-color: {{VALUE}};padding-left: 8px;padding-right:8px;display:inline!important ;box-decoration-break: clone;',
 				],
 			]
 		);
@@ -142,7 +142,7 @@ trait PostTitleTrait {
 				'label'     => __( 'Title Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'color: {{VALUE}} !important',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a:hover' => 'color: {{VALUE}} !important',
 				],
 			]
 		);
@@ -153,7 +153,7 @@ trait PostTitleTrait {
 				'label'     => __( 'Title Background:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-title a:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .post-title a:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

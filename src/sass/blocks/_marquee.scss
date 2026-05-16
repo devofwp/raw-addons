@@ -60,7 +60,7 @@
         }
     }
 
-    .entry-title {
+    .post-title {
         display: inline-flex;
         align-items: center;
         font-size: 24px;
@@ -84,13 +84,13 @@
         }
     }
 
-    .title-gradient-yes & .entry-title .title {
+    .title-gradient-yes & .post-title .title {
         background: -webkit-linear-gradient(-86deg, #EEF85B 5%, #7AEC8D 53%, #09E5C3 91%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
-    .title-stroke-yes & .entry-title {
+    .title-stroke-yes & .post-title {
         .title {
             color: var(--titleColor);
             -webkit-text-fill-color: transparent;
@@ -104,7 +104,7 @@
         }
     }
 
-    .title-gradient-yes.title-stroke-yes & .entry-title .title {
+    .title-gradient-yes.title-stroke-yes & .post-title .title {
         -webkit-background-clip: text;
         -webkit-text-stroke: var(--titleStrokeWidth) transparent;
         -webkit-text-fill-color: var(--titleColor);
@@ -162,7 +162,7 @@
         justify-content: center;
     }
 
-    .entry-title {
+    .post-title {
         font-size: 16px;
         text-transform: inherit;
     }

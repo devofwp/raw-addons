@@ -32,8 +32,8 @@ use Elementor\Icons_Manager;
 	}
 	?>
 
-	<div class="entry-wrapper">
-		<header class="entry-header">
+	<div class="content-wrapper">
+		<header class="content-header">
 			<?php
 			if ( $separate_meta_visibility ) {
 				Fns::separate_meta();
@@ -57,7 +57,7 @@ use Elementor\Icons_Manager;
 			?>
 		</header>
 		<?php if ( $excerpt_visibility ) : ?>
-			<div class="entry-content">
+			<div class="post-content">
 				<?php Fns::entry_content( $content_limit ) ?>
 			</div>
 		<?php endif; ?>

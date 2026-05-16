@@ -15,9 +15,9 @@ use RawAddons\Modules\Thumbnail;
 	<div class="article-inner-wrapper">
 		<?php Thumbnail::get_thumbnail(); ?>
 
-		<div class="entry-wrapper">
+		<div class="content-wrapper">
 
-			<header class="entry-header">
+			<header class="content-header">
 				<?php
 				Fns::separate_meta('raw-addons-project');
 				?>
@@ -32,7 +32,7 @@ use RawAddons\Modules\Thumbnail;
 			<?php
 
 			if ( raw_addons_option( 'raw_addons_blog_content_visibility' ) ) : ?>
-				<div class="entry-content">
+				<div class="post-content">
 					<?php Fns::entry_content() ?>
 				</div>
 			<?php endif; ?>
