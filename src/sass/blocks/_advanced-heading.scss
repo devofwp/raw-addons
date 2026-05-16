@@ -3,64 +3,64 @@
    12 distinct layouts.
    ========================================================= */
 
-.mew-ah {
-	--mew-accent: #6366f1;
-	--mew-bg: #ffffff;
-	--mew-text: #0f172a;
-	--mew-muted: #64748b;
-	--mew-border: #e5e7eb;
+.rawadd-ah {
+	--rawadd-accent: #6366f1;
+	--rawadd-bg: #ffffff;
+	--rawadd-text: #0f172a;
+	--rawadd-muted: #64748b;
+	--rawadd-border: #e5e7eb;
 	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	color: var(--mew-text);
+	color: var(--rawadd-text);
 	line-height: 1.3;
 	position: relative;
 }
 
-.mew-ah * { box-sizing: border-box; }
+.rawadd-ah * { box-sizing: border-box; }
 
-.mew-ah-sub {
+.rawadd-ah-sub {
 	display: inline-block;
 	font-size: 13px;
 	font-weight: 600;
 	letter-spacing: 1.6px;
 	text-transform: uppercase;
-	color: var(--mew-accent);
+	color: var(--rawadd-accent);
 	margin: 0 0 12px;
 }
 
-.mew-ah-title {
+.rawadd-ah-title {
 	font-size: 40px;
 	font-weight: 800;
 	line-height: 1.18;
 	margin: 0 0 14px;
-	color: var(--mew-text);
+	color: var(--rawadd-text);
 }
 
-.mew-ah-desc {
+.rawadd-ah-desc {
 	font-size: 16px;
 	line-height: 1.65;
-	color: var(--mew-muted);
+	color: var(--rawadd-muted);
 	margin: 0;
 	max-width: 720px;
 }
 
-.mew-ah-hl {
+.rawadd-ah-hl {
 	position: relative;
 	display: inline-block;
 	z-index: 1;
 }
-.mew-ah-hl > span { position: relative; z-index: 2; }
+.rawadd-ah-hl > span { position: relative; z-index: 2; }
 
 
 /* =========================================================
    L1 — Underline Accent
    ========================================================= */
-.mew-ah-l1 .mew-ah-hl > span { color: var(--mew-accent); }
-.mew-ah-l1 .mew-ah-hl::after {
+.rawadd-ah-l1 .rawadd-ah-hl > span { color: var(--rawadd-accent); }
+.rawadd-ah-l1 .rawadd-ah-hl::after {
 	content: '';
 	position: absolute;
 	left: 0; right: 0; bottom: -2px;
 	height: 6px;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	border-radius: 3px;
 	opacity: .35;
 }
@@ -69,17 +69,17 @@
 /* =========================================================
    L2 — Side Bar Left
    ========================================================= */
-.mew-ah-l2 {
+.rawadd-ah-l2 {
 	padding-left: 22px;
-	border-left: 4px solid var(--mew-accent);
+	border-left: 4px solid var(--rawadd-accent);
 }
 
 
 /* =========================================================
    L3 — Gradient Text
    ========================================================= */
-.mew-ah-l3 .mew-ah-title {
-	background: linear-gradient(135deg, var(--mew-accent), #ec4899 70%);
+.rawadd-ah-l3 .rawadd-ah-title {
+	background: linear-gradient(135deg, var(--rawadd-accent), #ec4899 70%);
 	-webkit-background-clip: text;
 	        background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -90,11 +90,11 @@
 /* =========================================================
    L4 — Brush Highlight
    ========================================================= */
-.mew-ah-l4 .mew-ah-hl::before {
+.rawadd-ah-l4 .rawadd-ah-hl::before {
 	content: '';
 	position: absolute;
 	left: -4px; right: -4px; top: 55%; bottom: 4%;
-	background: color-mix(in srgb, var(--mew-accent) 38%, transparent);
+	background: color-mix(in srgb, var(--rawadd-accent) 38%, transparent);
 	transform: rotate(-1.5deg);
 	border-radius: 4px;
 	z-index: -1;
@@ -104,12 +104,12 @@
 /* =========================================================
    L5 — Box Behind Word
    ========================================================= */
-.mew-ah-l5 .mew-ah-hl > span { color: #fff; }
-.mew-ah-l5 .mew-ah-hl::before {
+.rawadd-ah-l5 .rawadd-ah-hl > span { color: #fff; }
+.rawadd-ah-l5 .rawadd-ah-hl::before {
 	content: '';
 	position: absolute;
 	inset: -2px -10px;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	border-radius: 6px;
 	z-index: -1;
 }
@@ -118,33 +118,33 @@
 /* =========================================================
    L6 — Decorated Lines
    ========================================================= */
-.mew-ah-l6 { text-align: center; }
-.mew-ah-l6 .mew-ah-sub {
+.rawadd-ah-l6 { text-align: center; }
+.rawadd-ah-l6 .rawadd-ah-sub {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 14px;
 }
-.mew-ah-l6 .mew-ah-sub::before,
-.mew-ah-l6 .mew-ah-sub::after {
+.rawadd-ah-l6 .rawadd-ah-sub::before,
+.rawadd-ah-l6 .rawadd-ah-sub::after {
 	content: '';
 	width: 36px;
 	height: 2px;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	border-radius: 2px;
 }
-.mew-ah-l6 .mew-ah-desc { margin-left: auto; margin-right: auto; }
+.rawadd-ah-l6 .rawadd-ah-desc { margin-left: auto; margin-right: auto; }
 
 
 /* =========================================================
    L7 — Outline Stroke
    ========================================================= */
-.mew-ah-l7 .mew-ah-title {
+.rawadd-ah-l7 .rawadd-ah-title {
 	color: transparent;
-	-webkit-text-stroke: 2px var(--mew-text);
+	-webkit-text-stroke: 2px var(--rawadd-text);
 }
-.mew-ah-l7 .mew-ah-hl > span {
-	-webkit-text-stroke: 2px var(--mew-accent);
+.rawadd-ah-l7 .rawadd-ah-hl > span {
+	-webkit-text-stroke: 2px var(--rawadd-accent);
 	color: transparent;
 }
 
@@ -152,11 +152,11 @@
 /* =========================================================
    L8 — Boxed Heading
    ========================================================= */
-.mew-ah-l8 {
-	border: 2px solid var(--mew-accent);
+.rawadd-ah-l8 {
+	border: 2px solid var(--rawadd-accent);
 	padding: 28px 30px;
 	border-radius: 14px;
-	box-shadow: 8px 8px 0 var(--mew-accent);
+	box-shadow: 8px 8px 0 var(--rawadd-accent);
 	display: inline-block;
 }
 
@@ -164,8 +164,8 @@
 /* =========================================================
    L9 — Number Prefix
    ========================================================= */
-.mew-ah-l9 { padding-left: 90px; min-height: 80px; }
-.mew-ah-l9 .mew-ah-num {
+.rawadd-ah-l9 { padding-left: 90px; min-height: 80px; }
+.rawadd-ah-l9 .rawadd-ah-num {
 	position: absolute;
 	left: 0;
 	top: -10px;
@@ -173,22 +173,22 @@
 	font-weight: 900;
 	line-height: 1;
 	color: transparent;
-	-webkit-text-stroke: 1.5px var(--mew-accent);
+	-webkit-text-stroke: 1.5px var(--rawadd-accent);
 }
 
 
 /* =========================================================
    L10 — Quote Mark
    ========================================================= */
-.mew-ah-l10 { padding-top: 50px; }
-.mew-ah-l10::before {
+.rawadd-ah-l10 { padding-top: 50px; }
+.rawadd-ah-l10::before {
 	content: '\201C';
 	position: absolute;
 	top: -10px;
 	left: 0;
 	font-size: 120px;
 	font-family: Georgia, 'Times New Roman', serif;
-	color: var(--mew-accent);
+	color: var(--rawadd-accent);
 	line-height: 1;
 	font-weight: 700;
 	opacity: .3;
@@ -198,13 +198,13 @@
 /* =========================================================
    L11 — Slanted Ribbon
    ========================================================= */
-.mew-ah-l11 .mew-ah-hl { padding: 0 18px; color: #fff; }
-.mew-ah-l11 .mew-ah-hl > span { color: #fff; }
-.mew-ah-l11 .mew-ah-hl::before {
+.rawadd-ah-l11 .rawadd-ah-hl { padding: 0 18px; color: #fff; }
+.rawadd-ah-l11 .rawadd-ah-hl > span { color: #fff; }
+.rawadd-ah-l11 .rawadd-ah-hl::before {
 	content: '';
 	position: absolute;
 	inset: 0;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	transform: skewX(-14deg);
 	z-index: -1;
 	border-radius: 4px;
@@ -214,8 +214,8 @@
 /* =========================================================
    L12 — Two-Tone Split
    ========================================================= */
-.mew-ah-l12 .mew-ah-title { color: var(--mew-muted); }
-.mew-ah-l12 .mew-ah-hl > span {
-	color: var(--mew-text);
+.rawadd-ah-l12 .rawadd-ah-title { color: var(--rawadd-muted); }
+.rawadd-ah-l12 .rawadd-ah-hl > span {
+	color: var(--rawadd-text);
 	font-weight: 900;
 }

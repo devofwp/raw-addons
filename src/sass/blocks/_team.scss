@@ -3,53 +3,53 @@
    12 distinct modern layouts. Optional Swiper slider mode.
    ========================================================= */
 
-.mew-team {
-    --mew-bg: #ffffff;
-    --mew-text: #0f172a;
-    --mew-muted: #64748b;
-    --mew-border: #e5e7eb;
-    --mew-radius: 18px;
-    --mew-cols: 3;
+.rawadd-team {
+    --rawadd-bg: #ffffff;
+    --rawadd-text: #0f172a;
+    --rawadd-muted: #64748b;
+    --rawadd-border: #e5e7eb;
+    --rawadd-radius: 18px;
+    --rawadd-cols: 3;
     display: grid;
-    grid-template-columns:repeat(var(--mew-cols), minmax(0, 1fr));
+    grid-template-columns:repeat(var(--rawadd-cols), minmax(0, 1fr));
     gap: 30px;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: var(--mew-text);
+    color: var(--rawadd-text);
 }
 
 @media (max-width: 1024px) {
-    .mew-team:not(.mew-is-slider) {
+    .rawadd-team:not(.rawadd-is-slider) {
         grid-template-columns:repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 640px) {
-    .mew-team:not(.mew-is-slider) {
+    .rawadd-team:not(.rawadd-is-slider) {
         grid-template-columns:1fr;
     }
 }
 
 /* ---------- Slider mode overrides ---------- */
-.mew-team.mew-is-slider {
+.rawadd-team.rawadd-is-slider {
     display: block;
     position: relative;
     padding: 0 0 50px;
 }
 
-.mew-team.mew-is-slider .swiper-wrapper {
+.rawadd-team.rawadd-is-slider .swiper-wrapper {
     display: flex;
 }
 
-.mew-team.mew-is-slider .mew-team-item {
+.rawadd-team.rawadd-is-slider .rawadd-team-item {
     height: auto;
 }
 
-.mew-team.mew-is-slider .mew-team-card {
+.rawadd-team.rawadd-is-slider .rawadd-team-card {
     height: 100%;
 }
 
-.mew-team.mew-is-slider .swiper-button-prev,
-.mew-team.mew-is-slider .swiper-button-next {
+.rawadd-team.rawadd-is-slider .swiper-button-prev,
+.rawadd-team.rawadd-is-slider .swiper-button-next {
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -59,22 +59,22 @@
     transition: .25s ease;
 }
 
-.mew-team.mew-is-slider .swiper-button-prev::after,
-.mew-team.mew-is-slider .swiper-button-next::after {
+.rawadd-team.rawadd-is-slider .swiper-button-prev::after,
+.rawadd-team.rawadd-is-slider .swiper-button-next::after {
     font-size: 16px;
     font-weight: 700;
 }
 
-.mew-team.mew-is-slider .swiper-button-prev:hover,
-.mew-team.mew-is-slider .swiper-button-next:hover {
+.rawadd-team.rawadd-is-slider .swiper-button-prev:hover,
+.rawadd-team.rawadd-is-slider .swiper-button-next:hover {
     transform: scale(1.05);
 }
 
-.mew-team.mew-is-slider .swiper-pagination {
+.rawadd-team.rawadd-is-slider .swiper-pagination {
     bottom: 0;
 }
 
-.mew-team.mew-is-slider .swiper-pagination-bullet {
+.rawadd-team.rawadd-is-slider .swiper-pagination-bullet {
     width: 10px;
     height: 10px;
     background: #cbd5e1;
@@ -82,31 +82,31 @@
     transition: .25s ease;
 }
 
-.mew-team.mew-is-slider .swiper-pagination-bullet-active {
+.rawadd-team.rawadd-is-slider .swiper-pagination-bullet-active {
     background: var(--rawadd-primary-color);
     width: 28px;
     border-radius: 5px;
 }
 
 /* ---------- Swiper loader (shown until Swiper.init() adds .swiper-initialized) ---------- */
-.mew-swiper {
+.rawadd-swiper {
     position: relative;
 }
 
-.mew-swiper:not(.swiper-initialized) {
+.rawadd-swiper:not(.swiper-initialized) {
     min-height: 320px;
     overflow: hidden;
     border-radius: 12px;
     background: linear-gradient(110deg, #f1f5f9 8%, #f8fafc 18%, #f1f5f9 33%);
     background-size: 200% 100%;
-    animation: mew-swiper-shimmer 1.6s linear infinite;
+    animation: rawadd-swiper-shimmer 1.6s linear infinite;
 }
 
-.mew-swiper:not(.swiper-initialized) > * {
+.rawadd-swiper:not(.swiper-initialized) > * {
     visibility: hidden;
 }
 
-.mew-swiper:not(.swiper-initialized)::after {
+.rawadd-swiper:not(.swiper-initialized)::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -117,17 +117,17 @@
     border: 3px solid rgba(15, 23, 42, .08);
     border-top-color: var(--rawadd-primary-color, #6366f1);
     border-radius: 50%;
-    animation: mew-swiper-spin .8s linear infinite;
+    animation: rawadd-swiper-spin .8s linear infinite;
     visibility: visible;
 }
 
-.mew-swiper.swiper-initialized {
+.rawadd-swiper.swiper-initialized {
     animation: none;
     background: none;
     min-height: 0;
 }
 
-@keyframes mew-swiper-shimmer {
+@keyframes rawadd-swiper-shimmer {
     0% {
         background-position: 200% 0;
     }
@@ -136,33 +136,33 @@
     }
 }
 
-@keyframes mew-swiper-spin {
+@keyframes rawadd-swiper-spin {
     to {
         transform: rotate(360deg);
     }
 }
 
 /* Polaroid tilt looks broken inside a slider — flatten it */
-.mew-team.mew-is-slider.mew-team-l5 .mew-team-card,
-.mew-team.mew-is-slider.mew-team-l5 .mew-team-item:nth-child(even) .mew-team-card {
+.rawadd-team.rawadd-is-slider.rawadd-team-l5 .rawadd-team-card,
+.rawadd-team.rawadd-is-slider.rawadd-team-l5 .rawadd-team-item:nth-child(even) .rawadd-team-card {
     transform: none;
 }
 
 /* Horizontal card uses a special 2-col grid — neutralize when sliding */
-.mew-team.mew-is-slider.mew-team-l8 {
+.rawadd-team.rawadd-is-slider.rawadd-team-l8 {
     grid-template-columns:none;
 }
 
 /* Centered minimal & magazine grids — neutralize when sliding */
-.mew-team.mew-is-slider.mew-team-l12 {
+.rawadd-team.rawadd-is-slider.rawadd-team-l12 {
     grid-template-columns:none;
 }
 
-.mew-team * {
+.rawadd-team * {
     box-sizing: border-box;
 }
 
-.mew-team img {
+.rawadd-team img {
     display: block;
     width: 100% !important;
     height: 100% !important;
@@ -170,7 +170,7 @@
 }
 
 /* Social — shared base */
-.mew-team .mew-soc {
+.rawadd-team .rawadd-soc {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -178,7 +178,7 @@
     height: 36px;
     border-radius: 50%;
     background: #fff;
-    color: var(--mew-text);
+    color: var(--rawadd-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .2px;
@@ -187,43 +187,43 @@
     box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
 }
 
-.mew-team .mew-soc:hover {
+.rawadd-team .rawadd-soc:hover {
     background: var(--rawadd-primary-color);
     color: #fff;
     transform: translateY(-2px);
 }
 
-.mew-team .mew-team-social, .mew-team .mew-team-social-inline {
+.rawadd-team .rawadd-team-social, .rawadd-team .rawadd-team-social-inline {
     display: flex;
     gap: 8px;
 }
 
-.mew-team-name {
+.rawadd-team-name {
     font-size: 20px;
     font-weight: 700;
     margin: 0 0 4px;
     line-height: 1.2;
 }
 
-.mew-team-role {
+.rawadd-team-role {
     font-size: 13px;
-    color: var(--mew-muted);
+    color: var(--rawadd-muted);
     letter-spacing: .6px;
     text-transform: uppercase;
 }
 
-.mew-team-bio {
+.rawadd-team-bio {
     font-size: 14px;
-    color: var(--mew-muted);
+    color: var(--rawadd-muted);
     line-height: 1.6;
     margin: 10px 0 0;
 }
 
 /* hide defaults; layouts opt in */
-.mew-team .mew-team-social,
-.mew-team .mew-team-social-inline,
-.mew-team .mew-team-photo-overlay,
-.mew-team .mew-team-bio {
+.rawadd-team .rawadd-team-social,
+.rawadd-team .rawadd-team-social-inline,
+.rawadd-team .rawadd-team-photo-overlay,
+.rawadd-team .rawadd-team-bio {
     display: none;
 }
 
@@ -231,35 +231,35 @@
 /* =========================================================
    L1 — Hover Overlay (clean card, dark gradient slides up)
    ========================================================= */
-.mew-team-l1 .mew-team-card {
+.rawadd-team-l1 .rawadd-team-card {
     position: relative;
     overflow: hidden;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     background: #fff;
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
     transition: .4s ease;
 }
 
-.mew-team-l1 .mew-team-card:hover {
+.rawadd-team-l1 .rawadd-team-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 18px 40px rgba(15, 23, 42, .16);
 }
 
-.mew-team-l1 .mew-team-photo {
+.rawadd-team-l1 .rawadd-team-photo {
     position: relative;
     aspect-ratio: 4/5;
     overflow: hidden;
 }
 
-.mew-team-l1 .mew-team-photo img {
+.rawadd-team-l1 .rawadd-team-photo img {
     transition: 1s ease;
 }
 
-.mew-team-l1 .mew-team-card:hover img {
+.rawadd-team-l1 .rawadd-team-card:hover img {
     transform: scale(1.08);
 }
 
-.mew-team-l1 .mew-team-photo-overlay {
+.rawadd-team-l1 .rawadd-team-photo-overlay {
     display: block;
     position: absolute;
     inset: auto 0 0 0;
@@ -269,11 +269,11 @@
     transition: .4s ease;
 }
 
-.mew-team-l1 .mew-team-card:hover .mew-team-photo-overlay {
+.rawadd-team-l1 .rawadd-team-card:hover .rawadd-team-photo-overlay {
     opacity: 1;
 }
 
-.mew-team-l1 .mew-team-social {
+.rawadd-team-l1 .rawadd-team-social {
     display: flex;
     position: absolute;
     left: 20px;
@@ -284,33 +284,33 @@
     transition: .45s ease;
 }
 
-.mew-team-l1 .mew-team-card:hover .mew-team-social {
+.rawadd-team-l1 .rawadd-team-card:hover .rawadd-team-social {
     transform: translateY(0);
     opacity: 1;
 }
 
-.mew-team-l1 .mew-team-info {
+.rawadd-team-l1 .rawadd-team-info {
     padding: 22px 24px 26px;
 }
 
 /* =========================================================
    L2 — Circular Minimal
    ========================================================= */
-.mew-team-l2 .mew-team-card {
+.rawadd-team-l2 .rawadd-team-card {
     text-align: center;
     padding: 36px 24px;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     background: #fff;
-    border: 1px solid var(--mew-border);
+    border: 1px solid var(--rawadd-border);
     transition: .35s ease;
 }
 
-.mew-team-l2 .mew-team-card:hover {
+.rawadd-team-l2 .rawadd-team-card:hover {
     border-color: var(--rawadd-primary-color);
     transform: translateY(-4px);
 }
 
-.mew-team-l2 .mew-team-photo {
+.rawadd-team-l2 .rawadd-team-photo {
     width: 140px;
     height: 140px;
     margin: 0 auto 22px;
@@ -321,42 +321,42 @@
     background: conic-gradient(from 180deg, var(--rawadd-primary-color), transparent 60%, var(--rawadd-primary-color));
 }
 
-.mew-team-l2 .mew-team-photo img {
+.rawadd-team-l2 .rawadd-team-photo img {
     border-radius: 50%;
 }
 
-.mew-team-l2 .mew-team-social-inline {
+.rawadd-team-l2 .rawadd-team-social-inline {
     display: flex;
     justify-content: center;
     margin-top: 18px;
 }
 
-.mew-team-l2 .mew-team-bio {
+.rawadd-team-l2 .rawadd-team-bio {
     display: block;
 }
 
 /* =========================================================
    L3 — Diagonal Split (image clipped, info beside on hover)
    ========================================================= */
-.mew-team-l3 .mew-team-card {
+.rawadd-team-l3 .rawadd-team-card {
     position: relative;
     aspect-ratio: 4/5;
     overflow: hidden;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     background: #0f172a;
     isolation: isolate;
 }
 
-.mew-team-l3 .mew-team-photo {
+.rawadd-team-l3 .rawadd-team-photo {
     position: absolute;
     inset: 0;
 }
 
-.mew-team-l3 .mew-team-photo img {
+.rawadd-team-l3 .rawadd-team-photo img {
     transition: .6s ease;
 }
 
-.mew-team-l3 .mew-team-photo-overlay {
+.rawadd-team-l3 .rawadd-team-photo-overlay {
     display: block;
     position: absolute;
     inset: 0;
@@ -364,11 +364,11 @@
     transition: .5s ease;
 }
 
-.mew-team-l3 .mew-team-card:hover .mew-team-photo-overlay {
+.rawadd-team-l3 .rawadd-team-card:hover .rawadd-team-photo-overlay {
     background: linear-gradient(135deg, rgba(15, 23, 42, .4) 0%, rgba(15, 23, 42, .95) 100%);
 }
 
-.mew-team-l3 .mew-team-info {
+.rawadd-team-l3 .rawadd-team-info {
     position: absolute;
     right: 20px;
     bottom: 20px;
@@ -377,15 +377,15 @@
     text-align: right;
 }
 
-.mew-team-l3 .mew-team-name {
+.rawadd-team-l3 .rawadd-team-name {
     color: #fff;
 }
 
-.mew-team-l3 .mew-team-role {
+.rawadd-team-l3 .rawadd-team-role {
     color: rgba(255, 255, 255, .7);
 }
 
-.mew-team-l3 .mew-team-social-inline {
+.rawadd-team-l3 .rawadd-team-social-inline {
     display: flex;
     justify-content: flex-end;
     margin-top: 14px;
@@ -394,7 +394,7 @@
     transition: .35s ease;
 }
 
-.mew-team-l3 .mew-team-card:hover .mew-team-social-inline {
+.rawadd-team-l3 .rawadd-team-card:hover .rawadd-team-social-inline {
     opacity: 1;
     transform: translateX(0);
 }
@@ -402,27 +402,27 @@
 /* =========================================================
    L4 — Floating Info Card (info card lifts off the photo)
    ========================================================= */
-.mew-team-l4 .mew-team-card {
+.rawadd-team-l4 .rawadd-team-card {
     position: relative;
     padding-bottom: 60px;
 }
 
-.mew-team-l4 .mew-team-photo {
+.rawadd-team-l4 .rawadd-team-photo {
     aspect-ratio: 1/1;
     overflow: hidden;
     border-radius: 24px;
     box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .25);
 }
 
-.mew-team-l4 .mew-team-photo img {
+.rawadd-team-l4 .rawadd-team-photo img {
     transition: .6s ease;
 }
 
-.mew-team-l4 .mew-team-card:hover img {
+.rawadd-team-l4 .rawadd-team-card:hover img {
     transform: scale(1.06);
 }
 
-.mew-team-l4 .mew-team-info {
+.rawadd-team-l4 .rawadd-team-info {
     position: absolute;
     left: 14px;
     right: 14px;
@@ -435,18 +435,18 @@
     transition: .35s ease;
 }
 
-.mew-team-l4 .mew-team-card:hover .mew-team-info {
+.rawadd-team-l4 .rawadd-team-card:hover .rawadd-team-info {
     transform: translateY(-6px);
 }
 
-.mew-team-l4 .mew-team-role {
+.rawadd-team-l4 .rawadd-team-role {
     color: var(--rawadd-primary-color);
 }
 
 /* =========================================================
    L5 — Polaroid (slight tilt, paper feel)
    ========================================================= */
-.mew-team-l5 .mew-team-card {
+.rawadd-team-l5 .rawadd-team-card {
     background: #fff;
     padding: 14px 14px 22px;
     border-radius: 6px;
@@ -455,35 +455,35 @@
     transition: .4s ease;
 }
 
-.mew-team-l5 .mew-team-item:nth-child(even) .mew-team-card {
+.rawadd-team-l5 .rawadd-team-item:nth-child(even) .rawadd-team-card {
     transform: rotate(2deg);
 }
 
-.mew-team-l5 .mew-team-card:hover {
+.rawadd-team-l5 .rawadd-team-card:hover {
     transform: rotate(0) translateY(-6px);
     box-shadow: 0 20px 40px rgba(15, 23, 42, .18);
 }
 
-.mew-team-l5 .mew-team-photo {
+.rawadd-team-l5 .rawadd-team-photo {
     aspect-ratio: 4/5;
     overflow: hidden;
 }
 
-.mew-team-l5 .mew-team-photo img {
+.rawadd-team-l5 .rawadd-team-photo img {
     filter: grayscale(.15);
     transition: .6s ease;
 }
 
-.mew-team-l5 .mew-team-card:hover img {
+.rawadd-team-l5 .rawadd-team-card:hover img {
     filter: none;
 }
 
-.mew-team-l5 .mew-team-info {
+.rawadd-team-l5 .rawadd-team-info {
     text-align: center;
     padding-top: 18px;
 }
 
-.mew-team-l5 .mew-team-name {
+.rawadd-team-l5 .rawadd-team-name {
     font-family: 'Caveat', cursive, 'Inter', sans-serif;
     font-size: 26px;
     font-weight: 600;
@@ -492,7 +492,7 @@
 /* =========================================================
    L6 — Glassmorphism (frosted card on gradient)
    ========================================================= */
-.mew-team-l6 .mew-team-card {
+.rawadd-team-l6 .rawadd-team-card {
     position: relative;
     border-radius: 24px;
     overflow: hidden;
@@ -501,14 +501,14 @@
     text-align: center;
 }
 
-.mew-team-l6 .mew-team-card::before {
+.rawadd-team-l6 .rawadd-team-card::before {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(60% 60% at 20% 10%, rgba(255, 255, 255, .5), transparent 60%);
 }
 
-.mew-team-l6 .mew-team-photo {
+.rawadd-team-l6 .rawadd-team-photo {
     position: relative;
     z-index: 2;
     width: 120px;
@@ -520,7 +520,7 @@
     box-shadow: 0 10px 30px rgba(15, 23, 42, .18);
 }
 
-.mew-team-l6 .mew-team-info {
+.rawadd-team-l6 .rawadd-team-info {
     position: relative;
     z-index: 2;
     background: rgba(255, 255, 255, .22);
@@ -531,15 +531,15 @@
     padding: 20px;
 }
 
-.mew-team-l6 .mew-team-name {
+.rawadd-team-l6 .rawadd-team-name {
     color: #0f172a;
 }
 
-.mew-team-l6 .mew-team-role {
+.rawadd-team-l6 .rawadd-team-role {
     color: #1e293b;
 }
 
-.mew-team-l6 .mew-team-social-inline {
+.rawadd-team-l6 .rawadd-team-social-inline {
     display: flex;
     justify-content: center;
     margin-top: 14px;
@@ -548,20 +548,20 @@
 /* =========================================================
    L7 — Slide Reveal (info slides up to cover photo)
    ========================================================= */
-.mew-team-l7 .mew-team-card {
+.rawadd-team-l7 .rawadd-team-card {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4/5;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     background: #0f172a;
 }
 
-.mew-team-l7 .mew-team-photo {
+.rawadd-team-l7 .rawadd-team-photo {
     position: absolute;
     inset: 0;
 }
 
-.mew-team-l7 .mew-team-info {
+.rawadd-team-l7 .rawadd-team-info {
     position: absolute;
     left: 0;
     right: 0;
@@ -575,74 +575,74 @@
     overflow: hidden;
 }
 
-.mew-team-l7 .mew-team-card:hover .mew-team-info {
+.rawadd-team-l7 .rawadd-team-card:hover .rawadd-team-info {
     max-height: 80%;
 }
 
-.mew-team-l7 .mew-team-bio {
+.rawadd-team-l7 .rawadd-team-bio {
     display: block;
 }
 
-.mew-team-l7 .mew-team-social-inline {
+.rawadd-team-l7 .rawadd-team-social-inline {
     display: flex;
     margin-top: 14px;
 }
 
-.mew-team-l7 .mew-team-role {
+.rawadd-team-l7 .rawadd-team-role {
     color: var(--rawadd-primary-color);
 }
 
 /* =========================================================
    L8 — Horizontal Card (image left, info right)
    ========================================================= */
-.mew-team-l8 {
+.rawadd-team-l8 {
     grid-template-columns:repeat(2, minmax(0, 1fr));
 }
 
 @media (max-width: 720px) {
-    .mew-team-l8 {
+    .rawadd-team-l8 {
         grid-template-columns:1fr;
     }
 }
 
-.mew-team-l8 .mew-team-card {
+.rawadd-team-l8 .rawadd-team-card {
     display: grid;
     grid-template-columns:160px 1fr;
     gap: 0;
     background: #fff;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
     overflow: hidden;
     transition: .35s ease;
 }
 
-.mew-team-l8 .mew-team-card:hover {
+.rawadd-team-l8 .rawadd-team-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 18px 40px rgba(15, 23, 42, .16);
 }
 
-.mew-team-l8 .mew-team-photo {
+.rawadd-team-l8 .rawadd-team-photo {
     height: 100%;
 }
 
-.mew-team-l8 .mew-team-info {
+.rawadd-team-l8 .rawadd-team-info {
     padding: 22px 22px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.mew-team-l8 .mew-team-bio {
+.rawadd-team-l8 .rawadd-team-bio {
     display: block;
 }
 
-.mew-team-l8 .mew-team-social-inline {
+.rawadd-team-l8 .rawadd-team-social-inline {
     display: flex;
     margin-top: 14px;
 }
 
 @media (max-width: 540px) {
-    .mew-team-l8 .mew-team-card {
+    .rawadd-team-l8 .rawadd-team-card {
         grid-template-columns:120px 1fr;
     }
 }
@@ -650,12 +650,12 @@
 /* =========================================================
    L9 — Hexagon Shape
    ========================================================= */
-.mew-team-l9 .mew-team-card {
+.rawadd-team-l9 .rawadd-team-card {
     text-align: center;
     padding: 8px;
 }
 
-.mew-team-l9 .mew-team-photo {
+.rawadd-team-l9 .rawadd-team-photo {
     width: 200px;
     height: 230px;
     margin: 0 auto 18px;
@@ -666,7 +666,7 @@
     transition: .4s ease;
 }
 
-.mew-team-l9 .mew-team-photo::before {
+.rawadd-team-l9 .rawadd-team-photo::before {
     content: "";
     position: absolute;
     inset: 4px;
@@ -674,25 +674,25 @@
     background: #fff;
 }
 
-.mew-team-l9 .mew-team-photo img {
+.rawadd-team-l9 .rawadd-team-photo img {
     position: relative;
     z-index: 1;
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
-.mew-team-l9 .mew-team-card:hover .mew-team-photo {
+.rawadd-team-l9 .rawadd-team-card:hover .rawadd-team-photo {
     transform: rotate(60deg);
 }
 
-.mew-team-l9 .mew-team-card:hover .mew-team-photo img {
+.rawadd-team-l9 .rawadd-team-card:hover .rawadd-team-photo img {
     transform: rotate(-60deg);
 }
 
-.mew-team-l9 .mew-team-photo img {
+.rawadd-team-l9 .rawadd-team-photo img {
     transition: .4s ease;
 }
 
-.mew-team-l9 .mew-team-social-inline {
+.rawadd-team-l9 .rawadd-team-social-inline {
     display: flex;
     justify-content: center;
     margin-top: 14px;
@@ -701,12 +701,12 @@
 /* =========================================================
    L10 — Gradient Frame (animated border)
    ========================================================= */
-.mew-team-l10 .mew-team-card {
+.rawadd-team-l10 .rawadd-team-card {
     position: relative;
     border-radius: 24px;
     padding: 4px;
     background: conic-gradient(from var(--ang, 0deg), var(--rawadd-primary-color), #22d3ee, #f472b6, var(--rawadd-primary-color));
-    animation: mewSpin 8s linear infinite;
+    animation: rawaddSpin 8s linear infinite;
 }
 
 @property --ang {
@@ -715,36 +715,36 @@
     inherits: false;
 }
 
-@keyframes mewSpin {
+@keyframes rawaddSpin {
     to {
         --ang: 360deg;
     }
 }
 
-.mew-team-l10 .mew-team-photo,
-.mew-team-l10 .mew-team-info {
+.rawadd-team-l10 .rawadd-team-photo,
+.rawadd-team-l10 .rawadd-team-info {
     background: #fff;
 }
 
-.mew-team-l10 .mew-team-photo {
+.rawadd-team-l10 .rawadd-team-photo {
     aspect-ratio: 1/1;
     overflow: hidden;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
 }
 
-.mew-team-l10 .mew-team-info {
+.rawadd-team-l10 .rawadd-team-info {
     padding: 22px 22px 26px;
     text-align: center;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
 }
 
-.mew-team-l10 .mew-team-role {
+.rawadd-team-l10 .rawadd-team-role {
     color: var(--rawadd-primary-color);
 }
 
-.mew-team-l10 .mew-team-social-inline {
+.rawadd-team-l10 .rawadd-team-social-inline {
     display: flex;
     justify-content: center;
     margin-top: 14px;
@@ -753,11 +753,11 @@
 /* =========================================================
    L11 — Neon Dark (glow accent)
    ========================================================= */
-.mew-team-l11 {
+.rawadd-team-l11 {
     --rawadd-primary-color: #22d3ee;
 }
 
-.mew-team-l11 .mew-team-card {
+.rawadd-team-l11 .rawadd-team-card {
     position: relative;
     background: #0b1220;
     color: #fff;
@@ -769,13 +769,13 @@
     transition: .35s ease;
 }
 
-.mew-team-l11 .mew-team-card:hover {
+.rawadd-team-l11 .rawadd-team-card:hover {
     box-shadow: 0 0 0 4px rgba(34, 211, 238, .12), 0 20px 50px rgba(34, 211, 238, .18);
     border-color: rgba(34, 211, 238, .65);
     transform: translateY(-4px);
 }
 
-.mew-team-l11 .mew-team-photo {
+.rawadd-team-l11 .rawadd-team-photo {
     width: 140px;
     height: 140px;
     margin: 0 auto 18px;
@@ -784,33 +784,33 @@
     box-shadow: 0 0 0 2px #0b1220, 0 0 0 4px var(--rawadd-primary-color);
 }
 
-.mew-team-l11 .mew-team-name {
+.rawadd-team-l11 .rawadd-team-name {
     color: #fff;
 }
 
-.mew-team-l11 .mew-team-role {
+.rawadd-team-l11 .rawadd-team-role {
     color: var(--rawadd-primary-color);
     letter-spacing: 1.2px;
 }
 
-.mew-team-l11 .mew-team-bio {
+.rawadd-team-l11 .rawadd-team-bio {
     display: block;
     color: #94a3b8;
 }
 
-.mew-team-l11 .mew-team-social-inline {
+.rawadd-team-l11 .rawadd-team-social-inline {
     display: flex;
     justify-content: center;
     margin-top: 16px;
 }
 
-.mew-team-l11 .mew-soc {
+.rawadd-team-l11 .rawadd-soc {
     background: rgba(255, 255, 255, .06);
     color: #fff;
     box-shadow: none;
 }
 
-.mew-team-l11 .mew-soc:hover {
+.rawadd-team-l11 .rawadd-soc:hover {
     background: var(--rawadd-primary-color);
     color: #0b1220;
 }
@@ -818,22 +818,22 @@
 /* =========================================================
    L12 — Magazine Style (oversize index number)
    ========================================================= */
-.mew-team-l12 {
-    counter-reset: mew;
+.rawadd-team-l12 {
+    counter-reset: rawadd;
 }
 
-.mew-team-l12 .mew-team-item {
-    counter-increment: mew;
+.rawadd-team-l12 .rawadd-team-item {
+    counter-increment: rawadd;
 }
 
-.mew-team-l12 .mew-team-card {
+.rawadd-team-l12 .rawadd-team-card {
     position: relative;
     padding: 0 0 22px;
     background: transparent;
 }
 
-.mew-team-l12 .mew-team-card::before {
-    content: counter(mew, decimal-leading-zero);
+.rawadd-team-l12 .rawadd-team-card::before {
+    content: counter(rawadd, decimal-leading-zero);
     position: absolute;
     top: 8px;
     right: 10px;
@@ -846,7 +846,7 @@
     pointer-events: none;
 }
 
-.mew-team-l12 .mew-team-photo {
+.rawadd-team-l12 .rawadd-team-photo {
     aspect-ratio: 4/5;
     overflow: hidden;
     border-radius: 8px;
@@ -855,33 +855,33 @@
     transition: .4s ease;
 }
 
-.mew-team-l12 .mew-team-card:hover .mew-team-photo {
+.rawadd-team-l12 .rawadd-team-card:hover .rawadd-team-photo {
     filter: none;
 }
 
-.mew-team-l12 .mew-team-photo img {
+.rawadd-team-l12 .rawadd-team-photo img {
     transition: .6s ease;
 }
 
-.mew-team-l12 .mew-team-card:hover img {
+.rawadd-team-l12 .rawadd-team-card:hover img {
     transform: scale(1.05);
 }
 
-.mew-team-l12 .mew-team-name {
+.rawadd-team-l12 .rawadd-team-name {
     font-size: 24px;
 }
 
-.mew-team-l12 .mew-team-role {
+.rawadd-team-l12 .rawadd-team-role {
     color: var(--rawadd-primary-color);
 }
 
-.mew-team-l12 .mew-team-bio {
+.rawadd-team-l12 .rawadd-team-bio {
     display: block;
 }
 
-.mew-team-l12 .mew-team-social-inline {
+.rawadd-team-l12 .rawadd-team-social-inline {
     display: flex;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid var(--mew-border);
+    border-top: 1px solid var(--rawadd-border);
 }

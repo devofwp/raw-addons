@@ -41,11 +41,11 @@ class SkillBars extends ElementorBase {
 		   CONTENT TAB
 		   ========================================================= */
 		$this->start_controls_section( 'sec_content', [
-			'label' => __( 'Content', 'mew' ),
+			'label' => __( 'Content', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'l1',
 			'options' => [
@@ -65,7 +65,7 @@ class SkillBars extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'   => __( 'Columns', 'mew' ),
+			'label'   => __( 'Columns', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => '1',
 			'options' => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
@@ -73,12 +73,12 @@ class SkillBars extends ElementorBase {
 
 		$rep = new Repeater();
 		$rep->add_control( 'name', [
-			'label'   => __( 'Skill Name', 'mew' ),
+			'label'   => __( 'Skill Name', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Photoshop',
 		] );
 		$rep->add_control( 'percent', [
-			'label'   => __( 'Percentage', 'mew' ),
+			'label'   => __( 'Percentage', 'raw-addons' ),
 			'type'    => Controls_Manager::NUMBER,
 			'min'     => 0,
 			'max'     => 100,
@@ -86,12 +86,12 @@ class SkillBars extends ElementorBase {
 			'default' => 85,
 		] );
 		$rep->add_control( 'icon', [
-			'label' => __( 'Icon', 'mew' ),
+			'label' => __( 'Icon', 'raw-addons' ),
 			'type'  => Controls_Manager::ICONS,
 		] );
 
 		$this->add_control( 'skills', [
-			'label'       => __( 'Skills', 'mew' ),
+			'label'       => __( 'Skills', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ name }}} — {{{ percent }}}%',
@@ -109,28 +109,28 @@ class SkillBars extends ElementorBase {
 		   STYLE — TRACK
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_track', [
-			'label' => __( 'Track', 'mew' ),
+			'label' => __( 'Track', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'track_color', [
-			'label'     => __( 'Track Color', 'mew' ),
+			'label'     => __( 'Track Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-sk' => '--mew-track: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-track: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-sk' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'item_gap', [
-			'label'      => __( 'Item Spacing', 'mew' ),
+			'label'      => __( 'Item Spacing', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-sk' => 'gap: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-sk' => 'gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -139,19 +139,19 @@ class SkillBars extends ElementorBase {
 		   STYLE — NAME
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_name', [
-			'label' => __( 'Skill Name', 'mew' ),
+			'label' => __( 'Skill Name', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'name_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-sk-name' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-sk-name' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'name_typography',
-			'selector' => '{{WRAPPER}} .mew-sk-name',
+			'selector' => '{{WRAPPER}} .rawadd-sk-name',
 		] );
 
 		$this->end_controls_section();
@@ -160,19 +160,19 @@ class SkillBars extends ElementorBase {
 		   STYLE — PERCENT
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_percent', [
-			'label' => __( 'Percentage', 'mew' ),
+			'label' => __( 'Percentage', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'percent_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-sk-percent' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-sk-percent' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'percent_typography',
-			'selector' => '{{WRAPPER}} .mew-sk-percent',
+			'selector' => '{{WRAPPER}} .rawadd-sk-percent',
 		] );
 
 		$this->end_controls_section();
@@ -181,26 +181,26 @@ class SkillBars extends ElementorBase {
 		   STYLE — ICON
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_icon', [
-			'label' => __( 'Icon', 'mew' ),
+			'label' => __( 'Icon', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'icon_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => [
-				'{{WRAPPER}} .mew-sk-icon'           => 'color: {{VALUE}};',
-				'{{WRAPPER}} .mew-sk-icon svg'       => 'fill: {{VALUE}};',
-				'{{WRAPPER}} .mew-sk-icon svg path'  => 'fill: {{VALUE}};',
+				'{{WRAPPER}} .rawadd-sk-icon'           => 'color: {{VALUE}};',
+				'{{WRAPPER}} .rawadd-sk-icon svg'       => 'fill: {{VALUE}};',
+				'{{WRAPPER}} .rawadd-sk-icon svg path'  => 'fill: {{VALUE}};',
 			],
 		] );
 
 		$this->add_control( 'icon_size', [
-			'label'      => __( 'Size', 'mew' ),
+			'label'      => __( 'Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 10, 'max' => 60 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-sk-icon' => 'font-size: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-sk-icon' => 'font-size: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -212,27 +212,27 @@ class SkillBars extends ElementorBase {
 		$dots_filled = (int) ceil( $percent / 10 );
 		$has_icon    = ! empty( $skill['icon']['value'] );
 		?>
-        <div class="mew-sk-item">
-            <div class="mew-sk-card"
-                 style="--mew-percent:<?php echo (int) $percent; ?>;--mew-percent-w:<?php echo (int) $percent; ?>%;">
-                <div class="mew-sk-header">
+        <div class="rawadd-sk-item">
+            <div class="rawadd-sk-card"
+                 style="--rawadd-percent:<?php echo (int) $percent; ?>;--rawadd-percent-w:<?php echo (int) $percent; ?>%;">
+                <div class="rawadd-sk-header">
 					<?php if ( $has_icon ) : ?>
-                        <span class="mew-sk-icon">
+                        <span class="rawadd-sk-icon">
                             <?php Icons_Manager::render_icon( $skill['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                         </span>
 					<?php endif; ?>
-                    <span class="mew-sk-name"><?php echo esc_html( $name ); ?></span>
-                    <span class="mew-sk-percent"><?php echo (int) $percent; ?>%</span>
+                    <span class="rawadd-sk-name"><?php echo esc_html( $name ); ?></span>
+                    <span class="rawadd-sk-percent"><?php echo (int) $percent; ?>%</span>
                 </div>
-                <div class="mew-sk-track" role="progressbar"
+                <div class="rawadd-sk-track" role="progressbar"
                      data-percent="<?php echo (int) $percent; ?>"
                      aria-valuenow="<?php echo (int) $percent; ?>"
                      aria-valuemin="0" aria-valuemax="100"
                      aria-label="<?php echo esc_attr( $name ); ?>">
-                    <div class="mew-sk-fill"></div>
-                    <div class="mew-sk-dots" aria-hidden="true">
+                    <div class="rawadd-sk-fill"></div>
+                    <div class="rawadd-sk-dots" aria-hidden="true">
 						<?php for ( $i = 1; $i <= 10; $i ++ ) : ?>
-                            <span class="mew-sk-dot<?php echo $i <= $dots_filled ? ' is-on' : ''; ?>"></span>
+                            <span class="rawadd-sk-dot<?php echo $i <= $dots_filled ? ' is-on' : ''; ?>"></span>
 						<?php endfor; ?>
                     </div>
                 </div>
@@ -250,9 +250,9 @@ class SkillBars extends ElementorBase {
 			return;
 		}
 		?>
-        <div class="mew-sk mew-sk-<?php echo esc_attr( $layout ); ?>"
+        <div class="rawadd-sk rawadd-sk-<?php echo esc_attr( $layout ); ?>"
              data-cols="<?php echo esc_attr( $cols ); ?>"
-             style="--mew-cols:<?php echo (int) $cols; ?>;">
+             style="--rawadd-cols:<?php echo (int) $cols; ?>;">
 			<?php foreach ( $skills as $skill ) : ?>
 				<?php $this->render_skill( $skill ); ?>
 			<?php endforeach; ?>

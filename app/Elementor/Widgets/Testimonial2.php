@@ -44,7 +44,7 @@ class Testimonial2 extends ElementorBase {
 	}
 
 //	public function get_categories() {
-//		return [ 'mew' ];
+//		return [ 'raw-addons' ];
 //	}
 
 	public function get_keywords() {
@@ -65,11 +65,11 @@ class Testimonial2 extends ElementorBase {
 		   CONTENT TAB
 		   ========================================================= */
 		$this->start_controls_section( 'sec_content', [
-			'label' => __( 'Content', 'mew' ),
+			'label' => __( 'Content', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 't1',
 			'options' => [
@@ -89,7 +89,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'     => __( 'Columns', 'mew' ),
+			'label'     => __( 'Columns', 'raw-addons' ),
 			'type'      => Controls_Manager::SELECT,
 			'default'   => '3',
 			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
@@ -98,27 +98,27 @@ class Testimonial2 extends ElementorBase {
 
 		$rep = new Repeater();
 		$rep->add_control( 'avatar', [
-			'label'   => __( 'Avatar', 'mew' ),
+			'label'   => __( 'Avatar', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
 			'default' => [ 'url' => 'https://i.pravatar.cc/300?img=8' ],
 		] );
 		$rep->add_control( 'name', [
-			'label'   => __( 'Name', 'mew' ),
+			'label'   => __( 'Name', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Devon Lane',
 		] );
 		$rep->add_control( 'role', [
-			'label'   => __( 'Role / Company', 'mew' ),
+			'label'   => __( 'Role / Company', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'CEO, Studio Co.',
 		] );
 		$rep->add_control( 'review', [
-			'label'   => __( 'Testimonial Text', 'mew' ),
+			'label'   => __( 'Testimonial Text', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXTAREA,
 			'default' => 'Working with this team felt effortless. They delivered above expectations and the result was beautifully crafted.',
 		] );
 		$rep->add_control( 'rating', [
-			'label'   => __( 'Rating (0–5)', 'mew' ),
+			'label'   => __( 'Rating (0–5)', 'raw-addons' ),
 			'type'    => Controls_Manager::NUMBER,
 			'min'     => 0,
 			'max'     => 5,
@@ -127,7 +127,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'items', [
-			'label'       => __( 'Testimonials', 'mew' ),
+			'label'       => __( 'Testimonials', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ name }}}',
@@ -162,20 +162,20 @@ class Testimonial2 extends ElementorBase {
 		   SLIDER TAB
 		   ========================================================= */
 		$this->start_controls_section( 'sec_slider', [
-			'label' => __( 'Slider', 'mew' ),
+			'label' => __( 'Slider', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'enable_slider', [
-			'label'        => __( 'Enable Slider', 'mew' ),
+			'label'        => __( 'Enable Slider', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
-			'label_on'     => __( 'Yes', 'mew' ),
-			'label_off'    => __( 'No', 'mew' ),
+			'label_on'     => __( 'Yes', 'raw-addons' ),
+			'label_off'    => __( 'No', 'raw-addons' ),
 			'return_value' => 'yes',
 			'default'      => '',
 		] );
 
 		$this->add_control( 'slides_per_view', [
-			'label'     => __( 'Slides Per View (Desktop)', 'mew' ),
+			'label'     => __( 'Slides Per View (Desktop)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 6,
@@ -185,7 +185,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view_tablet', [
-			'label'     => __( 'Slides Per View (Tablet)', 'mew' ),
+			'label'     => __( 'Slides Per View (Tablet)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 6,
@@ -195,7 +195,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view_mobile', [
-			'label'     => __( 'Slides Per View (Mobile)', 'mew' ),
+			'label'     => __( 'Slides Per View (Mobile)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 4,
@@ -205,7 +205,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'space_between', [
-			'label'     => __( 'Space Between Slides (px)', 'mew' ),
+			'label'     => __( 'Space Between Slides (px)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 0,
 			'max'       => 100,
@@ -215,7 +215,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_speed', [
-			'label'     => __( 'Transition Speed (ms)', 'mew' ),
+			'label'     => __( 'Transition Speed (ms)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 100,
 			'max'       => 5000,
@@ -225,7 +225,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_loop', [
-			'label'        => __( 'Infinite Loop', 'mew' ),
+			'label'        => __( 'Infinite Loop', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -233,7 +233,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_autoplay', [
-			'label'        => __( 'Autoplay', 'mew' ),
+			'label'        => __( 'Autoplay', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -241,7 +241,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'autoplay_delay', [
-			'label'     => __( 'Autoplay Delay (ms)', 'mew' ),
+			'label'     => __( 'Autoplay Delay (ms)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 500,
 			'max'       => 15000,
@@ -251,7 +251,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'pause_on_hover', [
-			'label'        => __( 'Pause On Hover', 'mew' ),
+			'label'        => __( 'Pause On Hover', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -259,7 +259,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'show_pagination', [
-			'label'        => __( 'Show Pagination', 'mew' ),
+			'label'        => __( 'Show Pagination', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -267,7 +267,7 @@ class Testimonial2 extends ElementorBase {
 		] );
 
 		$this->add_control( 'show_navigation', [
-			'label'        => __( 'Show Navigation Arrows', 'mew' ),
+			'label'        => __( 'Show Navigation Arrows', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -280,44 +280,44 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — CARD
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_card', [
-			'label' => __( 'Card', 'mew' ),
+			'label' => __( 'Card', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'card_bg', [
-			'label'     => __( 'Card Background', 'mew' ),
+			'label'     => __( 'Card Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm-card' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-card' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'card_padding', [
-			'label'      => __( 'Padding', 'mew' ),
+			'label'      => __( 'Padding', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', 'em', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'card_radius', [
-			'label'      => __( 'Border Radius', 'mew' ),
+			'label'      => __( 'Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'     => 'card_border',
-			'selector' => '{{WRAPPER}} .mew-tm-card',
+			'selector' => '{{WRAPPER}} .rawadd-tm-card',
 		] );
 
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
 			'name'     => 'card_shadow',
-			'selector' => '{{WRAPPER}} .mew-tm-card',
+			'selector' => '{{WRAPPER}} .rawadd-tm-card',
 		] );
 
 		$this->end_controls_section();
@@ -326,22 +326,22 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — QUOTE MARK
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_quote', [
-			'label' => __( 'Quote Mark', 'mew' ),
+			'label' => __( 'Quote Mark', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'quote_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm-quote-mark' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-quote-mark' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'quote_size', [
-			'label'      => __( 'Size', 'mew' ),
+			'label'      => __( 'Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 20, 'max' => 300 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-quote-mark' => 'font-size: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-quote-mark' => 'font-size: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -350,19 +350,19 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — REVIEW TEXT
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_text', [
-			'label' => __( 'Review Text', 'mew' ),
+			'label' => __( 'Review Text', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'text_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm-text' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-text' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'text_typography',
-			'selector' => '{{WRAPPER}} .mew-tm-text',
+			'selector' => '{{WRAPPER}} .rawadd-tm-text',
 		] );
 
 		$this->end_controls_section();
@@ -371,30 +371,30 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — STARS
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_stars', [
-			'label' => __( 'Rating Stars', 'mew' ),
+			'label' => __( 'Rating Stars', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'star_color', [
-			'label'     => __( 'Empty Color', 'mew' ),
+			'label'     => __( 'Empty Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#d1d5db',
-			'selectors' => [ '{{WRAPPER}} .mew-tm-star' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-star' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'star_active_color', [
-			'label'     => __( 'Active Color', 'mew' ),
+			'label'     => __( 'Active Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#f59e0b',
-			'selectors' => [ '{{WRAPPER}} .mew-tm-star.is-on' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-star.is-on' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'star_size', [
-			'label'      => __( 'Size', 'mew' ),
+			'label'      => __( 'Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 10, 'max' => 50 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-star' => 'font-size: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-star' => 'font-size: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -403,23 +403,23 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — AVATAR
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_avatar', [
-			'label' => __( 'Avatar', 'mew' ),
+			'label' => __( 'Avatar', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'avatar_size', [
-			'label'      => __( 'Size', 'mew' ),
+			'label'      => __( 'Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 30, 'max' => 160 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-avatar' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; flex: 0 0 {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-avatar' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; flex: 0 0 {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'avatar_radius', [
-			'label'      => __( 'Border Radius', 'mew' ),
+			'label'      => __( 'Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-tm-avatar, {{WRAPPER}} .mew-tm-avatar img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-tm-avatar, {{WRAPPER}} .rawadd-tm-avatar img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -428,19 +428,19 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — NAME
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_name', [
-			'label' => __( 'Name', 'mew' ),
+			'label' => __( 'Name', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'name_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm-name' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-name' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'name_typography',
-			'selector' => '{{WRAPPER}} .mew-tm-name',
+			'selector' => '{{WRAPPER}} .rawadd-tm-name',
 		] );
 
 		$this->end_controls_section();
@@ -449,19 +449,19 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — ROLE
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_role', [
-			'label' => __( 'Role / Company', 'mew' ),
+			'label' => __( 'Role / Company', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'role_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-tm-role' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-tm-role' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'role_typography',
-			'selector' => '{{WRAPPER}} .mew-tm-role',
+			'selector' => '{{WRAPPER}} .rawadd-tm-role',
 		] );
 
 		$this->end_controls_section();
@@ -470,47 +470,47 @@ class Testimonial2 extends ElementorBase {
 		   STYLE — SLIDER CONTROLS
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_slider', [
-			'label'     => __( 'Slider Controls', 'mew' ),
+			'label'     => __( 'Slider Controls', 'raw-addons' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'arrow_color', [
-			'label'     => __( 'Arrow Color', 'mew' ),
+			'label'     => __( 'Arrow Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'arrow_bg', [
-			'label'     => __( 'Arrow Background', 'mew' ),
+			'label'     => __( 'Arrow Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'arrow_size', [
-			'label'      => __( 'Arrow Size', 'mew' ),
+			'label'      => __( 'Arrow Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 24, 'max' => 80 ] ],
 			'default'    => [ 'size' => 44 ],
 			'selectors'  => [
-				'{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-				'{{WRAPPER}} .mew-swiper .swiper-button-next::after, {{WRAPPER}} .mew-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next::after, {{WRAPPER}} .rawadd-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
 			],
 		] );
 
 		$this->add_control( 'dot_color', [
-			'label'     => __( 'Pagination Dot Color', 'mew' ),
+			'label'     => __( 'Pagination Dot Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#cbd5e1',
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
 		] );
 
 		$this->add_control( 'dot_active_color', [
-			'label'     => __( 'Pagination Active Dot Color', 'mew' ),
+			'label'     => __( 'Pagination Active Dot Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -518,9 +518,9 @@ class Testimonial2 extends ElementorBase {
 
 	private function stars( $r ) {
 		$r   = max( 0, min( 5, (int) $r ) );
-		$out = '<div class="mew-tm-stars" aria-label="' . $r . ' out of 5">';
+		$out = '<div class="rawadd-tm-stars" aria-label="' . $r . ' out of 5">';
 		for ( $i = 1; $i <= 5; $i ++ ) {
-			$out .= '<span class="mew-tm-star ' . ( $i <= $r ? 'is-on' : '' ) . '">★</span>';
+			$out .= '<span class="rawadd-tm-star ' . ( $i <= $r ? 'is-on' : '' ) . '">★</span>';
 		}
 		$out .= '</div>';
 
@@ -529,20 +529,20 @@ class Testimonial2 extends ElementorBase {
 
 	private function render_item_card( $it ) {
 		$avatar     = ! empty( $it['avatar']['url'] ) ? $it['avatar']['url'] : 'https://i.pravatar.cc/300?img=5';
-		$item_style = sprintf( '--mew-bg-img: url(%s);', esc_url( $avatar ) );
+		$item_style = sprintf( '--rawadd-bg-img: url(%s);', esc_url( $avatar ) );
 		?>
-        <div class="mew-tm-card" style="<?php echo esc_attr( $item_style ); ?>">
-            <div class="mew-tm-quote-mark" aria-hidden="true">“</div>
-            <p class="mew-tm-text"><?php echo esc_html( $it['review'] ); ?></p>
+        <div class="rawadd-tm-card" style="<?php echo esc_attr( $item_style ); ?>">
+            <div class="rawadd-tm-quote-mark" aria-hidden="true">“</div>
+            <p class="rawadd-tm-text"><?php echo esc_html( $it['review'] ); ?></p>
 			<?php echo $this->stars( $it['rating'] ); ?>
-            <div class="mew-tm-person">
-                <div class="mew-tm-avatar">
+            <div class="rawadd-tm-person">
+                <div class="rawadd-tm-avatar">
                     <img src="<?php echo esc_url( $avatar ); ?>" alt="<?php echo esc_attr( $it['name'] ); ?>"
                          loading="lazy">
                 </div>
-                <div class="mew-tm-meta">
-                    <h4 class="mew-tm-name"><?php echo esc_html( $it['name'] ); ?></h4>
-                    <span class="mew-tm-role"><?php echo esc_html( $it['role'] ); ?></span>
+                <div class="rawadd-tm-meta">
+                    <h4 class="rawadd-tm-name"><?php echo esc_html( $it['name'] ); ?></h4>
+                    <span class="rawadd-tm-role"><?php echo esc_html( $it['role'] ); ?></span>
                 </div>
             </div>
         </div>
@@ -587,11 +587,11 @@ class Testimonial2 extends ElementorBase {
 		if ( $is_slider ) {
 			$opts = wp_json_encode( $this->swiper_options( $s ) );
 			?>
-            <div class="mew-tm mew-tm-<?php echo esc_attr( $layout ); ?> mew-is-slider swiper mew-swiper"
-                 data-mew-swiper="<?php echo esc_attr( $opts ); ?>">
+            <div class="rawadd-tm rawadd-tm-<?php echo esc_attr( $layout ); ?> rawadd-is-slider swiper rawadd-swiper"
+                 data-rawadd-swiper="<?php echo esc_attr( $opts ); ?>">
                 <div class="swiper-wrapper">
 					<?php foreach ( $items as $it ) : ?>
-                        <div class="mew-tm-item swiper-slide">
+                        <div class="rawadd-tm-item swiper-slide">
 							<?php $this->render_item_card( $it ); ?>
                         </div>
 					<?php endforeach; ?>
@@ -607,10 +607,10 @@ class Testimonial2 extends ElementorBase {
 			<?php
 		} else {
 			?>
-            <div class="mew-tm mew-tm-<?php echo esc_attr( $layout ); ?>" data-cols="<?php echo esc_attr( $cols ); ?>"
-                 style="--mew-cols: <?php echo (int) $cols; ?>;">
+            <div class="rawadd-tm rawadd-tm-<?php echo esc_attr( $layout ); ?>" data-cols="<?php echo esc_attr( $cols ); ?>"
+                 style="--rawadd-cols: <?php echo (int) $cols; ?>;">
 				<?php foreach ( $items as $it ) : ?>
-                    <div class="mew-tm-item">
+                    <div class="rawadd-tm-item">
 						<?php $this->render_item_card( $it ); ?>
                     </div>
 				<?php endforeach; ?>

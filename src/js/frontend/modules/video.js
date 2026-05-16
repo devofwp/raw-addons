@@ -1,6 +1,6 @@
 function readConfig(el) {
     try {
-        return JSON.parse(el.getAttribute('data-mew-video') || '{}');
+        return JSON.parse(el.getAttribute('data-rawadd-video') || '{}');
     } catch (e) {
         return {};
     }
@@ -69,20 +69,20 @@ function makeSelfVideo(src, cfg) {
 }
 
 function bindCustomControls(root, video) {
-    const ctrls = root.querySelector('.mew-vid-ctrls');
+    const ctrls = root.querySelector('.rawadd-vid-ctrls');
     if (!ctrls) return;
     ctrls.hidden = false;
 
-    const btnPlay = ctrls.querySelector('.mew-vid-ctrl-play');
-    const btnMute = ctrls.querySelector('.mew-vid-ctrl-mute');
-    const btnFs = ctrls.querySelector('.mew-vid-ctrl-fs');
-    const vol = ctrls.querySelector('.mew-vid-vol');
-    const prog = ctrls.querySelector('.mew-vid-prog');
-    const fill = ctrls.querySelector('.mew-vid-prog-fill');
-    const buf = ctrls.querySelector('.mew-vid-prog-buf');
-    const handle = ctrls.querySelector('.mew-vid-prog-handle');
-    const cur = ctrls.querySelector('.mew-vid-cur');
-    const dur = ctrls.querySelector('.mew-vid-dur');
+    const btnPlay = ctrls.querySelector('.rawadd-vid-ctrl-play');
+    const btnMute = ctrls.querySelector('.rawadd-vid-ctrl-mute');
+    const btnFs = ctrls.querySelector('.rawadd-vid-ctrl-fs');
+    const vol = ctrls.querySelector('.rawadd-vid-vol');
+    const prog = ctrls.querySelector('.rawadd-vid-prog');
+    const fill = ctrls.querySelector('.rawadd-vid-prog-fill');
+    const buf = ctrls.querySelector('.rawadd-vid-prog-buf');
+    const handle = ctrls.querySelector('.rawadd-vid-prog-handle');
+    const cur = ctrls.querySelector('.rawadd-vid-cur');
+    const dur = ctrls.querySelector('.rawadd-vid-dur');
 
     function syncState() {
         root.classList.toggle('is-active', !video.paused);
@@ -100,7 +100,7 @@ function bindCustomControls(root, video) {
     });
 
     btnFs && btnFs.addEventListener('click', () => {
-        const stage = root.querySelector('.mew-vid-stage') || root;
+        const stage = root.querySelector('.rawadd-vid-stage') || root;
         if (document.fullscreenElement) document.exitFullscreen();
         else if (stage.requestFullscreen) stage.requestFullscreen();
         else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
@@ -161,7 +161,7 @@ function bindCustomControls(root, video) {
 function playInline(root) {
     if (root.classList.contains('is-playing')) return;
     const cfg = readConfig(root);
-    const stage = root.querySelector('.mew-vid-stage');
+    const stage = root.querySelector('.rawadd-vid-stage');
     if (!stage) return;
 
     root.classList.add('is-playing');
@@ -186,18 +186,18 @@ function playInline(root) {
         return;
     }
 
-    root._mewMedia = mediaEl;
+    root._rawaddMedia = mediaEl;
 }
 
 function openPopup(root) {
     const cfg = readConfig(root);
     const overlay = document.createElement('div');
-    overlay.className = 'mew-vid-popup';
+    overlay.className = 'rawadd-vid-popup';
     overlay.innerHTML = `
-        <div class="mew-vid-popup-box" role="dialog" aria-modal="true">
-            <button type="button" class="mew-vid-popup-close" aria-label="Close">&times;</button>
+        <div class="rawadd-vid-popup-box" role="dialog" aria-modal="true">
+            <button type="button" class="rawadd-vid-popup-close" aria-label="Close">&times;</button>
         </div>`;
-    const box = overlay.querySelector('.mew-vid-popup-box');
+    const box = overlay.querySelector('.rawadd-vid-popup-box');
 
     let mediaEl;
     if (cfg.type === 'youtube' && cfg.yt) {
@@ -212,12 +212,12 @@ function openPopup(root) {
     if (mediaEl) box.appendChild(mediaEl);
 
     document.body.appendChild(overlay);
-    document.body.classList.add('mew-vid-popup-open');
+    document.body.classList.add('rawadd-vid-popup-open');
     requestAnimationFrame(() => overlay.classList.add('is-open'));
 
     function close() {
         overlay.classList.remove('is-open');
-        document.body.classList.remove('mew-vid-popup-open');
+        document.body.classList.remove('rawadd-vid-popup-open');
         setTimeout(() => {
             if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
         }, 300);
@@ -231,17 +231,17 @@ function openPopup(root) {
     overlay.addEventListener('click', (e) => {
         if (e.target === overlay) close();
     });
-    overlay.querySelector('.mew-vid-popup-close').addEventListener('click', close);
+    overlay.querySelector('.rawadd-vid-popup-close').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 }
 
 function initOne(root) {
-    if (root._mewInit) return;
-    root._mewInit = true;
+    if (root._rawaddInit) return;
+    root._rawaddInit = true;
 
     const cfg = readConfig(root);
-    const playBtn = root.querySelector('.mew-vid-play');
-    const cover = root.querySelector('.mew-vid-cover');
+    const playBtn = root.querySelector('.rawadd-vid-play');
+    const cover = root.querySelector('.rawadd-vid-cover');
 
     const trigger = (e) => {
         e && e.preventDefault();
@@ -252,7 +252,7 @@ function initOne(root) {
     playBtn && playBtn.addEventListener('click', trigger);
     cover && cover.addEventListener('click', trigger);
 
-    const stage = root.querySelector('.mew-vid-stage');
+    const stage = root.querySelector('.rawadd-vid-stage');
     stage && stage.addEventListener('keydown', (e) => {
         if (e.target === playBtn && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
@@ -266,5 +266,5 @@ function initOne(root) {
 }
 
 export function init() {
-    document.querySelectorAll('.mew-vid').forEach(initOne);
+    document.querySelectorAll('.rawadd-vid').forEach(initOne);
 }

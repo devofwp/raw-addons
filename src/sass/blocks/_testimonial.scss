@@ -3,53 +3,53 @@
    12 distinct modern layouts.
    ========================================================= */
 
-.mew-tm {
-    --mew-bg: #ffffff;
-    --mew-text: #0f172a;
-    --mew-muted: #64748b;
-    --mew-border: #e5e7eb;
-    --mew-radius: 18px;
-    --mew-cols: 3;
+.rawadd-tm {
+    --rawadd-bg: #ffffff;
+    --rawadd-text: #0f172a;
+    --rawadd-muted: #64748b;
+    --rawadd-border: #e5e7eb;
+    --rawadd-radius: 18px;
+    --rawadd-cols: 3;
     display: grid;
-    grid-template-columns:repeat(var(--mew-cols), minmax(0, 1fr));
+    grid-template-columns:repeat(var(--rawadd-cols), minmax(0, 1fr));
     gap: 30px;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: var(--mew-text);
+    color: var(--rawadd-text);
 }
 
 @media (max-width: 1024px) {
-    .mew-tm:not(.mew-is-slider) {
+    .rawadd-tm:not(.rawadd-is-slider) {
         grid-template-columns:repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 640px) {
-    .mew-tm:not(.mew-is-slider) {
+    .rawadd-tm:not(.rawadd-is-slider) {
         grid-template-columns:1fr;
     }
 }
 
 /* ---------- Slider mode overrides ---------- */
-.mew-tm.mew-is-slider {
+.rawadd-tm.rawadd-is-slider {
     display: block;
     position: relative;
     padding: 0 0 50px;
 }
 
-.mew-tm.mew-is-slider .swiper-wrapper {
+.rawadd-tm.rawadd-is-slider .swiper-wrapper {
     display: flex;
 }
 
-.mew-tm.mew-is-slider .mew-tm-item {
+.rawadd-tm.rawadd-is-slider .rawadd-tm-item {
     height: auto;
 }
 
-.mew-tm.mew-is-slider .mew-tm-card {
+.rawadd-tm.rawadd-is-slider .rawadd-tm-card {
     height: 100%;
 }
 
-.mew-tm.mew-is-slider .swiper-button-prev,
-.mew-tm.mew-is-slider .swiper-button-next {
+.rawadd-tm.rawadd-is-slider .swiper-button-prev,
+.rawadd-tm.rawadd-is-slider .swiper-button-next {
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -59,22 +59,22 @@
     transition: .25s ease;
 }
 
-.mew-tm.mew-is-slider .swiper-button-prev::after,
-.mew-tm.mew-is-slider .swiper-button-next::after {
+.rawadd-tm.rawadd-is-slider .swiper-button-prev::after,
+.rawadd-tm.rawadd-is-slider .swiper-button-next::after {
     font-size: 16px;
     font-weight: 700;
 }
 
-.mew-tm.mew-is-slider .swiper-button-prev:hover,
-.mew-tm.mew-is-slider .swiper-button-next:hover {
+.rawadd-tm.rawadd-is-slider .swiper-button-prev:hover,
+.rawadd-tm.rawadd-is-slider .swiper-button-next:hover {
     transform: scale(1.05);
 }
 
-.mew-tm.mew-is-slider .swiper-pagination {
+.rawadd-tm.rawadd-is-slider .swiper-pagination {
     bottom: 0;
 }
 
-.mew-tm.mew-is-slider .swiper-pagination-bullet {
+.rawadd-tm.rawadd-is-slider .swiper-pagination-bullet {
     width: 10px;
     height: 10px;
     background: #cbd5e1;
@@ -82,48 +82,48 @@
     transition: .25s ease;
 }
 
-.mew-tm.mew-is-slider .swiper-pagination-bullet-active {
+.rawadd-tm.rawadd-is-slider .swiper-pagination-bullet-active {
     background: var(--rawadd-primary-color);
     width: 28px;
     border-radius: 5px;
 }
 
 /* Centered minimal forces single column — neutralize when sliding */
-.mew-tm.mew-is-slider.mew-tm-t3 {
+.rawadd-tm.rawadd-is-slider.rawadd-tm-t3 {
     grid-template-columns:none;
     gap: 0;
 }
 
-.mew-tm * {
+.rawadd-tm * {
     box-sizing: border-box;
 }
 
-.mew-tm img {
+.rawadd-tm img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.mew-tm-text {
+.rawadd-tm-text {
     font-size: 15.5px;
     line-height: 1.75;
     color: #334155;
     margin: 0;
 }
 
-.mew-tm-name {
+.rawadd-tm-name {
     font-size: 16px;
     font-weight: 700;
     margin: 0 0 2px;
 }
 
-.mew-tm-role {
+.rawadd-tm-role {
     font-size: 13px;
-    color: var(--mew-muted);
+    color: var(--rawadd-muted);
 }
 
-.mew-tm-avatar {
+.rawadd-tm-avatar {
     width: 54px;
     height: 54px;
     border-radius: 50%;
@@ -131,18 +131,18 @@
     flex: 0 0 54px;
 }
 
-.mew-tm-person {
+.rawadd-tm-person {
     display: flex;
     align-items: center;
     gap: 14px;
     margin-top: 18px;
 }
 
-.mew-tm-meta {
+.rawadd-tm-meta {
     line-height: 1.3;
 }
 
-.mew-tm-quote-mark {
+.rawadd-tm-quote-mark {
     font-family: 'Georgia', serif;
     font-size: 64px;
     line-height: .6;
@@ -150,18 +150,18 @@
     display: block;
 }
 
-.mew-tm-stars {
+.rawadd-tm-stars {
     display: flex;
     gap: 4px;
     margin-top: 14px;
 }
 
-.mew-tm-star {
+.rawadd-tm-star {
     color: #d1d5db;
     font-size: 16px;
 }
 
-.mew-tm-star.is-on {
+.rawadd-tm-star.is-on {
     color: #f59e0b;
 }
 
@@ -169,35 +169,35 @@
 /* =========================================================
    T1 — Classic Quote (clean white card)
    ========================================================= */
-.mew-tm-t1 .mew-tm-card {
+.rawadd-tm-t1 .rawadd-tm-card {
     background: #fff;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     padding: 30px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
     transition: .35s ease;
 }
 
-.mew-tm-t1 .mew-tm-card:hover {
+.rawadd-tm-t1 .rawadd-tm-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 18px 40px rgba(15, 23, 42, .14);
 }
 
-.mew-tm-t1 .mew-tm-quote-mark {
+.rawadd-tm-t1 .rawadd-tm-quote-mark {
     margin-bottom: 8px;
 }
 
 /* =========================================================
    T2 — Speech Bubble (card with tail)
    ========================================================= */
-.mew-tm-t2 .mew-tm-card {
+.rawadd-tm-t2 .rawadd-tm-card {
     position: relative;
 }
 
-.mew-tm-t2 .mew-tm-quote-mark {
+.rawadd-tm-t2 .rawadd-tm-quote-mark {
     display: none;
 }
 
-.mew-tm-t2 .mew-tm-text {
+.rawadd-tm-t2 .rawadd-tm-text {
     position: relative;
     background: #fff;
     padding: 24px 26px;
@@ -205,7 +205,7 @@
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
 }
 
-.mew-tm-t2 .mew-tm-text::after {
+.rawadd-tm-t2 .rawadd-tm-text::after {
     content: "";
     position: absolute;
     left: 34px;
@@ -217,11 +217,11 @@
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
 }
 
-.mew-tm-t2 .mew-tm-stars {
+.rawadd-tm-t2 .rawadd-tm-stars {
     margin-left: 6px;
 }
 
-.mew-tm-t2 .mew-tm-person {
+.rawadd-tm-t2 .rawadd-tm-person {
     margin-left: 6px;
     margin-top: 24px;
 }
@@ -229,76 +229,76 @@
 /* =========================================================
    T3 — Centered Minimal (big quote, no card)
    ========================================================= */
-.mew-tm-t3 {
+.rawadd-tm-t3 {
     grid-template-columns:1fr;
     gap: 60px;
 }
 
-.mew-tm-t3 .mew-tm-card {
+.rawadd-tm-t3 .rawadd-tm-card {
     text-align: center;
     max-width: 760px;
     margin: 0 auto;
 }
 
-.mew-tm-t3 .mew-tm-quote-mark {
+.rawadd-tm-t3 .rawadd-tm-quote-mark {
     font-size: 80px;
     margin-bottom: 0;
 }
 
-.mew-tm-t3 .mew-tm-text {
+.rawadd-tm-t3 .rawadd-tm-text {
     font-size: 22px;
     line-height: 1.6;
     color: #0f172a;
     font-weight: 500;
 }
 
-.mew-tm-t3 .mew-tm-stars {
+.rawadd-tm-t3 .rawadd-tm-stars {
     justify-content: center;
 }
 
-.mew-tm-t3 .mew-tm-person {
+.rawadd-tm-t3 .rawadd-tm-person {
     justify-content: center;
 }
 
 /* =========================================================
    T4 — Side Avatar (avatar floats left, big quote)
    ========================================================= */
-.mew-tm-t4 .mew-tm-card {
+.rawadd-tm-t4 .rawadd-tm-card {
     display: grid;
     grid-template-columns:80px 1fr;
     gap: 22px;
     background: #fff;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     padding: 28px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
 }
 
-.mew-tm-t4 .mew-tm-quote-mark {
+.rawadd-tm-t4 .rawadd-tm-quote-mark {
     display: none;
 }
 
-.mew-tm-t4 .mew-tm-avatar {
+.rawadd-tm-t4 .rawadd-tm-avatar {
     width: 80px;
     height: 80px;
     flex: 0 0 80px;
 }
 
-.mew-tm-t4 .mew-tm-person {
+.rawadd-tm-t4 .rawadd-tm-person {
     display: contents;
 }
 
-.mew-tm-t4 .mew-tm-meta {
+.rawadd-tm-t4 .rawadd-tm-meta {
     grid-column: 2;
     order: 3;
     margin-top: 8px;
 }
 
-.mew-tm-t4 .mew-tm-text {
+.rawadd-tm-t4 .rawadd-tm-text {
     grid-column: 2;
     order: 1;
 }
 
-.mew-tm-t4 .mew-tm-stars {
+.rawadd-tm-t4 .rawadd-tm-stars {
     grid-column: 2;
     order: 2;
     margin-top: 12px;
@@ -307,13 +307,13 @@
 /* =========================================================
    T5 — Glassmorphism (frosted glass on gradient backdrop)
    ========================================================= */
-.mew-tm-t5 {
+.rawadd-tm-t5 {
     padding: 40px;
     border-radius: 24px;
     background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
 }
 
-.mew-tm-t5 .mew-tm-card {
+.rawadd-tm-t5 .rawadd-tm-card {
     background: rgba(255, 255, 255, .18);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -323,35 +323,35 @@
     color: #fff;
 }
 
-.mew-tm-t5 .mew-tm-quote-mark {
+.rawadd-tm-t5 .rawadd-tm-quote-mark {
     color: #fff;
     opacity: .8;
 }
 
-.mew-tm-t5 .mew-tm-text {
+.rawadd-tm-t5 .rawadd-tm-text {
     color: rgba(255, 255, 255, .95);
 }
 
-.mew-tm-t5 .mew-tm-name {
+.rawadd-tm-t5 .rawadd-tm-name {
     color: #fff;
 }
 
-.mew-tm-t5 .mew-tm-role {
+.rawadd-tm-t5 .rawadd-tm-role {
     color: rgba(255, 255, 255, .8);
 }
 
-.mew-tm-t5 .mew-tm-star {
+.rawadd-tm-t5 .rawadd-tm-star {
     color: rgba(255, 255, 255, .35);
 }
 
-.mew-tm-t5 .mew-tm-star.is-on {
+.rawadd-tm-t5 .rawadd-tm-star.is-on {
     color: #fde68a;
 }
 
 /* =========================================================
    T6 — Gradient Card (vibrant filled card)
    ========================================================= */
-.mew-tm-t6 .mew-tm-card {
+.rawadd-tm-t6 .rawadd-tm-card {
     background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
     color: #fff;
     padding: 30px;
@@ -362,7 +362,7 @@
     transition: .35s ease;
 }
 
-.mew-tm-t6 .mew-tm-card::before {
+.rawadd-tm-t6 .rawadd-tm-card::before {
     content: "";
     position: absolute;
     top: -40px;
@@ -373,49 +373,49 @@
     background: radial-gradient(circle, rgba(255, 255, 255, .25), transparent 70%);
 }
 
-.mew-tm-t6 .mew-tm-card:hover {
+.rawadd-tm-t6 .rawadd-tm-card:hover {
     transform: translateY(-6px);
 }
 
-.mew-tm-t6 .mew-tm-quote-mark {
+.rawadd-tm-t6 .rawadd-tm-quote-mark {
     color: rgba(255, 255, 255, .8);
 }
 
-.mew-tm-t6 .mew-tm-text {
+.rawadd-tm-t6 .rawadd-tm-text {
     color: rgba(255, 255, 255, .95);
     position: relative;
     z-index: 1;
 }
 
-.mew-tm-t6 .mew-tm-name {
+.rawadd-tm-t6 .rawadd-tm-name {
     color: #fff;
 }
 
-.mew-tm-t6 .mew-tm-role {
+.rawadd-tm-t6 .rawadd-tm-role {
     color: rgba(255, 255, 255, .8);
 }
 
-.mew-tm-t6 .mew-tm-star {
+.rawadd-tm-t6 .rawadd-tm-star {
     color: rgba(255, 255, 255, .35);
 }
 
-.mew-tm-t6 .mew-tm-star.is-on {
+.rawadd-tm-t6 .rawadd-tm-star.is-on {
     color: #fde68a;
 }
 
 /* =========================================================
    T7 — Big Quote Mark (huge background mark)
    ========================================================= */
-.mew-tm-t7 .mew-tm-card {
+.rawadd-tm-t7 .rawadd-tm-card {
     position: relative;
     background: #fff;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     padding: 42px 30px 30px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
     overflow: hidden;
 }
 
-.mew-tm-t7 .mew-tm-quote-mark {
+.rawadd-tm-t7 .rawadd-tm-quote-mark {
     position: absolute;
     top: -30px;
     left: 14px;
@@ -425,7 +425,7 @@
     pointer-events: none;
 }
 
-.mew-tm-t7 .mew-tm-text {
+.rawadd-tm-t7 .rawadd-tm-text {
     position: relative;
     z-index: 1;
     font-size: 16px;
@@ -434,7 +434,7 @@
 /* =========================================================
    T8 — Polaroid Style (avatar on top like a photo)
    ========================================================= */
-.mew-tm-t8 .mew-tm-card {
+.rawadd-tm-t8 .rawadd-tm-card {
     background: #fff;
     padding: 14px;
     border-radius: 6px;
@@ -442,11 +442,11 @@
     text-align: center;
 }
 
-.mew-tm-t8 .mew-tm-quote-mark {
+.rawadd-tm-t8 .rawadd-tm-quote-mark {
     display: none;
 }
 
-.mew-tm-t8 .mew-tm-avatar {
+.rawadd-tm-t8 .rawadd-tm-avatar {
     width: 100%;
     height: 200px;
     border-radius: 4px;
@@ -454,57 +454,57 @@
     flex: none;
 }
 
-.mew-tm-t8 .mew-tm-text {
+.rawadd-tm-t8 .rawadd-tm-text {
     padding: 0 8px;
     font-size: 15px;
 }
 
-.mew-tm-t8 .mew-tm-stars {
+.rawadd-tm-t8 .rawadd-tm-stars {
     justify-content: center;
 }
 
-.mew-tm-t8 .mew-tm-person {
+.rawadd-tm-t8 .rawadd-tm-person {
     flex-direction: column;
     gap: 4px;
     margin-top: 14px;
 }
 
-.mew-tm-t8 .mew-tm-meta {
+.rawadd-tm-t8 .rawadd-tm-meta {
     text-align: center;
 }
 
 /* =========================================================
    T9 — Modern Rated (stars on top, clean card with border)
    ========================================================= */
-.mew-tm-t9 .mew-tm-card {
+.rawadd-tm-t9 .rawadd-tm-card {
     background: #fff;
-    border: 1px solid var(--mew-border);
+    border: 1px solid var(--rawadd-border);
     border-radius: 14px;
     padding: 28px;
     transition: .3s ease;
 }
 
-.mew-tm-t9 .mew-tm-card:hover {
+.rawadd-tm-t9 .rawadd-tm-card:hover {
     border-color: var(--rawadd-primary-color);
     box-shadow: 0 10px 30px rgba(14, 165, 233, .12);
 }
 
-.mew-tm-t9 .mew-tm-quote-mark {
+.rawadd-tm-t9 .rawadd-tm-quote-mark {
     display: none;
 }
 
-.mew-tm-t9 .mew-tm-stars {
+.rawadd-tm-t9 .rawadd-tm-stars {
     margin: 0 0 16px;
 }
 
-.mew-tm-t9 .mew-tm-star {
+.rawadd-tm-t9 .rawadd-tm-star {
     font-size: 18px;
 }
 
 /* =========================================================
    T10 — Dark Neon
    ========================================================= */
-.mew-tm-t10 .mew-tm-card {
+.rawadd-tm-t10 .rawadd-tm-card {
     background: #0b1220;
     color: #e2e8f0;
     border: 1px solid rgba(14, 165, 233, .25);
@@ -514,24 +514,24 @@
     transition: .35s ease;
 }
 
-.mew-tm-t10 .mew-tm-card:hover {
+.rawadd-tm-t10 .rawadd-tm-card:hover {
     border-color: rgba(14, 165, 233, .6);
     box-shadow: 0 0 0 4px rgba(14, 165, 233, .1), 0 20px 50px rgba(14, 165, 233, .18);
 }
 
-.mew-tm-t10 .mew-tm-quote-mark {
+.rawadd-tm-t10 .rawadd-tm-quote-mark {
     color: var(--rawadd-primary-color);
 }
 
-.mew-tm-t10 .mew-tm-text {
+.rawadd-tm-t10 .rawadd-tm-text {
     color: #cbd5e1;
 }
 
-.mew-tm-t10 .mew-tm-name {
+.rawadd-tm-t10 .rawadd-tm-name {
     color: #fff;
 }
 
-.mew-tm-t10 .mew-tm-role {
+.rawadd-tm-t10 .rawadd-tm-role {
     color: var(--rawadd-primary-color);
     letter-spacing: .6px;
 }
@@ -539,7 +539,7 @@
 /* =========================================================
    T11 — Outline Card (minimal stroke + accent corner)
    ========================================================= */
-.mew-tm-t11 .mew-tm-card {
+.rawadd-tm-t11 .rawadd-tm-card {
     position: relative;
     padding: 32px;
     border: 2px solid #0f172a;
@@ -548,7 +548,7 @@
     transition: .3s ease;
 }
 
-.mew-tm-t11 .mew-tm-card::before {
+.rawadd-tm-t11 .rawadd-tm-card::before {
     content: "";
     position: absolute;
     left: -2px;
@@ -558,12 +558,12 @@
     background: var(--rawadd-primary-color);
 }
 
-.mew-tm-t11 .mew-tm-card:hover {
+.rawadd-tm-t11 .rawadd-tm-card:hover {
     transform: translate(-4px, -4px);
     box-shadow: 8px 8px 0 0 var(--rawadd-primary-color);
 }
 
-.mew-tm-t11 .mew-tm-quote-mark {
+.rawadd-tm-t11 .rawadd-tm-quote-mark {
     position: relative;
     z-index: 1;
     color: #fff;
@@ -574,10 +574,10 @@
 /* =========================================================
    T12 — Magazine Cover (image background, overlay text)
    ========================================================= */
-.mew-tm-t12 .mew-tm-card {
+.rawadd-tm-t12 .rawadd-tm-card {
     position: relative;
     min-height: 380px;
-    border-radius: var(--mew-radius);
+    border-radius: var(--rawadd-radius);
     overflow: hidden;
     color: #fff;
     padding: 30px;
@@ -587,58 +587,58 @@
     background: #0f172a;
 }
 
-.mew-tm-t12 .mew-tm-card::before {
+.rawadd-tm-t12 .rawadd-tm-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: var(--mew-bg-img);
+    background-image: var(--rawadd-bg-img);
     background-size: cover;
     background-position: center;
     filter: brightness(.55) saturate(1.1);
     transition: .6s ease;
 }
 
-.mew-tm-t12 .mew-tm-card::after {
+.rawadd-tm-t12 .rawadd-tm-card::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgba(15, 23, 42, .92), rgba(15, 23, 42, .2) 60%, transparent 100%);
 }
 
-.mew-tm-t12 .mew-tm-card:hover::before {
+.rawadd-tm-t12 .rawadd-tm-card:hover::before {
     transform: scale(1.06);
 }
 
-.mew-tm-t12 .mew-tm-quote-mark,
-.mew-tm-t12 .mew-tm-text,
-.mew-tm-t12 .mew-tm-stars,
-.mew-tm-t12 .mew-tm-person {
+.rawadd-tm-t12 .rawadd-tm-quote-mark,
+.rawadd-tm-t12 .rawadd-tm-text,
+.rawadd-tm-t12 .rawadd-tm-stars,
+.rawadd-tm-t12 .rawadd-tm-person {
     position: relative;
     z-index: 1;
 }
 
-.mew-tm-t12 .mew-tm-quote-mark {
+.rawadd-tm-t12 .rawadd-tm-quote-mark {
     color: #fff;
     margin-bottom: 6px;
 }
 
-.mew-tm-t12 .mew-tm-text {
+.rawadd-tm-t12 .rawadd-tm-text {
     color: rgba(255, 255, 255, .95);
     font-size: 15px;
 }
 
-.mew-tm-t12 .mew-tm-name {
+.rawadd-tm-t12 .rawadd-tm-name {
     color: #fff;
 }
 
-.mew-tm-t12 .mew-tm-role {
+.rawadd-tm-t12 .rawadd-tm-role {
     color: rgba(255, 255, 255, .7);
 }
 
-.mew-tm-t12 .mew-tm-star {
+.rawadd-tm-t12 .rawadd-tm-star {
     color: rgba(255, 255, 255, .3);
 }
 
-.mew-tm-t12 .mew-tm-star.is-on {
+.rawadd-tm-t12 .rawadd-tm-star.is-on {
     color: #fde68a;
 }

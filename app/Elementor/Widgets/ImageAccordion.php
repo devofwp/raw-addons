@@ -35,10 +35,10 @@ class ImageAccordion extends ElementorBase {
 	protected function register_controls() {
 
 		/* CONTENT */
-		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'mew' ) ] );
+		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'raw-addons' ) ] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'l1',
 			'options' => [
@@ -58,14 +58,14 @@ class ImageAccordion extends ElementorBase {
 		] );
 
 		$this->add_control( 'trigger', [
-			'label'   => __( 'Trigger', 'mew' ),
+			'label'   => __( 'Trigger', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'hover',
 			'options' => [ 'hover' => 'Hover', 'click' => 'Click' ],
 		] );
 
 		$this->add_responsive_control( 'height', [
-			'label'      => __( 'Height', 'mew' ),
+			'label'      => __( 'Height', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px', 'vh' ],
 			'range'      => [
@@ -73,38 +73,38 @@ class ImageAccordion extends ElementorBase {
 				'vh' => [ 'min' => 20, 'max' => 100 ],
 			],
 			'default'    => [ 'size' => 480, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-ia' => '--mew-height: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-ia' => '--rawadd-height: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$rep = new Repeater();
 		$rep->add_control( 'image', [
-			'label'   => __( 'Image', 'mew' ),
+			'label'   => __( 'Image', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
 			'default' => [ 'url' => 'https://picsum.photos/seed/ia1/900/700' ],
 		] );
 		$rep->add_control( 'title', [
-			'label'   => __( 'Title', 'mew' ),
+			'label'   => __( 'Title', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Modern Design',
 		] );
 		$rep->add_control( 'desc', [
-			'label'   => __( 'Description', 'mew' ),
+			'label'   => __( 'Description', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXTAREA,
 			'default' => 'A thoughtful approach to layout and detail.',
 		] );
 		$rep->add_control( 'btn_text', [
-			'label'   => __( 'Button Text', 'mew' ),
+			'label'   => __( 'Button Text', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Read More',
 		] );
 		$rep->add_control( 'link', [
-			'label'   => __( 'Link', 'mew' ),
+			'label'   => __( 'Link', 'raw-addons' ),
 			'type'    => Controls_Manager::URL,
 			'default' => [ 'url' => '#' ],
 		] );
 
 		$this->add_control( 'items', [
-			'label'       => __( 'Items', 'mew' ),
+			'label'       => __( 'Items', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ title }}}',
@@ -120,38 +120,38 @@ class ImageAccordion extends ElementorBase {
 
 		/* STYLE */
 		$this->start_controls_section( 'sec_style', [
-			'label' => __( 'Style', 'mew' ),
+			'label' => __( 'Style', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-ia' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ia' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'radius', [
-			'label'      => __( 'Border Radius', 'mew' ),
+			'label'      => __( 'Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
 			'default'    => [ 'size' => 16, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-ia' => '--mew-radius: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-ia' => '--rawadd-radius: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_control( 'gap', [
-			'label'      => __( 'Item Gap', 'mew' ),
+			'label'      => __( 'Item Gap', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 30 ] ],
 			'default'    => [ 'size' => 8, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-ia' => 'gap: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-ia' => 'gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'title_typography',
-			'label'    => __( 'Title Typography', 'mew' ),
-			'selector' => '{{WRAPPER}} .mew-ia-title',
+			'label'    => __( 'Title Typography', 'raw-addons' ),
+			'selector' => '{{WRAPPER}} .rawadd-ia-title',
 		] );
 
 		$this->end_controls_section();
@@ -166,7 +166,7 @@ class ImageAccordion extends ElementorBase {
 			return;
 		}
 		?>
-        <div class="mew-ia mew-ia-<?php echo esc_attr( $layout ); ?>" data-trigger="<?php echo esc_attr( $trigger ); ?>">
+        <div class="rawadd-ia rawadd-ia-<?php echo esc_attr( $layout ); ?>" data-trigger="<?php echo esc_attr( $trigger ); ?>">
 			<?php foreach ( $items as $i => $item ) :
 				$img       = ! empty( $item['image']['url'] ) ? $item['image']['url'] : 'https://picsum.photos/seed/ia/900/700';
 				$link      = ! empty( $item['link']['url'] ) ? $item['link']['url'] : '';
@@ -178,15 +178,15 @@ class ImageAccordion extends ElementorBase {
 					$link_atts .= ' rel="nofollow"';
 				}
 				?>
-                <div class="mew-ia-item<?php echo 0 === $i ? ' is-active' : ''; ?>" tabindex="0">
-                    <img class="mew-ia-img" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" loading="lazy">
-                    <div class="mew-ia-content">
-                        <h3 class="mew-ia-title"><?php echo esc_html( $item['title'] ); ?></h3>
+                <div class="rawadd-ia-item<?php echo 0 === $i ? ' is-active' : ''; ?>" tabindex="0">
+                    <img class="rawadd-ia-img" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" loading="lazy">
+                    <div class="rawadd-ia-content">
+                        <h3 class="rawadd-ia-title"><?php echo esc_html( $item['title'] ); ?></h3>
 						<?php if ( ! empty( $item['desc'] ) ) : ?>
-                            <p class="mew-ia-desc"><?php echo esc_html( $item['desc'] ); ?></p>
+                            <p class="rawadd-ia-desc"><?php echo esc_html( $item['desc'] ); ?></p>
 						<?php endif; ?>
 						<?php if ( ! empty( $item['btn_text'] ) && $link ) : ?>
-                            <a class="mew-ia-btn" href="<?php echo esc_url( $link ); ?>"<?php echo $link_atts; ?>>
+                            <a class="rawadd-ia-btn" href="<?php echo esc_url( $link ); ?>"<?php echo $link_atts; ?>>
 								<?php echo esc_html( $item['btn_text'] ); ?>
                             </a>
 						<?php endif; ?>

@@ -34,10 +34,10 @@ class AdvancedHeading extends ElementorBase {
 	protected function register_controls() {
 
 		/* CONTENT */
-		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'mew' ) ] );
+		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'raw-addons' ) ] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'l1',
 			'options' => [
@@ -57,43 +57,43 @@ class AdvancedHeading extends ElementorBase {
 		] );
 
 		$this->add_control( 'sub_heading', [
-			'label'       => __( 'Subheading', 'mew' ),
+			'label'       => __( 'Subheading', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'OUR EXPERTISE',
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'heading', [
-			'label'       => __( 'Heading', 'mew' ),
+			'label'       => __( 'Heading', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => 'Crafting beautiful experiences that work',
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'highlight_word', [
-			'label'       => __( 'Highlight Word(s)', 'mew' ),
+			'label'       => __( 'Highlight Word(s)', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'beautiful',
-			'description' => __( 'First occurrence is wrapped in a highlight span.', 'mew' ),
+			'description' => __( 'First occurrence is wrapped in a highlight span.', 'raw-addons' ),
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'description', [
-			'label'       => __( 'Description', 'mew' ),
+			'label'       => __( 'Description', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => '',
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'number_text', [
-			'label'     => __( 'Number Text', 'mew' ),
+			'label'     => __( 'Number Text', 'raw-addons' ),
 			'type'      => Controls_Manager::TEXT,
 			'default'   => '01',
 			'condition' => [ 'layout' => 'l9' ],
 		] );
 
 		$this->add_control( 'heading_tag', [
-			'label'   => __( 'Heading Tag', 'mew' ),
+			'label'   => __( 'Heading Tag', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'h2',
 			'options' => [
@@ -104,86 +104,86 @@ class AdvancedHeading extends ElementorBase {
 		] );
 
 		$this->add_responsive_control( 'alignment', [
-			'label'     => __( 'Alignment', 'mew' ),
+			'label'     => __( 'Alignment', 'raw-addons' ),
 			'type'      => Controls_Manager::CHOOSE,
 			'options'   => [
-				'left'   => [ 'title' => __( 'Left', 'mew' ),   'icon' => 'eicon-text-align-left' ],
-				'center' => [ 'title' => __( 'Center', 'mew' ), 'icon' => 'eicon-text-align-center' ],
-				'right'  => [ 'title' => __( 'Right', 'mew' ),  'icon' => 'eicon-text-align-right' ],
+				'left'   => [ 'title' => __( 'Left', 'raw-addons' ),   'icon' => 'eicon-text-align-left' ],
+				'center' => [ 'title' => __( 'Center', 'raw-addons' ), 'icon' => 'eicon-text-align-center' ],
+				'right'  => [ 'title' => __( 'Right', 'raw-addons' ),  'icon' => 'eicon-text-align-right' ],
 			],
 			'default'   => 'left',
-			'selectors' => [ '{{WRAPPER}} .mew-ah' => 'text-align: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ah' => 'text-align: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
 
 		/* STYLE — SUBHEADING */
 		$this->start_controls_section( 'sec_style_sub', [
-			'label' => __( 'Subheading', 'mew' ),
+			'label' => __( 'Subheading', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'sub_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-ah-sub' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ah-sub' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'sub_typography',
-			'selector' => '{{WRAPPER}} .mew-ah-sub',
+			'selector' => '{{WRAPPER}} .rawadd-ah-sub',
 		] );
 
 		$this->end_controls_section();
 
 		/* STYLE — HEADING */
 		$this->start_controls_section( 'sec_style_heading', [
-			'label' => __( 'Heading', 'mew' ),
+			'label' => __( 'Heading', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'heading_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-ah-title' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ah-title' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'heading_typography',
-			'selector' => '{{WRAPPER}} .mew-ah-title',
+			'selector' => '{{WRAPPER}} .rawadd-ah-title',
 		] );
 
 		$this->end_controls_section();
 
 		/* STYLE — HIGHLIGHT */
 		$this->start_controls_section( 'sec_style_highlight', [
-			'label' => __( 'Highlight Accent', 'mew' ),
+			'label' => __( 'Highlight Accent', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-ah' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ah' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
 
 		/* STYLE — DESCRIPTION */
 		$this->start_controls_section( 'sec_style_desc', [
-			'label' => __( 'Description', 'mew' ),
+			'label' => __( 'Description', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'desc_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-ah-desc' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-ah-desc' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'desc_typography',
-			'selector' => '{{WRAPPER}} .mew-ah-desc',
+			'selector' => '{{WRAPPER}} .rawadd-ah-desc',
 		] );
 
 		$this->end_controls_section();
@@ -198,7 +198,7 @@ class AdvancedHeading extends ElementorBase {
 		$escaped = preg_quote( esc_html( $word ), '/' );
 		$text    = preg_replace(
 			'/(' . $escaped . ')/iu',
-			'<span class="mew-ah-hl"><span>$1</span></span>',
+			'<span class="rawadd-ah-hl"><span>$1</span></span>',
 			$text,
 			1
 		);
@@ -211,16 +211,16 @@ class AdvancedHeading extends ElementorBase {
 		$tag          = in_array( $s['heading_tag'], [ 'h1','h2','h3','h4','h5','h6','div','p' ], true ) ? $s['heading_tag'] : 'h2';
 		$heading_html = $this->apply_highlight( (string) $s['heading'], (string) $s['highlight_word'] );
 		?>
-        <div class="mew-ah mew-ah-<?php echo esc_attr( $layout ); ?>">
+        <div class="rawadd-ah rawadd-ah-<?php echo esc_attr( $layout ); ?>">
 			<?php if ( 'l9' === $layout && ! empty( $s['number_text'] ) ) : ?>
-                <span class="mew-ah-num"><?php echo esc_html( $s['number_text'] ); ?></span>
+                <span class="rawadd-ah-num"><?php echo esc_html( $s['number_text'] ); ?></span>
 			<?php endif; ?>
 			<?php if ( ! empty( $s['sub_heading'] ) ) : ?>
-                <span class="mew-ah-sub"><?php echo esc_html( $s['sub_heading'] ); ?></span>
+                <span class="rawadd-ah-sub"><?php echo esc_html( $s['sub_heading'] ); ?></span>
 			<?php endif; ?>
-            <<?php echo esc_html( $tag ); ?> class="mew-ah-title"><?php echo $heading_html; ?></<?php echo esc_html( $tag ); ?>>
+            <<?php echo esc_html( $tag ); ?> class="rawadd-ah-title"><?php echo $heading_html; ?></<?php echo esc_html( $tag ); ?>>
 			<?php if ( ! empty( $s['description'] ) ) : ?>
-                <p class="mew-ah-desc"><?php echo nl2br( esc_html( $s['description'] ) ); ?></p>
+                <p class="rawadd-ah-desc"><?php echo nl2br( esc_html( $s['description'] ) ); ?></p>
 			<?php endif; ?>
         </div>
 		<?php

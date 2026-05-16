@@ -3,118 +3,118 @@
    12 distinct modern layouts.
    ========================================================= */
 
-@property --mew-sk-p {
+@property --rawadd-sk-p {
 	syntax: '<number>';
 	initial-value: 0;
 	inherits: true;
 }
 
-.mew-sk {
-	--mew-accent: #6366f1;
-	--mew-bg: #ffffff;
-	--mew-text: #0f172a;
-	--mew-muted: #64748b;
-	--mew-border: #e5e7eb;
-	--mew-track: #e5e7eb;
-	--mew-cols: 1;
+.rawadd-sk {
+	--rawadd-accent: #6366f1;
+	--rawadd-bg: #ffffff;
+	--rawadd-text: #0f172a;
+	--rawadd-muted: #64748b;
+	--rawadd-border: #e5e7eb;
+	--rawadd-track: #e5e7eb;
+	--rawadd-cols: 1;
 	display: grid;
-	grid-template-columns: repeat(var(--mew-cols), minmax(0, 1fr));
+	grid-template-columns: repeat(var(--rawadd-cols), minmax(0, 1fr));
 	gap: 24px 30px;
 	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	color: var(--mew-text);
+	color: var(--rawadd-text);
 }
 
-@media (max-width: 1024px) { .mew-sk { grid-template-columns: repeat(min(2, var(--mew-cols)), minmax(0, 1fr)); } }
-@media (max-width: 640px)  { .mew-sk { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .rawadd-sk { grid-template-columns: repeat(min(2, var(--rawadd-cols)), minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .rawadd-sk { grid-template-columns: 1fr; } }
 
-.mew-sk * { box-sizing: border-box; }
+.rawadd-sk * { box-sizing: border-box; }
 
-.mew-sk-card { width: 100%; }
+.rawadd-sk-card { width: 100%; }
 
-.mew-sk-header {
+.rawadd-sk-header {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	margin-bottom: 10px;
 }
 
-.mew-sk-icon {
+.rawadd-sk-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 1.5em;
 	height: 1.5em;
-	color: var(--mew-accent);
+	color: var(--rawadd-accent);
 	font-size: 18px;
 	flex-shrink: 0;
 }
-.mew-sk-icon svg { width: 1em; height: 1em; display: block; }
-.mew-sk-icon i   { font-size: 1em; line-height: 1; }
+.rawadd-sk-icon svg { width: 1em; height: 1em; display: block; }
+.rawadd-sk-icon i   { font-size: 1em; line-height: 1; }
 
-.mew-sk-name {
+.rawadd-sk-name {
 	font-size: 15px;
 	font-weight: 600;
 	flex: 1;
 	min-width: 0;
 }
 
-.mew-sk-percent {
+.rawadd-sk-percent {
 	font-size: 13px;
 	font-weight: 700;
-	color: var(--mew-muted);
+	color: var(--rawadd-muted);
 	font-variant-numeric: tabular-nums;
 }
 
-.mew-sk-track {
+.rawadd-sk-track {
 	position: relative;
 	width: 100%;
 	height: 8px;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 	border-radius: 999px;
 	overflow: hidden;
 }
 
-.mew-sk-fill {
+.rawadd-sk-fill {
 	height: 100%;
 	width: 0;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	border-radius: inherit;
 	transition: width 1.2s cubic-bezier(.22, .61, .36, 1);
 }
 
-.mew-sk-card.is-visible .mew-sk-fill { width: var(--mew-percent-w, 0%); }
+.rawadd-sk-card.is-visible .rawadd-sk-fill { width: var(--rawadd-percent-w, 0%); }
 
-.mew-sk-dots {
+.rawadd-sk-dots {
 	display: none;
 	gap: 6px;
 	width: 100%;
 }
-.mew-sk-dot {
+.rawadd-sk-dot {
 	flex: 1;
 	height: 14px;
 	border-radius: 50%;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 	max-width: 14px;
 	transition: background .35s ease;
 }
-.mew-sk-card.is-visible .mew-sk-dot.is-on { background: var(--mew-accent); }
+.rawadd-sk-card.is-visible .rawadd-sk-dot.is-on { background: var(--rawadd-accent); }
 
 
 /* =========================================================
    L1 — Classic Horizontal
    ========================================================= */
-.mew-sk-l1 .mew-sk-track { height: 10px; }
-.mew-sk-l1 .mew-sk-fill {
-	background: linear-gradient(90deg, var(--mew-accent), color-mix(in srgb, var(--mew-accent) 55%, #fff));
+.rawadd-sk-l1 .rawadd-sk-track { height: 10px; }
+.rawadd-sk-l1 .rawadd-sk-fill {
+	background: linear-gradient(90deg, var(--rawadd-accent), color-mix(in srgb, var(--rawadd-accent) 55%, #fff));
 }
 
 
 /* =========================================================
    L2 — Striped Animated
    ========================================================= */
-.mew-sk-l2 .mew-sk-track { height: 16px; border-radius: 6px; }
-.mew-sk-l2 .mew-sk-fill {
-	background-color: var(--mew-accent);
+.rawadd-sk-l2 .rawadd-sk-track { height: 16px; border-radius: 6px; }
+.rawadd-sk-l2 .rawadd-sk-fill {
+	background-color: var(--rawadd-accent);
 	background-image: linear-gradient(
 		135deg,
 		rgba(255, 255, 255, .28) 25%, transparent 25%,
@@ -123,9 +123,9 @@
 	);
 	background-size: 22px 22px;
 	border-radius: 6px;
-	animation: mew-sk-stripes 1s linear infinite;
+	animation: rawadd-sk-stripes 1s linear infinite;
 }
-@keyframes mew-sk-stripes {
+@keyframes rawadd-sk-stripes {
 	from { background-position-x: 0; }
 	to   { background-position-x: 22px; }
 }
@@ -134,14 +134,14 @@
 /* =========================================================
    L3 — Outline Inverse
    ========================================================= */
-.mew-sk-l3 .mew-sk-track {
+.rawadd-sk-l3 .rawadd-sk-track {
 	background: transparent;
-	border: 2px solid var(--mew-border);
+	border: 2px solid var(--rawadd-border);
 	height: 20px;
 	padding: 3px;
 }
-.mew-sk-l3 .mew-sk-fill {
-	background: var(--mew-accent);
+.rawadd-sk-l3 .rawadd-sk-fill {
+	background: var(--rawadd-accent);
 	border-radius: 999px;
 }
 
@@ -149,53 +149,53 @@
 /* =========================================================
    L4 — Segmented Blocks (10 segments via mask)
    ========================================================= */
-.mew-sk-l4 .mew-sk-track {
+.rawadd-sk-l4 .rawadd-sk-track {
 	height: 18px;
 	border-radius: 4px;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 	-webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
 	        mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 4px), transparent calc(10% - 4px) 10%);
 }
-.mew-sk-l4 .mew-sk-fill {
-	background: linear-gradient(90deg, var(--mew-accent), color-mix(in srgb, var(--mew-accent) 70%, #fff));
+.rawadd-sk-l4 .rawadd-sk-fill {
+	background: linear-gradient(90deg, var(--rawadd-accent), color-mix(in srgb, var(--rawadd-accent) 70%, #fff));
 }
 
 
 /* =========================================================
    L5 — Circular Progress
    ========================================================= */
-.mew-sk-l5 .mew-sk-card {
+.rawadd-sk-l5 .rawadd-sk-card {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
 	gap: 12px;
 }
-.mew-sk-l5 .mew-sk-header {
+.rawadd-sk-l5 .rawadd-sk-header {
 	order: 2;
 	flex-direction: column;
 	margin: 0;
 	gap: 4px;
 }
-.mew-sk-l5 .mew-sk-header .mew-sk-percent { display: none; }
-.mew-sk-l5 .mew-sk-track {
+.rawadd-sk-l5 .rawadd-sk-header .rawadd-sk-percent { display: none; }
+.rawadd-sk-l5 .rawadd-sk-track {
 	order: 1;
 	width: 130px;
 	height: 130px;
 	border-radius: 50%;
 	overflow: visible;
-	background: conic-gradient(var(--mew-accent) calc(var(--mew-sk-p, 0) * 1%), var(--mew-track) 0);
-	transition: --mew-sk-p 1.2s cubic-bezier(.22, .61, .36, 1);
+	background: conic-gradient(var(--rawadd-accent) calc(var(--rawadd-sk-p, 0) * 1%), var(--rawadd-track) 0);
+	transition: --rawadd-sk-p 1.2s cubic-bezier(.22, .61, .36, 1);
 }
-.mew-sk-l5 .mew-sk-card.is-visible .mew-sk-track { --mew-sk-p: var(--mew-percent, 0); }
-.mew-sk-l5 .mew-sk-track::before {
+.rawadd-sk-l5 .rawadd-sk-card.is-visible .rawadd-sk-track { --rawadd-sk-p: var(--rawadd-percent, 0); }
+.rawadd-sk-l5 .rawadd-sk-track::before {
 	content: '';
 	position: absolute;
 	inset: 12px;
-	background: var(--mew-bg);
+	background: var(--rawadd-bg);
 	border-radius: 50%;
 }
-.mew-sk-l5 .mew-sk-track::after {
+.rawadd-sk-l5 .rawadd-sk-track::after {
 	content: attr(data-percent) '%';
 	position: absolute;
 	inset: 0;
@@ -204,15 +204,15 @@
 	justify-content: center;
 	font-weight: 800;
 	font-size: 22px;
-	color: var(--mew-text);
+	color: var(--rawadd-text);
 }
-.mew-sk-l5 .mew-sk-fill { display: none; }
+.rawadd-sk-l5 .rawadd-sk-fill { display: none; }
 
 
 /* =========================================================
    L6 — Vertical EQ
    ========================================================= */
-.mew-sk-l6 {
+.rawadd-sk-l6 {
 	display: flex;
 	flex-wrap: wrap;
 	grid-template-columns: none;
@@ -220,96 +220,96 @@
 	align-items: flex-end;
 	justify-content: center;
 }
-.mew-sk-l6 .mew-sk-item { width: auto; }
-.mew-sk-l6 .mew-sk-card {
+.rawadd-sk-l6 .rawadd-sk-item { width: auto; }
+.rawadd-sk-l6 .rawadd-sk-card {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	width: 64px;
 }
-.mew-sk-l6 .mew-sk-header {
+.rawadd-sk-l6 .rawadd-sk-header {
 	order: 2;
 	flex-direction: column;
 	margin: 14px 0 0;
 	gap: 2px;
 	text-align: center;
 }
-.mew-sk-l6 .mew-sk-track {
+.rawadd-sk-l6 .rawadd-sk-track {
 	order: 1;
 	width: 36px;
 	height: 220px;
 	border-radius: 18px 18px 8px 8px;
 	overflow: hidden;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 }
-.mew-sk-l6 .mew-sk-fill {
+.rawadd-sk-l6 .rawadd-sk-fill {
 	position: absolute;
 	bottom: 0;
 	left: 0;
 	width: 100%;
 	height: 0;
-	background: linear-gradient(180deg, color-mix(in srgb, var(--mew-accent) 75%, #fff), var(--mew-accent));
+	background: linear-gradient(180deg, color-mix(in srgb, var(--rawadd-accent) 75%, #fff), var(--rawadd-accent));
 	border-radius: inherit;
 	transition: height 1.2s cubic-bezier(.22, .61, .36, 1);
 }
-.mew-sk-l6 .mew-sk-card.is-visible .mew-sk-fill { height: var(--mew-percent-w, 0%); width: 100%; }
+.rawadd-sk-l6 .rawadd-sk-card.is-visible .rawadd-sk-fill { height: var(--rawadd-percent-w, 0%); width: 100%; }
 
 
 /* =========================================================
    L7 — Dots Row
    ========================================================= */
-.mew-sk-l7 .mew-sk-track {
+.rawadd-sk-l7 .rawadd-sk-track {
 	background: transparent;
 	height: auto;
 	overflow: visible;
 	border-radius: 0;
 }
-.mew-sk-l7 .mew-sk-fill { display: none; }
-.mew-sk-l7 .mew-sk-dots { display: flex; }
+.rawadd-sk-l7 .rawadd-sk-fill { display: none; }
+.rawadd-sk-l7 .rawadd-sk-dots { display: flex; }
 
 
 /* =========================================================
    L8 — Icon Card
    ========================================================= */
-.mew-sk-l8 .mew-sk-card {
-	background: var(--mew-bg);
+.rawadd-sk-l8 .rawadd-sk-card {
+	background: var(--rawadd-bg);
 	padding: 24px 22px;
 	border-radius: 16px;
 	box-shadow: 0 10px 28px rgba(15, 23, 42, .08);
 	text-align: center;
 	transition: transform .3s ease, box-shadow .3s ease;
 }
-.mew-sk-l8 .mew-sk-card:hover {
+.rawadd-sk-l8 .rawadd-sk-card:hover {
 	transform: translateY(-4px);
 	box-shadow: 0 18px 38px rgba(15, 23, 42, .14);
 }
-.mew-sk-l8 .mew-sk-header {
+.rawadd-sk-l8 .rawadd-sk-header {
 	flex-direction: column;
 	align-items: center;
 	gap: 6px;
 	margin-bottom: 16px;
 }
-.mew-sk-l8 .mew-sk-icon {
+.rawadd-sk-l8 .rawadd-sk-icon {
 	width: 56px;
 	height: 56px;
 	margin-bottom: 6px;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--mew-accent) 12%, transparent);
+	background: color-mix(in srgb, var(--rawadd-accent) 12%, transparent);
 	font-size: 24px;
 }
-.mew-sk-l8 .mew-sk-percent {
+.rawadd-sk-l8 .rawadd-sk-percent {
 	font-size: 24px;
 	font-weight: 800;
-	color: var(--mew-accent);
+	color: var(--rawadd-accent);
 }
-.mew-sk-l8 .mew-sk-name {
+.rawadd-sk-l8 .rawadd-sk-name {
 	flex: 0;
 	font-size: 14px;
-	color: var(--mew-muted);
+	color: var(--rawadd-muted);
 	text-transform: uppercase;
 	letter-spacing: .8px;
 }
-.mew-sk-l8 .mew-sk-track {
+.rawadd-sk-l8 .rawadd-sk-track {
 	height: 6px;
 	border-radius: 999px;
 }
@@ -318,19 +318,19 @@
 /* =========================================================
    L9 — Thin Line
    ========================================================= */
-.mew-sk-l9 .mew-sk-track {
+.rawadd-sk-l9 .rawadd-sk-track {
 	height: 2px;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 	border-radius: 0;
 	overflow: visible;
 }
-.mew-sk-l9 .mew-sk-fill {
+.rawadd-sk-l9 .rawadd-sk-fill {
 	height: 2px;
-	background: var(--mew-accent);
+	background: var(--rawadd-accent);
 	position: relative;
 	border-radius: 0;
 }
-.mew-sk-l9 .mew-sk-fill::after {
+.rawadd-sk-l9 .rawadd-sk-fill::after {
 	content: '';
 	position: absolute;
 	right: -6px;
@@ -339,32 +339,32 @@
 	height: 12px;
 	margin-top: -6px;
 	border-radius: 50%;
-	background: var(--mew-accent);
-	box-shadow: 0 0 0 5px color-mix(in srgb, var(--mew-accent) 22%, transparent);
+	background: var(--rawadd-accent);
+	box-shadow: 0 0 0 5px color-mix(in srgb, var(--rawadd-accent) 22%, transparent);
 }
 
 
 /* =========================================================
    L10 — Neon Dark
    ========================================================= */
-.mew-sk-l10 {
-	--mew-accent: #22d3ee;
-	--mew-track: #1e293b;
-	--mew-text: #ffffff;
-	--mew-muted: #94a3b8;
+.rawadd-sk-l10 {
+	--rawadd-accent: #22d3ee;
+	--rawadd-track: #1e293b;
+	--rawadd-text: #ffffff;
+	--rawadd-muted: #94a3b8;
 	background: #0b1220;
 	color: #fff;
 	padding: 30px;
 	border-radius: 18px;
 }
-.mew-sk-l10 .mew-sk-name    { color: #fff; }
-.mew-sk-l10 .mew-sk-percent { color: var(--mew-accent); letter-spacing: 1px; }
-.mew-sk-l10 .mew-sk-track {
+.rawadd-sk-l10 .rawadd-sk-name    { color: #fff; }
+.rawadd-sk-l10 .rawadd-sk-percent { color: var(--rawadd-accent); letter-spacing: 1px; }
+.rawadd-sk-l10 .rawadd-sk-track {
 	height: 10px;
 	border-radius: 999px;
 	box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .25);
 }
-.mew-sk-l10 .mew-sk-fill {
+.rawadd-sk-l10 .rawadd-sk-fill {
 	background: linear-gradient(90deg, #22d3ee, #a78bfa);
 	box-shadow:
 		0 0 12px rgba(34, 211, 238, .55),
@@ -375,14 +375,14 @@
 /* =========================================================
    L11 — Gradient Pill
    ========================================================= */
-.mew-sk-l11 .mew-sk-track {
+.rawadd-sk-l11 .rawadd-sk-track {
 	height: 16px;
 	border-radius: 999px;
-	background: var(--mew-track);
+	background: var(--rawadd-track);
 	padding: 3px;
 	overflow: hidden;
 }
-.mew-sk-l11 .mew-sk-fill {
+.rawadd-sk-l11 .rawadd-sk-fill {
 	background: linear-gradient(90deg, #f472b6 0%, #a78bfa 35%, #22d3ee 70%, #34d399 100%);
 	border-radius: 999px;
 	height: 100%;
@@ -392,13 +392,13 @@
 /* =========================================================
    L12 — Hexagon Badge
    ========================================================= */
-.mew-sk-l12 {
+.rawadd-sk-l12 {
 	gap: 18px;
 }
-.mew-sk-l12 .mew-sk-card {
+.rawadd-sk-l12 .rawadd-sk-card {
 	aspect-ratio: 1 / 1;
 	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-	background: linear-gradient(135deg, var(--mew-accent), color-mix(in srgb, var(--mew-accent) 55%, #f472b6));
+	background: linear-gradient(135deg, var(--rawadd-accent), color-mix(in srgb, var(--rawadd-accent) 55%, #f472b6));
 	color: #fff;
 	display: flex;
 	flex-direction: column;
@@ -408,25 +408,25 @@
 	text-align: center;
 	transition: transform .35s ease;
 }
-.mew-sk-l12 .mew-sk-card:hover { transform: scale(1.04); }
-.mew-sk-l12 .mew-sk-track,
-.mew-sk-l12 .mew-sk-fill,
-.mew-sk-l12 .mew-sk-dots { display: none; }
-.mew-sk-l12 .mew-sk-header {
+.rawadd-sk-l12 .rawadd-sk-card:hover { transform: scale(1.04); }
+.rawadd-sk-l12 .rawadd-sk-track,
+.rawadd-sk-l12 .rawadd-sk-fill,
+.rawadd-sk-l12 .rawadd-sk-dots { display: none; }
+.rawadd-sk-l12 .rawadd-sk-header {
 	flex-direction: column;
 	gap: 6px;
 	margin: 0;
 }
-.mew-sk-l12 .mew-sk-icon { font-size: 28px; color: #fff; margin-bottom: 4px; }
-.mew-sk-l12 .mew-sk-icon svg { fill: #fff; }
-.mew-sk-l12 .mew-sk-name {
+.rawadd-sk-l12 .rawadd-sk-icon { font-size: 28px; color: #fff; margin-bottom: 4px; }
+.rawadd-sk-l12 .rawadd-sk-icon svg { fill: #fff; }
+.rawadd-sk-l12 .rawadd-sk-name {
 	color: #fff;
 	font-size: 14px;
 	text-transform: uppercase;
 	letter-spacing: .8px;
 	flex: 0;
 }
-.mew-sk-l12 .mew-sk-percent {
+.rawadd-sk-l12 .rawadd-sk-percent {
 	color: #fff;
 	font-size: 30px;
 	font-weight: 800;
@@ -438,10 +438,10 @@
    Reduced motion
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-	.mew-sk-fill,
-	.mew-sk-track,
-	.mew-sk-dot,
-	.mew-sk-card {
+	.rawadd-sk-fill,
+	.rawadd-sk-track,
+	.rawadd-sk-dot,
+	.rawadd-sk-card {
 		transition: none !important;
 		animation: none !important;
 	}

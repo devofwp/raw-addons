@@ -203,7 +203,7 @@ class ScriptController {
 
 			wp_enqueue_style(
 				'raw-settings',
-				RAW_ADDONS_BASE_URL . 'build/css/settings.css',
+				RAW_ADDONS_BASE_URL . 'build/admin/css/settings.css',
 				[],
 				self::get_version()
 			);

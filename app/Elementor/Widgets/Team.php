@@ -46,7 +46,7 @@ class Team extends ElementorBase {
 		}
 
 		public function get_categories() {
-			return [ 'mew' ];
+			return [ 'raw-addons' ];
 		}*/
 
 	public function get_keywords() {
@@ -67,11 +67,11 @@ class Team extends ElementorBase {
 		   CONTENT TAB
 		   ========================================================= */
 		$this->start_controls_section( 'sec_content', [
-			'label' => __( 'Content', 'mew' ),
+			'label' => __( 'Content', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'l1',
 			'options' => [
@@ -91,7 +91,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'     => __( 'Columns', 'mew' ),
+			'label'     => __( 'Columns', 'raw-addons' ),
 			'type'      => Controls_Manager::SELECT,
 			'default'   => '3',
 			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
@@ -100,22 +100,22 @@ class Team extends ElementorBase {
 
 		$rep = new Repeater();
 		$rep->add_control( 'image', [
-			'label'   => __( 'Photo', 'mew' ),
+			'label'   => __( 'Photo', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
 			'default' => [ 'url' => 'https://i.pravatar.cc/600?img=12' ],
 		] );
 		$rep->add_control( 'name', [
-			'label'   => __( 'Name', 'mew' ),
+			'label'   => __( 'Name', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Jane Cooper',
 		] );
 		$rep->add_control( 'role', [
-			'label'   => __( 'Role', 'mew' ),
+			'label'   => __( 'Role', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Product Designer',
 		] );
 		$rep->add_control( 'bio', [
-			'label'   => __( 'Short Bio', 'mew' ),
+			'label'   => __( 'Short Bio', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXTAREA,
 			'default' => 'Crafting human-centered experiences with a passion for clarity.',
 		] );
@@ -125,7 +125,7 @@ class Team extends ElementorBase {
 		$rep->add_control( 'instagram', [ 'label' => 'Instagram URL', 'type' => Controls_Manager::URL ] );
 
 		$this->add_control( 'members', [
-			'label'       => __( 'Team Members', 'mew' ),
+			'label'       => __( 'Team Members', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ name }}}',
@@ -157,20 +157,20 @@ class Team extends ElementorBase {
 		   SLIDER TAB
 		   ========================================================= */
 		$this->start_controls_section( 'sec_slider', [
-			'label' => __( 'Slider', 'mew' ),
+			'label' => __( 'Slider', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'enable_slider', [
-			'label'        => __( 'Enable Slider', 'mew' ),
+			'label'        => __( 'Enable Slider', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
-			'label_on'     => __( 'Yes', 'mew' ),
-			'label_off'    => __( 'No', 'mew' ),
+			'label_on'     => __( 'Yes', 'raw-addons' ),
+			'label_off'    => __( 'No', 'raw-addons' ),
 			'return_value' => 'yes',
 			'default'      => '',
 		] );
 
 		$this->add_control( 'slides_per_view', [
-			'label'     => __( 'Slides Per View (Desktop)', 'mew' ),
+			'label'     => __( 'Slides Per View (Desktop)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 6,
@@ -180,7 +180,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view_tablet', [
-			'label'     => __( 'Slides Per View (Tablet)', 'mew' ),
+			'label'     => __( 'Slides Per View (Tablet)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 6,
@@ -190,7 +190,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view_mobile', [
-			'label'     => __( 'Slides Per View (Mobile)', 'mew' ),
+			'label'     => __( 'Slides Per View (Mobile)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 1,
 			'max'       => 4,
@@ -200,7 +200,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'space_between', [
-			'label'     => __( 'Space Between Slides (px)', 'mew' ),
+			'label'     => __( 'Space Between Slides (px)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 0,
 			'max'       => 100,
@@ -210,7 +210,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_speed', [
-			'label'     => __( 'Transition Speed (ms)', 'mew' ),
+			'label'     => __( 'Transition Speed (ms)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 100,
 			'max'       => 5000,
@@ -220,7 +220,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_loop', [
-			'label'        => __( 'Infinite Loop', 'mew' ),
+			'label'        => __( 'Infinite Loop', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -228,7 +228,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_autoplay', [
-			'label'        => __( 'Autoplay', 'mew' ),
+			'label'        => __( 'Autoplay', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -236,7 +236,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'autoplay_delay', [
-			'label'     => __( 'Autoplay Delay (ms)', 'mew' ),
+			'label'     => __( 'Autoplay Delay (ms)', 'raw-addons' ),
 			'type'      => Controls_Manager::NUMBER,
 			'min'       => 500,
 			'max'       => 15000,
@@ -246,7 +246,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'pause_on_hover', [
-			'label'        => __( 'Pause On Hover', 'mew' ),
+			'label'        => __( 'Pause On Hover', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -254,7 +254,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'show_pagination', [
-			'label'        => __( 'Show Pagination', 'mew' ),
+			'label'        => __( 'Show Pagination', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -262,7 +262,7 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'show_navigation', [
-			'label'        => __( 'Show Navigation Arrows', 'mew' ),
+			'label'        => __( 'Show Navigation Arrows', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -275,44 +275,44 @@ class Team extends ElementorBase {
 		   STYLE — CARD
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_card', [
-			'label' => __( 'Card', 'mew' ),
+			'label' => __( 'Card', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-team' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-team' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'card_bg', [
-			'label'     => __( 'Card Background', 'mew' ),
+			'label'     => __( 'Card Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-team-card' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-team-card' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'card_padding', [
-			'label'      => __( 'Padding', 'mew' ),
+			'label'      => __( 'Padding', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', 'em', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-team-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-team-card' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'card_radius', [
-			'label'      => __( 'Border Radius', 'mew' ),
+			'label'      => __( 'Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-team-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-team-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;' ],
 		] );
 
 		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'     => 'card_border',
-			'selector' => '{{WRAPPER}} .mew-team-card',
+			'selector' => '{{WRAPPER}} .rawadd-team-card',
 		] );
 
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
 			'name'     => 'card_shadow',
-			'selector' => '{{WRAPPER}} .mew-team-card',
+			'selector' => '{{WRAPPER}} .rawadd-team-card',
 		] );
 
 		$this->end_controls_section();
@@ -321,23 +321,23 @@ class Team extends ElementorBase {
 		   STYLE — IMAGE
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_image', [
-			'label' => __( 'Image', 'mew' ),
+			'label' => __( 'Image', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_responsive_control( 'image_height', [
-			'label'      => __( 'Image Height', 'mew' ),
+			'label'      => __( 'Image Height', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px', 'vh' ],
 			'range'      => [ 'px' => [ 'min' => 80, 'max' => 600 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-team-photo' => 'height: {{SIZE}}{{UNIT}}; aspect-ratio: auto;' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-team-photo' => 'height: {{SIZE}}{{UNIT}}; aspect-ratio: auto;' ],
 		] );
 
 		$this->add_responsive_control( 'image_radius', [
-			'label'      => __( 'Image Border Radius', 'mew' ),
+			'label'      => __( 'Image Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-team-photo, {{WRAPPER}} .mew-team-photo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-team-photo, {{WRAPPER}} .rawadd-team-photo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -346,26 +346,26 @@ class Team extends ElementorBase {
 		   STYLE — NAME
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_name', [
-			'label' => __( 'Name', 'mew' ),
+			'label' => __( 'Name', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'name_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-team-name' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-team-name' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'name_typography',
-			'selector' => '{{WRAPPER}} .mew-team-name',
+			'selector' => '{{WRAPPER}} .rawadd-team-name',
 		] );
 
 		$this->add_responsive_control( 'name_margin', [
-			'label'      => __( 'Margin', 'mew' ),
+			'label'      => __( 'Margin', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', 'em' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-team-name' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -374,19 +374,19 @@ class Team extends ElementorBase {
 		   STYLE — ROLE
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_role', [
-			'label' => __( 'Role', 'mew' ),
+			'label' => __( 'Role', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'role_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-team-role' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-team-role' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'role_typography',
-			'selector' => '{{WRAPPER}} .mew-team-role',
+			'selector' => '{{WRAPPER}} .rawadd-team-role',
 		] );
 
 		$this->end_controls_section();
@@ -395,19 +395,19 @@ class Team extends ElementorBase {
 		   STYLE — BIO
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_bio', [
-			'label' => __( 'Bio', 'mew' ),
+			'label' => __( 'Bio', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'bio_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-team-bio' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-team-bio' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'bio_typography',
-			'selector' => '{{WRAPPER}} .mew-team-bio',
+			'selector' => '{{WRAPPER}} .rawadd-team-bio',
 		] );
 
 		$this->end_controls_section();
@@ -416,40 +416,40 @@ class Team extends ElementorBase {
 		   STYLE — SOCIAL ICONS
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_social', [
-			'label' => __( 'Social Icons', 'mew' ),
+			'label' => __( 'Social Icons', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'social_size', [
-			'label'      => __( 'Size', 'mew' ),
+			'label'      => __( 'Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 20, 'max' => 80 ] ],
-			'selectors'  => [ '{{WRAPPER}} .mew-soc' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-soc' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_control( 'social_color', [
-			'label'     => __( 'Icon Color', 'mew' ),
+			'label'     => __( 'Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-soc' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-soc' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'social_bg', [
-			'label'     => __( 'Background', 'mew' ),
+			'label'     => __( 'Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-soc' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-soc' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'social_hover_color', [
-			'label'     => __( 'Hover Icon Color', 'mew' ),
+			'label'     => __( 'Hover Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-soc:hover' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-soc:hover' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'social_hover_bg', [
-			'label'     => __( 'Hover Background', 'mew' ),
+			'label'     => __( 'Hover Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-soc:hover' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-soc:hover' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -458,48 +458,48 @@ class Team extends ElementorBase {
 		   STYLE — SLIDER NAV / PAGINATION
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_slider', [
-			'label'     => __( 'Slider Controls', 'mew' ),
+			'label'     => __( 'Slider Controls', 'raw-addons' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'arrow_color', [
-			'label'     => __( 'Arrow Color', 'mew' ),
+			'label'     => __( 'Arrow Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'arrow_bg', [
-			'label'     => __( 'Arrow Background', 'mew' ),
+			'label'     => __( 'Arrow Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'arrow_size', [
-			'label'      => __( 'Arrow Size', 'mew' ),
+			'label'      => __( 'Arrow Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 24, 'max' => 80 ] ],
 			'default'    => [ 'size' => 44 ],
 			'selectors'  => [
-				'{{WRAPPER}} .mew-swiper .swiper-button-next, {{WRAPPER}} .mew-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-				'{{WRAPPER}} .mew-swiper .swiper-button-next::after, {{WRAPPER}} .mew-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next, {{WRAPPER}} .rawadd-swiper .swiper-button-prev'               => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .rawadd-swiper .swiper-button-next::after, {{WRAPPER}} .rawadd-swiper .swiper-button-prev::after' => 'font-size: calc({{SIZE}}{{UNIT}} * 0.4);',
 			],
 		] );
 
 		$this->add_control( 'dot_color', [
-			'label'     => __( 'Pagination Dot Color', 'mew' ),
+			'label'     => __( 'Pagination Dot Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#cbd5e1',
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet' => 'background-color: {{VALUE}}; opacity: 1;' ],
 		] );
 
 		$this->add_control( 'dot_active_color', [
-			'label'     => __( 'Pagination Active Dot Color', 'mew' ),
+			'label'     => __( 'Pagination Active Dot Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#6366f1',
-			'selectors' => [ '{{WRAPPER}} .mew-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-swiper .swiper-pagination-bullet-active' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -511,16 +511,16 @@ class Team extends ElementorBase {
 		foreach ( $networks as $key => $label ) {
 			if ( ! empty( $m[ $key ]['url'] ) ) {
 				$out .= sprintf(
-					'<a href="%s" class="mew-soc mew-soc-%s" target="_blank" rel="noopener" aria-label="%s">%s</a>',
+					'<a href="%s" class="rawadd-soc rawadd-soc-%s" target="_blank" rel="noopener" aria-label="%s">%s</a>',
 					esc_url( $m[ $key ]['url'] ), esc_attr( $key ), esc_attr( $key ), esc_html( strtoupper( $label ) )
 				);
 			}
 		}
 		if ( ! $out ) {
-			$out = '<a href="#" class="mew-soc mew-soc-facebook"  aria-label="Facebook">F</a>';
-			$out .= '<a href="#" class="mew-soc mew-soc-twitter"   aria-label="Twitter">T</a>';
-			$out .= '<a href="#" class="mew-soc mew-soc-linkedin"  aria-label="LinkedIn">IN</a>';
-			$out .= '<a href="#" class="mew-soc mew-soc-instagram" aria-label="Instagram">IG</a>';
+			$out = '<a href="#" class="rawadd-soc rawadd-soc-facebook"  aria-label="Facebook">F</a>';
+			$out .= '<a href="#" class="rawadd-soc rawadd-soc-twitter"   aria-label="Twitter">T</a>';
+			$out .= '<a href="#" class="rawadd-soc rawadd-soc-linkedin"  aria-label="LinkedIn">IN</a>';
+			$out .= '<a href="#" class="rawadd-soc rawadd-soc-instagram" aria-label="Instagram">IG</a>';
 		}
 
 		return $out;
@@ -533,17 +533,17 @@ class Team extends ElementorBase {
 		$bio    = $m['bio'];
 		$social = $this->social_icons( $m );
 		?>
-        <div class="mew-team-card">
-            <div class="mew-team-photo">
+        <div class="rawadd-team-card">
+            <div class="rawadd-team-photo">
                 <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
-                <div class="mew-team-photo-overlay"></div>
-                <div class="mew-team-social"><?php echo $social; ?></div>
+                <div class="rawadd-team-photo-overlay"></div>
+                <div class="rawadd-team-social"><?php echo $social; ?></div>
             </div>
-            <div class="mew-team-info">
-                <h3 class="mew-team-name"><?php echo esc_html( $name ); ?></h3>
-                <span class="mew-team-role"><?php echo esc_html( $role ); ?></span>
-				<?php if ( $bio ) : ?><p class="mew-team-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>
-                <div class="mew-team-social-inline"><?php echo $social; ?></div>
+            <div class="rawadd-team-info">
+                <h3 class="rawadd-team-name"><?php echo esc_html( $name ); ?></h3>
+                <span class="rawadd-team-role"><?php echo esc_html( $role ); ?></span>
+				<?php if ( $bio ) : ?><p class="rawadd-team-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>
+                <div class="rawadd-team-social-inline"><?php echo $social; ?></div>
             </div>
         </div>
 		<?php
@@ -587,11 +587,11 @@ class Team extends ElementorBase {
 		if ( $is_slider ) {
 			$opts = wp_json_encode( $this->swiper_options( $s ) );
 			?>
-            <div class="mew-team mew-team-<?php echo esc_attr( $layout ); ?> mew-is-slider swiper mew-swiper"
-                 data-mew-swiper="<?php echo esc_attr( $opts ); ?>">
+            <div class="rawadd-team rawadd-team-<?php echo esc_attr( $layout ); ?> rawadd-is-slider swiper rawadd-swiper"
+                 data-rawadd-swiper="<?php echo esc_attr( $opts ); ?>">
                 <div class="swiper-wrapper">
 					<?php foreach ( $members as $m ) : ?>
-                        <div class="mew-team-item swiper-slide">
+                        <div class="rawadd-team-item swiper-slide">
 							<?php $this->render_member_card( $m ); ?>
                         </div>
 					<?php endforeach; ?>
@@ -607,10 +607,10 @@ class Team extends ElementorBase {
 			<?php
 		} else {
 			?>
-            <div class="mew-team mew-team-<?php echo esc_attr( $layout ); ?>"
-                 data-cols="<?php echo esc_attr( $cols ); ?>" style="--mew-cols: <?php echo (int) $cols; ?>;">
+            <div class="rawadd-team rawadd-team-<?php echo esc_attr( $layout ); ?>"
+                 data-cols="<?php echo esc_attr( $cols ); ?>" style="--rawadd-cols: <?php echo (int) $cols; ?>;">
 				<?php foreach ( $members as $m ) : ?>
-                    <div class="mew-team-item">
+                    <div class="rawadd-team-item">
 						<?php $this->render_member_card( $m ); ?>
                     </div>
 				<?php endforeach; ?>

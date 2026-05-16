@@ -43,7 +43,7 @@ class Video extends ElementorBase {
 	}
 
 //	public function get_categories() {
-//		return [ 'mew' ];
+//		return [ 'raw-addons' ];
 //	}
 
 	public function get_keywords() {
@@ -51,11 +51,11 @@ class Video extends ElementorBase {
 	}
 
 //	public function get_script_depends() {
-//		return [ 'mew-video' ];
+//		return [ 'rawadd-video' ];
 //	}
 //
 //	public function get_style_depends() {
-//		return [ 'mew-video' ];
+//		return [ 'rawadd-video' ];
 //	}
 
 	protected function register_controls() {
@@ -64,11 +64,11 @@ class Video extends ElementorBase {
 		   CONTENT — SOURCE
 		   ========================================================= */
 		$this->start_controls_section( 'sec_source', [
-			'label' => __( 'Video Source', 'mew' ),
+			'label' => __( 'Video Source', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'mew' ),
+			'label'   => __( 'Layout Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'v1',
 			'options' => [
@@ -88,18 +88,18 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'source_type', [
-			'label'   => __( 'Video Type', 'mew' ),
+			'label'   => __( 'Video Type', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'youtube',
 			'options' => [
-				'youtube' => __( 'YouTube', 'mew' ),
-				'vimeo'   => __( 'Vimeo', 'mew' ),
-				'self'    => __( 'Self Hosted', 'mew' ),
+				'youtube' => __( 'YouTube', 'raw-addons' ),
+				'vimeo'   => __( 'Vimeo', 'raw-addons' ),
+				'self'    => __( 'Self Hosted', 'raw-addons' ),
 			],
 		] );
 
 		$this->add_control( 'youtube_url', [
-			'label'       => __( 'YouTube URL', 'mew' ),
+			'label'       => __( 'YouTube URL', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
 			'placeholder' => 'https://www.youtube.com/watch?v=XXXXXXXX',
@@ -108,7 +108,7 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'vimeo_url', [
-			'label'       => __( 'Vimeo URL', 'mew' ),
+			'label'       => __( 'Vimeo URL', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'https://vimeo.com/253989945',
 			'placeholder' => 'https://vimeo.com/XXXXXXXX',
@@ -117,7 +117,7 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'self_url', [
-			'label'      => __( 'Self Hosted MP4', 'mew' ),
+			'label'      => __( 'Self Hosted MP4', 'raw-addons' ),
 			'type'       => Controls_Manager::MEDIA,
 			'media_type' => 'video',
 			'default'    => [ 'url' => '' ],
@@ -125,38 +125,38 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'self_poster', [
-			'label'     => __( 'Custom Poster Image', 'mew' ),
+			'label'     => __( 'Custom Poster Image', 'raw-addons' ),
 			'type'      => Controls_Manager::MEDIA,
 			'condition' => [ 'source_type' => 'self' ],
 		] );
 
 		$this->add_control( 'cover_image', [
-			'label'       => __( 'Cover / Thumbnail Image', 'mew' ),
+			'label'       => __( 'Cover / Thumbnail Image', 'raw-addons' ),
 			'type'        => Controls_Manager::MEDIA,
-			'description' => __( 'Used as the preview before play. Leave empty to auto-pull from YouTube/Vimeo or the self-hosted poster.', 'mew' ),
+			'description' => __( 'Used as the preview before play. Leave empty to auto-pull from YouTube/Vimeo or the self-hosted poster.', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'title', [
-			'label'       => __( 'Video Title', 'mew' ),
+			'label'       => __( 'Video Title', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'Watch our story',
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'subtitle', [
-			'label'   => __( 'Subtitle / Caption', 'mew' ),
+			'label'   => __( 'Subtitle / Caption', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXTAREA,
 			'default' => 'See how we craft modern digital experiences from the ground up.',
 		] );
 
 		$this->add_control( 'duration_text', [
-			'label'   => __( 'Duration Badge', 'mew' ),
+			'label'   => __( 'Duration Badge', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => '02:45',
 		] );
 
 		$this->add_control( 'category_text', [
-			'label'   => __( 'Category / Tag', 'mew' ),
+			'label'   => __( 'Category / Tag', 'raw-addons' ),
 			'type'    => Controls_Manager::TEXT,
 			'default' => 'Showreel 2026',
 		] );
@@ -167,65 +167,65 @@ class Video extends ElementorBase {
 		   CONTENT — PLAYBACK
 		   ========================================================= */
 		$this->start_controls_section( 'sec_playback', [
-			'label' => __( 'Playback', 'mew' ),
+			'label' => __( 'Playback', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'play_mode', [
-			'label'   => __( 'Play Mode', 'mew' ),
+			'label'   => __( 'Play Mode', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'inline',
 			'options' => [
-				'inline' => __( 'Inline (replace cover)', 'mew' ),
-				'popup'  => __( 'Popup / Lightbox', 'mew' ),
+				'inline' => __( 'Inline (replace cover)', 'raw-addons' ),
+				'popup'  => __( 'Popup / Lightbox', 'raw-addons' ),
 			],
 		] );
 
 		$this->add_control( 'autoplay', [
-			'label'        => __( 'Autoplay', 'mew' ),
+			'label'        => __( 'Autoplay', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
-			'description'  => __( 'Autoplay requires the video to be muted in most browsers.', 'mew' ),
+			'description'  => __( 'Autoplay requires the video to be muted in most browsers.', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'muted', [
-			'label'        => __( 'Muted', 'mew' ),
+			'label'        => __( 'Muted', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
 		] );
 
 		$this->add_control( 'loop', [
-			'label'        => __( 'Loop', 'mew' ),
+			'label'        => __( 'Loop', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
 		] );
 
 		$this->add_control( 'custom_controls', [
-			'label'        => __( 'Custom Controls', 'mew' ),
+			'label'        => __( 'Custom Controls', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
-			'description'  => __( 'Custom skinned controls for self-hosted video. YouTube/Vimeo use the embed branding.', 'mew' ),
+			'description'  => __( 'Custom skinned controls for self-hosted video. YouTube/Vimeo use the embed branding.', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'show_title_bar', [
-			'label'        => __( 'Show Title / Subtitle', 'mew' ),
+			'label'        => __( 'Show Title / Subtitle', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
 		] );
 
 		$this->add_control( 'show_duration_badge', [
-			'label'        => __( 'Show Duration Badge', 'mew' ),
+			'label'        => __( 'Show Duration Badge', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
 		] );
 
 		$this->add_control( 'show_category', [
-			'label'        => __( 'Show Category', 'mew' ),
+			'label'        => __( 'Show Category', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -237,50 +237,50 @@ class Video extends ElementorBase {
 		   CONTENT — OVERLAY
 		   ========================================================= */
 		$this->start_controls_section( 'sec_overlay', [
-			'label' => __( 'Overlay', 'mew' ),
+			'label' => __( 'Overlay', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'enable_overlay', [
-			'label'        => __( 'Enable Overlay', 'mew' ),
+			'label'        => __( 'Enable Overlay', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
 		] );
 
 		$this->add_control( 'overlay_style', [
-			'label'     => __( 'Overlay Style', 'mew' ),
+			'label'     => __( 'Overlay Style', 'raw-addons' ),
 			'type'      => Controls_Manager::SELECT,
 			'default'   => 'gradient',
 			'options'   => [
-				'solid'    => __( 'Solid Color', 'mew' ),
-				'gradient' => __( 'Gradient', 'mew' ),
-				'blur'     => __( 'Blur (Frosted)', 'mew' ),
-				'dotted'   => __( 'Dotted Pattern', 'mew' ),
+				'solid'    => __( 'Solid Color', 'raw-addons' ),
+				'gradient' => __( 'Gradient', 'raw-addons' ),
+				'blur'     => __( 'Blur (Frosted)', 'raw-addons' ),
+				'dotted'   => __( 'Dotted Pattern', 'raw-addons' ),
 			],
 			'condition' => [ 'enable_overlay' => 'yes' ],
 		] );
 
 		$this->add_control( 'play_icon_style', [
-			'label'   => __( 'Play Icon Style', 'mew' ),
+			'label'   => __( 'Play Icon Style', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'pulse',
 			'options' => [
-				'pulse'    => __( 'Pulse Ring', 'mew' ),
-				'ripple'   => __( 'Triple Ripple', 'mew' ),
-				'square'   => __( 'Square Soft', 'mew' ),
-				'rounded'  => __( 'Rounded Bar', 'mew' ),
-				'minimal'  => __( 'Minimal Outline', 'mew' ),
-				'gradient' => __( 'Gradient Glow', 'mew' ),
+				'pulse'    => __( 'Pulse Ring', 'raw-addons' ),
+				'ripple'   => __( 'Triple Ripple', 'raw-addons' ),
+				'square'   => __( 'Square Soft', 'raw-addons' ),
+				'rounded'  => __( 'Rounded Bar', 'raw-addons' ),
+				'minimal'  => __( 'Minimal Outline', 'raw-addons' ),
+				'gradient' => __( 'Gradient Glow', 'raw-addons' ),
 			],
 		] );
 
 		$this->add_control( 'play_icon_size', [
-			'label'      => __( 'Play Icon Size', 'mew' ),
+			'label'      => __( 'Play Icon Size', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 40, 'max' => 200 ] ],
 			'default'    => [ 'size' => 90, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-vid-play' => 'width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-play' => 'width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -289,48 +289,48 @@ class Video extends ElementorBase {
 		   STYLE — WRAPPER
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_wrap', [
-			'label' => __( 'Wrapper', 'mew' ),
+			'label' => __( 'Wrapper', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'mew' ),
+			'label'     => __( 'Accent Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ff3366',
-			'selectors' => [ '{{WRAPPER}} .mew-vid' => '--mew-accent: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'accent_color_2', [
-			'label'     => __( 'Accent Color 2', 'mew' ),
+			'label'     => __( 'Accent Color 2', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#6366f1',
-			'selectors' => [ '{{WRAPPER}} .mew-vid' => '--mew-accent-2: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-accent-2: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'video_height', [
-			'label'      => __( 'Video Height', 'mew' ),
+			'label'      => __( 'Video Height', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px', 'vh' ],
 			'range'      => [ 'px' => [ 'min' => 180, 'max' => 900 ], 'vh' => [ 'min' => 20, 'max' => 100 ] ],
 			'default'    => [ 'size' => 480, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-vid-stage' => 'height: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-stage' => 'height: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'wrap_radius', [
-			'label'      => __( 'Border Radius', 'mew' ),
+			'label'      => __( 'Border Radius', 'raw-addons' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-vid-stage' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-stage' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;' ],
 		] );
 
 		$this->add_group_control( Group_Control_Border::get_type(), [
 			'name'     => 'wrap_border',
-			'selector' => '{{WRAPPER}} .mew-vid-stage',
+			'selector' => '{{WRAPPER}} .rawadd-vid-stage',
 		] );
 
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
 			'name'     => 'wrap_shadow',
-			'selector' => '{{WRAPPER}} .mew-vid-stage',
+			'selector' => '{{WRAPPER}} .rawadd-vid-stage',
 		] );
 
 		$this->end_controls_section();
@@ -339,51 +339,51 @@ class Video extends ElementorBase {
 		   STYLE — OVERLAY
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_overlay', [
-			'label'     => __( 'Overlay', 'mew' ),
+			'label'     => __( 'Overlay', 'raw-addons' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => [ 'enable_overlay' => 'yes' ],
 		] );
 
 		$this->add_control( 'overlay_color', [
-			'label'     => __( 'Solid Color', 'mew' ),
+			'label'     => __( 'Solid Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(2,6,23,.55)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-overlay.is-solid' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-overlay.is-solid' => 'background-color: {{VALUE}};' ],
 			'condition' => [ 'overlay_style' => 'solid' ],
 		] );
 
 		$this->add_control( 'overlay_gradient_from', [
-			'label'     => __( 'Gradient From', 'mew' ),
+			'label'     => __( 'Gradient From', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(2,6,23,.85)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-overlay.is-gradient' => '--mew-grad-from: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-overlay.is-gradient' => '--rawadd-grad-from: {{VALUE}};' ],
 			'condition' => [ 'overlay_style' => 'gradient' ],
 		] );
 
 		$this->add_control( 'overlay_gradient_to', [
-			'label'     => __( 'Gradient To', 'mew' ),
+			'label'     => __( 'Gradient To', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(99,102,241,.25)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-overlay.is-gradient' => '--mew-grad-to: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-overlay.is-gradient' => '--rawadd-grad-to: {{VALUE}};' ],
 			'condition' => [ 'overlay_style' => 'gradient' ],
 		] );
 
 		$this->add_control( 'overlay_blur', [
-			'label'      => __( 'Blur Amount', 'mew' ),
+			'label'      => __( 'Blur Amount', 'raw-addons' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 0, 'max' => 30 ] ],
 			'default'    => [ 'size' => 6, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .mew-vid-overlay.is-blur' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-overlay.is-blur' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});' ],
 			'condition'  => [ 'overlay_style' => 'blur' ],
 		] );
 
 		$this->add_control( 'overlay_opacity', [
-			'label'     => __( 'Overlay Opacity', 'mew' ),
+			'label'     => __( 'Overlay Opacity', 'raw-addons' ),
 			'type'      => Controls_Manager::SLIDER,
 			'range'     => [ 'px' => [ 'min' => 0, 'max' => 1, 'step' => 0.05 ] ],
 			'default'   => [ 'size' => 1 ],
-			'selectors' => [ '{{WRAPPER}} .mew-vid-overlay' => 'opacity: {{SIZE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-overlay' => 'opacity: {{SIZE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -392,41 +392,41 @@ class Video extends ElementorBase {
 		   STYLE — PLAY BUTTON
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_play', [
-			'label' => __( 'Play Button', 'mew' ),
+			'label' => __( 'Play Button', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'play_bg', [
-			'label'     => __( 'Background', 'mew' ),
+			'label'     => __( 'Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-play' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_color', [
-			'label'     => __( 'Icon Color', 'mew' ),
+			'label'     => __( 'Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#0f172a',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-play svg' => 'fill: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play svg' => 'fill: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_hover_bg', [
-			'label'     => __( 'Hover Background', 'mew' ),
+			'label'     => __( 'Hover Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-vid-play:hover' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play:hover' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_hover_color', [
-			'label'     => __( 'Hover Icon Color', 'mew' ),
+			'label'     => __( 'Hover Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-vid-play:hover svg' => 'fill: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play:hover svg' => 'fill: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_ring_color', [
-			'label'     => __( 'Pulse / Ripple Color', 'mew' ),
+			'label'     => __( 'Pulse / Ripple Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(255,255,255,.7)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-play' => '--mew-ring: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play' => '--rawadd-ring: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -435,33 +435,33 @@ class Video extends ElementorBase {
 		   STYLE — TITLE / SUBTITLE
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_text', [
-			'label'     => __( 'Title & Caption', 'mew' ),
+			'label'     => __( 'Title & Caption', 'raw-addons' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => [ 'show_title_bar' => 'yes' ],
 		] );
 
 		$this->add_control( 'title_color', [
-			'label'     => __( 'Title Color', 'mew' ),
+			'label'     => __( 'Title Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-title' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-title' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'title_typography',
-			'selector' => '{{WRAPPER}} .mew-vid-title',
+			'selector' => '{{WRAPPER}} .rawadd-vid-title',
 		] );
 
 		$this->add_control( 'subtitle_color', [
-			'label'     => __( 'Subtitle Color', 'mew' ),
+			'label'     => __( 'Subtitle Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(255,255,255,.78)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-subtitle' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-subtitle' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
 			'name'     => 'subtitle_typography',
-			'selector' => '{{WRAPPER}} .mew-vid-subtitle',
+			'selector' => '{{WRAPPER}} .rawadd-vid-subtitle',
 		] );
 
 		$this->end_controls_section();
@@ -470,35 +470,35 @@ class Video extends ElementorBase {
 		   STYLE — BADGES
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_badge', [
-			'label' => __( 'Badges', 'mew' ),
+			'label' => __( 'Badges', 'raw-addons' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		] );
 
 		$this->add_control( 'badge_bg', [
-			'label'     => __( 'Background', 'mew' ),
+			'label'     => __( 'Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(0,0,0,.55)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-badge' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-badge' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'badge_color', [
-			'label'     => __( 'Color', 'mew' ),
+			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-badge' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-badge' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'category_bg', [
-			'label'     => __( 'Category Background', 'mew' ),
+			'label'     => __( 'Category Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .mew-vid-cat' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-cat' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'category_color', [
-			'label'     => __( 'Category Color', 'mew' ),
+			'label'     => __( 'Category Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-cat' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-cat' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -507,37 +507,37 @@ class Video extends ElementorBase {
 		   STYLE — CUSTOM CONTROL BAR
 		   ========================================================= */
 		$this->start_controls_section( 'sec_style_controls', [
-			'label'     => __( 'Custom Control Bar', 'mew' ),
+			'label'     => __( 'Custom Control Bar', 'raw-addons' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => [ 'custom_controls' => 'yes', 'source_type' => 'self' ],
 		] );
 
 		$this->add_control( 'ctrl_bg', [
-			'label'     => __( 'Bar Background', 'mew' ),
+			'label'     => __( 'Bar Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(2,6,23,.65)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-ctrls' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-ctrls' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'ctrl_color', [
-			'label'     => __( 'Icon Color', 'mew' ),
+			'label'     => __( 'Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-ctrls' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-ctrls' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'progress_bg', [
-			'label'     => __( 'Progress Track', 'mew' ),
+			'label'     => __( 'Progress Track', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => 'rgba(255,255,255,.25)',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-prog' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-prog' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'progress_fill', [
-			'label'     => __( 'Progress Fill', 'mew' ),
+			'label'     => __( 'Progress Fill', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#ff3366',
-			'selectors' => [ '{{WRAPPER}} .mew-vid-prog-fill, {{WRAPPER}} .mew-vid-prog-buf' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid-prog-fill, {{WRAPPER}} .rawadd-vid-prog-buf' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -621,91 +621,91 @@ class Video extends ElementorBase {
 		$data       = $this->build_media_data( $s, $yt_id, $vm_id );
 
 		$classes = [
-			'mew-vid',
-			'mew-vid-' . $layout,
-			'mew-vid-mode-' . $mode,
-			'mew-vid-src-' . esc_attr( $s['source_type'] ),
-			'mew-vid-play-' . esc_attr( $play_style ),
+			'rawadd-vid',
+			'rawadd-vid-' . $layout,
+			'rawadd-vid-mode-' . $mode,
+			'rawadd-vid-src-' . esc_attr( $s['source_type'] ),
+			'rawadd-vid-play-' . esc_attr( $play_style ),
 		];
 		if ( $ov_style ) {
-			$classes[] = 'mew-vid-ov-' . esc_attr( $ov_style );
+			$classes[] = 'rawadd-vid-ov-' . esc_attr( $ov_style );
 		}
 		?>
         <div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
-             data-mew-video="<?php echo esc_attr( $data ); ?>">
-            <div class="mew-vid-stage"
+             data-rawadd-video="<?php echo esc_attr( $data ); ?>">
+            <div class="rawadd-vid-stage"
 			     <?php if ( $cover ) : ?>style="background-image:url('<?php echo esc_url( $cover ); ?>');"<?php endif; ?>>
 
 				<?php if ( $cover ) : ?>
-                    <img class="mew-vid-cover" src="<?php echo esc_url( $cover ); ?>"
+                    <img class="rawadd-vid-cover" src="<?php echo esc_url( $cover ); ?>"
                          alt="<?php echo esc_attr( $s['title'] ); ?>" loading="lazy">
 				<?php endif; ?>
 
 				<?php if ( 'yes' === $s['enable_overlay'] && $ov_style ) : ?>
-                    <div class="mew-vid-overlay is-<?php echo esc_attr( $ov_style ); ?>"></div>
+                    <div class="rawadd-vid-overlay is-<?php echo esc_attr( $ov_style ); ?>"></div>
 				<?php endif; ?>
 
 				<?php if ( 'yes' === $s['show_category'] && ! empty( $s['category_text'] ) ) : ?>
-                    <span class="mew-vid-cat"><?php echo esc_html( $s['category_text'] ); ?></span>
+                    <span class="rawadd-vid-cat"><?php echo esc_html( $s['category_text'] ); ?></span>
 				<?php endif; ?>
 
 				<?php if ( 'yes' === $s['show_duration_badge'] && ! empty( $s['duration_text'] ) ) : ?>
-                    <span class="mew-vid-badge mew-vid-badge-dur">
+                    <span class="rawadd-vid-badge rawadd-vid-badge-dur">
 						<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor"
                                                                                                  d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-5v-2h3V6h2v7z"/></svg>
 						<?php echo esc_html( $s['duration_text'] ); ?>
 					</span>
 				<?php endif; ?>
 
-                <div class="mew-vid-center">
-                    <button type="button" class="mew-vid-play" aria-label="<?php esc_attr_e( 'Play video', 'mew' ); ?>">
+                <div class="rawadd-vid-center">
+                    <button type="button" class="rawadd-vid-play" aria-label="<?php esc_attr_e( 'Play video', 'raw-addons' ); ?>">
 						<?php echo $this->play_icon_svg(); ?>
                     </button>
                 </div>
 
 				<?php if ( 'yes' === $s['show_title_bar'] && ( ! empty( $s['title'] ) || ! empty( $s['subtitle'] ) ) ) : ?>
-                    <div class="mew-vid-textbar">
+                    <div class="rawadd-vid-textbar">
 						<?php if ( ! empty( $s['title'] ) ) : ?>
-                            <h3 class="mew-vid-title"><?php echo esc_html( $s['title'] ); ?></h3>
+                            <h3 class="rawadd-vid-title"><?php echo esc_html( $s['title'] ); ?></h3>
 						<?php endif; ?>
 						<?php if ( ! empty( $s['subtitle'] ) ) : ?>
-                            <p class="mew-vid-subtitle"><?php echo esc_html( $s['subtitle'] ); ?></p>
+                            <p class="rawadd-vid-subtitle"><?php echo esc_html( $s['subtitle'] ); ?></p>
 						<?php endif; ?>
                     </div>
 				<?php endif; ?>
 
-                <div class="mew-vid-frame" aria-hidden="true"></div>
+                <div class="rawadd-vid-frame" aria-hidden="true"></div>
 
 				<?php if ( 'yes' === $s['custom_controls'] && 'self' === $s['source_type'] ) : ?>
-                    <div class="mew-vid-ctrls" hidden>
-                        <button type="button" class="mew-vid-ctrl mew-vid-ctrl-play" aria-label="Play / Pause">
-                            <svg class="mew-vid-ico-play" viewBox="0 0 24 24" width="18" height="18">
+                    <div class="rawadd-vid-ctrls" hidden>
+                        <button type="button" class="rawadd-vid-ctrl rawadd-vid-ctrl-play" aria-label="Play / Pause">
+                            <svg class="rawadd-vid-ico-play" viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="currentColor" d="M8 5v14l11-7z"/>
                             </svg>
-                            <svg class="mew-vid-ico-pause" viewBox="0 0 24 24" width="18" height="18">
+                            <svg class="rawadd-vid-ico-pause" viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
                             </svg>
                         </button>
-                        <div class="mew-vid-time"><span class="mew-vid-cur">0:00</span> / <span
-                                    class="mew-vid-dur">0:00</span></div>
-                        <div class="mew-vid-prog" role="slider" aria-label="Seek" tabindex="0">
-                            <div class="mew-vid-prog-buf"></div>
-                            <div class="mew-vid-prog-fill"></div>
-                            <div class="mew-vid-prog-handle"></div>
+                        <div class="rawadd-vid-time"><span class="rawadd-vid-cur">0:00</span> / <span
+                                    class="rawadd-vid-dur">0:00</span></div>
+                        <div class="rawadd-vid-prog" role="slider" aria-label="Seek" tabindex="0">
+                            <div class="rawadd-vid-prog-buf"></div>
+                            <div class="rawadd-vid-prog-fill"></div>
+                            <div class="rawadd-vid-prog-handle"></div>
                         </div>
-                        <button type="button" class="mew-vid-ctrl mew-vid-ctrl-mute" aria-label="Mute / Unmute">
-                            <svg class="mew-vid-ico-vol" viewBox="0 0 24 24" width="18" height="18">
+                        <button type="button" class="rawadd-vid-ctrl rawadd-vid-ctrl-mute" aria-label="Mute / Unmute">
+                            <svg class="rawadd-vid-ico-vol" viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="currentColor"
                                       d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/>
                             </svg>
-                            <svg class="mew-vid-ico-muted" viewBox="0 0 24 24" width="18" height="18">
+                            <svg class="rawadd-vid-ico-muted" viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="currentColor"
                                       d="M16.5 12 19 9.5 17.5 8 15 10.5 12.5 8 11 9.5 13.5 12 11 14.5 12.5 16 15 13.5 17.5 16 19 14.5zM3 10v4h4l5 5V5L7 10H3z"/>
                             </svg>
                         </button>
-                        <input type="range" min="0" max="1" step="0.05" value="1" class="mew-vid-vol"
+                        <input type="range" min="0" max="1" step="0.05" value="1" class="rawadd-vid-vol"
                                aria-label="Volume">
-                        <button type="button" class="mew-vid-ctrl mew-vid-ctrl-fs" aria-label="Fullscreen">
+                        <button type="button" class="rawadd-vid-ctrl rawadd-vid-ctrl-fs" aria-label="Fullscreen">
                             <svg viewBox="0 0 24 24" width="18" height="18">
                                 <path fill="currentColor"
                                       d="M5 5h5V3H3v7h2V5zm9-2v2h5v5h2V3h-7zm5 16h-5v2h7v-7h-2v5zM5 14H3v7h7v-2H5v-5z"/>
