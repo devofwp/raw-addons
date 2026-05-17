@@ -1,0 +1,617 @@
+================================================================================
+  webpack.config.js — Annotated Tutorial
+  Project: raw-addons (WordPress plugin)
+  Stack:   @wordpress/scripts + webpack 5 + Sass + Tailwind v4 (PostCSS)
+================================================================================
+
+This tutorial walks the file top-to-bottom. Each section explains WHAT the
+code does, WHY it exists, and the underlying webpack/wp-scripts concept
+behind it. By the end you should understand every line and feel confident
+editing it.
+
+
+================================================================================
+  TABLE OF CONTENTS
+================================================================================
+
+  1.  The big picture — what is this config?
+  2.  Imports & module setup
+  3.  Mode detection (`isDev`)
+  4.  Dropped plugins (`droppedPlugins`)
+  5.  SCSS-only entries (`SCSS_ONLY_ENTRIES`)
+  6.  Helper: ruleMatchesScss()
+  7.  Silenced Sass deprecations
+  8.  Helper: patchScssRuleUseEntries()
+  9.  Helper: patchScssRules()
+  10. Custom plugin: DropScssOnlyEntryAssets
+  11. module.exports — assembling the final config
+        11.1  Spread of defaultConfig
+        11.2  module.rules (patched)
+        11.3  optimization.splitChunks
+        11.4  entry
+        11.5  output
+        11.6  resolve.alias
+        11.7  devtool
+        11.8  watchOptions
+        11.9  plugins
+  12. Mental model: how a build runs end-to-end
+  13. Troubleshooting cheatsheet
+
+
+================================================================================
+  1.  THE BIG PICTURE
+================================================================================
+
+The project is a WordPress plugin. WordPress itself loads compiled assets
+from PHP via wp_enqueue_script/wp_enqueue_style. The job of THIS file is to
+take source files in `src/` and produce compiled output in `assets/`:
+
+    src/js/settings/main.jsx     →  assets/js/settings.js
+    src/js/admin/el-editor.js    →  assets/js/el-editor.js
+    src/js/frontend/scripts.js   →  assets/js/frontend.js
+    src/sass/style.scss          →  assets/css/style.css (+ -rtl.css)
+    src/sass/admin/el-editor.scss→  assets/css/el-editor.css (+ -rtl.css)
+    src/js/settings/styles.css   →  assets/css/settings.css (Tailwind v4)
+
+We don't write a webpack config from scratch. Instead we LAYER on top of
+the @wordpress/scripts defaults. wp-scripts gives us:
+
+    - Babel preset for JS + JSX
+    - DependencyExtractionWebpackPlugin (externalizes @wordpress/* imports)
+    - SCSS/CSS/PostCSS loaders pre-wired
+    - Asset module rules for images/fonts
+    - Sensible defaults for prod vs dev
+
+Our custom config adds:
+
+    - Multiple entries
+    - Output paths matching test-widgets convention (`assets/js`, `assets/css`)
+    - RTL CSS generation
+    - SCSS-only entries that don't emit empty .js
+    - Path alias `@/...`
+    - Quality-of-life patches: silenced legacy warnings, watch-loop fix
+    - A custom plugin to delete unwanted bootstrap JS for SCSS-only entries
+
+
+================================================================================
+  2.  IMPORTS & MODULE SETUP
+================================================================================
+
+    const path = require( 'node:path' );
+    const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
+    const MiniCssExtractPlugin = require( 'mini-css-extract-plugin' );
+    const RtlCssPlugin = require( 'rtlcss-webpack-plugin' );
+
+WHAT each one does:
+
+  • `path`              — Node built-in for joining/resolving file paths.
+                          We use `path.resolve(__dirname, 'src/...')` so
+                          entry paths are always absolute and OS-portable
+                          (Windows uses \, Mac/Linux uses /).
+
+  • `defaultConfig`     — The webpack config object exported by wp-scripts.
+                          It already has `module.rules`, `plugins`,
+                          `optimization`, `output`, etc. We spread it and
+                          override selected fields.
+
+  • MiniCssExtractPlugin — Pulls CSS imports out of JS bundles into
+                          separate .css files. Without it, css-loader
+                          would inject CSS via JS at runtime (style-loader).
+                          For WordPress plugins we want real .css files.
+
+  • RtlCssPlugin        — For every emitted .css file, generates a mirrored
+                          right-to-left variant (e.g. `style.css` →
+                          `style-rtl.css`). WordPress can auto-enqueue
+                          *-rtl.css for RTL locales.
+
+
+================================================================================
+  3.  MODE DETECTION
+================================================================================
+
+    const isDev = defaultConfig.mode !== 'production';
+
+wp-scripts sets `mode: 'production'` when NODE_ENV=production, otherwise
+'development'. We mirror that flag locally to choose source-map vs no
+source-map (used later in `devtool`).
+
+
+================================================================================
+  4.  DROPPED PLUGINS
+================================================================================
+
+    const droppedPlugins = new Set( [
+      'MiniCssExtractPlugin',
+      'RtlCssPlugin',
+    ] );
+
+`defaultConfig.plugins` already includes a MiniCssExtractPlugin with
+wp-scripts' own filename rules (e.g. `[name].css` in CWD root). We want
+our OWN filenames (`css/[name].css`), so we filter the defaults to
+remove the plugin instances by class name, then add fresh instances
+below in the `plugins:` array.
+
+The Set is used by `.filter(plugin => !droppedPlugins.has(plugin.constructor.name))`.
+
+
+================================================================================
+  5.  SCSS-ONLY ENTRIES
+================================================================================
+
+    const SCSS_ONLY_ENTRIES = [ 'style' ];
+
+`style` is an entry whose JS source file (`src/js/style.js`) does nothing
+but `import '../sass/style.scss';`. Webpack still generates a tiny
+bootstrap JS file (and an `.asset.php`) for it because every entry MUST
+have a JS module by webpack's design.
+
+We don't want those empty files in `assets/js/`. The `DropScssOnlyEntryAssets`
+plugin (defined later) reads this list and deletes the matching `.js`,
+`.js.map`, and `.asset.php` files from the final output.
+
+If you add another SCSS-only entry — e.g. an `admin-style` entry that just
+imports an SCSS file — append its name here.
+
+
+================================================================================
+  6.  HELPER: ruleMatchesScss()
+================================================================================
+
+    function ruleMatchesScss( rule ) {
+      const t = rule && rule.test;
+      if ( ! t ) return false;
+      try {
+        if ( t instanceof RegExp ) return t.test( 'x.scss' );
+        if ( typeof t === 'function' ) return !! t( 'x.scss' );
+        if ( Array.isArray( t ) ) { ... }
+      } catch ( _ ) { return false; }
+      return false;
+    }
+
+THE PROBLEM: wp-scripts has a rule that matches `.scss` files. Its `test`
+property could be a RegExp, a function, or an array — we don't want our
+detection to break if wp-scripts changes its shape.
+
+THE TRICK: run the rule's test against a fake filename `'x.scss'`. If it
+returns true, it's the SCSS rule, regardless of how `test` is written.
+
+This is more robust than string-matching the regex source. For example
+wp-scripts uses `/\.(sc|sa)ss$/` — naive string matching for "scss"
+would fail because the literal "scss" doesn't appear in that source.
+
+
+================================================================================
+  7.  SILENCED SASS DEPRECATIONS
+================================================================================
+
+    const SILENCED_SASS_DEPRECATIONS = [
+      'legacy-js-api',
+      'import',
+      'global-builtin',
+      'if-function',
+      'slash-div',
+      'color-functions',
+    ];
+
+The legacy SCSS in this codebase uses syntax that Dart Sass plans to
+remove in 3.0.0. Until someone migrates the SCSS, we silence the noise:
+
+  • legacy-js-api  — sass-loader uses the legacy synchronous API
+  • import         — `@import 'foo';` is being replaced by `@use` / `@forward`
+  • global-builtin — `percentage()` etc. now live under `sass:math`
+  • if-function    — `if(cond, t, f)` replaced by Sass `if()` control flow
+  • slash-div      — `10/2` for division replaced by `math.div(10, 2)`
+  • color-functions — `lighten/darken/...` replaced by `color.adjust(...)`
+
+These IDs come from sass-lang.com/d/<id> (the warning messages link to
+the migration docs).
+
+
+================================================================================
+  8.  HELPER: patchScssRuleUseEntries()
+================================================================================
+
+A webpack rule has a `use` array — an ordered list of loaders. For SCSS
+the chain looks like:
+
+    [ MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader', 'sass-loader' ]
+
+Read it RIGHT TO LEFT: sass-loader compiles SCSS → CSS, postcss-loader
+runs PostCSS plugins (Tailwind, autoprefixer), css-loader resolves CSS
+@imports and url() references, MiniCssExtractPlugin extracts the result
+into a `.css` file.
+
+`patchScssRuleUseEntries` walks each `use` entry and adds options:
+
+  • css-loader  → `url: false`
+        Stops webpack from trying to resolve every `url(...)` in the CSS.
+        Vite ignored url()'s; webpack/css-loader by default treats them
+        as module requests. The legacy SCSS has paths like
+        `url('../../assets/images/icon.png')` written for the final
+        served CSS location (under `assets/css/`), not for source-time
+        resolution. Setting `url: false` keeps those paths verbatim.
+
+  • sass-loader → `silenceDeprecations` + `quietDeps: true`
+        Pass our silence list, plus quiet warnings from dependencies
+        (third-party SCSS in node_modules).
+
+The function preserves anything else wp-scripts already configured by
+spreading existing options into the new options object.
+
+
+================================================================================
+  9.  HELPER: patchScssRules()
+================================================================================
+
+    function patchScssRules( rules ) {
+      ...
+      if ( Array.isArray( rule.oneOf ) ) { ... recurse ... }
+      if ( Array.isArray( rule.rules ) ) { ... recurse ... }
+      if ( ruleMatchesScss( rule ) && Array.isArray( rule.use ) ) {
+        next = { ...next, use: patchScssRuleUseEntries( rule.use ) };
+      }
+    }
+
+wp-scripts can nest rules inside a `oneOf` array or sub `rules` array
+depending on its version. We recurse into both so the SCSS rule is found
+regardless of nesting depth. When we find it, we hand its `use` array to
+`patchScssRuleUseEntries` and reassemble the rule object.
+
+Why immutable copying with `{ ...next, ... }`? webpack's config is
+consumed multiple times during a build (HMR, etc.). Mutating the
+defaultConfig object could leak changes across modules requiring it.
+
+
+================================================================================
+  10. CUSTOM PLUGIN: DropScssOnlyEntryAssets
+================================================================================
+
+A webpack plugin is any class with an `apply(compiler)` method. Inside
+`apply` you hook into compiler/compilation lifecycle events.
+
+    class DropScssOnlyEntryAssets {
+      apply( compiler ) {
+        compiler.hooks.thisCompilation.tap('...', ( compilation ) => {
+          compilation.hooks.processAssets.tap({
+            stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
+          }, () => {
+            for ( const name of SCSS_ONLY_ENTRIES ) {
+              for ( const ext of [ '.js', '.js.map', '.asset.php' ] ) {
+                const file = `js/${name}${ext}`;
+                if ( compilation.getAsset( file ) ) {
+                  compilation.deleteAsset( file );
+                }
+              }
+            }
+          });
+        });
+      }
+    }
+
+CONCEPTS:
+
+  • `compiler.hooks.thisCompilation` fires once per build, gives us the
+    `compilation` (the in-memory build result).
+
+  • `compilation.hooks.processAssets` is the modern hook for adding,
+    removing, or modifying emitted assets. Webpack splits this into
+    "stages" so plugins know when to act:
+        - PROCESS_ASSETS_STAGE_ADDITIONS  (add assets)
+        - PROCESS_ASSETS_STAGE_OPTIMIZE   (minify, etc.)
+        - PROCESS_ASSETS_STAGE_REPORT     (after everything; for reporting)
+    We tap REPORT so we run after all other plugins have finished
+    producing their files; safe to delete then.
+
+  • `compilation.deleteAsset(name)` removes the asset from the build
+    BEFORE it's written to disk. This is the clean way to suppress
+    emission.
+
+RESULT: For the `style` entry, the empty bootstrap `js/style.js`,
+`js/style.js.map`, and `js/style.asset.php` never reach disk. Only the
+SCSS-derived CSS files remain.
+
+
+================================================================================
+  11. module.exports — ASSEMBLING THE FINAL CONFIG
+================================================================================
+
+The exported object is webpack's config. It begins with:
+
+    module.exports = {
+      ...defaultConfig,
+      ...overrides...
+    };
+
+This SPREAD copies every wp-scripts default first, then our overrides
+replace specific keys. JavaScript spread on objects does shallow merge,
+so nested objects (like `output`, `module`) need to be spread again
+when we want to preserve their inner defaults.
+
+
+--- 11.1  Spread of defaultConfig --------------------------------------------
+
+By starting with `...defaultConfig`, we keep:
+    - `mode` (development/production)
+    - `target` ('browserslist' or similar)
+    - `externals` (e.g. wp-scripts externalizes @wordpress/* imports)
+    - `plugins` (DependencyExtractionWebpackPlugin, default MiniCss...)
+    - `module.rules` (JS/JSX/CSS/SCSS rules)
+    - `optimization.minimizer` (Terser for prod)
+    - and more.
+
+Everything below overrides specific slices.
+
+
+--- 11.2  module.rules (patched) --------------------------------------------
+
+    module: {
+      ...defaultConfig.module,
+      rules: patchScssRules( defaultConfig.module.rules ),
+    },
+
+We re-spread `defaultConfig.module` (preserves things like `parser`
+settings if any), then replace `rules` with our patched version where
+SCSS rules now have `url: false` on css-loader and silenced Sass
+deprecations.
+
+Everything outside the SCSS rule (JS, CSS, SVG, image, font rules)
+is untouched — wp-scripts handles those out of the box.
+
+
+--- 11.3  optimization.splitChunks -------------------------------------------
+
+    optimization: {
+      ...defaultConfig.optimization,
+      splitChunks: {
+        ...( defaultConfig.optimization?.splitChunks ),
+        cacheGroups: {
+          ...,
+          style: false,   // <-- disable the wp-scripts "style" cacheGroup
+        },
+      },
+    },
+
+WHY: wp-scripts ships a splitChunks cacheGroup keyed `style` that
+matches any imported file called `style.(s)css`. It pulls all such
+files into a separate chunk named `./style-{entryName}.css`. That
+convention belongs to Gutenberg block development; for our use case
+(SCSS-only entry called `style`) it produced bizarre filenames like
+`css/./style-style.css`.
+
+Setting it to `false` disables that cacheGroup. Our `style` entry now
+emits a normal `css/style.css`.
+
+NESTED SPREADS: each level of nesting uses spread so we don't blow
+away wp-scripts' other splitChunks defaults (chunks, minSize, etc.).
+
+
+--- 11.4  entry --------------------------------------------------------------
+
+    entry: {
+      settings:             path.resolve( __dirname, 'src/js/settings/main.jsx' ),
+      'el-editor':          path.resolve( __dirname, 'src/js/admin/el-editor.js' ),
+      frontend:             path.resolve( __dirname, 'src/js/frontend/scripts.js' ),
+      'gsap-scrolltrigger': path.resolve( __dirname, 'src/js/frontend/gsap-scrolltrigger.js' ),
+      style:                path.resolve( __dirname, 'src/js/style.js' ),
+    },
+
+EACH KEY = entry name = `[name]` in `output.filename`.
+
+Names map to enqueue handles in PHP:
+    settings     → assets/js/settings.js     (React admin settings UI)
+    el-editor    → assets/js/el-editor.js    (Elementor editor extensions)
+    frontend     → assets/js/frontend.js     (public-facing scripts)
+    gsap-scrolltrigger → assets/js/gsap-scrolltrigger.js
+    style        → SCSS-only (JS bootstrap gets deleted)
+
+`path.resolve(__dirname, ...)` produces absolute paths. webpack accepts
+relative or absolute, but absolute avoids surprises when the config is
+loaded from a different cwd (e.g. by an editor's webpack plugin).
+
+
+--- 11.5  output -------------------------------------------------------------
+
+    output: {
+      ...defaultConfig.output,
+      path: path.resolve( __dirname, 'assets' ),
+      filename: 'js/[name].js',
+      chunkFilename: 'js/chunks/[name].js',
+      assetModuleFilename: ( { filename } ) => { ... },
+    },
+
+  • `path` — absolute root directory for all emitted files.
+            ⇒ assets/
+  • `filename` — pattern for entry-chunk JS.
+            `[name]` is the entry key.
+            ⇒ assets/js/settings.js
+  • `chunkFilename` — pattern for dynamically split chunks (from
+            `import()` statements or splitChunks).
+            ⇒ assets/js/chunks/vendor.js  (etc.)
+  • `assetModuleFilename` — used by webpack 5's asset modules (e.g.
+            images/fonts imported from JS/SCSS). A function gets to
+            route different file types to different folders:
+                .png .svg etc → assets/images/[name][ext]
+                .woff .ttf etc → assets/fonts/[name][ext]
+                everything else → assets/[name][ext]
+
+NOTE on `[name][ext]` vs `[name].[ext]`:
+    [ext] already includes the leading dot, so writing `[name][ext]`
+    produces `foo.png`, not `foo..png`. (Common gotcha.)
+
+
+--- 11.6  resolve.alias ------------------------------------------------------
+
+    resolve: {
+      ...defaultConfig.resolve,
+      alias: {
+        ...( defaultConfig.resolve && defaultConfig.resolve.alias ),
+        '@': path.resolve( __dirname, 'src' ),
+      },
+    },
+
+Lets you write `import Foo from '@/js/settings/components/Foo';` instead
+of `import Foo from '../../../components/Foo';`. The `@` shortcut points
+to `src/`. Inherits whatever aliases wp-scripts pre-defines (React JSX
+runtime, etc.).
+
+
+--- 11.7  devtool ------------------------------------------------------------
+
+    devtool: isDev ? 'source-map' : false,
+
+  • In development: emit full `.js.map` / `.css.map` files alongside
+    the bundles. Lets your browser DevTools show original SCSS/JSX
+    code when stepping through.
+  • In production: no source maps. They'd otherwise leak into the
+    shipped plugin .zip.
+
+webpack supports many devtool values trading off rebuild speed vs map
+completeness; `'source-map'` is the highest quality and slowest. For a
+plugin build that's fine because rebuilds are infrequent.
+
+
+--- 11.8  watchOptions -------------------------------------------------------
+
+    watchOptions: {
+      aggregateTimeout: 300,
+      ignored: new RegExp(
+        '^(' +
+          [ 'assets', 'build', 'dist', 'vendor', 'node_modules', '.git' ]
+            .map( ( dir ) =>
+              path.resolve( __dirname, dir ).replace( /[.*+?^${}()|[\]\\]/g, '\\$&' )
+            )
+            .join( '|' ) +
+          ')(/|$)'
+      ),
+    },
+
+THE PROBLEM:
+    wp-scripts start runs webpack in --watch mode. Webpack writes its
+    OUTPUT to `assets/`. Without ignoring `assets/`, every rebuild
+    triggers another rebuild → infinite loop.
+
+THE SOLUTION:
+    Tell webpack to ignore certain directories from the watcher.
+    Webpack 5's schema for `watchOptions.ignored` is exactly:
+        - non-empty string
+        - array of non-empty strings (globs)
+        - a SINGLE RegExp
+    So we combine the directories we want to ignore into ONE regex via
+    alternation: `^(/abs/path/assets|/abs/path/build|...)(/|$)`.
+
+    The `.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')` is regex escaping —
+    Mac/Linux paths don't usually have regex metacharacters in them,
+    but if they did (e.g. parentheses in folder names) we'd want them
+    escaped.
+
+  • `aggregateTimeout: 300` — when a file changes, wait 300ms before
+    triggering a rebuild, in case more changes are batched. Reduces
+    flicker if you save many files at once (e.g. via a formatter).
+
+
+--- 11.9  plugins -----------------------------------------------------------
+
+    plugins: [
+      ...defaultConfig.plugins.filter(
+        ( plugin ) => ! droppedPlugins.has( plugin.constructor.name )
+      ),
+      new MiniCssExtractPlugin( {
+        filename: 'css/[name].css',
+        chunkFilename: 'css/chunks/[name].css',
+      } ),
+      new RtlCssPlugin( {
+        filename: 'css/[name]-rtl.css',
+      } ),
+      new DropScssOnlyEntryAssets(),
+    ],
+
+ORDER:
+    1. wp-scripts defaults MINUS the two we're replacing.
+       (This keeps DependencyExtractionWebpackPlugin —the one that
+        externalizes @wordpress/* imports to window.wp.*— intact.)
+    2. Our MiniCssExtractPlugin with our naming pattern.
+    3. Our RtlCssPlugin.
+    4. Our SCSS-bootstrap-JS cleaner.
+
+
+================================================================================
+  12. MENTAL MODEL: HOW A BUILD RUNS END-TO-END
+================================================================================
+
+Run `npm run dev` (= `wp-scripts start`):
+
+  1. wp-scripts CLI locates `webpack.config.js` at repo root and loads it.
+  2. The exported config object is passed to webpack.
+  3. Webpack starts a watcher (because `start` ≈ `--watch`).
+  4. For each entry, webpack resolves modules starting from the entry
+     file. Imports walk recursively.
+  5. Each file is sent through the matching rule's `use` chain:
+        - .js / .jsx → babel-loader (JSX → JS, ES2024 → ES2015)
+        - .css       → MiniCssExtract.loader → css-loader → postcss-loader
+                       (postcss runs Tailwind + autoprefixer)
+        - .scss      → MiniCssExtract.loader → css-loader (url:false)
+                       → postcss-loader → sass-loader (quiet/silenced)
+        - .png/.svg/.woff → asset modules (write to assets/images,
+                       assets/fonts via assetModuleFilename)
+  6. JS imports of `@wordpress/*` are detected by
+     DependencyExtractionWebpackPlugin and converted into externals.
+     Instead of bundling that code, the JS references `window.wp.X`
+     and the plugin writes a sidecar `.asset.php` file listing
+     handle names like `wp-element`, `wp-i18n` so PHP knows what
+     to enqueue.
+  7. Webpack's optimization phase runs (Terser minification in prod,
+     splitChunks — though we disabled the `style` cacheGroup).
+  8. MiniCssExtractPlugin extracts CSS imports into `assets/css/*.css`.
+  9. RtlCssPlugin mirrors each emitted CSS to `*-rtl.css`.
+  10. DropScssOnlyEntryAssets deletes the empty `style.js`,
+      `style.js.map`, `style.asset.php`.
+  11. Webpack writes everything to disk under `assets/`.
+  12. Watcher sleeps. When a file in `src/` changes (and isn't under
+      any path in `watchOptions.ignored`), webpack rebuilds only the
+      affected modules.
+
+
+================================================================================
+  13. TROUBLESHOOTING CHEATSHEET
+================================================================================
+
+SYMPTOM:  "Can't resolve '../../assets/images/icon.png'" in an SCSS file
+CAUSE:    css-loader is trying to resolve url() paths at build time.
+FIX:      `url: false` for css-loader in the SCSS rule  (already done).
+
+SYMPTOM:  Build keeps rebuilding by itself, ms times keep printing.
+CAUSE:    `output.path` is inside cwd, watcher detects writes as changes.
+FIX:      `watchOptions.ignored` regex covering `assets/`  (already done).
+
+SYMPTOM:  CSS file emits at weird `./style-style.css` path.
+CAUSE:    wp-scripts' `style` splitChunks cacheGroup is intercepting
+          our `style.scss` import.
+FIX:      `optimization.splitChunks.cacheGroups.style = false` (already done).
+
+SYMPTOM:  Many Sass "Deprecation" warnings flooding terminal.
+CAUSE:    Legacy SCSS syntax in source files.
+FIX:      `silenceDeprecations` list in sass-loader options  (already done).
+LONG-TERM:Run the official migrator linked in each warning's URL.
+
+SYMPTOM:  Empty `js/style.js` + `style.asset.php` left over in `assets/`.
+CAUSE:    The DropScssOnlyEntryAssets plugin didn't run for some name.
+FIX:      Add the entry name to `SCSS_ONLY_ENTRIES`.
+
+SYMPTOM:  TypeError: defaultConfig.module.rules is undefined.
+CAUSE:    A new wp-scripts major version restructured its config.
+FIX:      `console.log(defaultConfig)` once to see the shape, then adapt.
+
+SYMPTOM:  My new `@wordpress/foo` import is undefined in the browser.
+CAUSE:    The `wp.foo` global isn't enqueued by WordPress as a script
+          handle of the bundle.
+FIX:      Check that the generated `.asset.php` file lists `wp-foo` as
+          a dependency, and that PHP passes those dependencies to
+          wp_enqueue_script.
+
+SYMPTOM:  `Tailwind v4` classes from `styles.css` not applied.
+CAUSE:    PostCSS plugin not configured.
+FIX:      Confirm `postcss.config.js` exports `@tailwindcss/postcss`.
+
+================================================================================
+  THAT'S IT. You now understand every part of webpack.config.js.
+================================================================================

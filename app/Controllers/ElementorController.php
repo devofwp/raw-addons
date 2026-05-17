@@ -75,6 +75,7 @@ class ElementorController {
 				'PricingTable',
 				'Testimonial',
 				'PostGrid',
+				'ModernPostGrid',
 				'CategoryBlock',
 				'VideoIcon',
 				'Video',
@@ -115,6 +116,7 @@ class ElementorController {
 			'PricingTable'     => 'rawadd_module_pricing_table',
 			'Testimonial'      => 'rawadd_module_testimonial',
 			'PostGrid'         => 'rawadd_module_post_grid',
+			'ModernPostGrid'   => 'rawadd_module_modern_post_grid',
 			'CategoryBlock'    => 'rawadd_module_category_block',
 			'VideoIcon'        => 'rawadd_module_video_icon',
 			'AjaxSearch'       => 'rawadd_module_ajax_search',
@@ -166,7 +168,7 @@ class ElementorController {
 	 * @since 1.0
 	 */
 	public function editor_style() {
-		wp_enqueue_style( 'raw-addons-el-editor', RAW_ADDONS_BASE_URL . 'build/css/el-editor.css', null, $this->version );
+		wp_enqueue_style( 'raw-addons-el-editor', RAW_ADDONS_BASE_URL . 'assets/css/el-editor.css', null, $this->version );
 	}
 
 	/**
@@ -180,7 +182,7 @@ class ElementorController {
 	public function editor_scripts() {
 		wp_enqueue_script(
 			'raw-addons-editor-script',
-			RAW_ADDONS_BASE_URL . 'build/js/el-editor-js.js',
+			RAW_ADDONS_BASE_URL . 'assets/js/el-editor.js',
 			[
 				'jquery',
 				'elementor-editor',

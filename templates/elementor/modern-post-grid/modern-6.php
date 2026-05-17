@@ -1,0 +1,29 @@
+<?php
+/**
+ * Modern 6 — Diagonal-clip thumbnail with content beside.
+ *
+ * @var array $thumbnail
+ * @var array $post_meta
+ * @var string $title_tag
+ * @var string $post_type
+ * @var array $entry_content
+ * @var array $entry_footer
+ */
+
+use RawAddons\Helper\Fns;
+use RawAddons\Modules\Thumbnail;
+?>
+<div class="article-inner-wrapper rawmod-diagonal">
+	<div class="rawmod-media rawmod-media--clip">
+		<?php Thumbnail::get_thumbnail( $thumbnail, $post_meta ); ?>
+	</div>
+	<div class="content-wrapper rawmod-body">
+		<header class="content-header">
+			<?php Fns::separate_meta( $post_meta ); ?>
+			<?php Fns::print_title_with_tag( $title_tag ); ?>
+		</header>
+		<?php Fns::post_meta( $post_meta, $post_type ); ?>
+		<?php Fns::entry_content( $entry_content ); ?>
+		<?php Fns::entry_footer( $entry_footer ); ?>
+	</div>
+</div>

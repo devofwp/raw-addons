@@ -83,7 +83,7 @@ class ScriptController {
 			],
 
 			'raw-addons-main' => [
-				'src'  => RAW_ADDONS_BASE_URL . "build/js/frontend.js",
+				'src'  => RAW_ADDONS_BASE_URL . "assets/js/frontend.js",
 				'deps' => [ 'jquery', 'imagesloaded' ],
 			],
 		];
@@ -129,7 +129,7 @@ class ScriptController {
 	 */
 	public function enqueue_styles() {
 		wp_enqueue_style( 'lucide-icons', RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css', [], self::get_version() );
-		wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . "build/css/style.css", '', self::get_version() );
+		wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . "assets/css/style.css", '', self::get_version() );
 		wp_add_inline_style( 'raw-addons', $this->get_primary_color_css() );
 		do_action( 'raw_addons_enqueue_styles' );
 	}
@@ -172,7 +172,7 @@ class ScriptController {
 			wp_enqueue_style( 'wp-editor' );
 			wp_enqueue_script(
 				'raw-settings',
-				RAW_ADDONS_BASE_URL . 'build/js/settings.js',
+				RAW_ADDONS_BASE_URL . 'assets/js/settings.js',
 				[
 					'wp-element',
 					'wp-i18n',
@@ -203,7 +203,7 @@ class ScriptController {
 
 			wp_enqueue_style(
 				'raw-settings',
-				RAW_ADDONS_BASE_URL . 'build/admin/css/settings.css',
+				RAW_ADDONS_BASE_URL . 'assets/css/settings.css',
 				[],
 				self::get_version()
 			);
@@ -220,7 +220,7 @@ class ScriptController {
 
 		wp_enqueue_style(
 			'raw-settings',
-			RAW_ADDONS_BASE_URL . 'build/admin/css/settings.css',
+			RAW_ADDONS_BASE_URL . 'assets/css/settings.css',
 			[],
 			self::get_version()
 		);

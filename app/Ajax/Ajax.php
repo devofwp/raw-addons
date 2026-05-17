@@ -34,22 +34,59 @@ class Ajax {
 	 * @return void
 	 */
 	public function ajax_filter() {
-		// Checking nonce.
-		check_ajax_referer( 'raw-addons-rawadd-nonce', 'nonce' );
+		// Checking nonce — must match the action used by
+		// `wp_create_nonce( RawAddons()->nonceText )` in ScriptController.
+		check_ajax_referer( RawAddons()->nonceText, 'nonce' );
 
-		$args          = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
-		$settings      = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
-		$catId         = isset( $_REQUEST['catId'] ) ? sanitize_text_field( $_REQUEST['catId'] ) : '';
-		$filter_source = $settings['filter_source'] ?? 'category';
-		$post_classes  = $settings['post_class'] ?? '';
+		$args         = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
+		$settings     = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
+		$catId        = isset( $_REQUEST['catId'] ) ? sanitize_text_field( $_REQUEST['catId'] ) : '';
+		$catTax       = isset( $_REQUEST['catTax'] ) ? sanitize_key( $_REQUEST['catTax'] ) : '';
+		$tax_filters  = isset( $_REQUEST['taxFilters'] ) ? (array) $_REQUEST['taxFilters'] : [];
+		$relation     = isset( $_REQUEST['relation'] ) && 'OR' === strtoupper( (string) $_REQUEST['relation'] ) ? 'OR' : 'AND';
+		$post_classes = $settings['post_class'] ?? '';
 
-		if ( 'all' !== $catId ) {
-			unset( $args['tax_query'] );
-			$args['tax_query'][] = [
-				'taxonomy' => $filter_source,
+		// Multi-dropdown payload: array of { taxonomy, term } pairs.
+		// Each non-empty pair becomes one tax_query clause; clauses are
+		// combined with the requested AND / OR relation.
+		$tax_query = [];
+		foreach ( $tax_filters as $pair ) {
+			$pair_tax  = sanitize_key( $pair['taxonomy'] ?? '' );
+			$pair_term = sanitize_text_field( $pair['term'] ?? '' );
+			if ( $pair_tax === '' || $pair_term === '' || ! taxonomy_exists( $pair_tax ) ) {
+				continue;
+			}
+			$tax_query[] = [
+				'taxonomy' => $pair_tax,
 				'field'    => 'id',
-				'terms'    => $catId,
+				'terms'    => $pair_term,
 			];
+		}
+
+		if ( $tax_query ) {
+			unset( $args['tax_query'] );
+			$args['tax_query'] = count( $tax_query ) > 1
+				? array_merge( [ 'relation' => $relation ], $tax_query )
+				: $tax_query;
+		} else {
+			// Tabs / single-dropdown payload: scalar catTax + catId.
+			if ( '' === $catTax || 'all' === $catTax ) {
+				$filter_source = $settings['filter_source'] ?? 'category';
+				if ( is_array( $filter_source ) ) {
+					$catTax = sanitize_key( reset( $filter_source ) ?: 'category' );
+				} else {
+					$catTax = sanitize_key( $filter_source );
+				}
+			}
+
+			if ( 'all' !== $catId && $catId !== '' && taxonomy_exists( $catTax ) ) {
+				unset( $args['tax_query'] );
+				$args['tax_query'][] = [
+					'taxonomy' => $catTax,
+					'field'    => 'id',
+					'terms'    => $catId,
+				];
+			}
 		}
 
 		$query = new \WP_Query( $args );
@@ -84,8 +121,9 @@ class Ajax {
 	 * @return void
 	 */
 	public function data_fetch() {
-		// Checking nonce.
-		check_ajax_referer( 'raw-addons-rawadd-nonce', 'security' );
+		// Checking nonce — must match the action used by
+		// `wp_create_nonce( RawAddons()->nonceText )` in ScriptController.
+		check_ajax_referer( RawAddons()->nonceText, 'security' );
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,

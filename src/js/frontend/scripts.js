@@ -21,6 +21,7 @@ import * as teamTestimonialSlider from './modules/team-testimonial-slider.js';
 import * as skillBars from './modules/skill-bars.js';
 import * as imageAccordion from './modules/image-accordion.js';
 import * as imageGrid from './modules/image-grid.js';
+import * as modernPostGrid from './modules/modern-post-grid.js';
 
 const modules = [
     ajaxFilter,
@@ -45,6 +46,7 @@ const modules = [
     skillBars,
     imageAccordion,
     imageGrid,
+    modernPostGrid,
 ];
 
 const RawAddons = {

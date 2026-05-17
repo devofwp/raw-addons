@@ -10,6 +10,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+use RawAddons\Helper\Fns;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -219,13 +220,84 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'filter_source',
 			[
-				'label'   => __( 'Taxonomy Source', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'category' => __( 'Categories', 'raw-addons' ),
-					'post_tag' => __( 'Post Tags', 'raw-addons' ),
+				'label'       => __( 'Taxonomy Source', 'raw-addons' ),
+				'description' => __( 'Pick one or more taxonomies. Terms from every selected taxonomy will be listed in the filter.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'label_block' => true,
+				'options'     => Fns::post_tax_meta(),
+				'default'     => [ 'category' ],
+			]
+		);
+
+		$this->add_control(
+			'filter_ui',
+			[
+				'label'        => __( 'Filter UI Style', 'raw-addons' ),
+				'type'         => Controls_Manager::SELECT,
+				'options'      => [
+					'tabs'           => __( 'Tabs (Default)', 'raw-addons' ),
+					'dropdown'       => __( 'Single Dropdown (Select)', 'raw-addons' ),
+					'multi-dropdown' => __( 'Multiple Dropdowns (One Per Taxonomy)', 'raw-addons' ),
 				],
-				'default' => 'category',
+				'default'      => 'tabs',
+				'prefix_class' => 'raw-addons-filter-ui-',
+			]
+		);
+
+		$this->add_control(
+			'filter_dropdown_placeholder',
+			[
+				'label'     => __( 'Dropdown Placeholder', 'raw-addons' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => __( 'Filter by taxonomy', 'raw-addons' ),
+				'condition' => [
+					'filter_ui' => 'dropdown',
+				],
+			]
+		);
+
+		$this->add_control(
+			'filter_all_option_label',
+			[
+				'label'       => __( '"All" Option Label', 'raw-addons' ),
+				'description' => __( 'Shown as the first option in each taxonomy dropdown (resets that taxonomy\'s filter).', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'All', 'raw-addons' ),
+				'condition'   => [
+					'filter_ui' => [ 'dropdown', 'multi-dropdown' ],
+				],
+			]
+		);
+
+		$this->add_control(
+			'filter_relation',
+			[
+				'label'       => __( 'Multi-Taxonomy Relation', 'raw-addons' ),
+				'description' => __( 'When more than one taxonomy is filtered at the same time: "AND" only shows posts that match every taxonomy; "OR" shows posts that match any.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
+					'AND' => __( 'AND (match all)', 'raw-addons' ),
+					'OR'  => __( 'OR (match any)', 'raw-addons' ),
+				],
+				'default'     => 'AND',
+				'condition'   => [
+					'filter_ui' => 'multi-dropdown',
+				],
+			]
+		);
+
+		$this->add_control(
+			'filter_show_taxonomy_label',
+			[
+				'label'        => __( 'Show Taxonomy Group Label', 'raw-addons' ),
+				'description'  => __( 'When more than one taxonomy is selected, show the taxonomy name next to each term.', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'condition'    => [
+					'filter_ui!' => 'multi-dropdown',
+				],
 			]
 		);
 

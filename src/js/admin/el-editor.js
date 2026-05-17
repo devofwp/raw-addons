@@ -6,6 +6,8 @@
 
 'use strict';
 
+import '../../sass/admin/el-editor.scss';
+
 
 (function ($, elementor) {
     $(document).on('raw_addons_select2_event', function (event, obj) {

@@ -239,3 +239,127 @@
 
 //Responsive menu
 
+
+
+// ============================================================================
+// Multi-taxonomy & dropdown filter UI (added with ModernPostGrid + multi-tax)
+// ============================================================================
+
+.raw-addons-post-ajax-filter {
+    .filter-tax-label {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(15, 23, 42, 0.08);
+        color: #475569;
+        font-size: 10px;
+        line-height: 1.2;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        vertical-align: middle;
+    }
+
+    // --- Dropdown UI --------------------------------------------------------
+    .raw-addons-ajax-filter-dropdown-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+
+        .raw-addons-ajax-filter-dropdown-label {
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .raw-addons-ajax-filter-dropdown {
+            min-width: 240px;
+            padding: 10px 36px 10px 14px;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            border-radius: 8px;
+            background-color: #fff;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+            font: inherit;
+            color: #0f172a;
+            line-height: 1.4;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+            &:focus {
+                outline: 0;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            }
+        }
+    }
+
+    // When the widget is set to dropdown UI, hide the leftover dot-menu and
+    // make the filter row sit on its own line.
+    .raw-addons-ajax-filter-dropdown-wrap .filter-control-wrap .dropdown {
+        display: none;
+    }
+}
+
+// Hide section-title margin/flex tweaks irrelevant to the dropdown layout.
+.raw-addons-filter-ui-dropdown .ajax-filter-wrapper.section-title-wrapper {
+    flex-wrap: wrap;
+}
+
+
+// ============================================================================
+// Multi-dropdown filter UI (one <select> per taxonomy with AND/OR relation)
+// ============================================================================
+.raw-addons-post-ajax-filter {
+    .raw-addons-ajax-filter-multi-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 18px;
+        align-items: flex-end;
+    }
+
+    .raw-addons-ajax-filter-multi-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 200px;
+
+        .raw-addons-ajax-filter-dropdown-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+            margin: 0;
+        }
+    }
+
+    .raw-addons-ajax-filter-multi-reset {
+        align-self: flex-end;
+        padding: 9px 16px;
+        border: 1px solid rgba(15, 23, 42, 0.15);
+        background: transparent;
+        color: #475569;
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+        &:hover {
+            background: #0f172a;
+            color: #fff;
+            border-color: #0f172a;
+        }
+    }
+}
+
+.raw-addons-filter-ui-multi-dropdown .ajax-filter-wrapper {
+    flex-wrap: wrap;
+}

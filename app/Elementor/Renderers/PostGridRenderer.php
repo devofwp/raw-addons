@@ -149,7 +149,7 @@ class PostGridRenderer {
 			$settings_json = '{}';
 		}
 
-		echo '<div class="rawadd-el-post-wrapper rawadd-post-ajax-filter blog-grid"';
+		echo '<div class="rawadd-el-post-wrapper rawadd-post-ajax-filter raw-addons-post-ajax-filter blog-grid"';
 		echo ' data-query="' . esc_attr( $query_json ) . '"';
 		echo ' data-settings="' . esc_attr( $settings_json ) . '">';
 		$this->ajax_filter->ajax_filter();

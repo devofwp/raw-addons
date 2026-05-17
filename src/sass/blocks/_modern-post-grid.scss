@@ -1,0 +1,626 @@
+// ============================================================================
+// Modern Post Grid — 12 layouts
+// All classes are namespaced with `.raw-addons-modern-grid`,
+// `.raw-addons-modern-card` and the layout-specific `.modern-N` so they
+// never collide with the legacy `.blog-grid` / `.blog-post-card` styles.
+// CSS custom properties (--rawmod-*) are set from the Elementor control
+// panel by the widget; defaults live here.
+// ============================================================================
+
+:root {
+	--rawmod-gap: 28px;
+	--rawmod-radius: 18px;
+	--rawmod-accent: #2563eb;
+	--rawmod-ink: #0f172a;
+	--rawmod-ink-soft: #475569;
+	--rawmod-bg: #ffffff;
+	--rawmod-bg-soft: #f1f5f9;
+	--rawmod-border: rgba(15, 23, 42, 0.08);
+	--rawmod-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.18);
+	--rawmod-shadow-soft: 0 6px 16px -8px rgba(15, 23, 42, 0.16);
+	--rawmod-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.raw-addons-modern-grid {
+	display: flex;
+	flex-wrap: wrap;
+	row-gap: var(--rawmod-gap);
+	margin-inline: calc(var(--rawmod-gap) / -2);
+
+	> [class*="col-"] {
+		padding-inline: calc(var(--rawmod-gap) / 2);
+	}
+}
+
+.raw-addons-modern-card {
+	position: relative;
+	height: 100%;
+
+	.article-inner-wrapper {
+		position: relative;
+		height: 100%;
+		background: var(--rawmod-bg);
+		border-radius: var(--rawmod-radius);
+		overflow: hidden;
+		transition:
+			transform 0.45s var(--rawmod-ease),
+			box-shadow 0.45s var(--rawmod-ease);
+		box-shadow: var(--rawmod-shadow-soft);
+	}
+
+	&:hover .article-inner-wrapper {
+		transform: translateY(-4px);
+		box-shadow: var(--rawmod-shadow);
+	}
+
+	// Shared inner element styles -------------------------------------------
+	.rawmod-body {
+		padding: 24px 24px 22px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.post-title,
+	.entry-title {
+		color: var(--rawmod-ink);
+		font-weight: 700;
+		line-height: 1.25;
+		margin: 0;
+		transition: color 0.3s var(--rawmod-ease);
+
+		a {
+			color: inherit;
+			text-decoration: none;
+			background-image: linear-gradient(currentColor, currentColor);
+			background-repeat: no-repeat;
+			background-size: 0 1px;
+			background-position: 0 100%;
+			transition: background-size 0.4s var(--rawmod-ease);
+		}
+
+		a:hover {
+			background-size: 100% 1px;
+		}
+	}
+
+	&:hover .post-title a,
+	&:hover .entry-title a {
+		color: var(--rawmod-accent);
+	}
+
+	.post-meta {
+		color: var(--rawmod-ink-soft);
+		font-size: 13px;
+	}
+
+	.entry-content {
+		color: var(--rawmod-ink-soft);
+		line-height: 1.65;
+	}
+
+	.post-thumbnail {
+		display: block;
+		overflow: hidden;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			transition: transform 0.7s var(--rawmod-ease);
+		}
+	}
+
+	&:hover .post-thumbnail img {
+		transform: scale(1.05);
+	}
+
+	.separate-meta,
+	.thumbnail-meta {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		a {
+			display: inline-block;
+			padding: 4px 12px;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--rawmod-accent) 12%, transparent);
+			color: var(--rawmod-accent);
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			font-weight: 600;
+			line-height: 1.4;
+			text-decoration: none;
+			transition: background 0.3s var(--rawmod-ease), color 0.3s var(--rawmod-ease);
+
+			&:hover {
+				background: var(--rawmod-accent);
+				color: #fff;
+			}
+		}
+	}
+
+	.entry-footer {
+		margin-top: auto;
+
+		.read-more {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-weight: 600;
+			color: var(--rawmod-accent);
+			text-decoration: none;
+			padding-top: 6px;
+			transition: gap 0.3s var(--rawmod-ease);
+
+			&::after {
+				content: "→";
+				transition: transform 0.3s var(--rawmod-ease);
+			}
+
+			&:hover {
+				gap: 10px;
+
+				&::after {
+					transform: translateX(2px);
+				}
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-1 — Floating card with elevated thumbnail
+	// =====================================================================
+	&.modern-1 {
+		.rawmod-media--float {
+			padding: 14px 14px 0;
+
+			.post-thumbnail {
+				border-radius: calc(var(--rawmod-radius) - 6px);
+				aspect-ratio: 16 / 10;
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-2 — Magazine split (image left / content right)
+	// =====================================================================
+	&.modern-2 {
+		.rawmod-split {
+			display: grid;
+			grid-template-columns: 5fr 6fr;
+			height: 100%;
+		}
+
+		.rawmod-media--split {
+			height: 100%;
+
+			.post-thumbnail {
+				height: 100%;
+				min-height: 220px;
+
+				img {
+					height: 100%;
+				}
+			}
+		}
+
+		.rawmod-body {
+			justify-content: center;
+		}
+
+		@media (max-width: 767px) {
+			.rawmod-split {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-3 — Full-bleed cover with gradient overlay
+	// =====================================================================
+	&.modern-3 {
+		.rawmod-overlay {
+			position: relative;
+			height: 100%;
+			min-height: 360px;
+		}
+
+		.rawmod-media--cover {
+			position: absolute;
+			inset: 0;
+
+			.post-thumbnail,
+			.post-thumbnail img {
+				height: 100%;
+			}
+		}
+
+		.rawmod-overlay__veil {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78) 100%);
+			pointer-events: none;
+		}
+
+		.rawmod-body--overlay {
+			position: relative;
+			z-index: 2;
+			height: 100%;
+			justify-content: flex-end;
+			color: #fff;
+
+			.post-title,
+			.entry-title {
+				color: #fff;
+			}
+
+			.post-meta,
+			.entry-content {
+				color: rgba(255, 255, 255, 0.78);
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-4 — Minimal: bold title with hairline rule, no image
+	// =====================================================================
+	&.modern-4 {
+		.article-inner-wrapper {
+			background: transparent;
+			box-shadow: none;
+			border: 1px solid var(--rawmod-border);
+			padding: 32px 28px;
+		}
+
+		&:hover .article-inner-wrapper {
+			box-shadow: var(--rawmod-shadow-soft);
+			transform: translateY(-2px);
+		}
+
+		.rawmod-minimal {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		.post-title,
+		.entry-title {
+			font-size: clamp(20px, 1.4vw + 14px, 28px);
+		}
+
+		.rawmod-rule {
+			display: block;
+			height: 1px;
+			background: var(--rawmod-border);
+		}
+	}
+
+	// =====================================================================
+	// modern-5 — Glassmorphism over background image
+	// =====================================================================
+	&.modern-5 {
+		.article-inner-wrapper {
+			min-height: 380px;
+		}
+
+		.rawmod-glass {
+			position: relative;
+			height: 100%;
+		}
+
+		.rawmod-media--bg {
+			position: absolute;
+			inset: 0;
+
+			.post-thumbnail,
+			.post-thumbnail img {
+				height: 100%;
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.55));
+			}
+		}
+
+		.rawmod-body--glass {
+			position: relative;
+			z-index: 2;
+			margin: auto 18px 18px;
+			padding: 20px;
+			border-radius: calc(var(--rawmod-radius) - 6px);
+			background: rgba(255, 255, 255, 0.78);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+			border: 1px solid rgba(255, 255, 255, 0.5);
+			box-shadow: 0 16px 30px -16px rgba(15, 23, 42, 0.4);
+		}
+	}
+
+	// =====================================================================
+	// modern-6 — Diagonal-clip thumbnail
+	// =====================================================================
+	&.modern-6 {
+		.rawmod-media--clip {
+			clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+
+			.post-thumbnail {
+				aspect-ratio: 16 / 9;
+			}
+		}
+
+		.rawmod-body {
+			padding-top: 14px;
+		}
+	}
+
+	// =====================================================================
+	// modern-7 — Polaroid with tilted frame
+	// =====================================================================
+	&.modern-7 {
+		.article-inner-wrapper {
+			background: var(--rawmod-bg-soft);
+		}
+
+		.rawmod-media--polaroid {
+			padding: 16px 16px 0;
+
+			.post-thumbnail {
+				background: #fff;
+				padding: 8px;
+				border-radius: 4px;
+				box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.3);
+				transform: rotate(-1.6deg);
+				transition: transform 0.5s var(--rawmod-ease);
+				aspect-ratio: 4 / 3;
+			}
+		}
+
+		&:hover .rawmod-media--polaroid .post-thumbnail {
+			transform: rotate(0);
+		}
+	}
+
+	// =====================================================================
+	// modern-8 — Vertical accent stripe with photo tile
+	// =====================================================================
+	&.modern-8 {
+		.rawmod-stripe {
+			display: grid;
+			grid-template-columns: 6px 1fr;
+			height: 100%;
+		}
+
+		.rawmod-stripe__bar {
+			background: var(--rawmod-accent);
+		}
+
+		.rawmod-media--tile {
+			grid-column: 2;
+
+			.post-thumbnail {
+				aspect-ratio: 16 / 9;
+			}
+		}
+
+		.rawmod-body {
+			grid-column: 2;
+		}
+	}
+
+	// =====================================================================
+	// modern-9 — Editorial: oversized index numeral
+	// =====================================================================
+	&.modern-9 {
+		.article-inner-wrapper {
+			background: transparent;
+			box-shadow: none;
+			border: 1px solid var(--rawmod-border);
+		}
+
+		.rawmod-bignum {
+			position: relative;
+			padding: 24px;
+		}
+
+		.rawmod-bignum__index {
+			position: absolute;
+			top: 8px;
+			right: 12px;
+			font-size: clamp(64px, 7vw, 96px);
+			font-weight: 800;
+			line-height: 1;
+			color: var(--rawmod-bg-soft);
+			pointer-events: none;
+			user-select: none;
+		}
+
+		.rawmod-media--inline {
+			margin-bottom: 18px;
+
+			.post-thumbnail {
+				border-radius: calc(var(--rawmod-radius) - 8px);
+				aspect-ratio: 16 / 10;
+			}
+		}
+
+		.rawmod-body {
+			padding: 0;
+		}
+	}
+
+	// =====================================================================
+	// modern-10 — Tall hero with floating category badge
+	// =====================================================================
+	&.modern-10 {
+		.article-inner-wrapper {
+			min-height: 420px;
+		}
+
+		.rawmod-hero {
+			display: grid;
+			grid-template-rows: 1fr auto;
+			height: 100%;
+		}
+
+		.rawmod-media--tall {
+			position: relative;
+
+			.post-thumbnail {
+				height: 100%;
+
+				img {
+					height: 100%;
+				}
+			}
+		}
+
+		.rawmod-hero__badge {
+			position: absolute;
+			left: 16px;
+			top: 16px;
+
+			.separate-meta,
+			.thumbnail-meta {
+				a {
+					background: #fff;
+					color: var(--rawmod-accent);
+					box-shadow: var(--rawmod-shadow-soft);
+				}
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-11 — Compact horizontal row
+	// =====================================================================
+	&.modern-11 {
+		.rawmod-row {
+			display: grid;
+			grid-template-columns: 36% 1fr;
+			height: 100%;
+		}
+
+		.rawmod-media--row {
+			.post-thumbnail {
+				height: 100%;
+				min-height: 160px;
+
+				img {
+					height: 100%;
+				}
+			}
+		}
+
+		.rawmod-body {
+			justify-content: center;
+			padding: 18px 20px;
+		}
+
+		.post-title,
+		.entry-title {
+			font-size: 18px;
+		}
+
+		@media (max-width: 575px) {
+			.rawmod-row {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	// =====================================================================
+	// modern-12 — Editorial hero with overlapping title plate
+	// =====================================================================
+	&.modern-12 {
+		.article-inner-wrapper {
+			background: transparent;
+			box-shadow: none;
+			overflow: visible;
+		}
+
+		.rawmod-editorial {
+			position: relative;
+		}
+
+		.rawmod-media--editorial {
+			border-radius: var(--rawmod-radius);
+			overflow: hidden;
+			box-shadow: var(--rawmod-shadow);
+
+			.post-thumbnail {
+				aspect-ratio: 16 / 9;
+			}
+		}
+
+		.rawmod-body--plate {
+			position: relative;
+			margin: -56px 22px 0;
+			padding: 22px 24px;
+			background: var(--rawmod-bg);
+			border-radius: calc(var(--rawmod-radius) - 4px);
+			box-shadow: var(--rawmod-shadow-soft);
+			z-index: 2;
+		}
+
+		@media (max-width: 575px) {
+			.rawmod-body--plate {
+				margin: -32px 12px 0;
+			}
+		}
+	}
+}
+
+// Reveal-on-scroll states fed by `modern-post-grid.js` ---------------------
+// `.animate-up` is added by `ajax-filter.js` after AJAX swaps in new cards,
+// so we honor both selectors and posts loaded via the AJAX filter stay
+// visible without depending on `.rawmod-is-revealed` (which is only set by
+// the IntersectionObserver bound at initial page load).
+.raw-addons-modern-card {
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 0.55s var(--rawmod-ease), transform 0.55s var(--rawmod-ease);
+
+	&.rawmod-is-revealed,
+	&.animate-up {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-modern-card {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+// Masonry tweaks for the modern grid wrapper -------------------------------
+.raw-addons-modern-grid.raw-addons-masonry-grid {
+	display: block;
+
+	> [class*="col-"] {
+		display: block;
+		margin-bottom: var(--rawmod-gap);
+	}
+}
+
+// Dark mode honors prefers-color-scheme -----------------------------------
+@media (prefers-color-scheme: dark) {
+	.raw-addons-modern-card {
+		--rawmod-bg: #0f172a;
+		--rawmod-bg-soft: #1e293b;
+		--rawmod-ink: #f8fafc;
+		--rawmod-ink-soft: #cbd5e1;
+		--rawmod-border: rgba(248, 250, 252, 0.12);
+		--rawmod-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+		--rawmod-shadow-soft: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+	}
+}
