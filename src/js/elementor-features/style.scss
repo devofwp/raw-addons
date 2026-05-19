@@ -1,0 +1,159 @@
+/**
+ * Raw Addons — Elementor features stylesheet.
+ *
+ * Loaded alongside the feature handler JS so disabled features ship no
+ * styles either (the SCSS is imported from src/js/elementor-features/index.js
+ * and emitted as elementor-features.css by webpack).
+ */
+
+/* ---------- Wrapper Link ---------- */
+
+.rawadd-wrapper-link {
+	cursor: pointer;
+
+	/* Inner anchors / buttons keep their own pointer + handling. */
+	a,
+	button {
+		cursor: pointer;
+	}
+}
+
+/* ---------- Particles Background ---------- */
+
+.rawadd-particles-host {
+	position: relative;
+	overflow: hidden;
+
+	> .rawadd-particles-canvas {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+
+		canvas {
+			display: block;
+		}
+	}
+
+	/* Keep authored content above the canvas without changing layout. */
+	> :not(.rawadd-particles-canvas) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+/* ---------- Sticky ---------- */
+
+.rawadd-sticky {
+	position: sticky;
+	z-index: 100;
+}
+
+@media (max-width: 1023px) {
+	.rawadd-sticky-disable-1024 {
+		position: static !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.rawadd-sticky-disable-768 {
+		position: static !important;
+	}
+}
+
+/* ---------- Entrance Animation+ ---------- */
+
+.rawadd-anim {
+	opacity: 0;
+	will-change: transform, opacity;
+	transition: none;
+}
+
+.rawadd-anim.rawadd-anim-in {
+	animation-duration: var(--rawadd-anim-duration, 700ms);
+	animation-delay: var(--rawadd-anim-delay, 0ms);
+	animation-fill-mode: both;
+	animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	opacity: 1;
+}
+
+@keyframes rawadd-fade-up {
+	from { opacity: 0; transform: translateY(40px); }
+	to   { opacity: 1; transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="fade-up"].rawadd-anim-in { animation-name: rawadd-fade-up; }
+
+@keyframes rawadd-fade-down {
+	from { opacity: 0; transform: translateY(-40px); }
+	to   { opacity: 1; transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="fade-down"].rawadd-anim-in { animation-name: rawadd-fade-down; }
+
+@keyframes rawadd-fade-left {
+	from { opacity: 0; transform: translateX(40px); }
+	to   { opacity: 1; transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="fade-left"].rawadd-anim-in { animation-name: rawadd-fade-left; }
+
+@keyframes rawadd-fade-right {
+	from { opacity: 0; transform: translateX(-40px); }
+	to   { opacity: 1; transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="fade-right"].rawadd-anim-in { animation-name: rawadd-fade-right; }
+
+@keyframes rawadd-zoom-in {
+	from { opacity: 0; transform: scale(0.8); }
+	to   { opacity: 1; transform: scale(1); }
+}
+.rawadd-anim[data-rawadd-anim="zoom-in"].rawadd-anim-in { animation-name: rawadd-zoom-in; }
+
+@keyframes rawadd-zoom-out {
+	from { opacity: 0; transform: scale(1.2); }
+	to   { opacity: 1; transform: scale(1); }
+}
+.rawadd-anim[data-rawadd-anim="zoom-out"].rawadd-anim-in { animation-name: rawadd-zoom-out; }
+
+@keyframes rawadd-flip-x {
+	from { opacity: 0; transform: perspective(800px) rotateX(90deg); }
+	to   { opacity: 1; transform: perspective(800px) rotateX(0); }
+}
+.rawadd-anim[data-rawadd-anim="flip-x"].rawadd-anim-in { animation-name: rawadd-flip-x; }
+
+@keyframes rawadd-flip-y {
+	from { opacity: 0; transform: perspective(800px) rotateY(90deg); }
+	to   { opacity: 1; transform: perspective(800px) rotateY(0); }
+}
+.rawadd-anim[data-rawadd-anim="flip-y"].rawadd-anim-in { animation-name: rawadd-flip-y; }
+
+@keyframes rawadd-rotate-in {
+	from { opacity: 0; transform: rotate(-15deg) scale(0.9); }
+	to   { opacity: 1; transform: rotate(0) scale(1); }
+}
+.rawadd-anim[data-rawadd-anim="rotate-in"].rawadd-anim-in { animation-name: rawadd-rotate-in; }
+
+@keyframes rawadd-slide-up {
+	from { transform: translateY(100%); }
+	to   { transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="slide-up"].rawadd-anim-in {
+	animation-name: rawadd-slide-up;
+	opacity: 1;
+}
+
+@keyframes rawadd-slide-down {
+	from { transform: translateY(-100%); }
+	to   { transform: none; }
+}
+.rawadd-anim[data-rawadd-anim="slide-down"].rawadd-anim-in {
+	animation-name: rawadd-slide-down;
+	opacity: 1;
+}
+
+/* Disable entrance animations when the user has requested reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+	.rawadd-anim {
+		opacity: 1 !important;
+		animation: none !important;
+		transition: none !important;
+	}
+}

@@ -4,6 +4,7 @@ import {
 	Palette,
 	Wand2,
 	ToggleLeft,
+	Puzzle,
 	FileText,
 	KeyRound,
 } from 'lucide-react';
@@ -17,9 +18,15 @@ export const NAV_ITEMS = [
 		group: 'Getting Started',
 	},
 	{
-		key: 'modules',
-		label: 'Module Settings',
+		key: 'widgets',
+		label: 'Widgets',
 		icon: ToggleLeft,
+		group: 'Getting Started',
+	},
+	{
+		key: 'features',
+		label: 'Features',
+		icon: Puzzle,
 		group: 'Getting Started',
 	},
 	// Configuration
@@ -54,10 +61,15 @@ export const PAGE_META = {
 		description:
 			'Configure the foundational preferences for your raw addons plugin — branding, colors and display options.',
 	},
-	modules: {
-		title: 'Module Settings',
+	widgets: {
+		title: 'Widgets',
 		description:
-			'Enable or disable specific plugin modules to tailor the functionality to your needs.',
+			'Enable or disable specific Elementor widgets to tailor the functionality to your needs.',
+	},
+	features: {
+		title: 'Features',
+		description:
+			'Enable or disable Elementor-based features and extensions provided by Raw Addons.',
 	},
 	'plugin-settings': {
 		title: 'Plugin Settings',
@@ -86,14 +98,26 @@ const SEARCH_GROUPS = [
 		],
 	},
 	{
-		tab: 'modules',
-		label: 'Module Settings',
+		tab: 'widgets',
+		label: 'Widgets',
 		items: [
 			'Elementor Widgets',
 			'Gutenberg Blocks',
 			'Post Grid',
 			'Post Slider',
 			'Category Block',
+		],
+	},
+	{
+		tab: 'features',
+		label: 'Features',
+		items: [
+			'Custom CSS',
+			'Custom JS',
+			'Wrapper Link',
+			'Tilt Effect',
+			'Parallax Background',
+			'Particles Background',
 		],
 	},
 	{

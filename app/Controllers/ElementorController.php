@@ -10,6 +10,7 @@ namespace RawAddons\Controllers;
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 use RawAddons\Elementor\Core\ElementorCore;
+use RawAddons\Elementor\Extensions\ExtensionLoader;
 use RawAddons\Modules\IconList;
 
 use RawAddons\Factory\ElementorFactory;
@@ -44,6 +45,7 @@ class ElementorController {
 
 		ElementorCore::instance();
 		ElementorFactory::elementor_ajax();
+		ExtensionLoader::instance();
 
 		add_action( 'elementor/widgets/register', [ $this, 'register_widget' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'widget_category' ] );
@@ -51,6 +53,35 @@ class ElementorController {
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'editor_style' ] );
 		add_action( 'elementor/controls/register', [ $this, 'register_new_control' ] );
 		add_action( 'elementor/icons_manager/additional_tabs', [ $this, 'icon_support' ] );
+
+		// Feature bundle: frontend + editor preview iframe.
+		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
+		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
+	}
+
+	/**
+	 * Enqueue the Elementor feature bundle (handlers + styles).
+	 *
+	 * Loaded both on the live page and inside Elementor's editor preview
+	 * iframe so the controls light up immediately when toggled.
+	 *
+	 * @return void
+	 */
+	public function enqueue_feature_assets() {
+		wp_enqueue_style(
+			'raw-addons-elementor-features',
+			RAW_ADDONS_BASE_URL . 'assets/css/elementor-features.css',
+			[],
+			$this->version
+		);
+
+		wp_enqueue_script(
+			'raw-addons-elementor-features',
+			RAW_ADDONS_BASE_URL . 'assets/js/elementor-features.js',
+			[],
+			$this->version,
+			true
+		);
 	}
 
 	/**

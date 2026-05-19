@@ -195,6 +195,7 @@ module.exports = {
 		'el-editor':          path.resolve( __dirname, 'src/js/admin/el-editor.js' ),
 		frontend:             path.resolve( __dirname, 'src/js/frontend/scripts.js' ),
 		'gsap-scrolltrigger': path.resolve( __dirname, 'src/js/frontend/gsap-scrolltrigger.js' ),
+		'elementor-features': path.resolve( __dirname, 'src/js/elementor-features/index.js' ),
 		style:                path.resolve( __dirname, 'src/js/style.js' ),
 	},
 

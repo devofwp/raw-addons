@@ -36,6 +36,7 @@ import {
 
 import GeneralSettings from './sections/GeneralSettings';
 import ModuleSettings from './sections/ModuleSettings';
+import FeatureSettings from './sections/FeatureSettings';
 import PluginSettings from './sections/PluginSettings';
 import SetupWizard from './sections/SetupWizard';
 import LicenseSettings from './sections/LicenseSettings';
@@ -548,8 +549,12 @@ const App = () => {
 									element={<GeneralSettings />}
 								/>
 								<Route
-									path="/modules"
+									path="/widgets"
 									element={<ModuleSettings />}
+								/>
+								<Route
+									path="/features"
+									element={<FeatureSettings />}
 								/>
 								<Route
 									path="/plugin-settings"
