@@ -24,8 +24,8 @@ export const NAV_ITEMS = [
 		group: 'Getting Started',
 	},
 	{
-		key: 'features',
-		label: 'Features',
+		key: 'extensions',
+		label: 'Extensions',
 		icon: Puzzle,
 		group: 'Getting Started',
 	},
@@ -66,8 +66,8 @@ export const PAGE_META = {
 		description:
 			'Enable or disable specific Elementor widgets to tailor the functionality to your needs.',
 	},
-	features: {
-		title: 'Features',
+	extensions: {
+		title: 'Extensions',
 		description:
 			'Enable or disable Elementor-based features and extensions provided by Raw Addons.',
 	},
@@ -109,8 +109,8 @@ const SEARCH_GROUPS = [
 		],
 	},
 	{
-		tab: 'features',
-		label: 'Features',
+		tab: 'extensions',
+		label: 'Extensions',
 		items: [
 			'Custom CSS',
 			'Custom JS',
@@ -148,16 +148,6 @@ export const SEARCH_INDEX = SEARCH_GROUPS.flatMap(
 			typeof item === 'string' ? { label: item, tab, tabLabel } : item
 		)
 );
-
-export const PRO_FEATURES = [
-	'Online Ordering',
-	'Product Addon',
-	'Pickup & Delivery',
-	'Table Reservation',
-	'20+ Menu Layouts',
-	'Special Menu',
-	'More Features...',
-];
 
 export const buildFormData = (data, nonceId, nonce) => {
 	const formData = new FormData();

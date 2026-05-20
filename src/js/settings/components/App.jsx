@@ -11,7 +11,6 @@ import {
 	Loader2,
 	Lock,
 	ExternalLink,
-	CheckCircle2,
 	Search,
 	LifeBuoy,
 	RefreshCw,
@@ -31,12 +30,11 @@ import {
 	NAV_GROUPS,
 	PAGE_META,
 	SEARCH_INDEX,
-	PRO_FEATURES,
 } from '../utils';
 
 import GeneralSettings from './sections/GeneralSettings';
-import ModuleSettings from './sections/ModuleSettings';
-import FeatureSettings from './sections/FeatureSettings';
+import WidgetsSettings from './sections/WidgetsSettings';
+import ExtensionsSettings from './sections/ExtensionsSettings';
 import PluginSettings from './sections/PluginSettings';
 import SetupWizard from './sections/SetupWizard';
 import LicenseSettings from './sections/LicenseSettings';
@@ -230,6 +228,8 @@ const App = () => {
 			<aside
 				className={`rawadd-sidebar ${sidebarCollapsed ? 'rawadd-sidebar--collapsed' : ''}`}
 			>
+
+
 				{/* Brand Header */}
 				{!sidebarCollapsed ? (
 					<div className="rawadd-brand">
@@ -550,11 +550,11 @@ const App = () => {
 								/>
 								<Route
 									path="/widgets"
-									element={<ModuleSettings />}
+									element={<WidgetsSettings />}
 								/>
 								<Route
-									path="/features"
-									element={<FeatureSettings />}
+									path="/extensions"
+									element={<ExtensionsSettings />}
 								/>
 								<Route
 									path="/plugin-settings"
@@ -585,51 +585,6 @@ const App = () => {
 							</div>
 						</main>
 
-						{/* Right Sidebar -- Pro Promo (only for free users) */}
-						{!hasPro && (
-							<aside className="w-[260px] hidden xl:flex flex-shrink-0">
-								<div className="sticky top-[88px]">
-									<div className="bg-white rounded-xl border border-border overflow-hidden">
-										<div className="p-5">
-											<h3 className="text-[15px] font-semibold text-title m-0 mb-3">
-												Pro Features
-											</h3>
-											<ul className="space-y-2.5 m-0 p-0 list-none">
-												{PRO_FEATURES.map(
-													(feature) => (
-														<li
-															key={
-																feature
-															}
-															className="flex items-center gap-2.5 text-[14px] text-gray-600 m-0"
-														>
-															<CheckCircle2
-																size={
-																	15
-																}
-																className="text-emerald-500 flex-shrink-0"
-															/>
-															{feature}
-														</li>
-													)
-												)}
-											</ul>
-											<a
-												href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
-												target="_blank"
-												rel="noopener noreferrer"
-												className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-[14px] font-medium hover:bg-primary-light transition-all no-underline shadow-sm"
-											>
-												Get The Deal!
-												<ExternalLink
-													size={13}
-												/>
-											</a>
-										</div>
-									</div>
-								</div>
-							</aside>
-						)}
 					</div>
 				</div>
 			</div>

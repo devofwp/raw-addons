@@ -168,6 +168,17 @@ class ScriptController {
 
 		//Load Settings assets
 		if ( 'toplevel_page_raw-addons' === $hook_suffix ) {
+			add_action( 'admin_print_styles', function () {
+				global $wp_styles;
+				if ( isset( $wp_styles->registered['wp-admin'] ) ) {
+					$wp_styles->registered['wp-admin']->deps = array_diff(
+						$wp_styles->registered['wp-admin']->deps,
+						[ 'forms' ]
+					);
+				}
+				wp_dequeue_style( 'forms' );
+			}, 1 );
+
 			wp_enqueue_style( 'wp-components' );
 			wp_enqueue_style( 'wp-editor' );
 			wp_enqueue_script(

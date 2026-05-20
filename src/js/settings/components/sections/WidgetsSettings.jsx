@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useSettings } from '../../context/SettingsContext';
 import Toggle from '../ui/Toggle';
 import SettingsField from '../ui/SettingsField';
@@ -28,7 +29,30 @@ import {
 	Hash,
 	Columns,
 	PenTool,
+	CheckCircle2,
+	XCircle,
 } from 'lucide-react';
+
+const FILTER_OPTIONS = [
+	{ key: 'all', label: 'All' },
+	{ key: 'free', label: 'Free' },
+	{ key: 'pro', label: 'Pro' },
+];
+
+const matchesFilter = (mod, filter) => {
+	if (filter === 'free') return !mod.pro;
+	if (filter === 'pro') return !!mod.pro;
+	return true;
+};
+
+const matchesSearch = (mod, query) => {
+	if (!query) return true;
+	const q = query.toLowerCase();
+	return (
+		mod.label.toLowerCase().includes(q) ||
+		mod.description.toLowerCase().includes(q)
+	);
+};
 
 const MODULE_GROUPS = [
 	{
@@ -239,46 +263,101 @@ const MODULE_GROUPS = [
 // Flatten all modules for enable/disable all logic
 const ALL_MODULES = MODULE_GROUPS.flatMap((group) => group.modules);
 
-const ModuleSettings = () => {
+const WidgetsSettings = () => {
 	const { onChange, v, hasPro, settings, setSettings } = useSettings();
+	const [filter, setFilter] = useState('all');
+	const [search, setSearch] = useState('');
 
 	const freeModules = ALL_MODULES.filter((mod) => !mod.pro || hasPro);
-	const allEnabled = freeModules.every(
+	const enabledCount = freeModules.filter(
 		(mod) => v(mod.key, '1') === '1'
-	);
+	).length;
 
-	const handleEnableAll = (checked) => {
+	const setAll = (enabled) => {
 		const updated = { ...settings };
 		freeModules.forEach((mod) => {
-			updated[mod.key] = checked ? '1' : '';
+			updated[mod.key] = enabled ? '1' : '';
 		});
 		setSettings(updated);
 	};
 
+	const filteredGroups = MODULE_GROUPS.map((group) => ({
+		...group,
+		modules: group.modules.filter(
+			(mod) => matchesFilter(mod, filter) && matchesSearch(mod, search)
+		),
+	})).filter((group) => group.modules.length > 0);
+
 	return (
 		<div className="space-y-6">
-			{/* Enable All Toggle */}
-			<div className="bg-white rounded-xl border border-border p-6">
-				<div className="flex items-center justify-between">
+			{/* Bulk Actions Bar */}
+			<div className="bg-white rounded-xl border border-border overflow-hidden">
+				<div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border bg-ink-50/40">
 					<div>
-						<h3 className="text-base font-semibold text-title mb-1">
-							Enable All Widgets
+						<h3 className="text-base font-semibold text-title mb-0.5">
+							Manage Widgets
 						</h3>
-						<p className="text-sm text-body m-0">
-							Toggle all Elementor widgets on or off at
-							once.
+						<p className="text-xs text-body m-0">
+							<span className="font-semibold text-primary">
+								{enabledCount}
+							</span>{' '}
+							of {freeModules.length} enabled
 						</p>
 					</div>
-					<Toggle
-						id="rawadd_enable_all_widgets"
-						checked={allEnabled}
-						onChange={handleEnableAll}
-					/>
+					<div className="inline-flex items-center gap-1 p-1 rounded-lg bg-ink-100">
+						{FILTER_OPTIONS.map((opt) => (
+							<button
+								key={opt.key}
+								type="button"
+								onClick={() => setFilter(opt.key)}
+								className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all border-none ${
+									filter === opt.key
+										? 'bg-white text-title shadow-sm'
+										: 'text-body hover:text-title'
+								}`}
+							>
+								{opt.label}
+							</button>
+						))}
+					</div>
+				</div>
+				<div className="flex items-center justify-between gap-3 px-6 py-3 flex-wrap">
+					<div className="relative flex-1 min-w-[200px]">
+						<Search
+							size={16}
+							className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"
+						/>
+						<input
+							type="text"
+							value={search}
+							onChange={(e) => setSearch(e.target.value)}
+							placeholder="Search widgets..."
+							className="w-full !pl-9 pr-3 py-2 text-sm rounded-lg border border-border bg-white text-title placeholder:text-ink-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+						/>
+					</div>
+					<div className="inline-flex items-center gap-2">
+						<button
+							type="button"
+							onClick={() => setAll(true)}
+							className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-primary text-white hover:bg-primary/90 transition-colors border-none"
+						>
+							<CheckCircle2 size={16} />
+							Enable All
+						</button>
+						<button
+							type="button"
+							onClick={() => setAll(false)}
+							className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-ink-100 text-title hover:bg-ink-200 transition-colors border-none"
+						>
+							<XCircle size={16} />
+							Disable All
+						</button>
+					</div>
 				</div>
 			</div>
 
 			{/* Grouped Widgets */}
-			{MODULE_GROUPS.map((group) => (
+			{filteredGroups.map((group) => (
 				<div
 					key={group.label}
 					className="bg-white rounded-xl border border-border p-6"
@@ -304,60 +383,50 @@ const ModuleSettings = () => {
 							return (
 								<div
 									key={mod.key}
-									className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all ${
+									className={`group flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
 										isPro
-											? 'border-border bg-ink-50 opacity-70'
+											? 'border-border bg-ink-50/60 opacity-60'
 											: isEnabled
-												? 'border-primary/20 bg-primary-soft'
-												: 'border-border bg-white'
+												? 'border-primary/30 bg-primary-soft'
+												: 'border-border bg-white hover:border-ink-200 hover:bg-ink-50/50'
 									}`}
 								>
 									<div
-										className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+										className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
 											isEnabled
 												? 'bg-primary text-white'
-												: 'bg-ink-100 text-ink-500'
+												: 'bg-ink-100 text-ink-400 group-hover:bg-ink-200'
 										}`}
 									>
-										<Icon size={20} />
+										<Icon size={18} />
 									</div>
 									<div className="flex-1 min-w-0">
-										<div className="flex items-center justify-between mb-1">
-											<span className="text-sm font-semibold text-title">
+										<div className="flex items-center gap-2 mb-0.5">
+											<span className="text-sm font-semibold text-title leading-tight">
 												{mod.label}
-												{mod.pro && (
-													<span className="ml-2 text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">
-														Pro
-													</span>
-												)}
 											</span>
-											<Toggle
-												id={
-													mod.key
-												}
-												checked={
-													isEnabled
-												}
-												disabled={
-													isPro
-												}
-												onChange={(
-													checked
-												) =>
-													onChange(
-														mod.key,
-														checked
-															? '1'
-															: ''
-													)
-												}
-											/>
+											{mod.pro && (
+												<span className="text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">
+													Pro
+												</span>
+											)}
 										</div>
-										<p className="text-xs text-body m-0">
-											{
-												mod.description
-											}
+										<p className="text-xs text-body m-0 leading-relaxed">
+											{mod.description}
 										</p>
+									</div>
+									<div className="flex-shrink-0 ml-2">
+										<Toggle
+											id={mod.key}
+											checked={isEnabled}
+											disabled={isPro}
+											onChange={(checked) =>
+												onChange(
+													mod.key,
+													checked ? '1' : ''
+												)
+											}
+										/>
 									</div>
 								</div>
 							);
@@ -400,4 +469,4 @@ const ModuleSettings = () => {
 	);
 };
 
-export default ModuleSettings;
+export default WidgetsSettings;
