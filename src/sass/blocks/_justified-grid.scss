@@ -1,0 +1,130 @@
+// ─── Justified Grid ──────────────────────────────────────────────────────────
+.raw-addons-justified-grid {
+	.jg-wrap {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.jg-item {
+		position: relative;
+		overflow: hidden;
+		flex-grow: 1;
+		// JS sets explicit width; fallback uses aspect-ratio
+		aspect-ratio: var(--jg-ratio, 1.5);
+	}
+
+	.jg-item-link { display: block; width: 100%; height: 100%; text-decoration: none; }
+
+	.jg-img {
+		width: 100%; height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform .45s ease, filter .45s ease;
+	}
+
+	.jg-overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: flex-end;
+		padding: 16px;
+		background-color: rgba(15,23,42,.65);
+		opacity: 0;
+		transition: opacity .35s ease;
+	}
+
+	.jg-caption {
+		color: #fff;
+		font-size: .88rem;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.jg-badge {
+		position: absolute;
+		top: 10px; left: 10px;
+		background-color: #3b82f6;
+		color: #fff;
+		font-size: .7rem;
+		font-weight: 700;
+		padding: 3px 8px;
+		border-radius: 4px;
+	}
+
+	// Layout 1 — Classic (just the grid)
+	&.layout-1 .jg-item:hover .jg-overlay { opacity: 1; }
+
+	// Layout 2 — Dark overlay always visible
+	&.layout-2 .jg-overlay { opacity: 1; background-color: rgba(15,23,42,.45); }
+
+	// Layout 3 — Caption below image
+	&.layout-3 {
+		.jg-item { flex-direction: column; display: flex; overflow: visible; }
+		.jg-img { flex: 1; }
+		.jg-overlay {
+			position: static;
+			background: none;
+			opacity: 1;
+			padding: 8px 4px 4px;
+		}
+		.jg-caption { color: #475569; }
+	}
+
+	// Layout 4 — Overlay Slide Up
+	&.layout-4 {
+		.jg-overlay { transform: translateY(100%); opacity: 1; transition: transform .4s ease; }
+		.jg-item:hover .jg-overlay { transform: translateY(0); }
+	}
+
+	// Layout 5 — Rounded Corners
+	&.layout-5 {
+		gap: 8px;
+		.jg-item { border-radius: 10px; }
+		.jg-overlay { border-radius: 10px; }
+		.jg-item:hover .jg-overlay { opacity: 1; }
+	}
+
+	// Layout 6 — Polaroid Frame
+	&.layout-6 {
+		gap: 12px;
+		.jg-item {
+			background: #fff;
+			padding: 8px 8px 32px;
+			box-shadow: 0 4px 12px rgba(0,0,0,.1);
+		}
+		.jg-img { border-radius: 2px; }
+		.jg-overlay { inset: 8px 8px 32px; opacity: 0; border-radius: 2px; }
+		.jg-item:hover .jg-overlay { opacity: 1; }
+	}
+
+	// Layout 7 — Zoom Hover
+	&.layout-7 {
+		.jg-item:hover .jg-img { transform: scale(1.08); }
+		.jg-item:hover .jg-overlay { opacity: 1; }
+	}
+
+	// Layout 8 — Colored Border
+	&.layout-8 {
+		gap: 6px;
+		.jg-item { border: 3px solid #3b82f6; border-radius: 4px; }
+		.jg-item:hover .jg-overlay { opacity: 1; }
+	}
+
+	// Layout 9 — Glassmorphism Overlay
+	&.layout-9 {
+		.jg-overlay {
+			background: rgba(255,255,255,.12);
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px);
+			border: 1px solid rgba(255,255,255,.25);
+		}
+		.jg-item:hover .jg-overlay { opacity: 1; }
+	}
+
+	// Layout 10 — Label Badge (badge always visible)
+	&.layout-10 {
+		.jg-badge { display: block; }
+		.jg-item:hover .jg-overlay { opacity: 1; }
+		.jg-item:hover .jg-img { transform: scale(1.05); }
+	}
+}

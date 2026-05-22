@@ -1,0 +1,224 @@
+// Light Box Widget
+
+// ── Shared overlay (appended once to body by JS) ────────────────────────────
+#raw-addons-lb-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,.85);
+	z-index: 99998;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity .25s ease;
+	pointer-events: none;
+
+	&.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+#raw-addons-lb-container {
+	position: relative;
+	width: 90vw;
+	max-height: 90vh;
+	background: #fff;
+	border-radius: 8px;
+	overflow: auto;
+	transform: scale(.92);
+	transition: transform .25s ease;
+	z-index: 99999;
+
+	#raw-addons-lb-overlay.is-open & {
+		transform: scale(1);
+	}
+
+	img  { max-width: 100%; height: auto; display: block; }
+	iframe, video { width: 100%; display: block; }
+}
+
+#raw-addons-lb-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 36px;
+	height: 36px;
+	background: rgba(0,0,0,.5);
+	color: #fff;
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	font-size: 1.1rem;
+	z-index: 1;
+	transition: background .2s;
+
+	&:hover { background: rgba(0,0,0,.8); }
+}
+
+// ── Trigger widget ──────────────────────────────────────────────────────────
+.raw-addons-light-box {
+	display: inline-block;
+
+	.lb-trigger {
+		cursor: pointer;
+		display: inline-block;
+	}
+
+	.lb-trigger-img {
+		position: relative;
+		display: inline-block;
+		overflow: hidden;
+		border-radius: 4px;
+
+		img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			transition: transform .35s ease;
+		}
+
+		&:hover img { transform: scale(1.04); }
+	}
+
+	.lb-trigger-overlay {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0,0,0,.35);
+		opacity: 0;
+		transition: opacity .25s;
+	}
+
+	.lb-trigger-img:hover .lb-trigger-overlay { opacity: 1; }
+
+	.lb-trigger-icon {
+		color: #fff;
+		font-size: 2rem;
+		filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
+	}
+
+	.lb-caption {
+		font-size: .85rem;
+		opacity: .7;
+		margin-top: .5rem;
+		text-align: center;
+	}
+
+	.lb-trigger-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: .5rem;
+		padding: .6rem 1.4rem;
+		background: #3b82f6;
+		color: #fff;
+		border: none;
+		border-radius: 6px;
+		font-size: 1rem;
+		font-family: inherit;
+		cursor: pointer;
+		transition: background .2s, transform .15s;
+
+		&:hover { background: #2563eb; transform: translateY(-1px); }
+	}
+
+	.lb-trigger-icon-only {
+		display: inline-grid;
+		place-items: center;
+		width: 56px;
+		height: 56px;
+		background: #3b82f6;
+		color: #fff;
+		border-radius: 50%;
+		font-size: 1.25rem;
+		cursor: pointer;
+		transition: background .2s, transform .15s;
+
+		&:hover { background: #2563eb; transform: scale(1.08); }
+	}
+
+	// ── Style 6 — Circular Pulse Button ─────────────────────────────────────────
+	.lb-pulse-btn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.lb-pulse-ring {
+		position: absolute;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		border: 3px solid rgba(99,102,241,.5);
+		animation: raw-lb-pulse 1.8s ease-out infinite;
+	}
+
+	.lb-pulse-icon {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 60px;
+		height: 60px;
+		background: #6366f1;
+		color: #fff;
+		border-radius: 50%;
+		font-size: 1.25rem;
+		transition: transform .2s;
+
+		&:hover { transform: scale(1.1); }
+	}
+
+	@keyframes raw-lb-pulse {
+		0%   { transform: scale(.85); opacity: .9; }
+		70%  { transform: scale(1.4); opacity: 0; }
+		100% { transform: scale(.85); opacity: 0; }
+	}
+
+	// ── Style 7 — Text Link ─────────────────────────────────────────────────────
+	.lb-trigger-link {
+		color: #3b82f6;
+		text-decoration: underline;
+		cursor: pointer;
+
+		&:hover { color: #1d4ed8; }
+	}
+
+	// ── Style 9 — Neon Border ───────────────────────────────────────────────────
+	&.layout-9 .lb-neon-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: .5rem;
+		padding: .6rem 1.4rem;
+		border: 2px solid #00ff96;
+		color: #00ff96;
+		border-radius: 6px;
+		font-size: 1rem;
+		cursor: pointer;
+		box-shadow: 0 0 10px rgba(0,255,150,.4), inset 0 0 10px rgba(0,255,150,.05);
+		transition: box-shadow .2s, background .2s;
+
+		&:hover {
+			background: rgba(0,255,150,.08);
+			box-shadow: 0 0 20px rgba(0,255,150,.7), inset 0 0 15px rgba(0,255,150,.1);
+		}
+	}
+
+	// ── Style 10 — Gradient Button ──────────────────────────────────────────────
+	&.layout-10 .lb-trigger-btn {
+		background: linear-gradient(135deg, #667eea, #764ba2);
+		border: none;
+		box-shadow: 0 4px 15px rgba(118,75,162,.35);
+
+		&:hover {
+			box-shadow: 0 6px 24px rgba(118,75,162,.55);
+			background: linear-gradient(135deg, #5a67d8, #6b46c1);
+		}
+	}
+}

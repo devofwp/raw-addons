@@ -1,0 +1,158 @@
+// Lord Icon Widget
+.li-wrap {
+	display: flex;
+	justify-content: center;
+
+	lord-icon { display: block; }
+}
+
+.li-icon-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+.li-title {
+	margin: 0 0 .5rem;
+	font-weight: 600;
+}
+
+.li-desc {
+	margin: 0;
+	font-size: .9rem;
+	line-height: 1.6;
+}
+
+.li-badge {
+	position: absolute;
+	top: -8px; right: -8px;
+	background: #ef4444;
+	color: #fff;
+	font-size: .7rem;
+	font-weight: 700;
+	padding: 2px 7px;
+	border-radius: 50px;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.li-badge-wrap {
+	position: relative;
+	display: inline-flex;
+}
+
+.li-btn-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+	color: inherit;
+}
+
+.li-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 24px;
+	width: 100%;
+}
+
+// Layout overrides
+.li-wrap {
+
+	// layout-1 — bare icon
+	&.layout-1 { /* default — no extra chrome */ }
+
+	// layout-2 — circle background
+	&.layout-2 {
+		.li-icon-wrap {
+			background: #eff6ff;
+			border-radius: 50%;
+			padding: 20px;
+		}
+	}
+
+	// layout-3 — rounded square
+	&.layout-3 {
+		.li-icon-wrap {
+			background: #f1f5f9;
+			border-radius: 16px;
+			padding: 20px;
+		}
+	}
+
+	// layout-4 — icon + title
+	&.layout-4 {
+		flex-direction: column;
+		align-items: center;
+		gap: 12px;
+		.li-title { margin: 0; }
+	}
+
+	// layout-5 — icon + title + text
+	&.layout-5 {
+		flex-direction: column;
+		align-items: center;
+		.li-card {
+			border: 1px solid #e2e8f0;
+			border-radius: 12px;
+			gap: 10px;
+		}
+	}
+
+	// layout-6 — colored card
+	&.layout-6 {
+		.li-card {
+			background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+			border-radius: 16px;
+			color: #fff;
+			.li-title, .li-desc { color: #fff; }
+		}
+	}
+
+	// layout-7 — large hero
+	&.layout-7 {
+		.li-hero {
+			background: #f8fafc;
+			border-radius: 24px;
+			padding: 48px;
+			width: 100%;
+			lord-icon { width: 160px !important; height: 160px !important; }
+		}
+	}
+
+	// layout-8 — icon with badge
+	&.layout-8 {
+		.li-icon-wrap {
+			background: #f1f5f9;
+			border-radius: 14px;
+			padding: 16px;
+		}
+	}
+
+	// layout-9 — button style
+	&.layout-9 {
+		.li-btn-link {
+			background: #3b82f6;
+			color: #fff;
+			padding: 12px 24px;
+			border-radius: 8px;
+			font-weight: 600;
+			transition: background .25s, transform .2s;
+			&:hover { background: #2563eb; transform: translateY(-1px); }
+			.li-icon-wrap { background: none; }
+		}
+	}
+
+	// layout-10 — outlined border
+	&.layout-10 {
+		.li-icon-wrap {
+			border: 2px solid currentColor;
+			border-radius: 12px;
+			padding: 18px;
+			color: #3b82f6;
+		}
+	}
+}

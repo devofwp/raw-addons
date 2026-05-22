@@ -1,0 +1,128 @@
+// ─── Metro Grid ──────────────────────────────────────────────────────────────
+.raw-addons-metro-grid {
+	.mg-wrap { display: block; }
+
+	.mg-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		grid-auto-rows: 180px;
+		gap: 12px;
+	}
+
+	.mg-tile {
+		position: relative;
+		overflow: hidden;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.mg-span-1x1 { grid-column: span 1; grid-row: span 1; }
+	.mg-span-2x1 { grid-column: span 2; grid-row: span 1; }
+	.mg-span-1x2 { grid-column: span 1; grid-row: span 2; }
+	.mg-span-2x2 { grid-column: span 2; grid-row: span 2; }
+
+	.mg-tile-inner { display: block; width: 100%; height: 100%; text-decoration: none; position: relative; }
+
+	.mg-img {
+		position: absolute;
+		inset: 0;
+		width: 100%; height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform .45s ease;
+	}
+
+	.mg-overlay {
+		position: absolute;
+		inset: 0;
+		background-color: rgba(15,23,42,.5);
+		transition: background-color .3s ease;
+	}
+
+	.mg-content {
+		position: absolute;
+		bottom: 0; left: 0; right: 0;
+		padding: 16px;
+		z-index: 1;
+	}
+
+	.mg-title {
+		display: block;
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+
+	.mg-desc {
+		display: block;
+		color: rgba(255,255,255,.75);
+		font-size: .8rem;
+		margin-top: 4px;
+	}
+
+	.mg-tile:hover .mg-img { transform: scale(1.06); }
+	.mg-tile:hover .mg-overlay { background-color: rgba(15,23,42,.35); }
+
+	// ── Layout variations ──
+
+	// Layout 1 — Classic 2-Col
+	&.layout-1 .mg-grid { grid-template-columns: repeat(2, 1fr); }
+
+	// Layout 2 — Featured First
+	&.layout-2 {
+		.mg-grid { grid-template-columns: repeat(3, 1fr); }
+		.mg-tile-1 { grid-column: span 2; grid-row: span 2; }
+	}
+
+	// Layout 3 — 3-Col Equal
+	&.layout-3 .mg-grid { grid-template-columns: repeat(3, 1fr); }
+
+	// Layout 4 — Wide + Narrow
+	&.layout-4 .mg-grid { grid-template-columns: 2fr 1fr 1fr; }
+
+	// Layout 5 — Big Center
+	&.layout-5 {
+		.mg-grid { grid-template-columns: 1fr 2fr 1fr; }
+		.mg-tile-1 { grid-column: 2; grid-row: span 2; }
+	}
+
+	// Layout 6 — L-Shape Featured
+	&.layout-6 {
+		.mg-grid { grid-template-columns: repeat(3, 1fr); }
+		.mg-tile-1 { grid-column: span 1; grid-row: span 2; }
+	}
+
+	// Layout 7 — Checkerboard (alternating accent)
+	&.layout-7 {
+		.mg-grid { grid-template-columns: repeat(3, 1fr); }
+		.mg-tile:nth-child(even) .mg-overlay { background-color: rgba(59,130,246,.55); }
+	}
+
+	// Layout 8 — Magazine Style
+	&.layout-8 {
+		.mg-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; }
+		.mg-tile-1 { grid-column: span 2; grid-row: span 2; }
+		.mg-tile-2 { grid-column: span 2; }
+		.mg-tile-3 { grid-column: span 2; }
+	}
+
+	// Layout 9 — Bento Grid
+	&.layout-9 {
+		.mg-grid {
+			grid-template-columns: repeat(4, 1fr);
+			grid-auto-rows: 160px;
+		}
+		.mg-tile { border-radius: 16px; }
+		.mg-overlay { background-color: rgba(15,23,42,.4); border-radius: 16px; }
+		.mg-tile-1 { grid-column: span 2; grid-row: span 2; }
+		.mg-tile-4 { grid-column: span 2; }
+	}
+
+	// Layout 10 — Asymmetric Hero
+	&.layout-10 {
+		.mg-grid { grid-template-columns: 3fr 1fr; }
+		.mg-tile-1 { grid-row: span 3; }
+		.mg-grid { grid-auto-rows: 120px; }
+	}
+}

@@ -1,0 +1,164 @@
+// Scroll Sequence Widget
+.ssq-outer {
+	position: relative;
+}
+
+.ssq-sticky {
+	position: sticky;
+	top: 0;
+	width: 100%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #0f172a;
+}
+
+// Frames
+.ssq-frame {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	&.is-active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+// Progress bar
+.ssq-progress-wrap {
+	position: absolute;
+	bottom: 0; left: 0;
+	width: 100%; height: 4px;
+	background: rgba(255,255,255,.15);
+	z-index: 10;
+}
+.ssq-progress-bar {
+	height: 100%;
+	width: 0;
+	background: #3b82f6;
+	transition: width .1s linear;
+}
+
+// Counter
+.ssq-counter {
+	position: absolute;
+	bottom: 16px; right: 20px;
+	color: rgba(255,255,255,.8);
+	font-size: .875rem;
+	font-weight: 600;
+	z-index: 10;
+	display: flex;
+	gap: 4px;
+}
+
+// Caption
+.ssq-caption {
+	position: absolute;
+	bottom: 40px; left: 50%;
+	transform: translateX(-50%);
+	text-align: center;
+	z-index: 10;
+	color: #fff;
+	padding: 8px 20px;
+	max-width: 70%;
+}
+
+// Layout overrides
+.ssq-outer {
+
+	// layout-1 — direct swap (opacity)
+	&.layout-1 .ssq-frame { transition: opacity .08s linear; }
+
+	// layout-2 — crossfade
+	&.layout-2 .ssq-frame { transition: opacity .3s ease; }
+
+	// layout-3 — slide up
+	&.layout-3 {
+		.ssq-frame {
+			transform: translateY(30px);
+			transition: opacity .3s ease, transform .3s ease;
+			&.is-active { transform: translateY(0); }
+		}
+	}
+
+	// layout-4 — scale
+	&.layout-4 {
+		.ssq-frame {
+			transform: scale(.95);
+			transition: opacity .3s ease, transform .35s ease;
+			&.is-active { transform: scale(1); }
+		}
+	}
+
+	// layout-5 — blur
+	&.layout-5 {
+		.ssq-frame {
+			filter: blur(8px);
+			transition: opacity .3s ease, filter .35s ease;
+			&.is-active { filter: blur(0); }
+		}
+	}
+
+	// layout-6 — clip reveal (wipe left to right)
+	&.layout-6 {
+		.ssq-frame {
+			clip-path: inset(0 100% 0 0);
+			transition: clip-path .4s ease, opacity .05s;
+			opacity: 1;
+			&.is-active { clip-path: inset(0 0% 0 0); }
+		}
+	}
+
+	// layout-7 — rotate in
+	&.layout-7 {
+		.ssq-frame {
+			transform: rotate(-3deg) scale(.97);
+			transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1);
+			&.is-active { transform: rotate(0deg) scale(1); }
+		}
+	}
+
+	// layout-8 — split H/V (clip from center)
+	&.layout-8 {
+		.ssq-frame {
+			clip-path: polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%);
+			transition: clip-path .4s ease, opacity .05s;
+			opacity: 1;
+			&.is-active { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+		}
+	}
+
+	// layout-9 — frame + text (caption always shown)
+	&.layout-9 {
+		.ssq-frame {
+			transition: opacity .3s ease, transform .3s ease;
+			transform: translateY(20px);
+			&.is-active { transform: translateY(0); }
+		}
+		.ssq-caption {
+			bottom: 60px;
+			background: rgba(0,0,0,.5);
+			border-radius: 6px;
+			backdrop-filter: blur(6px);
+		}
+	}
+
+	// layout-10 — progress + frames (full HUD)
+	&.layout-10 {
+		.ssq-sticky { padding-bottom: 60px; }
+		.ssq-caption { font-size: 1.1rem; }
+	}
+}

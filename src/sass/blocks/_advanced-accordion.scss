@@ -1,0 +1,252 @@
+// Advanced Accordion Widget
+.raw-addons-advanced-accordion {
+	display: flex;
+	flex-direction: column;
+
+	.acc-item {
+		overflow: hidden;
+	}
+
+	.acc-header {
+		display: flex;
+		align-items: center;
+		gap: .6rem;
+		padding: 1rem 1.25rem;
+		cursor: pointer;
+		user-select: none;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: -2px;
+		}
+	}
+
+	.acc-item-icon { flex-shrink: 0; }
+
+	.acc-title {
+		flex: 1;
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.acc-toggle-icon {
+		flex-shrink: 0;
+		display: grid;
+		place-items: center;
+		transition: transform .25s ease;
+
+		.icon-open  { display: none; }
+		.icon-close { display: block; }
+	}
+
+	.acc-item.is-open .acc-toggle-icon {
+		.icon-open  { display: block; }
+		.icon-close { display: none; }
+	}
+
+	.acc-body {
+		overflow: hidden;
+		max-height: 0;
+		transition: max-height .3s ease, padding .3s ease;
+
+		&:not([hidden]) { max-height: 2000px; }
+	}
+
+	.acc-body[hidden] { display: block !important; max-height: 0; }
+
+	.acc-body-inner { padding: 1rem 1.25rem 1.25rem; }
+
+	// ── Style 1 — Classic Chevron ───────────────────────────────────────────────
+	&.layout-1 {
+		gap: 0;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		overflow: hidden;
+
+		.acc-item + .acc-item { border-top: 1px solid #e5e7eb; }
+		.acc-header           { background: #fff; }
+		.acc-item.is-open .acc-header { background: #f9fafb; }
+	}
+
+	// ── Style 2 — Plus / Minus ──────────────────────────────────────────────────
+	&.layout-2 {
+		gap: 0;
+		border: 1px solid #e5e7eb;
+		border-radius: 6px;
+		overflow: hidden;
+
+		.acc-item + .acc-item { border-top: 1px solid #e5e7eb; }
+
+		.acc-toggle-icon {
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			background: #f3f4f6;
+
+			.icon-open  { display: none; }
+			.icon-close { display: block; }
+		}
+
+		.acc-item.is-open .acc-toggle-icon {
+			background: #3b82f6;
+			color: #fff;
+			.icon-open  { display: block; }
+			.icon-close { display: none; }
+		}
+	}
+
+	// ── Style 3 — Left Border Accent ────────────────────────────────────────────
+	&.layout-3 {
+		gap: 0;
+
+		.acc-item {
+			border-left: 4px solid transparent;
+			transition: border-color .2s;
+		}
+
+		.acc-item.is-open {
+			border-left-color: #6c63ff;
+
+			.acc-header { color: #6c63ff; }
+		}
+
+		.acc-item + .acc-item { border-top: 1px solid #f0f0f0; }
+		.acc-header           { background: #fff; }
+	}
+
+	// ── Style 4 — Boxed Card ────────────────────────────────────────────────────
+	&.layout-4 {
+		gap: 12px;
+
+		.acc-item {
+			border: 1px solid #e5e7eb;
+			border-radius: 10px;
+			box-shadow: 0 1px 4px rgba(0,0,0,.06);
+		}
+
+		.acc-item.is-open {
+			border-color: #3b82f6;
+			box-shadow: 0 2px 12px rgba(59,130,246,.15);
+		}
+	}
+
+	// ── Style 5 — Filled Header ─────────────────────────────────────────────────
+	&.layout-5 {
+		gap: 8px;
+
+		.acc-item { border-radius: 8px; overflow: hidden; }
+
+		.acc-header {
+			background: #f3f4f6;
+			font-weight: 600;
+		}
+
+		.acc-item.is-open .acc-header {
+			background: #3b82f6;
+			color: #fff;
+
+			.acc-toggle-icon { color: #fff; }
+		}
+	}
+
+	// ── Style 6 — Gradient Underline ────────────────────────────────────────────
+	&.layout-6 {
+		gap: 0;
+
+		.acc-item {
+			position: relative;
+			border-bottom: 1px solid #e5e7eb;
+		}
+
+		.acc-item.is-open::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			height: 2px;
+			background: linear-gradient(90deg, #667eea, #764ba2);
+		}
+
+		.acc-header { padding-left: 0; padding-right: 0; }
+	}
+
+	// ── Style 7 — Icon + Title ──────────────────────────────────────────────────
+	&.layout-7 {
+		gap: 0;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		overflow: hidden;
+
+		.acc-item + .acc-item { border-top: 1px solid #e5e7eb; }
+
+		.acc-item-icon {
+			width: 36px;
+			height: 36px;
+			border-radius: 8px;
+			background: #ede9fe;
+			color: #6c63ff;
+			display: grid;
+			place-items: center;
+		}
+
+		.acc-item.is-open .acc-item-icon {
+			background: #6c63ff;
+			color: #fff;
+		}
+	}
+
+	// ── Style 8 — Separated Cards ───────────────────────────────────────────────
+	&.layout-8 {
+		gap: 16px;
+
+		.acc-item {
+			background: #fff;
+			border-radius: 12px;
+			box-shadow: 0 4px 20px rgba(0,0,0,.08);
+		}
+
+		.acc-item.is-open {
+			box-shadow: 0 8px 32px rgba(0,0,0,.12);
+		}
+	}
+
+	// ── Style 9 — Minimal Underline ─────────────────────────────────────────────
+	&.layout-9 {
+		gap: 0;
+
+		.acc-item + .acc-item { border-top: 1px solid #f0f0f0; }
+
+		.acc-header {
+			padding-left: 0;
+			padding-right: 0;
+			font-weight: 500;
+		}
+
+		.acc-item.is-open .acc-title { color: #3b82f6; }
+
+		.acc-toggle-icon { color: #3b82f6; }
+	}
+
+	// ── Style 10 — Pill Rounded ─────────────────────────────────────────────────
+	&.layout-10 {
+		gap: 10px;
+
+		.acc-item { border-radius: 50px; overflow: hidden; }
+
+		.acc-header {
+			background: #f3f4f6;
+			border-radius: 50px;
+		}
+
+		.acc-item.is-open .acc-header {
+			background: #3b82f6;
+			color: #fff;
+		}
+
+		.acc-body { border-radius: 0 0 20px 20px; }
+
+		.acc-item.is-open { border-radius: 20px; }
+	}
+}

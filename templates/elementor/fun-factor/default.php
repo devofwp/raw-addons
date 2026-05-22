@@ -1,0 +1,121 @@
+<?php
+/**
+ * Template: Fun Factor (Counter) Widget
+ *
+ * @var string $layout
+ * @var int    $number_end
+ * @var int    $number_start
+ * @var string $number_prefix
+ * @var string $number_suffix
+ * @var string $label
+ * @var string $description
+ * @var array  $icon
+ * @var int    $duration
+ * @var string $separator
+ * @var string $_widget_id
+ */
+
+$end        = (float) ( $number_end ?? 0 );
+$start      = (float) ( $number_start ?? 0 );
+$prefix     = esc_html( $number_prefix ?? '' );
+$suffix     = esc_html( $number_suffix ?? '' );
+$sep        = 'yes' === ( $separator ?? '' );
+$dur        = absint( $duration ?? 2000 );
+$layout_cls = esc_attr( $layout ?? 'layout-1' );
+$is_ring    = 'layout-5' === $layout;
+
+$cfg = wp_json_encode( [
+	'start'     => $start,
+	'end'       => $end,
+	'duration'  => $dur,
+	'separator' => $sep,
+] );
+
+$has_icon = ! empty( $icon['value'] );
+$icon_html = '';
+if ( $has_icon ) {
+	ob_start();
+	\Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
+	$icon_html = ob_get_clean();
+}
+?>
+<div class="raw-addons-fun-factor ff-wrap <?php echo $layout_cls; ?>">
+	<div class="ff-card" data-ff="<?php echo esc_attr( $cfg ); ?>">
+
+		<?php if ( $is_ring ) : ?>
+			<?php
+			$r   = 60;
+			$c   = 2 * M_PI * $r;
+			?>
+			<div class="ff-ring">
+				<svg class="ff-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+					<circle class="ff-ring-bg" cx="70" cy="70" r="<?php echo $r; ?>"/>
+					<circle class="ff-ring-fill" cx="70" cy="70" r="<?php echo $r; ?>"
+						stroke-dasharray="<?php echo round( $c, 2 ); ?>"
+						stroke-dashoffset="<?php echo round( $c, 2 ); ?>"/>
+				</svg>
+				<div class="ff-ring-inner">
+					<div class="ff-number-row">
+						<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
+						<span class="ff-number" aria-live="polite"><?php echo number_format( $start ); ?></span>
+						<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+					</div>
+				</div>
+			</div>
+			<?php if ( ! empty( $label ) ) : ?>
+				<span class="ff-label"><?php echo esc_html( $label ); ?></span>
+			<?php endif; ?>
+
+		<?php elseif ( 'layout-6' === $layout ) : ?>
+			<?php /* Terminal */ ?>
+			<div class="ff-terminal-header" aria-hidden="true">
+				<span class="ff-dot"></span><span class="ff-dot"></span><span class="ff-dot"></span>
+			</div>
+			<div class="ff-terminal-body">
+				<span class="ff-terminal-prompt" aria-hidden="true">$ count</span>
+				<div class="ff-number-row">
+					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
+					<span class="ff-number"><?php echo number_format( $start ); ?></span>
+					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+				</div>
+				<?php if ( ! empty( $label ) ) : ?>
+					<span class="ff-label"><?php echo esc_html( $label ); ?></span>
+				<?php endif; ?>
+			</div>
+
+		<?php elseif ( 'layout-3' === $layout ) : ?>
+			<?php /* Inline horizontal */ ?>
+			<?php if ( $has_icon ) : ?>
+				<span class="ff-icon" aria-hidden="true"><?php echo $icon_html; ?></span>
+			<?php endif; ?>
+			<div class="ff-inline-body">
+				<div class="ff-number-row">
+					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
+					<span class="ff-number"><?php echo number_format( $start ); ?></span>
+					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+				</div>
+				<?php if ( ! empty( $label ) ) : ?>
+					<span class="ff-label"><?php echo esc_html( $label ); ?></span>
+				<?php endif; ?>
+			</div>
+
+		<?php else : ?>
+			<?php /* Default: layouts 1,2,4,7,8,9,10 */ ?>
+			<?php if ( $has_icon ) : ?>
+				<span class="ff-icon" aria-hidden="true"><?php echo $icon_html; ?></span>
+			<?php endif; ?>
+			<div class="ff-number-row">
+				<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
+				<span class="ff-number"><?php echo number_format( $start ); ?></span>
+				<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+			</div>
+			<?php if ( ! empty( $label ) ) : ?>
+				<span class="ff-label"><?php echo esc_html( $label ); ?></span>
+			<?php endif; ?>
+			<?php if ( ! empty( $description ) && in_array( $layout, [ 'layout-9', 'layout-10' ], true ) ) : ?>
+				<p class="ff-desc"><?php echo esc_html( $description ); ?></p>
+			<?php endif; ?>
+		<?php endif; ?>
+
+	</div>
+</div>

@@ -1,0 +1,211 @@
+// Feature List Widget
+.raw-addons-feature-list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+
+	.fl-item {
+		display: flex;
+		align-items: flex-start;
+		gap: .9rem;
+	}
+
+	.fl-icon-wrap {
+		flex-shrink: 0;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 8px;
+	}
+
+	.fl-icon { display: flex; align-items: center; justify-content: center; }
+
+	.fl-text { flex: 1; }
+
+	.fl-title {
+		margin: 0 0 .25rem;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.fl-desc { margin: 0; font-size: .875rem; opacity: .7; }
+
+	// ── Style 1 — Icon Left Classic ────────────────────────────────────────────
+	&.layout-1 {
+		.fl-icon-wrap { background: #eff6ff; color: #3b82f6; }
+	}
+
+	// ── Style 2 — Checkmark List ───────────────────────────────────────────────
+	&.layout-2 {
+		.fl-icon-wrap {
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			background: #dcfce7;
+			color: #16a34a;
+		}
+		.fl-title { font-weight: 500; }
+	}
+
+	// ── Style 3 — Icon Top Card Grid ───────────────────────────────────────────
+	&.layout-3 {
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+		.fl-item {
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 1.5rem;
+			border-radius: 12px;
+			border: 1px solid #e5e7eb;
+			background: #fff;
+			box-shadow: 0 2px 8px rgba(0,0,0,.05);
+			transition: box-shadow .25s, transform .25s;
+
+			&:hover {
+				box-shadow: 0 8px 24px rgba(0,0,0,.1);
+				transform: translateY(-3px);
+			}
+		}
+
+		.fl-icon-wrap {
+			background: #ede9fe;
+			color: #6c63ff;
+			margin-bottom: .5rem;
+		}
+	}
+
+	// ── Style 4 — Numbered Steps ───────────────────────────────────────────────
+	&.layout-4 {
+		counter-reset: fl-step;
+
+		.fl-item {
+			counter-increment: fl-step;
+			position: relative;
+			padding-left: 3.5rem;
+		}
+
+		.fl-icon-wrap {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background: #3b82f6;
+			color: #fff;
+			font-size: .875rem;
+			font-weight: 700;
+
+			&::before {
+				content: counter(fl-step);
+				position: absolute;
+			}
+		}
+
+		.fl-icon { display: none; }
+	}
+
+	// ── Style 5 — Large Icon + Content ────────────────────────────────────────
+	&.layout-5 {
+		.fl-icon-wrap {
+			width: 60px;
+			height: 60px;
+			border-radius: 16px;
+			font-size: 1.75rem;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			color: #fff;
+			box-shadow: 0 4px 12px rgba(108,99,255,.3);
+		}
+	}
+
+	// ── Style 6 — Inline Horizontal ────────────────────────────────────────────
+	&.layout-6 {
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+		.fl-item {
+			flex-direction: row;
+			align-items: center;
+			gap: .5rem;
+		}
+
+		.fl-icon-wrap {
+			width: 32px;
+			height: 32px;
+			border-radius: 6px;
+			background: #fef3c7;
+			color: #d97706;
+		}
+
+		.fl-desc { display: none; }
+	}
+
+	// ── Style 7 — Minimal Underline ────────────────────────────────────────────
+	&.layout-7 {
+		gap: 0;
+
+		.fl-item {
+			padding: .75rem 0;
+			border-bottom: 1px solid #f0f0f0;
+			align-items: center;
+		}
+
+		.fl-icon-wrap {
+			width: 28px;
+			height: 28px;
+			background: none;
+			color: #3b82f6;
+		}
+
+		.fl-desc { display: none; }
+	}
+
+	// ── Style 8 — Boxed Cards ──────────────────────────────────────────────────
+	&.layout-8 {
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+		.fl-item {
+			padding: 1.25rem;
+			border-radius: 10px;
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+		}
+
+		.fl-item.is-highlighted {
+			background: #eff6ff;
+			border-color: #bfdbfe;
+		}
+
+		.fl-icon-wrap { background: #fff; border: 1px solid #e2e8f0; color: #3b82f6; }
+	}
+
+	// ── Style 9 — Gradient Icon ────────────────────────────────────────────────
+	&.layout-9 {
+		$gradients: (
+			1: (135deg, #ff6b6b, #ee5a24),
+			2: (135deg, #a29bfe, #6c5ce7),
+			3: (135deg, #55efc4, #00b894),
+			4: (135deg, #fd79a8, #e84393),
+			5: (135deg, #fdcb6e, #e17055),
+		);
+
+		.fl-icon-wrap {
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			color: #fff;
+			box-shadow: 0 3px 10px rgba(0,0,0,.15);
+		}
+	}
+
+	// ── Style 10 — Two Column Grid ─────────────────────────────────────────────
+	&.layout-10 {
+		grid-template-columns: repeat(2, 1fr);
+
+		@media (max-width: 480px) { grid-template-columns: 1fr; }
+
+		.fl-icon-wrap {
+			border-radius: 50%;
+			background: #ede9fe;
+			color: #6c63ff;
+		}
+	}
+}

@@ -1,0 +1,21 @@
+.raw-addons-gradient-heading {
+	.gh-wrap {
+		display: block;
+		margin: 0;
+		line-height: 1.2;
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+	}
+
+	.gh-plain {
+		display: inline;
+	}
+
+	.gh-gradient {
+		display: inline;
+		// Gradient is applied inline via PHP render() — fallback color only.
+		color: #6c63ff;
+	}
+}

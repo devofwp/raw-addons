@@ -1,0 +1,162 @@
+// Dual Button Widget
+.raw-addons-dual-button {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+
+	.db-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: .45rem;
+		padding: .65rem 1.5rem;
+		border-radius: 6px;
+		font-weight: 600;
+		font-size: 1rem;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background .2s, color .2s, transform .15s, box-shadow .2s;
+		border: 2px solid transparent;
+
+		&:hover { transform: translateY(-2px); }
+	}
+
+	// ── Style 1 — Side by Side ─────────────────────────────────────────────────
+	&.layout-1 {
+		.db-btn-a {
+			background: #3b82f6;
+			color: #fff;
+			&:hover { background: #2563eb; box-shadow: 0 4px 14px rgba(59,130,246,.4); }
+		}
+		.db-btn-b {
+			background: #f3f4f6;
+			color: #374151;
+			&:hover { background: #e5e7eb; }
+		}
+	}
+
+	// ── Style 2 — Outline + Solid ─────────────────────────────────────────────
+	&.layout-2 {
+		.db-btn-a {
+			background: #3b82f6;
+			color: #fff;
+			&:hover { background: #2563eb; box-shadow: 0 4px 14px rgba(59,130,246,.4); }
+		}
+		.db-btn-b {
+			background: transparent;
+			color: #3b82f6;
+			border-color: #3b82f6;
+			&:hover { background: #3b82f6; color: #fff; }
+		}
+	}
+
+	// ── Style 3 — Gradient + Ghost ────────────────────────────────────────────
+	&.layout-3 {
+		.db-btn-a {
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			color: #fff;
+			border: none;
+			box-shadow: 0 4px 14px rgba(118,75,162,.35);
+			&:hover { box-shadow: 0 6px 24px rgba(118,75,162,.5); filter: brightness(1.08); }
+		}
+		.db-btn-b {
+			background: transparent;
+			color: #764ba2;
+			border-color: #764ba2;
+			&:hover { background: rgba(118,75,162,.08); }
+		}
+	}
+
+	// ── Style 4 — Icon Left Pair ──────────────────────────────────────────────
+	&.layout-4 {
+		.db-btn {
+			padding-left: 1.1rem;
+			.db-btn-icon { font-size: 1.1rem; }
+		}
+		.db-btn-a { background: #10b981; color: #fff; &:hover { background: #059669; } }
+		.db-btn-b { background: #f59e0b; color: #fff; &:hover { background: #d97706; } }
+	}
+
+	// ── Style 5 — Stacked ─────────────────────────────────────────────────────
+	&.layout-5 {
+		flex-direction: column;
+		align-items: stretch;
+
+		.db-btn { justify-content: center; }
+		.db-btn-a { background: #3b82f6; color: #fff; &:hover { background: #2563eb; } }
+		.db-btn-b { background: #f3f4f6; color: #374151; &:hover { background: #e5e7eb; } }
+	}
+
+	// ── Style 6 — Pill Rounded ────────────────────────────────────────────────
+	&.layout-6 {
+		.db-btn { border-radius: 50px; padding: .65rem 2rem; }
+		.db-btn-a { background: #6366f1; color: #fff; &:hover { background: #4f46e5; box-shadow: 0 4px 14px rgba(99,102,241,.4); } }
+		.db-btn-b { background: transparent; color: #6366f1; border-color: #6366f1; &:hover { background: #6366f1; color: #fff; } }
+	}
+
+	// ── Style 7 — Border Accent ───────────────────────────────────────────────
+	&.layout-7 {
+		.db-btn {
+			border-bottom-width: 3px;
+			border-radius: 4px;
+		}
+		.db-btn-a {
+			background: #fff;
+			color: #3b82f6;
+			border-color: rgba(59,130,246,.3);
+			border-bottom-color: #3b82f6;
+			&:hover { background: #eff6ff; }
+		}
+		.db-btn-b {
+			background: #fff;
+			color: #6b7280;
+			border-color: rgba(107,114,128,.2);
+			border-bottom-color: #6b7280;
+			&:hover { background: #f9fafb; }
+		}
+	}
+
+	// ── Style 8 — Dark + Light ────────────────────────────────────────────────
+	&.layout-8 {
+		.db-btn-a { background: #111; color: #fff; border-radius: 8px; &:hover { background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.3); } }
+		.db-btn-b { background: #f3f4f6; color: #374151; border-radius: 8px; &:hover { background: #e5e7eb; } }
+	}
+
+	// ── Style 9 — Arrow Pair ──────────────────────────────────────────────────
+	&.layout-9 {
+		.db-btn {
+			position: relative;
+			padding-right: 2.2rem;
+
+			&::after {
+				content: '→';
+				position: absolute;
+				right: .8rem;
+				transition: right .2s;
+			}
+			&:hover::after { right: .55rem; }
+		}
+		.db-btn-a { background: #3b82f6; color: #fff; &:hover { background: #2563eb; } }
+		.db-btn-b { background: transparent; color: #374151; border-color: #d1d5db; &:hover { border-color: #9ca3af; } }
+	}
+
+	// ── Style 10 — Neon + Minimal ─────────────────────────────────────────────
+	&.layout-10 {
+		.db-btn-a {
+			background: transparent;
+			color: #00ff96;
+			border-color: #00ff96;
+			box-shadow: 0 0 10px rgba(0,255,150,.3), inset 0 0 10px rgba(0,255,150,.05);
+			&:hover { background: rgba(0,255,150,.1); box-shadow: 0 0 20px rgba(0,255,150,.6); }
+		}
+		.db-btn-b {
+			background: transparent;
+			color: #9ca3af;
+			border: none;
+			text-decoration: underline;
+			padding-left: .5rem;
+			padding-right: .5rem;
+			&:hover { color: #374151; transform: none; }
+		}
+	}
+}

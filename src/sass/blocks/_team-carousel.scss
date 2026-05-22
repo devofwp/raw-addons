@@ -1,0 +1,210 @@
+// Team Carousel Widget
+.tc-wrap { position: relative; }
+
+.tc-card {
+	overflow: hidden;
+	background: #fff;
+	border-radius: 12px;
+	transition: transform .3s ease, box-shadow .3s ease;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+
+	&:hover { transform: translateY(-4px); }
+}
+
+.tc-photo-wrap {
+	position: relative;
+	overflow: hidden;
+	line-height: 0;
+}
+
+.tc-photo {
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+	display: block;
+	transition: transform .5s ease;
+}
+.tc-card:hover .tc-photo { transform: scale(1.05); }
+
+.tc-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(59,130,246,.88);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+	opacity: 0;
+	transition: opacity .35s ease;
+}
+.tc-card:hover .tc-overlay { opacity: 1; }
+
+.tc-body {
+	padding: 16px 20px;
+	flex: 1;
+}
+
+.tc-horizontal {
+	display: flex;
+	gap: 0;
+	.tc-photo-wrap { flex-shrink: 0; width: 120px; }
+	.tc-photo { height: 100%; border-radius: 0; }
+	.tc-body { padding: 20px; }
+}
+
+.tc-name {
+	margin: 0 0 4px;
+	font-weight: 700;
+	font-size: 1rem;
+}
+
+.tc-name-link {
+	text-decoration: none;
+	color: inherit;
+}
+
+.tc-position {
+	font-size: .85rem;
+	color: #64748b;
+	margin: 0 0 8px;
+}
+
+.tc-bio {
+	font-size: .875rem;
+	color: #64748b;
+	line-height: 1.6;
+	margin: 0 0 12px;
+}
+
+.tc-social {
+	display: flex;
+	gap: 10px;
+	padding: 12px 20px;
+	flex-wrap: wrap;
+	border-top: 1px solid #f1f5f9;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px; height: 32px;
+		border-radius: 50%;
+		background: #f1f5f9;
+		color: #475569;
+		font-size: .85rem;
+		text-decoration: none;
+		transition: background .25s, color .25s;
+		&:hover { background: #3b82f6; color: #fff; }
+	}
+}
+
+// Layout overrides
+.tc-wrap {
+
+	// layout-2 — circle avatar
+	&.tc-layout-2 {
+		.tc-photo-wrap { display: flex; justify-content: center; padding: 24px 0 0; }
+		.tc-photo {
+			width: 100px; height: 100px;
+			border-radius: 50%;
+			object-fit: cover;
+		}
+		.tc-body { text-align: center; }
+		.tc-social { justify-content: center; border-top: none; }
+	}
+
+	// layout-4 — overlay reveal
+	&.tc-layout-4 {
+		.tc-overlay {
+			.tc-bio { color: rgba(255,255,255,.9); font-size: .875rem; }
+		}
+	}
+
+	// layout-5 — minimal clean
+	&.tc-layout-5 {
+		.tc-card {
+			background: transparent;
+			border-radius: 0;
+			box-shadow: none;
+			&:hover { transform: none; }
+		}
+		.tc-photo { border-radius: 8px; }
+		.tc-body { padding: 12px 0; }
+		.tc-social { padding: 8px 0; border-top: none; }
+	}
+
+	// layout-6 — dark card
+	&.tc-layout-6 {
+		.tc-card { background: #1e293b; }
+		.tc-name { color: #f1f5f9; }
+		.tc-position { color: #94a3b8; }
+		.tc-bio { color: #94a3b8; }
+		.tc-social {
+			border-top-color: rgba(255,255,255,.08);
+			a { background: rgba(255,255,255,.1); color: #cbd5e1; }
+		}
+	}
+
+	// layout-7 — border accent
+	&.tc-layout-7 {
+		.tc-card {
+			border-top: 4px solid #3b82f6;
+		}
+	}
+
+	// layout-8 — glassmorphism
+	&.tc-layout-8 {
+		.tc-card {
+			background: rgba(255,255,255,.12);
+			backdrop-filter: blur(16px);
+			border: 1px solid rgba(255,255,255,.2);
+			box-shadow: 0 8px 32px rgba(0,0,0,.12);
+		}
+		.tc-name { color: #f1f5f9; }
+		.tc-position { color: rgba(255,255,255,.7); }
+		.tc-social { border-top-color: rgba(255,255,255,.15); }
+	}
+
+	// layout-9 — full-width banner (1 per view recommended)
+	&.tc-layout-9 {
+		.tc-card {
+			flex-direction: row;
+			border-radius: 16px;
+			overflow: hidden;
+		}
+		.tc-photo-wrap { width: 45%; flex-shrink: 0; }
+		.tc-photo { height: 100%; border-radius: 0; }
+		.tc-body { padding: 40px; justify-content: center; display: flex; flex-direction: column; }
+		.tc-name { font-size: 1.5rem; }
+		@media (max-width: 640px) {
+			.tc-card { flex-direction: column; }
+			.tc-photo-wrap { width: 100%; }
+		}
+	}
+
+	// layout-10 — social focus
+	&.tc-layout-10 {
+		.tc-social {
+			padding: 16px 20px;
+			justify-content: center;
+			background: #f8fafc;
+			gap: 14px;
+			a { width: 38px; height: 38px; font-size: 1rem; }
+		}
+	}
+}
+
+.tc-wrap {
+	.swiper-button-next,
+	.swiper-button-prev {
+		width: 40px; height: 40px;
+		border-radius: 50%;
+		background: rgba(255,255,255,.9);
+		color: #1e293b;
+		box-shadow: 0 2px 8px rgba(0,0,0,.12);
+		&::after { font-size: 14px; font-weight: 700; }
+	}
+}

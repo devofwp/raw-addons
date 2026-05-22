@@ -1,0 +1,113 @@
+// Creative Slider Widget
+.cs-wrap {
+	position: relative;
+	overflow: visible; // Swiper 3D effects need overflow visible on wrapper
+
+	// Cube / Cards / Flip effects need perspective
+	&.cs-layout-1,
+	&.cs-layout-2,
+	&.cs-layout-4 {
+		.swiper { perspective: 1200px; }
+	}
+}
+
+.cs-slide {
+	position: relative;
+	overflow: hidden;
+	line-height: 0;
+
+	img {
+		width: 100%;
+		height: 480px;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.cs-link { display: block; text-decoration: none; }
+
+.cs-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0,0,0,.4);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-start;
+	padding: 24px 28px;
+	opacity: 0;
+	transition: opacity .35s ease;
+}
+
+.cs-slide:hover .cs-overlay { opacity: 1; }
+
+.cs-title {
+	color: #fff;
+	font-weight: 700;
+	font-size: 1.1rem;
+	margin: 0 0 6px;
+}
+
+.cs-caption {
+	color: rgba(255,255,255,.8);
+	font-size: .875rem;
+	margin: 0;
+}
+
+// Layout-specific overrides
+.cs-wrap {
+
+	// layout-1 — 3D cube
+	&.cs-layout-1 {
+		.swiper { overflow: visible; }
+	}
+
+	// layout-2 — card flip
+	&.cs-layout-2 {
+		.swiper { overflow: visible; }
+		.cs-slide img { border-radius: 8px; }
+	}
+
+	// layout-3 — coverflow
+	&.cs-layout-3 {
+		.swiper { padding: 40px 0; }
+		.cs-slide { transition: transform .4s ease; }
+	}
+
+	// layout-4 — cards stack
+	&.cs-layout-4 {
+		.swiper { overflow: visible; padding-bottom: 50px; }
+		.cs-slide img { border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+	}
+
+	// layout-5 — fade zoom (scale active slide)
+	&.cs-layout-5 {
+		.swiper-slide { transition: transform .5s ease, opacity .5s ease; transform: scale(.9); opacity: .6; }
+		.swiper-slide-active { transform: scale(1); opacity: 1; }
+	}
+
+	// layouts 6–10 — creative effects (minimal overrides, effect handles animation)
+	&.cs-layout-6,
+	&.cs-layout-7,
+	&.cs-layout-8,
+	&.cs-layout-9,
+	&.cs-layout-10 {
+		.swiper { overflow: visible; }
+		.cs-overlay { opacity: 1; }
+	}
+}
+
+// Nav
+.cs-wrap {
+	.swiper-button-next,
+	.swiper-button-prev {
+		width: 44px; height: 44px;
+		border-radius: 50%;
+		background: rgba(255,255,255,.9);
+		color: #1e293b;
+		box-shadow: 0 2px 12px rgba(0,0,0,.12);
+		&::after { font-size: 15px; font-weight: 700; }
+	}
+	.swiper-pagination-bullet { background: #cbd5e1; opacity: 1; }
+	.swiper-pagination-bullet-active { background: #3b82f6; }
+}

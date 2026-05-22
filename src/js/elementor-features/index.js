@@ -21,6 +21,32 @@ import { initWrapperLinks } from './modules/wrapper-link';
 import { initParticles } from './modules/particles';
 import { initSticky } from './modules/sticky';
 import { initAnimations } from './modules/animation';
+import { initOffCanvas } from './modules/off-canvas';
+import { initOnePageNav } from './modules/one-page-nav';
+import { initFlipBox } from './modules/flip-box';
+import { initCountdown } from './modules/countdown';
+import { initAdvancedAccordion } from './modules/advanced-accordion';
+import { initAdvancedTab } from './modules/advanced-tab';
+import { initLightBox } from './modules/light-box';
+import { initTableOfContent } from './modules/table-of-content';
+import { initSourceCode } from './modules/source-code';
+import { initAgeGate } from './modules/age-gate';
+import { initAdvancedGoogleMap } from './modules/advanced-google-map';
+import { initCreativeButton } from './modules/creative-button';
+import { initTitleTips } from './modules/title-tips';
+import { initFunFactor } from './modules/fun-factor';
+import { initTextScroll } from './modules/text-scroll';
+import { initScrollingImage } from './modules/scrolling-image';
+import { initImageHoverEffect } from './modules/image-hover-effect';
+import { initImageSwap } from './modules/image-swap';
+import { initPhotoStack } from './modules/photo-stack';
+import { initSingleImageScroll } from './modules/single-image-scroll';
+import { initJustifiedGrid } from './modules/justified-grid';
+import { initLoopTab } from './modules/loop-tab';
+import { initMultiScroll } from './modules/multi-scroll';
+import { initScrollTabs } from './modules/scroll-tabs';
+import { initScrollSequence } from './modules/scroll-sequence';
+import { initLordIcon } from './modules/lord-icon';
 
 function mountAll( scope ) {
 	const root = scope && scope.nodeType ? scope : document;
@@ -28,6 +54,32 @@ function mountAll( scope ) {
 	initParticles( root );
 	initSticky( root );
 	initAnimations( root );
+	initOffCanvas( root );
+	initOnePageNav( root );
+	initFlipBox( root );
+	initCountdown( root );
+	initAdvancedAccordion( root );
+	initAdvancedTab( root );
+	initLightBox( root );
+	initTableOfContent( root );
+	initSourceCode( root );
+	initAgeGate( root );
+	initAdvancedGoogleMap( root );
+	initCreativeButton( root );
+	initTitleTips( root );
+	initFunFactor( root );
+	initTextScroll( root );
+	initScrollingImage( root );
+	initImageHoverEffect( root );
+	initImageSwap( root );
+	initPhotoStack( root );
+	initSingleImageScroll( root );
+	initJustifiedGrid( root );
+	initLoopTab( root );
+	initMultiScroll( root );
+	initScrollTabs( root );
+	initScrollSequence( root );
+	initLordIcon( root );
 }
 
 if ( document.readyState === 'loading' ) {

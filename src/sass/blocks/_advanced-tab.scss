@@ -1,0 +1,289 @@
+// Advanced Tab Widget
+.raw-addons-advanced-tab {
+	.at-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-bottom: 0;
+	}
+
+	.at-tab {
+		display: inline-flex;
+		align-items: center;
+		gap: .4rem;
+		padding: .6rem 1.2rem;
+		background: none;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: inherit;
+		font-family: inherit;
+		transition: background .2s, color .2s;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	&.tab-icon-top .at-tab {
+		flex-direction: column;
+		gap: .25rem;
+	}
+
+	.at-panels { }
+
+	.at-panel {
+		padding: 1.25rem;
+		&[hidden] { display: none; }
+	}
+
+	// ── Style 1 — Horizontal Top ────────────────────────────────────────────────
+	&.layout-1 {
+		.at-nav {
+			border-bottom: 2px solid #e5e7eb;
+		}
+
+		.at-tab {
+			border-radius: 4px 4px 0 0;
+			color: #6b7280;
+
+			&.is-active {
+				color: #3b82f6;
+				border-bottom: 2px solid #3b82f6;
+				margin-bottom: -2px;
+			}
+		}
+	}
+
+	// ── Style 2 — Vertical Left ─────────────────────────────────────────────────
+	&.layout-2 {
+		display: flex;
+		align-items: flex-start;
+		gap: 0;
+
+		.at-nav {
+			flex-direction: column;
+			flex-wrap: nowrap;
+			border-bottom: none;
+			border-right: 2px solid #e5e7eb;
+			min-width: 160px;
+			gap: 2px;
+			margin-bottom: 0;
+			margin-right: 0;
+		}
+
+		.at-tab {
+			border-radius: 4px 0 0 4px;
+			color: #6b7280;
+			justify-content: flex-start;
+
+			&.is-active {
+				color: #3b82f6;
+				background: #eff6ff;
+				border-right: 2px solid #3b82f6;
+				margin-right: -2px;
+			}
+		}
+
+		.at-panels { flex: 1; }
+	}
+
+	// ── Style 3 — Pill / Rounded ────────────────────────────────────────────────
+	&.layout-3 {
+		.at-nav {
+			background: #f3f4f6;
+			border-radius: 50px;
+			padding: 4px;
+			gap: 0;
+			border: none;
+			display: inline-flex;
+			margin-bottom: 1rem;
+		}
+
+		.at-tab {
+			border-radius: 50px;
+			color: #6b7280;
+			padding: .5rem 1.25rem;
+
+			&.is-active {
+				background: #fff;
+				color: #111;
+				box-shadow: 0 1px 4px rgba(0,0,0,.12);
+			}
+		}
+	}
+
+	// ── Style 4 — Icon + Label ──────────────────────────────────────────────────
+	&.layout-4 {
+		.at-nav {
+			border-bottom: 2px solid #e5e7eb;
+			gap: 4px;
+		}
+
+		.at-tab {
+			flex-direction: column;
+			gap: .25rem;
+			padding: .75rem 1rem;
+			color: #6b7280;
+			border-radius: 4px 4px 0 0;
+
+			.at-tab-icon { font-size: 1.25rem; }
+
+			&.is-active {
+				color: #6c63ff;
+				border-bottom: 2px solid #6c63ff;
+				margin-bottom: -2px;
+			}
+		}
+	}
+
+	// ── Style 5 — Bottom Tabs ───────────────────────────────────────────────────
+	&.layout-5 {
+		display: flex;
+		flex-direction: column-reverse;
+
+		.at-nav {
+			border-top: 2px solid #e5e7eb;
+			border-bottom: none;
+			margin-top: 0;
+		}
+
+		.at-tab {
+			border-radius: 0 0 4px 4px;
+			color: #6b7280;
+
+			&.is-active {
+				color: #3b82f6;
+				border-top: 2px solid #3b82f6;
+				margin-top: -2px;
+			}
+		}
+	}
+
+	// ── Style 6 — Gradient Underline ────────────────────────────────────────────
+	&.layout-6 {
+		.at-nav {
+			border-bottom: 2px solid #e5e7eb;
+		}
+
+		.at-tab {
+			color: #6b7280;
+			position: relative;
+			border-radius: 0;
+
+			&::after {
+				content: '';
+				position: absolute;
+				bottom: -2px;
+				left: 0;
+				right: 0;
+				height: 2px;
+				background: linear-gradient(90deg, #667eea, #764ba2);
+				transform: scaleX(0);
+				transition: transform .25s ease;
+			}
+
+			&.is-active {
+				color: #764ba2;
+				&::after { transform: scaleX(1); }
+			}
+		}
+	}
+
+	// ── Style 7 — Boxed Filled ──────────────────────────────────────────────────
+	&.layout-7 {
+		.at-nav {
+			border: none;
+			gap: 4px;
+			margin-bottom: 1rem;
+		}
+
+		.at-tab {
+			background: #f3f4f6;
+			color: #374151;
+			border-radius: 6px;
+			font-weight: 500;
+
+			&.is-active {
+				background: #3b82f6;
+				color: #fff;
+			}
+		}
+	}
+
+	// ── Style 8 — Minimal Text ──────────────────────────────────────────────────
+	&.layout-8 {
+		.at-nav {
+			border-bottom: 1px solid #e5e7eb;
+			gap: 1.5rem;
+		}
+
+		.at-tab {
+			padding: .6rem 0;
+			color: #9ca3af;
+			border-radius: 0;
+			font-weight: 500;
+
+			&.is-active {
+				color: #111;
+			}
+		}
+	}
+
+	// ── Style 9 — Card Tabs ─────────────────────────────────────────────────────
+	&.layout-9 {
+		.at-nav {
+			border: none;
+			gap: 8px;
+			margin-bottom: 1rem;
+		}
+
+		.at-tab {
+			border: 1px solid #e5e7eb;
+			border-radius: 10px;
+			background: #fff;
+			color: #374151;
+			box-shadow: 0 1px 3px rgba(0,0,0,.06);
+
+			&.is-active {
+				border-color: #3b82f6;
+				box-shadow: 0 2px 8px rgba(59,130,246,.2);
+				color: #3b82f6;
+			}
+		}
+
+		.at-panel {
+			border: 1px solid #e5e7eb;
+			border-radius: 10px;
+			box-shadow: 0 2px 12px rgba(0,0,0,.06);
+		}
+	}
+
+	// ── Style 10 — Segmented Control ────────────────────────────────────────────
+	&.layout-10 {
+		.at-nav {
+			border: 1px solid #d1d5db;
+			border-radius: 8px;
+			padding: 3px;
+			gap: 0;
+			display: inline-flex;
+			background: #f9fafb;
+			margin-bottom: 1rem;
+		}
+
+		.at-tab {
+			border-radius: 5px;
+			color: #6b7280;
+			font-size: .875rem;
+			font-weight: 500;
+			transition: background .15s, color .15s, box-shadow .15s;
+
+			&.is-active {
+				background: #fff;
+				color: #111;
+				box-shadow: 0 1px 3px rgba(0,0,0,.15);
+			}
+		}
+	}
+}

@@ -1,0 +1,56 @@
+// Advanced Google Map widget
+.raw-addons-advanced-google-map {
+  .agm-canvas {
+    width: 100%;
+    height: 420px;
+    display: block;
+  }
+
+  .agm-info-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: .9rem;
+    .agm-info-icon { color: #3b82f6; flex-shrink: 0; margin-top: 2px; }
+    strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    p { margin: 0; color: #6b7280; font-size: .85rem; }
+  }
+
+  // Style 1 — Standard (default)
+
+  // Style 2 — Bordered Frame
+  &.layout-2 { border: 2px solid #e5e7eb; border-radius: 6px; overflow: hidden; }
+
+  // Style 3 — Shadow Card
+  &.layout-3 { border-radius: 10px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+
+  // Style 4 — Rounded
+  &.layout-4 { border-radius: 20px; overflow: hidden; }
+
+  // Style 5 — With Info Panel (rendered in PHP)
+
+  // Style 6 — Greyscale Filter
+  &.layout-6 .agm-canvas { filter: grayscale(100%); }
+
+  // Style 7 — Dark Map (custom JSON applied via JS)
+  &.layout-7 { background: #212121; }
+
+  // Style 8 — Satellite View (mapType set in cfg)
+
+  // Style 9 — Minimal Neon
+  &.layout-9 {
+    background: #0a0a2e;
+    border-radius: 8px;
+    overflow: hidden;
+    .agm-canvas { border: 1px solid #00f2fe44; }
+  }
+
+  // Style 10 — Full Bleed
+  &.layout-10 {
+    .agm-canvas { height: 60vh; }
+    margin-inline: calc(-1 * var(--page-padding, 0px));
+  }
+}

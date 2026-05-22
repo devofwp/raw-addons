@@ -1,0 +1,83 @@
+.raw-addons-off-canvas {
+	display: inline-block;
+
+	// ── Trigger Button ──
+	.oc-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 22px;
+		border: 1px solid #6c63ff;
+		background: #6c63ff;
+		color: #fff;
+		font-size: 14px;
+		font-weight: 600;
+		border-radius: 5px;
+		cursor: pointer;
+		transition: background 0.25s, color 0.25s;
+		&:hover { background: darken(#6c63ff, 8%); }
+
+		.oc-trigger-icon {
+			display: inline-flex;
+			align-items: center;
+			i, svg { font-size: 1em; }
+		}
+	}
+
+	// ── Overlay ──
+	.oc-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(0,0,0,0.5);
+		z-index: 9998;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s, visibility 0.3s;
+	}
+
+	// ── Panel ──
+	.oc-panel {
+		position: fixed;
+		z-index: 9999;
+		background: #fff;
+		overflow-y: auto;
+		transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+		display: flex;
+		flex-direction: column;
+
+		&.pos-left  { top: 0; left: 0; bottom: 0; width: 340px; transform: translateX(-100%); }
+		&.pos-right { top: 0; right: 0; bottom: 0; width: 340px; transform: translateX(100%); }
+		&.pos-top    { top: 0; left: 0; right: 0; height: auto; min-height: 200px; transform: translateY(-100%); }
+		&.pos-bottom { bottom: 0; left: 0; right: 0; height: auto; min-height: 200px; transform: translateY(100%); }
+	}
+
+	.oc-close {
+		align-self: flex-end;
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		font-size: 20px;
+		padding: 12px 16px;
+		line-height: 1;
+		color: inherit;
+		transition: opacity 0.2s;
+		&:hover { opacity: 0.6; }
+	}
+
+	.oc-content {
+		padding: 0 24px 24px;
+		flex: 1;
+	}
+
+	// ── Open State (toggled by JS) ──
+	&.is-open {
+		.oc-overlay {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.oc-panel {
+			transform: translate(0, 0) !important;
+		}
+	}
+}

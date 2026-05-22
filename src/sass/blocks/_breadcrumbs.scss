@@ -1,0 +1,150 @@
+// Breadcrumbs Widget
+.raw-addons-breadcrumbs {
+	nav {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: .25rem;
+	}
+
+	.bc-item {
+		display: inline-flex;
+		align-items: center;
+		gap: .3rem;
+		font-size: .875rem;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+			transition: color .2s;
+			&:hover { text-decoration: underline; }
+		}
+
+		&.is-current {
+			opacity: .6;
+			pointer-events: none;
+		}
+	}
+
+	.bc-icon { display: inline-flex; align-items: center; }
+	.bc-sep  { opacity: .4; user-select: none; }
+
+	// ── Style 1 — Classic Slash ────────────────────────────────────────────────
+	&.layout-1 {
+		// defaults
+	}
+
+	// ── Style 2 — Arrow Separated ──────────────────────────────────────────────
+	&.layout-2 {
+		.bc-sep { opacity: .5; }
+		nav { gap: .15rem; }
+	}
+
+	// ── Style 3 — Chevron Path ─────────────────────────────────────────────────
+	&.layout-3 {
+		nav {
+			background: #f9fafb;
+			border-radius: 6px;
+			padding: .5rem 1rem;
+		}
+		.bc-item a { color: #374151; }
+		.bc-item.is-current span { color: #3b82f6; opacity: 1; }
+	}
+
+	// ── Style 4 — Pills ────────────────────────────────────────────────────────
+	&.layout-4 {
+		.bc-item {
+			background: #f3f4f6;
+			border-radius: 50px;
+			padding: .2rem .75rem;
+			font-size: .8rem;
+
+			&.is-current {
+				background: #3b82f6;
+				color: #fff;
+				opacity: 1;
+			}
+		}
+
+		.bc-sep { display: none; }
+		nav     { gap: .4rem; }
+	}
+
+	// ── Style 5 — Minimal Dots ─────────────────────────────────────────────────
+	&.layout-5 {
+		.bc-sep {
+			display: inline-block;
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: currentColor;
+			opacity: .35;
+			font-size: 0;
+			margin: 0 .15rem;
+			vertical-align: middle;
+		}
+
+		.bc-item.is-current span { font-weight: 600; }
+	}
+
+	// ── Style 6 — Icon Separator ───────────────────────────────────────────────
+	&.layout-6 {
+		.bc-item a { font-weight: 500; }
+		.bc-item.is-current { opacity: .7; }
+	}
+
+	// ── Style 7 — Step Arrows ──────────────────────────────────────────────────
+	&.layout-7 {
+		nav { gap: 0; }
+
+		.bc-item {
+			padding: .3rem .9rem .3rem 1.4rem;
+			background: #f3f4f6;
+			clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+			margin-left: -2px;
+
+			&:first-child {
+				clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+				padding-left: .9rem;
+			}
+
+			&.is-current {
+				background: #3b82f6;
+				color: #fff;
+				opacity: 1;
+			}
+		}
+
+		.bc-sep { display: none; }
+	}
+
+	// ── Style 8 — Bordered Box ─────────────────────────────────────────────────
+	&.layout-8 {
+		border: 1px solid #e5e7eb;
+		border-radius: 6px;
+		padding: .6rem 1rem;
+		display: inline-block;
+	}
+
+	// ── Style 9 — Filled Background ────────────────────────────────────────────
+	&.layout-9 {
+		background: #1e293b;
+		padding: .75rem 1.25rem;
+		border-radius: 8px;
+
+		.bc-item a    { color: rgba(255,255,255,.75); }
+		.bc-item.is-current span { color: #fff; }
+		.bc-sep       { color: rgba(255,255,255,.35); opacity: 1; }
+	}
+
+	// ── Style 10 — Underline Active ────────────────────────────────────────────
+	&.layout-10 {
+		.bc-item.is-current {
+			opacity: 1;
+			span {
+				border-bottom: 2px solid currentColor;
+				padding-bottom: 1px;
+			}
+		}
+	}
+}

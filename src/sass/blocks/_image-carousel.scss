@@ -1,0 +1,183 @@
+// Image Carousel Widget
+.ic-wrap { position: relative; }
+
+.ic-card {
+	overflow: hidden;
+	position: relative;
+}
+
+.ic-figure {
+	position: relative;
+	overflow: hidden;
+	line-height: 0;
+}
+
+.ic-img {
+	width: 100%;
+	height: 280px;
+	object-fit: cover;
+	display: block;
+	transition: transform .5s ease;
+}
+
+.ic-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+	opacity: 0;
+	transition: opacity .35s ease;
+	background: rgba(0,0,0,.45);
+}
+
+.ic-link {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+}
+
+.ic-title {
+	font-weight: 700;
+	margin-bottom: .25rem;
+}
+
+.ic-caption {
+	font-size: .875rem;
+	margin: 0;
+}
+
+.ic-body {
+	padding: 12px 16px;
+}
+
+// Hover triggers
+.ic-card:hover .ic-img          { transform: scale(1.06); }
+.ic-card:hover .ic-overlay      { opacity: 1; }
+
+// Layout-specific
+.ic-wrap {
+
+	// layout-1 — clean slide
+	&.ic-layout-1 {
+		.ic-card { border-radius: 8px; overflow: hidden; }
+	}
+
+	// layout-2 — overlay caption
+	&.ic-layout-2 {
+		.ic-overlay { justify-content: flex-end; align-items: flex-start; padding: 20px; }
+		.ic-title { color: #fff; font-size: 1rem; }
+		.ic-caption { color: rgba(255,255,255,.85); }
+	}
+
+	// layout-3 — caption below
+	&.ic-layout-3 {
+		.ic-body { background: #fff; }
+		.ic-title { color: #1e293b; font-size: .95rem; }
+		.ic-caption { color: #64748b; margin-top: 4px; }
+	}
+
+	// layout-4 — zoom on hover (overlay stays hidden, just scale)
+	&.ic-layout-4 {
+		.ic-img { transition: transform .6s cubic-bezier(.25,.46,.45,.94); }
+		.ic-card:hover .ic-img { transform: scale(1.1); }
+	}
+
+	// layout-5 — polaroid frame
+	&.ic-layout-5 {
+		.ic-card {
+			background: #fff;
+			padding: 10px 10px 36px;
+			box-shadow: 0 4px 20px rgba(0,0,0,.12);
+			transform: rotate(-1deg);
+			transition: transform .3s ease;
+			&:hover { transform: rotate(0deg) scale(1.02); }
+		}
+		.ic-img { height: 220px; }
+		.ic-body {
+			text-align: center;
+			padding: 8px 4px 0;
+			.ic-title { font-family: 'Caveat', cursive, sans-serif; font-size: 1rem; color: #475569; }
+		}
+	}
+
+	// layout-6 — glassmorphism overlay
+	&.ic-layout-6 {
+		.ic-overlay {
+			background: rgba(255,255,255,.12);
+			backdrop-filter: blur(10px);
+			opacity: 1;
+			justify-content: flex-end;
+			align-items: flex-start;
+			padding: 20px;
+			border-top: 1px solid rgba(255,255,255,.2);
+		}
+		.ic-title { color: #fff; }
+	}
+
+	// layout-7 — dark cinematic
+	&.ic-layout-7 {
+		.ic-card { background: #0f172a; }
+		.ic-img { opacity: .85; filter: grayscale(.3); }
+		.ic-overlay {
+			background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 60%);
+			justify-content: flex-end;
+			align-items: flex-start;
+			opacity: 1;
+			padding: 20px;
+		}
+		.ic-title, .ic-caption { color: #fff; }
+	}
+
+	// layout-8 — rounded card
+	&.ic-layout-8 {
+		.ic-card {
+			border-radius: 20px;
+			box-shadow: 0 8px 30px rgba(0,0,0,.1);
+		}
+		.ic-img { border-radius: 20px 20px 0 0; }
+		.ic-body { padding: 16px 20px; }
+	}
+
+	// layout-9 — split caption (overlay stays bottom half)
+	&.ic-layout-9 {
+		.ic-overlay {
+			top: auto;
+			height: 50%;
+			background: linear-gradient(to top, rgba(0,0,0,.9), transparent);
+			justify-content: flex-end;
+			align-items: flex-start;
+			opacity: 1;
+			padding: 16px;
+		}
+		.ic-title { color: #fff; font-size: .9rem; }
+		.ic-caption { color: rgba(255,255,255,.75); font-size: .8rem; }
+	}
+
+	// layout-10 — minimal strip
+	&.ic-layout-10 {
+		.ic-img { height: 200px; }
+		.ic-body {
+			padding: 10px 0;
+			border-bottom: 2px solid #3b82f6;
+		}
+		.ic-title { font-size: .875rem; font-weight: 600; color: #1e293b; }
+		.ic-caption { color: #64748b; font-size: .8rem; }
+	}
+}
+
+// Swiper nav overrides for ic-wrap
+.ic-wrap {
+	.swiper-button-next,
+	.swiper-button-prev {
+		width: 40px; height: 40px;
+		border-radius: 50%;
+		background: rgba(255,255,255,.9);
+		color: #1e293b;
+		box-shadow: 0 2px 8px rgba(0,0,0,.15);
+		&::after { font-size: 14px; font-weight: 700; }
+	}
+}

@@ -1,0 +1,257 @@
+// ─── Creative Button ─────────────────────────────────────────────────────────
+.raw-addons-creative-button {
+	.cb-wrap {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.cb-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		position: relative;
+		overflow: hidden;
+		text-decoration: none;
+		font-weight: 600;
+		cursor: pointer;
+		transition: all .3s ease;
+
+		// Sizes
+		&.cb-size-sm  { padding: 8px 18px;  font-size: .85rem; }
+		&.cb-size-md  { padding: 12px 28px; font-size: 1rem; }
+		&.cb-size-lg  { padding: 16px 38px; font-size: 1.1rem; }
+		&.cb-size-xl  { padding: 20px 48px; font-size: 1.25rem; }
+	}
+
+	.cb-icon { transition: transform .3s ease; }
+
+	// Layout 1 — Liquid Fill (fluid sweep from left)
+	.cb-btn.layout-1 {
+		background-color: transparent;
+		color: #3b82f6;
+		border: 2px solid #3b82f6;
+		border-radius: 6px;
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background-color: #3b82f6;
+			transform: translateX(-100%) skewX(-10deg);
+			transition: transform .45s cubic-bezier(.4,0,.2,1);
+			z-index: 0;
+		}
+		span { position: relative; z-index: 1; }
+		&:hover {
+			color: #fff;
+			&::before { transform: translateX(0) skewX(0deg); }
+		}
+	}
+
+	// Layout 2 — Shimmer Sweep
+	.cb-btn.layout-2 {
+		background-color: #3b82f6;
+		color: #fff;
+		border-radius: 6px;
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0; left: -75%;
+			width: 50%; height: 100%;
+			background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+			transform: skewX(-20deg);
+			transition: none;
+		}
+		&:hover::after { animation: cb-shimmer .65s ease forwards; }
+	}
+	@keyframes cb-shimmer {
+		0%   { left: -75%; }
+		100% { left: 125%; }
+	}
+
+	// Layout 3 — Border Draw (4-side outline draw)
+	.cb-btn.layout-3 {
+		background: transparent;
+		color: #3b82f6;
+		border-radius: 4px;
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			transition: width .2s ease, height .2s ease;
+		}
+		&::before {
+			top: 0; left: 0;
+			width: 0; height: 2px;
+			background-color: #3b82f6;
+		}
+		&::after {
+			bottom: 0; right: 0;
+			width: 0; height: 2px;
+			background-color: #3b82f6;
+		}
+		.cb-text {
+			&::before, &::after {
+				content: '';
+				position: absolute;
+				transition: height .2s ease .2s;
+			}
+			&::before {
+				top: 0; right: 0;
+				width: 2px; height: 0;
+				background-color: #3b82f6;
+			}
+			&::after {
+				bottom: 0; left: 0;
+				width: 2px; height: 0;
+				background-color: #3b82f6;
+			}
+		}
+		&:hover {
+			&::before, &::after { width: 100%; }
+			.cb-text::before, .cb-text::after { height: 100%; }
+		}
+	}
+
+	// Layout 4 — Split Reveal (text slides up/down)
+	.cb-btn.layout-4 {
+		background-color: #3b82f6;
+		color: #fff;
+		border-radius: 6px;
+		flex-direction: column;
+		height: 48px;
+		overflow: hidden;
+		.cb-text-top, .cb-text-bottom {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			width: 100%;
+			transition: transform .35s cubic-bezier(.4,0,.2,1);
+		}
+		.cb-text-top    { transform: translateY(0); }
+		.cb-text-bottom { transform: translateY(100%); }
+		&:hover {
+			.cb-text-top    { transform: translateY(-100%); }
+			.cb-text-bottom { transform: translateY(-100%); }
+		}
+	}
+
+	// Layout 5 — Neon Glow
+	.cb-btn.layout-5 {
+		background: transparent;
+		color: #a855f7;
+		border: 2px solid #a855f7;
+		border-radius: 6px;
+		box-shadow: 0 0 8px rgba(168,85,247,.3);
+		transition: box-shadow .3s ease, background .3s ease, color .3s ease;
+		&:hover {
+			background-color: #a855f7;
+			color: #fff;
+			box-shadow: 0 0 20px rgba(168,85,247,.7), 0 0 50px rgba(168,85,247,.4);
+		}
+	}
+
+	// Layout 6 — 3D Press
+	.cb-btn.layout-6 {
+		background-color: #3b82f6;
+		color: #fff;
+		border-radius: 8px;
+		border-bottom: 4px solid darken(#3b82f6, 12%);
+		transform: translateY(0);
+		transition: transform .15s ease, border-bottom-width .15s ease, box-shadow .15s ease;
+		box-shadow: 0 4px 0 darken(#3b82f6, 16%);
+		&:hover {
+			transform: translateY(2px);
+			border-bottom-width: 2px;
+			box-shadow: 0 2px 0 darken(#3b82f6, 16%);
+		}
+		&:active {
+			transform: translateY(4px);
+			border-bottom-width: 0;
+			box-shadow: none;
+		}
+	}
+
+	// Layout 7 — Ripple Wave (JS-driven ripple)
+	.cb-btn.layout-7 {
+		background-color: #3b82f6;
+		color: #fff;
+		border-radius: 50px;
+		.cb-ripple-el {
+			position: absolute;
+			border-radius: 50%;
+			width: 0; height: 0;
+			background-color: rgba(255,255,255,.45);
+			transform: scale(0);
+			transition: width .5s ease, height .5s ease, opacity .5s ease;
+			pointer-events: none;
+		}
+		&.is-rippling .cb-ripple-el {
+			animation: cb-ripple .6s ease-out forwards;
+		}
+	}
+	@keyframes cb-ripple {
+		0%   { opacity: .5; transform: scale(0); }
+		100% { opacity: 0; transform: scale(4); }
+	}
+
+	// Layout 8 — Gradient Rotate border
+	.cb-btn.layout-8 {
+		color: #fff;
+		background-color: #3b82f6;
+		border-radius: 8px;
+		background-image: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899, #3b82f6);
+		background-size: 300%;
+		background-position: 0%;
+		transition: background-position .6s ease;
+		&:hover { background-position: 100%; }
+	}
+
+	// Layout 9 — Magnetic Ring (expanding ring on hover)
+	.cb-btn.layout-9 {
+		background-color: #3b82f6;
+		color: #fff;
+		border-radius: 50px;
+		.cb-ring-el {
+			position: absolute;
+			inset: -4px;
+			border-radius: inherit;
+			border: 2px solid #3b82f6;
+			opacity: 0;
+			transform: scale(.9);
+			transition: transform .35s ease, opacity .35s ease;
+		}
+		&:hover .cb-ring-el {
+			opacity: 1;
+			transform: scale(1.12);
+		}
+	}
+
+	// Layout 10 — Slide Up Text (reveal hover text)
+	.cb-btn.layout-10 {
+		background-color: #1e293b;
+		color: #fff;
+		border-radius: 6px;
+		overflow: hidden;
+		flex-direction: column;
+		gap: 0;
+		.cb-text-visible,
+		.cb-text-hover {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 28px;
+			width: 100%;
+			transition: transform .35s cubic-bezier(.4,0,.2,1);
+			white-space: nowrap;
+		}
+		.cb-text-visible  { transform: translateY(0); }
+		.cb-text-hover    { transform: translateY(100%); position: absolute; }
+		&:hover {
+			.cb-text-visible { transform: translateY(-100%); }
+			.cb-text-hover   { transform: translateY(0); }
+		}
+	}
+}

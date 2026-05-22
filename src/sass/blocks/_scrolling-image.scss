@@ -1,0 +1,166 @@
+// ─── Scrolling Image ─────────────────────────────────────────────────────────
+.raw-addons-scrolling-image {
+	.si-wrap {
+		overflow: hidden;
+		width: 100%;
+		display: flex;
+	}
+
+	.si-track {
+		display: flex;
+		width: max-content;
+	}
+
+	.si-inner {
+		display: flex;
+		align-items: center;
+		animation: si-scroll-left var(--si-speed, 25s) linear infinite;
+	}
+
+	.si-track.si-reverse .si-inner { animation-name: si-scroll-right; }
+
+	.si-track.si-vertical {
+		flex-direction: column;
+		width: auto;
+		.si-inner { flex-direction: column; animation-name: si-scroll-up; }
+	}
+
+	.si-item {
+		display: inline-block;
+		flex-shrink: 0;
+		padding-inline-end: 24px;
+		position: relative;
+	}
+
+	.si-item img {
+		display: block;
+		width: 200px;
+		height: 140px;
+		object-fit: cover;
+	}
+
+	.si-img-link { display: block; }
+
+	.si-caption {
+		display: block;
+		text-align: center;
+		font-size: .78rem;
+		color: #64748b;
+		margin-top: 6px;
+	}
+
+	&.si-pause-hover:hover .si-inner { animation-play-state: paused; }
+
+	// ── Keyframes ──
+	@keyframes si-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+	@keyframes si-scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+	@keyframes si-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+
+	// ── Layout variations ──
+
+	// Layout 1 — Standard strip (default)
+	&.layout-1 .si-item img { border-radius: 0; }
+
+	// Layout 2 — Card style
+	&.layout-2 {
+		padding: 16px 0;
+		.si-item img {
+			border-radius: 10px;
+			box-shadow: 0 4px 16px rgba(0,0,0,.1);
+		}
+	}
+
+	// Layout 3 — Overlap Stack (alternating vertical offset)
+	&.layout-3 {
+		padding: 30px 0;
+		.si-inner { align-items: flex-start; }
+		.si-item {
+			&:nth-child(even) { transform: translateY(20px); }
+			img { border-radius: 8px; }
+		}
+	}
+
+	// Layout 4 — Grayscale to color on hover
+	&.layout-4 {
+		.si-item img {
+			filter: grayscale(100%);
+			transition: filter .4s ease;
+			border-radius: 6px;
+		}
+		&:hover .si-item:hover img { filter: grayscale(0%); }
+		.si-item img:hover { filter: grayscale(0%); }
+	}
+
+	// Layout 5 — Large Banner
+	&.layout-5 {
+		.si-item img { width: 400px; height: 220px; border-radius: 0; }
+	}
+
+	// Layout 6 — Bordered Frame
+	&.layout-6 {
+		background-color: #f8fafc;
+		padding: 20px 0;
+		.si-item img {
+			border: 3px solid #fff;
+			border-radius: 8px;
+			box-shadow: 0 2px 8px rgba(0,0,0,.08);
+		}
+	}
+
+	// Layout 7 — 3D Perspective
+	&.layout-7 {
+		perspective: 800px;
+		.si-track { transform: rotateY(5deg); }
+		.si-item img {
+			border-radius: 8px;
+			box-shadow: -8px 8px 24px rgba(0,0,0,.15);
+		}
+	}
+
+	// Layout 8 — Zoom Spotlight
+	&.layout-8 {
+		.si-item img {
+			border-radius: 8px;
+			transition: transform .4s ease, filter .4s ease;
+			filter: brightness(.8);
+		}
+		.si-item:hover img {
+			transform: scale(1.06);
+			filter: brightness(1);
+		}
+	}
+
+	// Layout 9 — Dual Row
+	&.layout-9 {
+		flex-direction: column;
+		gap: 16px;
+		.si-row { overflow: hidden; width: 100%; display: flex; }
+		.si-row .si-inner { animation-name: si-scroll-left; }
+		.si-row-rev .si-inner { animation-name: si-scroll-right; }
+		.si-item img { border-radius: 8px; }
+	}
+
+	// Layout 10 — Vertical Strip
+	&.layout-10 {
+		height: 400px;
+		justify-content: center;
+		.si-track {
+			flex-direction: column;
+			width: auto;
+		}
+		.si-inner {
+			flex-direction: column;
+			animation-name: si-scroll-up;
+		}
+		.si-item {
+			padding-inline-end: 0;
+			padding-block-end: 20px;
+		}
+		.si-item img {
+			width: 160px;
+			height: 120px;
+			border-radius: 8px;
+			object-fit: cover;
+		}
+	}
+}

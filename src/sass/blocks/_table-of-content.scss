@@ -1,0 +1,166 @@
+// Table of Content widget
+.raw-addons-toc {
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+
+  .toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .toc-title {
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    .toc-chevron { transition: transform .25s; }
+  }
+
+  &.toc-collapsed {
+    .toc-chevron { transform: rotate(-90deg); }
+  }
+
+  .toc-list-wrap {
+    &[hidden] { display: none; }
+  }
+
+  .toc-list {
+    margin: 0;
+    padding: 0 0 0 0;
+    list-style: none;
+
+    ol {
+      list-style: none;
+      padding-left: 16px;
+      margin: 4px 0;
+    }
+
+    li { margin: 2px 0; }
+
+    a {
+      display: block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: .9rem;
+      text-decoration: none;
+      color: inherit;
+      transition: color .2s, background .2s;
+      &:hover { color: #3b82f6; }
+    }
+
+    li.is-active > a {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+  }
+
+  // Style 1 — Classic List (default above)
+
+  // Style 2 — Bordered Box
+  &.layout-2 {
+    border: 2px solid #3b82f6;
+    background: #fff;
+    .toc-list a:hover { background: #eff6ff; }
+  }
+
+  // Style 3 — Card Shadow
+  &.layout-3 {
+    background: #fff;
+    border: none;
+    box-shadow: 0 4px 24px rgba(0,0,0,.1);
+  }
+
+  // Style 4 — Left Accent
+  &.layout-4 {
+    border: none;
+    border-left: 4px solid #3b82f6;
+    border-radius: 0 8px 8px 0;
+    background: #fff;
+  }
+
+  // Style 5 — Numbered (CSS counters)
+  &.layout-5 {
+    counter-reset: toc-counter;
+    .toc-list > li { counter-increment: toc-counter; }
+    .toc-list > li > a::before {
+      content: counter(toc-counter) '. ';
+      font-weight: 700;
+      color: #3b82f6;
+      margin-right: 4px;
+    }
+  }
+
+  // Style 6 — Minimal Dots
+  &.layout-6 {
+    background: transparent;
+    border: none;
+    .toc-list a::before {
+      content: '•';
+      color: #3b82f6;
+      margin-right: 8px;
+    }
+  }
+
+  // Style 7 — Sidebar Fixed (visual only; actual sticky handled by user/theme)
+  &.layout-7 {
+    background: #fff;
+    box-shadow: 2px 0 16px rgba(0,0,0,.08);
+    border: none;
+    border-right: 3px solid #3b82f6;
+    border-radius: 0 8px 8px 0;
+    .toc-list a { font-size: .85rem; }
+  }
+
+  // Style 8 — Dark Theme
+  &.layout-8 {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+    .toc-list a { color: #94a3b8; &:hover { color: #60a5fa; } }
+    li.is-active > a { color: #60a5fa; }
+  }
+
+  // Style 9 — Pill Items
+  &.layout-9 {
+    background: transparent;
+    border: none;
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      li { margin: 0; }
+      a {
+        background: #f1f5f9;
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: .8rem;
+        font-weight: 500;
+        white-space: nowrap;
+        &:hover { background: #3b82f6; color: #fff; }
+      }
+      li.is-active > a { background: #3b82f6; color: #fff; }
+    }
+  }
+
+  // Style 10 — Collapsible (style matches layout-1 + toggle; behavior via JS)
+  &.layout-10 {
+    .toc-list a { transition: padding-left .2s; }
+    li.is-active > a { padding-left: 16px; border-left: 2px solid #3b82f6; }
+  }
+}

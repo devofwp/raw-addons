@@ -1,0 +1,210 @@
+// Testimonial Carousel Widget
+.tec-wrap { position: relative; }
+
+.tec-card {
+	background: #fff;
+	border-radius: 12px;
+	padding: 28px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	box-shadow: 0 2px 12px rgba(0,0,0,.06);
+	transition: box-shadow .3s ease, transform .3s ease;
+
+	&:hover { box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+}
+
+.tec-quote-mark {
+	font-size: 5rem;
+	line-height: .8;
+	color: #3b82f6;
+	font-family: Georgia, serif;
+	display: block;
+}
+
+.tec-stars {
+	display: flex;
+	gap: 3px;
+}
+
+.tec-star {
+	font-size: 1.1rem;
+	color: #cbd5e1;
+	&.is-filled { color: #f59e0b; }
+}
+
+.tec-quote {
+	font-size: .95rem;
+	line-height: 1.7;
+	color: #475569;
+	margin: 0;
+	flex: 1;
+}
+
+.tec-author {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: auto;
+}
+
+.tec-author-inline {
+	flex-direction: row;
+}
+
+.tec-avatar-wrap { flex-shrink: 0; }
+
+.tec-avatar {
+	width: 48px; height: 48px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+}
+
+.tec-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.tec-name {
+	font-size: .95rem;
+	font-weight: 700;
+	color: #1e293b;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tec-role {
+	font-size: .8rem;
+	color: #94a3b8;
+}
+
+.tec-logo {
+	height: 28px;
+	width: auto;
+	object-fit: contain;
+	opacity: .7;
+	margin-left: auto;
+}
+
+// Layout overrides
+.tec-wrap {
+
+	// layout-1 — classic quote card (default)
+	&.tec-layout-1 { /* default */ }
+
+	// layout-2 — avatar left (full row with avatar beside text)
+	&.tec-layout-2 {
+		.tec-card { flex-direction: column; }
+		.tec-author { margin-top: 0; }
+	}
+
+	// layout-3 — large quote mark
+	&.tec-layout-3 {
+		.tec-quote-mark { color: #3b82f6; }
+		.tec-quote { font-style: italic; font-size: 1.05rem; }
+	}
+
+	// layout-4 — speech bubble
+	&.tec-layout-4 {
+		.tec-card {
+			border-radius: 12px;
+			position: relative;
+			margin-bottom: 28px;
+			&::after {
+				content: '';
+				position: absolute;
+				bottom: -20px; left: 28px;
+				border: 10px solid transparent;
+				border-top-color: #fff;
+				filter: drop-shadow(0 2px 2px rgba(0,0,0,.06));
+			}
+		}
+	}
+
+	// layout-5 — full-width banner
+	&.tec-layout-5 {
+		.tec-card {
+			background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+			color: #fff;
+			border-radius: 20px;
+			padding: 48px;
+			text-align: center;
+			align-items: center;
+		}
+		.tec-quote { color: rgba(255,255,255,.9); font-size: 1.1rem; }
+		.tec-name { color: #fff; }
+		.tec-role { color: rgba(255,255,255,.7); }
+		.tec-author { justify-content: center; }
+		.tec-star { color: rgba(255,255,255,.35); }
+		.tec-star.is-filled { color: #fde68a; }
+	}
+
+	// layout-6 — dark elegant
+	&.tec-layout-6 {
+		.tec-card { background: #0f172a; }
+		.tec-quote { color: rgba(255,255,255,.8); }
+		.tec-quote-mark { color: #3b82f6; }
+		.tec-name { color: #f1f5f9; }
+		.tec-role { color: #64748b; }
+	}
+
+	// layout-7 — glassmorphism
+	&.tec-layout-7 {
+		.tec-card {
+			background: rgba(255,255,255,.1);
+			backdrop-filter: blur(20px);
+			border: 1px solid rgba(255,255,255,.2);
+			box-shadow: 0 8px 32px rgba(0,0,0,.15);
+		}
+		.tec-quote { color: rgba(255,255,255,.9); }
+		.tec-name { color: #fff; }
+		.tec-role { color: rgba(255,255,255,.6); }
+		.tec-quote-mark { color: rgba(255,255,255,.4); }
+	}
+
+	// layout-8 — minimal bordered
+	&.tec-layout-8 {
+		.tec-card {
+			background: transparent;
+			border: 1px solid #e2e8f0;
+			box-shadow: none;
+			border-radius: 8px;
+			&:hover { border-color: #3b82f6; }
+		}
+	}
+
+	// layout-9 — star highlight
+	&.tec-layout-9 {
+		.tec-stars { justify-content: flex-start; margin-bottom: 4px; }
+		.tec-star.is-filled { font-size: 1.3rem; }
+		.tec-card { border-top: 3px solid #f59e0b; }
+	}
+
+	// layout-10 — company logo
+	&.tec-layout-10 {
+		.tec-logo { height: 32px; opacity: 1; }
+		.tec-author {
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+}
+
+.tec-wrap {
+	.swiper-button-next,
+	.swiper-button-prev {
+		width: 40px; height: 40px;
+		border-radius: 50%;
+		background: #fff;
+		color: #1e293b;
+		box-shadow: 0 2px 8px rgba(0,0,0,.12);
+		&::after { font-size: 14px; font-weight: 700; }
+	}
+	.swiper-pagination-bullet { width: 8px; height: 8px; }
+	.swiper-pagination-bullet-active { width: 24px; border-radius: 4px; }
+}

@@ -1,0 +1,174 @@
+// List Group Widget
+.raw-addons-list-group {
+	display: flex;
+	flex-direction: column;
+
+	.lg-item {
+		display: flex;
+		align-items: center;
+		gap: .6rem;
+		padding: .75rem 1rem;
+		text-decoration: none;
+		color: inherit;
+		transition: background .15s, color .15s;
+		cursor: default;
+
+		&[href] { cursor: pointer; }
+	}
+
+	.lg-icon  { flex-shrink: 0; }
+	.lg-label { flex: 1; font-size: .95rem; }
+	.lg-sub   { font-size: .78rem; opacity: .55; }
+
+	.lg-badge {
+		padding: .15rem .55rem;
+		border-radius: 50px;
+		font-size: .7rem;
+		font-weight: 600;
+		background: #3b82f6;
+		color: #fff;
+	}
+
+	// ── Style 1 — Simple Lines ─────────────────────────────────────────────────
+	&.layout-1 {
+		.lg-item + .lg-item { border-top: 1px solid #f0f0f0; }
+		.lg-item.is-active  { color: #3b82f6; font-weight: 600; }
+	}
+
+	// ── Style 2 — Bordered Card ────────────────────────────────────────────────
+	&.layout-2 {
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		overflow: hidden;
+
+		.lg-item + .lg-item { border-top: 1px solid #e5e7eb; }
+		.lg-item:hover       { background: #f9fafb; }
+		.lg-item.is-active   { background: #eff6ff; color: #3b82f6; }
+	}
+
+	// ── Style 3 — Flush Minimal ────────────────────────────────────────────────
+	&.layout-3 {
+		.lg-item {
+			padding-left: 0;
+			padding-right: 0;
+		}
+		.lg-item + .lg-item  { border-top: 1px solid #e5e7eb; }
+		.lg-item.is-active   { color: #3b82f6; }
+	}
+
+	// ── Style 4 — Icon Left ────────────────────────────────────────────────────
+	&.layout-4 {
+		border: 1px solid #e5e7eb;
+		border-radius: 10px;
+		overflow: hidden;
+
+		.lg-item + .lg-item { border-top: 1px solid #e5e7eb; }
+
+		.lg-icon {
+			width: 34px;
+			height: 34px;
+			border-radius: 8px;
+			background: #eff6ff;
+			color: #3b82f6;
+			display: grid;
+			place-items: center;
+		}
+
+		.lg-item.is-active .lg-icon {
+			background: #3b82f6;
+			color: #fff;
+		}
+	}
+
+	// ── Style 5 — Badge Right ──────────────────────────────────────────────────
+	&.layout-5 {
+		.lg-item + .lg-item { border-top: 1px solid #f0f0f0; }
+		.lg-item.is-active  { background: #f0fdf4; }
+
+		.lg-badge { margin-left: auto; }
+	}
+
+	// ── Style 6 — Pill Items ───────────────────────────────────────────────────
+	&.layout-6 {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		.lg-item {
+			padding: .4rem 1rem;
+			border-radius: 50px;
+			background: #f3f4f6;
+			border: 1px solid transparent;
+		}
+
+		.lg-item:hover    { background: #e5e7eb; }
+		.lg-item.is-active {
+			background: #3b82f6;
+			color: #fff;
+		}
+	}
+
+	// ── Style 7 — Numbered ─────────────────────────────────────────────────────
+	&.layout-7 {
+		counter-reset: lg-count;
+
+		.lg-item {
+			counter-increment: lg-count;
+			position: relative;
+			padding-left: 3rem;
+		}
+
+		.lg-item::before {
+			content: counter(lg-count);
+			position: absolute;
+			left: .75rem;
+			font-size: .8rem;
+			font-weight: 700;
+			color: #9ca3af;
+		}
+
+		.lg-item.is-active::before { color: #3b82f6; }
+		.lg-item + .lg-item { border-top: 1px solid #f0f0f0; }
+	}
+
+	// ── Style 8 — Striped Rows ─────────────────────────────────────────────────
+	&.layout-8 {
+		border-radius: 8px;
+		overflow: hidden;
+
+		.lg-item:nth-child(even) { background: #f9fafb; }
+		.lg-item.is-active       { background: #dbeafe; color: #1d4ed8; }
+	}
+
+	// ── Style 9 — Left Accent Line ─────────────────────────────────────────────
+	&.layout-9 {
+		.lg-item {
+			border-left: 3px solid transparent;
+			transition: border-color .2s;
+			padding-left: 1.25rem;
+		}
+
+		.lg-item + .lg-item { border-top: 1px solid #f5f5f5; }
+		.lg-item:hover      { border-left-color: #cbd5e1; }
+		.lg-item.is-active  { border-left-color: #3b82f6; color: #3b82f6; }
+	}
+
+	// ── Style 10 — Card Separated ──────────────────────────────────────────────
+	&.layout-10 {
+		gap: 8px;
+
+		.lg-item {
+			border-radius: 10px;
+			background: #fff;
+			border: 1px solid #e5e7eb;
+			box-shadow: 0 1px 3px rgba(0,0,0,.06);
+			transition: box-shadow .2s, border-color .2s;
+		}
+
+		.lg-item:hover    { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+		.lg-item.is-active {
+			border-color: #3b82f6;
+			box-shadow: 0 4px 12px rgba(59,130,246,.15);
+		}
+	}
+}

@@ -1,0 +1,191 @@
+// ─── Fun Factor (Counter) ────────────────────────────────────────────────────
+.raw-addons-fun-factor {
+	.ff-wrap { display: block; }
+
+	.ff-card {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		padding: 32px 40px;
+		border-radius: 12px;
+		text-align: inherit;
+	}
+
+	.ff-number-row {
+		display: flex;
+		align-items: baseline;
+		gap: 2px;
+	}
+
+	.ff-number {
+		font-size: 3rem;
+		font-weight: 800;
+		line-height: 1;
+		color: #1e293b;
+		transition: none;
+	}
+
+	.ff-prefix, .ff-suffix {
+		font-size: 1.6rem;
+		font-weight: 700;
+		color: #3b82f6;
+	}
+
+	.ff-label {
+		font-size: 1rem;
+		color: #64748b;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: .04em;
+	}
+
+	.ff-desc { font-size: .9rem; color: #94a3b8; margin: 0; line-height: 1.6; }
+
+	.ff-icon {
+		font-size: 2.2rem;
+		color: #3b82f6;
+		display: flex;
+		i, svg { font-size: inherit; }
+	}
+
+	// Layout 1 — Simple center (default, no card bg)
+	&.layout-1 .ff-card { background: none; padding: 20px 0; }
+
+	// Layout 2 — Icon + Number Card
+	&.layout-2 .ff-card {
+		background-color: #fff;
+		box-shadow: 0 4px 24px rgba(0,0,0,.07);
+	}
+
+	// Layout 3 — Inline horizontal
+	&.layout-3 {
+		.ff-card {
+			flex-direction: row;
+			align-items: center;
+			background: none;
+			gap: 20px;
+			padding: 16px 0;
+		}
+		.ff-inline-body {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 4px;
+		}
+	}
+
+	// Layout 4 — Neon Glow
+	&.layout-4 {
+		.ff-card {
+			background-color: #0f172a;
+			border: 1px solid #1e293b;
+			border-radius: 16px;
+		}
+		.ff-number { color: #a855f7; text-shadow: 0 0 20px rgba(168,85,247,.6); }
+		.ff-prefix, .ff-suffix { color: #a855f7; }
+		.ff-label { color: #94a3b8; }
+	}
+
+	// Layout 5 — Circle Ring
+	&.layout-5 {
+		.ff-card { background: none; padding: 0; }
+		.ff-ring {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.ff-ring-svg { display: block; }
+		circle {
+			fill: none;
+			stroke-width: 8;
+		}
+		.ff-ring-bg   { stroke: #e2e8f0; }
+		.ff-ring-fill {
+			stroke: #3b82f6;
+			stroke-linecap: round;
+			transform: rotate(-90deg);
+			transform-origin: center;
+			transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);
+		}
+		.ff-ring-inner {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.ff-number { font-size: 1.8rem; }
+	}
+
+	// Layout 6 — Terminal
+	&.layout-6 {
+		.ff-card {
+			background-color: #0d1117;
+			color: #c9d1d9;
+			border-radius: 8px;
+			align-items: flex-start;
+			font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+			padding: 24px 28px;
+		}
+		.ff-terminal-header {
+			display: flex;
+			gap: 6px;
+			margin-bottom: 12px;
+		}
+		.ff-dot {
+			width: 10px; height: 10px;
+			border-radius: 50%;
+			&:nth-child(1) { background: #ff5f57; }
+			&:nth-child(2) { background: #febc2e; }
+			&:nth-child(3) { background: #28c840; }
+		}
+		.ff-terminal-body { display: flex; flex-direction: column; gap: 6px; }
+		.ff-terminal-prompt { color: #6e7681; font-size: .85rem; }
+		.ff-number { color: #79c0ff; font-size: 2.4rem; }
+		.ff-prefix, .ff-suffix { color: #7ee787; }
+		.ff-label { color: #a8daff; font-size: .9rem; text-transform: none; letter-spacing: 0; }
+	}
+
+	// Layout 7 — Gradient Card
+	&.layout-7 {
+		.ff-card {
+			background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+			border-radius: 16px;
+		}
+		.ff-number, .ff-prefix, .ff-suffix { color: #fff; }
+		.ff-label { color: rgba(255,255,255,.8); }
+		.ff-icon { color: rgba(255,255,255,.7); }
+	}
+
+	// Layout 8 — Line Accent
+	&.layout-8 {
+		.ff-card {
+			background: #fff;
+			border-radius: 0;
+			border-left: 4px solid #3b82f6;
+			padding: 24px 28px;
+			align-items: flex-start;
+			box-shadow: 0 2px 12px rgba(0,0,0,.05);
+		}
+	}
+
+	// Layout 9 — Stat Box
+	&.layout-9 {
+		.ff-card {
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+			border-radius: 12px;
+		}
+		.ff-number { font-size: 2.4rem; }
+	}
+
+	// Layout 10 — Hero Large
+	&.layout-10 {
+		.ff-card { background: none; padding: 40px 0; }
+		.ff-number { font-size: 5rem; font-weight: 900; line-height: 1; }
+		.ff-prefix, .ff-suffix { font-size: 2.5rem; }
+	}
+}

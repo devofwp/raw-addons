@@ -1,0 +1,85 @@
+.raw-addons-hover-box {
+	position: relative;
+	height: 280px;
+	overflow: hidden;
+
+	.hb-state {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.hb-inner {
+		padding: 30px;
+		width: 100%;
+		text-align: center;
+	}
+
+	.hb-icon {
+		margin-bottom: 16px;
+		i { font-size: 40px; line-height: 1; }
+		img { max-width: 60px; height: auto; }
+	}
+
+	.hb-title {
+		font-size: 20px;
+		font-weight: 700;
+		margin: 0 0 10px;
+	}
+
+	.hb-desc {
+		font-size: 14px;
+		line-height: 1.6;
+		margin: 0 0 16px;
+		opacity: 0.85;
+	}
+
+	.hb-btn {
+		display: inline-block;
+		padding: 9px 22px;
+		border-radius: 5px;
+		font-weight: 600;
+		font-size: 14px;
+		text-decoration: none;
+		background: rgba(255,255,255,0.2);
+		color: #fff;
+		border: 2px solid rgba(255,255,255,0.4);
+		transition: background 0.2s, color 0.2s;
+		cursor: pointer;
+		&:hover { background: #fff; color: #1a1a2e; }
+	}
+
+	.hb-normal {
+		background: #f5f5f5;
+		z-index: 1;
+		transition: opacity 0.35s ease, transform 0.35s ease;
+	}
+
+	.hb-hover {
+		background: #6c63ff;
+		color: #fff;
+		z-index: 2;
+		transition: opacity 0.35s ease, transform 0.35s ease;
+		pointer-events: none;
+	}
+
+	// ── Effect: Fade ──
+	&.hoverbox-effect-fade {
+		.hb-hover { opacity: 0; }
+		&:hover .hb-hover { opacity: 1; pointer-events: all; }
+	}
+
+	// ── Effect: Slide Up ──
+	&.hoverbox-effect-slide-up {
+		.hb-hover { transform: translateY(100%); opacity: 1; }
+		&:hover .hb-hover { transform: translateY(0); pointer-events: all; }
+	}
+
+	// ── Effect: Scale ──
+	&.hoverbox-effect-scale {
+		.hb-hover { transform: scale(0.85); opacity: 0; }
+		&:hover .hb-hover { transform: scale(1); opacity: 1; pointer-events: all; }
+	}
+}

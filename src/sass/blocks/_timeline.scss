@@ -1,0 +1,247 @@
+// Timeline Widget
+.raw-addons-timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	position: relative;
+
+	// Vertical line
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: #e5e7eb;
+		left: 7px;
+	}
+
+	.tl-item {
+		position: relative;
+		padding-left: 36px;
+	}
+
+	.tl-dot-wrap {
+		position: absolute;
+		left: 0;
+		top: .3rem;
+	}
+
+	.tl-dot {
+		display: grid;
+		place-items: center;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: #3b82f6;
+		border: 3px solid #fff;
+		box-shadow: 0 0 0 2px #e5e7eb;
+		font-size: .6rem;
+		color: #fff;
+	}
+
+	.tl-content {
+		padding: 1rem 1.25rem;
+		background: #fff;
+		border-radius: 10px;
+		border: 1px solid #e5e7eb;
+	}
+
+	.tl-date  { font-size: .8rem; opacity: .55; display: block; margin-bottom: .25rem; }
+	.tl-title { margin: 0 0 .4rem; font-size: 1rem; font-weight: 600; }
+	.tl-body  { margin: 0; font-size: .875rem; }
+	.tl-image img { max-width: 100%; border-radius: 6px; margin-bottom: .6rem; }
+
+	// ── Style 1 — Left Aligned ─────────────────────────────────────────────────
+	&.layout-1 {
+		// default
+	}
+
+	// ── Style 2 — Right Aligned ────────────────────────────────────────────────
+	&.layout-2 {
+		&::before { left: auto; right: 7px; }
+
+		.tl-item { padding-left: 0; padding-right: 36px; text-align: right; }
+
+		.tl-dot-wrap { left: auto; right: 0; }
+	}
+
+	// ── Style 3 — Alternating ──────────────────────────────────────────────────
+	&.layout-3 {
+		&::before { left: 50%; transform: translateX(-50%); }
+
+		.tl-item {
+			width: calc(50% - 20px);
+			padding-left: 0;
+		}
+
+		.tl-item.tl-left {
+			margin-right: auto;
+			padding-right: 24px;
+			text-align: right;
+		}
+
+		.tl-item.tl-right {
+			margin-left: auto;
+			padding-left: 24px;
+		}
+
+		.tl-dot-wrap {
+			position: absolute;
+			left: calc(100% + 12px);
+			top: .3rem;
+		}
+
+		.tl-item.tl-right .tl-dot-wrap {
+			left: auto;
+			right: calc(100% + 12px);
+		}
+	}
+
+	// ── Style 4 — Center Line ──────────────────────────────────────────────────
+	&.layout-4 {
+		&::before { left: 50%; transform: translateX(-50%); }
+
+		.tl-item {
+			display: flex;
+			gap: 24px;
+			padding-left: 0;
+			align-items: flex-start;
+		}
+
+		.tl-dot-wrap {
+			position: relative;
+			left: auto;
+			top: auto;
+			flex-shrink: 0;
+			order: 2;
+		}
+
+		.tl-item:nth-child(even) .tl-content { order: 3; }
+		.tl-item:nth-child(odd)  .tl-content { order: 1; text-align: right; }
+	}
+
+	// ── Style 5 — Minimal Dots ─────────────────────────────────────────────────
+	&.layout-5 {
+		gap: 20px;
+
+		&::before { display: none; }
+
+		.tl-item { padding-left: 28px; }
+
+		.tl-dot {
+			width: 10px;
+			height: 10px;
+			box-shadow: none;
+		}
+
+		.tl-content {
+			border: none;
+			background: none;
+			padding: 0;
+		}
+
+		.tl-title { font-size: .95rem; }
+	}
+
+	// ── Style 6 — Gradient Line ────────────────────────────────────────────────
+	&.layout-6 {
+		&::before {
+			background: linear-gradient(180deg, #667eea, #764ba2, #f093fb);
+			width: 3px;
+		}
+
+		.tl-dot { background: linear-gradient(135deg, #667eea, #764ba2); }
+
+		.tl-content { border-color: #ede9fe; }
+
+		.tl-date { color: #764ba2; }
+	}
+
+	// ── Style 7 — Card Stack ───────────────────────────────────────────────────
+	&.layout-7 {
+		&::before { display: none; }
+
+		.tl-item { padding-left: 0; }
+
+		.tl-dot-wrap { display: none; }
+
+		.tl-content {
+			box-shadow: 0 4px 20px rgba(0,0,0,.07);
+			border: none;
+			border-left: 4px solid #3b82f6;
+		}
+
+		.tl-date {
+			display: inline-block;
+			padding: .15rem .6rem;
+			background: #eff6ff;
+			color: #3b82f6;
+			border-radius: 4px;
+			font-weight: 600;
+		}
+	}
+
+	// ── Style 8 — Numbered ─────────────────────────────────────────────────────
+	&.layout-8 {
+		counter-reset: tl-num;
+
+		&::before { left: 19px; }
+
+		.tl-item { padding-left: 56px; counter-increment: tl-num; }
+
+		.tl-dot {
+			width: 40px;
+			height: 40px;
+			font-size: .9rem;
+			font-weight: 700;
+
+			&::before { content: counter(tl-num); }
+
+			i, svg { display: none; }
+		}
+	}
+
+	// ── Style 9 — Icon Centered ────────────────────────────────────────────────
+	&.layout-9 {
+		&::before { left: 22px; }
+
+		.tl-item { padding-left: 56px; }
+
+		.tl-dot {
+			width: 44px;
+			height: 44px;
+			font-size: 1rem;
+			background: #6c63ff;
+			box-shadow: 0 4px 12px rgba(108,99,255,.3);
+		}
+	}
+
+	// ── Style 10 — Compact Inline ──────────────────────────────────────────────
+	&.layout-10 {
+		gap: 12px;
+		&::before { display: none; }
+
+		.tl-item {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding-left: 0;
+		}
+
+		.tl-dot-wrap { position: relative; left: auto; top: auto; }
+
+		.tl-content {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex: 1;
+			padding: .6rem 1rem;
+			background: #f9fafb;
+		}
+
+		.tl-date  { margin-bottom: 0; }
+		.tl-title { margin-bottom: 0; }
+		.tl-body  { display: none; }
+	}
+}

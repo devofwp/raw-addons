@@ -1,0 +1,133 @@
+@keyframes raw-hotspot-pulse {
+	0%   { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+	70%  { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+	100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+.raw-addons-hot-spot {
+	.hotspot-image-wrap {
+		position: relative;
+		display: inline-block;
+		width: 100%;
+
+		.hotspot-bg-image {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+	}
+
+	.hotspot-marker {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		z-index: 10;
+
+		// Pulse rings
+		&.has-pulse::before,
+		&.has-pulse::after {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 100%;
+			height: 100%;
+			border-radius: 50%;
+			background: #6c63ff;
+			opacity: 0;
+			animation: raw-hotspot-pulse 2s ease-out infinite;
+		}
+
+		&.has-pulse::after {
+			animation-delay: 0.8s;
+		}
+
+		.hotspot-dot {
+			position: relative;
+			z-index: 2;
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background: #6c63ff;
+			border: 2px solid rgba(255,255,255,0.8);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+
+			i, svg {
+				color: #fff;
+				font-size: 14px;
+				pointer-events: none;
+			}
+
+			&:hover {
+				transform: scale(1.15);
+				box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+			}
+		}
+
+		// Tooltip
+		.hotspot-tooltip {
+			position: absolute;
+			background: #1a1a2e;
+			color: #fff;
+			padding: 10px 14px;
+			border-radius: 6px;
+			width: 200px;
+			font-size: 13px;
+			box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.25s, visibility 0.25s, transform 0.25s;
+			pointer-events: none;
+			z-index: 20;
+
+			.tooltip-title {
+				font-weight: 700;
+				font-size: 14px;
+				margin-bottom: 4px;
+			}
+
+			.tooltip-text {
+				opacity: 0.85;
+				line-height: 1.5;
+			}
+		}
+
+		&:hover .hotspot-tooltip,
+		&:focus-within .hotspot-tooltip {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		// ── Tooltip directions ──
+		&.tooltip-top .hotspot-tooltip {
+			bottom: calc(100% + 10px);
+			left: 50%;
+			transform: translateX(-50%) translateY(4px);
+		}
+		&.tooltip-top:hover .hotspot-tooltip { transform: translateX(-50%) translateY(0); }
+
+		&.tooltip-bottom .hotspot-tooltip {
+			top: calc(100% + 10px);
+			left: 50%;
+			transform: translateX(-50%) translateY(-4px);
+		}
+		&.tooltip-bottom:hover .hotspot-tooltip { transform: translateX(-50%) translateY(0); }
+
+		&.tooltip-left .hotspot-tooltip {
+			right: calc(100% + 10px);
+			top: 50%;
+			transform: translateY(-50%) translateX(4px);
+		}
+		&.tooltip-left:hover .hotspot-tooltip { transform: translateY(-50%) translateX(0); }
+
+		&.tooltip-right .hotspot-tooltip {
+			left: calc(100% + 10px);
+			top: 50%;
+			transform: translateY(-50%) translateX(-4px);
+		}
+		&.tooltip-right:hover .hotspot-tooltip { transform: translateY(-50%) translateX(0); }
+	}
+}

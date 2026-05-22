@@ -7,14 +7,14 @@ namespace Composer\Autoload;
 class ComposerStaticInite868658e86ab34ac212de849e3b83895
 {
     public static $prefixLengthsPsr4 = array (
-        'R' =>
+        'R' => 
         array (
             'RawAddons\\' => 10,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'RawAddons\\' =>
+        'RawAddons\\' => 
         array (
             0 => __DIR__ . '/../..' . '/app',
         ),

@@ -1,0 +1,163 @@
+// ─── Text Scroll ─────────────────────────────────────────────────────────────
+.raw-addons-text-scroll {
+	.ts-wrap {
+		overflow: hidden;
+		width: 100%;
+		display: flex;
+		align-items: center;
+	}
+
+	.ts-track {
+		display: flex;
+		width: max-content;
+	}
+
+	.ts-inner {
+		display: flex;
+		align-items: center;
+		animation: ts-scroll-left var(--ts-speed, 20s) linear infinite;
+		white-space: nowrap;
+	}
+
+	.ts-track.ts-reverse .ts-inner {
+		animation-name: ts-scroll-right;
+	}
+
+	.ts-track.ts-vertical {
+		flex-direction: column;
+		width: auto;
+		.ts-inner {
+			flex-direction: column;
+			animation-name: ts-scroll-up;
+		}
+	}
+
+	.ts-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding-inline-end: 60px;
+		white-space: nowrap;
+	}
+
+	.ts-item-text { font-size: 1rem; font-weight: 500; }
+	.ts-item-icon-wrap { display: inline-flex; }
+
+	// Pause on hover
+	&.ts-pause-hover:hover .ts-inner { animation-play-state: paused; }
+
+	// ── Animations ──
+	@keyframes ts-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+	@keyframes ts-scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+	@keyframes ts-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+
+	// ── Layout variations ──
+
+	// Layout 1 — Ticker Left (default)
+	&.layout-1 .ts-track { background-color: #f1f5f9; padding: 12px 0; }
+
+	// Layout 2 — Ticker Right
+	&.layout-2 .ts-inner { animation-name: ts-scroll-right; }
+	&.layout-2 .ts-track { background-color: #f1f5f9; padding: 12px 0; }
+
+	// Layout 3 — Vertical Up
+	&.layout-3 {
+		height: 200px;
+		flex-direction: column;
+		.ts-track { flex-direction: column; width: 100%; }
+		.ts-inner { flex-direction: column; animation-name: ts-scroll-up; }
+		.ts-item { padding-inline-end: 0; padding-block-end: 20px; justify-content: center; }
+	}
+
+	// Layout 4 — Large Background text
+	&.layout-4 {
+		.ts-inner { animation-duration: var(--ts-speed, 20s); }
+		.ts-item { padding-inline-end: 80px; }
+		.ts-item-text { font-size: 4rem; font-weight: 900; color: #f1f5f9; letter-spacing: .02em; }
+	}
+
+	// Layout 5 — Dual Opposite rows
+	&.layout-5 {
+		flex-direction: column;
+		gap: 0;
+		.ts-row {
+			overflow: hidden;
+			width: 100%;
+			display: flex;
+			padding: 8px 0;
+		}
+		.ts-row .ts-inner { animation-name: ts-scroll-left; }
+		.ts-row-rev .ts-inner { animation-name: ts-scroll-right; }
+	}
+
+	// Layout 6 — Gradient fade masks
+	&.layout-6 {
+		position: relative;
+		.ts-track { padding: 14px 0; }
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			top: 0; bottom: 0;
+			width: 80px;
+			z-index: 2;
+			pointer-events: none;
+		}
+		&::before { left: 0; background: linear-gradient(to right, #fff, transparent); }
+		&::after  { right: 0; background: linear-gradient(to left, #fff, transparent); }
+	}
+
+	// Layout 7 — Outlined text
+	&.layout-7 {
+		.ts-item-text {
+			font-size: 2.2rem;
+			font-weight: 900;
+			-webkit-text-stroke: 2px #1e293b;
+			color: transparent;
+			letter-spacing: .04em;
+		}
+		.ts-item { padding-inline-end: 60px; }
+	}
+
+	// Layout 8 — Neon Glow
+	&.layout-8 {
+		background-color: #0f172a;
+		padding: 16px 0;
+		.ts-item-text {
+			color: #a855f7;
+			font-size: 1.2rem;
+			font-weight: 700;
+			text-shadow: 0 0 10px rgba(168,85,247,.6), 0 0 25px rgba(168,85,247,.3);
+		}
+	}
+
+	// Layout 9 — Stacked rows
+	&.layout-9 {
+		flex-direction: column;
+		gap: 4px;
+		.ts-track { background-color: #f8fafc; padding: 10px 0; border-radius: 6px; }
+		.ts-track + .ts-track { margin-top: 4px; }
+	}
+
+	// Layout 10 — News Label ticker
+	&.layout-10 {
+		background-color: #1e293b;
+		gap: 0;
+		.ts-news-label {
+			display: inline-flex;
+			align-items: center;
+			padding: 8px 16px;
+			background-color: #3b82f6;
+			color: #fff;
+			font-size: .8rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: .06em;
+			white-space: nowrap;
+			flex-shrink: 0;
+			z-index: 2;
+		}
+		.ts-item-text { color: #e2e8f0; }
+		.ts-track { padding: 8px 0; }
+	}
+}

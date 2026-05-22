@@ -1,0 +1,137 @@
+// Data Table widget
+.raw-addons-data-table {
+  .dt-scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  thead th {
+    background: #f1f5f9;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tr.is-highlighted td { background: #fef9c3; }
+
+  // Responsive: stack label/value on small screens
+  @media (max-width: 600px) {
+    thead { display: none; }
+    tbody tr {
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+    tbody td {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        flex-shrink: 0;
+        margin-right: 16px;
+      }
+      &:last-child { border-bottom: none; }
+    }
+  }
+
+  // Style 1 — Classic (default above)
+  &.layout-1 {
+    thead th { background: #3b82f6; color: #fff; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+  }
+
+  // Style 2 — Striped Rows
+  &.layout-2 {
+    thead th { background: #1e293b; color: #fff; }
+    tbody tr:nth-child(odd) td { background: #f8fafc; }
+    tbody tr:nth-child(even) td { background: #fff; }
+  }
+
+  // Style 3 — Bordered
+  &.layout-3 {
+    table { border: 1px solid #e5e7eb; }
+    th, td { border: 1px solid #e5e7eb; }
+    thead th { background: #f8fafc; }
+  }
+
+  // Style 4 — Minimal Lines
+  &.layout-4 {
+    th, td { border-bottom: 1px solid #e5e7eb; }
+    thead th { background: transparent; border-bottom: 2px solid #3b82f6; }
+  }
+
+  // Style 5 — Card Shadow
+  &.layout-5 {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.1);
+    table { border-radius: 10px; }
+    thead th { background: #fff; border-bottom: 2px solid #e5e7eb; }
+    tbody td { background: #fff; border-bottom: 1px solid #f1f5f9; }
+  }
+
+  // Style 6 — Color Header
+  &.layout-6 {
+    thead th { background: #6366f1; color: #fff; }
+    tbody tr:hover td { background: #f5f3ff; }
+  }
+
+  // Style 7 — Dark Theme
+  &.layout-7 {
+    border-radius: 8px;
+    overflow: hidden;
+    thead th { background: #0f172a; color: #e2e8f0; }
+    tbody td { background: #1e293b; color: #e2e8f0; border-bottom: 1px solid #334155; }
+    tbody tr:nth-child(even) td { background: #253047; }
+  }
+
+  // Style 8 — Rounded
+  &.layout-8 {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    thead th {
+      background: #fff;
+      border-bottom: 2px solid #e5e7eb;
+      &:first-child { border-radius: 12px 0 0 0; }
+      &:last-child  { border-radius: 0 12px 0 0; }
+    }
+    tbody td { background: #fff; border-bottom: 1px solid #f1f5f9; }
+  }
+
+  // Style 9 — Gradient Header
+  &.layout-9 {
+    thead th { background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; }
+    tbody tr:hover td { background: #faf5ff; }
+  }
+
+  // Style 10 — Glassmorphism
+  &.layout-10 {
+    thead th {
+      background: rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.3);
+    }
+    tbody td {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+  }
+}

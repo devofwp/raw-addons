@@ -1,0 +1,116 @@
+// Multi Scroll Widget
+.ms-wrap {
+	--ms-left-w: 50%;
+	position: relative;
+	display: flex;
+	overflow: hidden;
+	width: 100%;
+
+	&.layout-7 {
+		flex-direction: column;
+	}
+
+	&.layout-8 {
+		.ms-panel-left,
+		.ms-panel-right { width: calc((100% - var(--ms-left-w)) / 2); }
+		.ms-panel-mid   { width: var(--ms-left-w); }
+	}
+}
+
+.ms-panel {
+	overflow: hidden;
+	will-change: transform;
+
+	&.ms-panel-left  { width: var(--ms-left-w); }
+	&.ms-panel-right { width: calc(100% - var(--ms-left-w)); }
+	&.ms-panel-top,
+	&.ms-panel-bottom { width: 100%; height: 50%; }
+	&.ms-panel-mid    { overflow-y: auto; }
+}
+
+.ms-section {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	padding: 60px 40px;
+	text-align: center;
+	height: var(--ms-panel-h, 100vh);
+	transition: opacity .4s ease;
+}
+
+.ms-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ms-title {
+	font-size: 1.75rem;
+	font-weight: 700;
+	margin-bottom: .75rem;
+}
+
+// Layout-specific overrides
+.ms-wrap {
+	&.layout-2 {
+		.ms-panel-left {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			align-self: flex-start;
+		}
+	}
+
+	&.layout-3 {
+		.ms-panel-left  { overflow-y: auto; }
+		.ms-panel-right { overflow-y: auto; }
+		// JS reverses scroll direction for right panel
+	}
+
+	&.layout-5 {
+		.ms-section { transition: opacity .6s ease, transform .6s ease; }
+	}
+
+	&.layout-6 {
+		.ms-panel-right .ms-section {
+			padding: 0;
+		}
+		.ms-img { object-fit: cover; }
+	}
+
+	&.layout-9 {
+		.ms-panel-left .ms-section {
+			transition: transform .8s cubic-bezier(.16,1,.3,1);
+			transform-origin: center center;
+		}
+		.ms-panel-right .ms-section {
+			transition: transform .6s ease;
+		}
+	}
+
+	&.layout-10 {
+		perspective: 1200px;
+		.ms-panel-left,
+		.ms-panel-right {
+			transform-origin: center center;
+		}
+		.ms-panel-right { transform: rotateY(5deg); }
+	}
+}
+
+// Responsive
+@media (max-width: 768px) {
+	.ms-wrap {
+		flex-direction: column !important;
+		.ms-panel-left,
+		.ms-panel-right,
+		.ms-panel-top,
+		.ms-panel-bottom,
+		.ms-panel-mid {
+			width: 100% !important;
+			height: auto !important;
+		}
+	}
+}

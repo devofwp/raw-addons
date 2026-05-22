@@ -1,0 +1,217 @@
+// Step Flow widget
+.raw-addons-step-flow {
+  display: flex;
+  gap: 0;
+
+  &.horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &.vertical {
+    flex-direction: column;
+  }
+
+  .sf-item {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &.horizontal .sf-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &.vertical .sf-item {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .sf-indicator {
+    display: flex;
+    align-items: center;
+  }
+
+  &.horizontal .sf-indicator {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  &.vertical .sf-indicator {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sf-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #3b82f6;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .95rem;
+    flex-shrink: 0;
+    z-index: 1;
+    span { line-height: 1; }
+  }
+
+  .sf-connector {
+    flex: 1;
+    height: 2px;
+    background: #e5e7eb;
+  }
+
+  &.vertical .sf-connector {
+    width: 2px;
+    height: auto;
+    flex: 1;
+    min-height: 32px;
+  }
+
+  .sf-content {
+    padding: 12px 8px 8px;
+  }
+
+  &.vertical .sf-content {
+    padding: 0 0 24px;
+  }
+
+  .sf-title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .sf-desc {
+    margin: 0;
+    font-size: .875rem;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  // Style 1 — Horizontal Arrow (default, no extra classes needed)
+
+  // Style 2 — Vertical Left (vertical orientation handled above)
+
+  // Style 3 — Numbered Circle (accent color circle)
+  &.layout-3 .sf-step-num {
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(59,130,246,.3);
+  }
+
+  // Style 4 — Icon Cards
+  &.layout-4 {
+    gap: 20px;
+    &.horizontal { flex-wrap: wrap; }
+    .sf-item {
+      flex-direction: column;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.08);
+      padding: 24px 16px;
+      text-align: center;
+      align-items: center;
+      flex: 1 1 180px;
+    }
+    .sf-indicator { justify-content: center; }
+    .sf-connector { display: none; }
+  }
+
+  // Style 5 — Zigzag
+  &.layout-5 {
+    flex-direction: column;
+    .sf-item {
+      flex-direction: row;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 16px;
+      &:nth-child(even) {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+    }
+    .sf-indicator { flex-direction: column; }
+    .sf-connector { width: 2px; height: 40px; min-height: 0; }
+  }
+
+  // Style 6 — Progress Track
+  &.layout-6 {
+    flex-direction: column;
+    gap: 0;
+    .sf-item {
+      flex-direction: row;
+      gap: 0;
+      align-items: stretch;
+    }
+    .sf-indicator {
+      flex-direction: column;
+      align-items: center;
+      width: 56px;
+      flex-shrink: 0;
+    }
+    .sf-connector { width: 2px; flex: 1; min-height: 20px; }
+    .sf-content { padding: 4px 16px 28px; }
+  }
+
+  // Style 7 — Boxed Fill
+  &.layout-7 {
+    gap: 12px;
+    flex-wrap: wrap;
+    .sf-item {
+      flex-direction: column;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+      align-items: center;
+      flex: 1 1 160px;
+    }
+    .sf-connector { display: none; }
+    .sf-step-num { background: rgba(255,255,255,.25); }
+    .sf-title, .sf-desc { color: #fff; }
+  }
+
+  // Style 8 — Dotted Line
+  &.layout-8 .sf-connector {
+    background: none;
+    border-top: 2px dashed #d1d5db;
+    height: 0;
+  }
+
+  &.layout-8.vertical .sf-connector {
+    border-top: none;
+    border-left: 2px dashed #d1d5db;
+    width: 0;
+  }
+
+  // Style 9 — Gradient Number
+  &.layout-9 .sf-step-num {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 4px 14px rgba(99,102,241,.4);
+    font-size: 1.1rem;
+  }
+
+  // Style 10 — Minimal Inline
+  &.layout-10 {
+    gap: 4px;
+    .sf-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .sf-indicator { flex-direction: row; align-items: center; gap: 12px; }
+    .sf-step-num { width: 28px; height: 28px; font-size: .8rem; flex-shrink: 0; }
+    .sf-connector { display: none; }
+    .sf-content { padding: 0; }
+  }
+}
