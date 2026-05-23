@@ -147,27 +147,6 @@ grouped by category, minus what's already in the
   └─────┴──────────────────────┘
 
   ---
-  Post / Blog (8 remaining)
-
-  ┌─────┬─────────────────┐
-  │  #  │     Widget      │
-  ├─────┼─────────────────┤
-  │ 1   │ Post List       │
-  ├─────┼─────────────────┤
-  │ 2   │ Post Tab        │
-  ├─────┼─────────────────┤
-  │ 3   │ Post Tiles      │
-  ├─────┼─────────────────┤
-  │ 4   │ Post Carousel   │
-  ├─────┼─────────────────┤
-  │ 5   │ Smart Post List │
-  ├─────┼─────────────────┤
-  │ 6   │ Author List     │
-  ├─────┼─────────────────┤
-  │ 7   │ Feature Post    │
-  ├─────┼─────────────────┤
-  │ 8   │ Taxonomy        │
-  └─────┴─────────────────┘
 
   ---
   Marketing / Pricing (6 remaining)
@@ -175,7 +154,7 @@ grouped by category, minus what's already in the
   ┌─────┬────────────────────────┐
   │  #  │         Widget         │
   ├─────┼────────────────────────┤
-  │ 1   │ Promo Box              │
+  │ 1   │ Promo Box              │ Done
   ├─────┼────────────────────────┤
   │ 2   │ Comparison Table       │
   ├─────┼────────────────────────┤
@@ -185,10 +164,13 @@ grouped by category, minus what's already in the
   ├─────┼────────────────────────┤
   │ 5   │ Pricing Table Pro      │
   ├─────┼────────────────────────┤
-  │ 6   │ Adv. Comparison Table  │
+  │ 6   │ Adv. Comparison Table  │Done
   └─────┴────────────────────────┘
 
   ---
+
+ Now implement these widgets with 10 different and modern layouts
+
   Charts (5 remaining)
 
   ┌─────┬──────────────────────┐
@@ -202,10 +184,13 @@ grouped by category, minus what's already in the
   ├─────┼──────────────────────┤
   │ 4   │ Polar Area Chart     │
   ├─────┼──────────────────────┤
-  │ 5   │ Radar Chart          │
+  │ 5   │ Radar Chart          │Done
   └─────┴──────────────────────┘
 
   ---
+
+   Now implement these widgets below with 10 different and modern layouts
+
   Social Media (6 remaining)
 
   ┌─────┬──────────────────┬────────────────┐
@@ -221,5 +206,31 @@ grouped by category, minus what's already in the
   ├─────┼──────────────────┼────────────────┤
   │ 5   │ Facebook Feed    │ Requires API   │
   ├─────┼──────────────────┼────────────────┤
-  │ 6   │ Twitter Carousel │ Requires API   │
+  │ 6   │ Twitter Carousel │ Requires API   │Done
   └─────┴──────────────────┴────────────────┘
+
+
+
+
+
+    Post / Blog (8 remaining)
+
+    ┌─────┬─────────────────┐
+    │  #  │     Widget      │
+    ├─────┼─────────────────┤
+    │ 1   │ Post List       │
+    ├─────┼─────────────────┤
+    │ 2   │ Post Tab        │
+    ├─────┼─────────────────┤
+    │ 3   │ Post Tiles      │
+    ├─────┼─────────────────┤
+    │ 4   │ Post Carousel   │
+    ├─────┼─────────────────┤
+    │ 5   │ Smart Post List │
+    ├─────┼─────────────────┤
+    │ 6   │ Author List     │
+    ├─────┼─────────────────┤
+    │ 7   │ Feature Post    │
+    ├─────┼─────────────────┤
+    │ 8   │ Taxonomy        │
+    └─────┴─────────────────┘

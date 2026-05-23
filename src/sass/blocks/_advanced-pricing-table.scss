@@ -1,0 +1,158 @@
+// Advanced Pricing Table
+.apt-wrap {
+	.apt-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		@media (max-width: 991px) { grid-template-columns: repeat(2, 1fr); }
+		@media (max-width: 640px) { grid-template-columns: 1fr; }
+	}
+
+	.apt-card {
+		position: relative;
+		background: #fff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		padding: 32px 28px;
+		display: flex;
+		flex-direction: column;
+		transition: transform .25s, box-shadow .25s;
+		&:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+	}
+
+	.apt-badge {
+		display: inline-block;
+		background: var(--apt-accent, #3b82f6);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 700;
+		padding: 4px 14px;
+		border-radius: 999px;
+		margin-bottom: 16px;
+		align-self: flex-start;
+	}
+
+	.apt-plan-name {
+		font-size: 1.25rem;
+		font-weight: 700;
+		margin: 0 0 6px;
+	}
+
+	.apt-plan-desc { font-size: .875rem; color: #64748b; margin: 0 0 16px; }
+
+	.apt-pricing {
+		display: flex;
+		align-items: baseline;
+		gap: 2px;
+		margin-bottom: 24px;
+	}
+
+	.apt-currency { font-size: 1.2rem; font-weight: 600; color: var(--apt-accent, #3b82f6); align-self: flex-start; margin-top: 6px; }
+	.apt-price    { font-size: 3rem; font-weight: 800; color: var(--apt-accent, #3b82f6); line-height: 1; }
+	.apt-period   { font-size: .85rem; color: #94a3b8; margin-left: 4px; }
+
+	.apt-features {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 28px;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.apt-feature {
+		font-size: .9rem;
+		padding-left: 24px;
+		position: relative;
+		&.is-avail::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: 700; }
+		&.is-unavail { opacity: .45; }
+		&.is-unavail::before { content: '—'; position: absolute; left: 0; }
+	}
+
+	.apt-btn {
+		display: block;
+		text-align: center;
+		padding: 13px;
+		border-radius: 10px;
+		background: var(--apt-accent, #3b82f6);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+		transition: filter .2s, transform .2s;
+		margin-top: auto;
+		&:hover { filter: brightness(1.08); transform: translateY(-1px); }
+	}
+
+	.apt-card.is-highlighted {
+		border-color: var(--apt-accent, #3b82f6);
+		box-shadow: 0 8px 32px rgba(59,130,246,.2);
+		.apt-btn { box-shadow: 0 4px 16px rgba(59,130,246,.35); }
+	}
+
+	// ---- Layout variants ---- //
+
+	// Layout 2 — Highlighted Center
+	&.layout-2 .apt-card.is-highlighted {
+		transform: scale(1.04);
+		z-index: 1;
+		@media (max-width: 640px) { transform: none; }
+	}
+
+	// Layout 3 — Dark Premium
+	&.layout-3 .apt-card {
+		background: #0f172a;
+		border-color: #1e293b;
+		color: #e2e8f0;
+		.apt-plan-name { color: #fff; }
+		.apt-plan-desc { color: #94a3b8; }
+		.apt-period { color: #64748b; }
+		.apt-feature.is-avail::before { color: #4ade80; }
+		.apt-btn { background: var(--apt-accent, #3b82f6); }
+	}
+
+	// Layout 4 — Gradient Cards
+	&.layout-4 .apt-card.is-highlighted {
+		background: linear-gradient(135deg, var(--apt-accent, #3b82f6), #6d28d9);
+		border-color: transparent;
+		color: #fff;
+		.apt-plan-name, .apt-currency, .apt-price { color: #fff; }
+		.apt-plan-desc, .apt-period { color: rgba(255,255,255,.75); }
+		.apt-feature { color: rgba(255,255,255,.9); }
+		.apt-btn { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); }
+	}
+
+	// Layout 5 — Minimal Outlined
+	&.layout-5 .apt-card { background: transparent; box-shadow: none; }
+	&.layout-5 .apt-card.is-highlighted { border-width: 2px; }
+
+	// Layout 6 — Floating Badge
+	&.layout-6 .apt-badge {
+		position: absolute;
+		top: -14px;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+	&.layout-6 .apt-card { padding-top: 36px; }
+
+	// Layout 7 — Horizontal List
+	&.layout-7 .apt-grid { grid-template-columns: 1fr; }
+	&.layout-7 .apt-card { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 24px; }
+	&.layout-7 .apt-header, &.layout-7 .apt-pricing { flex: 0 1 auto; margin-bottom: 0; }
+	&.layout-7 .apt-features { flex-direction: row; flex-wrap: wrap; margin: 0; gap: 6px 20px; }
+	&.layout-7 .apt-btn { flex: 0 0 auto; margin-top: 0; }
+
+	// Layout 8 — Icon Feature (icon‐size feature check)
+	&.layout-8 .apt-feature.is-avail::before { font-size: 1rem; }
+
+	// Layout 9 — Glassmorphism
+	&.layout-9 .apt-card {
+		background: rgba(255,255,255,.15);
+		backdrop-filter: blur(16px);
+		border: 1px solid rgba(255,255,255,.3);
+		box-shadow: 0 8px 32px rgba(0,0,0,.1);
+	}
+
+	// Layout 10 — Stacked Single
+	&.layout-10 .apt-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+}

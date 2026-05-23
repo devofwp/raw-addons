@@ -1,0 +1,58 @@
+// Radar Chart
+.rdc-wrap {
+	.rdc-chart-title {
+		font-size: 1rem;
+		font-weight: 700;
+		margin: 0 0 12px;
+		text-align: center;
+		color: #1e293b;
+	}
+
+	.rdc-chart-wrap { border-radius: 12px; }
+
+	canvas { display: block; }
+
+	// Layout 2 — Dark Theme
+	&.layout-2 {
+		background: #0f172a;
+		border-radius: 16px;
+		padding: 24px;
+		.rdc-chart-title { color: #e2e8f0; }
+		.rdc-chart-wrap  { background: #0f172a; }
+	}
+
+	// Layout 5 — Pastel
+	&.layout-5 .rdc-chart-wrap {
+		background: #fafafa;
+		border-radius: 16px;
+		padding: 12px;
+	}
+
+	// Layout 6 — Minimal
+	&.layout-6 .rdc-chart-wrap { background: transparent; }
+
+	// Layout 7 — Large
+	&.layout-7 .rdc-chart-wrap { border-radius: 24px; }
+
+	// Layout 8 — Compact
+	&.layout-8 .rdc-chart-wrap { max-width: 320px; margin: 0 auto; }
+
+	// Layout 9 — Neon
+	&.layout-9 {
+		background: #030712;
+		border-radius: 16px;
+		padding: 24px;
+		.rdc-chart-title { color: #e2e8f0; }
+		.rdc-chart-wrap  {
+			background: #030712;
+			filter: drop-shadow(0 0 12px rgba(0,245,255,0.2));
+		}
+	}
+
+	// Layout 10 — Skill / Performance
+	&.layout-10 .rdc-chart-wrap {
+		background: linear-gradient(135deg, rgba(59,130,246,.06), rgba(139,92,246,.06));
+		border-radius: 20px;
+		padding: 16px;
+	}
+}

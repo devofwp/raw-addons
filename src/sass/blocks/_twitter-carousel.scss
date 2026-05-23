@@ -1,0 +1,82 @@
+// Twitter Carousel
+.twc-wrap {
+	.twc-slide {
+		background: #fff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		padding: 24px;
+		height: auto;
+	}
+
+	.twc-slide-header {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 14px;
+	}
+
+	.twc-avatar {
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+
+	.twc-author-info { flex: 1; min-width: 0; }
+	.twc-author-name   { display: block; font-weight: 700; font-size: .95rem; }
+	.twc-author-handle { display: block; font-size: .8rem; color: #94a3b8; }
+
+	.twc-x-icon { color: #000; font-size: 1.1rem; margin-left: auto; }
+
+	.twc-text { font-size: .95rem; line-height: 1.65; margin: 0 0 14px; a { color: #1da1f2; } }
+
+	.twc-footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+	.twc-date   { font-size: .8rem; color: #94a3b8; text-decoration: none; &:hover { color: #64748b; } }
+	.twc-likes  { font-size: .8rem; color: #94a3b8; display: flex; align-items: center; gap: 4px; }
+
+	.swiper-button-next, .swiper-button-prev { color: #1da1f2; }
+	.swiper-pagination-bullet-active { background: #1da1f2; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 2 — Featured Large
+	&.layout-2 .twc-text { font-size: 1.15rem; }
+	&.layout-2 .twc-slide { padding: 32px; }
+
+	// Layout 3 — Dark Theme
+	&.layout-3 .twc-slide { background: #0f172a; border-color: #1e293b; color: #e2e8f0; }
+	&.layout-3 .twc-text  { color: #e2e8f0; }
+	&.layout-3 .twc-x-icon { color: #94a3b8; }
+	&.layout-3 .swiper-button-next, &.layout-3 .swiper-button-prev { color: #60a5fa; }
+	&.layout-3 .swiper-pagination-bullet-active { background: #60a5fa; }
+
+	// Layout 4 — Quote Style
+	&.layout-4 .twc-text { font-size: 1.2rem; font-style: italic; }
+	&.layout-4 .twc-text::before { content: '"'; font-size: 4rem; color: #e2e8f0; line-height: .5; display: block; margin-bottom: 8px; font-style: normal; }
+
+	// Layout 5 — Mini Cards
+	&.layout-5 .twc-slide { padding: 14px; border-radius: 12px; }
+	&.layout-5 .twc-avatar { width: 32px; height: 32px; }
+	&.layout-5 .twc-text { font-size: .85rem; }
+
+	// Layout 6 — Glass Card
+	&.layout-6 .twc-slide {
+		background: rgba(255,255,255,.15);
+		backdrop-filter: blur(16px);
+		border: 1px solid rgba(255,255,255,.25);
+		box-shadow: 0 8px 32px rgba(0,0,0,.1);
+	}
+
+	// Layout 7 — Stacked Peek
+	&.layout-7 { .swiper { padding-bottom: 16px; } }
+
+	// Layout 8 — Minimal Slide
+	&.layout-8 .twc-slide { border: none; border-bottom: 2px solid #e2e8f0; border-radius: 0; background: transparent; }
+
+	// Layout 9 — Author Highlight
+	&.layout-9 .twc-slide-header { background: #f8fafc; border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+
+	// Layout 10 — Full-Width Banner
+	&.layout-10 .twc-slide { border-radius: 20px; padding: 40px; text-align: center; .twc-slide-header { justify-content: center; } .twc-text { font-size: 1.3rem; } }
+}

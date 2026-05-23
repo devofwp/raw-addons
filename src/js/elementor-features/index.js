@@ -43,10 +43,15 @@ import { initPhotoStack } from './modules/photo-stack';
 import { initSingleImageScroll } from './modules/single-image-scroll';
 import { initJustifiedGrid } from './modules/justified-grid';
 import { initLoopTab } from './modules/loop-tab';
+import { initRemoteCarousel } from './modules/remote-carousel';
 import { initMultiScroll } from './modules/multi-scroll';
 import { initScrollTabs } from './modules/scroll-tabs';
 import { initScrollSequence } from './modules/scroll-sequence';
 import { initLordIcon } from './modules/lord-icon';
+import { initPromoBox } from './modules/promo-box';
+import { initPricingTablePro } from './modules/pricing-table-pro';
+import { initChartWidgets } from './modules/chart-widgets';
+import { initSocialShare } from './modules/social-share';
 
 function mountAll( scope ) {
 	const root = scope && scope.nodeType ? scope : document;
@@ -76,10 +81,15 @@ function mountAll( scope ) {
 	initSingleImageScroll( root );
 	initJustifiedGrid( root );
 	initLoopTab( root );
+	initRemoteCarousel( root );
 	initMultiScroll( root );
 	initScrollTabs( root );
 	initScrollSequence( root );
 	initLordIcon( root );
+	initPromoBox( root );
+	initPricingTablePro( root );
+	initChartWidgets( root );
+	initSocialShare( root );
 }
 
 if ( document.readyState === 'loading' ) {

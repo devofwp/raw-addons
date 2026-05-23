@@ -1,0 +1,100 @@
+// Social Icon
+.si-wrap {
+	.si-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		align-items: center;
+	}
+
+	.si-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		transition: transform .2s, filter .2s, box-shadow .2s;
+		color: #fff;
+		background-color: #64748b;
+		&:hover { transform: translateY(-3px); filter: brightness(1.15); }
+	}
+
+	// Size variants
+	&.si-size-sm .si-link { width: 32px;  height: 32px;  font-size: 14px; }
+	&.si-size-md .si-link { width: 40px;  height: 40px;  font-size: 16px; }
+	&.si-size-lg .si-link { width: 52px;  height: 52px;  font-size: 20px; }
+	&.si-size-xl .si-link { width: 64px;  height: 64px;  font-size: 26px; }
+
+	.si-label { margin-left: 8px; font-weight: 600; font-size: .875rem; white-space: nowrap; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 1 — Circle Row
+	&.layout-1 .si-link { border-radius: 50%; }
+
+	// Layout 2 — Rounded Square
+	&.layout-2 .si-link { border-radius: 10px; }
+
+	// Layout 3 — Outlined Circle
+	&.layout-3 .si-link {
+		border-radius: 50%;
+		background: transparent;
+		border: 2px solid currentColor;
+		color: #64748b;
+		&:hover { background: currentColor; color: #fff; }
+	}
+
+	// Layout 4 — Brand Colors (inline styles per icon via PHP)
+	&.layout-4 .si-link { border-radius: 10px; }
+
+	// Layout 5 — Dark Pill
+	&.layout-5 .si-link {
+		border-radius: 999px;
+		background: #0f172a;
+		color: #e2e8f0;
+		padding: 0 16px;
+		width: auto;
+		gap: 8px;
+		&:hover { background: #1e293b; }
+	}
+	&.layout-5 .si-label { display: block; }
+
+	// Layout 6 — Icon Only Minimal
+	&.layout-6 .si-link {
+		background: transparent;
+		color: #64748b;
+		border-radius: 0;
+		&:hover { color: #0f172a; }
+	}
+
+	// Layout 7 — Icon + Label Row
+	&.layout-7 .si-link {
+		border-radius: 8px;
+		width: auto;
+		padding: 0 14px;
+		gap: 8px;
+	}
+
+	// Layout 8 — Icon + Label Vertical Stack
+	&.layout-8 {
+		.si-list { flex-direction: column; align-items: flex-start; }
+		.si-link { border-radius: 8px; width: 100%; justify-content: flex-start; padding: 0 16px; gap: 12px; }
+		&.si-size-md .si-link { height: 46px; }
+	}
+
+	// Layout 9 — Floating Card
+	&.layout-9 .si-link {
+		border-radius: 12px;
+		box-shadow: 0 4px 16px rgba(0,0,0,.15);
+		&:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+	}
+
+	// Layout 10 — Glassmorphism
+	&.layout-10 .si-link {
+		border-radius: 12px;
+		background: rgba(255,255,255,.15);
+		backdrop-filter: blur(12px);
+		border: 1px solid rgba(255,255,255,.25);
+		color: inherit;
+		box-shadow: 0 4px 16px rgba(0,0,0,.1);
+	}
+}

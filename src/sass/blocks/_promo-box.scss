@@ -1,0 +1,257 @@
+// Promo Box
+.pb-wrap {
+	.pb-box {
+		position: relative;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #fff;
+		box-shadow: 0 4px 24px rgba(0,0,0,.08);
+	}
+
+	.pb-inner {
+		padding: 40px;
+	}
+
+	.pb-badge {
+		display: inline-block;
+		padding: 4px 14px;
+		border-radius: 999px;
+		background: #ef4444;
+		color: #fff;
+		font-size: 13px;
+		font-weight: 600;
+		margin-bottom: 16px;
+	}
+
+	.pb-title {
+		font-size: 2rem;
+		font-weight: 700;
+		margin: 0 0 10px;
+		line-height: 1.2;
+	}
+
+	.pb-subtitle {
+		font-size: 1.1rem;
+		color: #64748b;
+		margin: 0 0 10px;
+	}
+
+	.pb-desc {
+		color: #64748b;
+		margin: 0 0 20px;
+	}
+
+	.pb-image img {
+		width: 100%;
+		height: 260px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.pb-image-inline img {
+		max-width: 200px;
+		margin: 16px auto;
+	}
+
+	.pb-hero-bg {
+		position: absolute;
+		inset: 0;
+		background-size: cover;
+		background-position: center;
+		opacity: .15;
+		pointer-events: none;
+	}
+
+	.pb-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 24px;
+	}
+
+	.pb-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 12px 28px;
+		border-radius: 8px;
+		font-weight: 600;
+		text-decoration: none;
+		transition: filter .2s, transform .2s;
+		&:hover { filter: brightness(1.1); transform: translateY(-2px); }
+	}
+
+	.pb-btn-primary {
+		background: #3b82f6;
+		color: #fff;
+	}
+
+	.pb-btn-secondary {
+		background: transparent;
+		border: 2px solid currentColor;
+		color: #3b82f6;
+	}
+
+	// Countdown
+	.pb-countdown {
+		display: flex;
+		gap: 16px;
+		justify-content: inherit;
+		margin: 20px 0;
+	}
+
+	.pb-cd-unit {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background: rgba(0,0,0,.07);
+		border-radius: 8px;
+		padding: 10px 16px;
+	}
+
+	.pb-cd-num {
+		font-size: 2rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.pb-cd-label {
+		font-size: 11px;
+		text-transform: uppercase;
+		letter-spacing: .05em;
+		margin-top: 4px;
+		opacity: .7;
+	}
+
+	// Coupon
+	.pb-coupon {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		margin: 20px 0;
+		border: 2px dashed #e2e8f0;
+		border-radius: 8px;
+		padding: 12px 20px;
+	}
+
+	.pb-coupon-label { font-size: 14px; color: #64748b; }
+
+	.pb-coupon-code {
+		background: #f1f5f9;
+		border: none;
+		border-radius: 6px;
+		padding: 6px 14px;
+		font-weight: 700;
+		font-size: 1.1rem;
+		letter-spacing: .08em;
+		cursor: pointer;
+		transition: background .2s;
+		&:hover { background: #e2e8f0; }
+	}
+
+	.pb-copy-msg {
+		font-size: 12px;
+		color: #22c55e;
+		min-width: 50px;
+	}
+
+	// ---- Layout variants ---- //
+
+	// Layout 2 — Image + Content Split
+	&.layout-2 .pb-box {
+		display: flex;
+		flex-direction: row;
+		align-items: stretch;
+		.pb-image { flex: 0 0 40%; img { height: 100%; } }
+		.pb-inner { flex: 1; }
+		@media (max-width: 768px) { flex-direction: column; }
+	}
+
+	// Layout 3 — Gradient Hero
+	&.layout-3 .pb-box {
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: #fff;
+		.pb-title, .pb-subtitle, .pb-desc { color: #fff; }
+		.pb-btn-primary { background: #fff; color: #764ba2; }
+		.pb-btn-secondary { color: #fff; border-color: rgba(255,255,255,.7); }
+	}
+
+	// Layout 4 — Floating Badge Card
+	&.layout-4 .pb-box {
+		border: 1px solid #e2e8f0;
+		box-shadow: 0 16px 48px rgba(0,0,0,.12);
+		.pb-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); }
+		.pb-inner { padding-top: 44px; }
+	}
+
+	// Layout 5 — Dark Offer Panel
+	&.layout-5 .pb-box {
+		background: #0f172a;
+		color: #e2e8f0;
+		display: flex;
+		.pb-image { flex: 0 0 38%; img { height: 100%; opacity: .7; } }
+		.pb-title { color: #fff; }
+		.pb-subtitle, .pb-desc { color: #94a3b8; }
+		@media (max-width: 768px) { flex-direction: column; }
+	}
+
+	// Layout 6 — Countdown Deal
+	&.layout-6 .pb-box {
+		background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+		color: #e2e8f0;
+		text-align: center;
+		.pb-title { color: #fff; font-size: 2.5rem; }
+		.pb-cd-unit { background: rgba(255,255,255,.1); }
+		.pb-cd-num { color: #facc15; }
+		.pb-inner { padding: 60px 40px; }
+	}
+
+	// Layout 7 — Inline Strip
+	&.layout-7 .pb-box {
+		border-radius: 0;
+		border-top: 3px solid #3b82f6;
+		.pb-inner {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 20px;
+			padding: 24px 32px;
+		}
+		.pb-title { flex: 1; font-size: 1.4rem; margin: 0; }
+		.pb-subtitle { margin: 0; flex: 1; }
+		.pb-buttons { margin-top: 0; }
+	}
+
+	// Layout 8 — Glassmorphism
+	&.layout-8 .pb-box {
+		background: rgba(255,255,255,.15);
+		backdrop-filter: blur(16px);
+		border: 1px solid rgba(255,255,255,.3);
+		box-shadow: 0 8px 32px rgba(0,0,0,.12);
+	}
+
+	// Layout 9 — Minimal Border
+	&.layout-9 .pb-box {
+		background: transparent;
+		border: 2px solid #e2e8f0;
+		box-shadow: none;
+		border-radius: 16px;
+	}
+
+	// Layout 10 — Coupon Style
+	&.layout-10 .pb-box {
+		border: 2px dashed #3b82f6;
+		background: #eff6ff;
+		&::before, &::after {
+			content: '';
+			position: absolute;
+			top: 50%;
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			background: #fff;
+			transform: translateY(-50%);
+		}
+		&::before { left: -12px; }
+		&::after  { right: -12px; }
+	}
+}

@@ -1,0 +1,60 @@
+// Bar Chart
+.bc-wrap {
+	.bc-chart-title {
+		font-size: 1rem;
+		font-weight: 700;
+		margin: 0 0 12px;
+		color: #1e293b;
+	}
+
+	.bc-chart-wrap {
+		border-radius: 12px;
+		overflow: hidden;
+	}
+
+	canvas { display: block; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 5 — Dark Theme
+	&.layout-5 {
+		background: #0f172a;
+		border-radius: 16px;
+		padding: 24px;
+		.bc-chart-title { color: #e2e8f0; }
+		.bc-chart-wrap  { background: #0f172a; }
+	}
+
+	// Layout 6 — Gradient Tones
+	&.layout-6 .bc-chart-wrap {
+		background: linear-gradient(180deg, rgba(59,130,246,.04) 0%, transparent 100%);
+	}
+
+	// Layout 7 — Rounded Bars (handled in Chart.js config)
+	&.layout-7 .bc-chart-wrap { border-radius: 16px; }
+
+	// Layout 8 — Minimal
+	&.layout-8 .bc-chart-wrap {
+		background: transparent;
+		border-radius: 0;
+	}
+
+	// Layout 9 — Outlined
+	&.layout-9 .bc-chart-wrap {
+		border: 1px solid #e2e8f0;
+		border-radius: 12px;
+		padding: 16px;
+	}
+
+	// Layout 10 — Neon Glow
+	&.layout-10 {
+		background: #030712;
+		border-radius: 16px;
+		padding: 24px;
+		.bc-chart-title { color: #e2e8f0; }
+		.bc-chart-wrap  {
+			background: #030712;
+			box-shadow: inset 0 0 40px rgba(0,245,255,0.04);
+		}
+	}
+}

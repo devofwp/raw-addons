@@ -1,0 +1,71 @@
+// Facebook Feed
+.fbf-wrap {
+	.fbf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; @media (max-width: 640px) { grid-template-columns: 1fr; } }
+
+	.fbf-card {
+		background: #fff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		overflow: hidden;
+		transition: box-shadow .25s;
+		&:hover { box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+	}
+
+	.fbf-image { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+	.fbf-body { padding: 16px; }
+
+	.fbf-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+	.fbf-fb-icon { color: #1877f2; font-size: 1rem; }
+
+	.fbf-date { font-size: .8rem; color: #94a3b8; }
+
+	.fbf-message { font-size: .9rem; line-height: 1.6; color: #334155; margin: 0 0 12px; }
+
+	.fbf-read-more { font-size: .8rem; font-weight: 600; color: #1877f2; text-decoration: none; &:hover { text-decoration: underline; } }
+
+	// Placeholder
+	.fbf-placeholder { text-align: center; padding: 40px 20px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 16px; }
+	.fbf-ph-icon { font-size: 2.5rem; color: #1877f2; display: block; margin-bottom: 12px; }
+	.fbf-ph-text { color: #64748b; margin: 0; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 1 — Classic Card (default, 2-col)
+
+	// Layout 2 — Photo Grid (3-col, tighter)
+	&.layout-2 .fbf-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+	&.layout-2 .fbf-image { height: 160px; }
+	&.layout-2 .fbf-body  { padding: 12px; }
+
+	// Layout 3 — Dark Theme
+	&.layout-3 { background: #0f172a; border-radius: 16px; padding: 20px; }
+	&.layout-3 .fbf-card { background: #1e293b; border-color: #334155; }
+	&.layout-3 .fbf-message { color: #e2e8f0; }
+	&.layout-3 .fbf-date { color: #64748b; }
+
+	// Layout 4 — Minimal List
+	&.layout-4 .fbf-grid { grid-template-columns: 1fr; gap: 0; }
+	&.layout-4 .fbf-card { border: none; border-bottom: 1px solid #e2e8f0; border-radius: 0; }
+	&.layout-4 .fbf-image { height: 180px; }
+
+	// Layout 5 — Magazine Card
+	&.layout-5 .fbf-card { border-top: 3px solid #1877f2; }
+
+	// Layout 6 — Wide Timeline
+	&.layout-6 .fbf-grid { grid-template-columns: 1fr; }
+	&.layout-6 .fbf-card { display: flex; flex-direction: row; .fbf-image { width: 280px; height: 100%; flex-shrink: 0; } @media (max-width: 640px) { flex-direction: column; .fbf-image { width: 100%; height: 200px; } } }
+
+	// Layout 7 — Compact Row
+	&.layout-7 { .fbf-grid { grid-template-columns: repeat(3, 1fr); } .fbf-image { height: 140px; } .fbf-body { padding: 10px; } .fbf-message { font-size: .8rem; } }
+
+	// Layout 8 — Featured Post
+	&.layout-8 .fbf-featured { grid-column: span 2; }
+
+	// Layout 9 — Bordered Cards
+	&.layout-9 .fbf-card { border: 2px solid #1877f2; }
+
+	// Layout 10 — Mosaic Grid
+	&.layout-10 { .fbf-grid { grid-template-columns: repeat(3, 1fr); } .fbf-card:first-child { grid-column: span 2; } }
+}

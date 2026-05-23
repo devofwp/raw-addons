@@ -1,0 +1,114 @@
+// Twitter / X Feed
+.twf-wrap {
+	.twf-list { display: flex; flex-direction: column; gap: 16px; }
+
+	.twf-card {
+		background: #fff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		padding: 20px;
+	}
+
+	.twf-card-header {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 12px;
+	}
+
+	.twf-avatar {
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+
+	.twf-author-info { flex: 1; min-width: 0; }
+	.twf-author-name  { display: block; font-weight: 700; font-size: .95rem; }
+	.twf-author-handle { display: block; font-size: .8rem; color: #94a3b8; }
+
+	.twf-platform-icon { color: #000; font-size: 1.1rem; margin-left: auto; }
+
+	.twf-text {
+		font-size: .95rem;
+		line-height: 1.6;
+		margin: 0 0 12px;
+		a { color: #1da1f2; }
+	}
+
+	.twf-footer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+	.twf-date {
+		font-size: .8rem;
+		color: #94a3b8;
+		text-decoration: none;
+		&:hover { color: #64748b; }
+	}
+
+	.twf-actions { display: flex; gap: 12px; margin-left: auto; }
+
+	.twf-action {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		font-size: .8rem;
+		color: #94a3b8;
+		text-decoration: none;
+		&:hover { color: #ef4444; }
+	}
+
+	// Placeholder
+	.twf-ph-icon { font-size: 3rem; margin-bottom: 12px; }
+	.twf-ph-text  { color: #64748b; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 2 — Minimal
+	&.layout-2 .twf-card { border: none; border-bottom: 1px solid #e2e8f0; border-radius: 0; background: transparent; padding: 16px 0; }
+
+	// Layout 3 — Dark Theme
+	&.layout-3 { background: #0f172a; border-radius: 16px; padding: 20px; }
+	&.layout-3 .twf-card { background: #1e293b; border-color: #334155; }
+	&.layout-3 .twf-author-name { color: #f1f5f9; }
+	&.layout-3 .twf-platform-icon { color: #e2e8f0; }
+	&.layout-3 .twf-text { color: #e2e8f0; a { color: #60a5fa; } }
+	&.layout-3 .twf-date, &.layout-3 .twf-action { color: #64748b; }
+
+	// Layout 4 — Timeline (left border accent)
+	&.layout-4 .twf-card { border-left: 3px solid #1da1f2; border-radius: 0 12px 12px 0; padding-left: 16px; }
+
+	// Layout 5 — Quote Blocks
+	&.layout-5 .twf-text::before { content: '"'; font-size: 3rem; line-height: .5; color: #e2e8f0; display: block; margin-bottom: 8px; }
+
+	// Layout 6 — Compact List
+	&.layout-6 .twf-card { padding: 12px 16px; border-radius: 8px; }
+	&.layout-6 .twf-avatar { width: 32px; height: 32px; }
+
+	// Layout 7 — Featured Tweet
+	&.layout-7 .twf-featured-card { border: 2px solid #1da1f2; padding: 28px; }
+	&.layout-7 .twf-text { font-size: 1.2rem; }
+
+	// Layout 8 — Grid Cards
+	&.layout-8 .twf-list { display: grid; grid-template-columns: repeat(2, 1fr); @media (max-width: 640px) { grid-template-columns: 1fr; } }
+
+	// Layout 9 — Dark Bordered
+	&.layout-9 .twf-card { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; }
+	&.layout-9 .twf-text { color: #e2e8f0; }
+	&.layout-9 .twf-platform-icon { color: #94a3b8; }
+
+	// Layout 10 — Magazine Cards
+	&.layout-10 .twf-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; @media (max-width: 640px) { grid-template-columns: 1fr; } }
+	&.layout-10 .twf-card { border-top: 3px solid #1da1f2; }
+}
+
+// Placeholder shared
+.twf-placeholder, .twc-placeholder {
+	text-align: center;
+	padding: 40px 20px;
+	background: #f8fafc;
+	border: 2px dashed #e2e8f0;
+	border-radius: 16px;
+	i { font-size: 2.5rem; color: #94a3b8; display: block; margin-bottom: 12px; }
+	p { color: #64748b; margin: 0; }
+}

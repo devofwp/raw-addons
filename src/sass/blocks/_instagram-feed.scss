@@ -1,0 +1,131 @@
+// Instagram Feed
+.igf-wrap {
+	.igf-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+	}
+
+	.igf-item {
+		position: relative;
+		overflow: hidden;
+		border-radius: 8px;
+		aspect-ratio: 1;
+		background: #f1f5f9;
+	}
+
+	.igf-link { display: block; width: 100%; height: 100%; }
+
+	.igf-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform .4s;
+	}
+
+	.igf-item:hover .igf-img { transform: scale(1.06); }
+
+	.igf-overlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(0,0,0,.55);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 12px;
+		opacity: 0;
+		transition: opacity .3s;
+	}
+
+	.igf-item:hover .igf-overlay { opacity: 1; }
+
+	.igf-caption {
+		color: #fff;
+		font-size: .8rem;
+		text-align: center;
+		margin: 0;
+	}
+
+	.igf-date {
+		color: rgba(255,255,255,.75);
+		font-size: .75rem;
+		margin-top: 6px;
+	}
+
+	.igf-video-badge {
+		position: absolute;
+		top: 8px;
+		right: 8px;
+		background: rgba(0,0,0,.55);
+		color: #fff;
+		border-radius: 50%;
+		width: 28px;
+		height: 28px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 12px;
+	}
+
+	.igf-card-caption {
+		font-size: .8rem;
+		color: #64748b;
+		margin: 8px 0 0;
+		padding: 0 4px;
+	}
+
+	// Placeholder
+	.igf-ph-icon { font-size: 3rem; color: #e1306c; margin-bottom: 12px; }
+	.igf-ph-text { color: #64748b; margin-bottom: 16px; }
+	.igf-ph-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+		opacity: .25;
+	}
+	.igf-ph-item { background: #e2e8f0; aspect-ratio: 1; border-radius: 4px; }
+
+	// ---- Layout variants ---- //
+
+	// Layout 2 — 4-Column
+	&.layout-2 .igf-grid { grid-template-columns: repeat(4, 1fr); }
+
+	// Layout 3 — Masonry
+	&.layout-3 .igf-grid { columns: 3; display: block; gap: 0; }
+	&.layout-3 .igf-item { aspect-ratio: auto; margin-bottom: 12px; break-inside: avoid; }
+	&.layout-3 .igf-img  { height: auto; aspect-ratio: auto; }
+
+	// Layout 4 — Horizontal Scroll
+	&.layout-4 .igf-grid {
+		display: flex;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		gap: 12px;
+		padding-bottom: 8px;
+	}
+	&.layout-4 .igf-item { flex: 0 0 200px; aspect-ratio: 1; }
+
+	// Layout 5 — Featured + Grid
+	&.layout-5 .igf-grid { grid-template-columns: repeat(3, 1fr); }
+	&.layout-5 .igf-item:first-child { grid-column: span 2; grid-row: span 2; }
+
+	// Layout 6 — Card with Caption
+	&.layout-6 .igf-item { aspect-ratio: auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); overflow: visible; }
+	&.layout-6 .igf-img  { aspect-ratio: 1; border-radius: 12px 12px 0 0; }
+	&.layout-6 .igf-overlay { border-radius: 12px 12px 0 0; }
+
+	// Layout 7 — Hover Overlay (always visible on mobile, hover on desktop)
+
+	// Layout 8 — Polaroid
+	&.layout-8 .igf-item { background: #fff; padding: 10px 10px 40px; box-shadow: 0 4px 16px rgba(0,0,0,.1); border-radius: 4px; aspect-ratio: auto; }
+	&.layout-8 .igf-img  { aspect-ratio: 1; border-radius: 0; }
+
+	// Layout 9 — No-Gap Tiles
+	&.layout-9 { .igf-grid { gap: 0; } .igf-item { border-radius: 0; } }
+
+	// Layout 10 — Mosaic (first item featured)
+	&.layout-10 .igf-featured { grid-column: span 2; grid-row: span 2; }
+}
