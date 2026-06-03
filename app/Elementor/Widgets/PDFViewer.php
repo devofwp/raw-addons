@@ -26,7 +26,7 @@ class PDFViewer extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-document-file';
+		return 'lucide-file-text';
 	}
 
 	public function get_keywords() {

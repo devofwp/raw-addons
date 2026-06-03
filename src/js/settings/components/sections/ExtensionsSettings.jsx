@@ -14,6 +14,7 @@ import {
 	CheckCircle2,
 	XCircle,
 	Search,
+	Monitor,
 } from 'lucide-react';
 
 const FILTER_OPTIONS = [
@@ -236,58 +237,44 @@ const ExtensionsSettings = () => {
 						</p>
 					</div>
 
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4">
 						{group.features.map((feature) => {
 							const Icon = feature.icon;
 							const isPro = feature.pro && !hasPro;
-							const isEnabled =
-								!isPro && v(feature.key, '1') === '1';
+							const isEnabled = !isPro && v(feature.key, '1') === '1';
 
 							return (
 								<div
 									key={feature.key}
-									className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all ${
+									className={`group flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all ${
 										isPro
-											? 'border-border bg-ink-50 opacity-70'
-											: isEnabled
-												? 'border-primary/20 bg-primary-soft'
-												: 'border-border bg-white'
+											? 'border-border bg-white opacity-60'
+											: 'border-border bg-white hover:border-ink-300 hover:shadow-sm'
 									}`}
 								>
-									<div
-										className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-											isEnabled
-												? 'bg-primary text-white'
-												: 'bg-ink-100 text-ink-500'
-										}`}
-									>
-										<Icon size={20} />
+									<div className="flex-shrink-0 text-ink-400 group-hover:text-ink-600 transition-colors">
+										<Icon size={36} strokeWidth={1.4} />
 									</div>
-									<div className="flex-1 min-w-0">
-										<div className="flex items-center justify-between mb-1">
-											<span className="text-sm font-semibold text-title">
-												{feature.label}
-												{feature.pro && (
-													<span className="ml-2 text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">
-														Pro
-													</span>
-												)}
+									<div className="flex-1 min-w-0 flex items-center gap-1.5">
+										<span className="text-sm font-semibold text-title leading-tight">
+											{feature.label}
+										</span>
+										{feature.pro && (
+											<span className="text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">
+												Pro
 											</span>
-											<Toggle
-												id={feature.key}
-												checked={isEnabled}
-												disabled={isPro}
-												onChange={(checked) =>
-													onChange(
-														feature.key,
-														checked ? '1' : ''
-													)
-												}
-											/>
-										</div>
-										<p className="text-xs text-body m-0">
-											{feature.description}
-										</p>
+										)}
+										<Monitor size={13} className="text-ink-300 flex-shrink-0 ml-0.5" />
+									</div>
+									<div className="flex-shrink-0">
+										<Toggle
+											id={feature.key}
+											checked={isEnabled}
+											disabled={isPro}
+											onChange={(checked) =>
+												onChange(feature.key, checked ? '1' : '')
+											}
+										/>
 									</div>
 								</div>
 							);

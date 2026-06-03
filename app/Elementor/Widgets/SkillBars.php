@@ -28,7 +28,7 @@ class SkillBars extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-skill-bar';
+		return 'lucide-trending-up';
 	}
 
 	public function get_keywords() {

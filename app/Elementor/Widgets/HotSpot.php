@@ -31,7 +31,7 @@ class HotSpot extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-hotspot';
+		return 'lucide-crosshair';
 	}
 
 	public function get_keywords() {

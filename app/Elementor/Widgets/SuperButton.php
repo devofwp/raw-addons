@@ -27,7 +27,7 @@ class SuperButton extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-call-to-action';
+		return 'lucide-stars';
 	}
 
 	public function get_keywords() {

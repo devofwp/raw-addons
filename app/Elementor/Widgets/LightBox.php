@@ -29,7 +29,7 @@ class LightBox extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-search-bold';
+		return 'lucide-maximize-2';
 	}
 
 	public function get_keywords() {

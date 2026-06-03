@@ -29,7 +29,7 @@ class AdvancedAccordion extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-accordion';
+		return 'lucide-rows-4';
 	}
 
 	public function get_keywords() {

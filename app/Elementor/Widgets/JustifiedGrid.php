@@ -27,7 +27,7 @@ class JustifiedGrid extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-gallery-justified';
+		return 'lucide-align-justify';
 	}
 
 	public function get_keywords() {

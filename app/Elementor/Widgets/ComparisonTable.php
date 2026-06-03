@@ -27,7 +27,7 @@ class ComparisonTable extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-table';
+		return 'lucide-scale';
 	}
 
 	public function get_keywords() {

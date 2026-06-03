@@ -39,7 +39,7 @@ class Video extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-play-o';
+		return 'lucide-film';
 	}
 
 //	public function get_categories() {

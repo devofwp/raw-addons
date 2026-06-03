@@ -26,7 +26,7 @@ class ScrollSequence extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-animation';
+		return 'lucide-arrow-up-down';
 	}
 
 	public function get_keywords() {

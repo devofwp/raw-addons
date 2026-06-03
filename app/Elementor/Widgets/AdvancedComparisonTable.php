@@ -27,7 +27,7 @@ class AdvancedComparisonTable extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-table-2';
+		return 'lucide-columns';
 	}
 
 	public function get_keywords() {

@@ -30,7 +30,7 @@ class Card extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-single-post';
+		return 'lucide-box';
 	}
 
 	public function get_keywords() {

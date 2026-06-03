@@ -25,7 +25,7 @@ class ImageAccordion extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-rollover';
+		return 'lucide-images';
 	}
 
 	public function get_keywords() {

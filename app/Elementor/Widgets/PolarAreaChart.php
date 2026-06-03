@@ -25,7 +25,7 @@ class PolarAreaChart extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-polar-chart';
+		return 'lucide-activity';
 	}
 
 	public function get_keywords() {

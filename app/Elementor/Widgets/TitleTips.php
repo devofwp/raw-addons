@@ -27,7 +27,7 @@ class TitleTips extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-alert';
+		return 'lucide-badge-info';
 	}
 
 	public function get_keywords() {

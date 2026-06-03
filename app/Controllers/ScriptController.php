@@ -2,6 +2,7 @@
 
 namespace RawAddons\Controllers;
 
+use RawAddons\Managers\CssManager;
 use RawAddons\Traits\SingletonTraits;
 
 /**
@@ -138,6 +139,7 @@ class ScriptController {
 		wp_enqueue_style( 'lucide-icons', RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css', [], self::get_version() );
 		wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . "assets/css/style.css", '', self::get_version() );
 		wp_add_inline_style( 'raw-addons', $this->get_primary_color_css() );
+		CssManager::instance()->enqueue();
 		do_action( 'raw_addons_enqueue_styles' );
 	}
 
@@ -171,7 +173,6 @@ class ScriptController {
 	 * @return void
 	 */
 	public function load_styles_and_scripts( $hook_suffix ) {
-
 
 		//Load Settings assets
 		if ( 'toplevel_page_raw-addons' === $hook_suffix ) {

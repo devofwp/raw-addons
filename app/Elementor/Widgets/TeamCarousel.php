@@ -28,7 +28,7 @@ class TeamCarousel extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-person';
+		return 'lucide-users';
 	}
 
 	public function get_keywords() {

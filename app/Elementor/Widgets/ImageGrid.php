@@ -25,7 +25,7 @@ class ImageGrid extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-gallery-grid';
+		return 'lucide-layout-panel-left';
 	}
 
 	public function get_keywords() {

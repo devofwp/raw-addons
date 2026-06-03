@@ -26,7 +26,7 @@ class LordIcon extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-lottie';
+		return 'lucide-cpu';
 	}
 
 	public function get_keywords() {

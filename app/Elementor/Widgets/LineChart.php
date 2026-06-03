@@ -25,7 +25,7 @@ class LineChart extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-line-chart';
+		return 'lucide-chart-line';
 	}
 
 	public function get_keywords() {

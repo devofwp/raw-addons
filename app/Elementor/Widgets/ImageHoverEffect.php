@@ -27,7 +27,7 @@ class ImageHoverEffect extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-rollover';
+		return 'lucide-image-play';
 	}
 
 	public function get_keywords() {

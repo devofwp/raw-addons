@@ -28,7 +28,7 @@ class Countdown extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-countdown';
+		return 'lucide-timer';
 	}
 
 	public function get_keywords() {

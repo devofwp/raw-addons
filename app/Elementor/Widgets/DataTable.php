@@ -29,7 +29,7 @@ class DataTable extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-table';
+		return 'lucide-table';
 	}
 
 	public function get_keywords() {

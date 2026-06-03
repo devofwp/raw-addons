@@ -28,7 +28,7 @@ class StepFlow extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-flow';
+		return 'lucide-git-fork';
 	}
 
 	public function get_keywords() {

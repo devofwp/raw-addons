@@ -26,7 +26,7 @@ class GradientHeading extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-heading';
+		return 'lucide-paintbrush';
 	}
 
 	public function get_keywords() {

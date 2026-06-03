@@ -32,6 +32,7 @@ class Download extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = __( 'Download', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-download';
+		$this->raw_addons_icon = 'icon-download';
 		parent::__construct( $data, $args );
 	}
 

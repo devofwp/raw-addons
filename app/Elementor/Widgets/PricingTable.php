@@ -36,6 +36,7 @@ class PricingTable extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Pricing Table', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-pricing-table';
+		$this->raw_addons_icon = 'icon-dollar-sign';
 		parent::__construct( $data, $args );
 	}
 

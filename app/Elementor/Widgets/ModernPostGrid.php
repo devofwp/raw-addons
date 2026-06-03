@@ -35,6 +35,7 @@ class ModernPostGrid extends ElementorBase {
 		$this->raw_addons_name = esc_html__( 'Modern Post Grid', 'raw-addons' );
 		$this->prefix          = 'modern';
 		$this->raw_addons_base = 'raw-addons-post-' . $this->prefix;
+		$this->raw_addons_icon = 'icon-layout-dashboard';
 		parent::__construct( $data, $args );
 	}
 

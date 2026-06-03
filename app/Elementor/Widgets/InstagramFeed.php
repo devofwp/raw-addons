@@ -26,7 +26,7 @@ class InstagramFeed extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-instagram-gallery';
+		return 'lucide-aperture';
 	}
 
 	public function get_keywords() {

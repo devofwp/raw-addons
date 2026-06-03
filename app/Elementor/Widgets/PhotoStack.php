@@ -26,7 +26,7 @@ class PhotoStack extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-media-carousel';
+		return 'lucide-layers-3';
 	}
 
 	public function get_keywords() {

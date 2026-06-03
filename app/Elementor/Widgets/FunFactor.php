@@ -27,7 +27,7 @@ class FunFactor extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-counter';
+		return 'lucide-zap';
 	}
 
 	public function get_keywords() {

@@ -28,7 +28,7 @@ class PromoBox extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-call-to-action';
+		return 'lucide-megaphone';
 	}
 
 	public function get_keywords() {

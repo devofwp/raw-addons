@@ -29,7 +29,7 @@ class FlipBox extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-flip-box';
+		return 'lucide-flip-vertical-2';
 	}
 
 	public function get_keywords() {

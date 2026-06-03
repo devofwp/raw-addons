@@ -28,7 +28,7 @@ class ImageCarousel extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-slider-push';
+		return 'lucide-gallery-horizontal';
 	}
 
 	public function get_keywords() {

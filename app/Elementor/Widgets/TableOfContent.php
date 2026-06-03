@@ -28,7 +28,7 @@ class TableOfContent extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-table-of-contents';
+		return 'lucide-book-open';
 	}
 
 	public function get_keywords() {

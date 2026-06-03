@@ -25,7 +25,7 @@ class AnimatedLink extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-anchor';
+		return 'lucide-link';
 	}
 
 	public function get_keywords() {

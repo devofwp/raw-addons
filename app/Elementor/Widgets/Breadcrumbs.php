@@ -27,7 +27,7 @@ class Breadcrumbs extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-navigation-horizontal';
+		return 'lucide-navigation-2';
 	}
 
 	public function get_keywords() {

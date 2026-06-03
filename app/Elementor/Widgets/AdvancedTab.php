@@ -29,7 +29,7 @@ class AdvancedTab extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-tabs';
+		return 'lucide-layout-template';
 	}
 
 	public function get_keywords() {

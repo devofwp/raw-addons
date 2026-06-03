@@ -26,7 +26,7 @@ class BarChart extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-bar-chart';
+		return 'lucide-bar-chart-2';
 	}
 
 	public function get_keywords() {

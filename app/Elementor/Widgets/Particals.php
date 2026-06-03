@@ -32,6 +32,7 @@ class Particals extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Partical', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-partical';
+		$this->raw_addons_icon = 'icon-sparkles';
 		parent::__construct( $data, $args );
 	}
 

@@ -26,7 +26,7 @@ class CreativeButton extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-button';
+		return 'lucide-wand-2';
 	}
 
 	public function get_keywords() {

@@ -28,7 +28,7 @@ class LogoGrid extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-logo';
+		return 'lucide-grid-2x2';
 	}
 
 	public function get_keywords() {

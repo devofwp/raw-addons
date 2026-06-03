@@ -31,7 +31,7 @@ class Timeline extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-time-line';
+		return 'lucide-milestone';
 	}
 
 	public function get_keywords() {

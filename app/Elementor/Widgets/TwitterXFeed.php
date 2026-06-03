@@ -26,7 +26,7 @@ class TwitterXFeed extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-twitter-feed';
+		return 'lucide-at-sign';
 	}
 
 	public function get_keywords() {

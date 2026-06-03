@@ -28,7 +28,7 @@ class SourceCode extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-code';
+		return 'lucide-code-2';
 	}
 
 	public function get_keywords() {

@@ -25,7 +25,7 @@ class RadarChart extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-radar-chart';
+		return 'lucide-chart-scatter';
 	}
 
 	public function get_keywords() {

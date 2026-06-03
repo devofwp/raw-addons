@@ -26,7 +26,7 @@ class FacebookFeed extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-facebook';
+		return 'lucide-rss';
 	}
 
 	public function get_keywords() {

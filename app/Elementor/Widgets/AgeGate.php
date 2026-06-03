@@ -29,7 +29,7 @@ class AgeGate extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-lock-user';
+		return 'lucide-shield-check';
 	}
 
 	public function get_keywords() {

@@ -24,7 +24,7 @@ class AdvancedHeading extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-t-letter-bold';
+		return 'lucide-heading';
 	}
 
 	public function get_keywords() {

@@ -29,7 +29,7 @@ class AdvancedPricingTable extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-price-table';
+		return 'lucide-credit-card';
 	}
 
 	public function get_keywords() {

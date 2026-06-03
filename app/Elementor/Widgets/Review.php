@@ -30,7 +30,7 @@ class Review extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-review';
+		return 'lucide-trophy';
 	}
 
 	public function get_keywords() {

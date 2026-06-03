@@ -28,7 +28,7 @@ class MultiScroll extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-v-align-stretch';
+		return 'lucide-split';
 	}
 
 	public function get_keywords() {

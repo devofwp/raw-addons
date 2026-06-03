@@ -27,7 +27,7 @@ class ImageStackGroup extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-box';
+		return 'lucide-layers';
 	}
 
 	public function get_keywords() {

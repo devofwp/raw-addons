@@ -5,15 +5,17 @@
   "main": "index.js",
   "prettier": "@wordpress/prettier-config",
   "scripts": {
-    "dev": "wp-scripts start",
-    "watch": "wp-scripts start",
-    "build": "wp-scripts build",
-    "production": "wp-scripts build",
+    "dev": "node scripts/build-widget-css.js --dev && wp-scripts start",
+    "watch": "node scripts/build-widget-css.js --dev && wp-scripts start",
+    "build": "wp-scripts build && node scripts/build-widget-css.js",
+    "production": "wp-scripts build && node scripts/build-widget-css.js",
+    "build:widgets": "node scripts/build-widget-css.js",
+    "build:widgets:dev": "node scripts/build-widget-css.js --dev",
     "build:blocks": "wp-scripts build --config node_modules/@wordpress/scripts/config/webpack.config.js --entry ./src/blocks/index.js --output-path=assets/blocks",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
     "zip": "node devTools/build.js",
-    "package": "wp-scripts build && node devTools/build.js"
+    "package": "wp-scripts build && node scripts/build-widget-css.js && node devTools/build.js"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",

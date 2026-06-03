@@ -28,7 +28,7 @@ class OffCanvas extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-sidebar';
+		return 'lucide-panel-left';
 	}
 
 	public function get_keywords() {

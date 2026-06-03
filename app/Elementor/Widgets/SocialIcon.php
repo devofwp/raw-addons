@@ -27,7 +27,7 @@ class SocialIcon extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-social-icons';
+		return 'lucide-globe';
 	}
 
 	public function get_keywords() {

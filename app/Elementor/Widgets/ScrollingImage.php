@@ -28,7 +28,7 @@ class ScrollingImage extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-gallery-justified';
+		return 'lucide-scroll';
 	}
 
 	public function get_keywords() {

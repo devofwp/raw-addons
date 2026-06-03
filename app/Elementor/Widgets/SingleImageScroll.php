@@ -26,7 +26,7 @@ class SingleImageScroll extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-scroll';
+		return 'lucide-scroll';
 	}
 
 	public function get_keywords() {

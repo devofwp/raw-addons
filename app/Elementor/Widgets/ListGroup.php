@@ -28,7 +28,7 @@ class ListGroup extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-bullet-list';
+		return 'lucide-layout-list';
 	}
 
 	public function get_keywords() {

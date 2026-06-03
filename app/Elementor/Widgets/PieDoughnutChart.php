@@ -25,7 +25,7 @@ class PieDoughnutChart extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-pie-chart';
+		return 'lucide-chart-pie';
 	}
 
 	public function get_keywords() {

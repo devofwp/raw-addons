@@ -48,7 +48,13 @@
 	}
 
 	// ── Layout 2 — Fan Left ──
-	&.layout-2 { @extend .raw-addons-photo-stack.layout-1; }
+	&.layout-2 {
+		position: relative;
+		.ps-item {
+			transform: rotate(calc(var(--ps-rot, 0deg))) translateY(calc(var(--ps-z, 1) * -2px));
+			&:hover { transform: rotate(0deg) translateY(-12px) scale(1.06); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+		}
+	}
 
 	// ── Layout 3 — Spread Horizontal ──
 	&.layout-3 {
@@ -80,7 +86,11 @@
 
 	// ── Layout 6 — Polaroid Fan ──
 	&.layout-6 {
-		@extend .raw-addons-photo-stack.layout-1;
+		position: relative;
+		.ps-item {
+			transform: rotate(calc(var(--ps-rot, 0deg))) translateY(calc(var(--ps-z, 1) * -2px));
+			&:hover { transform: rotate(0deg) translateY(-12px) scale(1.06); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+		}
 		.ps-photo {
 			padding: 10px 10px 32px;
 			background: #fff;

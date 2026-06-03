@@ -26,7 +26,7 @@ class SocialShare extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-share';
+		return 'lucide-share-2';
 	}
 
 	public function get_keywords() {

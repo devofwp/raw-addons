@@ -27,7 +27,7 @@ class RemoteCarousel extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-post-slider';
+		return 'lucide-radio-tower';
 	}
 
 	public function get_keywords() {

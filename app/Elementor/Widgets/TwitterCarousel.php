@@ -26,7 +26,7 @@ class TwitterCarousel extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-twitter-feed';
+		return 'lucide-gallery-horizontal';
 	}
 
 	public function get_keywords() {

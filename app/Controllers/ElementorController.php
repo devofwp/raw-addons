@@ -97,7 +97,7 @@ class ElementorController {
 
 		$widgets = apply_filters(
 			'raw_addons_elemetor_widgets',
-			[
+			value: [
 				'SectionTitle',
 				'Button',
 				'Slider',
@@ -296,7 +296,7 @@ class ElementorController {
 			'TwitterXFeed'             => 'rawadd_module_twitter_x_feed',
 			'FacebookFeed'             => 'rawadd_module_facebook_feed',
 			'TwitterCarousel'          => 'rawadd_module_twitter_carousel',
-			// ScrollTrigger Widgets.
+			// ScrollTrigger Widgets (pro).
 			'AnimatedHeading'  => 'rawadd_module_animated_heading',
 			'ScrollReveal'     => 'rawadd_module_scroll_reveal',
 			'ParallaxImage'    => 'rawadd_module_parallax_image',
@@ -305,6 +305,25 @@ class ElementorController {
 			'AnimatedCounter'  => 'rawadd_module_animated_counter',
 			'BeforeAfter'      => 'rawadd_module_before_after',
 			'SvgDrawing'       => 'rawadd_module_svg_drawing',
+			// Free widget missing from original map.
+			'Video'              => 'rawadd_module_video',
+			// Pro-only widgets.
+			'PostSlider'         => 'rawadd_module_post_slider',
+			'PostFlex'           => 'rawadd_module_post_flex',
+			'AdvancedSearch'     => 'rawadd_module_advanced_search',
+			'AnimatedText'       => 'rawadd_module_animated_text',
+			'ModalPopup'         => 'rawadd_module_modal_popup',
+			'AdvancedToggle'     => 'rawadd_module_advanced_toggle',
+			'ContentSwitcher'    => 'rawadd_module_content_switcher',
+			'HorizontalTimeline' => 'rawadd_module_horizontal_timeline',
+			'BusinessHour'       => 'rawadd_module_business_hour',
+			'AdvancedDataTable'  => 'rawadd_module_advanced_data_table',
+			'StickyVideo'        => 'rawadd_module_sticky_video',
+			'Unfold'             => 'rawadd_module_unfold',
+			'Rotation360'        => 'rawadd_module_rotation_360',
+			'EventCalendar'      => 'rawadd_module_event_calendar',
+			'MegaMenu'           => 'rawadd_module_mega_menu',
+			'LoopGrid'           => 'rawadd_module_loop_grid',
 		];
 
 		return array_filter( $widgets, function ( $widget ) use ( $settings, $widget_setting_map ) {
@@ -336,6 +355,7 @@ class ElementorController {
 	 */
 	public function editor_style() {
 		wp_enqueue_style( 'raw-addons-el-editor', RAW_ADDONS_BASE_URL . 'assets/css/el-editor.css', null, $this->version );
+		wp_enqueue_style( 'lucide-icons', RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css', [], $this->version );
 	}
 
 	/**
@@ -427,8 +447,8 @@ class ElementorController {
 			'name'          => 'lucide-icons',
 			'label'         => esc_html__( 'Lucide Icons', 'raw-addons' ),
 			'labelIcon'     => 'icon-sparkles',
-			'prefix'        => 'icon-',
-			'displayPrefix' => 'icon',
+			'prefix'        => 'lucide-',
+			'displayPrefix' => 'lucide',
 			'url'           => RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css',
 			'fetchJson'     => RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide-icons.js?v=' . RAW_ADDONS_VERSION,
 			'native'        => false,

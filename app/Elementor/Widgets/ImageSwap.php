@@ -25,7 +25,7 @@ class ImageSwap extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-before-after';
+		return 'lucide-switch-camera';
 	}
 
 	public function get_keywords() {

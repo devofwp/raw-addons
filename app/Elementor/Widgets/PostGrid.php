@@ -34,6 +34,7 @@ class PostGrid extends ElementorBase {
 		$this->raw_addons_name = esc_html__( 'Post Grid', 'raw-addons' );
 		$this->prefix      = 'grid';
 		$this->raw_addons_base = 'raw-addons-post-' . $this->prefix;
+		$this->raw_addons_icon = 'icon-grid-3x3';
 		parent::__construct( $data, $args );
 	}
 

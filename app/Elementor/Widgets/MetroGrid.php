@@ -26,7 +26,7 @@ class MetroGrid extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-inner-section';
+		return 'lucide-grid-2x2';
 	}
 
 	public function get_keywords() {

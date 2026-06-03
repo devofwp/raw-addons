@@ -29,7 +29,7 @@ class OnePageNav extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-navigator';
+		return 'lucide-navigation';
 	}
 
 	public function get_keywords() {

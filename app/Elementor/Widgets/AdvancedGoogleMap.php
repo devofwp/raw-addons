@@ -27,7 +27,7 @@ class AdvancedGoogleMap extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-google-maps';
+		return 'lucide-map-pin';
 	}
 
 	public function get_keywords() {

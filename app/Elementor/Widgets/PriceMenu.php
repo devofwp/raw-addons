@@ -28,7 +28,7 @@ class PriceMenu extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-menu-card';
+		return 'lucide-tag';
 	}
 
 	public function get_keywords() {

@@ -28,7 +28,7 @@ class TestimonialCarousel extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-testimonial-carousel';
+		return 'lucide-message-square-quote';
 	}
 
 	public function get_keywords() {

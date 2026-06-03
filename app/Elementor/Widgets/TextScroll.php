@@ -26,7 +26,7 @@ class TextScroll extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-text';
+		return 'lucide-scroll-text';
 	}
 
 	public function get_keywords() {

@@ -27,7 +27,7 @@ class PricingTablePro extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-price-table';
+		return 'lucide-badge-dollar-sign';
 	}
 
 	public function get_keywords() {

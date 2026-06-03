@@ -28,7 +28,7 @@ class AdvancedSlider extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-slides';
+		return 'lucide-gallery-vertical';
 	}
 
 	public function get_keywords() {

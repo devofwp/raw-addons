@@ -28,7 +28,7 @@ class FeatureList extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-editor-list-ul';
+		return 'lucide-list-checks';
 	}
 
 	public function get_keywords() {

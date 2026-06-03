@@ -27,7 +27,7 @@ class Calendly extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-calendar';
+		return 'lucide-calendar';
 	}
 
 	public function get_keywords() {

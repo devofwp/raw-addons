@@ -1,0 +1,11 @@
+// Shared / integration CSS that must always load regardless of widget settings.
+// Widget-specific CSS is compiled individually to assets/css/widgets/ and
+// merged at runtime by CssManager based on which widgets are enabled.
+
+@forward "el-global";
+@forward "ajax-tab-filter";
+@forward "fluent-form";
+@forward "footer-builder";
+@forward "icon-list";
+@forward "mailchimp";
+@forward "progress-bar";

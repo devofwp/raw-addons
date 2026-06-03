@@ -29,7 +29,7 @@ class HoverBox extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-image-rollover';
+		return 'lucide-mouse-pointer';
 	}
 
 	public function get_keywords() {

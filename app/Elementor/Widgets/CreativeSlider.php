@@ -27,7 +27,7 @@ class CreativeSlider extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-slider-3d';
+		return 'lucide-flame';
 	}
 
 	public function get_keywords() {

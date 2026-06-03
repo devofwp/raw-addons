@@ -28,7 +28,7 @@ class ScrollTabs extends ElementorBase {
 	}
 
 	public function get_icon() {
-		return 'eicon-tabs';
+		return 'lucide-rows-2';
 	}
 
 	public function get_keywords() {
