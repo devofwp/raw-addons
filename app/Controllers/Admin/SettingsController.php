@@ -8,6 +8,7 @@
 namespace RawAddons\Controllers\Admin;
 
 use RawAddons\Managers\CssManager;
+use RawAddons\Managers\JsManager;
 use RawAddons\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,6 +64,7 @@ class SettingsController {
 
 		update_option( 'raw_addons_settings', $settings );
 		CssManager::instance()->regenerate();
+		JsManager::instance()->regenerate();
 
 		wp_send_json( [
 			'error' => false,

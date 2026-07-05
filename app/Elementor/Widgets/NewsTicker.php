@@ -40,7 +40,7 @@ class NewsTicker extends ElementorBase {
 	}
 
 	public function get_script_depends() {
-		return [ 'raw-addons-newsticker' ];
+		return [ 'raw-addons-main' ];
 	}
 
 	/**

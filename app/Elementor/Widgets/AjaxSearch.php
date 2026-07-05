@@ -36,7 +36,7 @@ class AjaxSearch extends ElementorBase {
 	}
 
 	public function get_script_depends() {
-		return [ 'raw-addons-nice-select' ];
+		return [];
 	}
 
 	/**

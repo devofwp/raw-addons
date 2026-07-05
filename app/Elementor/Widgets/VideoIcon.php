@@ -38,11 +38,11 @@ class VideoIcon extends ElementorBase {
 	}
 
 	public function get_script_depends() {
-		return [ 'raw-addons-magnific-popup' ];
+		return [ 'raw-addons-main' ];
 	}
 
 	public function get_style_depends() {
-		return [ 'raw-addons-magnific-popup' ];
+		return [];
 	}
 
 	/**

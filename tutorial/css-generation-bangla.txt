@@ -1,0 +1,480 @@
+CSS জেনারেশন ও Widget CSS Pipeline
+
+সংক্ষিপ্ত পরিচিতি
+
+প্রতিটি Elementor widget-এর জন্য আলাদা CSS ফাইল ব্যবহার করা হয়, একটি বড় stylesheet নয়।
+
+CssManager (app/Managers/CssManager.php) নির্ধারণ করে:
+
+* কোন widget-এর CSS লোড হবে
+* কীভাবে CSS ডেলিভার হবে
+* কখন merged CSS ব্যবহার করা হবে
+
+⸻
+
+Widget CSS ফাইল কীভাবে তৈরি হয়
+
+src/sass/blocks/ ডিরেক্টরির যেসব SCSS partial-এর নাম _ দিয়ে শুরু হয়, সেগুলো থেকে আলাদা widget CSS ফাইল তৈরি হয়।
+
+Build command:
+
+node scripts/build-widget-css.js
+
+Production build (compressed CSS)।
+
+Development build:
+
+node scripts/build-widget-css.js --dev
+
+Expanded CSS এবং source map তৈরি করে।
+
+Output তৈরি হয়:
+
+assets/css/widgets/
+
+উদাহরণ:
+
+src/sass/blocks/_button.scss
+    ↓
+assets/css/widgets/button.css
+assets/css/widgets/button-rtl.css
+src/sass/blocks/_countdown.scss
+    ↓
+assets/css/widgets/countdown.css
+assets/css/widgets/countdown-rtl.css
+
+প্রতিটি _*.scss ফাইলের জন্য একইভাবে CSS তৈরি হয়।
+
+⸻
+
+RTL CSS
+
+RTL version স্বয়ংক্রিয়ভাবে rtlcss ব্যবহার করে তৈরি হয়।
+
+সবসময় দুই ধরনের ফাইল তৈরি হয়:
+
+button.css
+button-rtl.css
+
+Runtime-এ is_rtl() দেখে WordPress সঠিক ফাইল লোড করে।
+
+⸻
+
+npm run dev / watch
+
+Development mode-এ:
+
+node scripts/build-widget-css.js --dev \
+&& node scripts/build-widget-js.js --dev \
+&& wp-scripts start
+
+অর্থাৎ watch mode চালুর আগে widget CSS ও JS rebuild হয়।
+
+⸻
+
+widget_css_map
+
+CssManager-এ একটি static mapping থাকে:
+
+'Button'    => 'button',
+'Countdown' => 'countdown',
+
+এখানে:
+
+Widget Class Name
+       ↓
+CSS Slug
+
+যেমন:
+
+'Button' => 'button'
+
+লোড করবে:
+
+assets/css/widgets/button.css
+
+⸻
+
+একই CSS একাধিক Widget ব্যবহার করতে পারে
+
+একাধিক widget চাইলে একই slug ব্যবহার করতে পারে।
+
+'WidgetA' => 'shared-style',
+'WidgetB' => 'shared-style',
+
+⸻
+
+Filterable Map
+
+Pro plugin বা third-party plugin CSS map extend করতে পারে:
+
+add_filter( 'raw_addons_widget_css_map', function( $map ) {
+    $map['MyWidget'] = 'my-widget';
+    return $map;
+} );
+
+এতে CssManager খুঁজবে:
+
+assets/css/widgets/my-widget.css
+
+⸻
+
+গুরুত্বপূর্ণ
+
+নতুন widget যোগ করলে অবশ্যই:
+
+CssManager::widget_css_map()
+
+এ entry যোগ করতে হবে।
+
+না করলে CSS কখনো লোড হবে না।
+
+⸻
+
+CssManager কীভাবে CSS লোড করার সিদ্ধান্ত নেয়
+
+get_enabled_slugs()
+
+নিচের ধাপগুলো অনুসরণ করে।
+
+⸻
+
+Step 1
+
+widget_css_map() loop করে।
+
+foreach ( $map as $widget => $slug )
+
+⸻
+
+Step 2
+
+Compiled CSS file আছে কিনা দেখে।
+
+যদি:
+
+assets/css/widgets/button.css
+
+না থাকে, slug skip হবে।
+
+এটি একটি safety mechanism।
+
+⸻
+
+Step 3
+
+widget_setting_map() থেকে setting key খুঁজে বের করে।
+
+উদাহরণ:
+
+'Button' => 'rawadd_module_button'
+
+যদি user widget disable করে:
+
+false
+
+তাহলে CSS load হবে না।
+
+⸻
+
+Step 4
+
+যেসব widget-এর setting map নেই:
+
+widget_setting_map()
+
+তারা সবসময় load হবে।
+
+⸻
+
+Result
+
+একটি ordered slug list পাওয়া যায়:
+
+* CSS file আছে
+* Widget enabled
+
+এমন widget-গুলোর।
+
+⸻
+
+CSS Delivery Modes
+
+CssManager::enqueue()
+
+৩টি delivery strategy ব্যবহার করে।
+
+⸻
+
+১. SCRIPT_DEBUG = true
+
+Developer mode।
+
+define( 'SCRIPT_DEBUG', true );
+
+প্রতিটি widget CSS আলাদা <link> হিসেবে load হবে।
+
+উদাহরণ:
+
+<link href="button.css">
+<link href="countdown.css">
+<link href="pricing-table.css">
+
+সুবিধা:
+
+* Source map কাজ করে
+* DevTools debugging সহজ
+
+⸻
+
+২. Merged CSS File
+
+Production mode।
+
+সব widget CSS merge করে:
+
+wp-uploads/raw-addons/widgets.css
+
+ফাইলে রাখা হয়।
+
+একটি request-এ সব CSS load হয়।
+
+⸻
+
+৩. Upload Directory Writable নয়
+
+যদি:
+
+wp-content/uploads
+
+writeable না হয়,
+
+তাহলে fallback হিসেবে:
+
+Individual CSS Files
+
+লোড হবে।
+
+অর্থাৎ Developer mode-এর মতো।
+
+⸻
+
+Merged CSS File
+
+Location:
+
+wp-uploads/raw-addons/widgets.css
+wp-uploads/raw-addons/widgets-rtl.css
+
+Git repository-তে commit করা হয় না।
+
+Runtime-এ generate হয়।
+
+⸻
+
+generate_merged_css()
+
+এই method:
+
+1. Enabled slug list সংগ্রহ করে
+2. প্রতিটি CSS file পড়ে
+3. সব concatenate করে
+4. widgets.css লিখে
+
+⸻
+
+Cache Busting
+
+Slug list পরিবর্তন হলে:
+
+md5()
+
+hash তৈরি হয়।
+
+এটি:
+
+raw_addons_widgets_css_hash
+
+option-এ save করা হয়।
+
+Browser cache invalidate করার জন্য ব্যবহার করা হয়।
+
+⸻
+
+regenerate()
+
+Settings page save করলে call হয়।
+
+যেমন:
+
+* Widget enable
+* Widget disable
+
+করলে merged CSS পুনরায় তৈরি হয়।
+
+⸻
+
+নতুন Widget-এর CSS যোগ করা
+
+Step 1
+
+SCSS Partial তৈরি করুন।
+
+src/sass/blocks/_my-widget.scss
+
+⸻
+
+Widget-specific wrapper ব্যবহার করুন:
+
+.rawadd-my-widget {
+    // styles
+}
+
+এতে style leak হবে না।
+
+⸻
+
+Step 2
+
+widget_css_map()-এ slug যোগ করুন।
+
+'MyWidget' => 'my-widget',
+
+Widget class name-এর সাথে match করতে হবে।
+
+⸻
+
+Step 3
+
+Widget toggleable হলে:
+
+widget_setting_map()
+
+এ entry যোগ করুন।
+
+'MyWidget' => 'rawadd_module_my_widget',
+
+এখানে option key অবশ্যই SettingsController-এর key-এর সাথে মিলতে হবে।
+
+⸻
+
+Step 4
+
+Rebuild করুন।
+
+node scripts/build-widget-css.js --dev
+
+অথবা
+
+npm run dev
+
+⸻
+
+Pro Plugin-এর CSS অন্য Directory থেকে Load করা
+
+Pro plugin-এর CSS যদি আলাদা assets folder-এ থাকে:
+
+Path register করুন:
+
+add_filter( 'raw_addons_widget_css_paths', function( $paths ) {
+    $paths['my-pro-widget']
+        = RAW_ADDONS_PRO_BASE_DIR . 'assets/css/widgets/my-pro-widget.css';
+    return $paths;
+} );
+
+URL register করুন:
+
+add_filter( 'raw_addons_widget_css_urls', function( $urls ) {
+    $urls['my-pro-widget']
+        = RAW_ADDONS_PRO_BASE_URL . 'assets/css/widgets/my-pro-widget.css';
+    return $urls;
+} );
+
+Map-এ widget যোগ করুন:
+
+add_filter( 'raw_addons_widget_css_map', function( $map ) {
+    $map['MyProWidget'] = 'my-pro-widget';
+    return $map;
+} );
+
+এরপর CssManager free plugin-এর widget-এর মতোই:
+
+* Individual CSS load করতে পারবে
+* Merged CSS-এ include করতে পারবে
+
+⸻
+
+সাধারণ সমস্যা
+
+Widget CSS একদম লোড হচ্ছে না
+
+চেক করুন:
+
+assets/css/widgets/{slug}.css
+
+আছে কিনা।
+
+Build চালান:
+
+node scripts/build-widget-css.js
+
+এবং নিশ্চিত করুন:
+
+widget_css_map()
+
+এ slug আছে।
+
+⸻
+
+Developer mode-এ:
+
+SCRIPT_DEBUG = true
+
+DevTools → Network tab-এ 404 error আছে কিনা দেখুন।
+
+⸻
+
+Dev Mode-এ কাজ করে, Production-এ করে না
+
+Merged CSS stale হতে পারে।
+
+Settings page save করুন।
+
+অথবা delete করুন:
+
+wp-uploads/raw-addons/widgets.css
+
+পরবর্তী page load-এ নতুন করে তৈরি হবে।
+
+⸻
+
+npm run dev Widget CSS মুছে দেয়
+
+এটি আগে CleanWebpackPlugin-এর bug ছিল।
+
+বর্তমানে fix করা হয়েছে।
+
+webpack.config.js-এ:
+
+css/widgets/
+js/widgets/
+
+directory clean হওয়া থেকে exclude করা হয়েছে।
+
+⸻
+
+RTL Style কাজ করছে না
+
+চেক করুন:
+
+assets/css/widgets/{slug}-rtl.css
+
+ফাইল তৈরি হয়েছে কিনা।
+
+এছাড়া নিশ্চিত করুন:
+
+is_rtl()
+
+true return করছে।
+
+অর্থাৎ WordPress RTL language (যেমন Arabic, Hebrew, Urdu ইত্যাদি) ব্যবহার করছে।

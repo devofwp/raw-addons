@@ -59,30 +59,6 @@ class ScriptController {
 
 		//All library
 		$scripts = [
-			'slick' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/slick/slick{$this->min_suffix}.js",
-			],
-
-			'magnific-popup' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/magnific-popup/jquery.magnific-popup{$this->min_suffix}.js",
-			],
-
-			'enllax' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/enllax/jquery.enllax{$this->min_suffix}.js",
-			],
-
-			'particles' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/particles/particles{$this->min_suffix}.js",
-			],
-
-			'newsticker' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/newsticker/newsticker.min.js",
-			],
-
-			'smooth-scroll' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/smooth-scroll/smooth-scroll{$this->min_suffix}.js",
-			],
-
 			'raw-addons-main' => [
 				'src'  => RAW_ADDONS_BASE_URL . "assets/js/frontend.js",
 				'deps' => [ 'jquery', 'imagesloaded' ],
@@ -110,14 +86,7 @@ class ScriptController {
 			);
 		}
 
-		$styles = [
-			'magnific-popup' => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/magnific-popup/magnific-popup{$this->min_suffix}.css",
-			],
-			'slick'          => [
-				'src' => RAW_ADDONS_BASE_URL . "assets/lib/slick/slick{$this->min_suffix}.css",
-			],
-		];
+		$styles = [];
 
 		foreach ( $styles as $handle => $args ) {
 			wp_register_style(

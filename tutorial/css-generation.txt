@@ -1,0 +1,188 @@
+CSS Generation & Widget CSS Pipeline
+=====================================
+
+Overview
+--------
+Each Elementor widget has its own dedicated CSS file instead of one giant
+stylesheet. CssManager (app/Managers/CssManager.php) is responsible for
+deciding which of those files to load and how to deliver them efficiently.
+
+
+How widget CSS files are created
+---------------------------------
+Every SCSS partial in src/sass/blocks/ that starts with an underscore becomes
+one widget CSS file. The build script compiles them:
+
+    node scripts/build-widget-css.js          # production (compressed)
+    node scripts/build-widget-css.js --dev    # development (expanded + source maps)
+
+Output lands in assets/css/widgets/:
+
+    src/sass/blocks/_button.scss       →  assets/css/widgets/button.css
+                                          assets/css/widgets/button-rtl.css
+    src/sass/blocks/_countdown.scss    →  assets/css/widgets/countdown.css
+                                          assets/css/widgets/countdown-rtl.css
+    ...and so on for every _*.scss file
+
+The RTL variant is generated automatically using rtlcss. Both LTR and RTL
+files are always produced; which one loads depends on is_rtl() at runtime.
+
+npm run dev / watch runs this script before wp-scripts start:
+
+    node scripts/build-widget-css.js --dev && node scripts/build-widget-js.js --dev && wp-scripts start
+
+
+The widget_css_map
+------------------
+CssManager holds a static map of Elementor widget class name → CSS slug:
+
+    'Button'     => 'button'       loads  assets/css/widgets/button.css
+    'Countdown'  => 'countdown'    loads  assets/css/widgets/countdown.css
+
+The slug is just the filename without extension. Multiple widget classes can
+share the same slug if they share CSS.
+
+The map is filterable so the pro plugin (or any third-party plugin) can add
+its own widgets without touching this file:
+
+    add_filter( 'raw_addons_widget_css_map', function( $map ) {
+        $map['MyWidget'] = 'my-widget';   // assets/css/widgets/my-widget.css
+        return $map;
+    } );
+
+If you add a new widget to the free plugin you must also add it to this map.
+If you forget, its CSS will never load.
+
+
+How CssManager decides what to load
+-------------------------------------
+get_enabled_slugs() builds the list of slugs to load:
+
+1. Walks widget_css_map() entry by entry.
+2. Skips any slug whose compiled file does not exist on disk — this is a
+   safety net so missing builds never cause PHP errors.
+3. Checks the widget_setting_map() to find the corresponding settings key
+   (e.g. 'rawadd_module_button'). If that setting is explicitly set to false
+   (disabled by the user in the settings page), the slug is skipped.
+4. Widgets with no entry in widget_setting_map() are always loaded.
+
+The result is an ordered list of slugs for widgets that are both enabled and
+have a compiled CSS file on disk.
+
+
+Three delivery modes
+---------------------
+CssManager::enqueue() picks one of three strategies:
+
+1. SCRIPT_DEBUG = true  (developer mode)
+   Loads every widget's CSS as its own separate <link> tag.
+   This is the mode active when WP_DEBUG is on in wp-config.php.
+   Individual files make source maps work correctly in DevTools.
+
+       define( 'SCRIPT_DEBUG', true );   // in wp-config.php
+
+2. Merged file exists  (normal production)
+   All enabled-widget CSS files have been concatenated into a single file
+   stored in wp-uploads/raw-addons/widgets.css. One HTTP request covers
+   every widget.
+   The merged file is generated automatically on first page load if it does
+   not exist, or regenerated when the user saves the settings page.
+
+3. Uploads directory not writable  (fallback)
+   Same as SCRIPT_DEBUG mode — individual files are enqueued one by one.
+   This happens on hosts that restrict write access to wp-uploads.
+
+
+The merged file
+---------------
+Path:  {wp-uploads}/raw-addons/widgets.css   (and widgets-rtl.css)
+
+It is never committed to version control; it lives in wp-uploads and is
+rebuilt from the source CSS files in assets/css/widgets/.
+
+generate_merged_css() reads each enabled slug's .css and -rtl.css files,
+concatenates them, and writes the result. It also stores an md5 hash of the
+slug list in the raw_addons_widgets_css_hash option so the browser cache is
+busted whenever the widget list changes.
+
+regenerate() is called from the settings save handler whenever the user
+toggles widgets on or off.
+
+
+Adding CSS for a new widget
+----------------------------
+Step 1 — Create the SCSS partial:
+
+    src/sass/blocks/_my-widget.scss
+
+    Use the existing partials as a guide. Wrap everything in a selector
+    specific to your widget to avoid leaking styles:
+
+        .rawadd-my-widget {
+            // styles here
+        }
+
+Step 2 — Register the slug in CssManager::widget_css_map():
+
+    'MyWidget' => 'my-widget',
+
+    The key must match the PHP class name of your Elementor widget exactly
+    (without the namespace).
+
+Step 3 — If the widget should be toggleable in settings, also add it to
+widget_setting_map() with the same option key used in SettingsController:
+
+    'MyWidget' => 'rawadd_module_my_widget',
+
+Step 4 — Rebuild:
+
+    node scripts/build-widget-css.js --dev
+
+    Or just run npm run dev / watch and the script runs automatically.
+
+
+Pointing to CSS files in a different directory (pro plugin pattern)
+--------------------------------------------------------------------
+The pro plugin's widgets have their CSS compiled into pro's own assets folder.
+To register those files with CssManager, use the two URL/path filters:
+
+    add_filter( 'raw_addons_widget_css_paths', function( $paths ) {
+        $paths['my-pro-widget'] = RAW_ADDONS_PRO_BASE_DIR . 'assets/css/widgets/my-pro-widget.css';
+        return $paths;
+    } );
+
+    add_filter( 'raw_addons_widget_css_urls', function( $urls ) {
+        $urls['my-pro-widget'] = RAW_ADDONS_PRO_BASE_URL . 'assets/css/widgets/my-pro-widget.css';
+        return $urls;
+    } );
+
+    add_filter( 'raw_addons_widget_css_map', function( $map ) {
+        $map['MyProWidget'] = 'my-pro-widget';
+        return $map;
+    } );
+
+CssManager will then include that file in the merged output or load it
+individually, exactly as it does for free-plugin widgets.
+
+
+Common problems
+---------------
+Widget CSS not loading at all
+    → Check that assets/css/widgets/{slug}.css exists. Run the build script.
+    → Check that the slug is in widget_css_map().
+    → With SCRIPT_DEBUG=true, open DevTools > Network and look for 404s.
+
+CSS loads in dev but not in production
+    → The merged file (wp-uploads/raw-addons/widgets.css) may be stale.
+      Open the settings page and save it to force a regenerate().
+    → Or delete wp-uploads/raw-addons/widgets.css manually; it will be
+      rebuilt on the next page load.
+
+npm run dev wipes the widget CSS files
+    → This was a bug in CleanWebpackPlugin's cleanOnceBeforeBuildPatterns.
+      Fixed in webpack.config.js — the initial clean now excludes
+      css/widgets/ and js/widgets/.
+
+RTL styles not working
+    → Confirm assets/css/widgets/{slug}-rtl.css was produced by the build.
+    → is_rtl() must return true (WordPress language set to an RTL locale).

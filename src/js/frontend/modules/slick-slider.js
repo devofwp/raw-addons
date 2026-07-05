@@ -1,4 +1,5 @@
 import $ from '../core/jq.js';
+import 'slick-carousel';
 
 function multiSlideAdaptiveHeight(slider) {
     setTimeout(() => {
@@ -20,7 +21,7 @@ function multiSlideAdaptiveHeight(slider) {
 export function init() {
     $('.raw-addons-news-ticker-wrapper').each(function () {
         const labelWidth = $(this).find('.label').outerWidth();
-        if (window.RawAddObj?.isRtl) {
+        if (window.RawObj?.isRtl) {
             $(this).css({ paddingRight: `${labelWidth + 15}px` });
         } else {
             $(this).css({ paddingLeft: `${labelWidth + 15}px` });

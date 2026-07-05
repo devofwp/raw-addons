@@ -33,7 +33,7 @@ class ImageGrid extends ElementorBase {
 	}
 
 	public function get_script_depends() {
-		return [ 'jquery-magnific-popup' ];
+		return [ 'raw-addons-main' ];
 	}
 
 	protected function register_controls() {

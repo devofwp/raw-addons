@@ -1,4 +1,5 @@
 import $ from '../core/jq.js';
+import 'magnific-popup';
 
 export function init() {
     const rawaddonsPopup = $('.raw-addons-popup-video');

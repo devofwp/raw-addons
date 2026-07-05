@@ -1,6 +1,6 @@
 // ─── Text Scroll ─────────────────────────────────────────────────────────────
 .raw-addons-text-scroll {
-	.ts-wrap {
+	&.ts-wrap {
 		overflow: hidden;
 		width: 100%;
 		display: flex;

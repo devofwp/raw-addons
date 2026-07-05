@@ -42,7 +42,7 @@ class Particals extends ElementorBase {
 	 * Registers the 'particles' script on the frontend.
 	 */
 	public function get_script_depends() {
-		return [ 'particles' ];
+		return [];
 	}
 
 	/**

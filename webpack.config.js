@@ -13,10 +13,11 @@ const path = require( 'node:path' );
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 const MiniCssExtractPlugin = require( 'mini-css-extract-plugin' );
 const RtlCssPlugin = require( 'rtlcss-webpack-plugin' );
+const { CleanWebpackPlugin } = require( 'clean-webpack-plugin' );
 
 const isDev = defaultConfig.mode !== 'production';
 
-const droppedPlugins = new Set( [ 'MiniCssExtractPlugin', 'RtlCssPlugin' ] );
+const droppedPlugins = new Set( [ 'MiniCssExtractPlugin', 'RtlCssPlugin', 'CleanWebpackPlugin' ] );
 
 /**
  * Entries that exist only to import SCSS — Webpack still emits a runtime
@@ -191,12 +192,14 @@ module.exports = {
 	},
 
 	entry: {
-		settings:             path.resolve( __dirname, 'src/js/settings/main.jsx' ),
-		'el-editor':          path.resolve( __dirname, 'src/js/admin/el-editor.js' ),
-		frontend:             path.resolve( __dirname, 'src/js/frontend/scripts.js' ),
-		'gsap-scrolltrigger': path.resolve( __dirname, 'src/js/frontend/gsap-scrolltrigger.js' ),
-		'elementor-features': path.resolve( __dirname, 'src/js/elementor-features/index.js' ),
-		style:                path.resolve( __dirname, 'src/js/style.js' ),
+		settings:                  path.resolve( __dirname, 'src/js/settings/main.jsx' ),
+		'el-editor':               path.resolve( __dirname, 'src/js/admin/el-editor.js' ),
+		frontend:                  path.resolve( __dirname, 'src/js/frontend/scripts.js' ),
+		'gsap-scrolltrigger':      path.resolve( __dirname, 'src/js/frontend/gsap-scrolltrigger.js' ),
+		'elementor-features':      path.resolve( __dirname, 'src/js/elementor-features/index.js' ),
+		// Per-widget entry — only for modules that use dynamic import() (needs webpack chunk-splitting).
+		'widgets/particles':       path.resolve( __dirname, 'src/js/widget-entries/particles.js' ),
+		style:                     path.resolve( __dirname, 'src/js/style.js' ),
 	},
 
 	output: {
@@ -251,6 +254,18 @@ module.exports = {
 		...defaultConfig.plugins.filter(
 			( plugin ) => ! droppedPlugins.has( plugin.constructor.name )
 		),
+		new CleanWebpackPlugin( {
+			// Exclude pre-built widget files and static assets from the initial
+			// clean. Parent dirs (css, js) must also be excluded so del doesn't
+			// delete them recursively and take css/widgets / js/widgets with them.
+			cleanOnceBeforeBuildPatterns: [
+				'**/*',
+				'!fonts', '!fonts/**',
+				'!images', '!images/**',
+				'!css', '!css/widgets', '!css/widgets/**',
+				'!js',  '!js/widgets',  '!js/widgets/**',
+			],
+		} ),
 		new MiniCssExtractPlugin( {
 			filename: 'css/[name].css',
 			chunkFilename: 'css/chunks/[name].css',
