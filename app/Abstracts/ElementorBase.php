@@ -8,6 +8,7 @@
 namespace RawAddons\Abstracts;
 
 use Elementor\Widget_Base;
+use RawAddons\Managers\WidgetRegistry;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,8 +24,14 @@ abstract class ElementorBase extends Widget_Base {
 	public $raw_addons_translate;
 
 	public function __construct( $data = [], $args = null ) {
-		$this->raw_addons_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
-		$this->raw_addons_icon     = 'rdtheme-el-custom';
+		// Group slug → Elementor category, so the editor panel is split the same
+		// way the settings screen is. A widget may pre-set the property to opt
+		// out. @see WidgetRegistry::category_map()
+		if ( empty( $this->raw_addons_category ) ) {
+			$this->raw_addons_category = WidgetRegistry::category_for( static::class );
+		}
+
+		$this->raw_addons_icon = 'rdtheme-el-custom';
 		parent::__construct( $data, $args );
 	}
 

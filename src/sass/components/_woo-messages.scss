@@ -1,0 +1,21 @@
+// Messages shared by every WooCommerce widget.
+//
+// `.rpg-notice` is printed by WooFns::inactive_notice() when WooCommerce is
+// switched off (editor only); `.rpg-empty` is the "nothing matched the query"
+// line. Both are emitted by widgets that have nothing else in common, so they
+// live here rather than in any one widget's partial — pull them in with
+// `@use '../components/woo-messages';`.
+.raw-addons-product-scope {
+	.rpg-empty {
+		margin: 0;
+		opacity: .7;
+	}
+
+	&.rpg-notice {
+		padding: 16px 20px;
+		border: 1px dashed rgba(0, 0, 0, .2);
+		border-radius: 4px;
+		font-size: .875rem;
+		opacity: .8;
+	}
+}

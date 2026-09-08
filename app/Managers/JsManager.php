@@ -1,17 +1,23 @@
 <?php
 /**
- * Manages per-widget JS: merges enabled widgets' JS into a single file
- * stored in wp-uploads, falls back to individual file enqueuing when the
- * merged file is absent or uploads are not writable.
+ * Manages per-widget JS: merges the enabled widgets' JS into a single file
+ * stored in wp-uploads, and falls back to enqueuing the individual files when
+ * merging is switched off or the uploads directory is not writable.
  *
  * Build step:  npm run build:widgets-js
- *   Compiles src/js/elementor-features/modules/_*.js → assets/js/widgets/{slug}.js
+ *   Compiles src/js/elementor-features/modules/*.js → assets/js/widgets/{slug}.js
  *   (particles is built by webpack: src/js/widget-entries/particles.js)
  *
- * Pro plugins can extend via two filters:
- *   raw_addons_widget_js_map      – add WidgetName => 'js-slug' entries
- *   raw_addons_widget_setting_map – add WidgetName => 'option_key' entries
- *   raw_addons_widget_js_paths    – override slug => absolute-file-path
+ * Each module is wrapped in its own try/catch inside the merged bundle. A
+ * module that throws while initialising used to take every widget after it in
+ * the bundle down with it; now it only takes itself out and logs.
+ *
+ * Widget → slug and widget → setting maps live in WidgetRegistry. Pro and
+ * third-party plugins extend the merge through:
+ *   raw_addons_widget_js_map    – WidgetName => 'js-slug'
+ *   raw_addons_widget_js_paths  – slug => absolute file path
+ *   raw_addons_widget_js_urls   – slug => public URL (required alongside paths)
+ *   raw_addons_widget_js_always – extra always-on slugs (extensions)
  *
  * @package RawAddons
  */
@@ -24,195 +30,89 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class JsManager {
+class JsManager extends AssetManager {
 
 	use SingletonTraits;
 
-	/** Option key that stores the md5 hash of the last-merged widget list. */
+	/** Option key that stores the signature of the merged file. */
 	const HASH_OPTION = 'raw_addons_widgets_js_hash';
-
-	/** Sub-directory name inside wp-uploads (shared with CssManager). */
-	const UPLOAD_SUBDIR = 'raw-addons';
 
 	/** Merged JS filename. */
 	const MERGED_FILENAME = 'widgets.js';
 
 	/**
-	 * Slugs for Elementor extensions that are always included in the merged
-	 * file regardless of individual widget on/off settings.
+	 * Elementor extensions that ship as widget-style modules but are not tied
+	 * to a single widget, so they are always part of the bundle.
 	 */
 	const ALWAYS_ON = [ 'animation', 'sticky', 'wrapper-link' ];
 
+	/** Cached filter results so the maps are resolved once per request. */
+	private $path_overrides = null;
+	private $url_overrides  = null;
+	private $always_on      = null;
+
+	protected function hash_option(): string {
+		return self::HASH_OPTION;
+	}
+
+	protected function merged_filename(): string {
+		return self::MERGED_FILENAME;
+	}
+
+	protected function flush_local_caches(): void {
+		$this->path_overrides = null;
+		$this->url_overrides  = null;
+		$this->always_on      = null;
+	}
+
 	// -------------------------------------------------------------------------
-	// Static config maps
+	// Paths
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Maps Elementor widget class name → JS slug.
-	 * Slugs correspond to files in assets/js/widgets/{slug}.js compiled by
-	 * the `npm run build:widgets-js` script.
+	 * Absolute path to a widget's compiled JS file.
+	 */
+	protected function file_path( string $slug ): string {
+		if ( null === $this->path_overrides ) {
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_js_paths', [] );
+		}
+
+		if ( isset( $this->path_overrides[ $slug ] ) ) {
+			return $this->path_overrides[ $slug ];
+		}
+
+		return RAW_ADDONS_BASE_DIR . "assets/js/widgets/{$slug}.js";
+	}
+
+	protected function file_url( string $slug ): string {
+		if ( null === $this->path_overrides ) {
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_js_paths', [] );
+		}
+
+		if ( isset( $this->path_overrides[ $slug ] ) ) {
+			if ( null === $this->url_overrides ) {
+				$this->url_overrides = (array) apply_filters( 'raw_addons_widget_js_urls', [] );
+			}
+			return $this->url_overrides[ $slug ] ?? '';
+		}
+
+		return RAW_ADDONS_BASE_URL . "assets/js/widgets/{$slug}.js";
+	}
+
+	/**
+	 * Always-on extension slugs, filterable so the pro plugin can add its own
+	 * (tilt, parallax background, cursor effects, custom JS).
 	 *
-	 * Multiple widget classes can share a slug (e.g. all chart widgets).
-	 * Filterable so pro plugins can append their own widget → slug pairs.
+	 * @return string[]
 	 */
-	private static function widget_js_map(): array {
-		return (array) apply_filters( 'raw_addons_widget_js_map', [
-			'AdvancedAccordion'   => 'advanced-accordion',
-			'AdvancedGoogleMap'   => 'advanced-google-map',
-			'AdvancedTab'         => 'advanced-tab',
-			'AgeGate'             => 'age-gate',
-			'BarChart'            => 'chart-widgets',
-			'LineChart'           => 'chart-widgets',
-			'PieDoughnutChart'    => 'chart-widgets',
-			'PolarAreaChart'      => 'chart-widgets',
-			'RadarChart'          => 'chart-widgets',
-			'Countdown'           => 'countdown',
-			'CreativeButton'      => 'creative-button',
-			'FlipBox'             => 'flip-box',
-			'FunFactor'           => 'fun-factor',
-			'ImageHoverEffect'    => 'image-hover-effect',
-			'ImageSwap'           => 'image-swap',
-			'JustifiedGrid'       => 'justified-grid',
-			'LightBox'            => 'light-box',
-			'LoopTab'             => 'loop-tab',
-			'LordIcon'            => 'lord-icon',
-			'MultiScroll'         => 'multi-scroll',
-			'OffCanvas'           => 'off-canvas',
-			'OnePageNav'          => 'one-page-nav',
-			'PhotoStack'          => 'photo-stack',
-			'PricingTablePro'     => 'pricing-table-pro',
-			'PromoBox'            => 'promo-box',
-			'RemoteCarousel'      => 'remote-carousel',
-			'ScrollSequence'      => 'scroll-sequence',
-			'ScrollTabs'          => 'scroll-tabs',
-			'ScrollingImage'      => 'scrolling-image',
-			'SingleImageScroll'   => 'single-image-scroll',
-			'SocialShare'         => 'social-share',
-			'SourceCode'          => 'source-code',
-			'TableOfContent'      => 'table-of-content',
-			'TextScroll'          => 'text-scroll',
-			'TitleTips'           => 'title-tips',
-		] );
-	}
+	private function always_on_slugs(): array {
+		if ( null === $this->always_on ) {
+			$this->always_on = array_values( array_unique(
+				(array) apply_filters( 'raw_addons_widget_js_always', self::ALWAYS_ON )
+			) );
+		}
 
-	/**
-	 * Maps Elementor widget class name → settings option key.
-	 * Mirrors the map used in CssManager and ElementorController.
-	 * Filterable so pro plugins can add their own toggleable widgets.
-	 */
-	private static function widget_setting_map(): array {
-		return (array) apply_filters( 'raw_addons_widget_setting_map', [
-			'SectionTitle'            => 'rawadd_module_section_title',
-			'Button'                  => 'rawadd_module_button',
-			'Slider'                  => 'rawadd_module_slider',
-			'Marquee'                 => 'rawadd_module_marquee',
-			'InfoBox'                 => 'rawadd_module_info_box',
-			'PricingTable'            => 'rawadd_module_pricing_table',
-			'Testimonial'             => 'rawadd_module_testimonial',
-			'PostGrid'                => 'rawadd_module_post_grid',
-			'ModernPostGrid'          => 'rawadd_module_modern_post_grid',
-			'CategoryBlock'           => 'rawadd_module_category_block',
-			'VideoIcon'               => 'rawadd_module_video_icon',
-			'Video'                   => 'rawadd_module_video',
-			'AjaxSearch'              => 'rawadd_module_ajax_search',
-			'Download'                => 'rawadd_module_download',
-			'ListsItem'               => 'rawadd_module_list_item',
-			'NewsTicker'              => 'rawadd_module_news_ticker',
-			'Team'                    => 'rawadd_module_team',
-			'Particals'               => 'rawadd_module_particles',
-			'SkillBars'               => 'rawadd_module_skill_bars',
-			'AdvancedHeading'         => 'rawadd_module_advanced_heading',
-			'ImageAccordion'          => 'rawadd_module_image_accordion',
-			'ImageGrid'               => 'rawadd_module_image_grid',
-			'Card'                    => 'rawadd_module_card',
-			'FlipBox'                 => 'rawadd_module_flip_box',
-			'HotSpot'                 => 'rawadd_module_hot_spot',
-			'GradientHeading'         => 'rawadd_module_gradient_heading',
-			'HoverBox'                => 'rawadd_module_hover_box',
-			'OffCanvas'               => 'rawadd_module_off_canvas',
-			'OnePageNav'              => 'rawadd_module_one_page_nav',
-			'Countdown'               => 'rawadd_module_countdown',
-			'AdvancedAccordion'       => 'rawadd_module_advanced_accordion',
-			'AdvancedTab'             => 'rawadd_module_advanced_tab',
-			'LightBox'                => 'rawadd_module_light_box',
-			'DualButton'              => 'rawadd_module_dual_button',
-			'FeatureList'             => 'rawadd_module_feature_list',
-			'ListGroup'               => 'rawadd_module_list_group',
-			'Timeline'                => 'rawadd_module_timeline',
-			'Breadcrumbs'             => 'rawadd_module_breadcrumbs',
-			'Review'                  => 'rawadd_module_review',
-			'StepFlow'                => 'rawadd_module_step_flow',
-			'LogoGrid'                => 'rawadd_module_logo_grid',
-			'TableOfContent'          => 'rawadd_module_table_of_content',
-			'DataTable'               => 'rawadd_module_data_table',
-			'SourceCode'              => 'rawadd_module_source_code',
-			'PDFViewer'               => 'rawadd_module_pdf_viewer',
-			'AgeGate'                 => 'rawadd_module_age_gate',
-			'Calendly'                => 'rawadd_module_calendly',
-			'AdvancedGoogleMap'       => 'rawadd_module_advanced_google_map',
-			'AnimatedLink'            => 'rawadd_module_animated_link',
-			'CreativeButton'          => 'rawadd_module_creative_button',
-			'SuperButton'             => 'rawadd_module_super_button',
-			'TitleTips'               => 'rawadd_module_title_tips',
-			'FunFactor'               => 'rawadd_module_fun_factor',
-			'TextScroll'              => 'rawadd_module_text_scroll',
-			'ScrollingImage'          => 'rawadd_module_scrolling_image',
-			'ImageHoverEffect'        => 'rawadd_module_image_hover_effect',
-			'ImageSwap'               => 'rawadd_module_image_swap',
-			'PhotoStack'              => 'rawadd_module_photo_stack',
-			'SingleImageScroll'       => 'rawadd_module_single_image_scroll',
-			'ImageStackGroup'         => 'rawadd_module_image_stack_group',
-			'JustifiedGrid'           => 'rawadd_module_justified_grid',
-			'MetroGrid'               => 'rawadd_module_metro_grid',
-			'LoopTab'                 => 'rawadd_module_loop_tab',
-			'MultiScroll'             => 'rawadd_module_multi_scroll',
-			'ScrollTabs'              => 'rawadd_module_scroll_tabs',
-			'ScrollSequence'          => 'rawadd_module_scroll_sequence',
-			'LordIcon'                => 'rawadd_module_lord_icon',
-			'ImageCarousel'           => 'rawadd_module_image_carousel',
-			'TeamCarousel'            => 'rawadd_module_team_carousel',
-			'TestimonialCarousel'     => 'rawadd_module_testimonial_carousel',
-			'AdvancedSlider'          => 'rawadd_module_advanced_slider',
-			'CreativeSlider'          => 'rawadd_module_creative_slider',
-			'RemoteCarousel'          => 'rawadd_module_remote_carousel',
-			'PromoBox'                => 'rawadd_module_promo_box',
-			'ComparisonTable'         => 'rawadd_module_comparison_table',
-			'PriceMenu'               => 'rawadd_module_price_menu',
-			'AdvancedPricingTable'    => 'rawadd_module_advanced_pricing_table',
-			'PricingTablePro'         => 'rawadd_module_pricing_table_pro',
-			'AdvancedComparisonTable' => 'rawadd_module_advanced_comparison_table',
-			'BarChart'                => 'rawadd_module_bar_chart',
-			'LineChart'               => 'rawadd_module_line_chart',
-			'PieDoughnutChart'        => 'rawadd_module_pie_doughnut_chart',
-			'PolarAreaChart'          => 'rawadd_module_polar_area_chart',
-			'RadarChart'              => 'rawadd_module_radar_chart',
-			'SocialIcon'              => 'rawadd_module_social_icon',
-			'SocialShare'             => 'rawadd_module_social_share',
-			'InstagramFeed'           => 'rawadd_module_instagram_feed',
-			'TwitterXFeed'            => 'rawadd_module_twitter_x_feed',
-			'FacebookFeed'            => 'rawadd_module_facebook_feed',
-			'TwitterCarousel'         => 'rawadd_module_twitter_carousel',
-		] );
-	}
-
-	// -------------------------------------------------------------------------
-	// Upload-directory helpers
-	// -------------------------------------------------------------------------
-
-	private function get_upload_dir(): array {
-		$upload = wp_upload_dir();
-		return [
-			'path' => trailingslashit( $upload['basedir'] ) . self::UPLOAD_SUBDIR,
-			'url'  => trailingslashit( $upload['baseurl'] ) . self::UPLOAD_SUBDIR,
-		];
-	}
-
-	private function get_merged_path(): string {
-		return trailingslashit( $this->get_upload_dir()['path'] ) . self::MERGED_FILENAME;
-	}
-
-	private function get_merged_url(): string {
-		return trailingslashit( $this->get_upload_dir()['url'] ) . self::MERGED_FILENAME;
+		return $this->always_on;
 	}
 
 	// -------------------------------------------------------------------------
@@ -220,74 +120,41 @@ class JsManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Returns JS slugs for all widgets that are currently enabled.
-	 * Always includes ALWAYS_ON slugs. Skips any slug whose compiled JS file
-	 * does not exist on disk.
+	 * JS slugs for every enabled widget whose compiled file exists on disk,
+	 * preceded by the always-on extension slugs.
+	 *
+	 * A slug shared by several widgets (all chart widgets share
+	 * `chart-widgets`) is included when *any* of them is enabled, and only
+	 * once.
 	 *
 	 * @return string[]
 	 */
 	public function get_enabled_slugs(): array {
-		$settings    = get_option( 'raw_addons_settings', [] );
-		$js_map      = self::widget_js_map();
-		$setting_map = self::widget_setting_map();
-		$seen        = [];
-		$slugs       = [];
+		$slugs = [];
 
-		// Always-on extension slugs first.
-		foreach ( self::ALWAYS_ON as $slug ) {
-			if ( file_exists( $this->js_file_path( $slug ) ) && ! isset( $seen[ $slug ] ) ) {
-				$slugs[]       = $slug;
-				$seen[ $slug ] = true;
+		foreach ( $this->always_on_slugs() as $slug ) {
+			if ( ! isset( $slugs[ $slug ] ) && file_exists( $this->file_path( $slug ) ) ) {
+				$slugs[ $slug ] = true;
 			}
 		}
 
-		// Widget-specific slugs.
-		foreach ( $js_map as $widget => $slug ) {
-			if ( isset( $seen[ $slug ] ) ) {
-				// Slug already queued; only re-check the enabled state for the first widget.
+		foreach ( WidgetRegistry::js_map() as $widget => $slug ) {
+			if ( isset( $slugs[ $slug ] ) ) {
 				continue;
 			}
 
-			if ( ! file_exists( $this->js_file_path( $slug ) ) ) {
+			if ( ! WidgetRegistry::is_enabled( $widget ) ) {
 				continue;
 			}
 
-			if ( ! isset( $setting_map[ $widget ] ) ) {
-				$slugs[]       = $slug;
-				$seen[ $slug ] = true;
+			if ( ! file_exists( $this->file_path( $slug ) ) ) {
 				continue;
 			}
 
-			$key = $setting_map[ $widget ];
-			if ( ! isset( $settings[ $key ] ) || ! empty( $settings[ $key ] ) ) {
-				$slugs[]       = $slug;
-				$seen[ $slug ] = true;
-			}
+			$slugs[ $slug ] = true;
 		}
 
-		return $slugs;
-	}
-
-	/**
-	 * Absolute path to a widget's compiled JS file.
-	 * Filterable via `raw_addons_widget_js_paths` so pro/third-party plugins
-	 * can point to JS files in their own directories.
-	 */
-	private function js_file_path( string $slug ): string {
-		$overrides = (array) apply_filters( 'raw_addons_widget_js_paths', [] );
-		if ( isset( $overrides[ $slug ] ) ) {
-			return $overrides[ $slug ];
-		}
-		return RAW_ADDONS_BASE_DIR . "assets/js/widgets/{$slug}.js";
-	}
-
-	private function js_file_url( string $slug ): string {
-		$path_overrides = (array) apply_filters( 'raw_addons_widget_js_paths', [] );
-		if ( isset( $path_overrides[ $slug ] ) ) {
-			$url_overrides = (array) apply_filters( 'raw_addons_widget_js_urls', [] );
-			return $url_overrides[ $slug ] ?? '';
-		}
-		return RAW_ADDONS_BASE_URL . "assets/js/widgets/{$slug}.js";
+		return array_keys( $slugs );
 	}
 
 	// -------------------------------------------------------------------------
@@ -295,46 +162,50 @@ class JsManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Writes the merged JS to the uploads directory.
-	 * Returns true on success, false when the directory is not writable.
+	 * Concatenates the enabled widgets' JS and writes it atomically.
+	 *
+	 * @param string[] $slugs
 	 */
-	public function generate_merged_js(): bool {
-		$dir = $this->get_upload_dir()['path'];
-
-		if ( ! wp_mkdir_p( $dir ) ) {
+	protected function build( array $slugs, string $signature ): bool {
+		if ( ! $this->prepare_dir() ) {
 			return false;
 		}
 
-		$slugs = $this->get_enabled_slugs();
-		$js    = '';
+		$js = "/* Raw Addons merged widget scripts */\n";
 
 		foreach ( $slugs as $slug ) {
-			$file = $this->js_file_path( $slug );
-			if ( file_exists( $file ) ) {
-				$js .= file_get_contents( $file ) . "\n"; // phpcs:ignore
+			$file = $this->file_path( $slug );
+
+			if ( ! file_exists( $file ) ) {
+				continue;
 			}
+
+			$module = file_get_contents( $file ); // phpcs:ignore
+
+			// Isolate each module: one widget throwing must not stop the
+			// widgets bundled after it from initialising. The trailing
+			// semicolon guards against a module whose last statement is
+			// unterminated.
+			$js .= "/* {$slug} */\ntry{\n" . $module . "\n;}catch(e){"
+				. "if(window.console&&console.error){console.error('[raw-addons] "
+				. esc_js( $slug ) . " failed to initialise',e);}}\n";
 		}
 
-		$written = file_put_contents( $this->get_merged_path(), $js ); // phpcs:ignore
-
-		if ( false !== $written ) {
-			$hash = md5( implode( ',', $slugs ) );
-			update_option( self::HASH_OPTION, $hash, false );
+		if ( ! $this->write_atomic( $this->merged_path(), $js ) ) {
+			return false;
 		}
 
-		return false !== $written;
+		update_option( $this->hash_option(), $signature, false );
+
+		return true;
 	}
 
 	/**
-	 * Deletes any existing merged file then rebuilds it.
-	 * Called whenever settings are saved.
+	 * Kept for backwards compatibility with anything calling the old API.
 	 */
-	public function regenerate(): void {
-		$path = $this->get_merged_path();
-		if ( file_exists( $path ) ) {
-			@unlink( $path ); // phpcs:ignore
-		}
-		$this->generate_merged_js();
+	public function generate_merged_js(): bool {
+		$slugs = $this->get_enabled_slugs();
+		return $this->build( $slugs, $this->signature( $slugs ) );
 	}
 
 	// -------------------------------------------------------------------------
@@ -342,79 +213,75 @@ class JsManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Returns true when at least one per-widget JS file exists on disk.
-	 * Used to decide whether to fall back to the legacy elementor-features.js bundle.
-	 */
-	private function has_widget_assets(): bool {
-		$slugs = array_merge( self::ALWAYS_ON, array_unique( array_values( self::widget_js_map() ) ) );
-		foreach ( $slugs as $slug ) {
-			if ( file_exists( $this->js_file_path( $slug ) ) ) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
 	 * Enqueues widget JS on the Elementor frontend and inside the preview.
 	 *
-	 * Priority:
-	 *  1. SCRIPT_DEBUG=true  → individual files (developer workflow).
-	 *  2. Merged file exists  → single merged file.
-	 *  3. No assets at all   → returns false (caller loads legacy bundle).
-	 *  4. Fallback            → individual files one by one.
-	 *
-	 * Returns true when it successfully enqueued something so callers can skip
-	 * loading the legacy elementor-features.js bundle.
-	 * Returns false when no per-widget JS assets have been built yet.
-	 *
-	 * @return bool
+	 * Returns false only when no per-widget JS has been built at all, which
+	 * tells ElementorController to fall back to the legacy
+	 * assets/js/elementor-features.js bundle.
 	 */
 	public function enqueue(): bool {
-		// No per-widget files built yet → tell caller to use legacy bundle.
-		if ( ! $this->has_widget_assets() ) {
+		$slugs = $this->get_enabled_slugs();
+
+		// Nothing built yet → caller loads the legacy bundle.
+		if ( ! $slugs ) {
 			return false;
 		}
 
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$this->enqueue_individual();
+		if ( ! self::merge_enabled() ) {
+			$this->enqueue_individual( $slugs );
 			return true;
 		}
 
-		if ( file_exists( $this->get_merged_path() ) ) {
-			$version = get_option( self::HASH_OPTION, RAW_ADDONS_VERSION );
-			wp_enqueue_script(
-				'raw-addons-widgets',
-				$this->get_merged_url(),
-				[],
-				$version,
-				true
-			);
-			return true;
+		$signature = $this->signature( $slugs );
+
+		if ( ! $this->is_fresh( $signature ) ) {
+			if ( ! $this->acquire_lock() ) {
+				$this->enqueue_individual( $slugs );
+				return true;
+			}
+
+			$built = $this->build( $slugs, $signature );
+			$this->release_lock();
+
+			if ( ! $built ) {
+				$this->enqueue_individual( $slugs );
+				return true;
+			}
 		}
 
-		// Merged file absent: try to generate, then enqueue whatever exists.
-		if ( $this->generate_merged_js() && file_exists( $this->get_merged_path() ) ) {
-			return $this->enqueue();
-		}
+		wp_enqueue_script(
+			'raw-addons-widgets',
+			$this->merged_url(),
+			[],
+			$signature,
+			true
+		);
 
-		$this->enqueue_individual();
 		return true;
 	}
 
 	/**
 	 * Enqueues each enabled widget's JS file separately.
-	 * Used as fallback when uploads directory is not writable.
+	 *
+	 * @param string[]|null $slugs Pre-resolved slugs, resolved here when null.
 	 */
-	private function enqueue_individual(): void {
-		$version = defined( 'WP_DEBUG' ) && WP_DEBUG ? time() : RAW_ADDONS_VERSION;
+	private function enqueue_individual( ?array $slugs = null ): void {
+		$slugs = null === $slugs ? $this->get_enabled_slugs() : $slugs;
 
-		foreach ( $this->get_enabled_slugs() as $slug ) {
-			$url = $this->js_file_url( $slug );
+		foreach ( $slugs as $slug ) {
+			$url = $this->file_url( $slug );
+
 			if ( ! $url ) {
 				continue;
 			}
-			wp_enqueue_script( "raw-addons-widget-{$slug}", $url, [], $version, true );
+
+			wp_enqueue_script(
+				"raw-addons-widget-{$slug}",
+				$url,
+				[],
+				(string) ( @filemtime( $this->file_path( $slug ) ) ?: RAW_ADDONS_VERSION ), // phpcs:ignore
+				true
+			);
 		}
 	}
 
@@ -423,23 +290,26 @@ class JsManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Enqueues the particles widget JS (webpack-built separately because it
-	 * uses dynamic import() for tsparticles chunk-splitting).
-	 *
-	 * Should be called in addition to enqueue() whenever the Particles
-	 * Background extension is active.
+	 * Enqueues the particles widget JS. It is webpack-built and kept out of
+	 * the merge because it uses dynamic import() for tsparticles
+	 * chunk-splitting, so it must keep its own chunk URLs.
 	 */
 	public function enqueue_particles(): void {
+		if ( ! WidgetRegistry::is_enabled( 'Particals' ) ) {
+			return;
+		}
+
 		$path = RAW_ADDONS_BASE_DIR . 'assets/js/widgets/particles.js';
+
 		if ( ! file_exists( $path ) ) {
 			return;
 		}
-		$version = defined( 'WP_DEBUG' ) && WP_DEBUG ? time() : RAW_ADDONS_VERSION;
+
 		wp_enqueue_script(
 			'raw-addons-widget-particles',
 			RAW_ADDONS_BASE_URL . 'assets/js/widgets/particles.js',
 			[],
-			$version,
+			(string) ( @filemtime( $path ) ?: RAW_ADDONS_VERSION ), // phpcs:ignore
 			true
 		);
 	}

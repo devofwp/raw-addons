@@ -52,6 +52,21 @@ composer dump-autoload
 
 **Build system:** Laravel Mix (`webpack.mix.js`) handles SASS→CSS compilation (with RTL variants), JS bundling, library merging (Slick, Magnific Popup, etc.), and .pot translation file generation.
 
+## Ongoing work: new widgets
+
+An ongoing project adds the widgets this plugin is missing relative to Essential Addons,
+The Plus Addons, PowerPack, Royal Addons and ElementsKit. Everything about it lives in
+`features/new-widgets/`:
+
+- `README.md` — the roadmap: 104 widgets in 6 phases, with status checkboxes
+- `ADD-WIDGET-GUIDE.md` — the 8 places a widget must be wired into
+- `RESUME.md` — environment setup, the verification loop, and the conventions in force
+- `dev.sh` — dev harness (wp-cli against the Local site, asset builds, headless widget
+  render, sample shop data, static checks)
+
+**Read `features/new-widgets/RESUME.md` before adding a widget**, and use the
+`/next-widget` command to build the next one.
+
 ## Source Layout
 
 - `app/` — PHP application code (PSR-4 namespace `RawAddons\`)

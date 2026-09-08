@@ -37,6 +37,31 @@ const GeneralSettings = () => {
 			<div className="bg-white rounded-xl border border-border p-6">
 				<div className="section-heading">
 					<h3 className="text-base font-semibold text-title mb-1">
+						Performance
+					</h3>
+					<p className="text-sm text-body mb-4">
+						Control how the enabled widgets' CSS and JS are delivered.
+					</p>
+				</div>
+
+				<SettingsField
+					label="Merge Widget Assets"
+					htmlFor="rawadd_merge_assets"
+					description="Combine the CSS and JS of every enabled widget into one file each instead of loading them separately. The merged files rebuild automatically whenever you enable or disable a widget or update the plugin. Turn this off to load one file per widget."
+				>
+					<Toggle
+						id="rawadd_merge_assets"
+						checked={v('rawadd_merge_assets', '1') === '1'}
+						onChange={(checked) =>
+							onChange('rawadd_merge_assets', checked ? '1' : '')
+						}
+					/>
+				</SettingsField>
+			</div>
+
+			<div className="bg-white rounded-xl border border-border p-6">
+				<div className="section-heading">
+					<h3 className="text-base font-semibold text-title mb-1">
 						Appearance
 					</h3>
 					<p className="text-sm text-body mb-4">

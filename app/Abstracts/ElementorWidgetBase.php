@@ -20,6 +20,7 @@ use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
 use RawAddons\Elementor\Controls\ImageSelectorControl;
 use RawAddons\Elementor\Controls\Select2AjaxControl;
+use RawAddons\Managers\WidgetRegistry;
 
 
 // Do not allow directly accessing this file.
@@ -101,8 +102,13 @@ abstract class ElementorWidgetBase extends Widget_Base {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
-		$this->raw_addons_category = RAW_ADDONS_PREFIX . '-widgets'; // Category /@dev
-		$this->raw_addons_icon     = 'rdtheme-el-custom';
+
+		// Group slug → Elementor category. @see WidgetRegistry::category_map()
+		if ( empty( $this->raw_addons_category ) ) {
+			$this->raw_addons_category = WidgetRegistry::category_for( static::class );
+		}
+
+		$this->raw_addons_icon = 'rdtheme-el-custom';
 	}
 
 

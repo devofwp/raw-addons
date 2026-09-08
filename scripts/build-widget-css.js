@@ -4,11 +4,15 @@
  * CSS file at assets/css/widgets/{slug}.css, plus a RTL variant.
  *
  * Flags
- *   --dev   Expanded output + source maps (used by npm run dev / watch)
+ *   --dev          Expanded output + source maps (used by npm run dev / watch)
+ *   --root <dir>   Plugin to compile. Defaults to this script's own plugin;
+ *                  the pro plugin passes `--root .` so it compiles its own
+ *                  src/sass/blocks instead of the free plugin's.
  *
  * Run:
- *   node scripts/build-widget-css.js          (production, compressed)
- *   node scripts/build-widget-css.js --dev    (development, with source maps)
+ *   node scripts/build-widget-css.js               (production, compressed)
+ *   node scripts/build-widget-css.js --dev         (development, source maps)
+ *   node scripts/build-widget-css.js --root ../x   (another plugin's sources)
  */
 
 const sass   = require( 'sass' );
@@ -18,10 +22,24 @@ const path   = require( 'path' );
 
 const isDev = process.argv.includes( '--dev' );
 
-const ROOT      = path.resolve( __dirname, '..' );
+function argValue( name ) {
+	const i = process.argv.indexOf( name );
+	return i !== -1 && process.argv[ i + 1 ] ? process.argv[ i + 1 ] : null;
+}
+
+const rootArg = argValue( '--root' );
+
+const ROOT      = rootArg
+	? path.resolve( process.cwd(), rootArg )
+	: path.resolve( __dirname, '..' );
 const BLOCKS    = path.join( ROOT, 'src/sass/blocks' );
 const OUT_DIR   = path.join( ROOT, 'assets/css/widgets' );
 const LOAD_PATH = path.join( ROOT, 'src/sass' );
+
+if ( ! fs.existsSync( BLOCKS ) ) {
+	process.stderr.write( `Widget CSS: no blocks directory at ${ BLOCKS }\n` );
+	process.exit( 1 );
+}
 
 const SILENCE = [ 'import', 'global-builtin', 'slash-div', 'color-functions', 'if-function' ];
 

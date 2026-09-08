@@ -1,0 +1,267 @@
+// WooCommerce Product Category Grid Widget
+//
+// Self-contained apart from the family's shared message styles — the category
+// card is not the product card, so it does not pull in _product-card.scss.
+@use '../components/woo-messages';
+
+.raw-addons-product-category-grid {
+	--rcg-columns: 4;
+	--rcg-col-gap: 24px;
+	--rcg-row-gap: 24px;
+	--rcg-align: left;
+	--rcg-zoom: 1.08;
+	--rcg-circle: 160px;
+	--rcg-overlay: rgba(0, 0, 0, .35);
+	--rcg-overlay-hover: rgba(0, 0, 0, .55);
+	--rcg-overlay-position: center;
+	--rcg-speed: .35s;
+
+	.rcg-items {
+		display: grid;
+		grid-template-columns: repeat(var(--rcg-columns), minmax(0, 1fr));
+		column-gap: var(--rcg-col-gap);
+		row-gap: var(--rcg-row-gap);
+	}
+
+	.rcg-item {
+		position: relative;
+		min-width: 0;
+		transition: transform var(--rcg-speed) ease, box-shadow var(--rcg-speed) ease;
+	}
+
+	.rcg-content {
+		text-align: var(--rcg-align);
+	}
+
+	// -- Thumbnail ---------------------------------------------------------
+	.rcg-thumb {
+		position: relative;
+		overflow: hidden;
+		margin-bottom: 16px;
+
+		.rcg-thumb-link {
+			display: block;
+			height: 100%;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			transition: transform var(--rcg-speed) ease;
+		}
+	}
+
+	&.img-hover-zoom .rcg-item:hover .rcg-thumb-main {
+		transform: scale(var(--rcg-zoom));
+	}
+
+	// -- Content -----------------------------------------------------------
+	.rcg-title {
+		margin: 0 0 8px;
+		font-size: 1.125rem;
+		line-height: 1.4;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+			transition: color .2s;
+		}
+	}
+
+	.rcg-count {
+		display: inline-block;
+		margin-bottom: 12px;
+		font-size: .8125rem;
+		line-height: 1.4;
+		opacity: .75;
+	}
+
+	.rcg-desc {
+		margin-bottom: 12px;
+		font-size: .875rem;
+		line-height: 1.6;
+		opacity: .8;
+	}
+
+	.rcg-btn {
+		display: inline-block;
+		padding: 9px 18px;
+		border: 1px solid currentColor;
+		border-radius: 3px;
+		font-size: .875rem;
+		line-height: 1.4;
+		text-decoration: none;
+		transition: color .25s, background-color .25s, border-color .25s;
+	}
+
+	// -- Equal height ------------------------------------------------------
+	&.is-equal-height {
+		.rcg-item {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.rcg-content {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+		}
+
+		.rcg-btn {
+			margin-top: auto;
+			align-self: flex-start;
+		}
+	}
+
+	// -- Card styles -------------------------------------------------------
+	&.layout-1 {
+		.rcg-item {
+			background-color: #fff;
+			border: 1px solid rgba(0, 0, 0, .08);
+			border-radius: 6px;
+			overflow: hidden;
+		}
+
+		.rcg-thumb {
+			margin-bottom: 0;
+		}
+
+		.rcg-content {
+			padding: 16px;
+		}
+	}
+
+	// Text over the image. The card is the positioning context and the content
+	// is absolutely placed, so nothing here depends on the image's height.
+	&.layout-2 {
+		.rcg-item {
+			border-radius: 6px;
+			overflow: hidden;
+		}
+
+		.rcg-thumb {
+			margin-bottom: 0;
+
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background-color: var(--rcg-overlay);
+				transition: background-color var(--rcg-speed) ease;
+			}
+		}
+
+		.rcg-item:hover .rcg-thumb::after {
+			background-color: var(--rcg-overlay-hover);
+		}
+
+		// Only when there is something to overlay — a category with no image
+		// would otherwise position its text over a zero-height card.
+		.rcg-item.has-image .rcg-content {
+			position: absolute;
+			inset: 0;
+			z-index: 2;
+			display: flex;
+			flex-direction: column;
+			justify-content: var(--rcg-overlay-position);
+			color: #fff;
+			pointer-events: none;
+		}
+
+		.rcg-content {
+			padding: 20px;
+		}
+
+		// The content layer swallows clicks so the image hover stays smooth;
+		// the links inside it still have to be clickable.
+		.rcg-title a,
+		.rcg-btn {
+			pointer-events: auto;
+		}
+
+		.rcg-count,
+		.rcg-desc {
+			opacity: .9;
+		}
+
+		.rcg-btn:last-child {
+			align-self: flex-start;
+		}
+
+		// Equal height is meaningless when the text sits on top of the image.
+		&.is-equal-height .rcg-content {
+			flex: 0 1 auto;
+		}
+	}
+
+	&.layout-3 {
+		--rcg-align: center;
+
+		.rcg-item {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.rcg-thumb {
+			width: var(--rcg-circle);
+			height: var(--rcg-circle);
+			border-radius: 50%;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		.rcg-content {
+			width: 100%;
+		}
+
+		&.is-equal-height .rcg-btn {
+			align-self: center;
+		}
+	}
+
+	&.layout-4 {
+		.rcg-items {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.rcg-item {
+			display: grid;
+			grid-template-columns: minmax(100px, 200px) minmax(0, 1fr);
+			align-items: center;
+			gap: 20px;
+			padding: 16px;
+			border: 1px solid rgba(0, 0, 0, .08);
+			border-radius: 6px;
+		}
+
+		.rcg-thumb {
+			margin-bottom: 0;
+			border-radius: 6px;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	.raw-addons-product-category-grid.layout-4 .rcg-item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// The zoom and overlay transitions are motion; respect the user's preference.
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-product-category-grid {
+		--rcg-speed: 0s;
+
+		.rcg-thumb img,
+		.rcg-item {
+			transition: none;
+		}
+	}
+}

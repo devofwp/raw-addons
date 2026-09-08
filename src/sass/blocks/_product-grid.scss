@@ -1,0 +1,68 @@
+// WooCommerce Product Grid Widget
+//
+// The card itself is shared with the Product Carousel — see
+// src/sass/components/_product-card.scss. Only the grid chrome lives here.
+@use '../components/product-card';
+
+.raw-addons-product-grid {
+	--rpg-columns: 4;
+	--rpg-col-gap: 24px;
+	--rpg-row-gap: 24px;
+
+	.rpg-items {
+		display: grid;
+		grid-template-columns: repeat(var(--rpg-columns), minmax(0, 1fr));
+		column-gap: var(--rpg-col-gap);
+		row-gap: var(--rpg-row-gap);
+	}
+
+	// The horizontal card style is one per row whatever the column count says.
+	&.layout-4 .rpg-items {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&.is-equal-height {
+		.rpg-item {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.rpg-content {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+		}
+
+		.rpg-cart:not(.rpg-cart-hover) {
+			margin-top: auto;
+		}
+	}
+
+	.rpg-pagination {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 8px;
+		margin-top: 32px;
+
+		.page-numbers {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 38px;
+			height: 38px;
+			padding: 0 10px;
+			border: 1px solid rgba(0, 0, 0, .12);
+			border-radius: 3px;
+			text-decoration: none;
+			line-height: 1;
+			transition: color .2s, background-color .2s, border-color .2s;
+		}
+
+		.page-numbers.dots {
+			border-color: transparent;
+		}
+	}
+}

@@ -6,6 +6,8 @@ import {
 	// Post & Blog
 	Grid3X3, SlidersHorizontal, LayoutGrid, FolderOpen, Search,
 	Telescope, Repeat2,
+	// WooCommerce
+	ShoppingBag, ShoppingCart, Store,
 	// Content
 	Type, MousePointerClick, Info, List, Download, Film, Maximize2,
 	Cpu, ShieldCheck, Calendar,
@@ -120,6 +122,30 @@ const MODULE_GROUPS = [
 				description: 'Customizable query loop grid with templates.',
 				icon: Repeat2,
 				pro: true,
+			},
+		],
+	},
+	{
+		label: 'WooCommerce',
+		description: 'Widgets for building shop, product and cart layouts.',
+		modules: [
+			{
+				key: 'rawadd_module_product_grid',
+				label: 'Product Grid',
+				description: 'Display WooCommerce products in a responsive grid.',
+				icon: ShoppingBag,
+			},
+			{
+				key: 'rawadd_module_product_carousel',
+				label: 'Product Carousel',
+				description: 'Slide through WooCommerce products with arrows and dots.',
+				icon: ShoppingCart,
+			},
+			{
+				key: 'rawadd_module_product_category_grid',
+				label: 'Product Category Grid',
+				description: 'Show product categories as cards with image and count.',
+				icon: Store,
 			},
 		],
 	},

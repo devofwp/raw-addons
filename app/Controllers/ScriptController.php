@@ -108,8 +108,12 @@ class ScriptController {
 		wp_enqueue_style( 'lucide-icons', RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css', [], self::get_version() );
 		wp_enqueue_style( 'raw-addons', RAW_ADDONS_BASE_URL . "assets/css/style.css", '', self::get_version() );
 		wp_add_inline_style( 'raw-addons', $this->get_primary_color_css() );
-		CssManager::instance()->enqueue();
+
+		// Base stylesheets first (this plugin's and, through the action, the
+		// pro plugin's), then the per-widget CSS — widget rules have to be
+		// able to override the shared base, not the other way round.
 		do_action( 'raw_addons_enqueue_styles' );
+		CssManager::instance()->enqueue();
 	}
 
 	/**

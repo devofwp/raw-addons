@@ -1,0 +1,96 @@
+// WooCommerce Product Carousel Widget
+//
+// The card itself is shared with the Product Grid — see
+// src/sass/components/_product-card.scss. Only the slider chrome lives here.
+@use '../components/product-card';
+
+.raw-addons-product-carousel {
+	--rpc-arrow-box: 44px;
+	--rpc-arrow-icon: 16px;
+	--rpc-arrow-offset: 8px;
+	--rpc-dots-gap: 24px;
+
+	.rpc-slider {
+		position: relative;
+	}
+
+	// Swiper sizes slides to the tallest one only when they opt out of the
+	// fixed height it sets on the wrapper.
+	&.is-equal-height {
+		.swiper-slide {
+			height: auto;
+			display: flex;
+		}
+
+		.rpg-item {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+		}
+
+		.rpg-content {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+		}
+
+		.rpg-cart:not(.rpg-cart-hover) {
+			margin-top: auto;
+		}
+	}
+
+	// -- Arrows ------------------------------------------------------------
+	.swiper-button-prev,
+	.swiper-button-next {
+		width: var(--rpc-arrow-box);
+		height: var(--rpc-arrow-box);
+		margin-top: calc(var(--rpc-arrow-box) / -2);
+		border: 1px solid rgba(0, 0, 0, .12);
+		border-radius: 50%;
+		background-color: #fff;
+		color: #111;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+		transition: color .25s, background-color .25s, border-color .25s, opacity .25s;
+
+		&::after {
+			font-size: var(--rpc-arrow-icon);
+			font-weight: 700;
+		}
+	}
+
+	.swiper-button-prev {
+		inset-inline-start: var(--rpc-arrow-offset);
+	}
+
+	.swiper-button-next {
+		inset-inline-end: var(--rpc-arrow-offset);
+	}
+
+	// -- Dots --------------------------------------------------------------
+	.swiper-pagination {
+		position: static;
+		margin-top: var(--rpc-dots-gap);
+		line-height: 1;
+	}
+
+	.swiper-pagination-bullet {
+		width: 8px;
+		height: 8px;
+		opacity: .35;
+		transition: opacity .25s, background-color .25s;
+	}
+
+	.swiper-pagination-bullet-active {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-product-carousel {
+		.swiper-button-prev,
+		.swiper-button-next,
+		.swiper-pagination-bullet {
+			transition: none;
+		}
+	}
+}

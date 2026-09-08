@@ -1,16 +1,17 @@
 <?php
 /**
- * Manages per-widget CSS: merges enabled widgets' CSS into a single file
- * stored in wp-uploads, falls back to individual file enqueuing when the
- * merged file is absent or uploads are not writable.
+ * Manages per-widget CSS: merges the enabled widgets' CSS into a single file
+ * stored in wp-uploads, and falls back to enqueuing the individual files when
+ * merging is switched off or the uploads directory is not writable.
  *
  * Build step:  npm run build:widgets
  *   Compiles src/sass/blocks/_*.scss → assets/css/widgets/{slug}.css (+rtl)
  *
- * Pro plugins can extend via two filters:
- *   raw_addons_widget_css_map      – add WidgetName => 'css-slug' entries
- *   raw_addons_widget_setting_map  – add WidgetName => 'option_key' entries
- *   raw_addons_widget_css_paths    – override slug => absolute-file-path
+ * Widget → slug and widget → setting maps live in WidgetRegistry. Pro and
+ * third-party plugins extend the merge through:
+ *   raw_addons_widget_css_map    – WidgetName => 'css-slug'
+ *   raw_addons_widget_css_paths  – slug => absolute file path
+ *   raw_addons_widget_css_urls   – slug => public URL (required alongside paths)
  *
  * @package RawAddons
  */
@@ -23,249 +24,86 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CssManager {
+class CssManager extends AssetManager {
 
 	use SingletonTraits;
 
-	/** Option key that stores the md5 hash of the last-merged widget list. */
+	/** Option key that stores the signature of the merged file. */
 	const HASH_OPTION = 'raw_addons_widgets_css_hash';
-
-	/** Sub-directory name inside wp-uploads. */
-	const UPLOAD_SUBDIR = 'raw-addons';
 
 	/** Merged CSS filename. */
 	const MERGED_FILENAME = 'widgets.css';
 
+	/** Cached filter results so the maps are resolved once per request. */
+	private $path_overrides = null;
+	private $url_overrides  = null;
+
+	protected function hash_option(): string {
+		return self::HASH_OPTION;
+	}
+
+	protected function merged_filename(): string {
+		return self::MERGED_FILENAME;
+	}
+
 	// -------------------------------------------------------------------------
-	// Static config maps
+	// Paths
 	// -------------------------------------------------------------------------
 
-	/**
-	 * Maps Elementor widget class name → CSS slug (filename without extension).
-	 * Slugs correspond to files in assets/css/widgets/{slug}.css compiled by
-	 * the `npm run build:widgets` script.
-	 *
-	 * Filterable so the pro plugin can append its own widget → slug pairs.
-	 */
-	private static function widget_css_map(): array {
-		return (array) apply_filters( 'raw_addons_widget_css_map', [
-			'SectionTitle'            => 'section-title',
-			'Button'                  => 'button',
-			'Slider'                  => 'slider',
-			'Marquee'                 => 'marquee',
-			'InfoBox'                 => 'info-box',
-			'PricingTable'            => 'pricing-table',
-			'Testimonial'             => 'testimonial',
-			'PostGrid'                => 'post-grid',
-			'ModernPostGrid'          => 'modern-post-grid',
-			'CategoryBlock'           => 'category-block',
-			'VideoIcon'               => 'video-icon',
-			'Video'                   => 'video',
-			'AjaxSearch'              => 'ajax-search',
-			'Download'                => 'download',
-			'NewsTicker'              => 'newsticker',
-			'Team'                    => 'team',
-			'SkillBars'               => 'skill-bars',
-			'AdvancedHeading'         => 'advanced-heading',
-			'ImageAccordion'          => 'image-accordion',
-			'ImageGrid'               => 'image-grid',
-			'Card'                    => 'card',
-			'FlipBox'                 => 'flip-box',
-			'HotSpot'                 => 'hot-spot',
-			'GradientHeading'         => 'gradient-heading',
-			'HoverBox'                => 'hover-box',
-			'OffCanvas'               => 'off-canvas',
-			'OnePageNav'              => 'one-page-nav',
-			'Countdown'               => 'countdown',
-			'AdvancedAccordion'       => 'advanced-accordion',
-			'AdvancedTab'             => 'advanced-tab',
-			'LightBox'                => 'light-box',
-			'DualButton'              => 'dual-button',
-			'FeatureList'             => 'feature-list',
-			'ListGroup'               => 'list-group',
-			'Timeline'                => 'timeline',
-			'Breadcrumbs'             => 'breadcrumbs',
-			'Review'                  => 'review',
-			'StepFlow'                => 'step-flow',
-			'LogoGrid'                => 'logo-grid',
-			'TableOfContent'          => 'table-of-content',
-			'DataTable'               => 'data-table',
-			'SourceCode'              => 'source-code',
-			'PDFViewer'               => 'pdf-viewer',
-			'AgeGate'                 => 'age-gate',
-			'Calendly'                => 'calendly',
-			'AdvancedGoogleMap'       => 'advanced-google-map',
-			'AnimatedLink'            => 'animated-link',
-			'CreativeButton'          => 'creative-button',
-			'SuperButton'             => 'super-button',
-			'TitleTips'               => 'title-tips',
-			'FunFactor'               => 'fun-factor',
-			'TextScroll'              => 'text-scroll',
-			'ScrollingImage'          => 'scrolling-image',
-			'ImageHoverEffect'        => 'image-hover-effect',
-			'ImageSwap'               => 'image-swap',
-			'PhotoStack'              => 'photo-stack',
-			'SingleImageScroll'       => 'single-image-scroll',
-			'ImageStackGroup'         => 'image-stack-group',
-			'JustifiedGrid'           => 'justified-grid',
-			'MetroGrid'               => 'metro-grid',
-			'LoopTab'                 => 'loop-tab',
-			'MultiScroll'             => 'multi-scroll',
-			'ScrollTabs'              => 'scroll-tabs',
-			'ScrollSequence'          => 'scroll-sequence',
-			'LordIcon'                => 'lord-icon',
-			'ImageCarousel'           => 'image-carousel',
-			'TeamCarousel'            => 'team-carousel',
-			'TestimonialCarousel'     => 'testimonial-carousel',
-			'AdvancedSlider'          => 'advanced-slider',
-			'CreativeSlider'          => 'creative-slider',
-			'RemoteCarousel'          => 'remote-carousel',
-			'PromoBox'                => 'promo-box',
-			'ComparisonTable'         => 'comparison-table',
-			'PriceMenu'               => 'price-menu',
-			'AdvancedPricingTable'    => 'advanced-pricing-table',
-			'PricingTablePro'         => 'pricing-table-pro',
-			'AdvancedComparisonTable' => 'advanced-comparison-table',
-			'BarChart'                => 'bar-chart',
-			'LineChart'               => 'line-chart',
-			'PieDoughnutChart'        => 'pie-doughnut-chart',
-			'PolarAreaChart'          => 'polar-area-chart',
-			'RadarChart'              => 'radar-chart',
-			'SocialIcon'              => 'social-icon',
-			'SocialShare'             => 'social-share',
-			'InstagramFeed'           => 'instagram-feed',
-			'TwitterXFeed'            => 'twitter-x-feed',
-			'FacebookFeed'            => 'facebook-feed',
-			'TwitterCarousel'         => 'twitter-carousel',
-		] );
+	private function merged_rtl_path(): string {
+		return $this->rtl_variant( $this->merged_path() );
+	}
+
+	private function merged_rtl_url(): string {
+		return $this->rtl_variant( $this->merged_url() );
 	}
 
 	/**
-	 * Maps Elementor widget class name → settings option key.
-	 * Mirrors the map in ElementorController::filter_disabled_widgets().
-	 * Filterable so the pro plugin can add its own toggleable widgets.
+	 * `foo.css` → `foo-rtl.css`. Only the extension at the very end is
+	 * touched — str_replace( '.css', ... ) would also rewrite a directory
+	 * called `.css` somewhere earlier in the path.
 	 */
-	private static function widget_setting_map(): array {
-		return (array) apply_filters( 'raw_addons_widget_setting_map', [
-			'SectionTitle'            => 'rawadd_module_section_title',
-			'Button'                  => 'rawadd_module_button',
-			'Slider'                  => 'rawadd_module_slider',
-			'Marquee'                 => 'rawadd_module_marquee',
-			'InfoBox'                 => 'rawadd_module_info_box',
-			'PricingTable'            => 'rawadd_module_pricing_table',
-			'Testimonial'             => 'rawadd_module_testimonial',
-			'PostGrid'                => 'rawadd_module_post_grid',
-			'ModernPostGrid'          => 'rawadd_module_modern_post_grid',
-			'CategoryBlock'           => 'rawadd_module_category_block',
-			'VideoIcon'               => 'rawadd_module_video_icon',
-			'Video'                   => 'rawadd_module_video',
-			'AjaxSearch'              => 'rawadd_module_ajax_search',
-			'Download'                => 'rawadd_module_download',
-			'ListsItem'               => 'rawadd_module_list_item',
-			'NewsTicker'              => 'rawadd_module_news_ticker',
-			'Team'                    => 'rawadd_module_team',
-			'Particals'               => 'rawadd_module_particles',
-			'SkillBars'               => 'rawadd_module_skill_bars',
-			'AdvancedHeading'         => 'rawadd_module_advanced_heading',
-			'ImageAccordion'          => 'rawadd_module_image_accordion',
-			'ImageGrid'               => 'rawadd_module_image_grid',
-			'Card'                    => 'rawadd_module_card',
-			'FlipBox'                 => 'rawadd_module_flip_box',
-			'HotSpot'                 => 'rawadd_module_hot_spot',
-			'GradientHeading'         => 'rawadd_module_gradient_heading',
-			'HoverBox'                => 'rawadd_module_hover_box',
-			'OffCanvas'               => 'rawadd_module_off_canvas',
-			'OnePageNav'              => 'rawadd_module_one_page_nav',
-			'Countdown'               => 'rawadd_module_countdown',
-			'AdvancedAccordion'       => 'rawadd_module_advanced_accordion',
-			'AdvancedTab'             => 'rawadd_module_advanced_tab',
-			'LightBox'                => 'rawadd_module_light_box',
-			'DualButton'              => 'rawadd_module_dual_button',
-			'FeatureList'             => 'rawadd_module_feature_list',
-			'ListGroup'               => 'rawadd_module_list_group',
-			'Timeline'                => 'rawadd_module_timeline',
-			'Breadcrumbs'             => 'rawadd_module_breadcrumbs',
-			'Review'                  => 'rawadd_module_review',
-			'StepFlow'                => 'rawadd_module_step_flow',
-			'LogoGrid'                => 'rawadd_module_logo_grid',
-			'TableOfContent'          => 'rawadd_module_table_of_content',
-			'DataTable'               => 'rawadd_module_data_table',
-			'SourceCode'              => 'rawadd_module_source_code',
-			'PDFViewer'               => 'rawadd_module_pdf_viewer',
-			'AgeGate'                 => 'rawadd_module_age_gate',
-			'Calendly'                => 'rawadd_module_calendly',
-			'AdvancedGoogleMap'       => 'rawadd_module_advanced_google_map',
-			'AnimatedLink'            => 'rawadd_module_animated_link',
-			'CreativeButton'          => 'rawadd_module_creative_button',
-			'SuperButton'             => 'rawadd_module_super_button',
-			'TitleTips'               => 'rawadd_module_title_tips',
-			'FunFactor'               => 'rawadd_module_fun_factor',
-			'TextScroll'              => 'rawadd_module_text_scroll',
-			'ScrollingImage'          => 'rawadd_module_scrolling_image',
-			'ImageHoverEffect'        => 'rawadd_module_image_hover_effect',
-			'ImageSwap'               => 'rawadd_module_image_swap',
-			'PhotoStack'              => 'rawadd_module_photo_stack',
-			'SingleImageScroll'       => 'rawadd_module_single_image_scroll',
-			'ImageStackGroup'         => 'rawadd_module_image_stack_group',
-			'JustifiedGrid'           => 'rawadd_module_justified_grid',
-			'MetroGrid'               => 'rawadd_module_metro_grid',
-			'LoopTab'                 => 'rawadd_module_loop_tab',
-			'MultiScroll'             => 'rawadd_module_multi_scroll',
-			'ScrollTabs'              => 'rawadd_module_scroll_tabs',
-			'ScrollSequence'          => 'rawadd_module_scroll_sequence',
-			'LordIcon'                => 'rawadd_module_lord_icon',
-			'ImageCarousel'           => 'rawadd_module_image_carousel',
-			'TeamCarousel'            => 'rawadd_module_team_carousel',
-			'TestimonialCarousel'     => 'rawadd_module_testimonial_carousel',
-			'AdvancedSlider'          => 'rawadd_module_advanced_slider',
-			'CreativeSlider'          => 'rawadd_module_creative_slider',
-			'RemoteCarousel'          => 'rawadd_module_remote_carousel',
-			'PromoBox'                => 'rawadd_module_promo_box',
-			'ComparisonTable'         => 'rawadd_module_comparison_table',
-			'PriceMenu'               => 'rawadd_module_price_menu',
-			'AdvancedPricingTable'    => 'rawadd_module_advanced_pricing_table',
-			'PricingTablePro'         => 'rawadd_module_pricing_table_pro',
-			'AdvancedComparisonTable' => 'rawadd_module_advanced_comparison_table',
-			'BarChart'                => 'rawadd_module_bar_chart',
-			'LineChart'               => 'rawadd_module_line_chart',
-			'PieDoughnutChart'        => 'rawadd_module_pie_doughnut_chart',
-			'PolarAreaChart'          => 'rawadd_module_polar_area_chart',
-			'RadarChart'              => 'rawadd_module_radar_chart',
-			'SocialIcon'              => 'rawadd_module_social_icon',
-			'SocialShare'             => 'rawadd_module_social_share',
-			'InstagramFeed'           => 'rawadd_module_instagram_feed',
-			'TwitterXFeed'            => 'rawadd_module_twitter_x_feed',
-			'FacebookFeed'            => 'rawadd_module_facebook_feed',
-			'TwitterCarousel'         => 'rawadd_module_twitter_carousel',
-		] );
+	private function rtl_variant( string $file ): string {
+		return preg_replace( '/\.css$/', '-rtl.css', $file );
 	}
 
-	// -------------------------------------------------------------------------
-	// Upload-directory helpers
-	// -------------------------------------------------------------------------
-
-	private function get_upload_dir(): array {
-		$upload = wp_upload_dir();
-		return [
-			'path' => trailingslashit( $upload['basedir'] ) . self::UPLOAD_SUBDIR,
-			'url'  => trailingslashit( $upload['baseurl'] ) . self::UPLOAD_SUBDIR,
-		];
+	protected function merged_files(): array {
+		return [ $this->merged_path(), $this->merged_rtl_path() ];
 	}
 
-	private function get_merged_path(): string {
-		return trailingslashit( $this->get_upload_dir()['path'] ) . self::MERGED_FILENAME;
+	protected function flush_local_caches(): void {
+		$this->path_overrides = null;
+		$this->url_overrides  = null;
 	}
 
-	private function get_merged_url(): string {
-		return trailingslashit( $this->get_upload_dir()['url'] ) . self::MERGED_FILENAME;
+	/**
+	 * Absolute path to a widget's compiled CSS file.
+	 */
+	protected function file_path( string $slug ): string {
+		if ( null === $this->path_overrides ) {
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
+		}
+
+		if ( isset( $this->path_overrides[ $slug ] ) ) {
+			return $this->path_overrides[ $slug ];
+		}
+
+		return RAW_ADDONS_BASE_DIR . "assets/css/widgets/{$slug}.css";
 	}
 
-	private function get_merged_rtl_path(): string {
-		return str_replace( '.css', '-rtl.css', $this->get_merged_path() );
-	}
+	protected function file_url( string $slug ): string {
+		if ( null === $this->path_overrides ) {
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
+		}
 
-	private function get_merged_rtl_url(): string {
-		return str_replace( '.css', '-rtl.css', $this->get_merged_url() );
+		if ( isset( $this->path_overrides[ $slug ] ) ) {
+			if ( null === $this->url_overrides ) {
+				$this->url_overrides = (array) apply_filters( 'raw_addons_widget_css_urls', [] );
+			}
+			return $this->url_overrides[ $slug ] ?? '';
+		}
+
+		return RAW_ADDONS_BASE_URL . "assets/css/widgets/{$slug}.css";
 	}
 
 	// -------------------------------------------------------------------------
@@ -273,57 +111,32 @@ class CssManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Returns CSS slugs for all widgets that are currently enabled.
-	 * Skips any slug whose compiled CSS file does not exist on disk.
+	 * CSS slugs for every enabled widget whose compiled file exists on disk.
+	 * Duplicates are dropped so two widgets sharing a stylesheet only add it
+	 * once.
 	 *
 	 * @return string[]
 	 */
 	public function get_enabled_slugs(): array {
-		$settings    = get_option( 'raw_addons_settings', [] );
-		$css_map     = self::widget_css_map();
-		$setting_map = self::widget_setting_map();
-		$slugs       = [];
+		$slugs = [];
 
-		foreach ( $css_map as $widget => $slug ) {
-			if ( ! file_exists( $this->css_file_path( $slug ) ) ) {
+		foreach ( WidgetRegistry::css_map() as $widget => $slug ) {
+			if ( isset( $slugs[ $slug ] ) ) {
 				continue;
 			}
 
-			if ( ! isset( $setting_map[ $widget ] ) ) {
-				$slugs[] = $slug;
+			if ( ! WidgetRegistry::is_enabled( $widget ) ) {
 				continue;
 			}
 
-			$key = $setting_map[ $widget ];
-
-			if ( ! isset( $settings[ $key ] ) || ! empty( $settings[ $key ] ) ) {
-				$slugs[] = $slug;
+			if ( ! file_exists( $this->file_path( $slug ) ) ) {
+				continue;
 			}
+
+			$slugs[ $slug ] = true;
 		}
 
-		return $slugs;
-	}
-
-	/**
-	 * Absolute path to a widget's compiled CSS file.
-	 * Filterable via `raw_addons_widget_css_paths` so pro/third-party plugins
-	 * can point to CSS files in their own directories.
-	 */
-	private function css_file_path( string $slug ): string {
-		$overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
-		if ( isset( $overrides[ $slug ] ) ) {
-			return $overrides[ $slug ];
-		}
-		return RAW_ADDONS_BASE_DIR . "assets/css/widgets/{$slug}.css";
-	}
-
-	private function css_file_url( string $slug ): string {
-		$path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
-		if ( isset( $path_overrides[ $slug ] ) ) {
-			$url_overrides = (array) apply_filters( 'raw_addons_widget_css_urls', [] );
-			return $url_overrides[ $slug ] ?? '';
-		}
-		return RAW_ADDONS_BASE_URL . "assets/css/widgets/{$slug}.css";
+		return array_keys( $slugs );
 	}
 
 	// -------------------------------------------------------------------------
@@ -331,54 +144,62 @@ class CssManager {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Writes the merged CSS (and RTL variant) to the uploads directory.
-	 * Returns true on success, false when the directory is not writable.
+	 * Concatenates the enabled widgets' CSS (and the RTL variants) and writes
+	 * both files atomically.
+	 *
+	 * @param string[] $slugs
 	 */
-	public function generate_merged_css(): bool {
-		$dir = $this->get_upload_dir()['path'];
-
-		if ( ! wp_mkdir_p( $dir ) ) {
+	protected function build( array $slugs, string $signature ): bool {
+		if ( ! $this->prepare_dir() ) {
 			return false;
 		}
 
-		$slugs   = $this->get_enabled_slugs();
 		$css     = '';
 		$rtl_css = '';
 
 		foreach ( $slugs as $slug ) {
-			$ltr_file = $this->css_file_path( $slug );
-			$rtl_file = str_replace( '.css', '-rtl.css', $ltr_file );
+			$ltr_file = $this->file_path( $slug );
+			$rtl_file = $this->rtl_variant( $ltr_file );
 
 			if ( file_exists( $ltr_file ) ) {
-				$css .= file_get_contents( $ltr_file ); // phpcs:ignore
+				$css .= "/* {$slug} */\n" . file_get_contents( $ltr_file ) . "\n"; // phpcs:ignore
 			}
-			if ( file_exists( $rtl_file ) ) {
-				$rtl_css .= file_get_contents( $rtl_file ); // phpcs:ignore
+
+			// Fall back to the LTR file so a widget without an RTL build is
+			// still styled on RTL sites instead of silently disappearing.
+			$rtl_source = file_exists( $rtl_file ) ? $rtl_file : $ltr_file;
+
+			if ( file_exists( $rtl_source ) ) {
+				$rtl_css .= "/* {$slug} */\n" . file_get_contents( $rtl_source ) . "\n"; // phpcs:ignore
 			}
 		}
 
-		$written = file_put_contents( $this->get_merged_path(), $css ); // phpcs:ignore
-		file_put_contents( $this->get_merged_rtl_path(), $rtl_css ); // phpcs:ignore
-
-		if ( false !== $written ) {
-			$hash = md5( implode( ',', $slugs ) );
-			update_option( self::HASH_OPTION, $hash, false );
+		if ( ! $this->write_atomic( $this->merged_path(), $css ) ) {
+			return false;
 		}
 
-		return false !== $written;
+		$this->write_atomic( $this->merged_rtl_path(), $rtl_css );
+
+		update_option( $this->hash_option(), $signature, false );
+
+		return true;
 	}
 
 	/**
-	 * Deletes any existing merged files then rebuilds them.
-	 * Called whenever settings are saved.
+	 * Kept for backwards compatibility with anything calling the old API.
 	 */
-	public function regenerate(): void {
-		foreach ( [ $this->get_merged_path(), $this->get_merged_rtl_path() ] as $f ) {
-			if ( file_exists( $f ) ) {
-				@unlink( $f ); // phpcs:ignore
-			}
+	public function generate_merged_css(): bool {
+		$slugs = $this->get_enabled_slugs();
+		return $this->build( $slugs, $this->signature( $slugs ) );
+	}
+
+	protected function is_fresh( string $signature ): bool {
+		if ( ! parent::is_fresh( $signature ) ) {
+			return false;
 		}
-		$this->generate_merged_css();
+
+		// On an RTL site the RTL bundle has to exist too.
+		return ! is_rtl() || file_exists( $this->merged_rtl_path() );
 	}
 
 	// -------------------------------------------------------------------------
@@ -388,70 +209,77 @@ class CssManager {
 	/**
 	 * Enqueues widget CSS on the frontend and inside the Elementor preview.
 	 *
-	 * Priority:
-	 *  1. SCRIPT_DEBUG=true  → individual files (developer workflow).
-	 *  2. Merged file exists  → single merged file (+ RTL variant).
-	 *  3. Fallback            → individual files one by one.
+	 * Serves the merged bundle when merging is on and the bundle is current,
+	 * rebuilding it first if the enabled-widget set or the built assets have
+	 * changed. Every other path falls back to the individual files so a page
+	 * is never rendered without its widget CSS.
 	 */
 	public function enqueue(): void {
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			$this->enqueue_individual();
+		$slugs = $this->get_enabled_slugs();
+
+		if ( ! $slugs ) {
 			return;
 		}
 
-		if ( file_exists( $this->get_merged_path() ) ) {
-			$version = get_option( self::HASH_OPTION, RAW_ADDONS_VERSION );
+		if ( ! self::merge_enabled() ) {
+			$this->enqueue_individual( $slugs );
+			return;
+		}
 
-			wp_enqueue_style( 'raw-addons-widgets', $this->get_merged_url(), [], $version );
+		$signature = $this->signature( $slugs );
 
-			if ( is_rtl() && file_exists( $this->get_merged_rtl_path() ) ) {
-				wp_enqueue_style(
-					'raw-addons-widgets-rtl',
-					$this->get_merged_rtl_url(),
-					[ 'raw-addons-widgets' ],
-					$version
-				);
+		if ( ! $this->is_fresh( $signature ) ) {
+			// Losing the lock race, or an unwritable uploads dir, means the
+			// individual files carry this request.
+			if ( ! $this->acquire_lock() ) {
+				$this->enqueue_individual( $slugs );
+				return;
 			}
 
-			return;
+			$built = $this->build( $slugs, $signature );
+			$this->release_lock();
+
+			if ( ! $built ) {
+				$this->enqueue_individual( $slugs );
+				return;
+			}
 		}
 
-		// Merged file absent: attempt to generate once, then enqueue whatever exists.
-		if ( $this->generate_merged_css() && file_exists( $this->get_merged_path() ) ) {
-			$this->enqueue();
-			return;
-		}
+		$use_rtl = is_rtl() && file_exists( $this->merged_rtl_path() );
+		$url     = $use_rtl ? $this->merged_rtl_url() : $this->merged_url();
 
-		$this->enqueue_individual();
+		wp_enqueue_style( 'raw-addons-widgets', $url, [], $signature );
 	}
 
 	/**
 	 * Enqueues each enabled widget's CSS file separately.
-	 * Used as fallback when uploads directory is not writable.
+	 *
+	 * @param string[]|null $slugs Pre-resolved slugs, resolved here when null.
 	 */
-	private function enqueue_individual(): void {
-		$version = defined( 'WP_DEBUG' ) && WP_DEBUG ? time() : RAW_ADDONS_VERSION;
+	private function enqueue_individual( ?array $slugs = null ): void {
+		$slugs = null === $slugs ? $this->get_enabled_slugs() : $slugs;
 
-		foreach ( $this->get_enabled_slugs() as $slug ) {
-			$url = $this->css_file_url( $slug );
+		foreach ( $slugs as $slug ) {
+			$path = $this->file_path( $slug );
+			$url  = $this->file_url( $slug );
+
 			if ( ! $url ) {
 				continue;
 			}
 
-			wp_enqueue_style( "raw-addons-widget-{$slug}", $url, [], $version );
+			$rtl_path = $this->rtl_variant( $path );
 
-			if ( is_rtl() ) {
-				$rtl_ltr_path = str_replace( '.css', '-rtl.css', $this->css_file_path( $slug ) );
-				$rtl_url      = str_replace( '.css', '-rtl.css', $url );
-				if ( file_exists( $rtl_ltr_path ) ) {
-					wp_enqueue_style(
-						"raw-addons-widget-{$slug}-rtl",
-						$rtl_url,
-						[ "raw-addons-widget-{$slug}" ],
-						$version
-					);
-				}
+			if ( is_rtl() && file_exists( $rtl_path ) ) {
+				$path = $rtl_path;
+				$url  = $this->rtl_variant( $url );
 			}
+
+			wp_enqueue_style(
+				"raw-addons-widget-{$slug}",
+				$url,
+				[],
+				(string) ( @filemtime( $path ) ?: RAW_ADDONS_VERSION ) // phpcs:ignore
+			);
 		}
 	}
 }
