@@ -3,41 +3,15 @@
 // The card itself is shared with the Product Carousel — see
 // src/sass/components/_product-card.scss. Only the grid chrome lives here.
 @use '../components/product-card';
+@use '../components/product-grid-layout';
 
 .raw-addons-product-grid {
 	--rpg-columns: 4;
 	--rpg-col-gap: 24px;
 	--rpg-row-gap: 24px;
 
-	.rpg-items {
-		display: grid;
-		grid-template-columns: repeat(var(--rpg-columns), minmax(0, 1fr));
-		column-gap: var(--rpg-col-gap);
-		row-gap: var(--rpg-row-gap);
-	}
-
-	// The horizontal card style is one per row whatever the column count says.
-	&.layout-4 .rpg-items {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	&.is-equal-height {
-		.rpg-item {
-			display: flex;
-			flex-direction: column;
-			height: 100%;
-		}
-
-		.rpg-content {
-			display: flex;
-			flex-direction: column;
-			flex: 1 1 auto;
-		}
-
-		.rpg-cart:not(.rpg-cart-hover) {
-			margin-top: auto;
-		}
-	}
+	// The card grid, shared with the other card-list widgets.
+	@include product-grid-layout.card-grid;
 
 	.rpg-pagination {
 		display: flex;

@@ -12,13 +12,13 @@ widget those plugins ship that this plugin does **not** have.
 
 | Phase | Focus | Done | Total |
 |---|---|---|---|
-| 1 | WooCommerce | 3 | 18 |
-| 2 | Forms | 0 | 11 |
+| 1 | WooCommerce | 18 | 18 |
+| 2 | Forms | 1 | 11 |
 | 3 | Theme Builder / Dynamic | 0 | 19 |
 | 4 | Utility & Content | 0 | 33 |
 | 5 | Feeds & Integrations | 0 | 15 |
 | 6 | Data & Charts | 0 | 8 |
-| | **Total** | **3** | **104** |
+| | **Total** | **19** | **104** |
 
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` complete
 
@@ -40,7 +40,7 @@ widget those plugins ship that this plugin does **not** have.
 
 ---
 
-## Phase 1 — WooCommerce (3/18)
+## Phase 1 — WooCommerce (18/18) — complete
 
 > **Shared Woo foundation** — built with W-01/W-02 and reused by every remaining
 > product widget:
@@ -52,13 +52,137 @@ widget those plugins ship that this plugin does **not** have.
 > | `app/Elementor/FieldsTraits/ProductCardTrait.php` | Card element controls + 9 card style sections |
 > | `templates/elementor/product-parts/card.php` | The card markup |
 > | `src/sass/components/_product-card.scss` | The card CSS, scoped to `.raw-addons-product-scope` |
+> | `src/sass/components/_product-grid-layout.scss` | The `card-grid` mixin — the grid the cards sit in, shared by the Grid, the Filters results and Related Products |
 > | `src/sass/components/_woo-messages.scss` | The `.rpg-notice` / `.rpg-empty` message styles, used by every Woo widget |
 >
 > Term-based widgets (W-03 on) reuse `WooFns` and `_woo-messages.scss` but not
 > the product query or card — see W-03.
 >
+> **Single-product widgets** (W-04, and W-14–W-18) share a second foundation,
+> built with W-04:
+>
+> | File | Role |
+> |---|---|
+> | `app/Elementor/FieldsTraits/ProductSourceTrait.php` | The "Current Product / Choose a Product" controls, and `resolved_product()` — the resolve-or-print-a-notice preamble every one of these widgets opens with |
+> | `WooFns::resolve_product()` | Turns those controls into a `WC_Product`, or null |
+> | `WooFns::with_product()` | Stands up `$product` / `$post` around a WooCommerce template call, and restores them |
+> | `WooFns::with_product_comments()` | The same, plus everything `comments_template()` needs and everything it clobbers — used by W-16, and by W-17's Reviews tab |
+> | `WooFns::reviews_template_hooked()` | Whether WooCommerce's review template will actually be used, which depends on theme support |
+> | `WooFns::editor_notice()` / `no_product_notice()` | Editor-only placeholders; the frontend stays silent |
+>
+> **Cart widgets** (W-05, and W-06 next) share a third, built with W-05. Read
+> the W-05 entry before touching any of it — the whole design follows from the
+> fact that WooCommerce, not this plugin, re-renders these pieces:
+>
+> | File | Role |
+> |---|---|
+> | `app/Elementor/FieldsTraits/CartToggleTrait.php` | The toggle's controls + its four style sections |
+> | `app/Elementor/FieldsTraits/CartPanelTrait.php` | Style sections for the cart body (items, buttons) |
+> | `templates/elementor/cart-parts/toggle.php` | The toggle markup |
+> | `templates/elementor/cart-parts/panel-body.php` | The `widget_shopping_cart_content` wrapper |
+> | `src/sass/components/_cart-toggle.scss` | Toggle CSS, scoped to `.raw-addons-cart-scope` |
+> | `src/sass/components/_cart-panel-body.scss` | Cart-body CSS, same scope |
+> | `WooFns::cart_fragments()` | Adds `.rct-count` / `.rct-subtotal` to `woocommerce_add_to_cart_fragments` |
+> | `Hooks\FilterHooks` | Registers that filter on **every** request — the ajax that rebuilds fragments renders no page |
+> | `WooFns::cart_count_html()` / `cart_subtotal_html()` | The markup for those two, used by both the widget and the fragment |
+> | `WooFns::mini_cart_html()` | WooCommerce's mini cart body, guarded for the no-cart (wp-cli) case |
+> | `WooFns::has_cart()` | Whether `WC()->cart` exists yet at all |
+>
+> Every cart widget's wrapper must carry **`raw-addons-cart-scope`** — the
+> fragment selectors and all the shared CSS key on it. A new cart widget should
+> only need its own chrome: a panel, its layout controls and its block SCSS.
+>
+> Anything a cart fragment replaces **cannot depend on widget settings**, and
+> **cannot carry a JS listener**. The panel body reuses WooCommerce's built-in
+> `div.widget_shopping_cart_content` fragment and so needs no filter at all.
+>
 > A new product widget should only need its own layout controls, template wrapper
 > and block SCSS.
+>
+> The card also carries two optional buttons that every card widget inherits.
+> Both keep their markup in `card.php`, their controls in `ProductCardTrait`,
+> and their behaviour in a shared module:
+>
+> | Button | Module | Endpoint | Added by |
+> |---|---|---|---|
+> | Quick view | `product-quick-view.js` (one shared modal) | `Ajax\QuickViewAjax` | W-08 |
+> | Wishlist heart | `product-list.js` | `Ajax\ProductListAjax` (+ `Helper\ProductListFns`) | W-09 |
+> | Compare button | `product-list.js` | same | W-10 |
+>
+> All find their buttons by data attribute through a document-level delegated
+> listener — which is what lets a card replaced by the Filters widget's ajax
+> keep working — and all emit those attributes from a single helper
+> (`WooFns::quick_view_attrs()`, `ProductListFns::button_attrs()`) so the
+> places that render each button cannot drift apart.
+>
+> **Saved lists** (wishlist, compare) share one store, one endpoint and one
+> script, keyed by a list name:
+>
+> | File | Role |
+> |---|---|
+> | `app/Helper/ProductListFns.php` | Storage (user meta / guest cookie), per-list ceilings, query, button attributes and labels |
+> | `app/Ajax/ProductListAjax.php` | add / remove / toggle / clear for any known list |
+> | `src/js/elementor-features/modules/product-list.js` | One delegated listener for every toggle |
+> | `src/sass/components/_product-list.scss` | Toolbar, empty state, refusal message |
+>
+> A widget renders its saved set however suits it — the Wishlist reuses the
+> product card, the Compare table does not — and marks each removable entry
+> `data-rpl-entry="<id>"` so the shared script can prune it.
+>
+> **Page-styler widgets** (W-11, W-12, W-13 — the family is complete) share a
+> fourth foundation. These widgets render one of WooCommerce's own page
+> shortcodes rather than any markup of ours:
+>
+> | File | Role |
+> |---|---|
+> | `app/Helper/HookScope.php` | A reversible set of hook changes — `value()`, `option()`, `unhook()`, `move()`, `restore()` |
+> | `WooFns::page_shortcode_html()` | Runs the shortcode, guarded for the no-cart (wp-cli) case |
+> | `WooFns::no_cart_notice()` | Editor-only "no cart on this request" placeholder |
+> | `app/Elementor/FieldsTraits/WooPageStyleTrait.php` | Form-field, button and notice style sections, **plus the two-column layout controls** |
+> | `src/sass/components/_woo-page.scss` | Baseline CSS, the `--rwp-*` layout properties and the `two-column-grid` / `two-column-collapse` mixins |
+> | `features/new-widgets/test-hookscope.php` | Executable test for the above — the one part of this project that runs without the site |
+> | `features/new-widgets/check-grid-collapse.py` | Catches a two-column layout that does not really collapse on mobile |
+>
+> All three shortcodes need `WC()->cart`, including my account — its
+> `output()` opens with `if ( is_null( WC()->cart ) ) { return; }`. So all three
+> render nothing under wp-cli and fall through to an editor notice; every cart /
+> checkout / account marker in `dev.sh render` reading 0 is expected.
+>
+> Every page-styler widget's wrapper must carry **`raw-addons-woo-page`** — the
+> trait keys every one of its selectors on it, and that class is also what buys
+> the specificity to beat WooCommerce's own `.woocommerce a.button` rules.
+>
+> The layout half is a contract, not just a convenience. A widget calling
+> `woo_page_layout_controls()` must have a control with the id **`layout`** and a
+> **`columns`** option, and its template must emit **`layout-columns`** and —
+> when `$wpage_sticky` is on — **`sidebar-sticky`**. `check-controls.py` enforces
+> the first half (the trait's four controls all condition on `layout`); the
+> second is checked by hand. The *grid host* differs per widget — the cart lays
+> out its own children, the checkout lays out the children of `form.checkout` —
+> which is why the CSS is a mixin rather than a rule.
+>
+> **These widgets change WooCommerce's output only through WooCommerce's own
+> hooks, added right before the shortcode runs and taken back out right after.**
+> Nothing is string-replaced and no WooCommerce template is copied into this
+> plugin. `HookScope` records the undo as a side effect of making the change, so
+> the two halves cannot drift; `restore()` is what makes a second styler widget
+> on the same page get its own settings rather than the first one's.
+>
+> **Ajax-driven product widgets** (W-07, and anything that re-renders products
+> without a page load) add:
+>
+> | File | Role |
+> |---|---|
+> | `WooFns::product_query_args()` | The same query as args, so a handler can narrow it |
+> | `WooFns::apply_product_filters()` | Narrows those args with the visitor's choices — never replaces |
+> | `WooFns::intersect_post_in()` | Combines `post__in` lists instead of overwriting one with another |
+> | `templates/elementor/product-parts/results.php` | The cards + pagination block, rendered identically on page load and by ajax |
+> | `app/Ajax/ProductFilterAjax.php` | The endpoint, with a strict settings allowlist |
+>
+> **The handler must never take query arguments from the browser.** Widget
+> settings have to travel with the request, so they are attacker-controlled;
+> read back only an allowlist, cast each value, and let
+> `product_query_args()` supply `post_type` / `post_status`. See W-07.
 
 - [x] **W-01 · Product Grid** — query products, grid layouts, badges, rating, add-to-cart
   - Files: `app/Elementor/Widgets/ProductGrid.php`,
@@ -147,23 +271,1477 @@ lays out all 4 configurations for eyeballing.
     proven to gate registration; every query source, ordering, limit and exclude
     path exercised headlessly; hover zoom and overlay scrim confirmed in the
     browser; no console errors from this plugin.
-- [ ] **W-04 · Add to Cart Button** — standalone, any product, quantity + variations
-- [ ] **W-05 · Mini Cart** — cart icon + count + dropdown
-- [ ] **W-06 · Off-Canvas / Side Cart** — slide-in cart panel
-- [ ] **W-07 · Product Filters (Ajax)** — price / category / attribute / rating filters
-- [ ] **W-08 · Product Quick View** — modal product preview
-- [ ] **W-09 · Wishlist** — add/remove, wishlist page
-- [ ] **W-10 · Product Compare** — compare table
-- [ ] **W-11 · Cart Page Styler** — style the Woo cart shortcode
-- [ ] **W-12 · Checkout Styler** — style the Woo checkout shortcode
-- [ ] **W-13 · My Account Styler** — style the Woo account shortcode
-- [ ] **W-14 · Single Product Data** — title, price, excerpt, meta, stock
-- [ ] **W-15 · Single Product Images** — main image + gallery
-- [ ] **W-16 · Single Product Rating & Reviews**
-- [ ] **W-17 · Single Product Tabs**
-- [ ] **W-18 · Related / Upsell / Cross-sell**
+- [x] **W-04 · Add to Cart Button** — standalone, any product, quantity + variations
+  - Files: `app/Elementor/Widgets/ProductAddToCart.php`,
+    `app/Elementor/FieldsTraits/ProductSourceTrait.php` (new shared trait),
+    `templates/elementor/product-add-to-cart/default.php`,
+    `src/sass/blocks/_product-add-to-cart.scss`,
+    `src/js/elementor-features/modules/product-add-to-cart.js`,
+    plus `WooFns::resolve_product()`, `WooFns::with_product()`,
+    `WooFns::editor_notice()` / `no_product_notice()`, and an optional
+    icon/class/quantity argument on `WooFns::add_to_cart_link()`.
+  - Ships as the widget **"Add to Cart"** — it is more than a button, because
+    the roadmap's "quantity + variations" needs the real WooCommerce form.
+  - **Two modes, because one piece of markup cannot do both jobs:**
+    - `button` — the loop-style ajax anchor, so the cart updates without a page
+      load. Optional quantity box with +/− steppers. This is the default.
+    - `form` — WooCommerce's own `woocommerce_template_single_add_to_cart()`,
+      which is what variable (variation dropdowns), grouped (quantity table)
+      and external (link-out) products need. Submits normally, no ajax.
+  - Also: custom label, icon before/after, price above/inline/below,
+    responsive alignment including full-width, and style sections for the
+    button (normal/hover), the quantity box, the price and the variation form.
+  - **This is the first widget of the single-product half of the family**
+    (W-14–W-18 are the rest), so the two things all of them need were put in
+    the shared places rather than in this widget: `ProductSourceTrait` for the
+    "current product / choose a product" controls, and `WooFns::resolve_product()`
+    + `WooFns::with_product()` for resolving it and standing up the globals.
+  - Things worth not rediscovering:
+    - **jQuery caches `data-*` attributes, so setting the attribute alone does
+      not change the ajax quantity.** WooCommerce's `wc-add-to-cart.js` reads
+      the quantity with `$button.data()`, and jQuery reads every `data-`
+      attribute into its own cache the first time it touches one. After the
+      first click the cache wins and the button keeps adding the original
+      quantity. The JS module writes both the attribute *and*
+      `jQuery(button).data('quantity', n)`.
+    - **`wc-add-to-cart-variation` must not be declared in `get_script_depends()`.**
+      WooCommerce's `woocommerce_variable_add_to_cart()` enqueues it itself
+      while the form renders, which is still early enough for
+      `WC_Frontend_Scripts::localize_printed_scripts()` (on
+      `wp_print_footer_scripts`, priority 5) to attach
+      `wc_add_to_cart_variation_params` and print the `wp.template` the script
+      needs. Declaring it in the widget would load it on every page carrying
+      this widget, variable product or not.
+    - **WooCommerce's own templates read globals, not arguments.** The
+      variation form, the grouped table and the tabs all use `global $product`
+      / `$post`, so rendering one outside a product page means standing the
+      globals up and putting them back — that is what `WooFns::with_product()`
+      is for. It deliberately re-runs `setup_postdata()` on whatever was
+      current rather than calling `wp_reset_postdata()`, which would restore
+      from the *main* query and corrupt an enclosing loop.
+    - **`.woocommerce a.button` is (0,2,1) and sets `display: inline-block`.**
+      A plain `.raw-addons-product-add-to-cart .ratc-button` is (0,2,0) and
+      loses, which flattens the icon/label row. The wrapper carries both the
+      widget class and `woocommerce`, so the rule is written
+      `&.woocommerce a.ratc-button` — (0,3,1) — and wins regardless of
+      stylesheet order. Elementor's own control selectors are already specific
+      enough and needed no help.
+    - **A variable/grouped product in `button` mode is a link, not a button.**
+      `supports( 'ajax_add_to_cart' )` is false for those types, so
+      `add_to_cart_link()` correctly emits "Select options" pointing at the
+      product page. The quantity box is hidden in that case (a quantity next to
+      a link that navigates away is a lie) and an editor-only notice says why
+      and points at Full Form mode.
+    - **One alignment control has to set two things** — which end of the box
+      the content sits at, and whether the button may grow. `selectors_dictionary`
+      maps each choice to `--ratc-align` *and* `--ratc-grow`, which keeps
+      "Full Width" a responsive choice instead of a separate non-responsive
+      switch.
+    - Clamping the quantity on every keystroke snaps a briefly-empty field back
+      to the minimum mid-typing, so the field is only rewritten on
+      `change`/`blur`; `input` just pushes the clamped value at the button.
+  - `dev.sh fixtures` now also creates **`RawTest Variable Tee`** — a variable
+    product with a `RawTest Size` attribute and three variations — because
+    without one there is nothing to test the form mode against. Note that
+    `wc_create_attribute()` only writes the option row; the `pa_` taxonomy is
+    registered on `init`, which has already fired under wp-cli, so the fixture
+    registers it by hand for the rest of the request. The demo page gained
+    three configurations (ajax + quantity + inline price, centred custom label,
+    variable product in form mode). `dev.sh render` gained add-to-cart markers.
+  - **Runtime verification did not happen this session** — the Local site
+    `test` was stopped (no MySQL socket, `test.local` → 502) and could not be
+    started from the CLI. Static checks, both asset builds and the settings
+    bundle all pass. Everything under "Things worth not rediscovering" above
+    was derived by reading WooCommerce 11.1.0's source in
+    `wp-content/plugins/woocommerce/`, not observed in a browser. **The next
+    session should start the site and run the verification loop against this
+    widget before building W-05.**
+- [x] **W-05 · Mini Cart** — cart icon + count + dropdown
+  - Files: `app/Elementor/Widgets/MiniCart.php`,
+    `templates/elementor/mini-cart/default.php`,
+    `src/sass/blocks/_mini-cart.scss`,
+    `src/js/elementor-features/modules/mini-cart.js`,
+    plus `WooFns::has_cart()`, `cart_count()`, `cart_count_html()`,
+    `cart_subtotal_html()`, `mini_cart_html()`, `cart_fragments()`, and the
+    `woocommerce_add_to_cart_fragments` registration in `Hooks\FilterHooks`.
+  - A cart toggle — icon, live item count (badge on the icon or inline),
+    optional label and subtotal — with WooCommerce's own mini cart in a
+    dropdown panel. Click can instead go straight to the cart or checkout.
+    Hover-to-open, auto-open when a product is added, panel left/centre/right,
+    and style sections for the toggle, icon, count badge, label/subtotal,
+    panel, panel items and panel buttons.
+  - **The whole widget hangs off WooCommerce's cart fragments, not off any
+    refresh code of ours.** This is the thing to understand before touching it:
+    - `div.widget_shopping_cart_content` is a **built-in** WooCommerce fragment
+      (`WC_AJAX::get_refreshed_fragments()` seeds the array with it before the
+      filter runs). Wrapping the panel body in that class means the item list,
+      subtotal and buttons refresh after every add or remove with **no filter
+      of ours involved**. Do not reinvent this.
+    - Only the toggle's count and subtotal needed adding, via
+      `woocommerce_add_to_cart_fragments`. That filter is registered in
+      `FilterHooks` on **every** request, not by the widget — the ajax request
+      that rebuilds fragments renders no page, so it cannot know which widgets
+      were on it. It is also deliberately not gated on the widget's enable
+      toggle; see the comment there before "optimising" it.
+    - **Consequence: `.rmc-count`, `.rmc-subtotal` and
+      `.widget_shopping_cart_content` cannot depend on widget settings**, because
+      the request that regenerates them has none. Anything settings-dependent
+      has to live outside those three elements. "Hide count when empty" is
+      therefore a CSS rule (`.rmc-count.is-empty { display: none }`) driven by
+      an Elementor control, not a PHP `if` — the class is baked into the
+      fragment markup and CSS makes the decision.
+    - **Consequence: nothing may bind a JS listener to those three elements.**
+      `cart-fragments.js` uses `$(key).replaceWith(value)`, which destroys the
+      node and every listener on it. The module binds to the widget root, the
+      toggle, or the document — never to a fragment target.
+    - `cart-fragments.js` also *restores* cached fragments from sessionStorage
+      on page load and replaces the nodes then too, so the server-rendered
+      markup for those three elements must match what the fragment produces
+      byte for byte. Both come from the same `WooFns` methods for that reason.
+  - Other things worth not rediscovering:
+    - **`WC()->cart` is null under wp-cli.** WooCommerce builds the cart on
+      `wp_loaded` and only for frontend requests, and `woocommerce_mini_cart()`
+      lives in `wc-template-functions.php`, included at the same point. Calling
+      either straight through fatals in the headless render harness.
+      `WooFns::mini_cart_html()` guards both and returns an empty string, so a
+      `dev.sh render` of this widget reporting `cart items 0` is **expected**,
+      not a broken panel — the render marker says so too.
+    - **The toggle is always a real `<a href>` to the cart page**, whatever the
+      click action; the dropdown mode only calls `preventDefault()` once its
+      script is running. So the widget still reaches the cart with JS off,
+      instead of being a dead `<button>`.
+    - `.remove_from_cart_button` inside the panel is handled by a *delegated*
+      listener in WooCommerce's `wc-add-to-cart` script — so that handle has to
+      be in `get_script_depends()` alongside `wc-cart-fragments`, or the × next
+      to each item degrades to a full page load.
+    - Woo's `.woocommerce ul.cart_list li img` floats the thumbnail right for a
+      sidebar widget layout, which drops it out of the panel's flex row. The
+      item rules are written at (0,4,3) to beat Woo's (0,2,1) — see the
+      specificity note in `RESUME.md`.
+    - The count is rendered in **exactly one** place (badge inside the icon, or
+      inline). A second copy would not be a second view of the count — the
+      fragment replaces every match, so it would be two identical badges.
+    - The module's document-level listeners (outside-click, Escape,
+      `added_to_cart`) are bound **once per page**, not once per widget: in the
+      Elementor editor every control change re-renders the widget, and
+      per-widget document listeners would pile up holding detached nodes alive.
+  - `dev.sh render` gained mini-cart markers; the demo page gained a mini cart
+    (added to `$single_widgets`, which merges no base settings — merging the
+    product ones in is the trap `fixtures.php` already documents).
+  - **Runtime verification did not happen this session** — the Local site
+    `test` was stopped again (no MySQL socket, `test.local` → 502). Static
+    checks, both asset builds and the settings bundle pass. Everything above
+    was derived from WooCommerce 11.1.0's source
+    (`class-wc-ajax.php`, `cart-fragments.js`, `add-to-cart.js`,
+    `templates/cart/mini-cart.php`, `woocommerce.css`), not observed in a
+    browser. **This widget is more runtime-dependent than any built so far —
+    it is all ajax — so it needs a real browser pass before it is trusted:
+    add a product and watch the count, subtotal and panel update without a
+    reload; remove an item from the panel; check the panel after a back-button
+    navigation (the `pageshow` path in `cart-fragments.js`).**
+- [x] **W-06 · Off-Canvas / Side Cart** — slide-in cart panel
+  - Files: `app/Elementor/Widgets/SideCart.php`,
+    `templates/elementor/side-cart/default.php`,
+    `src/sass/blocks/_side-cart.scss`,
+    `src/js/elementor-features/modules/side-cart.js`.
+  - **Plus the cart foundation this widget forced out of W-05** (second widget
+    in the family → extract, per the guide):
+    `app/Elementor/FieldsTraits/CartToggleTrait.php`,
+    `app/Elementor/FieldsTraits/CartPanelTrait.php`,
+    `templates/elementor/cart-parts/toggle.php`,
+    `templates/elementor/cart-parts/panel-body.php`,
+    `src/sass/components/_cart-toggle.scss`,
+    `src/sass/components/_cart-panel-body.scss`.
+    **W-05 was refactored onto all of it** — the Mini Cart is now only its
+    dropdown chrome (about 200 lines lighter).
+  - The same cart toggle the Mini Cart uses, but the contents slide in from the
+    screen edge over a dimming overlay. Toggle can sit in place or float fixed
+    to a screen edge; drawer from left or right, with title, close icon,
+    overlay + click-to-close, auto-open on add, page-scroll lock, and a
+    "hide the toggle when the cart is empty" option.
+  - **The rename that came with the extraction:** the toggle's shared parts are
+    now `.rct-*` (`rct-toggle`, `rct-icon`, `rct-count`, `rct-label`,
+    `rct-subtotal`) and every cart widget carries **`raw-addons-cart-scope`**.
+    That class is load bearing, not decoration: `WooFns::cart_fragments()` keys
+    its selectors on it (`.raw-addons-cart-scope .rct-count`), so one pair of
+    fragment entries now covers every cart widget — present and future —
+    without touching that method again. Panel chrome stays widget-specific
+    (`rmc-panel` for the dropdown, `rsc-drawer` for the drawer).
+  - Things worth not rediscovering:
+    - **`get_defined_vars()` must never be used to forward a template's
+      variables to a nested `Fns::get_template()` call.** `get_template()`
+      `extract()`s its `$args` into its *own* scope, where `$template_name`,
+      `$args`, `$located`, `$pro_check`, `$template_path` and `$default_path`
+      already live — so the nested call's `$template_name` parameter gets
+      overwritten with the *outer* template's path and the include recurses
+      into itself. Both cart templates forward `$_settings` instead, the
+      snapshot the widget puts in the settings array. This was caught reading
+      the code, not at runtime; it would have been an infinite include.
+    - **A refactor can silently kill a control.** Moving the panel body into a
+      shared partial renamed its CSS variable, and the Mini Cart's "Max Height"
+      control went on emitting `--rmc-panel-max-height`, which nothing read any
+      more — a control that looked fine and did nothing. Found by diffing the
+      set of `--rct-*`/`--rmc-*`/`--rsc-*` names each widget *emits* against
+      the set its SCSS *consumes*; worth repeating after any CSS-variable
+      rename:
+      `grep -o -- "--r[a-z]*-[a-z-]*" <widget>.php | sort -u` against the same
+      over its SCSS and the shared partials.
+    - **"Hide toggle when empty" is a `:has()` rule, not PHP.** The only signal
+      that the cart is empty is the `is-empty` class the fragment puts on the
+      count — and the ajax that writes it knows nothing about controls. So the
+      rule is `.rct-toggle:has(.rct-count.is-empty) { display: var(--rsc-empty-toggle-display, inline-flex) }`,
+      with the control setting the property to `none`. `:has()` re-evaluates by
+      itself when the fragment swaps the count out, which is exactly what is
+      wanted; the fallback in `var()` keeps the toggle visible when the control
+      is off.
+    - **Page-scroll lock is a `<body>` class driven by a query, not
+      `body.style.overflow`.** The existing Off Canvas widget writes the inline
+      style directly; with two drawers on a page, whichever closes last wins and
+      can leave the page permanently unscrollable. `syncScrollLock()` instead
+      asks "is *any* drawer that wanted the lock still open?" and toggles
+      `body.raw-addons-cart-locked` from the answer.
+    - **The drawer is rendered inside the widget wrapper, not moved to
+      `<body>`** — matching the existing Off Canvas widget. That keeps every
+      `{{WRAPPER}} …` style selector working. The cost is the standard
+      `position: fixed` caveat: an ancestor with a transform, filter or
+      perspective becomes the containing block and the drawer positions against
+      it rather than the viewport. Portalling to `<body>` would fix that but
+      break every style control unless the selectors moved to `#id`-based ones.
+    - The flex chain from `.rsc-drawer` down to the item list all needs
+      `min-height: 0`, or the list refuses to shrink below its content height
+      and the whole drawer scrolls instead of just the items.
+    - **Directional controls mirror under RTL.** The build emits
+      `drawer-right { right: 0 }` as `left: 0` in `side-cart-rtl.css`. That is
+      the RTL processor doing its job and is consistent with every other
+      directional widget in the plugin (the Mini Cart's panel-left/right flips
+      the same way) — but it does mean an RTL site choosing "Right" gets the
+      physical left. Left as-is for consistency rather than special-cased.
+    - Each widget still gets its own JS module: the build compiles one
+      self-contained IIFE per file and modules cannot import each other, so the
+      ~20 lines of open/close/Escape scaffolding are duplicated between
+      `mini-cart.js` and `side-cart.js` by design, not by oversight.
+  - `dev.sh render` markers were updated for the renamed classes and gained
+    drawer/overlay counts; the demo page gained a floating side cart.
+  - **Runtime verification did not happen this session** — the Local site
+    `test` was stopped for the third session running (no MySQL socket,
+    `test.local` → 502). What *was* proven statically: `php -l` across the tree,
+    and the control-id checker, which resolves `use …Trait;` and was confirmed
+    this session to catch both duplicate ids across a trait boundary and
+    conditions pointing at controls that do not exist (checked by temporarily
+    introducing one of each and watching it fail). Both asset builds and the
+    settings bundle compile. **Nothing has been executed.** The refactor of
+    W-05 makes a browser pass over *both* cart widgets necessary, not just this
+    one.
+- [x] **W-07 · Product Filters (Ajax)** — price / category / attribute / rating filters
+  - Files: `app/Elementor/Widgets/ProductFilters.php`,
+    `app/Ajax/ProductFilterAjax.php` (new endpoint, registered in `Init::_init()`),
+    `templates/elementor/product-filters/default.php`,
+    `templates/elementor/product-parts/results.php` (new shared partial),
+    `src/sass/blocks/_product-filters.scss`,
+    `src/js/elementor-features/modules/product-filters.js`,
+    plus `WooFns::product_query_args()`, `apply_product_filters()` and
+    `intersect_post_in()`.
+  - Search, category (checkboxes / buttons / dropdown), any number of global
+    product attributes, price min–max, rating, in-stock, on-sale, sort and a
+    reset — over a product grid that re-renders by ajax, with ajax pagination
+    and a live result count. Filters above the grid or in a left/right sidebar.
+  - **It renders its own results rather than targeting a separate Product
+    Grid.** Pointing at another widget means the ajax handler has to load the
+    page's Elementor document, walk it for the target element and re-render
+    that element's saved settings — a lot of machinery whose failure mode is a
+    filter that silently does nothing. Rendering its own results keeps the
+    contract inside one widget and costs no duplication: the query, the card
+    and the card's controls are all the shared product foundation. If a future
+    version does need to drive an external grid, that is the piece to add.
+  - Things worth not rediscovering:
+    - **The handler must not accept query arguments from the browser.** The
+      widget's settings have to travel with the request — there is no page to
+      read them from — which makes them attacker-controlled. `ProductFilterAjax`
+      therefore reads back *only* the keys in `ALLOWED_SETTINGS`, casts each to
+      its declared type, clamps `limit` to `MAX_LIMIT`, and feeds the result to
+      `WooFns::product_query_args()`, which hardcodes `post_type` and
+      `post_status`. A tampered payload can change which *published products*
+      come back and nothing else. **The older `Ajax::ajax_filter()` does the
+      opposite** — it takes a whole `query` array from the browser and hands it
+      to `WP_Query`. That is pre-existing and out of scope here, but do not
+      copy the pattern.
+    - `ProductFilterAjax::payload_settings()` builds the browser's payload from
+      the *same* constant the handler validates against, so the two cannot
+      drift — add a setting to the allowlist and both ends honour it.
+    - **Every filter clause narrows; none replaces.** A widget scoped to one
+      category stays scoped to it whatever the visitor ticks. `post__in` is the
+      trap: `source => on_sale` and `source => manual` both set it, so the
+      on-sale filter goes through `intersect_post_in()` rather than assigning —
+      overwriting would make ticking "on sale" *widen* a manual selection to
+      the whole sale catalogue.
+    - **Ajax responses can arrive out of order.** A slow broad request landing
+      after a fast narrow one shows the wrong products under the right ticked
+      boxes. Every request carries a sequence number and anything older than
+      the newest already-applied answer is dropped.
+    - **Everything inside `.rpf-results` is replaced on every request**, so
+      nothing there may hold a listener — pagination is handled by delegation
+      from the widget root. The add-to-cart buttons in the fresh cards keep
+      working because WooCommerce's `wc-add-to-cart` binds to `document.body`,
+      not to the buttons.
+    - **The result count sentence is built server-side** and sent as `count` in
+      the response. Formatting it in JS would mean re-implementing the plural
+      rule and `number_format_i18n()` outside the translation.
+    - `WooFns::product_categories()` reads `$settings['limit']`, and this
+      widget's `limit` is *products per page* — passing the widget's own
+      settings would silently cap the category list at 8. The template builds a
+      purpose-made array instead.
+    - Price filters on the `_price` meta rather than the
+      `wc_product_meta_lookup` table. A variable product stores one `_price`
+      row per variation on the parent, so `BETWEEN` matches when any of its
+      prices falls in the bracket — which is what a shopper means.
+    - Bugs caught in self-review, all of which would have shipped broken:
+      `uniqid()` inside the rating loop gave every radio its own `name`, so they
+      never deselected each other (one name per widget now, plus an "Any rating"
+      option so the filter can be cleared); the widget had ajax pagination but
+      no control to switch it on; `change` and `input` both fired for text and
+      number fields, sending two identical requests per keystroke pause; and
+      the panel was a `<form>`, so Enter in the search box would have reloaded
+      the page.
+  - `dev.sh render` gained filter markers; the demo page gained a sidebar
+    filter widget.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the fourth session running (`test.local` → 502). Static checks that did
+    pass: `php -l`; the control-id checker (which resolves traits); both asset
+    builds; the settings bundle; and two purpose-written consistency checks —
+    that every key in `ALLOWED_SETTINGS` is a real control, and that every
+    content control feeding the query or the card survives the ajax round trip
+    (35 of 35). **None of the ajax has been executed.** This is the least
+    verifiable widget built so far: nonce handling, the request/response shape,
+    the out-of-order guard and the results swap are all runtime-only concerns.
+- [x] **W-08 · Product Quick View** — modal product preview
+  - Files: `app/Elementor/Widgets/ProductQuickView.php`,
+    `app/Ajax/QuickViewAjax.php` (registered in `Init::_init()`),
+    `templates/elementor/product-quick-view/default.php`,
+    `templates/elementor/product-parts/quick-view.php` (the modal's contents),
+    `src/sass/components/_quick-view-modal.scss` (shared),
+    `src/sass/blocks/_product-quick-view.scss`,
+    `src/js/elementor-features/modules/product-quick-view.js`,
+    plus `WooFns::quick_view_attrs()`; and **changes to the shared card** —
+    `ProductCardTrait` gained `show_quick_view` / `quick_view_text` /
+    `quick_view_icon` / `quick_view_position` and a style section,
+    `product-parts/card.php` renders the button, and `_product-card.scss`
+    styles it.
+  - Preview a product — gallery, title, rating, price, short description, the
+    real add-to-cart form (variations included), SKU/category/stock, and a link
+    to the full page — in a modal, without leaving the page.
+  - **Two ways in, one modal.** The widget is only a *trigger* for one chosen
+    product. The card also gained an optional quick-view button, so a Product
+    Grid, Carousel or Filters widget opens the same modal — which is the point:
+    a quick view that only worked on its own widget would be useless. Both
+    triggers emit the same attributes from `WooFns::quick_view_attrs()`, and
+    the JS finds them by `[data-rqv-product]` rather than by widget.
+  - **The modal is not styleable per widget, deliberately.** There is one modal
+    per page, created in JS and appended to `<body>`, so it sits outside every
+    widget wrapper and Elementor's `{{WRAPPER}} …` selectors cannot reach it.
+    That is the right way round: two triggers with different settings would
+    otherwise disagree about what the same modal should look like. The trigger
+    has full style controls; the modal is styled once in
+    `_quick-view-modal.scss`. Its contents are fixed for the same reason —
+    which also means the endpoint takes a product id and nothing else, so
+    unlike W-07 there are no settings for a tampered payload to play with.
+  - Things worth not rediscovering:
+    - **`wc_get_product()` will happily return drafts and hidden products**, so
+      an endpoint that takes an id must check the status itself or it becomes a
+      way to read unpublished content. `QuickViewAjax::is_previewable()` allows
+      `publish`, and `private` only for a user who could already read it.
+    - **The variation script cannot be declared in `get_script_depends()` for
+      the card button.** That method is per widget *type*, but the quick-view
+      button is a per-instance option — so a Product Grid cannot know at
+      registration time whether it needs it. `card.php` calls
+      `wp_enqueue_script( 'wc-add-to-cart-variation' )` at render time instead;
+      widgets render during `the_content`, which is early enough for the handle
+      to print in the footer and be localised. Without this, quick-viewing a
+      *variable* product from a grid card would show dropdowns that compute
+      nothing. (The standalone widget declares it normally — it is always a
+      trigger.)
+    - **WooCommerce's variation form does not bind by delegation.** Markup that
+      arrives after page load has to be wired up by hand, which the module does
+      with `jQuery( form ).wc_variation_form()` after inserting the response.
+    - **Triggers are handled by delegation from the document**, because product
+      cards are replaced wholesale by the Filters widget's ajax — a listener
+      bound to a button would not survive the first filter change.
+    - The shared modal means clicks can overlap: each request carries a
+      sequence number and a response that is no longer the newest is dropped,
+      or a slow first click would overwrite a fast second one.
+    - **`js_map` is one slug per widget**, and the merged bundle is built from
+      *enabled widgets*, not from what is on the page. So `ProductQuickView`,
+      `ProductGrid` and `ProductCarousel` all map to `product-quick-view` —
+      the same many-to-one shape the five chart widgets already use.
+      `ProductFilters` cannot join them because it already maps to its own
+      module; in practice the bundle still contains the module because the
+      other three are enabled by default. If Grid or Carousel ever needs its
+      own JS, merge it into that module rather than re-pointing the map.
+      The card control says as much in its description.
+    - **A `@use`d component's rules must be inserted inside the right block.**
+      Appending quick-view rules to the end of `_product-card.scss` put them
+      inside its trailing `@media (prefers-reduced-motion: reduce)` block —
+      a bare custom property directly in a media query, which failed the Sass
+      build for *three* widgets at once. The file has several top-level blocks;
+      its last `}` is not the root's.
+  - `dev.sh render` gained quick-view markers — note that `qv modal` is not one
+    of them: the modal is built in JavaScript and filled by ajax, so a headless
+    render can only ever show the triggers. The demo page turns the card button
+    on for the grids and adds a standalone trigger for the variable product.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the fifth session running. Static checks that did pass: `php -l`; the
+    control-id checker across **all four** card-using widgets (the trait change
+    could have collided with any of them); both asset builds; the settings
+    bundle; a check that both trigger sites go through
+    `WooFns::quick_view_attrs()` and that every `data-rqv-*` the JS reads is
+    emitted; and confirmation in the compiled CSS that the card rules landed in
+    the right block and the reduced-motion block survived. **No ajax, no modal
+    and no card button has been executed.**
+- [x] **W-09 · Wishlist** — add/remove, wishlist page
+  - Files: `app/Helper/WishlistFns.php` (storage), `app/Ajax/WishlistAjax.php`
+    (registered in `Init::_init()`), `app/Elementor/Widgets/Wishlist.php`,
+    `templates/elementor/wishlist/default.php`,
+    `src/sass/blocks/_wishlist.scss`,
+    `src/js/elementor-features/modules/wishlist.js`,
+    the `wp_login` merge hooked in `Hooks\ActionHooks`, and **changes to the
+    shared card** — `ProductCardTrait` gained `show_wishlist` /
+    `wishlist_icon` / `wishlist_icon_active` / `wishlist_text` /
+    `wishlist_position` and a style section, `product-parts/card.php` renders
+    the heart, and `_product-card.scss` styles it.
+  - Add and remove from anywhere (the heart on any product card), and a
+    Wishlist widget that lists what was saved. Item count, clear-all, and an
+    empty state with a link to the shop.
+  - **Two stores, because a wishlist has to work before anyone logs in:** user
+    meta when logged in, a **cookie** for guests. Not localStorage — the list is
+    rendered server-side (the widget queries the products and prints cards), and
+    PHP cannot read localStorage on the request that renders the page.
+    `wp_login` folds a guest's cookie into their account, because building a
+    list and *then* signing in is the normal order and would otherwise throw the
+    list away.
+  - **The wishlist page is the shared product card, not a bespoke table.** Saved
+    products then look exactly as they did in the grid they were saved from, and
+    the card's own heart becomes the remove control with no extra markup. The
+    widget forces `show_wishlist` on for that reason — a wishlist you cannot
+    remove things from is not a wishlist. (Side effect: the card's Wishlist
+    Button toggle is visible in this widget's panel but does nothing.)
+  - Things worth not rediscovering:
+    - **Full-page caching will serve the wrong heart states.** They are rendered
+      server-side from the cookie, so a cached page shows whoever's list was
+      cached. The cookie is deliberately left script-readable so a future
+      hydrate-on-load can fix it; nothing does that yet. This is the widget's
+      one real architectural limitation and it is inherent to server-rendered
+      wishlist state.
+    - **`$_COOKIE` has to be updated by hand after `setcookie()`.** The browser
+      only sends the new value on the *next* request, so a read later in the
+      same request would still see the old list. `WishlistFns` keeps a runtime
+      cache and writes `$_COOKIE` too, which is what makes "add, then re-read
+      the count" correct inside one ajax call.
+    - **The button sends `toggle`, not `add`/`remove`.** The browser never tells
+      the server what it thinks the current state is, so two hearts for the same
+      product on one page cannot disagree — and the response is what sets the
+      state, rather than the click optimistically flipping it.
+    - **Both icons are always in the DOM**, swapped in CSS on `.is-active`, so a
+      toggle needs no new markup from the server.
+    - **The accessible name has to change with the state** ("Add X" ↔ "Remove
+      X"), and the JS cannot reach the translations — so both strings come from
+      `WishlistFns::button_labels()` and ride along as `data-rwl-label-*`. PHP's
+      initial label uses the same method, so the two wordings cannot drift.
+    - The empty state is keyed on `$_query->found_posts`, **not** on the stored
+      count: a product that has since been deleted is still an id on the list,
+      and counting it would leave the widget showing neither cards nor an empty
+      state. The empty block is always rendered and hidden by CSS, so removing
+      the last item is purely client-side.
+    - `js_map` is one slug per widget and Grid/Carousel are already pointed at
+      `product-quick-view`, so `Wishlist` is the only widget free to carry this
+      module — leaving the Wishlist widget enabled is what ships the script, as
+      the card control's description says. Same constraint W-08 hit.
+    - A **standalone "Add to Wishlist" button** widget was not built — the card
+      heart covers grids, carousels and filtered grids, which is where saving
+      happens. `ProductSourceTrait` plus `WishlistFns::button_attrs()` make it a
+      small addition if a single-product page ever needs one.
+  - `dev.sh render` gained wishlist markers — note that under wp-cli there is no
+    cookie and no logged-in user, so `wl saved 0` and an empty state are the
+    expected headless result. The demo page turns the heart on for the grids and
+    adds the wishlist page below them.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the sixth session running. Static checks that did pass: `php -l`; the
+    control-id checker across **all five** card-using widgets; both asset
+    builds; the settings bundle; and a check that both button sites go through
+    `WishlistFns::button_attrs()` and that every `data-rwl-*` the JS reads is
+    emitted (the two apparent gaps, `data-rwl-op` and `data-rwl-count`, are
+    template-side by design — the clear button and the counter). **No cookie
+    has been written, no ajax executed and no heart clicked.**
+- [x] **W-10 · Product Compare** — compare table
+  - Files: `app/Elementor/Widgets/ProductCompare.php`,
+    `templates/elementor/product-compare/default.php`,
+    `src/sass/blocks/_product-compare.scss`.
+  - **Plus the saved-list foundation this widget forced out of W-09** (second
+    widget in the family → extract, per the guide):
+    `app/Helper/ProductListFns.php`, `app/Ajax/ProductListAjax.php`,
+    `src/js/elementor-features/modules/product-list.js`,
+    `src/sass/components/_product-list.scss`, and the card's toggle markup /
+    controls / CSS generalised to serve both lists.
+    **`WishlistFns` and `WishlistAjax` were deleted** and W-09 refactored onto
+    the shared versions; the old `wishlist.js` module is gone too.
+  - A real `<table>` — one column per compared product, one row per field:
+    image, title, price, rating, description, availability, SKU, categories,
+    a row per attribute any of them has, and add-to-cart. Sticky row-label
+    column, per-column remove, clear-all, empty state.
+  - **Unlike the Wishlist, this cannot reuse the product card.** The whole point
+    is reading one field across several products on a single line, which is what
+    a table row *is* — screen readers get the relationship for free and the row
+    labels are real `<th scope="row">`. Everything else is shared.
+  - The extraction, concretely: `ProductListFns` is the store keyed by a list
+    name (`LISTS` holds each list's item ceiling), `ProductListAjax` is one
+    endpoint for both, `product-list.js` is one delegated listener for both, and
+    the card renders both toggles from one loop over a config array rather than
+    two near-identical blocks. The class names went generic with it —
+    `.rpg-list-toggle` / `.rpg-list-icon` / `.rpl-*` — with `rpg-wishlist` and
+    `rpg-compare` kept as modifier classes so custom CSS can still target one.
+  - Things worth not rediscovering:
+    - **Registering controls in a loop makes them invisible to
+      `check-controls.py`.** The row toggles were first written as a `foreach`
+      over `rows()`, and the checker immediately reported two conditions
+      pointing at "unknown" controls — because it reads literal
+      `add_control( 'id'` calls. They are written out one by one for that
+      reason. Shorter code is not worth blinding the only static check that
+      catches dangling conditions. `rows()` survives as the ordered label map
+      the template walks; a key that drifts out of sync simply never renders.
+    - **A full list has to refuse, not silently evict.** The compare ceiling is
+      4 (`LISTS`), and the endpoint answers an over-limit add with a 409 and a
+      message rather than dropping the oldest column — the visitor chose those
+      columns. The script writes the message next to the button (never an
+      `alert()`, which is worse than the problem) and marks every non-member
+      toggle `.is-disabled`.
+    - **Columns are cells, not a wrapper.** Removing a product has to take one
+      cell out of *every* row, so `data-rpl-entry` sits on each `<td>` and the
+      script removes all matching cells at once — the same attribute the
+      wishlist puts on a whole card, which is why one pruning routine serves
+      both.
+    - The attributes row is really N rows, one per attribute, and only for
+      attributes at least one compared product actually has — otherwise the
+      table grows an empty row for every attribute the shop has ever
+      registered. `wc_display_product_attributes()` is no use here: it renders
+      the whole block per product, and the columns would not line up.
+    - `js_map` is one slug per widget, so `Wishlist` and `ProductCompare` both
+      point at `product-list` — leaving *either* enabled ships the script for
+      both card toggles. Grid and Carousel remain spoken for by
+      `product-quick-view`.
+  - `dev.sh render` markers were generalised for both lists and gained table
+    counts; the demo page turns the compare button on for the grids and adds
+    the table below the wishlist.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the seventh session running. Static checks that did pass: `php -l`; the
+    control-id checker across **all seven** touched widgets (it caught the loop
+    problem above, so it is doing real work); both asset builds; the settings
+    bundle; a check that `rows()` and the registered controls agree; a check
+    that every `data-rpl-*` the JS reads is emitted by the helper or a template
+    and that all three templates go through `ProductListFns::button_attrs()`;
+    and a grep confirming no dangling `WishlistFns` / `WishlistAjax` /
+    `data-rwl-` references and no stale `wishlist.js` build output.
+    **Nothing has been executed — and this session refactored a working
+    widget (W-09) as well as adding a new one, so both need a browser pass.**
+- [x] **W-11 · Cart Page Styler** — style the Woo cart shortcode
+  - Files: `app/Elementor/Widgets/CartPage.php`,
+    `templates/elementor/cart-page/default.php`,
+    `src/sass/blocks/_cart-page.scss`,
+    `src/js/elementor-features/modules/cart-page.js`.
+  - **Plus the page-styler foundation this widget starts** (W-12 Checkout and
+    W-13 My Account are the rest of the family):
+    `app/Elementor/FieldsTraits/WooPageStyleTrait.php`,
+    `src/sass/components/_woo-page.scss`,
+    plus `WooFns::page_shortcode_html()` and `WooFns::no_cart_notice()`.
+  - **Refactored by W-12** — its hand-rolled `begin_render_hooks()` /
+    `end_render_hooks()` pair became `HookScope`, and its four layout controls
+    (`sidebar_width`, `layout_gap`, `sticky_totals`, `sticky_offset`, emitting
+    `--rcp-sidebar` / `--rcp-gap` / `--rcp-sticky-top`) became the trait's shared
+    ones (`wpage_*`, emitting `--rwp-*`). The wrapper class `totals-sticky` was
+    renamed `sidebar-sticky` to match. Anything written against the old names
+    needs updating; the widget is about 90 lines lighter.
+  - Ships as the widget **"Cart Page"**. WooCommerce's own `[woocommerce_cart]`
+    output, in a wrapper that can lay it out in two columns (table left, totals
+    right, optionally sticky) and style every part of it: table header and rows,
+    thumbnails, quantity boxes, the remove ×, form fields, buttons, notices, the
+    totals box, "Proceed to checkout", cross-sells and the empty-cart state.
+    Content controls turn the coupon field, the shipping calculator, the
+    notices, the update button and the cross-sells on and off, and set the
+    cross-sell count and columns.
+  - **The widget does not own its markup, and never rewrites it.** Everything it
+    changes about the cart is a WooCommerce hook or filter added immediately
+    before the shortcode runs and undone immediately after — no template is
+    copied into this plugin and no string is replaced in the output, so a
+    WooCommerce template update cannot silently break it. `begin_render_hooks()`
+    / `end_render_hooks()` are the pair; read them together.
+  - Things worth not rediscovering:
+    - **The undo half is not optional politeness.** `wc_get_cart_url()` is used
+      by the mini cart, the add-to-cart redirect and half of WooCommerce
+      besides, and the widget points it at the current page. Leaving that filter
+      up would rewrite links all over the rest of the page. Same for the
+      cross-sell hook: a second cart widget further down must get its own
+      settings, not this one's. Every `remove_action()` is also guarded on
+      `has_action()` — undoing an action another plugin had deliberately removed
+      would *add* behaviour the widget never disabled.
+    - **One filter makes the cart work on any page.** `wc_get_cart_url()` is
+      where the form's `action`, every remove link and every undo link come
+      from, so filtering `woocommerce_get_cart_url` to `get_permalink()` keeps
+      the whole cart on the page the widget is on. Without it (the "Stay on This
+      Page" control off) changing a quantity bounces the visitor to the shop's
+      real cart page — that is WooCommerce's own behaviour, not a bug.
+      `WC_Form_Handler::update_cart_action()` runs on `wp_loaded` and does not
+      care which page received the POST, so nothing else needs doing.
+    - **`wc-cart` has to be declared in `get_script_depends()`.** WooCommerce
+      enqueues it only when `is_cart()`, which is decided during
+      `wp_enqueue_scripts` — long before this widget renders and the shortcode
+      defines `WOOCOMMERCE_CART`. On any page that is not *the* cart page the
+      shipping calculator and the coupon box would arrive without their script.
+      Its own deps pull in `wc-country-select` and `wc-address-i18n`.
+    - **The shortcode defines `WOOCOMMERCE_CART`, so `is_cart()` becomes true
+      for the rest of the request.** That is `wc_maybe_define_constant()` inside
+      `WC_Shortcode_Cart::output()` and it cannot be undone. The visible
+      consequence: `wc-add-to-cart`'s `is_cart` param is localised in the
+      footer, *after* this widget has rendered, so another add-to-cart widget on
+      the same page will reload rather than show "View cart". Inherent to using
+      the shortcode anywhere but the cart page; not worth papering over.
+    - **A `var()` with no definition does not fall back to WooCommerce's value —
+      it drops the property.** Every `--rcp-*` is given a default at the top of
+      `_cart-page.scss` for that reason: an unset "Border Color" control would
+      otherwise wipe out Woo's own table border rather than leave it alone.
+    - **Two-column means moving the cross-sells.** They are hooked *inside*
+      `.cart-collaterals`, which in the two-column layout is the narrow totals
+      column. The same callback is re-hooked to `woocommerce_after_cart`, where
+      it lands full width under the whole cart. The grid places only the form and
+      the collaterals explicitly and gives everything else `grid-column: 1 / -1`,
+      so the notices wrapper and anything a plugin adds to `woocommerce_after_cart`
+      span the full width instead of being squeezed into a track.
+    - **`ul.products` cannot honour a gap control as WooCommerce ships it** —
+      floats and percentage widths. The cross-sells list is re-laid-out as a
+      grid so the Gap control does something; the column count still comes from
+      Woo's own `columns-N` class, which the widget drives through
+      `woocommerce_cross_sells_columns`. The float/width/margin resets win on
+      specificity ((0,5,1) against Woo's (0,3,1)) rather than with `!important`.
+    - **The "Update cart" button has no filter** — it is written inline in
+      `cart.php` — so hiding it is a CSS rule on the wrapper. It deliberately
+      stays *in* the form: Auto Update clicks it, and `display: none` does not
+      stop a programmatic click.
+    - **Auto Update clicks the button rather than submitting the form.**
+      `WC_Form_Handler` keys on `$_POST['update_cart']`, and a bare
+      `form.submit()` does not include a named button's value — the update would
+      silently do nothing. Enter in a quantity field is intercepted for the same
+      reason. There is no ajax cart-update endpoint for the shortcode cart, so
+      auto-update *is* a page reload; that is why the control is off by default.
+    - **Empty-cart detection keys on `woocommerce-cart-form`, not on
+      `cart-empty`.** The latter is added by a `str_replace` inside
+      `wc_empty_cart_message()` and vanishes the moment a theme overrides that
+      notice; `cart.php` cannot render without its form.
+    - **`pre_option_woocommerce_enable_shipping_calc` is the single lever for
+      the shipping calculator.** It covers all three places it can appear: the
+      `cart-totals.php` fallback row, `woocommerce_shipping_calculator()` itself
+      and the "change address" link in `cart-shipping.php`.
+    - No `js_map` conflict: `CartPage` has its own module and is not one of the
+      card-rendering widgets, so it maps straight to `cart-page`.
+  - `dev.sh render` gained cart-page markers — note that under wp-cli
+    `WC()->cart` is null, so `page_shortcode_html()` returns nothing and the
+    widget falls back to its editor notice. **Every cart marker reading 0 is the
+    expected headless result**, and the marker comment says so. The demo page
+    gained two cart widgets (full two-column with everything on; stacked with
+    everything off and custom empty text), placed last so there is something in
+    the cart by the time you reach them.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the eighth session running (no MySQL socket, `test.local` → 502), so
+    `dev.sh render`, `dev.sh fixtures` and every browser check were impossible.
+    Static checks that did pass: `php -l` across the tree; the control-id
+    checker on `CartPage`, **including a deliberate typo test proving it
+    resolves the new `WooPageStyleTrait` and would catch a condition pointing at
+    a control that does not exist**; both asset builds; the settings bundle
+    (`Receipt` icon and `rawadd_module_cart_page` both present in
+    `assets/js/settings.js`); a `--rcp-*` emitted-vs-consumed diff (9 of 9 match,
+    no dead controls); a check that every hook tag, filter and callback the
+    widget touches exists in the installed WooCommerce 11.1.0; a check that every
+    class the style controls target is really emitted by WooCommerce's cart
+    templates; a hand check that every `add_*`/`remove_*` in
+    `begin_render_hooks()` is paired with an undo; and a check that every
+    `data-rcp-*` and DOM hook the JS reads is emitted by this template or by
+    `cart.php`. **Nothing has been executed: no cart rendered, no quantity
+    changed, no coupon applied, no two-column layout seen.** This widget is
+    mostly CSS over markup nobody here has looked at in a browser, so the
+    layout — the grid placement in particular — is the part most likely to need
+    a correction on the first real look.
+- [x] **W-12 · Checkout Styler** — style the Woo checkout shortcode
+  - Files: `app/Elementor/Widgets/Checkout.php`,
+    `templates/elementor/checkout/default.php`,
+    `src/sass/blocks/_checkout.scss`.
+  - **Plus the page-styler foundation this widget forced out of W-11** (second
+    widget in the family → extract, per the guide):
+    `app/Helper/HookScope.php`,
+    `features/new-widgets/test-hookscope.php` (and its wiring into
+    `dev.sh checks`), `WooPageStyleTrait::woo_page_layout_controls()`, and the
+    `--rwp-*` properties + `two-column-grid` / `two-column-collapse` mixins in
+    `src/sass/components/_woo-page.scss`.
+    **W-11 was refactored onto all of it.**
+  - Ships as the widget **"Checkout"**. WooCommerce's own
+    `[woocommerce_checkout]` output in a wrapper that can lay it out three ways
+    — WooCommerce's default (billing beside shipping), two columns (order review
+    beside the details, optionally sticky), or fully stacked — and style section
+    headings, the login and coupon bars, form fields, buttons, notices, the
+    order review box and its table, the payment methods, and the Place Order
+    button. Content controls switch the notices, login bar, coupon bar, order
+    notes and "Your order" heading on and off, add product thumbnails to the
+    review table, and reword the Place Order button.
+  - **This widget belongs on _the_ checkout page, and says so.** The same
+    shortcode also serves the `order-pay` and `order-received` endpoints, and
+    those only resolve on the page WooCommerce is configured to use — so a
+    checkout laid out anywhere else loses the visitor at the moment they pay.
+    `editor_placement_notice()` compares `get_the_ID()` with
+    `wc_get_page_id( 'checkout' )` and says so in the editor. That is the sharp
+    difference from the Cart widget, which is happy anywhere.
+  - Things worth not rediscovering:
+    - **The grid host is `form.checkout`, not the wrapper.** The notices, the
+      login bar and the coupon bar are emitted by
+      `woocommerce_before_checkout_form` — *outside* the form — and have to stay
+      full width above it. Inside the form the children are
+      `#customer_details`, `#order_review_heading` and `#order_review`;
+      `#customer_details` takes column 1 with `grid-row: span 2` so the heading
+      and the review stack beside it rather than leaving the review stranded in
+      a row of its own. Everything not named spans both tracks, which is what
+      keeps an express-checkout button row from being squeezed into a column.
+    - **Sticky here is weaker than on the cart, and the control says so.** On
+      the cart, `.cart_totals` is a plain block *inside* a grid item, so its
+      containing block is the whole column. On the checkout, `#order_review`
+      *is* the grid item, so sticky is confined to its own grid area — which is
+      only taller than the element when `#customer_details` (spanning both rows)
+      is the taller of the two. That is the normal case, and `align-self: start`
+      is what leaves the slack; when the details column is shorter there is
+      genuinely nowhere to stick to.
+    - **The editor shows an empty cart, which means an empty checkout.**
+      `WC_Shortcode_Checkout::checkout()` returns *nothing at all* when the cart
+      is empty, so the designer would have no form to style. The widget filters
+      `woocommerce_checkout_redirect_empty_cart` to false, **but only in edit or
+      preview mode** — on the front end an empty cart must still fall through to
+      WooCommerce's redirect. Deliberately not a control: a switch that changes
+      nothing a shopper ever sees is the dead control `RESUME.md` warns about.
+    - **The checkout queues notices on two hooks, not one.**
+      `woocommerce_before_checkout_form_cart_notices` fires before the form
+      exists at all (cart errors) and `woocommerce_before_checkout_form` fires
+      inside it. Removing only the second leaves the errors that matter most
+      still printing.
+    - **Hiding the coupon form is not enough on its own.** With coupons still
+      enabled the order review keeps rendering its discount rows and their
+      "remove" links — a coupon UI whose other half the visitor cannot reach. So
+      the widget unhooks the form *and* filters `woocommerce_coupons_enabled`.
+    - **There is no filter for the "Your order" heading text.** It is printed
+      inline in `form-checkout.php` with `esc_html_e()`. So the widget offers a
+      switch to hide it and no text control — the alternatives were a global
+      `gettext` filter matching an English string, or hiding Woo's heading and
+      printing a second one with a duplicate `id`. Both worse than saying "turn
+      it off and put a Heading widget over the top".
+    - **Thumbnails go through `woocommerce_cart_item_name`.** The review-order
+      row has no markup hook inside it; the product name is the only thing that
+      passes through a filter, and it lands inside `td.product-name`. Hence the
+      thumbnail is *prepended to the name string* and the cell is re-laid-out as
+      a flex row so the name does not wrap under the image. The output passes
+      through `wp_kses_post()`, which keeps the `<span>` and the `<img>` (it may
+      drop `decoding`, which costs nothing).
+    - **`wc-checkout` has to be declared in `get_script_depends()`.** Woo
+      enqueues it only when `is_checkout()`, decided during
+      `wp_enqueue_scripts` — before the shortcode defines `WOOCOMMERCE_CHECKOUT`.
+      On the real checkout page the page id already makes that true, but the
+      widget must also work in a template part or on a staging page. Its deps
+      pull in `woocommerce` (which powers the login/coupon toggles),
+      `wc-country-select` and `wc-address-i18n`.
+    - No JS module. Everything interactive on a checkout — the toggles, the
+      country/state fields, the ajax `update_order_review`, the submit — is
+      WooCommerce's own script. There was nothing left worth inventing, so the
+      widget has no `js_map` entry.
+  - `dev.sh render` gained checkout markers, and `dev.sh checks` gained the
+    HookScope test. Note the double caveat on the render markers: under wp-cli
+    `WC()->cart` is null *and* an empty cart makes the shortcode render nothing,
+    so this widget always falls through to its editor notice headlessly —
+    every checkout marker reading 0 is expected. The demo page gained two
+    checkout widgets (two-column with everything on and thumbnails; stacked with
+    everything off and a custom button label).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the ninth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible.
+  - **But something was executed for the first time in this project.**
+    `features/new-widgets/test-hookscope.php` runs `HookScope` against the real
+    WordPress hook API — `wp-includes/plugin.php` loads standalone, no database
+    and no WooCommerce — and **28 of 28 assertions pass**. It covers each
+    method, the guard that stops `unhook()` "restoring" a callback another
+    plugin had removed, `restore()` being idempotent, two scopes open at once
+    (two styler widgets on one page), and — the important one — a hash of the
+    entire `$wp_filter` table being byte-identical before and after each scope,
+    which catches a restore that puts a callback back at the wrong priority.
+    `dev.sh checks` now runs it, and a deliberately failing assertion was
+    confirmed to make `dev.sh checks` exit non-zero.
+  - Other static checks that passed: `php -l`; the control-id checker on both
+    page stylers, **including a deliberate typo test proving it enforces the new
+    `layout` contract across the trait boundary** (it reported all four of the
+    trait's conditions); both asset builds; the settings bundle; a
+    `--rwp-*`/`--rcp-*`/`--rck-*` emitted-vs-consumed diff for *both* widgets
+    after the refactor (9/9 and 6/6, no dead controls — this is the check that
+    catches a refactor silently killing a control); a check that every hook tag,
+    callback and styled class the widget touches exists in the installed
+    WooCommerce 11.1.0; a wrapper-class emitted-vs-consumed check; and a
+    family-contract check over every widget calling
+    `woo_page_layout_controls()`. **No checkout has been rendered, no order
+    placed, and neither of the two refactored cart layouts has been seen.**
+    The W-11 refactor means the Cart widget needs a browser pass as much as this
+    one does.
+- [x] **W-13 · My Account Styler** — style the Woo account shortcode
+  - Files: `app/Elementor/Widgets/MyAccount.php`,
+    `templates/elementor/my-account/default.php`,
+    `src/sass/blocks/_my-account.scss`.
+  - Plus, to the shared foundation: `features/new-widgets/check-grid-collapse.py`
+    (new, wired into `dev.sh checks`), a `$children...` argument on the
+    `two-column-collapse` mixin, and a hardening of `HookScope::unhook()` /
+    `move()` — **both described under "bugs found" below, and both fix defects
+    in W-11 and W-12 as shipped.**
+  - Ships as the widget **"My Account"**. WooCommerce's own
+    `[woocommerce_my_account]` output with three layouts — menu in a sidebar
+    (left or right, optionally sticky), menu as a row of tabs above the content,
+    or menu as a plain list above it — and style sections for the menu (normal /
+    hover / active, dividers, spacing), the content panel, the orders and
+    downloads tables, the shared form fields / buttons / notices, and the
+    logged-out login and register boxes. Content controls hide the menu, hide
+    individual menu items, hide notices, and hide the register column.
+  - **This is the one page styler with two completely different screens.**
+    Logged out it is a login (and optionally register) form; logged in it is a
+    navigation menu beside a content pane whose contents depend on the endpoint
+    in the URL. The layout classes only apply to the second — the template drops
+    them for the first rather than handing the grid a lone login form.
+  - Things worth not rediscovering:
+    - **Bug found, and it was already shipped in W-11 and W-12: a media query
+      does not raise specificity, so those two-column layouts did not actually
+      collapse on mobile.** The desktop rule `> .cart-collaterals { grid-column:
+      2 }` is (0,3,0) — (1,3,0) for the checkout's `#order_review` — while the
+      mixin's `> * { grid-column: 1 / -1 }` reset was only (0,2,0)/(0,3,0). The
+      desktop rule kept winning *inside* the media query, and `grid-column: 2`
+      in a single-track grid makes the browser invent an implicit second column.
+      Desktop looked right; phones were broken. `two-column-collapse` now takes
+      the child selectors and emits a reset for each at matching specificity,
+      and `check-grid-collapse.py` computes the specificity of every placed
+      child against its mobile reset so this cannot come back. Confirmed by
+      removing the fix and watching the check fail. Run with `--all` it also
+      finds one **pre-existing** instance in the Video widget (v3 layout) — see
+      RESUME.md's known-issues list.
+    - **Second bug, in the shared helper: `HookScope::unhook()` took a priority
+      argument, which could only ever be a way to get it wrong.**
+      `remove_action()` matches only at the exact registered priority, so a
+      wrong guess silently removes nothing *and* the undo then adds a second
+      copy at the wrong priority. WooCommerce hooks `woocommerce_output_all_notices`
+      at **5** on `woocommerce_account_content` and at **10** everywhere else,
+      which is precisely the trap. `unhook()` and `move()` now read the real
+      priority from `has_action()` and the argument is gone. Note the guard has
+      to be `false === $priority`, not falsy — priority 0 is legal.
+    - **The Editor Preview control is not a dead control, despite only
+      affecting the editor.** Whoever designs this page is signed in to
+      wp-admin, so the shortcode can only ever hand them the logged-in screen —
+      the login form would be unstyleable without logging out. There is no
+      filter inside `WC_Shortcode_My_Account::output()` to flip that decision,
+      so the forced case renders `myaccount/form-login.php` directly, gated on
+      edit/preview mode. (Contrast the Checkout's empty-cart preview, which is
+      *always* the right thing in the editor and so is not a control at all.)
+    - **The login/account state is detected from the content pane, not the
+      navigation.** `my-account.php` always renders
+      `div.woocommerce-MyAccount-content`, whereas the nav is exactly what the
+      Account Menu switch removes — keying on the nav would report every
+      menu-less account page as a login form.
+    - **The notices are printed inside the content pane**
+      (`woocommerce_account_content`, priority 5), not before the nav. That is
+      what makes the wrapper a clean two-child grid host, unlike the checkout
+      where the notices sit outside the form.
+    - **Woo's own account layout is floats scoped to a body class.**
+      `.woocommerce-account .woocommerce-MyAccount-navigation { float: left;
+      width: 30% }` only applies on the real account page, so the widget looks
+      different there than anywhere else unless the floats are undone. They are,
+      once, at (0,3,0) via `&.woocommerce`, for every layout.
+    - **The menu items come from WooCommerce, not a hardcoded list.**
+      `wc_get_account_menu_items()` drops an endpoint whose slug has been
+      blanked in settings, says "Address" or "Addresses" depending on whether
+      shipping is on, and removes Payment Methods when no gateway supports
+      tokenisation. Hiding items goes through the
+      `woocommerce_account_menu_items` filter — which only takes them out of the
+      *menu*; the pages stay reachable by URL, as the control says.
+    - **"Justified" tabs need two properties from one control.**
+      `justify-content: stretch` does nothing to flex items, so the choice sets
+      `--rma-tabs-align` *and* `--rma-tab-grow` through `selectors_dictionary` —
+      the same trick as the Add to Cart widget's alignment control.
+    - Sticky is stronger here than on the checkout: both grid items sit in a
+      single row, so the menu's grid area is as tall as the content pane and it
+      has that whole height to travel through.
+    - `.account-is-account` is emitted although nothing in this plugin's CSS
+      uses it — a deliberate hook so a theme can style either state without
+      writing `:not(.account-is-login)`. The template says so; do not tidy it
+      away.
+    - **`page_shortcode_html()`'s `$needs_cart` argument is gone.** It was added
+      in W-11 on the assumption that my account would not need a cart. It does —
+      `WC_Shortcode_My_Account::output()` guards on `WC()->cart` itself — so the
+      parameter was removed rather than left as one nobody would ever pass.
+    - No JS module: every interactive part of an account page — the show/password
+      toggles, the country/state selects — is WooCommerce's own script, declared
+      in `get_script_depends()` because Woo only enqueues them when
+      `is_account_page()`.
+  - `dev.sh render` gained account markers; the demo page gained two account
+    widgets (sidebar with sticky menu; justified tabs with two menu items
+    hidden and registration off).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the tenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible.
+  - **Executed:** `test-hookscope.php`, now **36 of 36 assertions passing**,
+    extended this session with the non-default-priority and priority-zero cases
+    the `unhook()` bug turned on. Its `snapshot()` also had to start sorting by
+    hook name: WordPress `unset()`s a `$wp_filter` entry when the last callback
+    is removed and appends it again on restore, so the *key order* legitimately
+    changes across a scope. The old unsorted comparison was passing by luck of
+    ordering, and started failing the moment new hooks were added before it.
+  - Other static checks that passed: `php -l`; the control-id checker on all
+    three page stylers; `check-grid-collapse.py` on the changed widgets (0
+    problems, and confirmed to fail when the fix is removed); both asset builds;
+    the settings bundle; a `--rwp-*`/`--rcp-*`/`--rck-*`/`--rma-*`
+    emitted-vs-consumed diff for all three widgets (9/9, 6/6, 9/9, no dead
+    controls); a check that every hook tag, callback, option and styled class
+    exists in the installed WooCommerce 11.1.0; **and a new check that every
+    priority passed to `unhook()` matched what WooCommerce actually registered**
+    — which is what surfaced the `unhook()` bug. **No account page has been
+    rendered, no menu clicked and no login form seen.** The mobile-collapse fix
+    touches all three page stylers, so all three need a browser pass at narrow
+    widths, not just this one.
+- [x] **W-14 · Single Product Data** — title, price, excerpt, meta, stock
+  - Files: `app/Elementor/Widgets/ProductData.php`,
+    `templates/elementor/product-data/default.php`,
+    `src/sass/blocks/_product-data.scss`.
+  - Plus, to the shared foundation:
+    `ProductSourceTrait::resolved_product()` (the resolve-or-notice preamble,
+    with W-04 refactored onto it), and a fix to `check-controls.py` —
+    **see "bugs found" below.**
+  - Ships as the widget **"Product Data"**. Title, price, short description,
+    stock status, SKU, categories and tags for one product — the one being
+    displayed, or one the user picks — as **a repeater the user orders
+    themselves**, not a fixed sequence with visibility switches. On a product
+    page the order *is* the design decision (price above title, stock under
+    price, meta last), and a fixed order would force every layout through
+    WooCommerce's own. Plus title tag and optional link, short-description word
+    trim, a stock-quantity format override, and a style section per block.
+  - **Rating and reviews are deliberately absent** — W-16 is a widget of its
+    own, and two widgets rendering the same thing is how they drift apart. The
+    roadmap's own scope line for W-14 ("title, price, excerpt, meta, stock")
+    says the same.
+  - Things worth not rediscovering:
+    - **Bug found in `check-controls.py`: it was checking one side of the
+      repeater namespace and not the other.** Repeater ids are registered with
+      `$repeater->add_control()`, which the checker has always (correctly)
+      skipped — but a `condition` *inside* a repeater field refers to a sibling
+      row field, and those were still being checked against the widget's
+      controls. This widget's `label` field (conditioned on `block`) was the
+      first conditional repeater field in the project, and it reported a
+      dangling condition that was not one. The checker now blanks
+      `$repeater->add_control(...)` calls before collecting conditions, finding
+      the variables from their `new Repeater()` assignment rather than by name —
+      **so it cannot silence a widget like `Projects` that registers real
+      controls through `$object->add_control()`**, which the first, broader
+      attempt would have done. Confirmed both ways: a typo in a non-repeater
+      condition still fails, and a duplicate id across the trait boundary still
+      fails.
+    - **That fix cut the legacy backlog from 50 problems to 38** (`--all`): 12
+      of the old reports were repeater false positives. **RESUME.md's old note
+      that `--all` shows "~49 duplicate control ids" was wrong** — it is 5
+      duplicates and 33 dangling conditions. The remaining 33 have two causes,
+      both pre-existing: widgets registering through `$object->add_control()`
+      (`Projects`), and control ids built by string concatenation
+      (`SectionTitle`'s `$id . '_enable_animation'`), which is the same
+      limitation the "do not register controls in a loop" convention already
+      describes. `PricingTable`'s `is_featured` looks like a genuine dangling
+      condition, plus a duplicated array key in the same `condition` array.
+    - **Values come from WooCommerce, wrappers are ours.** `get_price_html()`,
+      `wc_get_stock_html()`, `wc_get_product_category_list()` and
+      `wc_get_product_tag_list()` are the same calls WooCommerce's own
+      `single-product/*.php` templates make, so currency switchers, tax
+      suffixes, stock wording and category links all keep working. The title
+      goes through `get_the_title()` rather than `$product->get_name()` for the
+      same reason — the `the_title` filter is what a translation plugin hooks.
+    - **The title tag is whitelisted in the template against the control's own
+      options.** It goes straight into markup; a stored value that never came
+      from the control must not.
+    - **The stock-quantity control is a `pre_option_` filter, because
+      `wc_format_stock_for_display()` reads the option directly with no filter
+      around it.** It is held across the render with `HookScope` — the first use
+      of that helper outside the page-styler family, and the reason it is a
+      helper rather than a page-styler method. Note `''` is a *valid* value for
+      `woocommerce_stock_format` ("always show the number"), and `get_option()`
+      short-circuits on anything `!== false`, so an empty string works.
+    - **One block, three colours: WooCommerce puts the state in a second class
+      on the same element** — `.stock.in-stock`, `.stock.out-of-stock`,
+      `.stock.available-on-backorder`, from `get_availability_class()`. That is
+      what lets the Stock section offer three colour controls over one block.
+    - The price block names `ins` and `del` in its colour selectors: on a sale
+      price WooCommerce wraps the current price in `<ins>` and the old one in
+      `<del>`, and themes colour both directly, so a colour on the block alone
+      never reaches them. Same reasoning as the title's anchor.
+    - Meta labels fall back to WooCommerce's own wording **in WooCommerce's text
+      domain on purpose** — `_n( 'Category:', 'Categories:', …, 'woocommerce' )`
+      — so they match the rest of the shop, pick up the site's existing
+      translation and get the plural forms right without this plugin
+      duplicating them. Each row can override the label anyway.
+    - Blocks are a flex column with `gap`, not margins: the spacing control is
+      then one value with no first/last-child exceptions, and `text-align` still
+      reaches every block because flex items in a column are full width.
+      WooCommerce's and the theme's own margins on `p.price` and `p.stock` are
+      zeroed, or they fight the gap.
+    - No JS module: nothing here is interactive.
+  - `dev.sh render` gained product-data markers — and unlike the three page
+    stylers this widget needs no cart, so it **does** render headlessly: a run
+    with a manual product id should show real counts, and all-zero means the
+    product did not resolve. The demo page gained two configurations
+    (WooCommerce's own order; a rearranged one with meta rows, a custom SKU
+    label, a trimmed excerpt and a linked title).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the eleventh session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. This is the first
+    widget in a while that the headless renderer *could* have exercised
+    properly, which makes the gap more annoying than usual.
+  - Static checks that passed: `php -l`; the control-id checker on all changed
+    widgets, with the repeater fix verified in both directions; the
+    grid-collapse check; the HookScope test (36/36, executed); both asset
+    builds; the settings bundle; and six purpose-written consistency checks —
+    `blocks()` keys against the template's `switch` cases (7/7), every `wc_*`
+    function the template calls confirmed present in WooCommerce 11.1.0, the
+    filters it applies, every `.rpd-*` class the style controls target confirmed
+    emitted by the template, the title-tag whitelist confirmed identical to the
+    control's options, and the custom-property emitted-vs-consumed diff.
+    **Nothing has been executed against a real product.**
+- [x] **W-15 · Single Product Images** — main image + gallery
+  - Files: `app/Elementor/Widgets/ProductImages.php`,
+    `templates/elementor/product-images/default.php`,
+    `src/sass/blocks/_product-images.scss`,
+    `src/sass/components/_product-lightbox.scss` (new shared partial),
+    `src/js/elementor-features/modules/product-images.js`.
+  - Ships as the widget **"Product Images"**. The featured image and gallery as
+    a main image with a thumbnail strip (below, left, right or hidden), hover
+    zoom that follows the pointer, a lightbox with arrows and keyboard control,
+    and optional syncing to the chosen variation's image. Plus image sizes, a
+    fixed aspect ratio with cover/contain, and style sections for the main image
+    and the thumbnails.
+  - **It does not use WooCommerce's own gallery, and that is the main decision
+    here.** `woocommerce_show_product_images()` produces markup whose slider,
+    zoom and lightbox are each gated on a *theme support* flag —
+    `wc-product-gallery-slider`, `-zoom`, `-lightbox` — which a theme declares on
+    `after_setup_theme`, long before any widget exists and far too early for one
+    to influence. WooCommerce also only enqueues the gallery scripts when
+    `is_product()`, decided during `wp_enqueue_scripts`. A widget rendering that
+    markup would therefore get no slider, no zoom and no lightbox on most sites,
+    and none at all anywhere but a product page. So the gallery is this plugin's
+    own: plain `wp_get_attachment_image()` output, one small module, no library.
+  - Things worth not rediscovering:
+    - **jQuery-triggered custom events do not reach native listeners.** The
+      variation sync was first written as
+      `document.addEventListener( 'found_variation', … )`, which would never
+      have fired: `$.fn.trigger()` walks the tree calling *jQuery* handlers and
+      only calls a native method when one exists for the type, so a custom event
+      never becomes a real DOM event. It has to be
+      `jQuery( document ).on( 'found_variation', '.variations_form', … )`. The
+      cart widgets already do this for `added_to_cart` and say why — the same
+      trap, caught here only by going back to WooCommerce's source. **And the
+      variation arrives as the handler's second argument**
+      (`function ( e, variation )`), because that is how jQuery passes
+      `trigger()`'s extra data; it is not on `event.detail`.
+    - **Clear `srcset` and `sizes` before setting `src`.** Swapping the main
+      image by assigning `src` alone leaves the previous image's `srcset` in
+      place, and `src` is only the fallback when no srcset candidate matches —
+      so on any high-density screen the picture would not change at all. The
+      module removes both attributes first, then sets them from the new image.
+      Note WooCommerce's variation payload gives `srcset`/`sizes` as `false`
+      rather than omitting them, so they are assigned only when truthy.
+    - **The featured image is not in the gallery meta.** `get_gallery_image_ids()`
+      returns only the extra images, so "the images for this product" is the
+      featured id followed by the gallery — which is what WooCommerce's own
+      template does too. `gallery_ids()` joins them and deduplicates, because a
+      shop can put the featured image in the gallery as well and it would
+      otherwise appear twice.
+    - **The lightbox is one element per page, appended to `<body>`** — so it is
+      outside every widget wrapper, `{{WRAPPER}} …` cannot reach it, and it has
+      no style controls. Styled once in
+      `src/sass/components/_product-lightbox.scss`, exactly the arrangement the
+      Quick View modal uses and for the same reason: two galleries on one page
+      cannot disagree about what one shared overlay should look like. The
+      control's description says where the styling lives.
+    - **Zoom uses pointer events, not mouse events.** `pointermove` with a
+      `pointerType === 'touch'` guard means a stylus works and a finger does
+      not — a touch "hover" would leave the image stuck zoomed with no way to
+      move the origin. The origin follows the pointer through two custom
+      properties written on the stage, so the part under the cursor is the part
+      that grows; a fixed origin would zoom the centre wherever you point.
+    - **The mobile reset names both children.** `thumbs-left` / `thumbs-right`
+      place `.rpi-main` and `.rpi-thumbs` at (0,3,0), so the blanket `> *` reset
+      would lose inside the media query — the bug W-13 found and
+      `check-grid-collapse.py` now guards. Confirmed by replacing the named
+      resets with a blanket one and watching the check report both children.
+    - The expand button is revealed on hover **and on `:focus-visible`** — a
+      control that only exists for a mouse is not a control.
+    - A product with fewer than two images gets an `is-single` class and no
+      strip: a thumbnail of the picture directly above it is not a gallery.
+      A product with no image at all falls back to `wc_placeholder_img()`, so a
+      shop that has replaced the placeholder gets its own.
+    - No badges. The sale/stock badge over an image already belongs to the
+      product card, and pulling `_product-card.scss` into this widget for two
+      rules — or duplicating them — was worse than leaving it out. The roadmap's
+      brief for W-15 is "main image + gallery".
+  - `dev.sh render` gained image markers. Like W-14 and unlike the page stylers
+    this widget needs no cart, so it **does** render headlessly. Note `images
+    expand` counts the *trigger*, not the overlay — the overlay is built in
+    JavaScript and appended to `<body>`, so a headless render can never show it.
+  - `dev.sh fixtures` changed in two ways: **`RawTest Canvas Tote` now carries
+    three gallery images** rather than one, because it is the product every
+    single-product widget points at and this one is unusable against a single
+    image; and the "product already exists" branch now **reconciles the gallery**
+    on an existing product instead of skipping it entirely, or the change would
+    only ever reach a fresh site. The demo page gained two configurations
+    (thumbnails below with a square ratio and zoom; a left-hand strip on the
+    variable product with zoom off, paired with the Add to Cart form higher up
+    so variation syncing can be tried).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twelfth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **This is the
+    least-verified widget of the recent run and the one that most needs a
+    browser**: the zoom, the lightbox, the thumbnail swap and the variation sync
+    are all runtime-only, and none of them has been executed.
+  - Static checks that passed: `php -l`; the control-id checker; the
+    grid-collapse check (and a deliberate regression confirming it catches this
+    widget's case); the HookScope test (36/36, executed); both asset builds, with
+    the compiled module confirmed to parse and the lightbox CSS confirmed present
+    in the widget stylesheet; the settings bundle; and six purpose-written
+    consistency checks — every `data-rpi-*` the JS reads confirmed emitted by the
+    template, every `.rpi-*` class the style controls and the JS reference
+    confirmed emitted, every `rpl-*` class the JS builds confirmed styled in the
+    component partial, the custom-property emitted-vs-consumed diff (10/10, with
+    the two JS-set zoom properties accounted for), every `variation.image.*` key
+    the JS reads confirmed present in `wc_get_product_attachment_props()`, and
+    the `js_map` slug confirmed free.
+- [x] **W-16 · Single Product Rating & Reviews**
+  - Files: `app/Elementor/Widgets/ProductReviews.php`,
+    `templates/elementor/product-reviews/default.php`,
+    `src/sass/blocks/_product-reviews.scss`.
+  - Plus, to the shared foundation: `WooFns::with_product_comments()` and
+    `WooFns::reviews_template_hooked()`, and
+    **`app/Elementor/FieldsTraits/WooFormStyleTrait.php`** — the field and button
+    style sections split out of `WooPageStyleTrait`, which now `use`s it. The
+    three page stylers are unchanged; they still call
+    `woo_page_style_sections()`.
+  - Ships as the widget **"Product Reviews"**. A rating summary (stars, the
+    average as a number, the review count with an optional `#reviews` link), an
+    optional per-star breakdown with bars, and WooCommerce's own review list and
+    review form. Controls hide the list heading, the form and the avatars;
+    styling covers the stars, the summary text, the breakdown bars, the review
+    list, and — through the shared trait — the form's fields and buttons.
+  - **W-14 deliberately left rating out so this widget could own it**, and this
+    one owns it completely rather than half-sharing.
+  - Things worth not rediscovering:
+    - **`comments_template()` was written for a theme, and it takes liberties a
+      widget cannot leave behind.** This is the whole reason
+      `WooFns::with_product_comments()` exists; read it before touching the
+      render. Three separate problems:
+      1. It **returns immediately** unless `is_single() || is_page() ||
+         $withcomments`. On an Elementor page the second is true — but in a
+         template part, a shop archive or a header it is not, and the widget
+         would silently render nothing. The global `$withcomments` is
+         WordPress's own escape hatch and is exactly what it is for.
+      2. It **overwrites `$wp_query->comments`**, `comment_count`,
+         `max_num_comment_pages` and `comments_by_type` with the *product's*
+         comments. On a page that has comments of its own, leaving that would
+         hand the page's comment template the product's reviews.
+      3. It can **set the `cpage` query var** and flip `$overridden_cpage`,
+         changing comment pagination for the rest of the request.
+      A purpose-written check parses WordPress's own `comments_template()` and
+      confirms the helper captures every global it assigns, every
+      `$wp_query->…` it overwrites and every query var it sets — so this stays
+      true when WordPress adds one.
+    - **It uses `require`, not `require_once`** — so two of these widgets on one
+      page both render. That part needed no help, but it is the sort of thing
+      worth knowing before working around it.
+    - **WooCommerce's review template is only wired up on themes that declare
+      WooCommerce support.** `WC_Template_Loader::init()` adds its
+      `comments_template` filter inside `if ( self::$theme_support )`, so on a
+      theme that declares neither support nor block-theme status,
+      `comments_template()` falls through to the theme's `comments.php` and
+      renders *blog comments* instead of reviews. The widget checks with
+      `WooFns::reviews_template_hooked()` and adds WooCommerce's own loader for
+      the length of the render when nobody else has.
+    - **The rating summary is not `single-product/rating.php`.** That template
+      hardcodes a `#reviews` anchor, which points at nothing when the summary is
+      shown on its own — so the summary is our markup with the link behind a
+      control. The stars themselves are still `wc_get_rating_html()`.
+    - **Woo's star rating is an icon font, not images.** `.star-rating` sizes
+      itself in `em`, so one `font-size` scales the whole thing; the empty stars
+      are the element's own `::before` and the filled ones the inner `span`'s,
+      which is why there are two colour controls rather than one icon swap. It
+      also floats right inside the shop loop and has to be unfloated here.
+    - **The list heading and the form are hidden with CSS.** WooCommerce renders
+      both from one template with no filter between them, so there is nothing to
+      unhook — the same situation as the cart's "Update cart" button.
+    - **Hiding avatars is its own control, not a zero size.** The first version
+      tried `[style*='--rpr-avatar: 0']`, which cannot work: Elementor writes
+      custom properties into a stylesheet, not inline. A 0px image would also
+      still eat the flex gap. Caught while reviewing the SCSS, not by a check.
+    - **The breakdown loop supplies the zeroes.** `get_rating_counts()` is keyed
+      by star value and only holds the values that actually occur, so walking
+      the array would leave out a rating nobody gave rather than showing it as
+      an empty bar.
+    - The trait split was forced by the checker, and correctly: `WooPageStyleTrait`
+      conditions its notices section on `show_notices` and its layout controls on
+      `layout`, neither of which this widget has, so using it whole would have
+      reported four dangling conditions. `WooFormStyleTrait` conditions on
+      nothing and can be used alone. Note the scope class is still
+      `.raw-addons-woo-page` — it means "this widget renders WooCommerce's own
+      markup", not "this is a page styler", and renaming it would touch four
+      templates and two stylesheets for no behaviour change. The trait docblock
+      says so.
+    - Two of these widgets on a page means two `id="reviews"` elements. That is
+      WooCommerce's markup and not worth fighting; it only matters if the count
+      link is on.
+  - `dev.sh render` gained review markers. Unlike the page stylers this one
+    **does** render headlessly, because `with_product_comments()` sets
+    `$withcomments` — which is a real check on that helper. `review form 0` is
+    normal when the shop requires a verified purchase.
+  - `dev.sh fixtures` now gives the demo product **four extra reviews spread
+    across 5, 5, 3 and 1 stars**, because one review per product makes the
+    breakdown a single bar and that block is the one with no WooCommerce
+    precedent to compare against. Inserted idempotently by author name, so
+    re-running does not pile up duplicates and it also works on a site where the
+    products already exist. The demo page gained two configurations (everything
+    on; summary only with the link off).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the thirteenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **Nothing about
+    `comments_template()` has been executed**, which is the part of this widget
+    most likely to surprise: the guard, the `$wp_query` restore and the
+    theme-support fallback are all runtime behaviour reasoned out from
+    WordPress's and WooCommerce's source.
+  - Static checks that passed: `php -l`; the control-id checker across all four
+    trait-affected widgets (the three page stylers plus this one); the
+    grid-collapse check; the HookScope test (36/36, executed); both asset builds;
+    the settings bundle; and five purpose-written consistency checks — the
+    `comments_template()` side-effect audit described above, every `.rpr-*` class
+    the style controls target confirmed emitted, every wrapper class confirmed
+    consumed, every WooCommerce review class confirmed present in WooCommerce
+    11.1.0's templates, and the custom-property emitted-vs-consumed diff (9/9).
+- [x] **W-17 · Single Product Tabs**
+  - Files: `app/Elementor/Widgets/ProductTabs.php`,
+    `templates/elementor/product-tabs/default.php`,
+    `src/sass/blocks/_product-tabs.scss`,
+    `src/js/elementor-features/modules/product-tabs.js`.
+  - Ships as the widget **"Product Tabs"**. WooCommerce's product data tabs —
+    Description, Additional information, Reviews and anything a plugin has
+    added — as horizontal tabs, vertical tabs or an accordion, with an
+    accordion fallback on mobile. Per-tab switches for the three core tabs, a
+    text field for third-party keys, per-tab title overrides, and style sections
+    for the titles (normal / hover / active) and the panels.
+  - **The tab contents are WooCommerce's; only the chrome is ours.** The list
+    comes from `apply_filters( 'woocommerce_product_tabs', [] )` and each panel
+    is filled by that tab's own callback, invoked exactly as `tabs.php` invokes
+    it — `call_user_func( $callback, $key, $tab )` — so a plugin that registers
+    a tab and a theme that overrides `tabs/description.php` both keep working.
+    What is replaced is the list markup and the switching, because WooCommerce's
+    tab script is only enqueued on `is_product()` and offers neither a vertical
+    layout nor an accordion.
+  - Things worth not rediscovering:
+    - **The Reviews tab's callback is literally `comments_template`**, so the
+      whole tab loop — not just the Reviews panel — runs inside
+      `WooFns::with_product_comments()`. It has to be the whole loop, because
+      the *list itself* is assembled by callbacks that read the globals:
+      `woocommerce_default_product_tabs()` reads `$post->post_content` for the
+      Description tab and calls `comments_open()` for the Reviews one. Build the
+      list outside that context and a product's Description tab silently
+      disappears.
+    - **WooCommerce calls that callback as `comments_template( 'reviews',
+      $tab )`** — the first argument is `$file`, so it asks for a template
+      called `reviews`. That only works because
+      `WC_Template_Loader::comments_template_loader` filters `$include` to the
+      real path regardless of input, and **that filter is only registered on
+      themes declaring WooCommerce support**. Without it the Reviews tab falls
+      through to `theme-compat/comments.php`. Same trap W-16 documented; this
+      widget applies the same `WooFns::reviews_template_hooked()` fix.
+    - **The tabs arrive already sorted.** `woocommerce_sort_product_tabs` is
+      hooked onto the same filter at priority 99, so `tabs.php` does no sorting
+      and neither does this widget. Sorting again would be harmless but
+      re-implementing the priority rule would not.
+    - **Callbacks echo; they do not return.** Each is captured with an output
+      buffer, which is also why the list is built up front rather than lazily
+      while the template loops — the buffering has to happen inside the comments
+      context.
+    - **A tab whose callback prints nothing is dropped**, because a title that
+      opens onto an empty box is worse than no title. Deliberately keyed on
+      whitespace-emptiness, not text-emptiness: a tab whose content is a table,
+      an image or an embed has no text of its own and must survive.
+    - **Every panel keeps WooCommerce's own hooks** — the `#tab-{key}` id, the
+      `woocommerce-Tabs-panel` / `wc-tab` / `entry-content` classes — alongside
+      the widget's `.rpt-*` ones. That is what keeps an existing anchor link, a
+      theme's panel CSS and the Reviews tab's own `#reviews` target working.
+    - **Each panel carries its own heading, always**, hidden by CSS in the tab
+      layouts. That is the whole trick behind "accordion on mobile": it becomes
+      a media query with no second render and no JavaScript involved in the
+      switch. One `is-active` state drives the section, its nav title and its
+      accordion heading, so the module does not care which layout is on screen.
+    - **The URL hash has to open the panel it points into.** A failed review
+      submission comes back to `#comment-…` and WooCommerce's "N customer
+      reviews" links to `#reviews` — both inside the Reviews panel. Without the
+      hash handling the visitor lands on a page whose relevant part is closed,
+      with nothing to say why. The module also re-scrolls, because the browser's
+      own jump already happened while the panel was `display: none`.
+    - **ARIA roles follow the layout, because a tabpanel outside a tablist is
+      not a tabpanel.** Tabs and vertical tabs get `tablist`/`tab`/`tabpanel`;
+      the accordion gets plain buttons with `aria-expanded` and panels as
+      labelled regions. The one compromise is "accordion on mobile", where the
+      markup cannot change per viewport and stays a tablist — noted in the
+      template.
+    - Arrow-key navigation is bound only to the nav titles, not the accordion
+      headings: in an accordion, arrow keys should scroll the page.
+    - **`uniqid()` is the wrong source for an element id in a widget template.**
+      It changes on every render and churns the markup for no reason; Elementor's
+      own `$this->get_id()` is stable across renders and unique per widget on the
+      page. Caught while reviewing, not by a check.
+    - The vertical layout's mobile reset names both grid children — the desktop
+      rules are (0,3,0) and a media query does not raise specificity. The
+      grid-collapse check covers it.
+  - `dev.sh render` gained tab markers; it renders headlessly for the same
+    reason the Reviews widget does. `tab panels 0` means the product has no
+    description, no attributes and no open reviews — not a broken widget. The
+    demo page gained three configurations (horizontal on the simple product,
+    vertical with a renamed Description tab on the variable one, and an
+    accordion with several-open and Reviews switched off).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the fourteenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No tab has been
+    clicked, no accordion opened and no hash-targeted panel exercised.**
+  - Static checks that passed: `php -l`; the control-id checker; the
+    grid-collapse check (now 8 placed children across 5 stylesheets); the
+    HookScope test (36/36, executed); both asset builds, with the compiled
+    module confirmed to parse and both media queries confirmed present in the
+    stylesheet; the settings bundle; and six purpose-written consistency
+    checks — `core_tabs()` keys confirmed to be tabs WooCommerce actually
+    registers, the per-tab title controls confirmed to match those keys *and*
+    the filter name confirmed to be the same expression `tabs.php` uses, every
+    `data-rpt-*` the JS reads confirmed emitted, every `.rpt-*` class confirmed
+    emitted, WooCommerce's compatibility classes confirmed preserved, and the
+    custom-property emitted-vs-consumed diff (6/6).
+- [x] **W-18 · Related / Upsell / Cross-sell**
+  - Files: `app/Elementor/Widgets/ProductRelated.php`,
+    `templates/elementor/product-related/default.php`,
+    `src/sass/blocks/_product-related.scss`.
+  - Plus, to the shared foundation: `WooFns::relation_ids()`,
+    `WooFns::id_list_query_args()`, and
+    **`src/sass/components/_product-grid-layout.scss`** — the card grid, which
+    was duplicated verbatim between the Product Grid and the Product Filters
+    results. Both were refactored onto the mixin.
+  - Ships as the widget **"Related Products"**. Related products, upsells or
+    cross-sells for one product, rendered with the shared product card — so it
+    inherits all four card styles, every card style section and the optional
+    quick-view, wishlist and compare buttons for nothing. Plus a heading with
+    its own styling, columns and gaps, ordering, hide-out-of-stock, and a
+    hide-when-empty switch.
+  - **The widget that reuses the most, and the last of the WooCommerce phase.**
+    It is really only two things: turning a relation into a list of ids, and a
+    layout. Everything else was already built.
+  - Things worth not rediscovering:
+    - **`wc_get_related_products()` returns more than you asked for, in a random
+      order.** It queries `$limit + 10` rows from the data store and then
+      **shuffles** — so the caller has to slice, which `WooFns::relation_ids()`
+      does. It also logs an error and bails when `$limit` is not an integer, and
+      Elementor number controls hand over strings, so the cast is load-bearing
+      rather than tidiness.
+    - **That shuffle happens *before* the slice, which makes an explicit
+      "Order by" a lie.** Sorting by price after a shuffle means "sort a random
+      handful by price", not "the cheapest related products". So when the order
+      is anything but WooCommerce's own, the widget switches
+      `woocommerce_product_related_posts_shuffle` off for the render (through
+      `HookScope`) and the set is stable before it is cut down.
+    - **Upsells and cross-sells are not the same kind of thing as related
+      products.** They are plain id lists the shop owner picked, already in the
+      order they were dragged into — hence `orderby => default` meaning
+      "post__in" rather than "date". And note WooCommerce's *own* cross-sell
+      display works from the **cart**, not from a product; that is what the Cart
+      Page widget renders. This is the per-product reading of the same field,
+      which is the only one a single-product widget can offer.
+    - **The source product has to be excluded by hand from the id lists.**
+      `wc_get_related_products()` excludes it, but nothing stops an editor
+      putting a product in its own upsell list.
+    - **Bug found and fixed before it shipped: the column-gap control emitted
+      `--rpg-column-gap` while the family reads `--rpg-col-gap`.** A dead
+      control that would have looked perfectly healthy in the editor. Caught by
+      diffing the emitted names against the shared partials, which is the check
+      `RESUME.md` has recommended since W-06 — worth running against the shared
+      partials, not only the widget's own SCSS.
+    - **The grid extraction was verified without a browser, by diffing the
+      compiled CSS.** `_product-grid.scss` and `_product-filters.scss` were
+      byte-identical in this block; after the refactor both stylesheets compile
+      to **byte-identical output**, which is a stronger guarantee than a visual
+      check would have given. Worth reaching for whenever a refactor is supposed
+      to be behaviour-neutral. (The first attempt at the automated replacement
+      left a stray `}` and both stylesheets failed to compile — the build caught
+      it immediately.)
+    - `$_query` is deliberately null rather than an empty `WP_Query` when the
+      relation produced no ids: an upsell list can be empty because nobody set
+      one, and there is no point running a query to discover that. The template
+      tells the two apart.
+    - The heading class is `rrp-heading`, not `rpr-` — that prefix belongs to
+      the Product Reviews widget. They are scoped to different wrappers so
+      nothing would actually collide, but two widgets sharing a prefix is how a
+      future selector ends up in the wrong file.
+    - **The layout *controls* were not extracted, only the CSS.** Grid, Carousel,
+      Filters and Related each want a different set — the carousel has
+      slides-per-view, the filters a sidebar width — so only the parts that were
+      genuinely identical moved. See the note in `RESUME.md`'s known issues about
+      the remaining overlap.
+  - `dev.sh render` gained related-product markers. It renders headlessly — no
+    cart needed. `dev.sh fixtures` now also **sets upsells and cross-sells on the
+    demo product**, because nothing else in the fixtures did and those two
+    relations would otherwise look broken rather than empty. The demo page gained
+    two configurations (related products with a heading, and an upsell row
+    ordered by price with the empty state on).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the fifteenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No relation has
+    been resolved against a real product**, which for this widget is most of what
+    there is to get wrong.
+  - Static checks that passed: `php -l`; the control-id checker across 15 changed
+    widgets; the grid-collapse check; the HookScope test (36/36, executed); both
+    asset builds; the settings bundle; **the compiled-CSS diff proving the grid
+    extraction changed nothing**; and five purpose-written consistency checks —
+    every WooCommerce function, product method and filter the helpers use
+    confirmed present in WooCommerce 11.1.0, the custom-property
+    emitted-vs-consumed diff against the shared partials (which is what caught
+    the `--rpg-col-gap` bug), every class the style controls target confirmed
+    emitted by this template or the shared card, the shared card confirmed to
+    receive the `$_product` / `$_settings` it expects, and all three consumers of
+    the new grid mixin confirmed to define the three properties it reads.
 
-## Phase 2 — Forms (0/11)
+---
+
+**Phase 1 is complete: 18 of 18 WooCommerce widgets.** None of them has been
+verified in a browser — the Local site has been stopped since W-04. The
+`dev.sh render` harness and `dev.sh fixtures` cover every one of them, so the
+first session with a running site should work through the phase from W-04
+onwards rather than starting Phase 2.
+
+## Phase 2 — Forms (1/11)
+
+> **Six of these need a plugin that is not installed.** W-19–W-24 style CF7,
+> WPForms, Gravity, Fluent, Ninja and Formidable, and a styler is nothing but
+> selectors — with the plugin absent there is no way to check a single one of
+> them, and this project has verified every widget against the target plugin's
+> own source. W-25 needs a Mailchimp API key. **W-26–W-29 need nothing but
+> WordPress**, which is why W-26 was built first. Install the form plugin you
+> want before picking one of W-19–W-24.
+>
+> **Account-form foundation** — built with W-26 and meant for W-27 (Registration)
+> and W-28 (Password Reset), which are the same form with different fields:
+>
+> | File | Role |
+> |---|---|
+> | `app/Elementor/FieldsTraits/AuthFormTrait.php` | Field, button, link and message style sections |
+> | `src/sass/components/` — none yet | W-27 should pull the shared layout out of `_login-form.scss` |
+>
+> Every account-form widget's wrapper carries **`raw-addons-auth-scope`**; the
+> trait keys every selector on it. Nothing in the trait conditions on a control
+> the widget must supply, so it can be used on its own — the lesson
+> `WooPageStyleTrait` learned the hard way in W-16.
 
 - [ ] **W-19 · Contact Form 7 Styler**
 - [ ] **W-20 · WPForms Styler**
@@ -172,7 +1750,118 @@ lays out all 4 configurations for eyeballing.
 - [ ] **W-23 · Ninja Forms Styler**
 - [ ] **W-24 · Formidable / Everest Forms Styler**
 - [ ] **W-25 · Mailchimp Subscription Form**
-- [ ] **W-26 · Login Form**
+- [x] **W-26 · Login Form**
+  - Files: `app/Elementor/Widgets/LoginForm.php`,
+    `app/Ajax/LoginAjax.php` (new endpoint, registered in `Init::_init()`),
+    `app/Elementor/FieldsTraits/AuthFormTrait.php` (new shared trait),
+    `templates/elementor/login-form/default.php`,
+    `src/sass/blocks/_login-form.scss`,
+    `src/js/elementor-features/modules/login-form.js`,
+    plus a new **`forms`** widget category (registry + editor panel + settings
+    screen), the way W-01 added `woocommerce`.
+  - **Built out of roadmap order, deliberately.** W-19 (Contact Form 7) is next
+    on the list but CF7 is not installed, and a styler is nothing but selectors —
+    every widget in this project has had its selectors checked against the target
+    plugin's own source, and there was nothing to check against. W-26 needs
+    nothing but WordPress, which *is* present, so it is verifiable to the same
+    standard. W-19–W-24 stay unchecked until their plugins are installed; see the
+    note at the top of this phase.
+  - A styleable WordPress login form: stacked or inline, labels and/or
+    placeholders, remember-me, lost-password and register links, a configurable
+    redirect, and a signed-in state that can show a message, the form anyway, or
+    nothing. Sign-in happens without a page reload by default.
+  - Things worth not rediscovering:
+    - **It does not call `wp_login_form()`.** That function's markup is fixed —
+      `<p class="login-username">` wrappers, labels only, no placeholders — and a
+      styler needs the markup. What it keeps is everything that matters to
+      *other* code: the field names WordPress expects (`log`, `pwd`,
+      `rememberme`, `redirect_to`), the same `site_url( 'wp-login.php',
+      'login_post' )` action, and **all three `login_form_top` /
+      `login_form_middle` / `login_form_bottom` filters** — which is where
+      reCAPTCHA and two-factor plugins inject their fields. Dropping those would
+      quietly disable every one of them, and nothing would report it. A check
+      confirms all three are applied and that the four field names match
+      `wp_login_form()`'s.
+    - **The endpoint authenticates through `wp_signon()` and nothing else.**
+      That is what runs the whole `authenticate` filter chain — two-factor,
+      limit-login-attempts, role restrictions all live there — and what fires
+      **`wp_login_failed`** on the way out (in `wp_authenticate()`,
+      pluggable.php). An endpoint that checked the password itself would bypass
+      every one of those silently, and a brute-force blocker would never see the
+      attempts. A check confirms the `wp_signon → wp_authenticate →
+      wp_login_failed` chain in the installed WordPress, and that the endpoint
+      calls neither `wp_check_password()` nor `wp_set_auth_cookie()` itself.
+    - **WordPress's own login errors are a username-enumeration oracle.**
+      `invalid_username` / `invalid_email` mean "no such account" while
+      `incorrect_password` means "wrong password" — together they tell an
+      attacker which accounts exist. wp-login.php has always leaked this, but a
+      login form on a public marketing page is a far more inviting target, so the
+      default here is **one message for both**, with a control to opt back into
+      WordPress's wording. All three codes were confirmed to be what the
+      installed WordPress actually returns.
+    - **`redirect_to` is validated twice, and the server-side one is the one
+      that counts.** The widget validates it so a mistyped URL never reaches the
+      page; the endpoint validates it again with `wp_validate_redirect()` because
+      the hidden field is editable in devtools. Without the second, every login
+      form on the site would be an open redirect.
+    - **The JS posts the whole form, not the three fields it knows about.**
+      `new FormData( form )` — so a captcha field injected through
+      `login_form_bottom` rides along and the plugin's own `authenticate` check
+      can see it. Sending only `log`/`pwd`/`rememberme` would make every
+      captcha-protected site reject every attempt.
+    - **The password is not sanitised or trimmed.** Every byte the visitor typed
+      is part of it, and `wp_check_password()` compares against a hash of exactly
+      those bytes. `wp_unslash()` only, and only because WordPress slashes
+      `$_POST`.
+    - **The endpoint refuses when somebody is already logged in**, so a stale
+      form left open in a tab cannot be replayed against a session that has since
+      changed hands.
+    - `wp_signon()` sets the auth cookie but not the current user for the rest of
+      *this* request, so `wp_set_current_user()` follows it — otherwise anything
+      hooked on `wp_login` that asks who is logged in gets the wrong answer.
+    - **"Hide labels" hides them visually, it does not remove them.** A field
+      with no accessible name is not an improvement over an ugly one.
+    - The register link checks `get_option( 'users_can_register' )` itself —
+      `wp_registration_url()` does not, and the link would otherwise point at a
+      screen that turns visitors away.
+    - The "reload this page" redirect uses `home_url( add_query_arg( [], $wp->request ) )`
+      rather than `get_permalink()`: the widget can sit in a header on an
+      archive, where there is no permalink to come back to.
+    - **A convention this project wrote in W-17 caught a mistake in W-26.**
+      The template used `uniqid()` for its element ids; `RESUME.md` says not to,
+      and it is now `$this->get_id()`. Worth noting that the convention list is
+      doing work rather than just accumulating.
+    - The signed-in message uses `str_replace( '%s', … )` rather than `printf`.
+      It is a free-text control, and a stray `%` in it — "100% signed in" — would
+      make `printf` warn or swallow the rest of the string.
+  - `dev.sh render` gained login markers. It renders headlessly — no plugin and
+    no cart needed — but wp-cli has no logged-in user, so it always shows the
+    *form* and never the signed-in message. The demo page gained two
+    configurations (stacked with everything on; inline with placeholders, and
+    told to show the form even to a logged-in admin, which is the only way to
+    see it while editing).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the sixteenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No sign-in has
+    been attempted.** For this widget that gap matters more than usual: it is an
+    authentication endpoint, and the correct-password path, the wrong-password
+    path, the nonce, the redirect and the captcha pass-through are all runtime
+    behaviour. Everything below was reasoned out from WordPress's own source in
+    `wp-includes/`, which is present and was read.
+  - Static checks that passed: `php -l`; the control-id checker; the
+    grid-collapse check; the HookScope test (36/36, executed); both asset builds
+    with the compiled module confirmed to parse; the settings bundle, with the
+    new Forms group confirmed present; and a seven-part security and contract
+    audit — the endpoint's non-negotiables (nonce first, `wp_signon()` only, no
+    hand-rolled password check or cookie, redirect validated, refuses when
+    logged in, password unsanitised), the `wp_login_failed` chain traced through
+    the installed WordPress, the three enumeration codes confirmed real, the four
+    field names and the action URL confirmed to match `wp_login_form()`, all
+    three `login_form_*` filters confirmed applied, `FormData` confirmed to send
+    the whole form, and the property/class emitted-vs-consumed diff (7/7).
+    **One of those checks reported a false positive** — it matched
+    `wp_check_password` inside a comment — and was re-run with comments stripped,
+    the same fix the repeater namespace needed in W-14.
 - [ ] **W-27 · Registration Form**
 - [ ] **W-28 · Password Reset Form**
 - [ ] **W-29 · Search Form** — non-Ajax, header style

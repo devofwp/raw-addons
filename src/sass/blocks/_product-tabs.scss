@@ -1,0 +1,190 @@
+// WooCommerce Single Product Tabs Widget
+//
+// The panel *contents* are WooCommerce's — description, attributes table,
+// reviews — so the wrapper carries `woocommerce` and those parts are left to
+// Woo's own CSS. Everything else here is this widget's chrome.
+//
+// One state drives all three layouts: `is-active` on the section, its nav title
+// and its accordion heading. That is what lets "accordion on mobile" be a media
+// query with no second render and no JavaScript involved in the switch.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property entirely.
+@use '../components/woo-messages';
+
+.raw-addons-product-tabs {
+	--rpt-gap: 24px;
+	--rpt-nav-gap: 4px;
+	--rpt-nav-width: 28%;
+	--rpt-nav-align: flex-start;
+	--rpt-nav-grow: 0;
+	--rpt-icon-color: currentColor;
+
+	// -----------------------------------------------------------------------
+	// Shared bits
+	// -----------------------------------------------------------------------
+	.rpt-title {
+		display: block;
+		width: 100%;
+		border: 0;
+		background: none;
+		font: inherit;
+		text-align: inherit;
+		cursor: pointer;
+	}
+
+	.rpt-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rpt-nav-gap);
+	}
+
+	.rpt-nav-title {
+		width: auto;
+	}
+
+	// The accordion heading is always rendered and hidden in the tab layouts,
+	// which is the whole trick behind the mobile switch.
+	.rpt-acc-title {
+		display: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		text-align: start;
+	}
+
+	.rpt-acc-icon {
+		flex: 0 0 auto;
+		width: .6em;
+		height: .6em;
+		border-right: 2px solid var(--rpt-icon-color);
+		border-bottom: 2px solid var(--rpt-icon-color);
+		transform: rotate(45deg);
+		transform-origin: center;
+		transition: transform .18s ease;
+	}
+
+	.rpt-acc-title.is-active .rpt-acc-icon {
+		transform: rotate(-135deg);
+	}
+
+	// A closed section hides only its panel — the heading has to stay, or an
+	// accordion could never be reopened.
+	.rpt-section:not(.is-active) .rpt-panel {
+		display: none;
+	}
+
+	// -----------------------------------------------------------------------
+	// Horizontal tabs
+	// -----------------------------------------------------------------------
+	&.layout-tabs {
+		.rpt-nav {
+			justify-content: var(--rpt-nav-align);
+			margin-bottom: var(--rpt-gap);
+		}
+
+		.rpt-nav-title {
+			flex: var(--rpt-nav-grow) 1 auto;
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Vertical tabs
+	// -----------------------------------------------------------------------
+	&.layout-vertical {
+		display: grid;
+		grid-template-columns: minmax(0, var(--rpt-nav-width)) minmax(0, 1fr);
+		gap: var(--rpt-gap);
+		align-items: start;
+
+		> .rpt-nav {
+			grid-column: 1;
+			flex-direction: column;
+			flex-wrap: nowrap;
+		}
+
+		> .rpt-panels {
+			grid-column: 2;
+			min-width: 0;
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Accordion
+	//
+	// Also what the mobile media query switches the tab layouts into, which is
+	// why the rules are written against a placeholder-ish selector list rather
+	// than duplicated.
+	// -----------------------------------------------------------------------
+	&.layout-accordion {
+		.rpt-nav {
+			display: none;
+		}
+
+		.rpt-acc-title {
+			display: flex;
+		}
+
+		.rpt-section + .rpt-section {
+			margin-top: var(--rpt-nav-gap);
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Panels
+	// -----------------------------------------------------------------------
+	.rpt-panel {
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// WooCommerce's attributes table inside a narrow panel.
+	&.woocommerce .rpt-panel table.shop_attributes {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	// -----------------------------------------------------------------------
+	// Mobile
+	//
+	// Both grid children of the vertical layout are reset by name: the desktop
+	// rules are (0,3,0) and a media query does not raise specificity, so a
+	// blanket reset would lose to them.
+	// -----------------------------------------------------------------------
+	@media (max-width: 767px) {
+		&.mobile-accordion,
+		&.layout-accordion {
+			.rpt-nav {
+				display: none;
+			}
+
+			.rpt-acc-title {
+				display: flex;
+			}
+
+			.rpt-section + .rpt-section {
+				margin-top: var(--rpt-nav-gap);
+			}
+		}
+
+		&.layout-vertical {
+			grid-template-columns: minmax(0, 1fr);
+
+			> .rpt-nav,
+			> .rpt-panels {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rpt-acc-icon {
+			transition: none;
+		}
+	}
+}

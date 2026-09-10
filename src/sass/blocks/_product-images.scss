@@ -1,0 +1,219 @@
+// WooCommerce Single Product Images Widget
+//
+// This plugin's own gallery, not WooCommerce's — see the widget class for why
+// (Woo's slider, zoom and lightbox all hang off theme-support flags a widget
+// can never set). So almost nothing here is fighting WooCommerce CSS; the
+// exception is `.woocommerce img`, which Woo sizes for its own layouts.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had.
+@use '../components/woo-messages';
+@use '../components/product-lightbox';
+
+.raw-addons-product-images {
+	--rpi-thumb-columns: 4;
+	--rpi-thumb-strip: 96px;
+	--rpi-thumb-gap: 10px;
+	--rpi-thumb-idle: .6;
+	--rpi-thumb-border: 2px;
+	--rpi-thumb-border-color: transparent;
+	--rpi-thumb-border-active: currentColor;
+	--rpi-zoom-scale: 1.8;
+	--rpi-ratio: auto;
+	--rpi-fit: cover;
+
+	display: grid;
+	gap: var(--rpi-thumb-gap);
+
+	// -----------------------------------------------------------------------
+	// Main image
+	// -----------------------------------------------------------------------
+	.rpi-main {
+		position: relative;
+		overflow: hidden;
+		// `auto` is the default, which means "whatever the image is" — the
+		// ratio control only bites when it is set to something else.
+		aspect-ratio: var(--rpi-ratio);
+	}
+
+	.rpi-main-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: var(--rpi-fit);
+		// The zoom transform is applied here; without a transition the image
+		// snaps between scales as the pointer enters and leaves.
+		transition: transform .2s ease-out;
+	}
+
+	// Zoom. The origin follows the pointer, written by the module as two
+	// percentages on the stage, so the part under the cursor is the part that
+	// grows — a fixed origin would zoom the centre no matter where you point.
+	&.has-zoom .rpi-main.is-zooming .rpi-main-image {
+		transform: scale(var(--rpi-zoom-scale));
+		transform-origin: var(--rpi-zoom-x, 50%) var(--rpi-zoom-y, 50%);
+	}
+
+	.rpi-expand {
+		position: absolute;
+		inset-inline-end: 10px;
+		bottom: 10px;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: 4px;
+		background: rgba(0, 0, 0, .55);
+		color: #fff;
+		font-size: 1rem;
+		line-height: 1;
+		cursor: pointer;
+		opacity: 0;
+		transition: opacity .15s ease;
+	}
+
+	// Revealed on hover, but always there for a keyboard — an expand control
+	// that only exists for a mouse is not a control.
+	.rpi-main:hover .rpi-expand,
+	.rpi-expand:focus-visible {
+		opacity: 1;
+	}
+
+	// -----------------------------------------------------------------------
+	// Thumbnails
+	// -----------------------------------------------------------------------
+	.rpi-thumbs {
+		display: grid;
+		gap: var(--rpi-thumb-gap);
+		grid-template-columns: repeat(var(--rpi-thumb-columns), minmax(0, 1fr));
+		// The strip scrolls rather than growing rows without limit when the
+		// gallery is long and the strip is beside the image.
+		min-height: 0;
+		min-width: 0;
+	}
+
+	.rpi-thumb {
+		display: block;
+		padding: 0;
+		overflow: hidden;
+		border: var(--rpi-thumb-border) solid var(--rpi-thumb-border-color);
+		background: none;
+		cursor: pointer;
+		opacity: var(--rpi-thumb-idle);
+		transition: opacity .15s ease, border-color .15s ease;
+		line-height: 0;
+
+		&:hover,
+		&:focus-visible {
+			opacity: 1;
+		}
+
+		&.is-active {
+			opacity: 1;
+			border-color: var(--rpi-thumb-border-active);
+		}
+	}
+
+	.rpi-thumb-image {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	// WooCommerce sizes images for its own gallery; inside this one they should
+	// simply fill their box. (0,3,0) against Woo's (0,2,1).
+	&.woocommerce img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	// -----------------------------------------------------------------------
+	// Thumbnail placement
+	//
+	// Two columns when the strip is beside the image, one when it is below.
+	// `align-items: start` keeps the strip from stretching to the height of the
+	// image and leaving the last thumbnail floating.
+	// -----------------------------------------------------------------------
+	&.thumbs-left,
+	&.thumbs-right {
+		align-items: start;
+
+		.rpi-thumbs {
+			// One column of thumbnails, whatever the columns control says —
+			// that control is conditioned to the bottom position anyway.
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&.thumbs-left {
+		grid-template-columns: var(--rpi-thumb-strip) minmax(0, 1fr);
+
+		> .rpi-thumbs {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		> .rpi-main {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+
+	&.thumbs-right {
+		grid-template-columns: minmax(0, 1fr) var(--rpi-thumb-strip);
+
+		> .rpi-main {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		> .rpi-thumbs {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+
+	// A single image has no strip at all, so the two-column track would leave
+	// an empty column beside it.
+	&.is-single {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// -----------------------------------------------------------------------
+	// Mobile
+	//
+	// The side strips become a row under the image. Both named children are
+	// reset explicitly: the desktop rules above are (0,3,0) and a media query
+	// does not raise specificity, so a blanket reset would lose to them.
+	// -----------------------------------------------------------------------
+	@media (max-width: 767px) {
+		&.thumbs-left,
+		&.thumbs-right {
+			grid-template-columns: minmax(0, 1fr);
+
+			> .rpi-main {
+				grid-column: 1 / -1;
+				grid-row: auto;
+			}
+
+			> .rpi-thumbs {
+				grid-column: 1 / -1;
+				grid-row: auto;
+				grid-template-columns: repeat(var(--rpi-thumb-columns), minmax(0, 1fr));
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rpi-main-image,
+		.rpi-thumb,
+		.rpi-expand {
+			transition: none;
+		}
+	}
+}

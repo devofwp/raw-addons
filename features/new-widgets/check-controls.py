@@ -10,8 +10,14 @@ Catches the two mistakes that fatal or silently break a widget on load:
 
 Traits are resolved through each widget's `use ...Trait;` statements, so a
 widget composed from shared field traits is checked as the whole thing
-Elementor actually sees. Repeater controls are ignored: they live in their own
-namespace and may reuse ids freely.
+Elementor actually sees.
+
+Repeater controls are ignored on both sides, because they live in their own
+namespace: their ids may freely repeat ids the widget already uses, and a
+`condition` inside a repeater row refers to its *sibling row fields*, not to
+the widget's controls. Scanning only one side of that — which this did until
+W-14 added the first repeater with a conditional field — reports every such
+condition as dangling.
 
     # widgets changed in the working tree (default)
     python3 features/new-widgets/check-controls.py
@@ -39,6 +45,11 @@ WIDGET_DIR = os.path.join(PLUGIN_DIR, "app", "Elementor", "Widgets")
 REGISTER_RE = re.compile(
     r"\$this->(?:add_control|add_responsive_control)\(\s*\n?\s*'([^']+)'"
 )
+# Variables holding an Elementor Repeater. Only registrations on *these* are
+# carved out before conditions are collected — a widget that registers through
+# some other object (`$object->add_control(...)`, where `$object` is the widget)
+# is still in the widget's own namespace and must stay checked.
+REPEATER_VAR_RE = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)\s*=\s*new\s+Repeater\s*\(")
 GROUP_RE = re.compile(r"\$this->add_group_control\(")
 SECTION_RE = re.compile(
     r"\$this->(?:start_controls_section|start_controls_tabs|start_controls_tab)\(\s*\n?\s*'([^']+)'"
@@ -89,8 +100,45 @@ def registered_ids(src):
     return ids, SECTION_RE.findall(src)
 
 
+def strip_repeater_calls(src):
+    """
+    Blank out `$repeater->add_control( ... )` calls, keeping offsets intact.
+
+    A condition inside one of those refers to another field of the same
+    repeater row, which is a different namespace from the widget's controls —
+    so it must not be checked against them. Replacing the call with spaces
+    rather than deleting it keeps every other offset in the file unchanged.
+
+    The variables are found from their `new Repeater()` assignment rather than
+    by name, so this cannot accidentally silence a widget that registers its
+    real controls through some other variable.
+    """
+    repeater_vars = set(REPEATER_VAR_RE.findall(src))
+
+    if not repeater_vars:
+        return src
+
+    call_re = re.compile(
+        r"\$(?:%s)->(?:add_control|add_responsive_control|add_group_control)\("
+        % "|".join(re.escape(v) for v in sorted(repeater_vars))
+    )
+
+    out = list(src)
+    for m in call_re.finditer(src):
+        bracket = src.find("[", m.end())
+        if bracket == -1:
+            continue
+        block = balanced_block(src, bracket)
+        for i in range(m.start(), bracket + len(block) + 2):
+            if i < len(out) and out[i] != "\n":
+                out[i] = " "
+    return "".join(out)
+
+
 def condition_targets(src):
     """Control ids referenced by `condition` / `conditions` arrays."""
+    src = strip_repeater_calls(src)
+
     out = []
     for m in CONDITION_RE.finditer(src):
         block = balanced_block(src, src.index("[", m.end() - 1))

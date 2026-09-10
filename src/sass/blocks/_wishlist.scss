@@ -1,0 +1,49 @@
+// WooCommerce Wishlist Widget
+//
+// The saved products are the shared product card, the card's own heart is the
+// remove control, and the toolbar / empty state are the shared saved-list
+// chrome — so this file only owns the grid.
+@use '../components/product-card';
+@use '../components/product-list';
+
+.raw-addons-wishlist {
+	--rpg-columns: 4;
+	--rpg-col-gap: 24px;
+	--rpg-row-gap: 24px;
+
+	.rpg-items {
+		display: grid;
+		grid-template-columns: repeat(var(--rpg-columns), minmax(0, 1fr));
+		column-gap: var(--rpg-col-gap);
+		row-gap: var(--rpg-row-gap);
+	}
+
+	// The horizontal card style is one per row whatever the column count says.
+	&.layout-4 .rpg-items {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// Same rules as the Product Grid's equal-height mode. The card partial
+	// cannot own these: it does not know whether its parent is a grid track.
+	&.is-equal-height {
+		.rpg-item {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.rpg-content {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+		}
+
+		.rpg-cart:not(.rpg-cart-hover) {
+			margin-top: auto;
+		}
+	}
+
+	&.is-empty .rpg-items {
+		display: none;
+	}
+}

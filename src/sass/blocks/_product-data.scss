@@ -1,0 +1,80 @@
+// WooCommerce Single Product Data Widget
+//
+// Blocks in whatever order the repeater says: title, price, short description,
+// stock status, SKU, categories, tags. Almost every value inside a block is
+// WooCommerce's own markup — `get_price_html()` emits `del`/`ins`,
+// `wc_get_stock_html()` emits `p.stock.in-stock` — so those are styled through
+// the widget's controls rather than restated here, and the wrapper carries
+// `woocommerce` so Woo's own rules still apply.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had.
+@use '../components/woo-messages';
+
+.raw-addons-product-data {
+	--rpd-gap: 12px;
+
+	// A flex column rather than margins on each block: the gap is then one
+	// value the control sets, with no first/last-child exceptions, and the
+	// alignment control's `text-align` still reaches every block because flex
+	// items in a column are full width.
+	display: flex;
+	flex-direction: column;
+	gap: var(--rpd-gap);
+
+	// WooCommerce and most themes give these generous margins of their own,
+	// sized for a full product page — which would fight the gap control.
+	.rpd-block {
+		margin: 0;
+	}
+
+	.rpd-title {
+		a {
+			text-decoration: none;
+		}
+	}
+
+	// `p.price` picks up a theme's paragraph margin even inside the flex
+	// column, and Woo's own `.price` rules are (0,2,0) — this is (0,2,0) too
+	// but later, and the block class makes it (0,3,0) in practice.
+	&.woocommerce .rpd-price {
+		margin: 0;
+
+		del {
+			opacity: .6;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	// wc_get_stock_html() wraps its text in a <p>, which arrives with the
+	// theme's paragraph margin on top of the gap.
+	.rpd-stock .stock {
+		margin: 0;
+	}
+
+	.rpd-excerpt {
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// The meta rows read as "Label value" on one line; the label is a separate
+	// span so it can take its own colour and weight.
+	.rpd-meta {
+		.rpd-meta-label {
+			margin-right: .25em;
+		}
+
+		a {
+			text-decoration: none;
+		}
+	}
+}

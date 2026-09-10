@@ -146,6 +146,24 @@ class WidgetRegistry {
 			'ProductGrid'             => 'rawadd_module_product_grid',
 			'ProductCarousel'         => 'rawadd_module_product_carousel',
 			'ProductCategoryGrid'     => 'rawadd_module_product_category_grid',
+			'ProductAddToCart'        => 'rawadd_module_product_add_to_cart',
+			'MiniCart'                => 'rawadd_module_mini_cart',
+			'SideCart'                => 'rawadd_module_side_cart',
+			'ProductFilters'          => 'rawadd_module_product_filters',
+			'ProductQuickView'        => 'rawadd_module_product_quick_view',
+			'Wishlist'                => 'rawadd_module_wishlist',
+			'ProductCompare'          => 'rawadd_module_product_compare',
+			'CartPage'                => 'rawadd_module_cart_page',
+			'Checkout'                => 'rawadd_module_checkout',
+			'MyAccount'               => 'rawadd_module_my_account',
+			'ProductData'             => 'rawadd_module_product_data',
+			'ProductImages'           => 'rawadd_module_product_images',
+			'ProductReviews'          => 'rawadd_module_product_reviews',
+			'ProductTabs'             => 'rawadd_module_product_tabs',
+			'ProductRelated'          => 'rawadd_module_product_related',
+
+			// Forms.
+			'LoginForm'               => 'rawadd_module_login_form',
 
 			// Pro widgets — keys live here so the free plugin can honour the
 			// same toggles when the pro plugin is active.
@@ -280,6 +298,22 @@ class WidgetRegistry {
 			'ProductGrid'             => 'product-grid',
 			'ProductCarousel'         => 'product-carousel',
 			'ProductCategoryGrid'     => 'product-category-grid',
+			'ProductAddToCart'        => 'product-add-to-cart',
+			'MiniCart'                => 'mini-cart',
+			'SideCart'                => 'side-cart',
+			'ProductFilters'          => 'product-filters',
+			'ProductQuickView'        => 'product-quick-view',
+			'Wishlist'                => 'wishlist',
+			'ProductCompare'          => 'product-compare',
+			'CartPage'                => 'cart-page',
+			'Checkout'                => 'checkout',
+			'MyAccount'               => 'my-account',
+			'ProductData'             => 'product-data',
+			'ProductImages'           => 'product-images',
+			'ProductReviews'          => 'product-reviews',
+			'ProductTabs'             => 'product-tabs',
+			'ProductRelated'          => 'product-related',
+			'LoginForm'               => 'login-form',
 		] );
 
 		return self::$css_map;
@@ -319,6 +353,28 @@ class WidgetRegistry {
 			'OnePageNav'        => 'one-page-nav',
 			'PhotoStack'        => 'photo-stack',
 			'PricingTablePro'   => 'pricing-table-pro',
+			'ProductAddToCart'  => 'product-add-to-cart',
+			'MiniCart'          => 'mini-cart',
+			'SideCart'          => 'side-cart',
+			'ProductFilters'    => 'product-filters',
+			// The card's optional quick-view button lives in the shared card
+			// partial, so every widget that renders a card needs the module —
+			// not only the standalone Quick View widget. It no-ops on a page
+			// with no trigger on it.
+			'ProductQuickView'  => 'product-quick-view',
+			'ProductGrid'       => 'product-quick-view',
+			'ProductCarousel'   => 'product-quick-view',
+			// Same story for the card's saved-list toggles — the wishlist heart
+			// and the compare button share one module. Grid and Carousel are
+			// already spoken for above, so leaving either of these two widgets
+			// enabled is what ships the script, exactly as the card controls'
+			// descriptions say.
+			'Wishlist'          => 'product-list',
+			'ProductCompare'    => 'product-list',
+			'CartPage'          => 'cart-page',
+			'ProductImages'     => 'product-images',
+			'ProductTabs'       => 'product-tabs',
+			'LoginForm'         => 'login-form',
 			'PromoBox'          => 'promo-box',
 			'RemoteCarousel'    => 'remote-carousel',
 			'ScrollSequence'    => 'scroll-sequence',
@@ -357,6 +413,10 @@ class WidgetRegistry {
 			'woocommerce'   => [
 				'title' => __( 'Raw Addons — WooCommerce', 'raw-addons' ),
 				'icon'  => 'eicon-woocommerce',
+			],
+			'forms'         => [
+				'title' => __( 'Raw Addons — Forms', 'raw-addons' ),
+				'icon'  => 'eicon-form-horizontal',
 			],
 			'content'       => [
 				'title' => __( 'Raw Addons — Content', 'raw-addons' ),
@@ -446,6 +506,24 @@ class WidgetRegistry {
 			'ProductGrid'             => 'woocommerce',
 			'ProductCarousel'         => 'woocommerce',
 			'ProductCategoryGrid'     => 'woocommerce',
+			'ProductAddToCart'        => 'woocommerce',
+			'MiniCart'                => 'woocommerce',
+			'SideCart'                => 'woocommerce',
+			'ProductFilters'          => 'woocommerce',
+			'ProductQuickView'        => 'woocommerce',
+			'Wishlist'                => 'woocommerce',
+			'ProductCompare'          => 'woocommerce',
+			'CartPage'                => 'woocommerce',
+			'Checkout'                => 'woocommerce',
+			'MyAccount'               => 'woocommerce',
+			'ProductData'             => 'woocommerce',
+			'ProductImages'           => 'woocommerce',
+			'ProductReviews'          => 'woocommerce',
+			'ProductTabs'             => 'woocommerce',
+			'ProductRelated'          => 'woocommerce',
+
+			// Forms.
+			'LoginForm'               => 'forms',
 
 			// Content.
 			'SectionTitle'            => 'content',

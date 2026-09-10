@@ -1,0 +1,62 @@
+// WooCommerce Product Quick View Widget
+//
+// Only the standalone trigger. The modal it opens is shared by every trigger on
+// the page and is styled by the component below, which the product card partial
+// also pulls in — so the modal ships with every product widget that can show a
+// quick-view button, not only with this one.
+@use '../components/woo-messages';
+@use '../components/quick-view-modal';
+
+.raw-addons-product-quick-view {
+	--rqv-icon-size: 1em;
+	--rqv-icon-gap: 8px;
+
+	display: flex;
+
+	.rqv-trigger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--rqv-icon-gap);
+		padding: 10px 20px;
+		border: 1px solid currentColor;
+		background-color: transparent;
+		font: inherit;
+		line-height: 1.2;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+	}
+
+	.rqv-trigger-icon {
+		display: inline-flex;
+		align-items: center;
+		font-size: var(--rqv-icon-size);
+		line-height: 0;
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+
+	// A text link should not look like a button.
+	&.type-link .rqv-trigger {
+		padding: 0;
+		border: 0;
+		text-decoration: underline;
+	}
+
+	// An icon-only trigger is square rather than a wide pill.
+	&.type-icon .rqv-trigger {
+		padding: 10px;
+	}
+
+	// "Full Width" is an alignment value; the flex parent stretches, and the
+	// button has to be told to fill the room it is given.
+	&[style*='stretch'] .rqv-trigger,
+	.rqv-trigger:only-child {
+		flex-grow: 0;
+	}
+}

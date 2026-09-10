@@ -1,0 +1,21 @@
+// WooCommerce Related / Upsell / Cross-sell Widget
+//
+// Almost everything is shared: the card comes from _product-card.scss and the
+// grid around it from _product-grid-layout.scss, which the Product Grid and the
+// Product Filters results use too. Only the heading is this widget's own.
+@use '../components/product-card';
+@use '../components/product-grid-layout';
+@use '../components/woo-messages';
+
+.raw-addons-product-related {
+	--rpg-columns: 4;
+	--rpg-col-gap: 24px;
+	--rpg-row-gap: 24px;
+
+	// The card grid, shared with the other card-list widgets.
+	@include product-grid-layout.card-grid;
+
+	.rrp-heading {
+		margin-top: 0;
+	}
+}

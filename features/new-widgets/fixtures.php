@@ -131,7 +131,10 @@ $child = (int) $child['term_id'];
 
 $defs = [
 	[ 'name' => 'RawTest Hooded Jacket', 'price' => '89',  'sale' => '69',  'stock' => true,  'img' => 0, 'gal' => [ 1 ], 'cat' => 0, 'rating' => 5 ],
-	[ 'name' => 'RawTest Canvas Tote',   'price' => '35',  'sale' => '',    'stock' => true,  'img' => 1, 'gal' => [ 2 ], 'cat' => 0, 'rating' => 4 ],
+	// Three gallery images plus the featured one, because this is the product
+	// the single-product widgets point at and the Product Images widget needs a
+	// strip worth clicking through.
+	[ 'name' => 'RawTest Canvas Tote',   'price' => '35',  'sale' => '',    'stock' => true,  'img' => 1, 'gal' => [ 2, 3, 0 ], 'cat' => 0, 'rating' => 4 ],
 	[ 'name' => 'RawTest Trail Boots',   'price' => '145', 'sale' => '119', 'stock' => true,  'img' => 2, 'gal' => [],    'cat' => 1, 'rating' => 3 ],
 	[ 'name' => 'RawTest Field Cap',     'price' => '28',  'sale' => '',    'stock' => false, 'img' => 3, 'gal' => [],    'cat' => 0, 'rating' => 2 ],
 	[ 'name' => 'RawTest Alloy Bottle',  'price' => '22',  'sale' => '',    'stock' => true,  'img' => 0, 'gal' => [ 3 ], 'cat' => 1, 'rating' => 0 ],
@@ -140,8 +143,9 @@ $defs = [
 	[ 'name' => 'RawTest Merino Socks',  'price' => '18',  'sale' => '',    'stock' => true,  'img' => 3, 'gal' => [],    'cat' => 0, 'rating' => 0 ],
 ];
 
-$created = 0;
-$found   = 0;
+$created     = 0;
+$found       = 0;
+$regalleried = 0;
 
 foreach ( $defs as $i => $d ) {
 	$existing = get_posts(
@@ -156,6 +160,24 @@ foreach ( $defs as $i => $d ) {
 
 	if ( $existing ) {
 		$found++;
+
+		// Products are not recreated, so a change to $defs would otherwise
+		// never reach a site that already has them. The gallery is the one
+		// field worth reconciling — the Product Images widget is unusable
+		// against a product with a single image, and deleting eight products
+		// to pick up one extra picture is a poor trade.
+		$existing_product = wc_get_product( (int) $existing[0] );
+
+		if ( $existing_product ) {
+			$want = array_map( fn( $g ) => $images[ $g ], $d['gal'] );
+
+			if ( $want !== array_map( 'intval', (array) $existing_product->get_gallery_image_ids() ) ) {
+				$existing_product->set_gallery_image_ids( $want );
+				$existing_product->save();
+				$regalleried++;
+			}
+		}
+
 		continue;
 	}
 
@@ -200,7 +222,100 @@ foreach ( $defs as $i => $d ) {
 	$created++;
 }
 
-echo "products: {$created} created, {$found} already present\n";
+echo "products: {$created} created, {$found} already present, {$regalleried} gallery updated\n";
+
+// ---------------------------------------------------------------------------
+// A variable product, so the widgets that render WooCommerce's own add-to-cart
+// form have variation dropdowns to show. Attributes have to exist as a global
+// `pa_` taxonomy term set *and* be attached to the parent with variation=true,
+// or get_available_variations() comes back empty and the form renders as a
+// bare button with no explanation.
+// ---------------------------------------------------------------------------
+
+$variable_name = 'RawTest Variable Tee';
+$variable_id   = get_posts(
+	[
+		'post_type'      => 'product',
+		'title'          => $variable_name,
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'post_status'    => 'any',
+	]
+);
+$variable_id = $variable_id ? (int) $variable_id[0] : 0;
+
+if ( ! $variable_id ) {
+	$sizes    = [ 'Small', 'Medium', 'Large' ];
+	$tax_name = 'pa_rawtest-size';
+
+	// The attribute taxonomy itself.
+	$attribute_id = wc_attribute_taxonomy_id_by_name( 'rawtest-size' );
+	if ( ! $attribute_id ) {
+		$attribute_id = wc_create_attribute(
+			[
+				'name'         => 'RawTest Size',
+				'slug'         => 'rawtest-size',
+				'type'         => 'select',
+				'order_by'     => 'menu_order',
+				'has_archives' => false,
+			]
+		);
+
+		// wc_create_attribute() only writes the option row; the taxonomy is
+		// registered on init, which has already fired by the time wp-cli gets
+		// here, so register it by hand for the rest of this request.
+		register_taxonomy(
+			$tax_name,
+			[ 'product' ],
+			[ 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ]
+		);
+	}
+
+	$term_slugs = [];
+	foreach ( $sizes as $size ) {
+		$term = term_exists( $size, $tax_name );
+		$term = $term ? $term : wp_insert_term( $size, $tax_name );
+
+		if ( ! is_wp_error( $term ) ) {
+			$term_slugs[] = get_term( (int) $term['term_id'], $tax_name )->slug;
+		}
+	}
+
+	$attribute = new WC_Product_Attribute();
+	$attribute->set_id( wc_attribute_taxonomy_id_by_name( 'rawtest-size' ) );
+	$attribute->set_name( $tax_name );
+	$attribute->set_options( $term_slugs );
+	$attribute->set_visible( true );
+	$attribute->set_variation( true );
+
+	$parent = new WC_Product_Variable();
+	$parent->set_name( $variable_name );
+	$parent->set_status( 'publish' );
+	$parent->set_catalog_visibility( 'visible' );
+	$parent->set_short_description( 'Sample variable product for verifying the add-to-cart form.' );
+	$parent->set_image_id( $images[1] );
+	$parent->set_category_ids( [ $cats[0] ] );
+	$parent->set_attributes( [ $attribute ] );
+	$variable_id = $parent->save();
+
+	wp_set_object_terms( $variable_id, $term_slugs, $tax_name );
+
+	foreach ( $term_slugs as $i => $slug ) {
+		$variation = new WC_Product_Variation();
+		$variation->set_parent_id( $variable_id );
+		$variation->set_status( 'publish' );
+		$variation->set_regular_price( (string) ( 30 + ( $i * 10 ) ) );
+		$variation->set_stock_status( 'instock' );
+		$variation->set_attributes( [ $tax_name => $slug ] );
+		$variation->save();
+	}
+
+	WC_Product_Variable::sync( $variable_id );
+
+	echo "variable product: created ({$variable_id})\n";
+} else {
+	echo "variable product: already present ({$variable_id})\n";
+}
 
 // Put one product in the child category. Done outside the creation loop so a
 // re-run still fixes it up when the products are already there.
@@ -239,6 +354,10 @@ $common = [
 	'show_excerpt'     => 'yes',
 	'excerpt_length'   => 10,
 	'show_cart'        => 'yes',
+	'show_quick_view'  => 'yes',
+	'quick_view_text'  => 'Quick View',
+	'show_wishlist'    => 'yes',
+	'show_compare'     => 'yes',
 ];
 
 $widgets = [
@@ -290,6 +409,629 @@ $cat_widgets = [
 	[ 'raw-addons-product-category-grid', [ 'layout' => 'layout-4', 'limit' => 2, 'show_description' => 'yes' ] ],
 ];
 
+// The single-product widgets take one product id rather than a query, so the
+// demo page needs concrete ids: a simple one for the ajax button and the
+// variable one for the form.
+$simple_demo_id = get_posts(
+	[
+		'post_type'      => 'product',
+		'title'          => 'RawTest Canvas Tote',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'post_status'    => 'any',
+	]
+);
+$simple_demo_id = $simple_demo_id ? (int) $simple_demo_id[0] : 0;
+
+// ---------------------------------------------------------------------------
+// Upsells and cross-sells on the demo product
+//
+// Both are plain id lists on the product, and nothing else in the fixtures sets
+// them — so without this the Related Products widget has only its `related`
+// relation to show, and the other two look broken rather than empty.
+// ---------------------------------------------------------------------------
+if ( $simple_demo_id ) {
+	$rawtest_others = get_posts(
+		[
+			'post_type'      => 'product',
+			'post__not_in'   => [ $simple_demo_id ],
+			'posts_per_page' => 5,
+			'fields'         => 'ids',
+			'post_status'    => 'publish',
+			's'              => 'RawTest',
+		]
+	);
+
+	if ( count( $rawtest_others ) >= 4 ) {
+		$demo_product = wc_get_product( $simple_demo_id );
+
+		if ( $demo_product ) {
+			$want_up    = array_map( 'intval', array_slice( $rawtest_others, 0, 2 ) );
+			$want_cross = array_map( 'intval', array_slice( $rawtest_others, 2, 2 ) );
+
+			if ( $want_up !== array_map( 'intval', (array) $demo_product->get_upsell_ids() )
+				|| $want_cross !== array_map( 'intval', (array) $demo_product->get_cross_sell_ids() ) ) {
+				$demo_product->set_upsell_ids( $want_up );
+				$demo_product->set_cross_sell_ids( $want_cross );
+				$demo_product->save();
+				echo "demo relations: upsells and cross-sells set\n";
+			}
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Extra reviews on the demo product
+//
+// Every RawTest product gets one review above, which is enough for a star
+// rating but makes the Reviews widget's per-star breakdown a single bar. The
+// product the single-product widgets point at gets a spread instead.
+//
+// Idempotent by author name rather than by count, so re-running does not pile
+// up duplicates — and so it works on a site where the products already exist,
+// which is the case `dev.sh fixtures` is normally run against.
+// ---------------------------------------------------------------------------
+$demo_reviews = [
+	[ 'author' => 'RawTest Reviewer A', 'rating' => 5, 'text' => 'Exactly what I wanted. Sturdy and the right size.' ],
+	[ 'author' => 'RawTest Reviewer B', 'rating' => 5, 'text' => 'Second one I have bought. No complaints.' ],
+	[ 'author' => 'RawTest Reviewer C', 'rating' => 3, 'text' => 'Fine, though the strap is shorter than I expected.' ],
+	[ 'author' => 'RawTest Reviewer D', 'rating' => 1, 'text' => 'Arrived damaged. Support sorted it out, but still.' ],
+];
+
+$reviews_added = 0;
+
+// A missing demo product would make every insert below land on post 0.
+foreach ( $simple_demo_id ? $demo_reviews : [] as $r ) {
+	$already = get_comments(
+		[
+			'post_id' => $simple_demo_id,
+			'author_email' => sanitize_title( $r['author'] ) . '@example.com',
+			'number'  => 1,
+			'count'   => true,
+			'status'  => 'approve',
+		]
+	);
+
+	if ( $already ) {
+		continue;
+	}
+
+	$comment = wp_insert_comment(
+		[
+			'comment_post_ID'      => $simple_demo_id,
+			'comment_author'       => $r['author'],
+			'comment_author_email' => sanitize_title( $r['author'] ) . '@example.com',
+			'comment_content'      => $r['text'],
+			'comment_approved'     => 1,
+			'comment_type'         => 'review',
+		]
+	);
+
+	if ( $comment ) {
+		add_comment_meta( $comment, 'rating', $r['rating'] );
+		$reviews_added++;
+	}
+}
+
+if ( $reviews_added ) {
+	// The average and the per-star counts live in product meta, written by
+	// these two calls rather than by the comment insert.
+	WC_Comments::get_rating_counts_for_product( wc_get_product( $simple_demo_id ) );
+	WC_Comments::get_average_rating_for_product( wc_get_product( $simple_demo_id ) );
+}
+
+echo "demo reviews: {$reviews_added} added\n";
+
+$single_widgets = [
+	[
+		'raw-addons-product-add-to-cart',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'mode'           => 'button',
+			'show_quantity'  => 'yes',
+			'qty_steppers'   => 'yes',
+			'qty_default'    => 1,
+			'show_price'     => 'yes',
+			'price_position' => 'inline',
+			'align'          => 'flex-start',
+		],
+	],
+	[
+		'raw-addons-product-add-to-cart',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'mode'           => 'button',
+			'button_text'    => 'Buy it now',
+			'align'          => 'center',
+		],
+	],
+	[
+		'raw-addons-product-add-to-cart',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $variable_id,
+			'mode'           => 'form',
+			'show_price'     => 'yes',
+			'price_position' => 'above',
+			'align'          => 'flex-start',
+		],
+	],
+	// The mini cart takes no product — it reads the session cart. Put it first
+	// on the page so the count is visible while adding from the widgets below.
+	[
+		'raw-addons-mini-cart',
+		[
+			'show_icon'      => 'yes',
+			'show_count'     => 'yes',
+			'count_style'    => 'badge',
+			'show_label'     => 'yes',
+			'label_text'     => 'Cart',
+			'show_subtotal'  => 'yes',
+			'click_action'   => 'dropdown',
+			'open_on_add'    => 'yes',
+			'panel_position' => 'left',
+			'align'          => 'flex-start',
+		],
+	],
+	// A floating side cart, so the drawer is reachable from anywhere on the
+	// demo page while products are being added further down.
+	[
+		'raw-addons-side-cart',
+		[
+			'toggle_display'   => 'floating',
+			'float_side'       => 'right',
+			'show_icon'        => 'yes',
+			'show_count'       => 'yes',
+			'count_style'      => 'badge',
+			'show_label'       => '',
+			'show_subtotal'    => '',
+			'drawer_side'      => 'right',
+			'drawer_title'     => 'Your Cart',
+			'show_overlay'     => 'yes',
+			'close_on_overlay' => 'yes',
+			'open_on_add'      => 'yes',
+			'lock_scroll'      => 'yes',
+		],
+	],
+];
+
+// The filter widget renders its own results, so it takes the product query and
+// card settings the grid widgets use — but not the grid-only layout keys.
+// The standalone quick-view trigger. The card buttons above open the same
+// modal, so the demo page covers both routes into it.
+$quick_view_widgets = [
+	[
+		'raw-addons-product-quick-view',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $variable_id,
+			'trigger_type'   => 'button',
+			'trigger_text'   => 'Quick View this variable product',
+			'align'          => 'flex-start',
+		],
+	],
+];
+
+// The wishlist page. The heart buttons on the grids above are what fill it.
+// The compare table. The compare buttons on the grids above are what fill it.
+$compare_widgets = [
+	[
+		'raw-addons-product-compare',
+		[
+			'show_image'       => 'yes',
+			'show_title'       => 'yes',
+			'show_price'       => 'yes',
+			'show_rating'      => 'yes',
+			'show_description' => 'yes',
+			'show_stock'       => 'yes',
+			'show_sku'         => 'yes',
+			'show_categories'  => 'yes',
+			'show_attributes'  => 'yes',
+			'show_cart'        => 'yes',
+			'show_remove'      => 'yes',
+			'show_labels'      => 'yes',
+			'show_clear'       => 'yes',
+		],
+	],
+];
+
+$wishlist_widgets = [
+	[
+		'raw-addons-wishlist',
+		[
+			'layout'          => 'layout-1',
+			'columns'         => '4',
+			'equal_height'    => 'yes',
+			'limit'           => 24,
+			'show_heading'    => 'yes',
+			'show_clear'      => 'yes',
+			'empty_text'      => 'Your wishlist is empty — try the hearts on the grids above.',
+			'empty_link_text' => 'Browse the shop',
+			'show_image'      => 'yes',
+			'image_size'      => 'woocommerce_thumbnail',
+			'show_title'      => 'yes',
+			'title_tag'       => 'h3',
+			'show_price'      => 'yes',
+			'show_cart'       => 'yes',
+			'cart_position'   => 'content',
+		],
+	],
+];
+
+// The cart page reads the session cart rather than a query, so it takes no
+// product settings — but it *does* need something in the cart to be worth
+// looking at. Add a product from one of the widgets above first; the demo page
+// puts this last for exactly that reason.
+$cart_page_widgets = [
+	[
+		'raw-addons-cart-page',
+		[
+			'layout'             => 'columns',
+			'sticky_totals'      => 'yes',
+			'show_notices'       => 'yes',
+			'show_coupon'        => 'yes',
+			'show_shipping_calc' => 'yes',
+			'show_update_button' => 'yes',
+			'auto_update'        => 'yes',
+			'keep_on_page'       => 'yes',
+			'show_cross_sells'   => 'yes',
+		],
+	],
+	[
+		'raw-addons-cart-page',
+		[
+			'layout'             => 'stacked',
+			'show_notices'       => '',
+			'show_coupon'        => '',
+			'show_shipping_calc' => '',
+			'show_update_button' => '',
+			'auto_update'        => 'yes',
+			'keep_on_page'       => '',
+			'show_cross_sells'   => '',
+			'empty_text'         => 'Nothing in the cart yet.',
+			'return_text'        => 'Back to the shop',
+		],
+	],
+];
+
+// The checkout belongs on the page WooCommerce is configured to use, not on a
+// demo page — the order-pay and order-received endpoints only resolve there,
+// and the widget says so in the editor. It is on the demo page anyway so the
+// layouts and styling can be eyeballed; expect that editor notice above it.
+$checkout_widgets = [
+	[
+		'raw-addons-checkout',
+		[
+			'layout'              => 'columns',
+			'wpage_sticky'        => 'yes',
+			'show_notices'        => 'yes',
+			'show_login'          => 'yes',
+			'show_coupon'         => 'yes',
+			'show_order_notes'    => 'yes',
+			'show_review_heading' => 'yes',
+			'show_thumbnails'     => 'yes',
+		],
+	],
+	[
+		'raw-addons-checkout',
+		[
+			'layout'              => 'stacked',
+			'show_notices'        => 'yes',
+			'show_login'          => '',
+			'show_coupon'         => '',
+			'show_order_notes'    => '',
+			'show_review_heading' => '',
+			'show_thumbnails'     => '',
+			'place_order_text'    => 'Pay now',
+		],
+	],
+];
+
+// My account needs a logged-in user to show anything but the login form, and
+// wp-cli has none — so headlessly this renders the editor notice like the other
+// two page stylers. On the demo page, signed in as an admin, it shows the real
+// account screen.
+$account_widgets = [
+	[
+		'raw-addons-my-account',
+		[
+			'layout'         => 'columns',
+			'nav_position'   => 'left',
+			'wpage_sticky'   => 'yes',
+			'show_nav'       => 'yes',
+			'show_notices'   => 'yes',
+			'show_register'  => 'yes',
+			'editor_preview' => 'auto',
+		],
+	],
+	[
+		'raw-addons-my-account',
+		[
+			'layout'         => 'tabs',
+			'tabs_align'     => 'stretch',
+			'show_nav'       => 'yes',
+			'hide_endpoints' => [ 'downloads', 'payment-methods' ],
+			'show_notices'   => 'yes',
+			'show_register'  => '',
+			'editor_preview' => 'auto',
+		],
+	],
+];
+
+// Product Data renders one product, so it goes in $single_widgets-style with an
+// explicit id. Two configurations: WooCommerce's own order, and a rearranged
+// one with the meta rows on — which is the whole point of the repeater.
+$product_data_widgets = [
+	[
+		'raw-addons-product-data',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'title_tag'      => 'h2',
+			'blocks'         => [
+				[ '_id' => 'rpd1', 'block' => 'title' ],
+				[ '_id' => 'rpd2', 'block' => 'price' ],
+				[ '_id' => 'rpd3', 'block' => 'excerpt' ],
+				[ '_id' => 'rpd4', 'block' => 'stock' ],
+			],
+		],
+	],
+	[
+		'raw-addons-product-data',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'title_tag'      => 'h3',
+			'title_link'     => 'yes',
+			'excerpt_words'  => 12,
+			'stock_format'   => 'no_amount',
+			'blocks'         => [
+				[ '_id' => 'rpe1', 'block' => 'price' ],
+				[ '_id' => 'rpe2', 'block' => 'title' ],
+				[ '_id' => 'rpe3', 'block' => 'stock' ],
+				[ '_id' => 'rpe4', 'block' => 'sku', 'label' => 'Item code:' ],
+				[ '_id' => 'rpe5', 'block' => 'categories' ],
+				[ '_id' => 'rpe6', 'block' => 'tags' ],
+				[ '_id' => 'rpe7', 'block' => 'excerpt' ],
+			],
+		],
+	],
+];
+
+// Product Images against the demo product, which has a featured image plus
+// three gallery images. Two configurations: thumbnails below with a square
+// ratio, and a left-hand strip with zoom off.
+$product_images_widgets = [
+	[
+		'raw-addons-product-images',
+		[
+			'product_source'  => 'manual',
+			'product_id'      => (string) $simple_demo_id,
+			'thumbs_position' => 'bottom',
+			'thumbs_columns'  => 4,
+			'image_ratio'     => '1/1',
+			'enable_zoom'     => 'yes',
+			'enable_lightbox' => 'yes',
+			'variation_sync'  => 'yes',
+		],
+	],
+	[
+		'raw-addons-product-images',
+		[
+			'product_source'  => 'manual',
+			'product_id'      => (string) $variable_id,
+			'thumbs_position' => 'left',
+			'image_ratio'     => '',
+			'enable_zoom'     => '',
+			'enable_lightbox' => 'yes',
+			// Paired with the variable product's Add to Cart form higher up the
+			// page, so choosing a size should swap the main image.
+			'variation_sync'  => 'yes',
+		],
+	],
+];
+
+// Reviews against the demo product. `dev.sh fixtures` gives the RawTest
+// products star ratings, so the summary and the breakdown have something to
+// draw; whether the *form* appears depends on WooCommerce's "verified owner"
+// setting and who is logged in.
+$product_reviews_widgets = [
+	[
+		'raw-addons-product-reviews',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'show_summary'   => 'yes',
+			'show_average'   => 'yes',
+			'show_count'     => 'yes',
+			'count_links'    => 'yes',
+			'show_breakdown' => 'yes',
+			'show_reviews'   => 'yes',
+			'show_title'     => 'yes',
+			'show_form'      => 'yes',
+			'show_avatar'    => 'yes',
+		],
+	],
+	[
+		'raw-addons-product-reviews',
+		[
+			'product_source' => 'manual',
+			'product_id'     => (string) $simple_demo_id,
+			'show_summary'   => 'yes',
+			'show_average'   => '',
+			'show_count'     => 'yes',
+			// Summary only, so the anchor would point at nothing.
+			'count_links'    => '',
+			'show_breakdown' => '',
+			'show_reviews'   => '',
+			'show_form'      => '',
+		],
+	],
+];
+
+// Product Tabs against the demo product. It has a description, attributes come
+// from the variable product rather than this one, and reviews are open — so
+// expect two tabs on the simple product and three on the variable one.
+$product_tabs_widgets = [
+	[
+		'raw-addons-product-tabs',
+		[
+			'product_source'   => 'manual',
+			'product_id'       => (string) $simple_demo_id,
+			'layout'           => 'tabs',
+			'tabs_align'       => 'flex-start',
+			'mobile_accordion' => 'yes',
+			'show_description' => 'yes',
+			'show_additional_information' => 'yes',
+			'show_reviews'     => 'yes',
+		],
+	],
+	[
+		'raw-addons-product-tabs',
+		[
+			'product_source'   => 'manual',
+			'product_id'       => (string) $variable_id,
+			'layout'           => 'vertical',
+			'show_description' => 'yes',
+			'show_additional_information' => 'yes',
+			'show_reviews'     => 'yes',
+			'title_description' => 'About this product',
+		],
+	],
+	[
+		'raw-addons-product-tabs',
+		[
+			'product_source'     => 'manual',
+			'product_id'         => (string) $simple_demo_id,
+			'layout'             => 'accordion',
+			'accordion_multiple' => 'yes',
+			'show_description'   => 'yes',
+			'show_additional_information' => 'yes',
+			'show_reviews'       => '',
+		],
+	],
+];
+
+// Related products. The RawTest products share categories, so `related` has
+// something to find; upsells and cross-sells are set on the demo product below
+// so those two paths are on screen as well.
+$product_related_widgets = [
+	[
+		'raw-addons-product-related',
+		[
+			'product_source'   => 'manual',
+			'product_id'       => (string) $simple_demo_id,
+			'relation'         => 'related',
+			'limit'            => 4,
+			'orderby'          => 'default',
+			'layout'           => 'layout-1',
+			'columns'          => '4',
+			'equal_height'     => 'yes',
+			'heading_text'     => 'You might also like',
+			'show_image'       => 'yes',
+			'image_size'       => 'woocommerce_thumbnail',
+			'show_title'       => 'yes',
+			'title_tag'        => 'h3',
+			'show_rating'      => 'yes',
+			'show_price'       => 'yes',
+			'show_cart'        => 'yes',
+			'cart_position'    => 'content',
+			'show_sale_badge'  => 'yes',
+			'badge_type'       => 'percent',
+		],
+	],
+	[
+		'raw-addons-product-related',
+		[
+			'product_source'  => 'manual',
+			'product_id'      => (string) $simple_demo_id,
+			'relation'        => 'upsell',
+			'limit'           => 3,
+			'orderby'         => 'price',
+			'order'           => 'ASC',
+			'layout'          => 'layout-3',
+			'columns'         => '3',
+			'heading_text'    => 'Upgrade to',
+			'hide_when_empty' => '',
+			'show_image'      => 'yes',
+			'show_title'      => 'yes',
+			'show_price'      => 'yes',
+		],
+	],
+];
+
+// The Login Form needs no shop data at all — it is on the demo page so the two
+// layouts can be eyeballed. Note that whoever opens the page is normally logged
+// in as an admin, so both will show the signed-in message rather than the form
+// unless the second one is told to show the form anyway.
+$login_widgets = [
+	[
+		'raw-addons-login-form',
+		[
+			'form_layout'        => 'stacked',
+			'show_labels'        => 'yes',
+			'show_remember'      => 'yes',
+			'show_lost_password' => 'yes',
+			'show_register'      => 'yes',
+			'use_ajax'           => 'yes',
+			'redirect_type'      => 'same',
+			'logged_in_action'   => 'message',
+		],
+	],
+	[
+		'raw-addons-login-form',
+		[
+			'form_layout'        => 'inline',
+			'show_labels'        => '',
+			'show_placeholders'  => 'yes',
+			'show_remember'      => '',
+			'show_lost_password' => 'yes',
+			'show_register'      => '',
+			'use_ajax'           => 'yes',
+			// Shows the form even to a logged-in admin, which is the only way
+			// to see it while editing the demo page.
+			'logged_in_action'   => 'form',
+		],
+	],
+];
+
+$filter_widgets = [
+	[
+		'raw-addons-product-filters',
+		[
+			'filter_position'    => 'left',
+			'columns'            => '3',
+			'layout'             => 'layout-1',
+			'equal_height'       => 'yes',
+			'limit'              => 6,
+			'source'             => 'latest',
+			'show_pagination'    => 'yes',
+			'show_search'        => 'yes',
+			'show_categories'    => 'yes',
+			'category_style'     => 'checkbox',
+			'show_price_filter'  => 'yes',
+			'show_rating_filter' => 'yes',
+			'show_status_filter' => 'yes',
+			'show_sort'          => 'yes',
+			'show_count'         => 'yes',
+			'show_reset'         => 'yes',
+			'show_image'         => 'yes',
+			'image_size'         => 'woocommerce_thumbnail',
+			'show_title'         => 'yes',
+			'title_tag'          => 'h3',
+			'show_rating'        => 'yes',
+			'show_price'         => 'yes',
+			'show_cart'          => 'yes',
+			'cart_position'      => 'content',
+			'show_sale_badge'    => 'yes',
+			'badge_type'         => 'percent',
+			'show_stock_badge'   => 'yes',
+		],
+	],
+];
+
 $registered = \Elementor\Plugin::$instance->widgets_manager->get_widget_types();
 $elements   = [];
 $skipped    = [];
@@ -300,6 +1042,50 @@ foreach ( $widgets as [ $type, $settings ] ) {
 }
 foreach ( $cat_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, array_merge( $cat_common, $settings ) ];
+}
+// No shared base settings — these widgets render one product, so every control
+// they have is already in the entry above.
+foreach ( $single_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $filter_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $quick_view_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $wishlist_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $compare_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $cart_page_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $checkout_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $account_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $product_data_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $product_images_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $product_reviews_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $product_tabs_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $product_related_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $login_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
 }
 
 foreach ( $queue as $n => [ $type, $settings ] ) {

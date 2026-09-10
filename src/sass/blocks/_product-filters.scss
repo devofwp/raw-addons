@@ -1,0 +1,235 @@
+// WooCommerce Product Filters Widget
+//
+// The results half is the shared product card, so this file styles the filter
+// panel, the toolbar and the ajax pagination — and then sets the grid
+// variables the card partial already reads (`--rpg-columns` and friends).
+@use '../components/product-card';
+@use '../components/product-grid-layout';
+
+.raw-addons-product-filters {
+	--rpf-sidebar: 260px;
+	--rpf-gap: 32px;
+	--rpf-group-gap: 24px;
+	--rpf-accent: #2563eb;
+
+	// Read by the shared card partial.
+	--rpg-columns: 3;
+	--rpg-col-gap: 24px;
+	--rpg-row-gap: 24px;
+
+	display: grid;
+	gap: var(--rpf-gap);
+
+	&.pos-top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&.pos-left {
+		grid-template-columns: var(--rpf-sidebar) minmax(0, 1fr);
+	}
+
+	&.pos-right {
+		grid-template-columns: minmax(0, 1fr) var(--rpf-sidebar);
+
+		// Source order keeps the filters first for screen readers and for the
+		// stacked mobile layout; only the visual column is swapped.
+		.rpf-panel {
+			order: 2;
+		}
+	}
+
+	@media (max-width: 767px) {
+		&.pos-left,
+		&.pos-right {
+			grid-template-columns: minmax(0, 1fr);
+
+			.rpf-panel {
+				order: 0;
+			}
+		}
+	}
+
+	.rpf-main {
+		min-width: 0;
+	}
+
+	// -- Panel -------------------------------------------------------------
+	.rpf-panel {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rpf-group-gap);
+		min-width: 0;
+		margin: 0;
+	}
+
+	&.pos-top .rpf-panel {
+		flex-flow: row wrap;
+		align-items: flex-start;
+	}
+
+	.rpf-group {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.rpf-group-title {
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.rpf-option {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+		line-height: 1.4;
+
+		input {
+			flex: 0 0 auto;
+			margin: 0;
+			accent-color: var(--rpf-accent);
+		}
+
+		span {
+			min-width: 0;
+		}
+	}
+
+	.rpf-option-count {
+		margin-left: auto;
+		opacity: .6;
+		font-size: .875em;
+	}
+
+	// -- Fields ------------------------------------------------------------
+	.rpf-field {
+		max-width: 100%;
+		padding: 8px 10px;
+		border: 1px solid rgba(0, 0, 0, .18);
+		border-radius: 4px;
+		background-color: transparent;
+		font: inherit;
+		color: inherit;
+
+		&:focus-visible {
+			outline: 2px solid var(--rpf-accent);
+			outline-offset: 1px;
+		}
+	}
+
+	.rpf-price-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.rpf-price-input {
+		width: 100%;
+		min-width: 0;
+	}
+
+	// -- Pills -------------------------------------------------------------
+	.rpf-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.rpf-pill {
+		padding: 6px 14px;
+		border: 1px solid rgba(0, 0, 0, .18);
+		border-radius: 999px;
+		background-color: transparent;
+		font: inherit;
+		line-height: 1.3;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+
+		&.is-active {
+			border-color: var(--rpf-accent);
+			background-color: var(--rpf-accent);
+			color: #fff;
+		}
+	}
+
+	.rpf-reset {
+		align-self: flex-start;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+		opacity: .75;
+
+		&:hover {
+			opacity: 1;
+		}
+	}
+
+	// -- Toolbar -----------------------------------------------------------
+	.rpf-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 20px;
+	}
+
+	.rpf-count {
+		margin: 0;
+	}
+
+	// -- Results -----------------------------------------------------------
+	.rpf-results {
+		position: relative;
+		min-height: 60px;
+		transition: opacity .2s ease;
+	}
+
+	&.is-loading .rpf-results {
+		opacity: .45;
+		pointer-events: none;
+	}
+
+	// The card grid, shared with the other card-list widgets.
+	@include product-grid-layout.card-grid;
+
+	// -- Pagination --------------------------------------------------------
+	.rpf-pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+		margin-top: 32px;
+	}
+
+	.rpf-page {
+		min-width: 2.25em;
+		padding: 6px 10px;
+		border: 1px solid rgba(0, 0, 0, .15);
+		border-radius: 4px;
+		background-color: transparent;
+		font: inherit;
+		line-height: 1.3;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+		&.is-current {
+			border-color: var(--rpf-accent);
+			background-color: var(--rpf-accent);
+			color: #fff;
+		}
+
+		&:disabled {
+			opacity: .4;
+			cursor: default;
+		}
+	}
+}

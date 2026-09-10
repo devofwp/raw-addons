@@ -1,0 +1,53 @@
+// The grid that holds product cards.
+//
+// Three widgets lay cards out in exactly the same grid — the Product Grid, the
+// Product Filters results and the Related Products widget — and the rules were
+// byte-identical in the first two before this was pulled out. They cannot live
+// in `_product-card.scss`: a card does not know whether its parent is a grid
+// track, which is precisely what the equal-height rules depend on.
+//
+// The custom properties are the caller's to default, because each widget wants
+// a different column count out of the box.
+//
+//     @use '../components/product-grid-layout';
+//
+//     .raw-addons-thing {
+//         --rpg-columns: 4;
+//         --rpg-col-gap: 24px;
+//         --rpg-row-gap: 24px;
+//
+//         @include product-grid-layout.card-grid;
+//     }
+@mixin card-grid {
+	.rpg-items {
+		display: grid;
+		grid-template-columns: repeat(var(--rpg-columns), minmax(0, 1fr));
+		column-gap: var(--rpg-col-gap);
+		row-gap: var(--rpg-row-gap);
+	}
+
+	// The horizontal card style is one per row whatever the column count says.
+	&.layout-4 .rpg-items {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// Equal-height cards: the card stretches to its track and the content
+	// column pushes the cart button to the bottom.
+	&.is-equal-height {
+		.rpg-item {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.rpg-content {
+			display: flex;
+			flex-direction: column;
+			flex: 1 1 auto;
+		}
+
+		.rpg-cart:not(.rpg-cart-hover) {
+			margin-top: auto;
+		}
+	}
+}

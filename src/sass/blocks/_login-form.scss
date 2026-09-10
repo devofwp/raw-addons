@@ -1,0 +1,163 @@
+// Login Form Widget
+//
+// The markup is this plugin's, so nothing here is fighting another plugin's
+// CSS — but it is fighting the *theme*, which styles `input` and `button`
+// globally. Hence the resets rather than a blank slate.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had.
+.raw-addons-login-form {
+	--raf-gap: 16px;
+	--raf-max-width: 100%;
+	--raf-align: flex-start;
+	--raf-error-color: #b32d2e;
+	--raf-error-bg: rgba(179, 45, 46, .08);
+	--raf-success-color: #1d7a44;
+	--raf-success-bg: rgba(29, 122, 68, .08);
+
+	display: flex;
+	flex-direction: column;
+	align-items: var(--raf-align);
+
+	.raf-form,
+	.raf-links,
+	.raf-signed-in {
+		width: 100%;
+		max-width: var(--raf-max-width);
+	}
+
+	.raf-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--raf-gap);
+	}
+
+	// Themes give `p` a bottom margin; inside a flex column with a gap that
+	// would double the spacing on every row.
+	.raf-row {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.raf-input {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	// Kept for screen readers rather than removed — a field with no accessible
+	// name is not an improvement over an ugly one.
+	&.labels-hidden .raf-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.raf-remember {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+
+		input {
+			margin: 0;
+		}
+	}
+
+	.raf-submit {
+		cursor: pointer;
+
+		&:disabled {
+			opacity: .65;
+			cursor: default;
+		}
+	}
+
+	.raf-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: var(--raf-gap) 0 0;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	.raf-signed-in {
+		.raf-signed-in-text {
+			margin: 0;
+		}
+	}
+
+	// The message box is always in the DOM so a failed sign-in does not shift
+	// the layout as it appears. Empty until the script fills it.
+	.raf-message {
+		display: none;
+		border-radius: 4px;
+	}
+
+	.raf-message.is-error {
+		display: block;
+		color: var(--raf-error-color);
+		background-color: var(--raf-error-bg);
+	}
+
+	.raf-message.is-success {
+		display: block;
+		color: var(--raf-success-color);
+		background-color: var(--raf-success-bg);
+	}
+
+	// -----------------------------------------------------------------------
+	// Inline layout
+	//
+	// One row on desktop, stacked below tablet — a login form squeezed into
+	// three columns on a phone is unusable.
+	// -----------------------------------------------------------------------
+	&.layout-inline {
+		.raf-form {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: flex-end;
+		}
+
+		.raf-row-username,
+		.raf-row-password {
+			flex: 1 1 180px;
+			min-width: 0;
+		}
+
+		.raf-row-remember,
+		.raf-row-submit {
+			flex: 0 0 auto;
+		}
+
+		// The message is a full-width row of its own, whatever the fields do.
+		.raf-message {
+			flex: 1 0 100%;
+		}
+
+		@media (max-width: 767px) {
+			.raf-form {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			.raf-row-username,
+			.raf-row-password,
+			.raf-row-remember,
+			.raf-row-submit {
+				flex: 1 1 auto;
+			}
+		}
+	}
+}

@@ -13,7 +13,7 @@
 #   ./features/new-widgets/dev.sh wp <args...>        Run wp-cli on the site
 #   ./features/new-widgets/dev.sh render <widget> [settings-json]
 #   ./features/new-widgets/dev.sh fixtures            Sample products + demo page
-#   ./features/new-widgets/dev.sh checks              Static PHP/control-id checks
+#   ./features/new-widgets/dev.sh checks              Static checks + the HookScope test
 #
 # Environment
 #   RAW_SITE   Local site name (default: test)
@@ -181,6 +181,21 @@ cmd_checks() {
 	# No args: checks the widgets changed in the working tree. Pass widget
 	# class names, or --all, to widen it.
 	python3 "$PLUGIN_DIR/features/new-widgets/check-controls.py" "$@" || fail=1
+
+	echo
+	echo "--- grid collapse (mobile single-column layouts) ---"
+	# Needs built CSS. Same default as the control-id checker — the widgets
+	# changed in the working tree — because the older widgets have a
+	# pre-existing problem of their own (see RESUME.md).
+	python3 "$PLUGIN_DIR/features/new-widgets/check-grid-collapse.py" || fail=1
+
+	echo
+	echo "--- HookScope (executed against the real WP hook API) ---"
+	# The one part of this project that runs without the site: wp-includes/
+	# plugin.php loads standalone, so the page-styler widgets' promise to leave
+	# the hook table exactly as they found it is actually tested rather than
+	# read.
+	php "$PLUGIN_DIR/features/new-widgets/test-hookscope.php" "$( find_wp_root )" | tail -n 3 || fail=1
 
 	return "$fail"
 }

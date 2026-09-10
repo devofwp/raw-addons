@@ -210,6 +210,22 @@ class ElementorController {
 				'ProductGrid',
 				'ProductCarousel',
 				'ProductCategoryGrid',
+				'ProductAddToCart',
+				'MiniCart',
+				'SideCart',
+				'ProductFilters',
+				'ProductQuickView',
+				'Wishlist',
+				'ProductCompare',
+				'CartPage',
+				'Checkout',
+				'MyAccount',
+				'ProductData',
+				'ProductImages',
+				'ProductReviews',
+				'ProductTabs',
+				'ProductRelated',
+				'LoginForm',
 			]
 		);
 

@@ -1,0 +1,123 @@
+// WooCommerce Product Compare Widget
+//
+// A real table, because comparing means reading one field across several
+// products on a single line. The toolbar, empty state and refusal message come
+// from the shared saved-list chrome; the toggle button that fills this table
+// lives on the product card.
+@use '../components/product-list';
+@use '../components/woo-messages';
+
+.raw-addons-product-compare {
+	--rpc-col: 200px;
+	--rpc-border: rgba(0, 0, 0, .12);
+	--rpc-stripe: transparent;
+
+	// The table keeps readable columns and scrolls sideways rather than
+	// squeezing them — four products on a phone is otherwise unreadable.
+	.rpc-scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.rpc-table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	th,
+	td {
+		min-width: var(--rpc-col);
+		padding: 14px 16px;
+		border: 1px solid var(--rpc-border);
+		text-align: left;
+		vertical-align: middle;
+		word-break: break-word;
+	}
+
+	// The label column is narrower than a product column and stays put while
+	// the products scroll under it.
+	th {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		width: 160px;
+		min-width: 160px;
+		background-color: #fff;
+		font-weight: 600;
+	}
+
+	&.no-labels th {
+		display: none;
+	}
+
+	.rpc-row:nth-child(even) td {
+		background-color: var(--rpc-stripe);
+	}
+
+	// -- Cells -------------------------------------------------------------
+	.rpc-image {
+		display: block;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 4px;
+		}
+	}
+
+	.rpc-title {
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.rpc-none {
+		opacity: .5;
+	}
+
+	.rpc-stock.is-out-of-stock {
+		color: #c62828;
+	}
+
+	// WooCommerce writes its star rating for the shop loop, where it floats
+	// right — inside a table cell that pushes it out of the column.
+	.star-rating {
+		float: none;
+		margin: 0;
+	}
+
+	.rpc-row-cart .button {
+		float: none;
+		margin: 0;
+	}
+
+	// -- Remove ------------------------------------------------------------
+	.rpc-row-remove td {
+		padding-top: 8px;
+		padding-bottom: 8px;
+		text-align: right;
+	}
+
+	.rpc-remove {
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background-color: rgba(0, 0, 0, .06);
+		font-size: 18px;
+		line-height: 1;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease;
+
+		&:hover {
+			background-color: rgba(0, 0, 0, .12);
+		}
+	}
+
+	&.is-empty .rpc-scroll {
+		display: none;
+	}
+}

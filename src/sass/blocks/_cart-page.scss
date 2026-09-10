@@ -1,0 +1,215 @@
+// WooCommerce Cart Page Widget
+//
+// The contents are WooCommerce's `[woocommerce_cart]` output, so almost every
+// selector here targets a WooCommerce class rather than one of ours. That means
+// specificity matters: Woo's own rules are mostly (0,2,1) — `.woocommerce
+// table.cart img` and friends — so anything meant to win is written under
+// `&.woocommerce`, which the wrapper carries alongside the widget class.
+//
+// Every custom property is given a default here. A `var(--x)` with no fallback
+// and no definition is invalid at computed-value time, which does *not* fall
+// back to WooCommerce's value — it drops the property entirely — so an unset
+// Elementor control would otherwise wipe out the border it was meant to change.
+@use '../components/woo-page';
+@use '../components/woo-messages';
+
+.raw-addons-cart-page {
+	// The three layout properties (--rwp-sidebar / --rwp-gap / --rwp-sticky-top)
+	// and their defaults are shared with every other page styler and live in
+	// _woo-page.scss, along with the grid recipe below.
+	--rcp-thumb: 72px;
+	--rcp-border: rgba(0, 0, 0, .1);
+	--rcp-row-bg: transparent;
+	--rcp-row-stripe: transparent;
+	--rcp-qty-width: 84px;
+	--rcp-cross-gap: 24px;
+
+	// -----------------------------------------------------------------------
+	// Layout
+	//
+	// The shortcode emits three siblings in order: the notices wrapper, the
+	// cart form, then `.cart-collaterals`. Everything defaults to spanning both
+	// tracks and only those two are placed explicitly, so anything a plugin
+	// adds to `woocommerce_after_cart` — the cross-sells this widget moves
+	// there among them — lands full width underneath instead of being squeezed
+	// into the totals column.
+	// -----------------------------------------------------------------------
+	// The cart lays out its *own* children, so the grid host is the wrapper.
+	&.layout-columns {
+		@include woo-page.two-column-grid;
+
+		> .woocommerce-cart-form {
+			grid-column: 1;
+		}
+
+		> .cart-collaterals {
+			grid-column: 2;
+			// Woo floats this to the right at 48% for its own two-up layout.
+			width: auto;
+			float: none;
+		}
+	}
+
+	&.layout-stacked {
+		.cart-collaterals {
+			margin-top: var(--rwp-gap);
+		}
+	}
+
+	// `.cart_totals` is a plain block inside the `.cart-collaterals` grid item,
+	// so its containing block is the whole side column and sticky has the full
+	// height of the table to travel through.
+	&.sidebar-sticky .cart_totals {
+		position: sticky;
+		top: var(--rwp-sticky-top);
+	}
+
+	// No filter exists for the "Update cart" button — it is written inline in
+	// WooCommerce's cart.php — so the control hides it here. It stays in the
+	// form on purpose: Auto Update clicks it, and `display: none` does not
+	// stop a programmatic click.
+	&.hide-update [name='update_cart'] {
+		display: none;
+	}
+
+	// -----------------------------------------------------------------------
+	// The cart table
+	// -----------------------------------------------------------------------
+	&.woocommerce {
+		table.shop_table {
+			border-color: var(--rcp-border);
+
+			td,
+			th {
+				border-top-color: var(--rcp-border);
+			}
+		}
+
+		table.cart img {
+			width: var(--rcp-thumb);
+			height: auto;
+			max-width: 100%;
+		}
+
+		.woocommerce-cart-form__cart-item {
+			background-color: var(--rcp-row-bg);
+
+			&:nth-child(even) {
+				background-color: var(--rcp-row-stripe);
+			}
+		}
+
+		.quantity .qty {
+			width: var(--rcp-qty-width);
+			max-width: 100%;
+		}
+
+		// Woo's × sits flush against the thumbnail and gives no hit area worth
+		// aiming at on a touch screen.
+		.product-remove a.remove {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 1.6em;
+			height: 1.6em;
+			line-height: 1;
+			border-radius: 50%;
+			text-decoration: none;
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Totals
+	// -----------------------------------------------------------------------
+	.cart_totals {
+		// Woo floats the collaterals children for its own layout; inside the
+		// grid column, and stacked, they should simply fill it.
+		width: auto;
+		float: none;
+
+		> h2 {
+			margin-top: 0;
+		}
+	}
+
+	.wc-proceed-to-checkout {
+		padding-bottom: 0;
+	}
+
+	// -----------------------------------------------------------------------
+	// Cross-sells
+	//
+	// Woo lays `ul.products` out with floats and percentage widths, which
+	// cannot honour a gap control. Re-laying it out as a grid is what makes the
+	// Gap control do something; the column count still comes from Woo's own
+	// `columns-N` class, so the widget's Cross-Sell Columns control (which
+	// filters `woocommerce_cross_sells_columns`) keeps driving it.
+	//
+	// The float/width/margin resets beat Woo's `.woocommerce ul.products
+	// li.product` (0,3,1) on specificity — this selector is (0,5,1) — rather
+	// than with !important.
+	// -----------------------------------------------------------------------
+	&.woocommerce .cross-sells {
+		ul.products {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--rcp-cross-gap);
+			margin: 0;
+			padding: 0;
+
+			&.columns-1 { grid-template-columns: minmax(0, 1fr); }
+			&.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+			&.columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+			&.columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+			&.columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+			li.product {
+				width: auto;
+				margin: 0;
+				padding: 0;
+				float: none;
+				clear: none;
+			}
+		}
+
+		> h2 {
+			margin-top: 0;
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Empty cart
+	// -----------------------------------------------------------------------
+	&.cart-is-empty {
+		.cart-empty {
+			margin-bottom: 1em;
+		}
+
+		.return-to-shop {
+			margin-bottom: 0;
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Mobile
+	//
+	// One column, and the cross-sells never narrower than half — a six-across
+	// grid on a phone is six slivers.
+	// -----------------------------------------------------------------------
+	@media (max-width: 767px) {
+		&.layout-columns {
+			@include woo-page.two-column-collapse(
+				'.woocommerce-cart-form',
+				'.cart-collaterals'
+			);
+		}
+
+		&.woocommerce .cross-sells ul.products {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+
+			&.columns-1 {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	}
+}

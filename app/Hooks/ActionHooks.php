@@ -7,6 +7,7 @@
 
 namespace RawAddons\Hooks;
 
+use RawAddons\Helper\ProductListFns;
 use RawAddons\Traits\SingletonTraits;
 
 class ActionHooks {
@@ -17,6 +18,11 @@ class ActionHooks {
 		add_filter( 'wp_head', [ __CLASS__, 'set_post_view_count' ], 9999 );
 		add_action( 'raw_addons_before_post_grid', [ __CLASS__, 'raw_addons_before_post_grid' ] );
 		add_action( 'raw_addons_after_post_grid', [ __CLASS__, 'raw_addons_after_post_grid' ] );
+
+		// A guest builds a wishlist or a compare list in a cookie and then
+		// signs in — the normal order — so without this the lists are quietly
+		// thrown away at the moment they would start being useful.
+		add_action( 'wp_login', [ ProductListFns::class, 'merge_on_login' ], 10, 2 );
 	}
 
 	public static function raw_addons_before_post_grid( $data ) {

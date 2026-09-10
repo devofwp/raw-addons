@@ -1,0 +1,75 @@
+// Chrome shared by the saved-list widgets — the wishlist and the compare table.
+//
+// The lists themselves look nothing alike (one is a grid of cards, the other a
+// table), but the frame around them is the same: a toolbar with a count and a
+// clear button, an empty state, and the inline message the script writes when
+// an operation is refused. Those live here so the two widgets cannot drift.
+.rpl-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.rpl-count {
+	margin: 0;
+}
+
+.rpl-clear {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+	opacity: .75;
+
+	&:hover {
+		opacity: 1;
+	}
+}
+
+// Always rendered and hidden here rather than omitted, because removing the
+// last item happens in the browser — the script only has to add `.is-empty`,
+// with no second round trip to fetch wording it already has.
+.rpl-empty {
+	display: none;
+	padding: 32px 0;
+	text-align: center;
+}
+
+.is-empty {
+	> .rpl-empty {
+		display: block;
+	}
+
+	.rpl-clear {
+		display: none;
+	}
+}
+
+.rpl-empty-text {
+	margin: 0 0 16px;
+	opacity: .8;
+}
+
+.rpl-empty-link {
+	display: inline-block;
+	padding: 10px 22px;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	text-decoration: none;
+}
+
+// Written next to a button when the server refuses an operation — a full
+// compare table, most often. Deliberately not an alert(): a blocking dialog for
+// "you can compare up to 4 products" is worse than the problem.
+.rpl-message {
+	margin: 8px 0 0;
+	font-size: .875em;
+	line-height: 1.35;
+	opacity: .9;
+}

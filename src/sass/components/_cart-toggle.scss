@@ -1,0 +1,74 @@
+// The cart toggle — icon, live count, label, subtotal.
+//
+// Shared by every cart widget (Mini Cart, Side Cart, …) so the thing a visitor
+// clicks looks identical wherever it appears. The matching controls live in
+// app/Elementor/FieldsTraits/CartToggleTrait.php and the matching markup in
+// templates/elementor/cart-parts/toggle.php.
+//
+// Everything here hangs off `.raw-addons-cart-scope`, which every cart widget
+// carries — the same class WooFns::cart_fragments() targets, so the toggle's
+// CSS and WooCommerce's ajax agree on where the count lives.
+.raw-addons-cart-scope {
+	--rct-align: flex-start;
+	--rct-gap: 8px;
+	--rct-icon-size: 24px;
+	--rct-badge-size: 18px;
+	--rct-badge-x: -8px;
+	--rct-badge-y: -8px;
+
+	// Theme link rules (`.entry-content a` and friends) match at two classes,
+	// so the scope class is part of the selector to stay ahead of them.
+	&.woocommerce .rct-toggle,
+	.rct-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--rct-gap);
+		text-decoration: none;
+		line-height: 1;
+		cursor: pointer;
+		transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+	}
+
+	.rct-icon {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: var(--rct-icon-size);
+		line-height: 0;
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+
+	.rct-label,
+	.rct-subtotal {
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.rct-count {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		line-height: 1;
+	}
+
+	// The badge variant, positioned over the icon it sits inside.
+	&.count-badge .rct-icon .rct-count {
+		position: absolute;
+		top: var(--rct-badge-y);
+		right: var(--rct-badge-x);
+		min-width: var(--rct-badge-size);
+		height: var(--rct-badge-size);
+		padding: 0 .35em;
+		border-radius: 999px;
+		background-color: #e02b2b;
+		color: #fff;
+		font-size: calc(var(--rct-badge-size) * .6);
+		font-weight: 600;
+	}
+}

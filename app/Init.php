@@ -59,6 +59,10 @@ final class Init {
 	 */
 	public function _init() {
 		Ajax\Ajax::instance();
+		Ajax\ProductFilterAjax::instance();
+		Ajax\QuickViewAjax::instance();
+		Ajax\ProductListAjax::instance();
+		Ajax\LoginAjax::instance();
 		Hooks\FilterHooks::instance();
 		Hooks\ActionHooks::instance();
 		Api\RestApi::instance();

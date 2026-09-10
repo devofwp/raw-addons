@@ -1,0 +1,105 @@
+// The cart panel body — WooCommerce's own `cart/mini-cart.php`.
+//
+// Shared by every cart widget, because the body is the same template in all of
+// them; only the chrome around it differs. The matching controls live in
+// app/Elementor/FieldsTraits/CartPanelTrait.php.
+//
+// Most of what is below undoes a WooCommerce rule written for a *sidebar*
+// widget. Those rules match at two classes and one element
+// (`.woocommerce ul.cart_list li img`), so everything here is qualified with
+// the scope class, the list class and the item class to land at four classes
+// and out-specify them regardless of stylesheet order.
+.raw-addons-cart-scope {
+	--rct-thumb-size: 56px;
+	--rct-divider: rgba(0, 0, 0, .1);
+
+	.widget_shopping_cart_content {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+
+	&.woocommerce ul.woocommerce-mini-cart {
+		// Unset unless a widget opts into a fixed cap — the drawer wants the
+		// list to flex, the dropdown wants it to stop at a height.
+		max-height: var(--rct-list-max-height, none);
+		margin: 0;
+		padding: 0;
+		overflow-y: auto;
+		list-style: none;
+	}
+
+	&.woocommerce ul.woocommerce-mini-cart li.woocommerce-mini-cart-item {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+		margin: 0;
+		padding: 12px 24px 12px 0;
+		border-bottom: 1px solid var(--rct-divider);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+
+		img {
+			order: -1;
+			width: var(--rct-thumb-size);
+			height: auto;
+			// Woo floats the thumbnail right for the sidebar layout, which
+			// drops it straight out of this flex row.
+			float: none;
+			margin: 0;
+		}
+
+		a:not(.remove) {
+			flex: 1 1 auto;
+			min-width: 0;
+			text-decoration: none;
+		}
+
+		.quantity {
+			flex: 0 0 100%;
+			// Clear the thumbnail so the price line does not sit under it.
+			padding-left: calc(var(--rct-thumb-size) + 12px);
+			opacity: .8;
+		}
+
+		a.remove {
+			position: absolute;
+			top: 50%;
+			right: 0;
+			transform: translateY(-50%);
+			margin: 0;
+		}
+	}
+
+	&.woocommerce .woocommerce-mini-cart__total {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 0;
+		padding: 12px 0;
+		border-top: 1px solid var(--rct-divider);
+	}
+
+	&.woocommerce .woocommerce-mini-cart__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+
+		.button {
+			flex: 1 1 auto;
+			float: none;
+			margin: 0;
+			text-align: center;
+		}
+	}
+
+	&.woocommerce .woocommerce-mini-cart__empty-message {
+		margin: 0;
+		opacity: .75;
+	}
+}

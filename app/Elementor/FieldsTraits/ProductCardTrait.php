@@ -244,6 +244,165 @@ trait ProductCardTrait {
 			]
 		);
 
+		$this->add_control(
+			'show_quick_view',
+			[
+				'label'        => esc_html__( 'Quick View Button', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'separator'    => 'before',
+				'description'  => esc_html__( 'Opens the product in a modal without leaving the page. Needs the Product Quick View widget left enabled on the settings screen — that is what ships the modal.', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'quick_view_text',
+			[
+				'label'       => esc_html__( 'Quick View Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Quick View', 'raw-addons' ),
+				'placeholder' => esc_html__( 'Leave empty for an icon-only button', 'raw-addons' ),
+				'condition'   => [ 'show_quick_view' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'quick_view_icon',
+			[
+				'label'     => esc_html__( 'Quick View Icon', 'raw-addons' ),
+				'type'      => Controls_Manager::ICONS,
+				'default'   => [ 'value' => 'fas fa-eye', 'library' => 'fa-solid' ],
+				'condition' => [ 'show_quick_view' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'quick_view_position',
+			[
+				'label'     => esc_html__( 'Quick View Position', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'hover',
+				'options'   => [
+					'content' => esc_html__( 'In Content', 'raw-addons' ),
+					'hover'   => esc_html__( 'Over Image on Hover', 'raw-addons' ),
+				],
+				'condition' => [ 'show_quick_view' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'show_wishlist',
+			[
+				'label'        => esc_html__( 'Wishlist Button', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'separator'    => 'before',
+				'description'  => esc_html__( 'Saves the product to the visitor\'s wishlist. Needs the Wishlist widget left enabled on the settings screen — that is what ships the script.', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'wishlist_icon',
+			[
+				'label'     => esc_html__( 'Wishlist Icon', 'raw-addons' ),
+				'type'      => Controls_Manager::ICONS,
+				'default'   => [ 'value' => 'far fa-heart', 'library' => 'fa-regular' ],
+				'condition' => [ 'show_wishlist' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'wishlist_icon_active',
+			[
+				'label'       => esc_html__( 'Saved Icon', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-heart', 'library' => 'fa-solid' ],
+				'description' => esc_html__( 'Shown once the product is on the list. Both icons are rendered and swapped in CSS, so the state can change without a round trip.', 'raw-addons' ),
+				'condition'   => [ 'show_wishlist' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'wishlist_text',
+			[
+				'label'       => esc_html__( 'Wishlist Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => esc_html__( 'Leave empty for an icon-only button', 'raw-addons' ),
+				'condition'   => [ 'show_wishlist' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'wishlist_position',
+			[
+				'label'     => esc_html__( 'Wishlist Position', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'image',
+				'options'   => [
+					'image'   => esc_html__( 'On the Image', 'raw-addons' ),
+					'content' => esc_html__( 'In Content', 'raw-addons' ),
+				],
+				'condition' => [ 'show_wishlist' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'show_compare',
+			[
+				'label'        => esc_html__( 'Compare Button', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'separator'    => 'before',
+				'description'  => esc_html__( 'Adds the product to the compare table. Needs the Product Compare widget left enabled on the settings screen — that is what ships the script.', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'compare_icon',
+			[
+				'label'     => esc_html__( 'Compare Icon', 'raw-addons' ),
+				'type'      => Controls_Manager::ICONS,
+				'default'   => [ 'value' => 'fas fa-exchange-alt', 'library' => 'fa-solid' ],
+				'condition' => [ 'show_compare' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'compare_icon_active',
+			[
+				'label'       => esc_html__( 'Added Icon', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-check', 'library' => 'fa-solid' ],
+				'description' => esc_html__( 'Shown once the product is in the table. Both icons are rendered and swapped in CSS, so the state can change without a round trip.', 'raw-addons' ),
+				'condition'   => [ 'show_compare' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'compare_text',
+			[
+				'label'       => esc_html__( 'Compare Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Compare', 'raw-addons' ),
+				'placeholder' => esc_html__( 'Leave empty for an icon-only button', 'raw-addons' ),
+				'condition'   => [ 'show_compare' => 'yes' ],
+			]
+		);
+
+		$this->add_control(
+			'compare_position',
+			[
+				'label'     => esc_html__( 'Compare Position', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'content',
+				'options'   => [
+					'image'   => esc_html__( 'On the Image', 'raw-addons' ),
+					'content' => esc_html__( 'In Content', 'raw-addons' ),
+				],
+				'condition' => [ 'show_compare' => 'yes' ],
+			]
+		);
+
 		$this->add_responsive_control(
 			'content_align',
 			[
@@ -277,6 +436,8 @@ trait ProductCardTrait {
 		$this->style_price_section();
 		$this->style_excerpt_section();
 		$this->style_button_section();
+		$this->style_quick_view_section();
+		$this->style_wishlist_section();
 	}
 
 	protected function style_card_section() {
@@ -871,6 +1032,249 @@ trait ProductCardTrait {
 				'condition'    => [ 'cart_position' => 'content' ],
 			]
 		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * The card's quick-view button. The *modal* it opens is not styled here —
+	 * there is one modal per page shared by every trigger, so it lives outside
+	 * every widget wrapper and Elementor's selectors cannot reach it.
+	 * @see src/sass/components/_quick-view-modal.scss
+	 */
+	protected function style_quick_view_section() {
+		$this->start_controls_section(
+			'sec_style_quick_view',
+			[
+				'label'     => esc_html__( 'Quick View Button', 'raw-addons' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [ 'show_quick_view' => 'yes' ],
+			]
+		);
+
+		$selector = '{{WRAPPER}} .raw-addons-product-scope .rpg-quick-view';
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[ 'name' => 'qv_typo', 'selector' => $selector ]
+		);
+
+		$this->add_responsive_control(
+			'qv_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em' ],
+				'range'      => [ 'px' => [ 'min' => 8, 'max' => 48 ] ],
+				'selectors'  => [
+					'{{WRAPPER}} .raw-addons-product-scope' => '--rpg-qv-icon: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'qv_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em' ],
+				'selectors'  => [
+					$selector => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'qv_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					$selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->start_controls_tabs( 'tabs_qv' );
+
+		$this->start_controls_tab( 'tab_qv_normal', [ 'label' => esc_html__( 'Normal', 'raw-addons' ) ] );
+
+		$this->add_control(
+			'qv_color',
+			[
+				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					$selector          => 'color: {{VALUE}};',
+					$selector . ' svg' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'qv_bg',
+			[
+				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $selector => 'background-color: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[ 'name' => 'qv_border', 'selector' => $selector ]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab( 'tab_qv_hover', [ 'label' => esc_html__( 'Hover', 'raw-addons' ) ] );
+
+		$this->add_control(
+			'qv_color_hover',
+			[
+				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					$selector . ':hover'     => 'color: {{VALUE}};',
+					$selector . ':hover svg' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'qv_bg_hover',
+			[
+				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $selector . ':hover' => 'background-color: {{VALUE}};' ],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * The card's saved-list toggles.
+	 *
+	 * One section for both, because the wishlist heart and the compare button
+	 * are the same markup with different icons — styling them apart would mean
+	 * two identical sets of controls for no gain.
+	 */
+	protected function style_wishlist_section() {
+		$this->start_controls_section(
+			'sec_style_wishlist',
+			[
+				'label'      => esc_html__( 'Wishlist & Compare Buttons', 'raw-addons' ),
+				'tab'        => Controls_Manager::TAB_STYLE,
+				'conditions' => [
+					'relation' => 'or',
+					'terms'    => [
+						[ 'name' => 'show_wishlist', 'operator' => '==', 'value' => 'yes' ],
+						[ 'name' => 'show_compare', 'operator' => '==', 'value' => 'yes' ],
+					],
+				],
+			]
+		);
+
+		$selector = '{{WRAPPER}} .raw-addons-product-scope .rpg-list-toggle';
+
+		$this->add_responsive_control(
+			'wl_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em' ],
+				'range'      => [ 'px' => [ 'min' => 8, 'max' => 48 ] ],
+				'selectors'  => [
+					'{{WRAPPER}} .raw-addons-product-scope' => '--rpg-list-icon: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'wl_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em' ],
+				'selectors'  => [
+					$selector => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'wl_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					$selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->start_controls_tabs( 'tabs_wl' );
+
+		$this->start_controls_tab( 'tab_wl_normal', [ 'label' => esc_html__( 'Normal', 'raw-addons' ) ] );
+
+		$this->add_control(
+			'wl_color',
+			[
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					$selector          => 'color: {{VALUE}};',
+					$selector . ' svg' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'wl_bg',
+			[
+				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $selector => 'background-color: {{VALUE}};' ],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab( 'tab_wl_saved', [ 'label' => esc_html__( 'Saved', 'raw-addons' ) ] );
+
+		$this->add_control(
+			'wl_color_active',
+			[
+				'label'       => esc_html__( 'Color', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'default'     => '#e0245e',
+				'description' => esc_html__( 'Used once the product is on the list.', 'raw-addons' ),
+				'selectors'   => [
+					$selector . '.is-active'          => 'color: {{VALUE}};',
+					$selector . '.is-active svg'      => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'wl_bg_active',
+			[
+				'label'     => esc_html__( 'Background', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $selector . '.is-active' => 'background-color: {{VALUE}};' ],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 	}

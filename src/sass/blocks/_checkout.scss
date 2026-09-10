@@ -1,0 +1,179 @@
+// WooCommerce Checkout Widget
+//
+// The contents are WooCommerce's `[woocommerce_checkout]` output, so almost
+// every selector here targets a WooCommerce class rather than one of ours.
+// Specificity matters: Woo's own rules are mostly (0,2,1), so anything meant to
+// win is written under `&.woocommerce`, which the wrapper carries alongside the
+// widget class.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which does *not* fall back to WooCommerce's
+// value — it drops the property entirely.
+@use '../components/woo-page';
+@use '../components/woo-messages';
+
+.raw-addons-checkout {
+	// The layout properties (--rwp-sidebar / --rwp-gap / --rwp-sticky-top) are
+	// shared with every page styler and defaulted in _woo-page.scss.
+	--rck-thumb: 48px;
+	--rck-border: rgba(0, 0, 0, .1);
+	--rck-method-gap: 12px;
+
+	// -----------------------------------------------------------------------
+	// Layout
+	//
+	// Unlike the cart, the two columns are children of `form.checkout`, not of
+	// the widget wrapper — the notices, the login bar and the coupon bar are
+	// emitted *outside* the form by `woocommerce_before_checkout_form` and must
+	// stay full width above it. So the grid goes on the form.
+	//
+	// Inside it the order is: (anything hooked before customer details),
+	// `#customer_details`, `#order_review_heading`, `#order_review`. Only the
+	// three known children are placed; everything else spans both tracks, which
+	// is what keeps an express-checkout button row or a plugin's extra block
+	// from being squeezed into a track it was never measured for.
+	// -----------------------------------------------------------------------
+	&.layout-columns .checkout {
+		@include woo-page.two-column-grid;
+
+		> #customer_details {
+			grid-column: 1;
+			// Spans the heading row and the review row, so the details column
+			// runs the full height of the pair rather than leaving the review
+			// stranded in a row of its own.
+			grid-row: span 2;
+		}
+
+		> #order_review_heading,
+		> #order_review {
+			grid-column: 2;
+		}
+	}
+
+	// WooCommerce's own two-up: billing beside shipping, review below. Left
+	// alone in `default`, undone in the other two so the fields stack.
+	&.layout-columns,
+	&.layout-stacked {
+		.col2-set {
+			.col-1,
+			.col-2 {
+				width: auto;
+				float: none;
+			}
+
+			.col-2 {
+				margin-top: var(--rwp-gap);
+			}
+		}
+	}
+
+	// `#order_review` is itself the grid item, so sticky is constrained to its
+	// own grid area rather than the whole column. The area is bigger than the
+	// element whenever `#customer_details` — which spans both rows — is the
+	// taller of the two, which is the normal case; `align-self: start` is what
+	// leaves the slack for it to travel through. When the details column is the
+	// *shorter* one there is genuinely nowhere to stick to, and the control
+	// says so.
+	&.sidebar-sticky.layout-columns .checkout > #order_review {
+		position: sticky;
+		top: var(--rwp-sticky-top);
+		align-self: start;
+	}
+
+	&.hide-review-heading #order_review_heading {
+		display: none;
+	}
+
+	// -----------------------------------------------------------------------
+	// Order review
+	// -----------------------------------------------------------------------
+	&.woocommerce {
+		.woocommerce-checkout-review-order-table {
+			border-color: var(--rck-border);
+
+			td,
+			th {
+				border-color: var(--rck-border);
+			}
+		}
+
+		// Woo floats the payment box and gives it a fixed background; inside a
+		// styled review column it should simply fill it.
+		#payment {
+			width: auto;
+			border-radius: 0;
+		}
+
+		#payment ul.payment_methods {
+			padding: 0;
+			border-bottom: 0;
+
+			> li {
+				display: block;
+				margin: 0 0 var(--rck-method-gap);
+				list-style: none;
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+
+		#payment div.form-row.place-order {
+			padding: var(--rck-method-gap) 0 0;
+		}
+	}
+
+	// The thumbnail is prepended into `woocommerce_cart_item_name`, so it lands
+	// inside the product-name cell rather than in a column of its own. Laying
+	// the cell out as a flex row is what stops the name wrapping under it.
+	&.has-thumbnails .woocommerce-checkout-review-order-table td.product-name {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 10px;
+
+		.rck-thumb {
+			flex: 0 0 auto;
+			line-height: 0;
+
+			img {
+				width: var(--rck-thumb);
+				height: auto;
+				max-width: none;
+				border-radius: 4px;
+			}
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Mobile
+	// -----------------------------------------------------------------------
+	@media (max-width: 767px) {
+		&.layout-columns .checkout {
+			@include woo-page.two-column-collapse(
+				'#customer_details',
+				'#order_review_heading',
+				'#order_review'
+			);
+
+			> #customer_details {
+				// The desktop row span has to go too, or the heading and the
+				// review stack underneath an empty second row.
+				grid-row: auto;
+			}
+		}
+
+		&.layout-default .col2-set {
+			.col-1,
+			.col-2 {
+				width: auto;
+				float: none;
+			}
+
+			.col-2 {
+				margin-top: var(--rwp-gap);
+			}
+		}
+	}
+}

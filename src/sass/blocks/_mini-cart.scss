@@ -1,0 +1,65 @@
+// WooCommerce Mini Cart Widget
+//
+// The toggle and the panel body are shared with the other cart widgets; this
+// file owns only the dropdown chrome around them.
+@use '../components/woo-messages';
+@use '../components/cart-toggle';
+@use '../components/cart-panel-body';
+
+.raw-addons-mini-cart {
+	--rmc-panel-width: 340px;
+	--rmc-panel-offset: 12px;
+	// Consumed by the shared panel-body partial, which leaves the list
+	// uncapped unless a widget opts in. The dropdown wants a cap; the drawer
+	// does not.
+	--rct-list-max-height: 70vh;
+
+	position: relative;
+	display: flex;
+	justify-content: var(--rct-align);
+
+	.rmc-panel {
+		position: absolute;
+		top: 100%;
+		z-index: 99;
+		width: var(--rmc-panel-width);
+		max-width: calc(100vw - 32px);
+		margin-top: var(--rmc-panel-offset);
+		background-color: #fff;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+
+		// Hidden rather than removed, so opening can be animated and so the
+		// fragment ajax still finds the content container to replace.
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(-6px);
+		pointer-events: none;
+		transition: opacity .2s ease, transform .2s ease, visibility .2s;
+	}
+
+	&.is-open .rmc-panel {
+		visibility: visible;
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	&.panel-right .rmc-panel {
+		right: 0;
+	}
+
+	&.panel-left .rmc-panel {
+		left: 0;
+	}
+
+	// Centring needs the translate on both states, so `.is-open` alone would
+	// lose to it on source order — hence the more specific open rule below.
+	&.panel-center .rmc-panel {
+		left: 50%;
+		transform: translate(-50%, -6px);
+	}
+
+	&.panel-center.is-open .rmc-panel {
+		transform: translate(-50%, 0);
+	}
+}

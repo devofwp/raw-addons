@@ -5,6 +5,9 @@
 // specific chrome (grid columns, swiper arrows, pagination) lives in the
 // matching src/sass/blocks/_*.scss partial.
 @use 'woo-messages';
+// The card's optional quick-view button opens the shared modal, so every
+// product widget that can show the button also needs the modal's styles.
+@use 'quick-view-modal';
 
 .raw-addons-product-scope {
 	--rpg-align: left;
@@ -288,6 +291,146 @@
 			border-radius: 6px;
 		}
 	}
+
+
+	// -- Quick view button -------------------------------------------------
+	//
+	// Mirrors the hover-cart treatment so the two sit together when both are
+	// set to hover. `.rpg-actions` is a separate row from `.rpg-cart` so each
+	// can be positioned independently.
+	--rpg-qv-icon: 1em;
+
+	.rpg-quick-view {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		padding: 8px 14px;
+		border: 0;
+		background-color: #fff;
+		font: inherit;
+		line-height: 1.2;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease;
+
+		.rpg-qv-icon {
+			display: inline-flex;
+			align-items: center;
+			font-size: var(--rpg-qv-icon);
+			line-height: 0;
+
+			svg {
+				width: 1em;
+				height: 1em;
+				fill: currentColor;
+			}
+		}
+	}
+
+	.rpg-actions-hover {
+		position: absolute;
+		top: var(--rpg-badge-offset);
+		right: var(--rpg-badge-offset);
+		z-index: 2;
+		opacity: 0;
+		transform: translateY(-6px);
+		transition: opacity var(--rpg-speed) ease, transform var(--rpg-speed) ease;
+	}
+
+	.rpg-item:hover .rpg-actions-hover {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.rpg-actions:not(.rpg-actions-hover) {
+		margin-top: 10px;
+	}
+	// -- Saved-list toggles ------------------------------------------------
+	//
+	// The wishlist heart and the compare button are the same control with
+	// different icons, so they share everything below and differ only in the
+	// colours their own style controls set. Both icons of a pair are always in
+	// the DOM and swapped here on `.is-active`, so a click can flip the state
+	// without waiting for markup from the server.
+	--rpg-list-icon: 1.1em;
+
+	.rpg-list-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		padding: 8px;
+		border: 0;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, .92);
+		font: inherit;
+		line-height: 1;
+		color: inherit;
+		cursor: pointer;
+		transition: background-color .2s ease, color .2s ease, transform .2s ease;
+
+		&:hover {
+			transform: scale(1.08);
+		}
+
+		&.is-busy {
+			opacity: .55;
+			cursor: default;
+			transform: none;
+		}
+
+		// The list is full and this product is not on it — clicking would only
+		// produce an error, so say so before it is clicked.
+		&.is-disabled {
+			opacity: .4;
+			cursor: not-allowed;
+			transform: none;
+		}
+	}
+
+	.rpg-list-icon {
+		display: inline-flex;
+		align-items: center;
+		font-size: var(--rpg-list-icon);
+		line-height: 0;
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+
+	// Exactly one of the pair shows at a time.
+	.rpg-list-toggle .rpg-list-on,
+	.rpg-list-toggle.is-active .rpg-list-off {
+		display: none;
+	}
+
+	.rpg-list-toggle.is-active .rpg-list-on {
+		display: inline-flex;
+	}
+
+	// A button with text is a pill rather than a circle.
+	.rpg-list-toggle:has(.rpg-list-text) {
+		padding: 8px 14px;
+		border-radius: 999px;
+	}
+
+	// The image slot: top-left, opposite the badges, and always visible —
+	// unlike the hover actions, saving something should not need a hover.
+	// A column, so both toggles can sit there without overlapping.
+	.rpg-list-actions {
+		position: absolute;
+		top: var(--rpg-badge-offset);
+		left: var(--rpg-badge-offset);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
 }
 
 @media (max-width: 767px) {

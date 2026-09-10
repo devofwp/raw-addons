@@ -98,6 +98,157 @@ $markers = [
 	'placeholders'   => substr_count( $html, 'woocommerce-placeholder' ),
 	'empty state'    => substr_count( $html, 'rpg-empty' ),
 	'woo scope'      => substr_count( $html, 'raw-addons-product-scope' ),
+	// Add to cart: the button mode emits our anchor, the form mode hands over
+	// to WooCommerce's own single-product form.
+	'atc buttons'    => substr_count( $html, 'ratc-button' ),
+	'atc qty input'  => substr_count( $html, 'class="ratc-qty"' ),
+	'atc price'      => substr_count( $html, 'ratc-price' ),
+	'woo cart form'  => substr_count( $html, '<form class="' ) + substr_count( $html, 'variations_form' ),
+	'variation rows' => substr_count( $html, 'data-attribute_name' ),
+	'editor notice'  => substr_count( $html, 'rpg-notice' ),
+	// Mini cart. Note that under wp-cli WC()->cart is null (WooCommerce builds
+	// it on wp_loaded, frontend only), so `cart items` is expected to be 0
+	// here even with a full cart — it is not evidence the panel is broken.
+	'cart scope'     => substr_count( $html, 'raw-addons-cart-scope' ),
+	'cart toggle'    => substr_count( $html, 'rct-toggle' ),
+	'cart count'     => substr_count( $html, 'class="rct-count' ),
+	'cart subtotal'  => substr_count( $html, 'rct-subtotal' ),
+	'cart panel'     => substr_count( $html, 'rmc-panel' ) + substr_count( $html, 'rsc-drawer' ),
+	'cart overlay'   => substr_count( $html, 'rsc-overlay' ),
+	'cart fragment'  => substr_count( $html, 'widget_shopping_cart_content' ),
+	'cart items'     => substr_count( $html, 'woocommerce-mini-cart-item' ),
+	// Product filters. `filter groups` counts the rendered filter blocks; the
+	// results inside come from the same partial the ajax handler renders, so a
+	// healthy render here means the ajax response would be healthy too.
+	'filter panel'   => substr_count( $html, 'rpf-panel' ),
+	'filter groups'  => substr_count( $html, '<div class="rpf-group ' ),
+	'filter options' => substr_count( $html, 'rpf-option' ),
+	'filter pills'   => substr_count( $html, 'rpf-pill' ),
+	'filter pages'   => substr_count( $html, 'rpf-page ' ) + substr_count( $html, 'rpf-page"' ),
+	'ajax settings'  => substr_count( $html, 'data-rpf-settings' ),
+	'ajax nonce'     => substr_count( $html, 'data-rpf-nonce' ),
+	// Quick view. The modal itself is built in JavaScript and filled by ajax,
+	// so a headless render can only ever show the *triggers* — `qv modal 0` is
+	// expected here and says nothing about whether the modal works.
+	'qv triggers'    => substr_count( $html, 'data-rqv-product' ),
+	'qv card button' => substr_count( $html, 'rpg-quick-view' ),
+	'qv widget'      => substr_count( $html, 'raw-addons-product-quick-view' ),
+	// Wishlist. Under wp-cli there is no cookie and no logged-in user, so the
+	// list is always empty here — `wl saved 0` and an empty state are the
+	// expected result, not a broken widget.
+	'list toggles'   => substr_count( $html, 'rpg-list-toggle' ),
+	'list saved'     => substr_count( $html, 'is-active' ),
+	'list empty'     => substr_count( $html, 'rpl-empty-text' ),
+	'list toolbar'   => substr_count( $html, 'rpl-toolbar' ),
+	// Compare is a table, so its columns are cells rather than cards.
+	'compare rows'   => substr_count( $html, '<tr class="rpc-row' ),
+	'compare cells'  => substr_count( $html, 'data-rpl-entry' ),
+	// Cart page. Under wp-cli WC()->cart is null, so WooFns::page_shortcode_html()
+	// returns nothing at all and the widget falls back to its editor notice —
+	// every marker below reading 0, and `editor notice` reading 1, is the
+	// *expected* headless result for this widget, not a broken cart. What a
+	// render here does prove is that the widget registers, that its controls
+	// resolve and that neither the widget nor the template fatals.
+	'woo page scope' => substr_count( $html, 'raw-addons-woo-page' ),
+	'cart page'      => substr_count( $html, 'raw-addons-cart-page' ),
+	'cart form'      => substr_count( $html, 'woocommerce-cart-form' ),
+	'cart rows'      => substr_count( $html, 'woocommerce-cart-form__cart-item' ),
+	'cart totals'    => substr_count( $html, 'cart_totals' ),
+	'cart coupon'    => substr_count( $html, 'name="coupon_code"' ),
+	'cart update'    => substr_count( $html, 'name="update_cart"' ),
+	'cart checkout'  => substr_count( $html, 'checkout-button' ),
+	'cross sells'    => substr_count( $html, 'cross-sells' ),
+	'cart empty msg' => substr_count( $html, 'cart-empty' ),
+	// Checkout. Same wp-cli caveat as the cart, and one more on top: the
+	// checkout shortcode renders *nothing at all* when the cart is empty
+	// (WC_Shortcode_Checkout::checkout() returns early), so headlessly this
+	// widget always falls through to its editor notice. Every marker below
+	// reading 0 is expected here.
+	'checkout'       => substr_count( $html, 'raw-addons-checkout' ),
+	'checkout form'  => substr_count( $html, 'woocommerce-checkout' ),
+	'billing fields' => substr_count( $html, 'woocommerce-billing-fields' ),
+	'shipping flds'  => substr_count( $html, 'woocommerce-shipping-fields' ),
+	'review table'   => substr_count( $html, 'woocommerce-checkout-review-order-table' ),
+	'payment box'    => substr_count( $html, 'id="payment"' ),
+	'place order'    => substr_count( $html, 'id="place_order"' ),
+	'coupon bar'     => substr_count( $html, 'woocommerce-form-coupon-toggle' ),
+	'login bar'      => substr_count( $html, 'woocommerce-form-login-toggle' ),
+	'review thumbs'  => substr_count( $html, 'rck-thumb' ),
+	// My account. Same wp-cli caveat as the other two page stylers —
+	// WC_Shortcode_My_Account::output() opens with its own `is_null( WC()->cart )`
+	// guard — so every marker below reads 0 headlessly and the widget falls
+	// through to its editor notice.
+	'my account'     => substr_count( $html, 'raw-addons-my-account' ),
+	'account nav'    => substr_count( $html, 'woocommerce-MyAccount-navigation"' ),
+	'account links'  => substr_count( $html, 'woocommerce-MyAccount-navigation-link' ),
+	'account active' => substr_count( $html, 'is-active' ),
+	'account pane'   => substr_count( $html, 'woocommerce-MyAccount-content' ),
+	'login form'     => substr_count( $html, 'woocommerce-form-login' ),
+	'register form'  => substr_count( $html, 'woocommerce-form-register' ),
+	// Product data. Unlike the page stylers this needs no cart, so it *does*
+	// render headlessly — a run with a manual product id should show real
+	// counts here, and all-zero means the product did not resolve.
+	'data widget'    => substr_count( $html, 'raw-addons-product-data' ),
+	'data blocks'    => substr_count( $html, 'rpd-block' ),
+	'data title'     => substr_count( $html, 'rpd-title' ),
+	'data price'     => substr_count( $html, 'rpd-price' ),
+	'data excerpt'   => substr_count( $html, 'rpd-excerpt' ),
+	'data stock'     => substr_count( $html, 'rpd-stock' ),
+	'data meta'      => substr_count( $html, 'rpd-meta ' ),
+	'data sku'       => substr_count( $html, 'rpd-sku' ),
+	// Product images. Needs no cart either, so this renders headlessly — a run
+	// with a manual product id should show a main image and one thumbnail per
+	// gallery image. Note `lightbox` counts the *trigger*, not the overlay: the
+	// overlay is built in JavaScript and appended to <body>, so a headless
+	// render can never show it.
+	'images widget'  => substr_count( $html, 'raw-addons-product-images' ),
+	'images main'    => substr_count( $html, 'rpi-main-image' ),
+	'images thumbs'  => substr_count( $html, 'data-rpi-thumb' ),
+	'images expand'  => substr_count( $html, 'rpi-expand' ),
+	'images holder'  => substr_count( $html, 'rpi-placeholder' ),
+	// Reviews. `comments_template()` bails unless the main query is singular or
+	// $withcomments is set — WooFns::with_product_comments() sets it, so the
+	// review list *does* render headlessly. What will be missing under wp-cli
+	// is anything depending on the theme: the template is chosen through the
+	// `comments_template` filter, and the widget adds WooCommerce's own loader
+	// when the theme has not. `review form 0` is normal for a product nobody
+	// has bought when the shop requires a verified purchase.
+	'rating summary' => substr_count( $html, 'rpr-summary' ),
+	'rating stars'   => substr_count( $html, 'star-rating' ),
+	'rating bars'    => substr_count( $html, 'rpr-bar-row' ),
+	'reviews block'  => substr_count( $html, 'woocommerce-Reviews' ),
+	'review items'   => substr_count( $html, 'comment_container' ),
+	'review noreply' => substr_count( $html, 'woocommerce-noreviews' ),
+	'review form'    => substr_count( $html, 'review_form' ),
+	// Product tabs. Renders headlessly for the same reason the Reviews widget
+	// does — with_product_comments() sets $withcomments. `tab panels` counts
+	// what WooCommerce's own `woocommerce_product_tabs` filter returned for
+	// this product, so 0 means the product has no description, no attributes
+	// and no open reviews, not that the widget is broken.
+	'tabs widget'    => substr_count( $html, 'raw-addons-product-tabs' ),
+	'tab titles'     => substr_count( $html, 'rpt-nav-title' ),
+	'tab acc titles' => substr_count( $html, 'rpt-acc-title' ),
+	'tab panels'     => substr_count( $html, 'rpt-panel ' ),
+	'tab woo panels' => substr_count( $html, 'woocommerce-Tabs-panel--' ),
+	// Related products. Renders headlessly — no cart needed. The cards are the
+	// shared ones, so `product cards` at the top of this list counts them too;
+	// these markers are about the relation itself. `related cards 0` on the
+	// `related` relation usually means the product shares no category or tag
+	// with anything else, which is WooCommerce's own rule, not a fault here.
+	'related widget' => substr_count( $html, 'raw-addons-product-related' ),
+	'related head'   => substr_count( $html, 'rrp-heading' ),
+	'related cards'  => substr_count( $html, '<div class="rpg-item' ),
+	// Login form. Needs no plugin and no cart, so it renders headlessly — but
+	// wp-cli has no logged-in user, so this always shows the *form*, never the
+	// signed-in message. `login filters` counts the three login_form_* hook
+	// points only when something is hooked to them; 0 is normal on a site with
+	// no captcha plugin and says nothing about whether they are applied.
+	'login form'     => substr_count( $html, 'raw-addons-login-form' ),
+	'login fields'   => substr_count( $html, 'class="raf-input"' ),
+	'login submit'   => substr_count( $html, 'raf-submit' ),
+	'login ajax'     => substr_count( $html, 'data-raf-ajax' ),
+	'login links'    => substr_count( $html, 'raf-links' ),
+	'login signedin' => substr_count( $html, 'raf-signed-in' ),
 ];
 
 foreach ( $markers as $label => $count ) {
