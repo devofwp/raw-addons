@@ -197,6 +197,27 @@ cmd_checks() {
 	# read.
 	php "$PLUGIN_DIR/features/new-widgets/test-hookscope.php" "$( find_wp_root )" | tail -n 3 || fail=1
 
+	echo
+	echo "--- account-form hook scopes (executed) ---"
+	# The same trick for the two account endpoints that change a global filter
+	# for the duration of one call: the registration email suppression and the
+	# reset-link rewrite, each held up for exactly one call and then put back,
+	# including when somebody else's hook throws.
+	php "$PLUGIN_DIR/features/new-widgets/test-auth-scope.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- account forms (contracts with WordPress) ---"
+	python3 "$PLUGIN_DIR/features/new-widgets/check-auth-forms.py" || fail=1
+
+	echo
+	echo "--- menu family (executed: walker, render, shared trait) ---"
+	# The walker's whole claim is "adds one button, changes nothing else", which
+	# is a claim about core's code — and core's walker loads standalone, so it
+	# is tested rather than argued. The trait's claim is that every selector it
+	# emits is keyed on the family scope class, which is what makes one set of
+	# controls serve both menu widgets.
+	php "$PLUGIN_DIR/features/new-widgets/test-menu.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
 	return "$fail"
 }
 

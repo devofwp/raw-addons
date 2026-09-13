@@ -1,0 +1,244 @@
+// Menu list — the part every menu widget shares.
+//
+// Nav Menu and Mobile Menu are the same WordPress menu with different chrome:
+// one lays it out in a row, the other slides it in from the edge of the screen.
+// The list reset, the links, the disclosure arrow and the submenus are
+// identical in both, so they live here keyed on `.raw-addons-menu-scope` — the
+// class every menu widget puts on its wrapper, and the class `MenuFieldsTrait`
+// keys all of its style selectors on.
+//
+// A block partial pulls it in with `@use '../components/menu-list';` and is
+// then left with only its own chrome.
+//
+// The `<ul>` is WordPress's, so most of what is here is undoing what themes do
+// to `.menu`, `.sub-menu` and their list items — every theme styles those, and
+// a widget that does not reset them inherits the theme's header rather than the
+// designer's.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had. The `--rnm-*` prefix is the *family's*, not
+// one widget's — a widget's own chrome gets its own prefix.
+
+// The editor-only "there is no menu to show" placeholder.
+.raw-addons-menu-notice {
+	padding: 12px 16px;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	opacity: .75;
+	font-size: 13px;
+}
+
+.raw-addons-menu-scope {
+	--rnm-align: flex-start;
+	--rnm-item-grow: 0;
+	--rnm-item-gap: 4px;
+	--rnm-arrow-size: 12px;
+	--rnm-submenu-width: 220px;
+	--rnm-submenu-bg: #fff;
+	--rnm-toggle-size: 22px;
+	--rnm-toggle-display: none;
+	--rnm-list-display: flex;
+	--rnm-panel-bg: #fff;
+	--rnm-speed: 200ms;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: var(--rnm-align);
+
+	// -----------------------------------------------------------------------
+	// Lists — the theme reset, and the row itself
+	// -----------------------------------------------------------------------
+	.rnm-list,
+	.rnm-submenu {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rnm-list {
+		display: var(--rnm-list-display);
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--rnm-item-gap);
+		width: 100%;
+		justify-content: var(--rnm-align);
+	}
+
+	li {
+		position: relative;
+		margin: 0;
+		list-style: none;
+	}
+
+	.rnm-list > li {
+		flex-grow: var(--rnm-item-grow);
+		display: flex;
+		align-items: center;
+	}
+
+	a {
+		display: block;
+		text-decoration: none;
+		line-height: 1.4;
+	}
+
+	.rnm-list > li > a {
+		flex: 1 1 auto;
+	}
+
+	// -----------------------------------------------------------------------
+	// The disclosure button
+	// -----------------------------------------------------------------------
+	.rnm-arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		padding: 0 6px;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font-size: var(--rnm-arrow-size);
+		line-height: 1;
+		transition: transform var(--rnm-speed) ease;
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+
+		&[aria-expanded="true"] {
+			transform: rotate(180deg);
+		}
+	}
+
+	// The fallback when no icon is chosen: a caret drawn from two borders, so
+	// the button is never empty on screen.
+	.rnm-caret {
+		display: inline-block;
+		width: .5em;
+		height: .5em;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(45deg) translate(-.15em, -.15em);
+	}
+
+	// -----------------------------------------------------------------------
+	// The toggle
+	//
+	// Shared because both menu widgets have one; *when* it is visible is not,
+	// and each widget sets `display` for itself. The icon swap is here because
+	// both icons ship in the markup and neither widget should have to restate
+	// the rule that hides one of them.
+	// -----------------------------------------------------------------------
+	.rnm-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		line-height: 1;
+		font-size: var(--rnm-toggle-size);
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+
+	.rnm-toggle-text {
+		font-size: .7em;
+	}
+
+	.rnm-icon-close {
+		display: none;
+	}
+
+	&.is-open .rnm-icon-open {
+		display: none;
+	}
+
+	&.is-open .rnm-icon-close {
+		display: inline-flex;
+	}
+
+	// -----------------------------------------------------------------------
+	// Submenus
+	//
+	// Hidden with `visibility` rather than `display`, so the dropdown can fade
+	// and — more importantly — so its links leave the tab order while closed.
+	// A keyboard user tabbing through an invisible submenu is the bug this
+	// avoids.
+	// -----------------------------------------------------------------------
+	.rnm-submenu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 99;
+		min-width: var(--rnm-submenu-width);
+		background-color: var(--rnm-submenu-bg);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(6px);
+		transition: opacity var(--rnm-speed) ease, transform var(--rnm-speed) ease, visibility var(--rnm-speed);
+	}
+
+	// Second level and deeper fly out sideways rather than stacking on top of
+	// their parent.
+	.rnm-submenu .rnm-submenu {
+		top: 0;
+		left: 100%;
+	}
+
+	.rnm-submenu > li {
+		display: flex;
+		align-items: center;
+	}
+
+	.rnm-submenu > li > a {
+		flex: 1 1 auto;
+	}
+
+	// Opened by the button — the only route that works on a touch screen.
+	li.is-expanded > .rnm-submenu {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	// …and, on a pointer device, by hovering or by tabbing into the item. Both
+	// are gated on `:not(.is-collapsed)`, a class the script puts on the widget
+	// whenever the toggle is actually visible: inside the collapsed panel the
+	// submenus are an accordion, and a hover-opened flyout there would sit on
+	// top of the rest of the menu.
+	&.open-hover:not(.is-collapsed) {
+		@media (hover: hover) {
+			.rnm-list li:hover > .rnm-submenu {
+				opacity: 1;
+				visibility: visible;
+				transform: none;
+			}
+		}
+
+		.rnm-list li:focus-within > .rnm-submenu {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+		}
+	}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-menu-scope .rnm-submenu,
+	.raw-addons-menu-scope .rnm-arrow {
+		transition: none;
+	}
+}

@@ -3,9 +3,14 @@
  * Style controls shared by the account form widgets.
  *
  * Login, Registration and Password Reset are three different forms with the
- * same parts: a stack of labelled fields, a submit button, a row of links and a
- * message area. Those four sections live here so the three widgets cannot drift
- * apart, and so a site using two of them gets the same controls in both.
+ * same parts: a form box, a stack of labelled fields, a submit button, a row of
+ * links and a message area. Those five style sections live here — plus the
+ * content controls for the "already signed in" state, which every account form
+ * needs — so the widgets cannot drift apart, and so a site using two of them
+ * gets the same controls in both.
+ *
+ * The CSS half of the same split is `src/sass/components/_auth-form.scss`, and
+ * the signed-in markup is `templates/elementor/auth-parts/signed-in.php`.
  *
  * **Nothing here conditions on a control the widget must supply**, so it can be
  * used on its own — the lesson `WooPageStyleTrait` learned the hard way.
@@ -58,13 +63,164 @@ trait AuthFormTrait {
 	}
 
 	/**
-	 * All four shared sections. A widget calls this once.
+	 * All five shared style sections. A widget calls this once.
 	 */
 	protected function auth_style_sections() {
+		$this->style_auth_box_section();
 		$this->style_auth_fields_section();
 		$this->style_auth_button_section();
 		$this->style_auth_links_section();
 		$this->style_auth_message_section();
+	}
+
+	// -------------------------------------------------------------------------
+	// The "already signed in" state — content controls
+	//
+	// Shared because every account form has the same problem: somebody who is
+	// already signed in has no business being shown a login or a registration
+	// form, and the person *editing* the page is always signed in, so this is
+	// also what the Elementor canvas shows.
+	//
+	// The markup is shared too — `templates/elementor/auth-parts/signed-in.php`.
+	// -------------------------------------------------------------------------
+
+	/**
+	 * @param string $default_text   The message, which differs per form only in
+	 *                               wording. `%s` is the display name.
+	 * @param string $default_action What a signed-in visitor sees by default.
+	 *                               `message` for the forms a signed-in visitor
+	 *                               has no business using, `form` for the ones
+	 *                               they might — resetting your own password
+	 *                               while signed in is perfectly ordinary.
+	 */
+	protected function auth_logged_in_section( string $default_text = '', string $default_action = 'message' ) {
+		$this->start_controls_section(
+			'sec_logged_in',
+			[
+				'label' => esc_html__( 'Already Signed In', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->add_control(
+			'logged_in_note',
+			[
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'What a visitor who is already signed in sees instead of the form. You are signed in while editing, so this is what the editor shows.', 'raw-addons' ),
+				'content_classes' => 'elementor-descriptor',
+			]
+		);
+
+		$this->add_control(
+			'logged_in_action',
+			[
+				'label'   => esc_html__( 'Show', 'raw-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => $default_action,
+				'options' => [
+					'message' => esc_html__( 'A message and a log-out link', 'raw-addons' ),
+					'hide'    => esc_html__( 'Nothing at all', 'raw-addons' ),
+					'form'    => esc_html__( 'The form anyway', 'raw-addons' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'logged_in_text',
+			[
+				'label'       => esc_html__( 'Message', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => $default_text ? $default_text : esc_html__( 'You are signed in as %s.', 'raw-addons' ),
+				'description' => esc_html__( '%s is replaced with the display name.', 'raw-addons' ),
+				'condition'   => [ 'logged_in_action' => 'message' ],
+			]
+		);
+
+		$this->add_control(
+			'label_logout',
+			[
+				'label'     => esc_html__( 'Log Out Text', 'raw-addons' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => esc_html__( 'Log out', 'raw-addons' ),
+				'condition' => [ 'logged_in_action' => 'message' ],
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	// -------------------------------------------------------------------------
+	// The form box
+	// -------------------------------------------------------------------------
+
+	protected function style_auth_box_section() {
+		$this->start_controls_section(
+			'sec_style_form',
+			[
+				'label' => esc_html__( 'Form', 'raw-addons' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'form_max_width',
+			[
+				'label'      => esc_html__( 'Maximum Width', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range'      => [
+					'px' => [ 'min' => 200, 'max' => 900 ],
+					'%'  => [ 'min' => 20, 'max' => 100 ],
+				],
+				'default'    => [ 'unit' => '%', 'size' => 100 ],
+				'selectors'  => [ $this->auth_sel() => '--raf-max-width: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'form_align',
+			[
+				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => [
+					'flex-start' => [
+						'title' => esc_html__( 'Left', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center'     => [
+						'title' => esc_html__( 'Center', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'flex-end'   => [
+						'title' => esc_html__( 'Right', 'raw-addons' ),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'default'   => 'flex-start',
+				'selectors' => [ $this->auth_sel() => '--raf-align: {{VALUE}};' ],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'logged_in_typo',
+				'label'     => esc_html__( 'Signed-In Message Typography', 'raw-addons' ),
+				'selector'  => $this->auth_sel( '.raf-signed-in' ),
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'logged_in_color',
+			[
+				'label'     => esc_html__( 'Signed-In Message Color', 'raw-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [ $this->auth_sel( '.raf-signed-in' ) => 'color: {{VALUE}};' ],
+			]
+		);
+
+		$this->end_controls_section();
 	}
 
 	// -------------------------------------------------------------------------

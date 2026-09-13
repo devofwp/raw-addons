@@ -1,0 +1,293 @@
+// Search Form Widget
+//
+// Three layouts out of one piece of markup: a field with a button, an icon that
+// expands into a field, and an icon that opens a full-screen overlay. Only the
+// wrapper class differs between them, so the form, the field and the button are
+// styled once.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had.
+
+// Page scroll lock for the overlay. A class on <body> rather than an inline
+// style, so two widgets opening and closing cannot stomp on each other's saved
+// value. It is a *different* class from the cart widgets' lock on purpose:
+// each family answers "is any of mine still open?" for itself, and two rules
+// both setting `overflow: hidden` compose correctly — whichever is on wins.
+body.raw-addons-search-locked {
+	overflow: hidden;
+}
+
+.raw-addons-search-form {
+	--rsf-max-width: 100%;
+	--rsf-align: flex-start;
+	--rsf-gap: 8px;
+	--rsf-toggle-size: 18px;
+	--rsf-button-icon: 1em;
+	--rsf-expand-width: 260px;
+	--rsf-overlay-bg: rgba(0, 0, 0, .92);
+	--rsf-overlay-width: 600px;
+	--rsf-speed: 280ms;
+
+	display: flex;
+	justify-content: var(--rsf-align);
+	align-items: center;
+
+	// -----------------------------------------------------------------------
+	// The form itself — shared by all three layouts
+	// -----------------------------------------------------------------------
+	.rsf-form {
+		display: flex;
+		align-items: stretch;
+		gap: var(--rsf-gap);
+		width: 100%;
+		margin: 0;
+	}
+
+	.rsf-field {
+		display: flex;
+		align-items: stretch;
+		flex: 1 1 auto;
+		min-width: 0;
+		border: 1px solid currentColor;
+		overflow: hidden;
+	}
+
+	.rsf-input {
+		flex: 1 1 auto;
+		min-width: 0;
+		width: 100%;
+		margin: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+
+		// Themes and browsers both style the search field; these three are the
+		// ones that break the row rather than merely recolour it.
+		&:focus {
+			outline: none;
+			box-shadow: none;
+		}
+
+		// WebKit draws its own clear button, which lands on top of a submit
+		// button placed inside the field.
+		&::-webkit-search-cancel-button {
+			-webkit-appearance: none;
+			appearance: none;
+		}
+	}
+
+	.rsf-submit {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		flex: 0 0 auto;
+		border: 0;
+		cursor: pointer;
+		line-height: 1;
+
+		.rsf-submit-icon {
+			display: inline-flex;
+			font-size: var(--rsf-button-icon);
+
+			svg {
+				width: 1em;
+				height: 1em;
+				fill: currentColor;
+			}
+		}
+	}
+
+	// A button inside the field must not carry the field's own inset padding
+	// twice, and must not draw a second background over the field's corners.
+	&.button-inside .rsf-field .rsf-submit {
+		background-color: transparent;
+		border-radius: 0;
+	}
+
+	.rsf-label {
+		display: block;
+		margin: 0 0 6px;
+	}
+
+	// Kept for screen readers rather than removed — a field with no accessible
+	// name is not an improvement over an ugly one. `screen-reader-text` is on
+	// the element too, so a theme that defines it agrees with this; this rule
+	// is here because plenty of themes do not.
+	.rsf-label-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.rsf-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		line-height: 1;
+		font-size: var(--rsf-toggle-size);
+
+		svg {
+			width: 1em;
+			height: 1em;
+			fill: currentColor;
+		}
+	}
+
+	// Both icons ship in the markup and are swapped here, so opening and
+	// closing needs nothing from the server.
+	.rsf-icon-close {
+		display: none;
+	}
+
+	&.is-open .rsf-icon-open {
+		display: none;
+	}
+
+	&.is-open .rsf-icon-close {
+		display: inline-flex;
+	}
+
+	// -----------------------------------------------------------------------
+	// Classic — the panel is not a panel, it is just the form
+	// -----------------------------------------------------------------------
+	&.layout-classic {
+		.rsf-panel,
+		.rsf-panel-inner {
+			width: 100%;
+			max-width: var(--rsf-max-width);
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Expand — an icon with a field that grows out of it
+	//
+	// The closed panel is `visibility: hidden` rather than zero-width alone,
+	// which is what keeps the input out of the tab order: a keyboard user
+	// tabbing into an invisible search field is the bug this avoids, and it is
+	// also what stops the browser being asked to focus a `required` field it
+	// cannot show.
+	// -----------------------------------------------------------------------
+	&.layout-expand {
+		position: relative;
+		display: inline-flex;
+		justify-content: flex-start;
+
+		.rsf-panel {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			z-index: 5;
+			width: 0;
+			visibility: hidden;
+			overflow: hidden;
+			transition: width var(--rsf-speed) ease, visibility var(--rsf-speed);
+		}
+
+		&.expand-left .rsf-panel {
+			right: 100%;
+			margin-right: var(--rsf-gap);
+		}
+
+		&.expand-right .rsf-panel {
+			left: 100%;
+			margin-left: var(--rsf-gap);
+		}
+
+		&.is-open .rsf-panel {
+			width: var(--rsf-expand-width);
+			visibility: visible;
+		}
+
+		.rsf-panel-inner {
+			width: var(--rsf-expand-width);
+		}
+	}
+
+	// -----------------------------------------------------------------------
+	// Overlay — the panel covers the viewport
+	//
+	// Rendered inside the widget wrapper rather than moved to <body>, matching
+	// the off-canvas and side-cart widgets, so every `{{WRAPPER}} …` style
+	// selector keeps working. The cost is the standard `position: fixed`
+	// caveat: an ancestor with a transform, filter or perspective becomes the
+	// containing block and the overlay positions against it instead of the
+	// viewport.
+	// -----------------------------------------------------------------------
+	&.layout-overlay {
+		display: inline-flex;
+
+		.rsf-panel {
+			position: fixed;
+			inset: 0;
+			z-index: 9998;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity var(--rsf-speed) ease, visibility var(--rsf-speed);
+		}
+
+		&.is-open .rsf-panel {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.rsf-backdrop {
+			position: absolute;
+			inset: 0;
+			background-color: var(--rsf-overlay-bg);
+		}
+
+		.rsf-panel-inner {
+			position: relative;
+			z-index: 1;
+			width: var(--rsf-overlay-width);
+			max-width: 90vw;
+		}
+
+		.rsf-overlay-title {
+			margin: 0 0 16px;
+			color: #fff;
+		}
+
+		.rsf-close {
+			position: absolute;
+			top: -48px;
+			right: 0;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border: 0;
+			background: transparent;
+			color: #fff;
+			cursor: pointer;
+			font-size: var(--rsf-toggle-size);
+			line-height: 1;
+
+			svg {
+				width: 1em;
+				height: 1em;
+				fill: currentColor;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-search-form.layout-expand .rsf-panel,
+	.raw-addons-search-form.layout-overlay .rsf-panel {
+		transition: none;
+	}
+}

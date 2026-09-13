@@ -10,7 +10,6 @@
 namespace RawAddons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
-use Elementor\Group_Control_Typography;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Ajax\LoginAjax;
 use RawAddons\Elementor\FieldsTraits\AuthFormTrait;
@@ -58,9 +57,9 @@ class LoginForm extends ElementorBase {
 	protected function register_controls() {
 		$this->form_section();
 		$this->text_section();
-		$this->logged_in_section();
+		// Shared with every other account form — same controls, same ids.
+		$this->auth_logged_in_section();
 
-		$this->style_form_section();
 		$this->auth_style_sections();
 	}
 
@@ -265,141 +264,13 @@ class LoginForm extends ElementorBase {
 		$this->end_controls_section();
 	}
 
-	protected function logged_in_section() {
-		$this->start_controls_section(
-			'sec_logged_in',
-			[
-				'label' => esc_html__( 'Already Signed In', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
-			]
-		);
-
-		$this->add_control(
-			'logged_in_note',
-			[
-				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => esc_html__( 'What a visitor who is already signed in sees instead of the form. You are signed in while editing, so this is what the editor shows.', 'raw-addons' ),
-				'content_classes' => 'elementor-descriptor',
-			]
-		);
-
-		$this->add_control(
-			'logged_in_action',
-			[
-				'label'   => esc_html__( 'Show', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'message',
-				'options' => [
-					'message' => esc_html__( 'A message and a log-out link', 'raw-addons' ),
-					'hide'    => esc_html__( 'Nothing at all', 'raw-addons' ),
-					'form'    => esc_html__( 'The form anyway', 'raw-addons' ),
-				],
-			]
-		);
-
-		$this->add_control(
-			'logged_in_text',
-			[
-				'label'       => esc_html__( 'Message', 'raw-addons' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'You are signed in as %s.', 'raw-addons' ),
-				'description' => esc_html__( '%s is replaced with the display name.', 'raw-addons' ),
-				'condition'   => [ 'logged_in_action' => 'message' ],
-			]
-		);
-
-		$this->add_control(
-			'label_logout',
-			[
-				'label'     => esc_html__( 'Log Out Text', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Log out', 'raw-addons' ),
-				'condition' => [ 'logged_in_action' => 'message' ],
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
 	// -------------------------------------------------------------------------
 	// Style controls
+	//
+	// All of them come from AuthFormTrait — the form box, the fields, the
+	// button, the links and the messages are identical across the account
+	// forms, so there is nothing login-specific left to register here.
 	// -------------------------------------------------------------------------
-
-	protected function style_form_section() {
-		$this->start_controls_section(
-			'sec_style_form',
-			[
-				'label' => esc_html__( 'Form', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_responsive_control(
-			'form_max_width',
-			[
-				'label'      => esc_html__( 'Maximum Width', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', '%' ],
-				'range'      => [
-					'px' => [ 'min' => 200, 'max' => 900 ],
-					'%'  => [ 'min' => 20, 'max' => 100 ],
-				],
-				'default'    => [ 'unit' => '%', 'size' => 100 ],
-				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-login-form' => '--raf-max-width: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'form_align',
-			[
-				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => [
-					'flex-start' => [
-						'title' => esc_html__( 'Left', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-left',
-					],
-					'center'     => [
-						'title' => esc_html__( 'Center', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-center',
-					],
-					'flex-end'   => [
-						'title' => esc_html__( 'Right', 'raw-addons' ),
-						'icon'  => 'eicon-text-align-right',
-					],
-				],
-				'default'   => 'flex-start',
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-login-form' => '--raf-align: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'      => 'logged_in_typo',
-				'label'     => esc_html__( 'Signed-In Message Typography', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .raw-addons-login-form .raf-signed-in',
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_control(
-			'logged_in_color',
-			[
-				'label'     => esc_html__( 'Signed-In Message Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .raw-addons-login-form .raf-signed-in' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->end_controls_section();
-	}
 
 	// -------------------------------------------------------------------------
 	// Render
@@ -427,6 +298,11 @@ class LoginForm extends ElementorBase {
 			'action' => LoginAjax::ACTION,
 			'nonce'  => wp_create_nonce( RawAddons()->nonceText ),
 		];
+
+		// The snapshot the shared signed-in partial is forwarded. Never
+		// get_defined_vars() — get_template() extract()s into a scope that
+		// already holds $template_name, and the include would recurse.
+		$settings['_settings'] = $settings;
 
 		Fns::get_template( 'elementor/login-form/default', $settings );
 	}

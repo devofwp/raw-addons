@@ -9,6 +9,7 @@
 
 namespace RawAddons\Ajax;
 
+use RawAddons\Helper\AuthFns;
 use RawAddons\Traits\SingletonTraits;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -122,7 +123,7 @@ class LoginAjax {
 		wp_send_json_success(
 			[
 				'message'  => __( 'Signed in. One moment…', 'raw-addons' ),
-				'redirect' => $this->safe_redirect( $redirect ),
+				'redirect' => AuthFns::safe_redirect( $redirect ),
 			]
 		);
 	}
@@ -154,22 +155,5 @@ class LoginAjax {
 		// (wp_kses_post on the way out of the JS side) but a raw error with no
 		// message at all must still say something.
 		return $message ? wp_kses_post( $message ) : __( 'Sign in failed. Please try again.', 'raw-addons' );
-	}
-
-	/**
-	 * Where to send the visitor once they are in.
-	 *
-	 * `wp_validate_redirect()` refuses any host but this one, falling back to
-	 * the home page — without it a tampered `redirect_to` would make every
-	 * login form on the site an open redirect.
-	 */
-	private function safe_redirect( string $redirect ): string {
-		$fallback = home_url( '/' );
-
-		if ( '' === $redirect ) {
-			return $fallback;
-		}
-
-		return wp_validate_redirect( $redirect, $fallback );
 	}
 }

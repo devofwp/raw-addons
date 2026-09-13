@@ -13,12 +13,12 @@ widget those plugins ship that this plugin does **not** have.
 | Phase | Focus | Done | Total |
 |---|---|---|---|
 | 1 | WooCommerce | 18 | 18 |
-| 2 | Forms | 1 | 11 |
-| 3 | Theme Builder / Dynamic | 0 | 19 |
+| 2 | Forms | 4 | 11 |
+| 3 | Theme Builder / Dynamic | 2 | 19 |
 | 4 | Utility & Content | 0 | 33 |
 | 5 | Feeds & Integrations | 0 | 15 |
 | 6 | Data & Charts | 0 | 8 |
-| | **Total** | **19** | **104** |
+| | **Total** | **24** | **104** |
 
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` complete
 
@@ -1720,28 +1720,45 @@ verified in a browser — the Local site has been stopped since W-04. The
 first session with a running site should work through the phase from W-04
 onwards rather than starting Phase 2.
 
-## Phase 2 — Forms (1/11)
+## Phase 2 — Forms (4/11)
 
-> **Six of these need a plugin that is not installed.** W-19–W-24 style CF7,
-> WPForms, Gravity, Fluent, Ninja and Formidable, and a styler is nothing but
-> selectors — with the plugin absent there is no way to check a single one of
-> them, and this project has verified every widget against the target plugin's
-> own source. W-25 needs a Mailchimp API key. **W-26–W-29 need nothing but
-> WordPress**, which is why W-26 was built first. Install the form plugin you
-> want before picking one of W-19–W-24.
+> **Everything buildable in this phase is built.** W-26–W-29 needed nothing but
+> WordPress and are done. The seven left all need something this site has not
+> got: W-19–W-24 style CF7, WPForms, Gravity, Fluent, Ninja and Formidable, and
+> a styler is nothing but selectors — with the plugin absent there is no way to
+> check a single one of them, and this project has verified every widget against
+> the target plugin's own source. W-25 needs a Mailchimp API key.
 >
-> **Account-form foundation** — built with W-26 and meant for W-27 (Registration)
-> and W-28 (Password Reset), which are the same form with different fields:
+> **So the next session should start Phase 3**, unless a form plugin has been
+> installed in the meantime — check `wp-content/plugins/` before assuming.
+>
+> **Account-form foundation** — started by W-26, extracted by W-27, finished by
+> W-28. The family is complete: Login, Registration and Password Reset:
 >
 > | File | Role |
 > |---|---|
-> | `app/Elementor/FieldsTraits/AuthFormTrait.php` | Field, button, link and message style sections |
-> | `src/sass/components/` — none yet | W-27 should pull the shared layout out of `_login-form.scss` |
+> | `app/Elementor/FieldsTraits/AuthFormTrait.php` | The form-box, field, button, link and message style sections, **and** the "already signed in" content controls |
+> | `app/Helper/AuthFns.php` | The honeypot name, the one refusal message, and `safe_redirect()` — the three things every account endpoint needs |
+> | `src/sass/components/_auth-form.scss` | The row stack, labels, button, links, message box, honeypot, the finished-form state and every `--raf-*` default |
+> | `templates/elementor/auth-parts/signed-in.php` | The signed-in message and its log-out link |
+> | `templates/elementor/auth-parts/honeypot.php` | The honeypot field, named from `AuthFns::HONEYPOT` |
+> | `src/js/elementor-features/modules/auth-form.js` | One delegated submit listener for every account form |
+> | `features/new-widgets/test-auth-scope.php` | **Executed** — both endpoints' hook scopes, against the real WordPress hook API |
+> | `features/new-widgets/check-auth-forms.py` | The family's contracts with WordPress: field names, action URLs, extension points, delegation, redirects |
 >
 > Every account-form widget's wrapper carries **`raw-addons-auth-scope`**; the
-> trait keys every selector on it. Nothing in the trait conditions on a control
-> the widget must supply, so it can be used on its own — the lesson
-> `WooPageStyleTrait` learned the hard way in W-16.
+> trait and the component key every selector on it. Nothing in the trait
+> conditions on a control the widget must supply, so it can be used on its own —
+> the lesson `WooPageStyleTrait` learned the hard way in W-16.
+>
+> The shared module tells three shapes of success apart from the response alone:
+> a `redirect` means "go there", `done` means "this form is finished, read the
+> message" (the fields are hidden, not the form — the message lives inside it),
+> and neither means "stay, you may submit again".
+>
+> A fourth account widget should need only its own fields, its own endpoint and
+> its own block SCSS. Add it to `FORMS` in `check-auth-forms.py` at the same
+> time; that is what makes its WordPress contract checkable.
 
 - [ ] **W-19 · Contact Form 7 Styler**
 - [ ] **W-20 · WPForms Styler**
@@ -1862,14 +1879,657 @@ onwards rather than starting Phase 2.
     **One of those checks reported a false positive** — it matched
     `wp_check_password` inside a comment — and was re-run with comments stripped,
     the same fix the repeater namespace needed in W-14.
-- [ ] **W-27 · Registration Form**
-- [ ] **W-28 · Password Reset Form**
-- [ ] **W-29 · Search Form** — non-Ajax, header style
+- [x] **W-27 · Registration Form**
+  - Files: `app/Elementor/Widgets/RegistrationForm.php`,
+    `app/Ajax/RegisterAjax.php` (new endpoint, registered in `Init::_init()`),
+    `templates/elementor/registration-form/default.php`,
+    `src/sass/blocks/_registration-form.scss`,
+    plus an executable test of its hook scope — written as
+    `features/new-widgets/test-register-scope.php` and **renamed to
+    `test-auth-scope.php` by W-28**, which gave it a second thing to test.
+  - **Plus the account-form foundation this widget forced out of W-26** (second
+    widget in the family → extract, per the guide):
+    `src/sass/components/_auth-form.scss`,
+    `templates/elementor/auth-parts/signed-in.php`,
+    `src/js/elementor-features/modules/auth-form.js` (was `login-form.js`),
+    and two more sections in `AuthFormTrait` — `style_auth_box_section()` and
+    `auth_logged_in_section()`. **W-26 was refactored onto all of it**: the
+    Login Form now registers *no* style controls of its own and its SCSS is
+    down to the one thing only it has, its inline layout.
+  - A styleable WordPress sign-up form: username and email always, optional
+    first/last name, an optional password pair, an optional consent checkbox
+    with a link to a terms page, a link back to the login page, stacked or
+    two-column, and an account created without a page reload.
+  - **The account is created by `register_new_user()` and nothing else.** That
+    one call is what runs `register_post` and the `registration_errors` filter —
+    where every captcha, anti-spam and "who may register" plugin lives — what
+    sends the notification emails, and what fires `register_new_user` for
+    anything building profiles. Validating username and email here and calling
+    `wp_insert_user()` would skip all of it and nothing would report it. Same
+    rule W-26 wrote down for `wp_signon()`.
+  - Things worth not rediscovering:
+    - **`register_new_user()` does not check `users_can_register`.**
+      wp-login.php checks it before calling, so an endpoint that forgets is an
+      open registration form on a site that has registration switched off. The
+      widget checks it too, to decide what to render.
+    - **It is not the multisite sign-up flow either.** wp-login.php redirects to
+      wp-signup.php on multisite, where registration is governed by the network
+      `registration` option rather than by `users_can_register`. The endpoint
+      refuses rather than quietly creating a single-site user under rules it was
+      never checked against.
+    - **It cannot take a password** — it generates one and emails a link to set
+      it. The password the visitor chose is applied with `wp_set_password()`
+      straight afterwards, which also blanks `user_activation_key`, so the link
+      in that email cannot still be used. (The first design filtered
+      `random_password` instead. It works — `wp_generate_password()` really does
+      apply that filter — but any *other* `wp_generate_password()` call made by
+      a `register_post` callback would have eaten the injection and the visitor
+      would have been left unable to log in. Setting the password afterwards has
+      no such race.)
+    - **`default_password_nag` has to be deleted when the visitor chose the
+      password.** `register_new_user()` sets it unconditionally, and wp-admin
+      then nags every new member about an auto-generated password they never
+      had.
+    - **WordPress's new-account email is a link to *set* a password**, which is
+      exactly the wrong thing to send somebody who has just chosen one. It is
+      suppressed with the `wp_send_new_user_notification_to_user` filter, held
+      up through `HookScope` for the duration of the one call and put back in a
+      `finally` — the admin's copy is untouched, and a control turns it back on.
+      This is the widget's only novel control flow and it is the one thing here
+      that is actually **executed**: `test-auth-scope.php` (then named
+      `test-register-scope.php`) runs
+      `create_user()` against the real hook API with a stubbed
+      `register_new_user()` and asserts a hash of the whole `$wp_filter` table
+      before and after, including the case where somebody else's hook throws
+      (12 assertions, all passing). No database needed.
+    - **Auto-login is only offered when the visitor chose a password**, because
+      otherwise there is nothing to sign in *with* — the control conditions on
+      `show_password` and the endpoint checks the same thing rather than
+      trusting the flag. It signs in through `wp_signon()`, so a two-factor or
+      role-restriction plugin still gets its say; if it refuses, the account
+      still exists and the visitor is told to sign in, which is the honest
+      outcome rather than setting an auth cookie by hand and bypassing the
+      plugin that just said no.
+    - **Only a signed-in visitor is redirected.** Sending somebody who still has
+      to read their email off to another page takes the message that says so off
+      the screen. The module tells the two shapes of success apart by whether
+      the response carried a `redirect` — which is the whole reason it is now
+      shared with the login form rather than copied.
+    - **A registration form cannot hide whether an account exists**, unlike a
+      login form. "That username is taken" is what the visitor needs to hear, so
+      there is no generic-error control here and W-26's enumeration reasoning
+      deliberately does not carry over.
+    - **The four widget flags travel with the request and are therefore
+      attacker-controlled** (`has_password`, `auto_login`, `notify_user`,
+      `terms_required`) — the W-07 problem, but contained rather than validated:
+      none of them reaches a query or widens what is created. The worst a
+      crafted request achieves is registering the way a *differently configured*
+      widget would have. The consent checkbox is a consent affordance and a
+      record (`rawadd_terms_accepted` user meta), not a security control, and no
+      client-rendered checkbox on any plugin can be more than that. Said out
+      loud in the class docblock rather than implied.
+    - **The honeypot is moved off screen, not `display: none`d** (some bots skip
+      hidden fields), is `tabindex="-1"` and `aria-hidden`, and a filled one is
+      answered with the ordinary failure message — telling it apart would only
+      tell whoever wrote the bot which field to leave alone. Its name lives in
+      one constant (`RegisterAjax::HONEYPOT`) that the widget passes to the
+      template, so the two ends cannot drift.
+    - **Registration being closed is a frontend refusal, not an editing one.**
+      The canvas renders the form anyway with an editor-only note saying why —
+      the same accommodation W-13 makes for an empty cart. A designer who cannot
+      see the form cannot style it.
+    - **The field names are literal strings, but not in an `input` tag.** Six
+      near-identical fields go through one closure, which is how the
+      `placeholder`/`required`/`autocomplete` handling stops drifting between
+      them — but it means a grep for `name="user_login"` finds nothing in the
+      template. The consistency check had to learn to read `'name' => '…'` as
+      well; a future ad-hoc grep will not. (The rendered HTML does contain the
+      literal, which is what `dev.sh render`'s marker counts.)
+    - **`novalidate` is on the form, matching wp-login.php**, so the `required`
+      attributes do not block submission — every check is the server's. They are
+      kept for the accessibility semantics.
+    - `js_map` is one slug per widget and both account widgets now point at
+      `auth-form`, so leaving *either* enabled ships the script for both — the
+      same many-to-one shape the saved-list and chart widgets use.
+    - The refactor of W-26 changed its compiled CSS in exactly one way beyond
+      the scope-class rename: `.raf-remember input` gained `flex: 0 0 auto`, so
+      the remember-me checkbox can no longer be squeezed by a long label. Proved
+      by diffing the pre-extraction stylesheet against the new one with the
+      scope class substituted back — everything else was additive selectors that
+      the login form does not carry.
+  - `dev.sh render` gained registration markers; the demo page gained two
+    configurations (stacked with password, consent and auto-login; two-column
+    with names, placeholders and no password field, told to show the form to a
+    logged-in admin).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the seventeenth session running (`test.local` → 502; a Local MySQL *is*
+    running on this machine but it belongs to a different site). So `dev.sh
+    render`, `dev.sh fixtures` and every browser check were impossible. **No
+    account has been created, no email sent and no form submitted.** For this
+    widget the gap matters as much as it did for W-26: it writes to the users
+    table.
+  - Static checks that passed: `php -l`; the control-id checker over both
+    account widgets; the grid-collapse check; the HookScope test (36/36,
+    executed); **the new hook-scope test (12/12, executed; 26/26 after W-28 extended it)**; both
+    asset builds; the settings bundle with the new Forms entry confirmed
+    present; the compiled-CSS diff proving the W-26 extraction changed nothing
+    but the one line above; and a 91-part consistency check — every `$_POST` key
+    the endpoint reads matched against what the template emits and back again,
+    the wp-login.php field names and action URL, `register_form` and
+    `registration_redirect` confirmed applied, the endpoint confirmed to call
+    `register_new_user()` and *not* `wp_insert_user` / `wp_create_user` /
+    `wp_hash_password` / `wp_set_auth_cookie` (with comments stripped, the W-26
+    lesson), the four guards, the passwords confirmed unsanitised, the
+    custom-property emitted-vs-consumed diff against the shared component, every
+    class the trait's selectors target confirmed emitted, every `data-raf-*` the
+    shared module reads confirmed emitted by an account template, no stale
+    `login-form.js` left in source or build, and every WordPress function relied
+    on confirmed present in the installed WordPress 7.1.
+- [x] **W-28 · Password Reset Form**
+  - Files: `app/Elementor/Widgets/PasswordReset.php`,
+    `app/Ajax/PasswordResetAjax.php` (two endpoints, registered in
+    `Init::_init()`),
+    `app/Helper/PasswordResetFns.php`,
+    `templates/elementor/password-reset/default.php`,
+    `src/sass/blocks/_password-reset.scss`,
+    plus the `template_redirect` registration in `Hooks\ActionHooks`.
+  - **Plus the rest of the account-form foundation** (third widget in the
+    family): `app/Helper/AuthFns.php` (honeypot name, the one refusal message,
+    `safe_redirect()`), `templates/elementor/auth-parts/honeypot.php`, the
+    `done` state in `auth-form.js` and `_auth-form.scss`, and a
+    `$default_action` argument on the trait's signed-in section.
+    **W-26 and W-27 were refactored onto all of it** — three copies of
+    `safe_redirect()` became one, and the honeypot moved out of `RegisterAjax`.
+  - Also: `features/new-widgets/check-auth-forms.py` (new, wired into
+    `dev.sh checks`) and `features/new-widgets/test-auth-scope.php` — which is
+    `test-register-scope.php` renamed and extended, since it now has two things
+    to test. Anything referring to the old filename means this one.
+  - **Two forms in one widget**, because a password reset is two page loads
+    separated by an email:
+    - **request** — "what is your username or email?", which asks WordPress to
+      send the link. This is where a Login Form's "Lost your password?" leads.
+    - **reset** — "choose a new password", shown only when the request carries a
+      key `check_password_reset_key()` accepts.
+    A widget that did only the first half would email a link that lands on
+    wp-login.php — the screen the site was presumably trying to keep people off.
+  - Things worth not rediscovering:
+    - **The key has to come out of the URL, and that cannot be done from a
+      widget.** wp-login.php moves it into a cookie and redirects to the same
+      page without it, because a reset key in the address bar ends up in
+      browser history, in access logs, and in the `Referer` header of every
+      third-party asset the page loads. By the time a widget renders it is far
+      too late to send a header, so `PasswordResetFns::stash_key()` runs on
+      `template_redirect` from `ActionHooks` — registered on every front-end
+      request, like the cart fragments, for the same reason: the request that
+      needs it cannot know a widget is coming. It costs two `isset()` calls and
+      does nothing unless `action=rp`, `key` and `login` are all present.
+    - **The cookie is deliberately not wp-login.php's.** Core writes
+      `wp-resetpass-{COOKIEHASH}` scoped to wp-login.php's own path; sharing the
+      name would mean two cookies of one name on different paths and whichever
+      the browser felt like sending. Ours is `rawadd-resetpass-{COOKIEHASH}`,
+      scoped to the page the link points at.
+    - **The reset state is decided by a key that verifies, never by a query
+      argument.** A widget that showed the password form because `?action=rp`
+      was present would be offering a password box to anybody who typed it. A
+      key that fails leaves the visitor on the *request* form with an
+      explanation — which is exactly wp-login.php's `?error=expiredkey`
+      behaviour — and the cookie is thrown away, or a dead key would put the
+      widget into its reset state on every later visit.
+    - **The emailed link is redirected by an exact string replacement, and that
+      is a checked contract rather than a hopeful one.** There is no filter on
+      the URL — only `retrieve_password_message`, the whole body — so
+      `PasswordResetFns::core_link()` rebuilds the link exactly as
+      `retrieve_password()` builds it (same argument order, same
+      `rawurlencode()`, same trailing `wp_lang`) and swaps that one string. If
+      it ever stops matching, the visitor gets WordPress's own working link
+      rather than a broken one — a safe failure, but a silent one, which is why
+      `check-auth-forms.py` compares our expression against the line in
+      `wp-includes/user.php` and fails on any drift. **Both the "argument order
+      changed" and the "wp_lang dropped" drifts were introduced deliberately
+      and watched to fail.** The comparison normalises exactly two differences
+      (core reads the login off the user object, and keeps the locale in a local
+      `$locale`) and only applies the second after confirming core really does
+      assign `$locale = get_user_locale( $user_data )` — otherwise the check
+      would paper over the drift it exists to catch.
+    - **`retrieve_password()` is an account-enumeration oracle.**
+      `invalid_email` and `invalidcombo` both mean "no such account", and on a
+      public page that is a free membership list. The default is to answer "if
+      an account matches that, a link is on its way" either way, with the same
+      opt-out control the login form has. Note the asymmetry with W-27: a
+      *registration* form has to say "that username is taken", so the same
+      reasoning deliberately does not carry over there.
+    - **A lost-password form is an outbound-email amplifier** — every submission
+      sends mail to somebody else's address — so it is the form in this family
+      that most wants the honeypot. That is what pulled the honeypot out of
+      `RegisterAjax` and into `AuthFns` plus a shared partial.
+    - **The posted key is compared against the cookie with `hash_equals()`**,
+      which is wp-login.php's check and worth keeping: a form rendered before a
+      *second* reset was requested would otherwise still submit against the
+      older key.
+    - **`safe_redirect()` needed a fallback parameter, and the checker is what
+      said so.** Sending somebody to the home page is right for "where do I go
+      now that I am signed in" and wrong for "which page should the emailed link
+      come back to" — an unusable URL there must become *nothing*, leaving
+      WordPress's own link in the email rather than pointing it at a home page
+      carrying no reset form. The endpoint had hand-rolled
+      `wp_validate_redirect( $page, '' )` for that; the new check flagged it as
+      a fourth copy of the validation, which it was.
+    - **The new password is trimmed, and that is not a contradiction of W-26.**
+      "Never sanitise or trim a password" is about *authenticating* — comparing
+      against a hash of exactly the bytes typed. wp-login.php trims a password
+      being *set*, rejects one that is all spaces, and hands the trimmed value
+      on, so a `validate_password_reset` callback sees the string that is about
+      to be stored. Matched here for that reason, including writing the trimmed
+      value back to `$_POST['pass1']` before firing the action.
+    - **No sign-in after a reset, deliberately.** `reset_password()` has just
+      destroyed every session for the account, and WordPress's own flow ends on
+      a page that says "log in". Handing out a fresh session on the strength of
+      a link that arrived by email would be a different security decision than
+      the one WordPress made, and not one to make silently.
+    - **The `done` response shape.** "Your link is on its way" and "your
+      password is saved" are successes with nowhere to go, and leaving the form
+      sitting there invites a second submit that sends a second email or fails
+      against a spent key. The response carries `done`, and the module hides the
+      form's children rather than the form — the message box lives inside it.
+      W-27 now sends it too.
+    - Both forms go through one field helper, but the field names stay literal
+      at the call sites: they are WordPress's contract, and a contract nobody
+      can grep for is one that gets broken quietly. `check-auth-forms.py` reads
+      both spellings.
+  - `dev.sh render` gained password-reset markers — note that under wp-cli there
+    is no cookie and no query string, so it is always the *request* form:
+    `pw reset 0` and `pw rp key 0` are the expected headless result. The markers
+    are counted from strings only this widget emits, because `name="user_login"`
+    and `name="pass1"` would count the registration form's fields too. The demo
+    page gained two configurations (request form pointing its email at itself;
+    the reset half shown for editing, with WordPress's error wording on so the
+    enumeration difference is visible side by side).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the eighteenth session running (`test.local` → 502). So `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No email has
+    been sent, no link followed and no password reset.** For this widget that
+    gap is the widest yet: the cookie hand-off, the `template_redirect`
+    redirect, the key verification and the email itself are all runtime-only.
+  - Static checks that passed: `php -l`; the control-id checker across all three
+    account widgets; the grid-collapse check; the HookScope test (36/36,
+    executed); **the account-form hook-scope test (26/26, executed)** — which
+    now runs the reset-link swap against WordPress's own `add_query_arg()`, so
+    the replacement is proven to actually hit rather than argued to; **the new
+    `check-auth-forms.py` (116/116)**, itself proven to fail on two deliberately
+    introduced drifts; both asset builds; the settings bundle with the new entry
+    confirmed present; and the custom-property emitted-vs-consumed diff against
+    the shared component (7/7/7).
+- [x] **W-29 · Search Form** — non-Ajax, header style
+  - Files: `app/Elementor/Widgets/SearchForm.php`,
+    `templates/elementor/search-form/default.php`,
+    `templates/elementor/search-form/submit.php`,
+    `src/sass/blocks/_search-form.scss`,
+    `src/js/elementor-features/modules/search-form.js`.
+  - Three layouts out of one piece of markup — a field with a button, an icon
+    that expands into a field, and an icon that opens a full-screen overlay.
+    Button as icon / text / both / none and inside or beside the field, an
+    optional visible label, placeholder, post-type narrowing, and full style
+    control over the field, the button, the toggle and the overlay.
+  - **This is not the existing Ajax Search widget.** That one is a hero-section
+    search box with a category dropdown and a "popular searches" row; it is old,
+    array-driven, and lives in the *Post & Blog* category. This is the header
+    search the roadmap asked for, in *Forms*, and it shares nothing with it
+    deliberately — refactoring the old widget was not in scope and would have
+    changed a shipped widget's markup.
+  - **Deliberately not ajax**, as the roadmap says. It is a real
+    `<form method="get">` posting `s` to `home_url( '/' )`, so the results are
+    the theme's own search template and everything hooked on `pre_get_posts`
+    behaves exactly as it does for every other search on the site. It also
+    works with JavaScript off — the script only opens and closes the two
+    layouts that hide their field.
+  - Things worth not rediscovering:
+    - **`required` on the input is the whole empty-search guard, and it is free
+      — but it interacts with hiding the field.** A browser asked to validate a
+      form whose `required` field is not focusable refuses to submit and logs
+      "An invalid form control with name='s' is not focusable". That cannot
+      happen here because the only submit controls live *inside* the panel that
+      gets hidden, so while the field is unreachable so is every way of
+      submitting. Anyone adding a submit control outside the panel — or a
+      `form.requestSubmit()` — has to revisit this.
+    - **The closed panel is `visibility: hidden`, not just zero-width.** Width
+      alone animates nicely and leaves the input in the tab order, so a keyboard
+      user lands in an invisible search field. `visibility` is animatable enough
+      for the transition and takes the field out of the tab order, which also
+      keeps the `required` trap above out of reach.
+    - **`post_type[]` is left for WordPress to police.** `WP::parse_request()`
+      accepts an array query var and then does
+      `array_intersect( $post_type, get_post_types( [ 'publicly_queryable' => true ] ) )`,
+      so a hand-edited query string cannot reach a post type the site keeps out
+      of search. The widget emits the choice and validates nothing, which is the
+      right division — and the control only *offers* types with
+      `exclude_from_search => false`, because a type WordPress has been told to
+      keep out of search cannot be put back in by a query argument.
+    - **`get_search_query()` must not be run through `esc_attr()`.** It escapes
+      for an attribute itself — core's own search form writes
+      `value="<?php echo get_search_query(); ?>"` — and wrapping it again
+      double-encodes an apostrophe on the results page.
+    - **The toggle is a `<button type="button">`, unlike the cart toggles.**
+      Those are anchors because they stand for a page that exists; this one goes
+      nowhere, and a link that goes nowhere is a link a keyboard user cannot
+      make sense of. The convention in `RESUME.md` about toggles being real
+      links is about the first case, not this one.
+    - **The submit button is `require`d from a sibling file rather than
+      `Fns::get_template()`d.** It renders in one of two places — inside the
+      field wrapper or beside it — and needs the *enclosing* template's local
+      variables, which `get_template()` does not pass; forwarding
+      `get_defined_vars()` into it is the recursion trap this project already
+      documents. A plain `require` of a sibling shares the scope, which is
+      exactly what is wanted, and keeps the button in one place.
+    - **The scroll lock is a second, separate body class.** The cart widgets own
+      `raw-addons-cart-locked`; this owns `raw-addons-search-locked`. They must
+      not be shared: each family derives "is any of mine still open?" for
+      itself, and two independent rules both setting `overflow: hidden` compose
+      correctly, whereas one shared class with two independent writers is the
+      "whichever closed last wins" bug the side cart already fixed once.
+    - **Focus has to wait a frame.** The input is `visibility: hidden` in the
+      frame the class is added, and browsers decline to focus that — so the
+      `focus()` goes in a `requestAnimationFrame`.
+    - **`::-webkit-search-cancel-button` has to be turned off** for the
+      button-inside layout, or WebKit's own clear × lands on top of the submit
+      button.
+    - Opening one search closes any other on the page: two expanded fields is
+      never what anyone wanted, and two overlays would stack two scrims.
+    - Directional controls mirror under RTL — the build emits
+      `expand-left { right: 100% }` as `left: 100%` in `search-form-rtl.css`,
+      confirmed in the compiled output. Same behaviour as every other
+      directional widget here, and the same caveat: an RTL site choosing "left"
+      gets the physical right.
+    - The overlay is rendered inside the widget wrapper rather than moved to
+      `<body>`, matching the off-canvas and cart widgets, so `{{WRAPPER}} …`
+      selectors keep working — with the same `position: fixed` containing-block
+      caveat when an ancestor has a transform or filter.
+  - `dev.sh render` gained search markers — this is the only widget in the phase
+    that renders *completely* headlessly, since it needs no plugin, no cart, no
+    session and no query string. `search toggle 0` and `search overlay 0` for a
+    classic instance are the layout, not a fault. The demo page gained all four
+    configurations.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the nineteenth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No icon has
+    been clicked, no overlay opened and no search run.** For this widget that is
+    the bulk of what there is to get wrong: the two hiding layouts are almost
+    entirely open/close behaviour.
+  - Static checks that passed: `php -l`; the control-id checker — **proven this
+    session to resolve negated conditions** (`button_type!`) by renaming the
+    control away and watching all five reports appear; the grid-collapse check;
+    the HookScope test (36/36, executed); the account-form tests (26/26
+    executed, 116/116 static) confirming nothing in this session regressed them;
+    both asset builds; the settings bundle; and a 69-part consistency check —
+    every part of WordPress's search-form contract compared against core's own
+    `get_search_form()` output, the label proven to target the input's id, every
+    class the style controls target confirmed emitted by a template *and* known
+    to the SCSS, the custom-property emitted/read/defaulted diff, every
+    `data-rsf-*` and every selector the script uses confirmed present in the
+    markup, the lock class confirmed identical between script and SCSS and
+    distinct from the cart's, the submit button confirmed to exist exactly once,
+    `array_intersect` on `publicly_queryable` confirmed present in the installed
+    WordPress, and the built assets confirmed on disk.
+  - **A bug caught in my own check, worth repeating:** the first version
+    reported a `get_defined_vars()` that only appears in a docblock explaining
+    why it is *not* used — the exact trap `RESUME.md` already records from W-26.
+    Writing the convention down did not stop it being walked into; strip
+    comments in any check that asserts an absence, from the first draft.
+  - **A duplicate import caught before it broke the build:** `Search` was
+    already imported in `WidgetsSettings.jsx` for the Ajax Search entry, and
+    adding a second binding to the same statement would have failed the bundle.
+    Check the existing lucide imports before adding one.
 
-## Phase 3 — Theme Builder / Dynamic (0/19)
+## Phase 3 — Theme Builder / Dynamic (2/19)
 
-- [ ] **W-30 · Nav Menu**
-- [ ] **W-31 · Mobile Menu**
+> **Menu foundation** — started by W-30, extracted by W-31. The two menu
+> widgets are the same WordPress menu with different chrome:
+>
+> | File | Role |
+> |---|---|
+> | `app/Helper/MenuFns.php` | `menu_options()`, `has_menus()`, `render_menu()`, `no_menu_notice()` |
+> | `app/Modules/NavMenuWalker.php` | `Walker_Nav_Menu` plus a disclosure button, and nothing else |
+> | `app/Elementor/FieldsTraits/MenuFieldsTrait.php` | The menu picker, the submenu and toggle controls, and the three style sections that are about the *menu* |
+> | `src/sass/components/_menu-list.scss` | The list reset, links, arrow, submenus, toggle and every `--rnm-*` default |
+> | `src/js/elementor-features/modules/menu.js` | One delegated listener for both widgets (was `nav-menu.js`) |
+> | `features/new-widgets/test-menu.php` | **Executed** — the walker against core's real one, `render_menu()`'s scoped filter, and the trait's scope contract (was `test-nav-menu.php`) |
+>
+> Every menu widget's wrapper carries **`raw-addons-menu-scope`** — the trait
+> keys every one of its selectors on it and the component styles it, so it is
+> load bearing rather than decoration. `--rnm-*` is the **family's** property
+> prefix; a widget's own chrome gets its own (`--rmm-*` for the drawer).
+> The shared module names neither widget: it works from the scope class and
+> finds chrome to close by `[data-rnm-close]`.
+>
+> W-30 also added a **`theme`** widget category (registry + editor panel +
+> settings screen), the way W-01 added `woocommerce` and W-26 added `forms`.
+> Every remaining Phase 3 widget belongs in it.
+>
+> A third menu widget should need only its own chrome and its own block SCSS —
+> and should be added to the executed test, not just to the roadmap.
+
+- [x] **W-30 · Nav Menu**
+  - Files: `app/Elementor/Widgets/NavMenu.php`,
+    `app/Helper/MenuFns.php`,
+    `app/Modules/NavMenuWalker.php`,
+    `templates/elementor/nav-menu/default.php`,
+    `src/sass/blocks/_nav-menu.scss`,
+    `src/js/elementor-features/modules/nav-menu.js` — **renamed to `menu.js`
+    by W-31**, which also moved most of this widget's controls and CSS into
+    `MenuFieldsTrait` and `_menu-list.scss` —
+    plus `features/new-widgets/test-nav-menu.php` (executable, wired into
+    `dev.sh checks`; **renamed to `test-menu.php` by W-31**) and a new
+    **`theme`** widget category.
+  - A WordPress menu — the real one from Appearance → Menus — horizontal or
+    vertical, with dropdown submenus, current-page styling, and a toggle that
+    collapses it on narrow screens.
+  - **It renders `wp_nav_menu()`; it does not reimplement a menu.** The pro
+    plugin's Mega Menu builds items from a repeater, which is a different widget
+    for a different job. This one shows the site's actual menu, so every
+    menu-item plugin, every multilingual switcher and WordPress's own
+    `current-menu-item` classes keep working inside it.
+  - Things worth not rediscovering:
+    - **A real bug the executed test caught, and the reason that test exists.**
+      The walker built its button label as
+      `sprintf( esc_attr__( 'Open submenu of %s' ), $title )` — which escapes
+      the *format string*, a string with nothing in it to escape, and then drops
+      the **raw** title into it. A menu item called `Tom's "Big" Shop` closed the
+      `aria-label` attribute and everything after it became markup. `esc_attr()`
+      belongs around the finished sentence, never around the format. Nothing
+      static would have found this; it was found by rendering a hostile title
+      through core's actual walker.
+    - **Core's walker loads standalone**, on top of `plugin.php`,
+      `functions.php`, `compat.php`, `utf8.php`, `formatting.php` and
+      `kses.php` — so "this walker adds one button and changes nothing else" is
+      a claim that can be *run* rather than argued. The test asserts the button
+      lands after the `</a>` and inside the still-open `<li>`, that WordPress's
+      item id and classes survive, and that all five filters core applies
+      (`nav_menu_item_args`, `nav_menu_css_class`, `nav_menu_item_id`,
+      `nav_menu_link_attributes`, `walker_nav_menu_start_el`) still fire *and*
+      still take effect. Only the database- and translation-backed functions are
+      stubbed; `blog_charset` is short-circuited with `pre_option_blog_charset`
+      rather than by redefining `get_option()`, which `functions.php` has
+      already loaded for real.
+    - **The submenu arrow is a separate button, not a hijacked parent link.** A
+      parent item is usually a real page, and making its link open a dropdown
+      takes that page away from everyone not using a mouse. Hover-only is worse:
+      unreachable by keyboard, unusable on touch. The disclosure pattern keeps
+      both, and CSS `:hover` / `:focus-within` still opens submenus with no
+      script at all.
+    - **The breakpoint is not in this stylesheet, deliberately.** "Collapse into
+      a toggle" is a *responsive* Elementor control whose `selectors_dictionary`
+      sets `--rnm-list-display` and `--rnm-toggle-display` together, so Elementor
+      generates the media queries from the site's own breakpoints. A hardcoded
+      `@media (max-width: 767px)` would disagree with whatever the user
+      configured under Site Settings → Layout. The check confirms the stylesheet
+      contains no width media query of its own.
+    - **The script reads the collapsed state back out of CSS rather than
+      deciding it.** `getComputedStyle( toggle ).display !== 'none'` answers "is
+      the toggle actually on screen?", and the answer becomes an `is-collapsed`
+      class so the stylesheet can lay submenus out as an accordion instead of a
+      flyout. Any other arrangement means a breakpoint in JS disagreeing with
+      the one in CSS. It also closes a menu left open and then widened — the
+      toggle that would close it has just disappeared.
+    - **`fallback_cb` must not be left at WordPress's default.**
+      `wp_nav_menu()`'s default is `wp_page_menu`, which on a site with no menu
+      chosen quietly puts a list of *every published page* into somebody's
+      header. It is set to `__return_empty_string`, and an empty result becomes
+      an editor-only notice — which says which of the two problems it is, since
+      "you have not picked a menu" and "this site has no menus yet" want
+      different advice.
+    - **Menus are stored by slug, not term id.** A layout exported from staging
+      and imported to live comes back pointing at a different term id; the slug
+      survives.
+    - **Submenus are hidden with `visibility`, not `display`.** It allows the
+      fade, and more importantly it takes the links out of the tab order while
+      closed — the same reasoning the search form's expanding field uses.
+    - **The submenu class is added through `nav_menu_submenu_css_class` and
+      taken straight back out**, via `HookScope`, rather than by overriding
+      `start_lvl()`. Overriding would mean copying six lines of core into this
+      plugin, where they can drift; the filter cannot.
+    - **Registering one control in an if/else is a duplicate id.** The menu
+      picker was first written as "if there are menus, `add_control('menu', …)`,
+      else `add_control('menu', …)` with a placeholder" — only one arm ever runs,
+      but `check-controls.py` reads literal `add_control( 'id'` calls and
+      reported the pair. It is right to: it cannot know the arms are exclusive,
+      and neither can the next reader. Compute the arguments, register once.
+    - The current-page style controls target WordPress's own
+      `current-menu-item` / `current-menu-ancestor` / `current-menu-parent`, not
+      classes of ours — checked to be present in the installed
+      `nav-menu-template.php`.
+    - `Escape` closes the innermost open submenu first and only then the whole
+      menu, and moves focus back to the control that opened what it just closed.
+  - `dev.sh render` gained nav markers — note that `nav menu 0` with
+    `nav notice 1` means the site has no menu, which is the widget working. The
+    demo page gained two configurations (horizontal hover; vertical arrow-only,
+    forced collapsed so the toggle can be exercised without resizing).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twentieth session running (`test.local` → 502), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No menu has
+    been rendered from the database, no dropdown opened and no toggle
+    clicked.** What is unusual here is how much of that gap the executed test
+    closes: the markup the walker produces, and every filter it preserves, are
+    genuinely exercised. What is not is the CSS — flyout positioning, the
+    collapsed panel and the accordion are unverified.
+  - Static checks that passed: `php -l`; the control-id checker (which caught
+    the duplicate id above); the grid-collapse check; the HookScope test (36/36,
+    executed); the account-form tests (26/26 executed, 116/116 static),
+    unchanged; **the new menu test (45/45, executed; 71/71 after W-31 extended it)**; both asset builds;
+    the settings bundle with the new Theme Builder group confirmed present; and
+    a 71-part consistency check — every class the style controls target
+    confirmed emitted by this plugin *or* confirmed to be one core emits, the
+    custom-property emitted/read/defaulted diff, every `data-rnm-*` and every
+    state class the script uses confirmed present in markup and stylesheet, the
+    stylesheet confirmed to contain no width media query of its own, the walker
+    confirmed to override nothing but `start_el`, and the lucide `Menu` import
+    confirmed to appear exactly once.
+  - **Two bugs in my own checks, both found and fixed:** one counted import
+    lines rather than bindings, and the first attempt parsed the wrong `import`
+    statement entirely. A check that reports a problem in correct code is worth
+    exactly as much as one that misses a real one.
+- [x] **W-31 · Mobile Menu**
+  - Files: `app/Elementor/Widgets/MobileMenu.php`,
+    `templates/elementor/mobile-menu/default.php`,
+    `src/sass/blocks/_mobile-menu.scss`.
+  - **Plus the menu foundation this widget forced out of W-30** (second widget
+    in the family → extract, per the guide):
+    `app/Elementor/FieldsTraits/MenuFieldsTrait.php`,
+    `src/sass/components/_menu-list.scss`,
+    and `nav-menu.js` → `menu.js`, now serving both.
+    **W-30 was refactored onto all of it** — the Nav Menu widget went from 802
+    lines to 285, and its block SCSS from 287 to 106.
+  - The same menu the Nav Menu shows, behind a hamburger, in a drawer that
+    slides in from the left or right (or covers the screen), over an optional
+    dimming scrim, with a heading, a close button and a page-scroll lock.
+  - **Why a separate widget rather than a mode of the Nav Menu.** That widget's
+    toggle opens an inline dropdown *below itself*, inside the header's own
+    flow — right for a compact header, wrong for a long menu on a phone. This
+    one covers the screen and locks the page behind it. They share everything
+    about the menu and nothing about the chrome, which is exactly the line the
+    trait and the component draw.
+  - Its toggle is always visible, deliberately: a widget called Mobile Menu that
+    needed a second widget to cover desktop would be a worse answer than
+    Elementor's own per-device visibility, which every widget already has. The
+    control panel says so rather than leaving it to be guessed.
+  - Things worth not rediscovering:
+    - **The extraction lost a control, and the diff caught it.** Cutting
+      `submenu_section` by string index swallowed `submenu_open`, which sat
+      between the two anchors — the "a refactor can silently kill a control"
+      trap from W-06, in a new costume. Before/after set-diff of every
+      registered id is what found it. **Do that diff on any extraction**, and
+      note it cannot come from git when the file is still untracked: keep a copy
+      of what you cut. (`submenu_open` then stayed with the Nav Menu on purpose:
+      a drawer's submenus are always an accordion, so "open on hover" is a
+      choice only the dropdown layout can offer.)
+    - **The extraction also lost the toggle icon swap, and a *check* caught
+      that.** The SCSS split cut at the "Vertical" heading, so `.rnm-icon-close`
+      and its two `.is-open` rules stayed in the Nav Menu's partial — where the
+      Mobile Menu could not see them, and its hamburger would never have turned
+      into an ×. Nothing about the build complained. The consistency check
+      asking "is the icon swap in the shared component?" is what reported it.
+      Then moving it duplicated it, because the block being moved already
+      contained those rules — caught by counting the rule in the *compiled* CSS
+      rather than the source, since `.rnm-icon-close {` also matches the
+      `&.is-open .rnm-icon-close {` line.
+    - **A rule the component shares and one widget overrides must tie on
+      specificity and lose on order.** `.raw-addons-menu-scope .rnm-toggle` sets
+      `display: inline-flex`; the Nav Menu needs
+      `display: var(--rnm-toggle-display)` so its responsive control can hide it.
+      Both are (0,2,0), the component is `@use`d at the top of the block partial,
+      so the widget's rule comes later in source order and wins. Verified in the
+      compiled CSS, not assumed.
+    - **The compiled CSS proves the extraction changed nothing.** Saving
+      `nav-menu.css`, doing the split, rebuilding and diffing the rule set with
+      the scope class substituted back came out identical — 33 rules, none lost,
+      none added. That is a stronger guarantee than a visual check and it works
+      with the site down, which is the whole reason the technique is in
+      `RESUME.md`.
+    - **The shared module names neither widget.** It works from
+      `.raw-addons-menu-scope` and finds things to close by `[data-rnm-close]` —
+      a data attribute rather than a class, so it never has to know that this
+      widget's chrome is called `rmm-close` and `rmm-overlay`. Both prefixes
+      stay meaningful: `rnm-` is the family's, `rmm-` is this drawer's.
+    - **The scroll lock is a third, separate body class.** Cart owns
+      `raw-addons-cart-locked`, search owns `raw-addons-search-locked`, menus own
+      `raw-addons-menu-locked`. Each family derives "is any of mine still open?"
+      for itself, and independent rules all setting `overflow: hidden` compose
+      correctly; one shared class with three writers is the bug the side cart
+      already fixed once.
+    - **The drawer is `visibility: hidden` as well as translated off-screen.**
+      The transform animates it; the visibility is what takes its links out of
+      the tab order, so a keyboard user does not tab through an off-screen menu.
+    - The flex chain from `.rmm-drawer` down to the list all needs
+      `min-height: 0`, or the list refuses to shrink below its content height
+      and the whole drawer scrolls instead of just the items — the same thing
+      the side cart hit.
+    - **`is-collapsed` works out for free here.** The shared component keys its
+      hover-flyout rules on `:not(.is-collapsed)`, and the module puts that class
+      on any widget whose toggle is visible. This widget's toggle is *always*
+      visible, so its submenus are always an accordion with no special case.
+  - `dev.sh render` gained drawer markers; the demo page gained two
+    configurations (left drawer with scrim, heading and lock; right drawer with
+    neither scrim nor lock, so the page behind should still scroll).
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twenty-first session running (`test.local` → 502). **No drawer has
+    been opened, no scrim clicked and no page locked.** The extraction makes
+    this session's gap wider than usual: a working widget (W-30) was rewritten
+    as well as a new one added, and only the CSS diff and the executed test
+    stand behind that.
+  - Static checks that passed: `php -l`; the control-id checker across both menu
+    widgets; the grid-collapse check; the HookScope test (36/36, executed); the
+    account-form tests (26/26 executed, 116/116 static), unchanged;
+    **`test-menu.php` (71/71, executed)** — extended this session to drive
+    `MenuFieldsTrait` through a recorder standing in for an Elementor widget and
+    assert **every selector it emits is keyed on `.raw-addons-menu-scope`**,
+    proven to fail by pointing one selector at a widget class and watching it
+    report the stray; both asset builds; the settings bundle; the compiled-CSS
+    rule diff above; and a 66-part consistency check covering the prefix split,
+    the data-attribute contract, the three distinct lock classes and the ARIA
+    wiring.
+  - **A check bug worth the third mention:** the consistency check counted
+    `data-rnm-close` three times where the template emits it twice — the third
+    was in a comment explaining the attribute. That is now three separate
+    sessions walking into the same trap. Any check asserting a *count* or an
+    *absence* must strip comments in its first draft.
 - [ ] **W-32 · Site Logo** — widget class (pro has only a template)
 - [ ] **W-33 · Post Title**
 - [ ] **W-34 · Post Content**

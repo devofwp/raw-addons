@@ -997,6 +997,191 @@ $login_widgets = [
 	],
 ];
 
+// The Registration Form needs no shop data either. Note that registration has
+// to be on in Settings → General for the form to appear at all on the frontend
+// — with it off both of these show the "registration is closed" message, which
+// is the correct behaviour rather than a broken widget. Whoever opens the page
+// is normally a logged-in admin, so the second one is told to show the form
+// anyway.
+$registration_widgets = [
+	[
+		'raw-addons-registration-form',
+		[
+			'form_layout'      => 'stacked',
+			'show_labels'      => 'yes',
+			'show_password'    => 'yes',
+			'auto_login'       => 'yes',
+			'show_terms'       => 'yes',
+			'show_login_link'  => 'yes',
+			'use_ajax'         => 'yes',
+			'redirect_type'    => 'same',
+			'logged_in_action' => 'message',
+		],
+	],
+	[
+		'raw-addons-registration-form',
+		[
+			'form_layout'       => 'two-column',
+			'show_labels'       => '',
+			'show_placeholders' => 'yes',
+			'show_first_name'   => 'yes',
+			'show_last_name'    => 'yes',
+			// No password field: WordPress emails a link instead, which is the
+			// other half of this widget and the only way to see it.
+			'show_password'     => '',
+			'show_login_link'   => 'yes',
+			'use_ajax'          => 'yes',
+			'logged_in_action'  => 'form',
+		],
+	],
+];
+
+// The Password Reset Form needs no shop data either. Both configurations show
+// the *request* form on the demo page: the reset half only appears for a
+// request carrying a key that verifies, which means following a real link from
+// a real email. The second one is set to the reset half for editing, which is
+// how the "choose a new password" layout gets eyeballed at all.
+$password_reset_widgets = [
+	[
+		'raw-addons-password-reset',
+		[
+			'editor_state'     => 'request',
+			'show_labels'      => 'yes',
+			'show_intro'       => 'yes',
+			'link_target'      => 'this',
+			'show_login_link'  => 'yes',
+			'use_ajax'         => 'yes',
+			'logged_in_action' => 'form',
+		],
+	],
+	[
+		'raw-addons-password-reset',
+		[
+			'editor_state'      => 'reset',
+			'show_labels'       => '',
+			'show_placeholders' => 'yes',
+			'show_intro'        => 'yes',
+			// WordPress's own wording, so the enumeration difference is visible
+			// side by side with the widget above.
+			'show_wp_errors'    => 'yes',
+			'link_target'       => 'wp',
+			'show_login_link'   => '',
+			'use_ajax'          => 'yes',
+			'logged_in_action'  => 'form',
+		],
+	],
+];
+
+// The Search Form needs nothing at all — no shop data, no account, no key. All
+// three layouts are on the demo page because the two that hide their field
+// cannot be told apart from a broken widget in a screenshot: click the icon.
+$search_widgets = [
+	[
+		'raw-addons-search-form',
+		[
+			'layout'          => 'classic',
+			'button_type'     => 'both',
+			'button_position' => 'outside',
+			'show_label'      => 'yes',
+			'placeholder'     => 'Search the site…',
+		],
+	],
+	[
+		'raw-addons-search-form',
+		[
+			'layout'          => 'classic',
+			'button_type'     => 'icon',
+			'button_position' => 'inside',
+			'placeholder'     => 'Search products…',
+			// Narrowed to products, which is the case worth eyeballing: the
+			// results page should come back with products only.
+			'post_types'      => [ 'product' ],
+		],
+	],
+	[
+		'raw-addons-search-form',
+		[
+			'layout'           => 'expand',
+			'expand_direction' => 'left',
+			'button_type'      => 'none',
+			'form_align'       => 'flex-end',
+		],
+	],
+	[
+		'raw-addons-search-form',
+		[
+			'layout'        => 'overlay',
+			'button_type'   => 'icon',
+			'overlay_title' => 'What are you looking for?',
+			'overlay_lock'  => 'yes',
+			'form_align'    => 'center',
+		],
+	],
+];
+
+// The Nav Menu needs a menu, which is the one thing fixtures cannot assume —
+// `menu` is left unset so the widget falls back to its own default (the first
+// menu the site has) rather than naming a slug that may not exist here. With no
+// menus at all both of these render the editor notice, which is correct.
+$nav_menu_widgets = [
+	[
+		'raw-addons-nav-menu',
+		[
+			'layout'       => 'horizontal',
+			'align'        => 'flex-start',
+			'show_arrow'   => 'yes',
+			'submenu_open' => 'hover',
+			'aria_label'   => 'RawTest main',
+		],
+	],
+	[
+		'raw-addons-nav-menu',
+		[
+			'layout'       => 'vertical',
+			'show_arrow'   => 'yes',
+			// The arrow-only mode, which is the one worth clicking: hover must
+			// not be what opens a submenu here.
+			'submenu_open' => 'click',
+			'aria_label'   => 'RawTest sidebar',
+			// Forced collapsed on every device, so the toggle and its panel can
+			// be exercised on a desktop browser without resizing the window.
+			'collapse'     => 'yes',
+		],
+	],
+];
+
+// The Mobile Menu needs the same menu the Nav Menu above needs, and the same
+// caveat applies: `menu` is left unset so the widget falls back to the first
+// menu the site has. Both drawers are on the page so left and right can be
+// opened side by side — and so two of them can be opened in turn, which is the
+// case the derived scroll lock exists for.
+$mobile_menu_widgets = [
+	[
+		'raw-addons-mobile-menu',
+		[
+			'drawer_side'  => 'left',
+			'drawer_title' => 'RawTest menu',
+			'show_overlay' => 'yes',
+			'scroll_lock'  => 'yes',
+			'show_arrow'   => 'yes',
+			'aria_label'   => 'RawTest drawer left',
+		],
+	],
+	[
+		'raw-addons-mobile-menu',
+		[
+			'drawer_side'   => 'right',
+			// No scrim and no lock, which is the combination worth eyeballing:
+			// the page behind should still scroll and still be visible.
+			'show_overlay'  => '',
+			'scroll_lock'   => '',
+			'toggle_text'   => 'Menu',
+			'toggle_align'  => 'flex-end',
+			'aria_label'    => 'RawTest drawer right',
+		],
+	],
+];
+
 $filter_widgets = [
 	[
 		'raw-addons-product-filters',
@@ -1085,6 +1270,21 @@ foreach ( $product_related_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 foreach ( $login_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $registration_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $password_reset_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $search_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $nav_menu_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $mobile_menu_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 

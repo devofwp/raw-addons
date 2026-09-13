@@ -11,6 +11,8 @@ import {
 	Receipt, Wallet, CircleUser, Tags, GalleryVerticalEnd, Star, PanelsTopLeft, Sparkle,
 	// Forms
 	LogIn,
+	UserPlus,
+	KeyRound,
 	// Content
 	Type, MousePointerClick, Info, List, Download, Film, Maximize2,
 	Cpu, ShieldCheck, Calendar,
@@ -251,6 +253,42 @@ const MODULE_GROUPS = [
 				label: 'Login Form',
 				description: 'Styleable WordPress login form, with optional sign-in without a page reload.',
 				icon: LogIn,
+			},
+			{
+				key: 'rawadd_module_registration_form',
+				label: 'Registration Form',
+				description: 'Styleable WordPress sign-up form, with optional password field and sign-in on success.',
+				icon: UserPlus,
+			},
+			{
+				key: 'rawadd_module_password_reset',
+				label: 'Password Reset Form',
+				description: 'Request a reset link and choose a new password, both without leaving the site.',
+				icon: KeyRound,
+			},
+			{
+				key: 'rawadd_module_search_form',
+				label: 'Search Form',
+				description: 'A plain WordPress search form: field and button, expanding icon, or full-screen overlay.',
+				icon: Search,
+			},
+		],
+	},
+	{
+		label: 'Theme Builder',
+		description: 'Site and post parts for headers, footers and templates.',
+		modules: [
+			{
+				key: 'rawadd_module_nav_menu',
+				label: 'Nav Menu',
+				description: 'A WordPress menu with dropdowns and a toggle for narrow screens.',
+				icon: Menu,
+			},
+			{
+				key: 'rawadd_module_mobile_menu',
+				label: 'Mobile Menu',
+				description: 'The site menu behind a hamburger, in a drawer that slides in over the page.',
+				icon: PanelLeft,
 			},
 		],
 	},

@@ -164,6 +164,13 @@ class WidgetRegistry {
 
 			// Forms.
 			'LoginForm'               => 'rawadd_module_login_form',
+			'RegistrationForm'        => 'rawadd_module_registration_form',
+			'PasswordReset'           => 'rawadd_module_password_reset',
+			'SearchForm'              => 'rawadd_module_search_form',
+
+			// Theme builder.
+			'NavMenu'                 => 'rawadd_module_nav_menu',
+			'MobileMenu'              => 'rawadd_module_mobile_menu',
 
 			// Pro widgets — keys live here so the free plugin can honour the
 			// same toggles when the pro plugin is active.
@@ -314,6 +321,11 @@ class WidgetRegistry {
 			'ProductTabs'             => 'product-tabs',
 			'ProductRelated'          => 'product-related',
 			'LoginForm'               => 'login-form',
+			'RegistrationForm'        => 'registration-form',
+			'PasswordReset'           => 'password-reset',
+			'SearchForm'              => 'search-form',
+			'NavMenu'                 => 'nav-menu',
+			'MobileMenu'              => 'mobile-menu',
 		] );
 
 		return self::$css_map;
@@ -374,7 +386,18 @@ class WidgetRegistry {
 			'CartPage'          => 'cart-page',
 			'ProductImages'     => 'product-images',
 			'ProductTabs'       => 'product-tabs',
-			'LoginForm'         => 'login-form',
+			// One module for the whole account-form family; leaving either widget
+			// enabled is what ships it, the same many-to-one shape the saved-list
+			// and chart widgets use.
+			'LoginForm'         => 'auth-form',
+			'RegistrationForm'  => 'auth-form',
+			'PasswordReset'     => 'auth-form',
+			'SearchForm'        => 'search-form',
+			// One module for the whole menu family; leaving either widget enabled
+			// is what ships it, the same many-to-one shape the account forms and
+			// the saved lists use.
+			'NavMenu'           => 'menu',
+			'MobileMenu'        => 'menu',
 			'PromoBox'          => 'promo-box',
 			'RemoteCarousel'    => 'remote-carousel',
 			'ScrollSequence'    => 'scroll-sequence',
@@ -417,6 +440,10 @@ class WidgetRegistry {
 			'forms'         => [
 				'title' => __( 'Raw Addons — Forms', 'raw-addons' ),
 				'icon'  => 'eicon-form-horizontal',
+			],
+			'theme'         => [
+				'title' => __( 'Raw Addons — Theme Builder', 'raw-addons' ),
+				'icon'  => 'eicon-site-identity',
 			],
 			'content'       => [
 				'title' => __( 'Raw Addons — Content', 'raw-addons' ),
@@ -524,6 +551,13 @@ class WidgetRegistry {
 
 			// Forms.
 			'LoginForm'               => 'forms',
+			'RegistrationForm'        => 'forms',
+			'PasswordReset'           => 'forms',
+			'SearchForm'              => 'forms',
+
+			// Theme builder.
+			'NavMenu'                 => 'theme',
+			'MobileMenu'              => 'theme',
 
 			// Content.
 			'SectionTitle'            => 'content',

@@ -10,6 +10,7 @@
  * endpoint runs through `wp_signon()`.
  *
  * @var string $_uid
+ * @var array $_settings
  * @var array $_ajax
  * @var bool  $_logged_in
  * @var bool  $_show_form
@@ -60,29 +61,11 @@ $raf_filter_args = [
 <div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>">
 
 	<?php if ( $_logged_in && ! $_show_form ) : ?>
-		<?php $raf_user = wp_get_current_user(); ?>
-		<div class="raf-signed-in">
-			<p class="raf-signed-in-text">
-				<?php
-				// str_replace rather than printf: the message is a free-text
-				// control, and a stray `%` in it — "100% signed in" — would
-				// make printf emit a warning or swallow the rest of the string.
-				// Both halves are escaped before they meet.
-				echo esc_html(
-					str_replace(
-						'%s',
-						$raf_user->display_name,
-						(string) ( $logged_in_text ?? __( 'You are signed in as %s.', 'raw-addons' ) )
-					)
-				);
-				?>
-			</p>
-			<p class="raf-links">
-				<a href="<?php echo esc_url( wp_logout_url( $_redirect ) ); ?>">
-					<?php echo esc_html( $label_logout ?? __( 'Log out', 'raw-addons' ) ); ?>
-				</a>
-			</p>
-		</div>
+		<?php
+		// Shared with every other account form. `$_settings` rather than
+		// get_defined_vars() — see the note in the partial.
+		\RawAddons\Helper\Fns::get_template( 'elementor/auth-parts/signed-in', $_settings );
+		?>
 	<?php endif; ?>
 
 	<?php if ( $_show_form ) : ?>

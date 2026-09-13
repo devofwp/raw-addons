@@ -1,0 +1,151 @@
+// Account form — the layout every account widget shares.
+//
+// Login, Registration and Password Reset are three different forms built from
+// the same parts: a stack of labelled rows, a submit button, a row of links and
+// a message box. All of that lives here, keyed on `.raw-addons-auth-scope` —
+// the class every widget using `AuthFormTrait` puts on its wrapper, and the
+// class the trait keys all of its style selectors on.
+//
+// A block partial pulls it in with `@use '../components/auth-form';` and is
+// then left with only its own chrome.
+//
+// The markup is this plugin's, so nothing here is fighting another plugin's
+// CSS — but it is fighting the *theme*, which styles `input` and `button`
+// globally. Hence the resets rather than a blank slate.
+//
+// Every custom property is given a default. A `var(--x)` with no definition is
+// invalid at computed-value time, which drops the property rather than falling
+// back to whatever the theme had.
+.raw-addons-auth-scope {
+	--raf-gap: 16px;
+	--raf-max-width: 100%;
+	--raf-align: flex-start;
+	--raf-error-color: #b32d2e;
+	--raf-error-bg: rgba(179, 45, 46, .08);
+	--raf-success-color: #1d7a44;
+	--raf-success-bg: rgba(29, 122, 68, .08);
+
+	display: flex;
+	flex-direction: column;
+	align-items: var(--raf-align);
+
+	.raf-form,
+	.raf-links,
+	.raf-signed-in,
+	.raf-closed {
+		width: 100%;
+		max-width: var(--raf-max-width);
+	}
+
+	.raf-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--raf-gap);
+	}
+
+	// Themes give `p` a bottom margin; inside a flex column with a gap that
+	// would double the spacing on every row.
+	.raf-row {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.raf-input {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	// Kept for screen readers rather than removed — a field with no accessible
+	// name is not an improvement over an ugly one.
+	&.labels-hidden .raf-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.raf-remember,
+	.raf-check {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+
+		input {
+			margin: 0;
+			flex: 0 0 auto;
+		}
+	}
+
+	.raf-submit {
+		cursor: pointer;
+
+		&:disabled {
+			opacity: .65;
+			cursor: default;
+		}
+	}
+
+	.raf-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: var(--raf-gap) 0 0;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	.raf-signed-in {
+		.raf-signed-in-text {
+			margin: 0;
+		}
+	}
+
+	// The message box is always in the DOM so a failed submit does not shift
+	// the layout as it appears. Empty until the script fills it.
+	.raf-message {
+		display: none;
+		border-radius: 4px;
+	}
+
+	.raf-message.is-error {
+		display: block;
+		color: var(--raf-error-color);
+		background-color: var(--raf-error-bg);
+	}
+
+	.raf-message.is-success {
+		display: block;
+		color: var(--raf-success-color);
+		background-color: var(--raf-success-bg);
+	}
+
+	// A form with nothing left to do — the email is sent, the key is spent,
+	// the account exists. Everything goes except the message, which is the
+	// whole result and lives inside the form.
+	.raf-form.is-done > *:not(.raf-message) {
+		display: none;
+	}
+
+	// A honeypot field: off screen for a person, perfectly ordinary to a bot
+	// filling every input it finds. `display: none` is skipped by some bots,
+	// so it is moved out of view instead and taken out of the tab order and
+	// the accessibility tree in the markup.
+	.raf-hp-wrap {
+		position: absolute;
+		left: -9999px;
+		top: auto;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+}

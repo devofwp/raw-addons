@@ -7,6 +7,7 @@
 
 namespace RawAddons\Hooks;
 
+use RawAddons\Helper\PasswordResetFns;
 use RawAddons\Helper\ProductListFns;
 use RawAddons\Traits\SingletonTraits;
 
@@ -23,6 +24,18 @@ class ActionHooks {
 		// signs in — the normal order — so without this the lists are quietly
 		// thrown away at the moment they would start being useful.
 		add_action( 'wp_login', [ ProductListFns::class, 'merge_on_login' ], 10, 2 );
+
+		// A password reset link arrives with the key in the query string, and a
+		// key in the address bar ends up in history, in logs and in the Referer
+		// header of every third-party asset the page loads. This moves it into a
+		// cookie and reloads without it — wp-login.php's own dance, for a reset
+		// form on an ordinary page.
+		//
+		// Registered on every front-end request rather than by the widget for
+		// the same reason the cart fragments are: a header cannot be sent by the
+		// time a widget renders. It costs two isset() checks on a request that
+		// is not a reset link. @see PasswordResetFns::stash_key()
+		add_action( 'template_redirect', [ PasswordResetFns::class, 'stash_key' ], 5 );
 	}
 
 	public static function raw_addons_before_post_grid( $data ) {

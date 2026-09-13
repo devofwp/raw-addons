@@ -1,0 +1,69 @@
+// Registration Form Widget
+//
+// The row stack, labels, button, links, message box and every `--raf-*`
+// default come from the shared account-form component — this widget's wrapper
+// carries `.raw-addons-auth-scope` like every other account form. What is here
+// is the one thing only this form has: enough fields to be worth putting in
+// two columns.
+@use '../components/auth-form';
+
+.raw-addons-registration-form {
+	--rrf-col-gap: 16px;
+
+	// -----------------------------------------------------------------------
+	// Two-column layout
+	//
+	// A grid rather than a flex row, because the fields are of a fixed number
+	// and want to line up. Placement is automatic: nothing is pinned to a
+	// named column, so the mobile collapse below is a single-property change
+	// rather than a set of resets that have to out-specify the desktop rules.
+	// (See `check-grid-collapse.py` and the note it enforces in RESUME.md.)
+	// -----------------------------------------------------------------------
+	&.layout-two-column {
+		.raf-form {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--rrf-col-gap);
+			row-gap: var(--raf-gap);
+			align-items: start;
+		}
+
+		// Rows that are never half a row: the consent checkbox, the button,
+		// the message and the honeypot. `1 / -1` means "every track there is",
+		// so it stays correct when the grid drops to one column.
+		.raf-row-terms,
+		.raf-row-submit,
+		.raf-message,
+		.raf-hp-wrap {
+			grid-column: 1 / -1;
+		}
+
+		@media (max-width: 767px) {
+			.raf-form {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	}
+
+	// The consent row reads as a sentence, so the link inside it keeps its
+	// underline — unlike the `.raf-links` row, where the links are chrome.
+	.raf-terms-text a {
+		text-decoration: underline;
+	}
+
+	// Shown instead of the form when registration is closed in
+	// Settings → General. On the frontend that is all a visitor sees; in the
+	// editor the form is rendered underneath it so it can still be styled.
+	.raf-closed {
+		margin: 0 0 var(--raf-gap);
+		color: var(--raf-error-color);
+		background-color: var(--raf-error-bg);
+		border-radius: 4px;
+		padding: 10px 14px;
+	}
+
+	.raf-editor-note {
+		color: var(--raf-error-color);
+		font-size: 13px;
+	}
+}

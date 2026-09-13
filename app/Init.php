@@ -63,6 +63,8 @@ final class Init {
 		Ajax\QuickViewAjax::instance();
 		Ajax\ProductListAjax::instance();
 		Ajax\LoginAjax::instance();
+		Ajax\RegisterAjax::instance();
+		Ajax\PasswordResetAjax::instance();
 		Hooks\FilterHooks::instance();
 		Hooks\ActionHooks::instance();
 		Api\RestApi::instance();

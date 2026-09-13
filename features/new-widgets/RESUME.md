@@ -50,7 +50,7 @@ bun install                              # or npm install — node_modules is gi
 ./features/new-widgets/dev.sh wp <args...>       # wp-cli against the site
 ./features/new-widgets/dev.sh render <widget>    # render a widget headlessly
 ./features/new-widgets/dev.sh fixtures           # sample products + demo page
-./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, and the HookScope test
+./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, the account-form contract check, and the three executable tests
 ```
 
 Set `RAW_SITE` if the Local site is not called `test`. Set `RAW_SOCK` / `RAW_WP` to
@@ -507,7 +507,244 @@ final report that runtime verification did not run, rather than implying it pass
   the whole `$wp_filter` table before and after, which catches a restore that
   puts a callback back at the wrong priority. Reach for this before writing
   another "verified by reading the source" note.
-- When a widget family renders something the harness cannot see, extend the harness:
+  `test-auth-scope.php` shows it reaching further: it loads the widget's
+  *own* endpoint class, stubs the one WordPress function it calls, and invokes
+  the real private method through reflection — so the code under test is the
+  shipped code rather than a copy of it. Anything whose dependencies are a
+  handful of functions can be run this way.
+- **Ask what the WordPress function you are delegating to does *not* do.**
+  `register_new_user()` is the worked example: it runs the whole validation and
+  notification chain, so calling it is right — but it does not check
+  `users_can_register`, it is not the multisite sign-up flow, and it cannot take
+  a password. wp-login.php does all three around it, and an endpoint that copies
+  only the call copies only half the behaviour. Read the *caller* in WordPress
+  core, not just the function.
+- **Prefer fixing up after a delegated call to injecting into it.** Making
+  `register_new_user()` use the visitor's password by filtering
+  `random_password` works — the filter really is applied — but any *other*
+  `wp_generate_password()` call made by somebody's `register_post` callback
+  would consume the injection first and the visitor would be left unable to log
+  in. `wp_set_password()` straight afterwards has no such race, and it blanks
+  `user_activation_key` into the bargain, so the "set your password" link the
+  registration email carried dies with it. A filter that can be consumed by the
+  wrong caller is not a hook, it is a guess about call order.
+- **A flag that only weakens the sender's own experience is contained, not
+  validated.** The ajax-settings rule (allowlist, cast, clamp) is about
+  arguments that reach a query. A registration form's `terms_required` or
+  `auto_login` reaches neither — the worst a crafted request achieves is
+  registering the way a differently configured widget would have. Say which of
+  the two a flag is in the docblock, because the next reader will otherwise
+  assume the stricter rule was forgotten. And be straight about what a consent
+  checkbox is: an affordance and a record, never a control, on any plugin.
+- **A field name is part of somebody else's contract — keep it greppable.**
+  Routing six near-identical inputs through one closure is right (it is how the
+  `placeholder`/`required`/`autocomplete` handling stops drifting between them),
+  but it means `name="user_login"` no longer appears anywhere in the template
+  and a grep for the WordPress contract finds nothing. Keep the names as literal
+  strings at the call sites, and if a check looks for them, teach it both
+  spellings. Same family of problem as registering controls in a loop.
+- **Two shapes of success need telling apart by the response, not by the
+  widget.** "Go somewhere" and "stay here and read this" are both successes; a
+  shared front-end module decides between them on whether the payload carried a
+  redirect. That is what let one module serve the login form and the
+  registration form instead of two near-copies — and it is the right place for
+  the decision, because only the server knows whether the visitor ended up
+  signed in.
+- - **A credential in a URL has to be moved out of it, and a widget cannot do
+  that.** A password reset key in the address bar ends up in browser history, in
+  access logs, and in the `Referer` header of every third-party asset the page
+  loads — which is why wp-login.php stashes it in a cookie and redirects to the
+  same page without it. A widget renders far too late to send a header, so that
+  work belongs on `template_redirect`, registered on every front-end request
+  from `Hooks\ActionHooks`. Same reasoning as the cart fragments: the request
+  that has to do the work cannot know which widgets are coming.
+- **Never let a query argument alone put a widget into a privileged state.**
+  The reset form appears because `check_password_reset_key()` accepted a key,
+  not because `?action=rp` was in the URL. The weaker version looks identical in
+  every screenshot and hands a password box to anyone who types the argument.
+- **When you must string-replace somebody else's output, rebuild the needle the
+  way they built it — and have a check watch the two.** There is no filter on
+  the URL inside WordPress's reset email, only on the whole body, so the link is
+  swapped by replacing a string this plugin computes exactly as
+  `retrieve_password()` computes it. The failure is safe (the visitor gets
+  WordPress's own working link) but silent, and silent is the problem:
+  `check-auth-forms.py` compares our expression against the line in
+  `wp-includes/user.php` and fails on drift. Prove such a check works by
+  introducing the drift and watching it fail — two shapes, not one, because a
+  check can catch the obvious break and miss the subtle one.
+- **A normalising comparison must not normalise away the thing it is checking.**
+  The drift check above has to reconcile two harmless differences (core reads
+  the login off the user object, and keeps the locale in a local `$locale`) —
+  and the second is only applied *after* confirming core really does assign
+  `$locale = get_user_locale( $user_data )`. Without that, a WordPress release
+  changing what `$locale` holds would be silently accepted.
+- **"Never trim a password" is about checking one, not setting one.**
+  Authenticating compares against a hash of exactly the bytes typed, so every
+  byte counts. wp-login.php *does* trim a password being set, rejects one that
+  is all spaces, and hands the trimmed value on — so a `validate_password_reset`
+  callback sees the string that is about to be stored. A reset endpoint that
+  does not match core there stores a password its own policy plugins never saw.
+- **Enumeration reasoning does not carry across a family uniformly.** A login
+  form and a lost-password form must not say whether an account exists; a
+  registration form has to, or nobody can register. Decide it per form and write
+  down which way and why, or a later session will "fix" the inconsistency.
+- **Give a shared validator the fallback as a parameter, not a policy.**
+  `AuthFns::safe_redirect()` defaults to the home page, which is right for
+  "where do I go now that I am signed in" and wrong for "which page should the
+  emailed link come back to" — there, an unusable URL must become nothing at
+  all. The call site that needed the other answer had hand-rolled the check, and
+  the family check caught it as a fourth copy of validation that had escaped the
+  helper. When a check reports a duplicate, ask whether the helper is missing a
+  parameter before assuming the call site is wrong.
+- **Let the response say what shape the success was.** A shared front-end module
+  serving several forms should not know which widget it is in: a `redirect`
+  means "go there", a `done` flag means "this form is finished, read the
+  message", and neither means "stay, you may submit again". Hide the form's
+  children rather than the form when it is done — the message box lives inside
+  it.
+- **A family check earns its keep at the third widget.** `check-auth-forms.py`
+  is a table of the three account forms and, for each, the field names, action
+  URLs and extension points it owes WordPress, plus what its endpoint must and
+  must not call. It found a real duplicate validation the moment it was written.
+  Add the next widget to that table when you add the widget, not after.
+- - **Let the platform do the validating when it can.** An empty search is
+  refused by the input's own `required` attribute — no JS, no handler, works
+  with the script absent. But `required` has one trap worth knowing: a browser
+  asked to validate a form whose required field is not focusable refuses to
+  submit and logs "An invalid form control … is not focusable". That is only
+  safe when every way of submitting is hidden alongside the field, which is
+  worth writing in the template next to the attribute.
+- **A hidden-but-animatable element must leave the tab order, not just shrink.**
+  Zero width animates beautifully and keeps the input focusable, so a keyboard
+  user tabs into an invisible field. `visibility: hidden` transitions well
+  enough and takes the element out of the tab order — and it is what keeps the
+  `required` trap above out of reach.
+- **Two families that both lock page scroll need two body classes, not one.**
+  Each family derives "is any of mine still open?" for its own widgets, and two
+  independent rules both setting `overflow: hidden` compose correctly — if
+  either is on, the page is locked. One shared class with two independent
+  writers is the "whichever closed last wins" bug in a new costume.
+- **Focusing an element in the same frame you reveal it does not work.** It is
+  still `visibility: hidden` for that frame and the browser declines. Put the
+  `focus()` in a `requestAnimationFrame`.
+- **Decide whether a widget is a link or a button from what it stands for.** A
+  cart toggle is an `<a href>` because there is a cart page behind it and the
+  widget should degrade to reaching it. A search toggle goes nowhere at all, so
+  it is a `<button type="button">` — a link to nothing is worse for a keyboard
+  user than no link. The "a toggle should still be a real link" convention is
+  about the first case only.
+- **Use a plain `require` of a sibling template part when the part needs the
+  enclosing scope.** `Fns::get_template()` gives the part its own scope, and
+  forwarding `get_defined_vars()` into it is the recursion trap. A partial that
+  is rendered in two places within one template — a button that can sit inside
+  or beside a field — wants the parent's locals, and `require __DIR__ . '/x.php'`
+  is the honest way to say so. Reserve `get_template()` for parts shared
+  *between* templates, which take an explicit `$_settings` snapshot.
+- **Writing a convention down does not stop you walking into it.** The check
+  written this session for the search form reported a `get_defined_vars()` that
+  appears only in a docblock explaining why it is not used — exactly the
+  comment-versus-code mistake already recorded here from W-26. Strip comments in
+  any check that asserts an *absence*, in the first draft, not after it lies to
+  you.
+- **Check the existing imports before adding one.** `WidgetsSettings.jsx` pulls
+  a long list of lucide icons in a single statement; adding `Search` a second
+  time would have failed the settings bundle. Grep the file for the icon name
+  first.
+- - **`esc_attr()` goes around the finished sentence, never around the format
+  string.** `sprintf( esc_attr__( 'Open submenu of %s' ), $title )` escapes a
+  string that has nothing in it to escape and then drops the raw title into it —
+  so a menu item called `Tom's "Big" Shop` closes the attribute and everything
+  after it becomes markup. Build the sentence first, escape the result. This
+  shipped in W-30 and was caught only by rendering a hostile title through the
+  real walker.
+- **A third-party base class you extend can often be executed.** Core's
+  `Walker_Nav_Menu` loads on top of `plugin.php`, `functions.php`, `compat.php`,
+  `utf8.php`, `formatting.php` and `kses.php` — no database — which turns "my
+  subclass adds one thing and changes nothing else" from a claim into a test:
+  render an item, assert the addition landed where it should, and assert every
+  filter the parent applies still fires *and still takes effect*. Register a
+  filter that changes something and look for the change; "the hook fired" alone
+  can be true of a parent whose output you then threw away.
+- **Short-circuit a DB-backed function with its own filter rather than
+  redefining it.** `get_option()` is already loaded for real by
+  `functions.php`, so `function get_option()` in a test is a fatal error —
+  but `add_filter( 'pre_option_blog_charset', … )` gets the same result and
+  exercises the real code path. The same lever `HookScope::option()` pulls.
+- **`wp_nav_menu()`'s default `fallback_cb` is `wp_page_menu`.** Left alone, a
+  widget with no menu chosen quietly renders a list of every published page into
+  somebody's header. Set it to `__return_empty_string` and turn the empty result
+  into an editor notice — and make the notice distinguish "you have not picked
+  one" from "this site has none yet", because they need different advice.
+- **Store a menu, a template or a term by slug, not by id.** A layout exported
+  from staging and imported to live comes back pointing at a different term id;
+  the slug survives.
+- **Let Elementor own the breakpoint.** A responsive control with a
+  `selectors_dictionary` can flip several custom properties at once, and
+  Elementor generates the media queries from the *site's* configured
+  breakpoints. A hardcoded `@media (max-width: 767px)` in a block partial will
+  disagree with whatever the user set under Site Settings → Layout. Where the
+  script also needs to know, have it *read the result back*
+  (`getComputedStyle( toggle ).display !== 'none'`) rather than carry a second
+  copy of the number — and re-check on resize, because a panel left open and
+  then widened has just lost the control that closes it.
+- **Do not register one control id in two arms of an if/else.** Only one arm
+  ever runs, but `check-controls.py` reads literal `add_control( 'id'` calls and
+  reports the pair as a duplicate — correctly, because it cannot know the arms
+  are exclusive and neither can the next reader. Compute the arguments into
+  variables and register once.
+- **Override as little of a base class as you can get away with.** The nav
+  walker overrides `start_el()` and nothing else; the submenu class it needs is
+  added through WordPress's `nav_menu_submenu_css_class` filter inside a
+  `HookScope` instead of by re-implementing `start_lvl()`. Copied core methods
+  drift on the next WordPress release; filters do not.
+- - **Diff the set of registered control ids across any extraction, and keep a
+  copy of what you cut.** Moving sections by string index is how `submenu_open`
+  vanished in W-31 — it sat between the two anchors and went with them, and
+  every check still passed because a control that does not exist cannot dangle.
+  A before/after set-diff found it in seconds. Note that git will not save you
+  when the file is still untracked, which is the normal state of a widget built
+  a session ago.
+- **The same diff has to be run over the CSS, and it is stronger there.** Save
+  the compiled stylesheet, do the split, rebuild, and compare the rule sets with
+  the scope class substituted back. W-31's came out identical — 33 rules, none
+  lost, none added — which is a real guarantee that the extraction changed
+  nothing, available with the site down.
+- **A rule set diff does not catch what was *left behind*.** The icon-swap rules
+  stayed in the Nav Menu's partial where the new widget could not see them, so
+  its hamburger would never have become an ×; the Nav Menu's own CSS was
+  unchanged and the build was happy. Only a check asking "is the shared thing in
+  the shared place?" reported it. When you split a file, enumerate what the
+  *new* consumer needs, not just what the old one still has.
+- **After moving a block, count the moved rules in the compiled CSS.** Moving
+  the toggle block duplicated the icon rules, because the block already
+  contained them. Counting in the source is unreliable — `.rnm-icon-close {`
+  also matches `&.is-open .rnm-icon-close {` — so count in the build output,
+  which is the ground truth for "emitted once".
+- **A shared rule one widget overrides should tie on specificity and win on
+  order.** The component sets `.raw-addons-menu-scope .rnm-toggle { display:
+  inline-flex }`; the Nav Menu needs its responsive custom property instead.
+  Both are (0,2,0), and because the block `@use`s the component at the top, the
+  widget's rule comes later and wins. Verify that in the compiled CSS rather
+  than assuming the order.
+- **A family module should name no widget.** `menu.js` works from the family
+  scope class and finds things to close by `[data-rnm-close]` — a data attribute
+  — so it never has to know that one widget's chrome is `rmm-close` and
+  another's is something else. That keeps the per-widget prefixes meaningful
+  (`rnm-` the family's, `rmm-` the drawer's) instead of leaking one into the
+  other.
+- **A trait's scope contract can be executed.** Stand a recorder in for the
+  Elementor widget — an object answering `add_control()`, `add_group_control()`
+  and friends — call the trait's methods on it, and assert every selector it
+  emitted starts with the family scope class. That is the whole reason one set
+  of controls can serve two widgets, and one selector left pointing at a widget
+  class would style one and silently skip the other. Prove the assertion works
+  by pointing a selector at a widget class and watching it name the stray.
+- **Any check that asserts a count or an absence must strip comments in its
+  first draft.** This has now bitten three separate sessions: a
+  `wp_check_password` in a docblock, a `get_defined_vars()` in a docblock, and a
+  `data-rnm-close` in a comment explaining the attribute. Writing the convention
+  down has not been enough — build the stripper into the check template.
+- - When a widget family renders something the harness cannot see, extend the harness:
   `render.php` carries per-family markers and `fixtures.php` the sample data. A render
   that reports `0 cards` because the marker is product-specific looks exactly like a
   broken widget.

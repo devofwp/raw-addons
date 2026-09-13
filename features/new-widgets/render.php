@@ -249,6 +249,66 @@ $markers = [
 	'login ajax'     => substr_count( $html, 'data-raf-ajax' ),
 	'login links'    => substr_count( $html, 'raf-links' ),
 	'login signedin' => substr_count( $html, 'raf-signed-in' ),
+	// Registration form. Also renders headlessly. `reg form 0` with everything
+	// else 0 means registration is off in Settings → General — the widget shows
+	// the closed message instead, and `reg closed` counts that. wp-cli is not
+	// the editor, so the editor-only "you can still style it" note never
+	// appears here.
+	'reg form'       => substr_count( $html, 'raw-addons-registration-form' ),
+	// Counted by a field name only this form emits — the login form's inputs
+	// carry the same `raf-input` class, so counting the class would count both.
+	'reg fields'     => substr_count( $html, 'name="user_login"' ),
+	'reg password'   => substr_count( $html, 'name="pass1"' ),
+	'reg honeypot'   => substr_count( $html, 'rawadd_hp' ),
+	'reg terms'      => substr_count( $html, 'name="rawadd_terms"' ),
+	'reg closed'     => substr_count( $html, 'raf-closed' ),
+	'reg flags'      => substr_count( $html, 'name="has_password"' ),
+	// Password reset. Renders headlessly, but wp-cli carries no cookie and no
+	// query string, so it is always the *request* form: `pw reset fields 0` and
+	// `pw rp key 0` are the expected result, not a broken widget. The reset half
+	// only appears for a request carrying a key that verifies.
+	'pw form'        => substr_count( $html, 'raw-addons-password-reset' ),
+	'pw request'     => substr_count( $html, 'state-request' ),
+	'pw reset'       => substr_count( $html, 'state-reset' ),
+	// Counted by markers this widget alone emits. `name="user_login"` and
+	// `name="pass1"` would count the registration form's fields too, and a
+	// marker that needs arithmetic to mean anything is a marker that will be
+	// read wrong. The trailing quote matters: `raf-row-user` is a prefix of the
+	// registration form's `raf-row-username`.
+	'pw user field'  => substr_count( $html, 'raf-row-user"' ),
+	'pw rp key'      => substr_count( $html, 'name="rp_key"' ),
+	'pw link target' => substr_count( $html, 'name="reset_page"' ),
+	'pw intro'       => substr_count( $html, 'raf-intro' ),
+	// Search form. Needs no plugin, no cart and no query string, so it renders
+	// completely headlessly — the only widget in this phase that does. The
+	// toggle and overlay markers are 0 for a classic-layout instance, which is
+	// the layout, not a fault.
+	'search form'    => substr_count( $html, 'raw-addons-search-form' ),
+	'search field'   => substr_count( $html, 'class="rsf-input"' ),
+	'search submit'  => substr_count( $html, '<button type="submit" class="rsf-submit"' ),
+	'search toggle'  => substr_count( $html, 'class="rsf-toggle"' ),
+	'search overlay' => substr_count( $html, 'rsf-backdrop' ),
+	'search types'   => substr_count( $html, 'name="post_type[]"' ),
+	'search label'   => substr_count( $html, 'class="rsf-label' ),
+	// Nav menu. Renders headlessly, but only if the site actually has a menu:
+	// `nav menu 0` with `nav notice 1` means no menu was chosen or none exists,
+	// which is the widget working, not failing. `nav arrows` counts disclosure
+	// buttons, so 0 means the chosen menu has no submenu items.
+	'nav menu'       => substr_count( $html, 'raw-addons-nav-menu' ),
+	'nav items'      => substr_count( $html, 'class="menu-item' ),
+	'nav submenus'   => substr_count( $html, 'rnm-submenu' ),
+	'nav arrows'     => substr_count( $html, 'class="rnm-arrow"' ),
+	'nav toggle'     => substr_count( $html, 'class="rnm-toggle"' ),
+	'nav notice'     => substr_count( $html, 'raw-addons-menu-notice' ),
+	// Mobile menu. Same menu, different chrome — `nav items` and `nav arrows`
+	// above count both widgets' items, because the list markup is shared. These
+	// are the drawer itself.
+	'mob menu'       => substr_count( $html, 'raw-addons-mobile-menu' ),
+	'mob drawer'     => substr_count( $html, 'rmm-drawer' ),
+	'mob overlay'    => substr_count( $html, 'rmm-overlay' ),
+	'mob close'      => substr_count( $html, 'rmm-close' ),
+	'mob lock'       => substr_count( $html, 'data-rnm-lock' ),
+	'menu scope'     => substr_count( $html, 'raw-addons-menu-scope' ),
 ];
 
 foreach ( $markers as $label => $count ) {

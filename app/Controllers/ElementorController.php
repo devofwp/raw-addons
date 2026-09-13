@@ -226,6 +226,11 @@ class ElementorController {
 				'ProductTabs',
 				'ProductRelated',
 				'LoginForm',
+				'RegistrationForm',
+				'PasswordReset',
+				'SearchForm',
+				'NavMenu',
+				'MobileMenu',
 			]
 		);
 

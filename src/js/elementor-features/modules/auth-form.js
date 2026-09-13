@@ -1,16 +1,24 @@
 /**
- * Login Form — signing in without a page load.
+ * Account forms — submitting without a page load.
  *
- * The form is a real, working `<form>` posting to wp-login.php with the field
- * names WordPress expects. This only intercepts the submit; with the script
- * absent, or ajax switched off in the widget, the form still works — it just
- * takes the visitor to the WordPress login screen on a bad password, which is
- * what the control's description says.
+ * One module for the whole account-form family — login, registration, and both
+ * halves of the password reset. Every one of those forms is a real, working
+ * `<form>` posting to wp-login.php with the field names WordPress expects;
+ * this only intercepts the submit. With the script absent, or ajax switched off
+ * in the widget, the form still works the ordinary way — which is what each
+ * widget's control description says.
  *
- * The whole form is serialised, not the three fields it knows about. A
- * reCAPTCHA or two-factor plugin injects its fields through the
- * `login_form_*` filters, and those fields have to reach the endpoint or the
- * plugin's own `authenticate` check will reject every attempt.
+ * The whole form is serialised, not the fields this file knows about. A
+ * reCAPTCHA or two-factor plugin injects its fields through the `login_form_*`
+ * filters or the `register_form` / `lostpassword_form` actions, and those
+ * fields have to reach the endpoint or the plugin's own check will reject every
+ * attempt.
+ *
+ * Nothing here belongs to one widget: the form carries its endpoint, its action
+ * and its wording in `data-raf-*` attributes, and the three shapes of success
+ * are told apart by the response alone — a `redirect` means "go there", `done`
+ * means "this form is finished, read the message", and neither means "stay, and
+ * you may submit again".
  */
 const WORKING_CLASS = 'is-working';
 
@@ -26,9 +34,9 @@ function setMessage( form, text, kind ) {
 		return;
 	}
 
-	// The endpoint's messages can contain WordPress's own markup — a
-	// `<strong>Error:</strong>` prefix, a "Lost your password?" link — and it
-	// runs them through wp_kses_post() before sending. Anything else that
+	// The endpoints' messages can contain WordPress's own markup — a
+	// `<strong>Error:</strong>` prefix, a "Lost your password?" link — and they
+	// run them through wp_kses_post() before sending. Anything else that
 	// reaches here is our own translated string.
 	box.innerHTML = text;
 	box.classList.add( kind === 'success' ? 'is-success' : 'is-error' );
@@ -58,13 +66,34 @@ function setWorking( form, working ) {
 	}
 }
 
+/**
+ * A form that succeeded but has nowhere to send the visitor — a password reset
+ * link that has just been emailed, for instance. The message is the whole
+ * result, so the fields are cleared to stop a second identical submit, and the
+ * message is applied afterwards because `reset()` would otherwise leave the
+ * fields empty under a notice that has not appeared yet.
+ *
+ * `done` means the form has nothing left to do at all: the account exists, the
+ * email is sent, the key is spent. The fields are hidden rather than the form,
+ * because the message box lives inside it — see `_auth-form.scss`.
+ */
+function finishInPlace( form, message, done ) {
+	form.reset();
+	setWorking( form, false );
+	setMessage( form, message, 'success' );
+
+	if ( done ) {
+		form.classList.add( 'is-done' );
+	}
+}
+
 function submit( form ) {
 	const url = form.getAttribute( 'data-raf-ajax' );
 
 	if ( ! url ) return;
 
 	// FormData over the whole form, so fields injected by other plugins ride
-	// along. `redirect_to` is in there too — the endpoint validates it with
+	// along. `redirect_to` is in there too — the endpoints validate it with
 	// wp_validate_redirect(), because everything here is editable in devtools.
 	const data = new FormData( form );
 
@@ -89,19 +118,21 @@ function submit( form ) {
 			const payload = ( json && json.data ) || {};
 
 			if ( json && json.success ) {
-				setMessage( form, payload.message, 'success' );
-
-				// The auth cookie is set by then, so the reload picks up the
-				// signed-in session. assign() rather than replace() so the back
-				// button still works.
 				if ( payload.redirect ) {
+					setMessage( form, payload.message, 'success' );
+
+					// The auth cookie is set by then, so the load picks up the
+					// signed-in session. assign() rather than replace() so the
+					// back button still works.
+					//
+					// Deliberately left working: the page is on its way out and
+					// a button that springs back to life invites a second
+					// submit.
 					window.location.assign( payload.redirect );
-				} else {
-					window.location.reload();
+					return;
 				}
 
-				// Deliberately not re-enabled: the page is on its way out and a
-				// button that springs back to life invites a second submit.
+				finishInPlace( form, payload.message, payload.done );
 				return;
 			}
 
@@ -123,9 +154,9 @@ function submit( form ) {
  * pile up holding detached nodes alive.
  */
 function bindDocument() {
-	if ( document.rawAddonsLoginFormBound ) return;
+	if ( document.rawAddonsAuthFormBound ) return;
 
-	document.rawAddonsLoginFormBound = true;
+	document.rawAddonsAuthFormBound = true;
 
 	document.addEventListener( 'submit', ( e ) => {
 		const form = e.target;
@@ -136,8 +167,10 @@ function bindDocument() {
 		// browser should post the form the ordinary way.
 		if ( ! form.getAttribute( 'data-raf-ajax' ) ) return;
 
-		if ( form.classList.contains( WORKING_CLASS ) ) {
-			// Already in flight — swallow the double submit.
+		if ( form.classList.contains( WORKING_CLASS ) || form.classList.contains( 'is-done' ) ) {
+			// Already in flight, or already finished — swallow the submit. A
+			// finished form's controls are hidden, but Enter in a field a
+			// browser autofilled can still reach here.
 			e.preventDefault();
 			return;
 		}
@@ -147,6 +180,6 @@ function bindDocument() {
 	} );
 }
 
-export function initLoginForm() {
+export function initAuthForm() {
 	bindDocument();
 }
