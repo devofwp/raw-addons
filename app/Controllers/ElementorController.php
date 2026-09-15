@@ -231,6 +231,9 @@ class ElementorController {
 				'SearchForm',
 				'NavMenu',
 				'MobileMenu',
+				'SiteLogo',
+				'PostTitle',
+				'PostContent',
 			]
 		);
 

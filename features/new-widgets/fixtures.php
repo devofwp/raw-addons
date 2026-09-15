@@ -1182,6 +1182,128 @@ $mobile_menu_widgets = [
 	],
 ];
 
+// The Site Logo needs nothing but WordPress. Whether a logo is set is the one
+// thing fixtures cannot assume, so all three configurations show *something*
+// either way: with no logo, each falls back to the site title.
+$site_logo_widgets = [
+	[
+		'raw-addons-site-logo',
+		[
+			// The default case: core's get_custom_logo(), unmodified.
+			'logo_source'  => 'site',
+			'link_to'      => 'home',
+			'show_title'   => 'yes',
+			'show_tagline' => 'yes',
+		],
+	],
+	[
+		'raw-addons-site-logo',
+		[
+			// Unlinked, text below, centred — the rebuilt span.custom-logo-link.
+			'logo_source'     => 'site',
+			'link_to'         => 'none',
+			'show_tagline'    => 'yes',
+			'text_position'   => 'below',
+			'logo_align'      => 'center',
+			'logo_max_height' => [ 'unit' => 'px', 'size' => 48 ],
+		],
+	],
+	[
+		'raw-addons-site-logo',
+		[
+			// A custom external link with the title beside it: the title link
+			// should be out of the tab order (tab once, not twice) and `rel`
+			// should read "noopener nofollow".
+			'logo_source' => 'site',
+			'link_to'     => 'custom',
+			'link_url'    => [ 'url' => 'https://wordpress.org/', 'is_external' => 'on', 'nofollow' => 'on' ],
+			'show_title'  => 'yes',
+			'title_tag'   => 'h2',
+		],
+	],
+];
+
+// The Post Title needs nothing but a post. `current` on the demo page is the
+// demo page's own title ("RawTest Product Widgets"); the chosen-post one points
+// at the tote, linked, so the link and hover colour have something to show.
+// The Post Content widget needs a post that is *not* the demo page — the demo
+// page is the widget's own document, so `current` there is the recursion case
+// (nothing on the site, placeholder text in the editor). A classic block post
+// with a page break gives the manual source paragraphs, a heading, a list, a
+// quote, a button block (whose colour the Links controls must leave alone) and
+// page links.
+$classic_post = get_page_by_path( 'rawtest-classic-post', OBJECT, 'post' );
+$classic_id   = $classic_post ? $classic_post->ID : wp_insert_post(
+	[
+		'post_title'   => 'RawTest Classic Post',
+		'post_name'    => 'rawtest-classic-post',
+		'post_type'    => 'post',
+		'post_status'  => 'publish',
+		'post_content' => implode(
+			"\n\n",
+			[
+				'<!-- wp:paragraph --><p>The first paragraph of a post rendered by the Post Content widget, with <a href="https://wordpress.org/">a text link</a> in it.</p><!-- /wp:paragraph -->',
+				'<!-- wp:heading --><h2 class="wp-block-heading">A heading in the content</h2><!-- /wp:heading -->',
+				'<!-- wp:list --><ul class="wp-block-list"><li>A list item</li><li>Another list item</li></ul><!-- /wp:list -->',
+				'<!-- wp:quote --><blockquote class="wp-block-quote"><p>A quotation.</p></blockquote><!-- /wp:quote -->',
+				'<!-- wp:buttons --><div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wordpress.org/">A button block</a></div></div><!-- /wp:buttons -->',
+				'<!-- wp:nextpage --><!--nextpage--><!-- /wp:nextpage -->',
+				'<!-- wp:paragraph --><p>The second page of the post.</p><!-- /wp:paragraph -->',
+			]
+		),
+	]
+);
+
+$post_content_widgets = [
+	[
+		'raw-addons-post-content',
+		[
+			// The demo page's own content: nothing on the site, placeholder
+			// text in the editor.
+			'post_source' => 'current',
+		],
+	],
+	[
+		'raw-addons-post-content',
+		[
+			'post_source'   => 'manual',
+			'post_id'       => (string) $classic_id,
+			'link_color'    => '#b32d2e',
+			'heading_color' => '#1d4ed8',
+		],
+	],
+];
+
+$post_title_widgets = [
+	[
+		'raw-addons-post-title',
+		[
+			// The default case: the current post, h1, unlinked.
+			'post_source' => 'current',
+		],
+	],
+	[
+		'raw-addons-post-title',
+		[
+			'post_source' => 'manual',
+			'post_id'     => (string) $simple_demo_id,
+			'title_tag'   => 'h3',
+			'link_to'     => 'post',
+			'title_align' => 'center',
+		],
+	],
+	[
+		'raw-addons-post-title',
+		[
+			// `rel` should read "noopener nofollow".
+			'post_source' => 'current',
+			'title_tag'   => 'h2',
+			'link_to'     => 'custom',
+			'link_url'    => [ 'url' => 'https://wordpress.org/', 'is_external' => 'on', 'nofollow' => 'on' ],
+		],
+	],
+];
+
 $filter_widgets = [
 	[
 		'raw-addons-product-filters',
@@ -1285,6 +1407,15 @@ foreach ( $nav_menu_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 foreach ( $mobile_menu_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $site_logo_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $post_title_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $post_content_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 

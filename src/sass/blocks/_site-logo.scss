@@ -1,0 +1,98 @@
+// Site Logo Widget
+//
+// The logo, and optionally the site title and tagline beside or below it.
+// Every image rule is keyed on `.rsl-logo img` rather than on `.custom-logo`,
+// because the logo is WordPress's `img.custom-logo` for the site source and
+// this widget's own `img.rsl-image` for a chosen image — one set of controls
+// has to reach both.
+
+.raw-addons-site-logo {
+	// Defaults for every property a control writes. An undefined `var()` is
+	// invalid at computed-value time and drops the declaration, so a control
+	// nobody has touched would otherwise delete the property outright.
+	--rsl-align: flex-start;
+	--rsl-text-align: start;
+	--rsl-width: auto;
+	--rsl-max-height: none;
+	--rsl-gap: 12px;
+	--rsl-tagline-gap: 2px;
+	--rsl-opacity: 1;
+	--rsl-opacity-hover: 1;
+	--rsl-speed: 200ms;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--rsl-align);
+	gap: var(--rsl-gap);
+	text-align: var(--rsl-text-align);
+
+	&.text-below {
+		flex-direction: column;
+		// In a column the main axis is vertical, so alignment moves to the
+		// cross axis.
+		align-items: var(--rsl-align);
+		justify-content: flex-start;
+	}
+
+	.rsl-logo {
+		display: flex;
+		max-width: 100%;
+		line-height: 0;
+	}
+
+	.rsl-logo a,
+	.rsl-logo span {
+		display: inline-flex;
+		max-width: 100%;
+	}
+
+	.rsl-logo img {
+		display: block;
+		width: var(--rsl-width);
+		max-width: 100%;
+		height: auto;
+		max-height: var(--rsl-max-height);
+		// Width and max height set together would otherwise stretch the image.
+		object-fit: contain;
+		opacity: var(--rsl-opacity);
+		transition: opacity var(--rsl-speed) ease, filter var(--rsl-speed) ease;
+	}
+
+	&:hover .rsl-logo img {
+		opacity: var(--rsl-opacity-hover);
+	}
+
+	.rsl-text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rsl-tagline-gap);
+		min-width: 0;
+	}
+
+	.rsl-title,
+	.rsl-tagline {
+		margin: 0;
+	}
+
+	.rsl-title-link {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+// Editor only — MenuFns / WooFns render theirs the same way.
+.raw-addons-site-logo-notice {
+	padding: 12px 16px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-site-logo .rsl-logo img {
+		transition: none;
+	}
+}

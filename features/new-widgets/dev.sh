@@ -218,6 +218,25 @@ cmd_checks() {
 	# controls serve both menu widgets.
 	php "$PLUGIN_DIR/features/new-widgets/test-menu.php" "$( find_wp_root )" | tail -n 2 || fail=1
 
+	echo
+	echo "--- site logo (executed: against core's real get_custom_logo) ---"
+	# The widget's claim is "core's logo, or core's logo with a different
+	# link" — so core's function renders beside the rebuild and the two <img>
+	# tags are compared, third-party filters included.
+	php "$PLUGIN_DIR/features/new-widgets/test-site-logo.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- post title (executed: against core's real get_the_title) ---"
+	# "Current post" must never guess: an archive header outside the loop has a
+	# global \$post (the first post of the list) and must still show nothing.
+	php "$PLUGIN_DIR/features/new-widgets/test-post-title.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- post content (executed: the_content recipe, Elementor path, recursion) ---"
+	# A post that contains this widget pointing at itself must render once and
+	# stop — including A -> B -> A, which Elementor's own guard does not catch.
+	php "$PLUGIN_DIR/features/new-widgets/test-post-content.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
 	return "$fail"
 }
 

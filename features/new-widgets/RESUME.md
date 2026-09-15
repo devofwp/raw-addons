@@ -50,7 +50,7 @@ bun install                              # or npm install — node_modules is gi
 ./features/new-widgets/dev.sh wp <args...>       # wp-cli against the site
 ./features/new-widgets/dev.sh render <widget>    # render a widget headlessly
 ./features/new-widgets/dev.sh fixtures           # sample products + demo page
-./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, the account-form contract check, and the three executable tests
+./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, the account-form contract check, and the four executable tests
 ```
 
 Set `RAW_SITE` if the Local site is not called `test`. Set `RAW_SOCK` / `RAW_WP` to
@@ -744,13 +744,103 @@ final report that runtime verification did not run, rather than implying it pass
   `wp_check_password` in a docblock, a `get_defined_vars()` in a docblock, and a
   `data-rnm-close` in a comment explaining the attribute. Writing the convention
   down has not been enough — build the stripper into the check template.
+- **Delegate in the default case; rebuild only what core has no filter for, in core's
+  shape, through core's filters — and render core beside the rebuild to prove it.**
+  A site logo linked home *is* `get_custom_logo()`, which carries the
+  `unlink-homepage-logo` theme support, `aria-current`, the alt fallback and the two
+  filters logo plugins hook. Only a different link — which core cannot be told —
+  rebuilds the markup, and the rebuild applies `get_custom_logo_image_attributes` and
+  `get_custom_logo` with core's arguments. `general-template.php` loads standalone, so
+  `test-site-logo.php` renders core's real function and asserts the two `<img>` tags
+  are byte-identical, with a third-party filter on each hook taking effect in every
+  link mode. "Mirrors core" stops being a claim.
+- **Prove a new executed test can fail by mutating a scratchpad copy, not the working
+  tree.** `rsync -R` the test and the handful of files it loads into a scratch
+  directory (the test resolves the plugin from its own path, so the copy is
+  self-contained), break one thing per copy with `perl -0pi`, and run each. W-32's
+  68-assertion test passed on its first run, which proves nothing until six mutants —
+  delegation removed, restore removed, `<img>` class changed, duplicate-link hiding
+  off, tag whitelist drifted, a custom property renamed — each failed it. Confirm the
+  mutation actually applied (`grep -c`) before believing a pass.
+- **A second link to the same place beside the first is a tab stop to remove, not a
+  link to delete.** A site title next to a linked logo keeps its link for the mouse
+  and gets `aria-hidden="true" tabindex="-1"` — the logo's alt text already names the
+  link, and hiding needs both attributes, because a focusable element inside
+  `aria-hidden` is its own accessibility failure. The moment the logo is absent or
+  unlinked, the title is the only link and nothing is hidden.
+- **Build `rel` from a list.** Several older templates write `target="_blank"
+  rel="noopener"` and `rel="nofollow"` as two separate strings, so the second silently
+  replaces the first. `LinkFns::attributes()` is the shape (extracted from the Site Logo in W-33).
+- **Use logical values in a `selectors_dictionary`.** Elementor's generated CSS is not
+  run through the RTL build, so `text-align: left` from a control stays left on an RTL
+  site. `start` / `end` and `flex-start` / `flex-end` follow the document direction
+  without help.
 - - When a widget family renders something the harness cannot see, extend the harness:
   `render.php` carries per-family markers and `fixtures.php` the sample data. A render
   that reports `0 cards` because the marker is product-specific looks exactly like a
   broken widget.
+- **A post-context widget's "current post" is the loop post, the queried object, or
+  the editor's switched global — never just `$post`.** On an archive, outside the loop,
+  WordPress has already pointed the global at the first post of the list, so a header
+  template reading it shows an arbitrary post's title. On a singular page prefer
+  `get_queried_object()` to the global, which a sidebar loop that skipped
+  `wp_reset_postdata()` leaves elsewhere. The editor's ajax re-render is singular too:
+  `Widgets_Manager::ajax_render_widget()` runs `query_posts( [ 'p' => <document> ] )`
+  first. **The post family's foundation is `Helper\PostFns` (`resolve_post()`,
+  `with_post()`, `current_document_id()`, `editor_notice()` / `no_post_notice()`) +
+  `FieldsTraits\PostSourceTrait` + `components/_post-notice.scss`**, extracted in
+  W-34. A new post widget uses all three; its template calls `PostFns::resolve_post()`
+  itself so the executed test can render the template with only WordPress loaded.
+- **Output someone's title through their function and kses, not `esc_html()`.**
+  `get_the_title()` carries `the_title` and core's Protected:/Private: prefixes; titles
+  legitimately hold `<em>`/`<br>`, so `esc_html()` would print the tags as text. When
+  the widget wraps that markup in its own link, remove `a` from the allowed tags — an
+  anchor inside an anchor makes browsers close the outer link early.
+- **An executed test that reaches kses needs more than `kses.php`.** Current WordPress
+  parses attributes with `WP_HTML_Tag_Processor`, which `kses.php` does not load; require
+  `class-wp-token-map.php` and the `html-api/` files up to the tag processor in
+  `wp-settings.php` order, guarded with `is_file()`. `absint()` lives in `load.php`,
+  which does not load standalone — stub it with core's one-line body.
+  `test-post-title.php` has both.
+- **An extraction out of a widget that has an executed test is proven by diffing the
+  test's output.** Save the full output before, extract, re-run, `diff`. W-33 moved
+  `SiteLogoFns`' link builder into `LinkFns` with the site-logo test's 68 lines
+  byte-identical — cheaper than, and as strong as, the compiled-CSS diff.
+- **A widget that renders a post's content owns recursion — do not lean on
+  Elementor's guard.** `get_builder_content_for_display()` refuses only when
+  `get_the_ID()` equals the target, which blocks a header template showing the post the
+  page is about and misses B-embeds-B rendered from page A (the global stays A all the
+  way down). `PostContentFns` keeps a render stack **seeded with the host document**,
+  because Elementor switches the current document for every nested render — without
+  the seed, A → B → A renders A inside itself once. Cut the stack back in a `finally`,
+  or one throwing filter refuses that post for the rest of the request.
+- **A stub has to model the state change the code under test reacts to.** The Post
+  Content test's Elementor stub first ignored `switch_to_document()`, so the A → B → A
+  case was caught by the host check and a mutant that deleted the host seed *passed*.
+  When a mutant survives, suspect the stub before deciding the code is redundant.
+- **A comparison of two empty sets passes.** A single-line `grep -o` for
+  `add_control( 'id'` — where the id sits on the next line — found 0 control ids before
+  and after the W-34 extraction and reported "identical sets". Assert the sets are
+  non-empty; use a multi-line regex (Python's `re`) for anything Elementor-shaped.
+- **These shells are zsh: an unquoted `$FILES` is one word.** A mutation script looping
+  `for f in $FILES` copied nothing and reported every mutant as "did not apply". Use an
+  array (`FILES=( … )`, `"${FILES[@]}"`), and treat "did not apply" as a broken
+  harness, not a result.
+- **Read the other plugin's priority constant before working around its ordering.**
+  A "restore Elementor's removed content filters" workaround was written for W-34 on
+  the belief that Elementor's `the_content` filter runs last; it is priority 9
+  (`Frontend::THE_CONTENT_FILTER_PRIORITY`), before `wpautop`'s 10, so Elementor's own
+  restore already lands in time. The workaround was deleted before it shipped.
 
 ## Known issues, not caused by this work
 
+- **`raw-addons-pro/templates/elementor/site-logo/style-1.php` calls
+  `raw_addons_site_logo()`, which is defined nowhere in either plugin**, so anything
+  rendering that template fatals. The roadmap's "pro has only a template" for W-32
+  referred to it; it was not used as a starting point, and nothing in the pro plugin
+  appears to render it. Left alone — it is the pro repo's to delete or fix.
+- The free plugin has **no `readme.txt`**, so there is no changelog to record widget
+  additions in. Creating one is a release decision, not a widget-session one.
 - `raw-addons-pro/src/js/frontend/scripts.js:39` has a stray `console.log('asdfasdf')`
   firing on every page load.
 - `check-controls.py --all` reports **38 problems** across the older widgets: 5

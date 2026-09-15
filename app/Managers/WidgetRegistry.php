@@ -171,6 +171,9 @@ class WidgetRegistry {
 			// Theme builder.
 			'NavMenu'                 => 'rawadd_module_nav_menu',
 			'MobileMenu'              => 'rawadd_module_mobile_menu',
+			'SiteLogo'                => 'rawadd_module_site_logo',
+			'PostTitle'               => 'rawadd_module_post_title',
+			'PostContent'             => 'rawadd_module_post_content',
 
 			// Pro widgets — keys live here so the free plugin can honour the
 			// same toggles when the pro plugin is active.
@@ -326,6 +329,9 @@ class WidgetRegistry {
 			'SearchForm'              => 'search-form',
 			'NavMenu'                 => 'nav-menu',
 			'MobileMenu'              => 'mobile-menu',
+			'SiteLogo'                => 'site-logo',
+			'PostTitle'               => 'post-title',
+			'PostContent'             => 'post-content',
 		] );
 
 		return self::$css_map;
@@ -558,6 +564,9 @@ class WidgetRegistry {
 			// Theme builder.
 			'NavMenu'                 => 'theme',
 			'MobileMenu'              => 'theme',
+			'SiteLogo'                => 'theme',
+			'PostTitle'               => 'theme',
+			'PostContent'             => 'theme',
 
 			// Content.
 			'SectionTitle'            => 'content',

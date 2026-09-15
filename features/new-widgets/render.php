@@ -309,6 +309,33 @@ $markers = [
 	'mob close'      => substr_count( $html, 'rmm-close' ),
 	'mob lock'       => substr_count( $html, 'data-rnm-lock' ),
 	'menu scope'     => substr_count( $html, 'raw-addons-menu-scope' ),
+	// Site logo. Renders headlessly, but what it shows depends on the site:
+	// `logo core 1` means a Site Identity logo is set (core's own
+	// `custom-logo-link`), `logo core 0` with `logo title 1` is the site-title
+	// fallback, and `logo image 1` is a chosen image. `logo notice` is always 0
+	// here — wp-cli is not the editor.
+	'logo widget'    => substr_count( $html, 'class="raw-addons-site-logo ' ),
+	'logo core'      => substr_count( $html, 'class="custom-logo-link' ),
+	'logo image'     => substr_count( $html, 'class="rsl-image' ),
+	'logo title'     => substr_count( $html, 'class="rsl-title"' ),
+	'logo tagline'   => substr_count( $html, 'class="rsl-tagline"' ),
+	'logo dup link'  => substr_count( $html, 'aria-hidden="true" tabindex="-1"' ),
+	'logo notice'    => substr_count( $html, 'raw-addons-site-logo-notice' ),
+	// Post title. Under wp-cli there is no loop and no singular query, so the
+	// `current` source is *meant* to resolve nothing — `post title 0` for the
+	// defaults is correct, not broken. Render with
+	// '{"post_source":"manual","post_id":"<id>"}' to see a title.
+	'post title'     => substr_count( $html, 'class="rpti-title"' ),
+	'title link'     => substr_count( $html, 'class="rpti-link"' ),
+	'title current'  => substr_count( $html, 'aria-current="page"' ),
+	'post notice'    => substr_count( $html, 'raw-addons-post-notice' ),
+	// Post content. Same as the title: `current` resolves nothing under wp-cli.
+	// `content placeholder` is editor-only, so 0 here; a manual post pointing
+	// at a page that contains this widget renders nothing (the recursion
+	// guard), which is also what an empty `post content 0` means.
+	'post content'   => substr_count( $html, 'class="raw-addons-post-content ' ),
+	'content placeholder' => substr_count( $html, 'is-placeholder' ),
+	'page links'     => substr_count( $html, 'post-page-numbers' ),
 ];
 
 foreach ( $markers as $label => $count ) {

@@ -14,11 +14,11 @@ widget those plugins ship that this plugin does **not** have.
 |---|---|---|---|
 | 1 | WooCommerce | 18 | 18 |
 | 2 | Forms | 4 | 11 |
-| 3 | Theme Builder / Dynamic | 2 | 19 |
+| 3 | Theme Builder / Dynamic | 5 | 19 |
 | 4 | Utility & Content | 0 | 33 |
 | 5 | Feeds & Integrations | 0 | 15 |
 | 6 | Data & Charts | 0 | 8 |
-| | **Total** | **24** | **104** |
+| | **Total** | **27** | **104** |
 
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` complete
 
@@ -2279,7 +2279,7 @@ onwards rather than starting Phase 2.
     adding a second binding to the same statement would have failed the bundle.
     Check the existing lucide imports before adding one.
 
-## Phase 3 — Theme Builder / Dynamic (2/19)
+## Phase 3 — Theme Builder / Dynamic (5/19)
 
 > **Menu foundation** — started by W-30, extracted by W-31. The two menu
 > widgets are the same WordPress menu with different chrome:
@@ -2530,9 +2530,328 @@ onwards rather than starting Phase 2.
     was in a comment explaining the attribute. That is now three separate
     sessions walking into the same trap. Any check asserting a *count* or an
     *absence* must strip comments in its first draft.
-- [ ] **W-32 · Site Logo** — widget class (pro has only a template)
-- [ ] **W-33 · Post Title**
-- [ ] **W-34 · Post Content**
+- [x] **W-32 · Site Logo** — widget class (pro has only a template)
+  - Files: `app/Elementor/Widgets/SiteLogo.php`,
+    `app/Helper/SiteLogoFns.php`,
+    `templates/elementor/site-logo/default.php`,
+    `src/sass/blocks/_site-logo.scss`,
+    plus `features/new-widgets/test-site-logo.php` (executable, wired into
+    `dev.sh checks`). No JS module — nothing about it is interactive.
+  - The site's logo for a header or footer template: the Site Identity logo
+    (or the Site Logo block's, on a block theme) or an image chosen in the
+    widget; linked home, to a custom URL, or unlinked; an alt-text override;
+    optionally the site title and tagline beside or below it; and a fallback
+    to the site title when there is no logo. Styling covers alignment, width,
+    max height, border, radius, opacity and CSS filters with a hover state,
+    and the title/tagline typography.
+  - **Not the first member of a family.** It is the first *site-identity*
+    widget, not a second menu, so nothing was extracted. W-33+ (post title,
+    content, meta…) are a different family again; the one thing they will
+    plausibly share with this is the title-tag whitelist, and that is three
+    lines.
+  - Things worth not rediscovering:
+    - **The pro plugin's template is dead code.**
+      `raw-addons-pro/templates/elementor/site-logo/style-1.php` — the
+      "template" this roadmap entry refers to — calls `raw_addons_site_logo()`,
+      which is defined nowhere in either plugin, so rendering it fatals. It was
+      not used as a starting point. Recorded under Known issues in `RESUME.md`.
+    - **A site logo linked home is `get_custom_logo()`, unmodified.** That
+      carries the `unlink-homepage-logo` theme support (core swaps the link for
+      a `<span>` on the front page), `aria-current`, the alt fallback, and both
+      filters dark-mode/retina/multilingual logo plugins hook. Any other link is
+      rebuilt, because core has no filter on the URL — in core's shape
+      (`a.custom-logo-link > img.custom-logo`, or core's own
+      `span.custom-logo-link`) with core's image attributes, and with both
+      `get_custom_logo_image_attributes` and `get_custom_logo` applied with
+      core's arguments.
+    - **The rebuild never takes core's decorative branch.** Core blanks the alt
+      only for an unlinked logo on the home page *under theme support* — the
+      "you are already home" case. A logo pointing somewhere else, or one the
+      widget was told not to link, is not that case, so it keeps a real alt.
+    - **The alt override goes through `HookScope`**, on
+      `get_custom_logo_image_attributes`, so the default case stays a plain
+      `get_custom_logo()` call; it is restored in a `finally` so a throwing
+      filter cannot leave every later logo (the theme's own header included)
+      renamed. It deliberately leaves core's decorative `alt=""` alone.
+    - **Block themes need nothing.** `wp-includes/blocks/site-logo.php` filters
+      `theme_mod_custom_logo` to read the Site Logo block's `site_logo` option,
+      so `has_custom_logo()` already answers for them. The test loads that core
+      file for real and proves it.
+    - **A chosen image is not dressed as the Site Identity logo** —
+      `rsl-image` / `rsl-logo-link`, not `custom-logo` — because those classes
+      mean one specific thing to themes and plugins. It still gets core's
+      logo treatment: `loading` off (a logo is above the fold) and the site
+      name as alt when the attachment has none, since a linked image with no
+      alt is a link with no name.
+    - **The image-size control excludes "custom".** That path goes through
+      Elementor's on-the-fly resize, which cannot take an alt override; a
+      logo's on-screen size is the Width control's job, and a registered size's
+      srcset keeps it sharp.
+    - **The site title beside a linked logo is `aria-hidden` and
+      `tabindex="-1"`.** It is a second link to the same place with the same
+      name. It keeps its link for mouse users; both attributes are needed
+      because a focusable element inside `aria-hidden` is its own failure.
+      When the logo is missing or unlinked, the title is the only link and
+      nothing is hidden. On the front page under `unlink-homepage-logo` the
+      title is unlinked too, matching core's logo.
+    - **`rel` is built from a list**, so `target="_blank"` (`noopener`) and
+      `nofollow` combine into one attribute. Several older templates here emit
+      two `rel` strings and the second silently wins.
+    - `esc_url()` turns a `javascript:` URL into an empty string, which then
+      renders an unlinked logo rather than a link that runs something.
+    - The alignment control uses logical values (`start`/`end`,
+      `flex-start`/`flex-end`) because Elementor's generated CSS never passes
+      through the RTL build — which is why `site-logo-rtl.css` is byte-for-byte
+      the size of `site-logo.css`: there was nothing to flip.
+    - The default title tag is `p`, not `h1`: a header template repeats on every
+      page, and a heading there puts the site name above every post title in
+      the outline. The pro template's "h1 unless singular" trick is exactly
+      what this avoids.
+    - `get_bloginfo( …, 'display' )` is escaped again with `esc_html()`: the
+      `bloginfo` display filters escape, but a plugin can unhook them, and
+      `esc_html()` does not double-encode.
+  - `dev.sh render` gained logo markers — `logo core 1` means a Site Identity
+    logo is set, `logo core 0` with `logo title 1` is the fallback. The demo page
+    gained three configurations: the default (core's function) with title and
+    tagline; unlinked with the tagline below, centred and height-capped; and a
+    custom external nofollow link with the title beside it — tab through that
+    one: the focus should land once, not twice.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twenty-second session running (`test.local` → 502). So `dev.sh
+    render`, `dev.sh fixtures` and every browser check were impossible. **The
+    widget has not been seen in the Elementor panel, in a preview, on a
+    frontend page or on the settings screen.** What the executed test does not
+    cover is everything visual: the flex layout, the max-height/width
+    interaction, the hover transition, and the real Customizer logo on this
+    site's active theme.
+  - Static and executed checks that passed: `php -l`; the control-id checker
+    (including the two `relation: or` conditions); the grid-collapse check; the
+    HookScope test (36/36); the account-form tests (26/26 executed, 116/116
+    static); the menu test (71/71) — all unchanged; both widget builds, with
+    `site-logo.css` and `site-logo-rtl.css` on disk; the settings bundle, with
+    `rawadd_module_site_logo` and its description confirmed present in the
+    compiled `assets/js/settings.js` (webpack's one warning is the pre-existing
+    250 KiB entrypoint size); the lucide `Image` binding confirmed already
+    imported, so no import was added; `Group_Control_Css_Filter` confirmed in
+    the installed Elementor 4.2.4; and **the new `test-site-logo.php` (68/68,
+    executed)** — core's `get_custom_logo()` and `blocks/site-logo.php` loaded
+    for real, the delegation proven verbatim, the rebuilt `<img>` proven
+    byte-identical to core's in both rebuilt link modes, third-party filters on
+    both hooks proven to take effect in all three, the hook table proven
+    restored even when a filter throws, the template's fallback, escaping, tag
+    whitelist and duplicate-link handling rendered as shipped, and static
+    contracts (options vs whitelists, settings read vs controls registered,
+    custom properties emitted/defaulted/consumed, classes targeted vs emitted)
+    with comments stripped.
+  - **The test was proven able to fail**, since it passed on its first run: six
+    mutants in a scratchpad copy — delegation removed (3 failures), scope
+    restore removed (5), the rebuilt `<img>` class changed (3), duplicate-link
+    hiding off (2), a `section` option added to the tag control (1), and a
+    custom property renamed in the widget (3). Every one was caught.
+- [x] **W-33 · Post Title**
+  - Files: `app/Elementor/Widgets/PostTitle.php`,
+    `app/Helper/PostTitleFns.php`,
+    `templates/elementor/post-title/default.php`,
+    `src/sass/blocks/_post-title.scss`,
+    plus `features/new-widgets/test-post-title.php` (executable, wired into
+    `dev.sh checks`). No JS module. **Also added `app/Helper/LinkFns.php`**,
+    extracted from the Site Logo (see below).
+  - The title of the current post, page or loop item, or of a post chosen
+    with the `raw-select2` picker (any searchable post type); as h1–h6, p, div
+    or span (default h1); linked to nothing (default), the post, or a custom
+    URL; logical alignment including justify. Style: typography, colour, link
+    hover colour and transition speed, text stroke, text shadow.
+  - **Why W-19–W-25 were skipped again:** CF7, WPForms, Gravity, Fluent, Ninja
+    and Formidable are still not installed (see RESUME's "do not build a
+    styler for a plugin that is not installed"), and W-25 needs Mailchimp's
+    live API. They remain the first unchecked entries.
+  - **Start of the dynamic family.** Its "which post" parts were extracted in
+    W-34 into `PostFns` + `PostSourceTrait` + `_post-notice.scss` — see that
+    entry. `PostTitleFns` now holds only `title_html()` and `link()`.
+  - **`LinkFns` was extracted from `SiteLogoFns`**, because this is the second
+    widget with "link to X / a custom URL / nothing":
+    `LinkFns::none()`, `from_url_control()` and `attributes()` (the rel-list
+    and duplicate-link handling). `SiteLogoFns::link_attributes()` is gone;
+    the site-logo template and helper call `LinkFns::attributes()`. Proven
+    neutral: `test-site-logo.php` output saved before, re-run after, `diff`
+    byte-identical (68/68).
+  - Things worth not rediscovering:
+    - **"Current post" never guesses.** Loop → `get_post()`; singular →
+      `get_queried_object()` (not the global, which a sidebar loop that forgot
+      `wp_reset_postdata()` leaves elsewhere); Elementor edit mode → the
+      global, as a fallback; anything else → null. The
+      trap: on an archive, *outside* the loop, WordPress has already set
+      `$post` to the first post of the list, so a header-template title that
+      read the global would show an arbitrary post's title.
+    - ~~The editor's ajax re-render relies on the edit-mode branch.~~
+      **Corrected in W-34:** `Widgets_Manager::ajax_render_widget()` runs
+      `query_posts( [ 'p' => <document> ] )` before rendering, so that render is
+      already singular and resolves through the queried object. The edit-mode
+      branch is only a fallback. Read in Elementor 4.2.4's
+      `includes/managers/widgets.php`, not observed.
+    - **The title is `get_the_title()`**, so `the_title` and core's
+      Protected:/Private: prefixes apply, then `wp_kses( …, post )`, not
+      `esc_html()` — titles may carry `<em>`/`<br>` and core prints them raw.
+    - **A linked title drops the title's own `<a>`** (`unset( $allowed['a'] )`):
+      nested anchors make browsers close the outer link early and split the
+      title. Unlinked, the title's link is kept.
+    - A manual post is shown when published, or when
+      `current_user_can( 'read_post' )` — a stored id is otherwise a way to
+      print a draft's title publicly.
+    - A title that is only markup (`<br>`) renders nothing (plus an editor
+      notice) rather than an empty heading.
+    - No whitespace inside the heading element in the template, so an inline or
+      justified title has no stray leading space.
+    - **Class prefix is `rpti-`, not `rpt-`**: `rpt-` belongs to Product Tabs.
+    - The "in a header or footer template the editor shows the template's own
+      title" note in the control is reasoning (the preview is singular on the
+      `elementor-raw_addons` post), not observed.
+  - `dev.sh render` gained `post title` / `title link` / `title current`
+    markers (the `title notice` one became the family's `post notice` in W-34). Under wp-cli there is no loop and no singular
+    query, so the defaults are *meant* to render nothing; use
+    `'{"post_source":"manual","post_id":"<id>"}'`. The demo page gained three
+    configurations: current (the demo page's own title, h1); the Canvas Tote,
+    h3, linked, centred; current with an external nofollow link, h2.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    (no DB socket, `test.local` → 502). `dev.sh fixtures`, `dev.sh render` and
+    every browser check were impossible: **the widget has not been seen in the
+    Elementor panel, a preview, a frontend page or the settings screen**, the
+    `raw-select2` picker with `source_type => 'any'` has not been used, and the
+    `lucide-heading` icon name is unverified (the lucide font is neither
+    tracked nor built on disk).
+  - Static and executed checks that passed: `php -l` on every file; the
+    control-id checker on `PostTitle` and `SiteLogo` by name (0 problems);
+    the grid-collapse check; HookScope 36/36; account forms 26/26 executed and
+    116/116 static; menu 71/71; site logo 68/68 (byte-identical to before the
+    extraction); widget build with `post-title.css` / `post-title-rtl.css` on
+    disk; `npx wp-scripts build` with `rawadd_module_post_title` and its
+    description confirmed in `assets/js/settings.js` (`Heading` was already
+    imported, so no import was added); `composer dump-autoload`; and **the new
+    `test-post-title.php` (43/43, executed)** — core's `post-template.php` and
+    kses loaded for real, the four resolution branches, the draft check, the
+    `the_title` filter and Protected: prefix, kses keeping `<em>` and dropping
+    `<script>`, the nested-anchor strip, link modes, tag whitelist, and static
+    contracts with comments stripped.
+  - **The test was proven able to fail**: eight mutants in a scratchpad copy —
+    archive falls back to the global (1 failure), global instead of the
+    queried object (1), draft status check removed (1), `->post_title`
+    instead of `get_the_title()` (3), nested-anchor strip removed (1), a
+    `section` tag option added (1), a custom property renamed (3), `esc_html()`
+    instead of kses (5). Every one was caught, each mutation confirmed applied
+    by hash before running.
+- [x] **W-34 · Post Content**
+  - Files: `app/Elementor/Widgets/PostContent.php`,
+    `app/Helper/PostContentFns.php`,
+    `templates/elementor/post-content/default.php`,
+    `src/sass/blocks/_post-content.scss`,
+    plus `features/new-widgets/test-post-content.php` (executable, wired into
+    `dev.sh checks`). No JS module.
+  - **Family foundation, extracted here** (second post widget):
+    `app/Helper/PostFns.php` (`SOURCES`, `resolve_post()`, `with_post()`,
+    `is_edit_mode()`, `current_document_id()`, `editor_notice()`,
+    `no_post_notice()`), `app/Elementor/FieldsTraits/PostSourceTrait.php`
+    (`post_source_controls( $note )`: `post_source`, `post_source_note`,
+    `post_id`) and `src/sass/components/_post-notice.scss`
+    (`.raw-addons-post-notice`). Post Title was moved onto all three.
+  - The content of the current post or loop item, or of a post chosen with the
+    picker, rendered the way WordPress or Elementor would: page links for posts
+    split with Page Break (switch, on by default) and logical alignment. Style
+    sections: text (colour, typography, paragraph spacing), headings (colour,
+    typography), and text links (colour, hover colour; button blocks excluded).
+  - **Post Title extraction, proven neutral:**
+    - `test-post-title.php` output is identical apart from one label
+      (`PostTitleFns::SOURCES` → `PostFns::SOURCES`), 43/43.
+    - The control-id set is identical: the same 13 ids. The first attempt
+      compared two *empty* sets (a single-line grep that cannot see an id on
+      the line after `add_control(`); it was redone with a multi-line regex
+      against the W-33 source.
+    - Compiled `post-title.css` differs only by the notice rule, renamed to
+      `.raw-addons-post-notice` and moved to the top by the `@use`.
+    - The render marker `title notice` became `post notice`.
+  - Things worth not rediscovering:
+    - **Two render paths.** An Elementor-built post goes through
+      `Frontend::get_builder_content( $id, true )` with edit mode off, then
+      restored. That is `get_builder_content_for_display()` minus its
+      recursion guard, which only compares `get_the_ID()` to the target.
+      That guard is wrong both ways: it blocks a header template showing the
+      post the page is about, and it misses B-embeds-B rendered from page A.
+      Every other post uses `the_content()`'s own recipe inside
+      `PostFns::with_post()`: `get_the_content()`, the `the_content` filter,
+      then `]]>` escaped. Shortcodes, blocks and Elementor's filter all read
+      the global post.
+    - **Recursion guard.** A static render stack seeded with the host
+      document's id, cut back in a `finally`. The seed matters because
+      Elementor switches the current document for each nested render. Without
+      it, A → B → A renders A inside itself once.
+    - **Self-reference** (the widget inside the post it would show, including
+      `current` on its own page or template): nothing on the site; in the
+      editor, a notice plus placeholder paragraphs, a heading, a list, a quote
+      and a link, marked `is-placeholder`, so the style controls can be set.
+    - **Password check first**, before both paths. Elementor's method returns
+      `''` for a protected post, which would otherwise read as "no content".
+    - `get_the_content()` is called **without** a post argument, after
+      `setup_postdata()`, so the request's page number carries through. With a
+      post argument core regenerates postdata, which is always page 1. The
+      teaser/"more" behaviour is core's own: a manual embed that is not the
+      queried post shows the teaser and a more link. Reasoned from core, not
+      observed.
+    - **Elementor's `the_content` filter is priority 9**, before `wpautop`'s
+      10. A workaround re-adding the filters Elementor removes was written on
+      the belief that it runs last, then deleted. Elementor's own restore
+      already lands in time. Reasoned from source, not observed.
+    - The wrapper carries `entry-content`, as core's Post Content block does;
+      themes and block styles key alignments, galleries and embeds on it.
+    - Link colour selectors exclude `.wp-element-button`, so a button block
+      does not end up with link-coloured text on its own background.
+    - **Class prefix is `rpco-`**: `rpc-` belongs to the Product Carousel and
+      Compare.
+  - Harness: `dev.sh render` gained `post content` / `content placeholder` /
+    `page links` markers. `fixtures` now creates **RawTest Classic Post**, a
+    block post with a text link, heading, list, quote, button block and a page
+    break. The demo page gained two configurations: `current` (the demo page
+    itself, i.e. the self-reference case: nothing on the site, placeholder in
+    the editor) and the classic post, manual, with a link and heading colour.
+  - **Runtime verification did not happen**: the Local site `test` was still
+    stopped (no DB socket, `test.local` → 502). `dev.sh fixtures`,
+    `dev.sh render` and every browser check were impossible. **Not verified:**
+    - the widget in the Elementor panel, a preview, a frontend page or the
+      settings screen;
+    - the Elementor-built path against real Elementor (it ran only against a
+      stub);
+    - the real editor placeholder;
+    - the `lucide-file-text` icon name (the font is not on disk).
+  - Static and executed checks that passed:
+    - `php -l`; control-id checker on `PostTitle`, `PostContent`, `SiteLogo`
+      (0 problems); grid collapse.
+    - HookScope 36/36; account forms 26/26 and 116/116; menu 71/71;
+      site logo 68/68; post title 43/43.
+    - Widget build, with `post-content.css` and its RTL copy on disk.
+    - `npx wp-scripts build`, with `rawadd_module_post_content` and its
+      description in `assets/js/settings.js` (`FileText` already imported).
+    - `composer dump-autoload`.
+    - **The new `test-post-content.php` (47/47, executed)**: core's
+      `post-template.php` and kses loaded for real. It covers the_content
+      recipe and filter context, global and postdata restore (including when a
+      filter throws), page links, the empty and password cases, the Elementor
+      path's CSS flag and edit-mode bracketing, and every recursion shape
+      (host, B-in-B, A → B → A, a filter re-rendering, the stack emptying).
+      Static contracts close it out.
+  - **The test was proven able to fail**: ten mutants in a scratchpad copy,
+    each confirmed applied by hash, all caught by an assertion with no crashes
+    (failing assertions in brackets):
+    - stack not cut back in the `finally` (11);
+    - host seed removed (1);
+    - stack membership check removed (2);
+    - `wp_reset_postdata()` instead of restoring the loop post (1);
+    - edit mode left on (1);
+    - password check removed (2);
+    - `]]>` not escaped (1);
+    - no global post swap (9);
+    - a custom property renamed (3);
+    - page links removed (1).
+
+    The host-seed mutant **passed** at first, because the Elementor stub did
+    not model `switch_to_document()`. The stub was fixed and all ten re-run.
 - [ ] **W-35 · Post Excerpt**
 - [ ] **W-36 · Featured Image**
 - [ ] **W-37 · Post Meta**

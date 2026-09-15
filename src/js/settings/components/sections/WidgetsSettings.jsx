@@ -290,6 +290,24 @@ const MODULE_GROUPS = [
 				description: 'The site menu behind a hamburger, in a drawer that slides in over the page.',
 				icon: PanelLeft,
 			},
+			{
+				key: 'rawadd_module_site_logo',
+				label: 'Site Logo',
+				description: 'The Site Identity logo or a chosen image, with optional site title and tagline.',
+				icon: Image,
+			},
+			{
+				key: 'rawadd_module_post_title',
+				label: 'Post Title',
+				description: 'The title of the current post, page or loop item, or of a chosen post.',
+				icon: Heading,
+			},
+			{
+				key: 'rawadd_module_post_content',
+				label: 'Post Content',
+				description: 'The content of the current post or a chosen one, rendered as WordPress or Elementor would.',
+				icon: FileText,
+			},
 		],
 	},
 	{
