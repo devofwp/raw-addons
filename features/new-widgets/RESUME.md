@@ -196,6 +196,31 @@ final report that runtime verification did not run, rather than implying it pass
   after a fast narrow one leaves the wrong content under the right controls.
   Give each request a sequence number and drop any answer older than the newest
   one already applied.
+- **Before trusting a claim about a core function's signature, read the
+  installed file.** `get_comments_number_text()` took no post until WordPress
+  5.4 and takes an optional one now; a test written from memory asserted the
+  old shape and failed against WP 7.1. The assertion was corrected against
+  `comment-template.php`, not the other way round. The same applies to core's
+  wording — `human_time_diff()` says "10 minutes", not "10 mins". (W-37, and
+  the excerpt's ending before it.)
+- **A guard whose only symptom is a PHP warning needs a test that watches for
+  warnings.** `get_the_terms()` returns `false` for "none" and a `WP_Error`
+  for a taxonomy that is not registered for the post type. Guarding on `false`
+  rather than "is it an array" produces byte-identical output, because
+  `foreach` over a `WP_Error` walks its properties and reading `->name` off a
+  string is null. Wrap the call in a `set_error_handler()` and assert nothing
+  was raised; that mutant survives every output assertion. (W-37.)
+- **One responsive control can write several custom properties, and that is
+  how a rule reacts to something it cannot read.** CSS cannot select on the
+  *value* of a custom property, so a layout that must also hide an element and
+  swap which flex property an alignment reaches writes all three from one
+  `selectors_dictionary` — including `--rpme-cross: var(--rpme-align)`, which
+  is legal in a dictionary value and resolves lazily. Per breakpoint, in step,
+  no `@container style()` needed. (W-37.)
+- **A repeater item that resolves to nothing must be dropped before anything
+  is printed**, together with its icon, its prefix and the separator that would
+  have preceded it. Deciding while printing is what leaves a bullet hanging at
+  the start of a meta line. (W-37.)
 - **Filters narrow, they never replace.** When a widget's own query controls
   already scope the results, a visitor's filter must add a clause rather than
   swap one out — and `post__in` in particular has to be intersected, or ticking
@@ -831,6 +856,93 @@ final report that runtime verification did not run, rather than implying it pass
   the belief that Elementor's `the_content` filter runs last; it is priority 9
   (`Frontend::THE_CONTENT_FILTER_PRIORITY`), before `wpautop`'s 10, so Elementor's own
   restore already lands in time. The workaround was deleted before it shipped.
+- **A control over somebody else's text has to know which path that text takes.**
+  WordPress has two excerpts: with no manual one, `wp_trim_excerpt()` builds and
+  trims it at the `excerpt_length` / `excerpt_more` filters; with a manual one it
+  returns the string untouched and consults neither. So the obvious Length
+  control — filter `excerpt_length` — silently does nothing on exactly the posts
+  whose author bothered to write an excerpt. Branch on `has_excerpt()`: the
+  filters for the generated path, `wp_trim_words()` afterwards for the manual
+  one. Ask where the value you want to influence is *actually* decided before
+  reaching for the filter named after it.
+- **Do not re-trim what the platform already trimmed.** `wp_trim_words()` runs
+  `wp_strip_all_tags()` whether or not it shortens anything, so a "just trim it
+  again to be sure" pass silently flattens markup a later filter had added. The
+  two branches above are not an optimisation; they are the behaviour.
+- **A surviving mutant can be the fixtures' fault, not the assertions'.** Two of
+  W-35's eighteen passed at first: "trim on both branches" and "password guard
+  removed" were *behaviourally identical* on the posts the test had. The fix was
+  a post whose excerpt is generated but carries markup from a later filter, and
+  a post that is both protected and has a manual excerpt. When a mutant
+  survives, ask what input would tell the two versions apart before concluding
+  the code is redundant — the same lesson as W-34's stub, one layer out.
+- **An accessible name that must *add* to the visible text is a hidden span, not
+  an `aria-label`.** Every Read More in a loop says the same thing, so the post
+  has to be in the name — but `aria-label` replaces the visible text, and voice
+  control then has nothing to match when someone says "click Read More". A
+  visually hidden span (the clip-rect pattern, never `display: none`, which
+  takes it out of the accessibility tree too) appends instead. Say so in the
+  controls, since it is invisible in the preview.
+- **"On the same line as the last paragraph" is a markup decision, not a CSS
+  one.** An element that is a sibling of a block cannot join that block's last
+  line whatever its own `display` is. Render it *inside*, after the last
+  paragraph, and make that paragraph `display: inline`; render it outside when
+  it should have its own line. One partial `require`d from both places, and the
+  wrapper carries the class, so the stylesheet can key the paragraph's display
+  on it.
+- **Some of WordPress cannot be loaded beside a harness that stands in for it.**
+  `query.php` defines the query conditionals and the postdata functions an
+  executed test has to stub, so requiring it is a redeclare fatal. Where only
+  one function from such a file is needed — `generate_postdata()`, which is all
+  `get_the_content()` asks for — define that one and leave the file alone.
+- **The post family's link resolver is `PostFns::post_link()`** (with
+  `PostFns::LINK_MODES`), extracted from `PostTitleFns` in W-35 when the Post
+  Excerpt's Read More became the second one. `PostTitleFns` is now just
+  `title_html()`. A third post widget offering "nothing / the post / a custom
+  URL" uses it and `LinkFns::attributes()`, and adds nothing of its own.
+- **Two WordPress functions that return the same image are not the same call.**
+  `get_the_post_thumbnail( $post, $size )` fires
+  `begin_fetch_post_thumbnail_html` / `end_fetch_post_thumbnail_html`, and core
+  uses exactly that pair to add and remove the filter that appends
+  `wp-post-image`. `wp_get_attachment_image( get_post_thumbnail_id( $post ) )`
+  returns the same picture with that class missing, so every theme rule,
+  lazy-loader and CDN plugin keyed on it stops matching — silently, and only on
+  somebody else's site. Before picking the "simpler" of two core functions, look
+  at what the longer one fires on the way through.
+- **`$attr` on `wp_get_attachment_image()` replaces, it does not merge.** The
+  call is `wp_parse_args( $attr, $default_attr )`, so passing `class` deletes
+  core's `attachment-{size} size-{size}` — the classes themes size images with.
+  Pass no attributes and style a wrapper instead; a widget almost never needs to
+  name the image itself.
+- **Ask a filter, not a conditional, whether there is content.** `has_post_thumbnail()`
+  is false for a post whose image a plugin supplies through `post_thumbnail_html`
+  — a filter that fires even with a thumbnail id of 0, on purpose. Calling the
+  render and testing what came back covers both; testing the conditional first
+  paints your fallback over somebody else's default. The same shape as the
+  excerpt's two branches: find out where the value is really decided.
+- **A `<figure>` without a `<figcaption>` is a grouping that says nothing.**
+  Pick the wrapper tag from whether the caption came back empty — and note that
+  a tag derived from *content* rather than from a stored setting needs no
+  whitelist, unlike every tag control in this project.
+- **Clip the zoom on the frame, not the image.** Border, radius and
+  `overflow: hidden` belong on the element wrapping the image; a radius on the
+  image alone leaves a scaled image spilling past the corners. `line-height: 0`
+  on that frame is what removes the inline gap under an `<img>` that the
+  template's own whitespace leaves.
+- **Move a box with auto margins, not `text-align`.** When the thing being
+  aligned is a block with a width of its own, `margin-inline: <start> <end>`
+  through a `selectors_dictionary` is the control that works, and it follows the
+  document direction for free. The proof it is all logical: the widget's
+  `-rtl.css` comes out byte-identical to its `.css`.
+- **`aspect-ratio: auto` is a real value.** An "Original" option in a ratio
+  control can therefore be the stylesheet's own default rather than a missing
+  declaration — no `condition` on the property, and no
+  invalid-at-computed-value trap.
+- **A mutant that only a direct call can kill is telling you the guard is for
+  the next caller.** `esc_url()` inside `FeaturedImageFns::link()` is
+  unreachable through the template, which escapes earlier. That is not a reason
+  to delete it; it is a reason to assert it against the method itself. Decide
+  which of the two the survivor means before touching the code.
 
 ## Known issues, not caused by this work
 

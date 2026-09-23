@@ -1274,6 +1274,192 @@ $post_content_widgets = [
 	],
 ];
 
+// ---------------------------------------------------------------------------
+// Post Excerpt
+//
+// The widget has two paths and they are shortened in different places, so the
+// demo page needs one post of each: the classic post above has content and no
+// excerpt of its own (WordPress builds one), and this one has a hand-written
+// excerpt long enough for a Length to visibly cut it.
+$excerpt_post = get_page_by_path( 'rawtest-excerpt-post', OBJECT, 'post' );
+$excerpt_id   = $excerpt_post ? $excerpt_post->ID : wp_insert_post(
+	[
+		'post_title'   => 'RawTest Excerpt Post',
+		'post_name'    => 'rawtest-excerpt-post',
+		'post_type'    => 'post',
+		'post_status'  => 'publish',
+		'post_excerpt' => 'A hand-written excerpt, set in the post editor rather than built from the content, and deliberately long enough that a Length of ten words has something to cut off the end of it.',
+		'post_content' => '<!-- wp:paragraph --><p>The content of a post that also has an excerpt of its own. WordPress never builds an excerpt from this, which is why the Length control has to shorten the excerpt itself here.</p><!-- /wp:paragraph -->',
+	]
+);
+
+$post_excerpt_widgets = [
+	[
+		'raw-addons-post-excerpt',
+		[
+			// Built from the content: the native path, where Length is the
+			// `excerpt_length` filter.
+			'post_source'    => 'manual',
+			'post_id'        => (string) $classic_id,
+			'excerpt_length' => 20,
+			'excerpt_more'   => '…',
+			'more_link_to'   => 'post',
+			'more_position'  => 'inline',
+		],
+	],
+	[
+		'raw-addons-post-excerpt',
+		[
+			// Hand-written: WordPress leaves it alone, so the widget trims it.
+			// Ten words, so the ending must appear.
+			'post_source'    => 'manual',
+			'post_id'        => (string) $excerpt_id,
+			'excerpt_length' => 10,
+			'excerpt_more'   => ' [more]',
+			'more_link_to'   => 'post',
+			'more_position'  => 'block',
+			'more_text'      => 'Continue reading',
+			'more_color'     => '#b32d2e',
+		],
+	],
+	[
+		'raw-addons-post-excerpt',
+		[
+			// No Length at all, so the excerpt arrives whole and WordPress owns
+			// the ending; no link. The demo page has no excerpt of its own, so
+			// on the site this one renders nothing and the editor says why.
+			'post_source'   => 'current',
+			'excerpt_align' => 'center',
+		],
+	],
+];
+
+// ---------------------------------------------------------------------------
+// Featured Image
+//
+// The classic post gets a featured image with a caption on the attachment, so
+// the caption control has something to show; the excerpt post deliberately gets
+// none, so the fallback path is on the page too.
+if ( ! get_post_thumbnail_id( $classic_id ) ) {
+	set_post_thumbnail( $classic_id, $images[0] );
+}
+
+if ( '' === (string) get_post_field( 'post_excerpt', $images[0] ) ) {
+	wp_update_post(
+		[
+			'ID'           => $images[0],
+			'post_excerpt' => 'A caption on the attachment, with <a href="https://wordpress.org/">a link</a> in it.',
+		]
+	);
+}
+
+$featured_image_widgets = [
+	[
+		'raw-addons-featured-image',
+		[
+			// The plain case: the post's own image, unlinked, original ratio.
+			'post_source' => 'manual',
+			'post_id'     => (string) $classic_id,
+		],
+	],
+	[
+		'raw-addons-featured-image',
+		[
+			// Cropped, captioned, linked to the file, and zoomed on hover —
+			// the frame should clip the zoom inside the rounded corners.
+			'post_source'       => 'manual',
+			'post_id'           => (string) $classic_id,
+			'image_ratio'       => 'wide',
+			'image_fit'         => 'cover',
+			'show_caption'      => 'yes',
+			'link_to'           => 'media',
+			'image_align'       => 'center',
+			'image_width'       => [ 'unit' => '%', 'size' => 60 ],
+			'image_radius'      => [ 'unit' => 'px', 'top' => '12', 'right' => '12', 'bottom' => '12', 'left' => '12', 'isLinked' => true ],
+			'image_scale_hover' => [ 'size' => 1.08 ],
+		],
+	],
+	[
+		'raw-addons-featured-image',
+		[
+			// No featured image on this post, so the fallback stands in — the
+			// frame should carry `is-fallback`.
+			'post_source'    => 'manual',
+			'post_id'        => (string) $excerpt_id,
+			'fallback'       => 'image',
+			'fallback_image' => [ 'id' => $images[3], 'url' => wp_get_attachment_url( $images[3] ) ],
+			'link_to'        => 'post',
+			'show_caption'   => 'yes',
+			'caption_source' => 'custom',
+			'caption_text'   => 'A typed caption, because the fallback image has none of its own.',
+		],
+	],
+];
+
+// ---------------------------------------------------------------------------
+// Post Meta
+//
+// The classic post needs something for every item type to find: a category, a
+// tag and a custom field. The demo then shows the three interesting cases —
+// the full byline, a stacked one with icons, and one whose first configured
+// item is empty, which is where a dangling separator would show up.
+wp_set_post_terms( $classic_id, [ 'RawTest Category' ], 'category', true );
+wp_set_post_terms( $classic_id, [ 'rawtest-tag', 'second-tag' ], 'post_tag', true );
+update_post_meta( $classic_id, 'rawtest_subtitle', 'A subtitle, stored in a custom field' );
+update_post_meta( $classic_id, '_rawtest_private', 'Never shown: the key is protected' );
+
+$post_meta_widgets = [
+	[
+		'raw-addons-post-meta',
+		[
+			// The default byline, linked.
+			'post_source' => 'manual',
+			'post_id'     => (string) $classic_id,
+			'meta_items'  => [
+				[ '_id' => 'rpm1', 'item_type' => 'author', 'item_prefix' => 'By', 'item_link' => 'yes' ],
+				[ '_id' => 'rpm2', 'item_type' => 'date', 'date_format' => 'default', 'item_link' => 'yes' ],
+				[ '_id' => 'rpm3', 'item_type' => 'comments', 'item_link' => 'yes' ],
+				[ '_id' => 'rpm4', 'item_type' => 'terms', 'terms_taxonomy' => 'category', 'item_link' => 'yes' ],
+			],
+		],
+	],
+	[
+		'raw-addons-post-meta',
+		[
+			// Stacked, centred, with icons and no separator — and a relative
+			// date, which is the branch that does not go through the site's
+			// Date Format setting at all.
+			'post_source'    => 'manual',
+			'post_id'        => (string) $classic_id,
+			'layout'         => 'stacked',
+			'align'          => 'center',
+			'separator_text' => '',
+			'meta_items'     => [
+				[ '_id' => 'rpm5', 'item_type' => 'date', 'date_format' => 'human', 'item_icon' => [ 'value' => 'fas fa-clock', 'library' => 'fa-solid' ] ],
+				[ '_id' => 'rpm6', 'item_type' => 'modified', 'date_format' => 'custom', 'date_custom' => 'j M Y, H:i', 'item_prefix' => 'Updated' ],
+				[ '_id' => 'rpm7', 'item_type' => 'custom', 'meta_key' => 'rawtest_subtitle', 'item_icon' => [ 'value' => 'fas fa-quote-left', 'library' => 'fa-solid' ] ],
+			],
+		],
+	],
+	[
+		'raw-addons-post-meta',
+		[
+			// The empty-item case: this post has no tags and the protected key
+			// is refused, so the line has to start with the author and no
+			// leading bullet.
+			'post_source'    => 'manual',
+			'post_id'        => (string) $excerpt_id,
+			'separator_text' => '—',
+			'meta_items'     => [
+				[ '_id' => 'rpm8', 'item_type' => 'terms', 'terms_taxonomy' => 'post_tag', 'item_prefix' => 'Tagged' ],
+				[ '_id' => 'rpm9', 'item_type' => 'custom', 'meta_key' => '_rawtest_private' ],
+				[ '_id' => 'rpma', 'item_type' => 'author', 'item_prefix' => 'By', 'item_link' => 'yes' ],
+				[ '_id' => 'rpmb', 'item_type' => 'time' ],
+			],
+		],
+	],
+];
+
 $post_title_widgets = [
 	[
 		'raw-addons-post-title',
@@ -1416,6 +1602,15 @@ foreach ( $post_title_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 foreach ( $post_content_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $post_excerpt_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $featured_image_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $post_meta_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 

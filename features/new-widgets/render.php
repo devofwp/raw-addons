@@ -336,6 +336,34 @@ $markers = [
 	'post content'   => substr_count( $html, 'class="raw-addons-post-content ' ),
 	'content placeholder' => substr_count( $html, 'is-placeholder' ),
 	'page links'     => substr_count( $html, 'post-page-numbers' ),
+	// Post excerpt. Same as the two above: `current` resolves nothing under
+	// wp-cli. `excerpt more` counts Read More links; `excerpt inline` is 1 when
+	// the link runs on from the text. A post with neither an excerpt nor
+	// content renders nothing at all, which is `post excerpt 0` with
+	// `post notice 0` on the frontend.
+	'post excerpt'   => substr_count( $html, 'class="raw-addons-post-excerpt ' ),
+	'excerpt more'   => substr_count( $html, 'class="rpex-more"' ),
+	'excerpt inline' => substr_count( $html, 'rpex-more-inline' ),
+	'excerpt sr'     => substr_count( $html, 'class="rpex-sr"' ),
+	// Featured image. `current` resolves nothing under wp-cli, same as the rest
+	// of the post family. `fi post image` counts core's own `wp-post-image`
+	// class, so `fi image 1` with `fi post image 0` means the fallback is what
+	// rendered — or that the delegation to get_the_post_thumbnail() was lost.
+	'featured image' => substr_count( $html, 'class="raw-addons-featured-image"' ),
+	'fi post image'  => substr_count( $html, 'wp-post-image' ),
+	'fi fallback'    => substr_count( $html, 'is-fallback' ),
+	'fi figure'      => substr_count( $html, '<figure class="rfi-figure">' ),
+	'fi caption'     => substr_count( $html, 'class="rfi-caption"' ),
+	'fi link'        => substr_count( $html, '<a class="rfi-frame' ),
+	// Post meta. `current` resolves nothing under wp-cli, same as the rest of
+	// the family. `meta items` counts the items that survived resolving, so it
+	// is lower than the number configured whenever one had nothing to say —
+	// and `meta seps` is always one less than `meta items`, or 0.
+	'post meta'      => substr_count( $html, 'class="raw-addons-post-meta"' ),
+	'meta items'     => substr_count( $html, '<li class="rpme-item' ),
+	'meta seps'      => substr_count( $html, 'class="rpme-separator"' ),
+	'meta links'     => substr_count( $html, 'class="rpme-link"' ),
+	'meta terms'     => substr_count( $html, 'class="rpme-term"' ),
 ];
 
 foreach ( $markers as $label => $count ) {

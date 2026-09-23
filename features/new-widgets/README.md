@@ -14,11 +14,11 @@ widget those plugins ship that this plugin does **not** have.
 |---|---|---|---|
 | 1 | WooCommerce | 18 | 18 |
 | 2 | Forms | 4 | 11 |
-| 3 | Theme Builder / Dynamic | 5 | 19 |
+| 3 | Theme Builder / Dynamic | 8 | 19 |
 | 4 | Utility & Content | 0 | 33 |
 | 5 | Feeds & Integrations | 0 | 15 |
 | 6 | Data & Charts | 0 | 8 |
-| | **Total** | **27** | **104** |
+| | **Total** | **30** | **104** |
 
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` complete
 
@@ -2279,7 +2279,7 @@ onwards rather than starting Phase 2.
     adding a second binding to the same statement would have failed the bundle.
     Check the existing lucide imports before adding one.
 
-## Phase 3 — Theme Builder / Dynamic (5/19)
+## Phase 3 — Theme Builder / Dynamic (8/19)
 
 > **Menu foundation** — started by W-30, extracted by W-31. The two menu
 > widgets are the same WordPress menu with different chrome:
@@ -2303,6 +2303,28 @@ onwards rather than starting Phase 2.
 > W-30 also added a **`theme`** widget category (registry + editor panel +
 > settings screen), the way W-01 added `woocommerce` and W-26 added `forms`.
 > Every remaining Phase 3 widget belongs in it.
+>
+> **Post foundation** — started by W-33, extracted by W-34, extended by W-35.
+> A new post widget needs all of it and should add nothing of its own:
+>
+> | File | Role |
+> |---|---|
+> | `app/Helper/PostFns.php` | `SOURCES`, `resolve_post()`, `with_post()`, `is_edit_mode()`, `current_document_id()`, `editor_notice()` / `no_post_notice()`, and (W-35) `LINK_MODES` + `post_link()` |
+> | `app/Elementor/FieldsTraits/PostSourceTrait.php` | `post_source_controls( $note )` — the `post_source` / `post_source_note` / `post_id` controls |
+> | `src/sass/components/_post-notice.scss` | `.raw-addons-post-notice`, the editor-only placeholder |
+> | `app/Helper/LinkFns.php` | The resolved-link shape and `attributes()` — shared with the Site Logo |
+>
+> Each widget owns one helper of its own for the thing it renders
+> (`PostTitleFns::title_html()`, `PostContentFns::render()`,
+> `PostExcerptFns::excerpt_html()`), and its template calls
+> `PostFns::resolve_post()` itself so the executed test can render it with
+> nothing but WordPress loaded. Class prefixes so far: `rpti-` title,
+> `rpco-` content, `rpex-` excerpt, `rfi-` featured image, `rpme-` meta.
+>
+> **W-37 added `PostMetaFns`, which the rest of Phase 3 should mine rather
+> than re-derive**: `terms()` is what W-44 (Post Terms) needs whole,
+> `author()` is most of W-38 (Author Box), and `comments()` is W-39's count.
+> Each already carries the guard that makes it correct outside the loop.
 >
 > A third menu widget should need only its own chrome and its own block SCSS —
 > and should be added to the executed test, not just to the roadmap.
@@ -2852,9 +2874,449 @@ onwards rather than starting Phase 2.
 
     The host-seed mutant **passed** at first, because the Elementor stub did
     not model `switch_to_document()`. The stub was fixed and all ten re-run.
-- [ ] **W-35 · Post Excerpt**
-- [ ] **W-36 · Featured Image**
-- [ ] **W-37 · Post Meta**
+- [x] **W-35 · Post Excerpt**
+  - Files: `app/Elementor/Widgets/PostExcerpt.php`,
+    `app/Helper/PostExcerptFns.php`,
+    `templates/elementor/post-excerpt/default.php`,
+    `templates/elementor/post-excerpt/more-link.php`,
+    `src/sass/blocks/_post-excerpt.scss`,
+    plus `features/new-widgets/test-post-excerpt.php` (executable, wired into
+    `dev.sh checks`). No JS module — nothing about it is interactive.
+  - **Also moved into the family helper**: `PostTitleFns::link()` and its
+    `LINK_MODES` became `PostFns::post_link()` / `PostFns::LINK_MODES`, because
+    the Read More link is the second one in the family. `PostTitleFns` now
+    holds only `title_html()`. Proven neutral the usual way — `test-post-title.php`
+    output saved before and after, `diff` showing one changed line, the label
+    naming the constant that moved; 43/43 either side.
+  - The excerpt of the current post, page or loop item, or of a post chosen
+    with the picker: a Length in words, an Ending used only when the text was
+    actually shortened, logical alignment, and an optional Read More link to
+    the post or a custom URL, on its own line or running on from the text.
+    Style: excerpt colour, typography and paragraph spacing; Read More
+    typography, colour, hover colour, transition and gap.
+  - **Why W-19–W-25 are still skipped:** CF7, WPForms, Gravity, Fluent, Ninja
+    and Formidable are still not in `wp-content/plugins/`, and W-25 still needs
+    a Mailchimp key. Phase 2's own note says to carry on with Phase 3 until one
+    of them is installed.
+  - Things worth not rediscovering:
+    - **WordPress has two excerpts and they are shortened in two different
+      places.** With no manual excerpt, `wp_trim_excerpt()` builds one from the
+      content and trims it at `excerpt_length` words ending with
+      `excerpt_more` — both filters. With a manual excerpt it returns that
+      string untouched and *never consults either filter*, so the obvious
+      implementation of a Length control (filter `excerpt_length`) silently
+      does nothing on exactly the posts whose author cared enough to write an
+      excerpt. The helper branches on `has_excerpt()`: filters for the first
+      case, `wp_trim_words()` afterwards for the second.
+    - **Doing both is not the safe option.** Trimming a generated excerpt a
+      second time also flattens it — `wp_trim_words()` runs `wp_strip_all_tags()`
+      whether or not it trims — so anything a `get_the_excerpt` filter added
+      after `wp_trim_excerpt()` is lost. That mutant *passed* the first version
+      of the test, which is what the extra assertion is for.
+    - **A protected post needs the guard even though core returns early.**
+      `get_the_excerpt()` answers "There is no excerpt because this is a
+      protected post." *before* applying its filters, so `wp_trim_excerpt()`
+      never runs — but `has_excerpt()` is still true if the post has one, and
+      the manual branch would then trim core's sentence to five words. That
+      mutant also passed until a protected post *with* an excerpt was added to
+      the fixtures. Both survivors came from fixtures that could not tell the
+      two branches apart, not from missing assertions.
+    - **This widget needs no recursion guard, unlike the Post Content — and the
+      reason is Elementor's, not ours.** An auto excerpt runs the raw
+      `post_content` through `the_content`, which Elementor would normally
+      answer with the built page (this widget included). It does not:
+      `Frontend` flags `get_the_excerpt` at priority 1 and unflags it at 20,
+      `wp_trim_excerpt()` runs at 10 in between, and `apply_builder_in_content()`
+      returns the raw content while that flag is up. The test asserts both
+      halves of that against the installed `elementor/includes/frontend.php`, so
+      if a future Elementor drops it the check fails rather than the site.
+    - **The same flag is why an Elementor-built page usually has no excerpt at
+      all** — its layout is in post meta and `post_content` is empty. That is
+      the common editor case, so the "no excerpt" notice says to use the post
+      editor's Excerpt box rather than just reporting emptiness.
+    - **The ending is passed to `wp_trim_words()` verbatim, leading space and
+      all.** Core's own default is `' [&hellip;]'` *with* the space; this
+      widget's is `…` without one, because it reads better attached. A test
+      expectation written from memory got this wrong and was corrected against
+      the real output, not the other way round.
+    - **Read More is placed by moving it, not by CSS alone.** "On its own line"
+      renders the link as a sibling after `.rpex-text`; "running on from the
+      text" renders it *inside*, after the last paragraph, which the stylesheet
+      then makes `display: inline`. A sibling of a block cannot join the last
+      line whatever its own `display` is. One partial, `require`d from the two
+      places — `Fns::get_template()` would give it its own scope and forwarding
+      the locals is the recursion trap the family already hit.
+    - **The link is named with a visually hidden span, not an `aria-label`.**
+      Every card in a loop says "Read More", so the post has to be in the
+      accessible name — but an `aria-label` *replaces* the visible text, and
+      voice control then has nothing to match when someone says "click Read
+      More". `<span class="rpex-sr"> about {title}</span>` adds to it instead.
+      The control panel says so, since it is invisible in the preview.
+    - **Class prefix is `rpex-`**: `rpti-` is the Post Title's and `rpco-` the
+      Post Content's.
+    - `.rpex-more-block` / `.rpex-more-inline` are on the wrapper rather than
+      the link, so the stylesheet can key the *paragraph's* display on them.
+    - The gap in inline mode adds to the word space the template's newline
+      already leaves; the stylesheet says so. Removing that newline would make
+      Gap 0 glue the link to the last word.
+  - `dev.sh render` gained `post excerpt` / `excerpt more` / `excerpt inline` /
+    `excerpt sr` markers. As with the title and the content, `current` resolves
+    nothing under wp-cli, so render with
+    `'{"post_source":"manual","post_id":"<id>"}'`. `fixtures` gained a second
+    post — **RawTest Excerpt Post**, which has a hand-written excerpt where
+    RawTest Classic Post has only content, so the demo page shows both branches
+    — and three configurations: generated at 20 words with an inline link,
+    hand-written at 10 words with `[more]` and a block link, and the current
+    post with no length at all.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twenty-third session running (`test.local` → 502, no MySQL socket),
+    so `dev.sh render`, `dev.sh fixtures` and every browser check were
+    impossible. **The widget has not been seen in the Elementor panel, in a
+    preview, on a frontend page or on the settings screen**, and the
+    `lucide-text-quote` icon name is unverified (the icon font is neither
+    tracked nor built on disk; the name does exist in the installed
+    `lucide-react`). What the executed test does not cover is the CSS: the
+    inline link sharing a line with the last paragraph is reasoned from the
+    block-in-inline rules and from where the markup sits, not seen.
+  - Static and executed checks that passed: `php -l` on every file; the
+    control-id checker on `PostExcerpt`, `PostTitle` and `PostContent` (0
+    problems); the grid-collapse check; HookScope 36/36; account forms 26/26
+    executed and 116/116 static; menu 71/71; site logo 68/68; post title 43/43
+    (unchanged by the extraction); post content 47/47; the widget build with
+    `post-excerpt.css` and its RTL copy on disk; `npx wp-scripts build` with
+    `rawadd_module_post_excerpt` and its description confirmed in
+    `assets/js/settings.js` and no missing-export warning for the new
+    `TextQuote` import; `composer dump-autoload`; and **the new
+    `test-post-excerpt.php` (76/76, executed)** — core's `wp_trim_excerpt()`,
+    `wp_trim_words()`, `wpautop()`, `get_the_excerpt()` and
+    `post_password_required()` loaded for real, both length branches, a
+    plugin's `excerpt_length` filter beaten at priority 15 and restored, the
+    hook table and the global post proven intact including when a filter
+    throws, the link's four modes and two positions, and static contracts with
+    comments stripped — plus the two `default-filters.php` registrations and
+    the two Elementor excerpt-flag lines the whole design rests on, checked
+    against those files.
+  - **The test was proven able to fail**: eighteen mutants in a scratchpad
+    copy, each confirmed applied by hash (failing assertions in brackets) —
+    manual trim removed (3), the scope filters removed (4), the scope never
+    restored (4), `the_excerpt` not applied (4), `with_post()` dropped (2),
+    trim on both branches (1), the password guard removed (2), the scope
+    priority dropped to 10 (1), the empty guard removed (2), inline forced (4),
+    the hidden span renamed (2), an `aria-label` added (2), the link text
+    unescaped (1), the Read More fallback removed (1), a custom property
+    renamed (3), an extra `more_position` option (1) and an extra
+    `more_link_to` option (1). **Two passed on the first run** — trim-on-both
+    and the password guard — and both were fixtures' fault, not assertions':
+    see the two bullets above. `query.php` cannot be loaded beside this test,
+    because it defines the very query conditionals and postdata functions the
+    harness has to stand in for; `generate_postdata()` is stubbed on its own
+    instead, which is all `get_the_content()` asks for.
+- [x] **W-36 · Featured Image**
+  - Files: `app/Elementor/Widgets/FeaturedImage.php`,
+    `app/Helper/FeaturedImageFns.php`,
+    `templates/elementor/featured-image/default.php`,
+    `src/sass/blocks/_featured-image.scss`,
+    plus `features/new-widgets/test-featured-image.php` (executable, wired into
+    `dev.sh checks`). No JS module — the hover zoom is CSS.
+  - Nothing was extracted: the post family's foundation (`PostFns`,
+    `PostSourceTrait`, `_post-notice.scss`, `LinkFns`) already covered
+    everything shared, and this widget's own helper adds only what an image
+    needs.
+  - The featured image of the current post, page or loop item, or of a post
+    chosen with the picker: a registered image size, a fallback image for posts
+    that have none, an optional caption (the attachment's own or one typed
+    here), a link to nothing / the post / the image file / a custom URL, and
+    logical alignment. Style: width, aspect ratio with object-fit and position,
+    border, radius, shadow, and Normal/Hover tabs for opacity, CSS filters and
+    a zoom, with a transition speed. Caption: colour, typography, alignment,
+    gap.
+  - **Why W-19–W-25 are still skipped:** no form plugin is in
+    `wp-content/plugins/` yet and W-25 still needs a Mailchimp key. Phase 2's
+    own note says to carry on with Phase 3 until one is installed.
+  - Things worth not rediscovering:
+    - **`get_the_post_thumbnail()` and `wp_get_attachment_image( get_post_thumbnail_id() )`
+      are not the same call.** Core puts `wp-post-image` on the image with a
+      `wp_get_attachment_image_attributes` filter that it *adds* on
+      `begin_fetch_post_thumbnail_html` and *removes* on
+      `end_fetch_post_thumbnail_html` (`_wp_post_thumbnail_class_filter_add` in
+      `default-filters.php`, the body in `media.php`). Fetch the attachment
+      directly and the class never appears — and every theme rule, lazy-loader
+      and CDN plugin keyed on it silently stops matching. Delegating also
+      carries `post_thumbnail_size`, `post_thumbnail_html` and core's
+      in-the-loop cache priming. The test exercises the add/remove mechanism
+      with a stand-in callback and checks against `media.php` and
+      `default-filters.php` that core really is what hangs off it.
+    - **Passing `class` in `$attr` replaces core's, it does not add to it.**
+      `wp_get_attachment_image()` does `wp_parse_args( $attr, $default_attr )`,
+      so a `class` of ours would delete `attachment-{size} size-{size}` — the
+      classes themes size images with. The widget passes no attributes at all
+      and styles `.rfi-frame img`, which reaches the fallback image too.
+      (Note the interaction: core's own `wp-post-image` is appended with
+      `.=`, so it survives either way — it is the *size* classes that are lost.)
+    - **"Has this post an image?" is answered by the returned markup, never by
+      `has_post_thumbnail()`.** `post_thumbnail_html` is where plugins supply a
+      site-wide default image for posts that have none; that filter fires even
+      when the thumbnail id is 0 (core passes it as 0 deliberately). A widget
+      asking `has_post_thumbnail()` first would declare those posts empty and
+      paint its own fallback over somebody else's. Asserted.
+    - **The fallback image is not dressed as a post thumbnail.** It is built
+      with `wp_get_attachment_image()` and gets no `wp-post-image`, because it
+      is not one; the *frame* carries `is-fallback` instead, so the two states
+      are still tellable apart in CSS without touching the image's attributes.
+    - **The `<figure>` is only a figure when there is a caption**; otherwise the
+      wrapper is a `<div>`. A figure with no figcaption is a grouping in the
+      outline that says nothing. The tag comes from whether the caption came
+      back empty, not from a setting, so there is nothing to whitelist — same
+      for the frame's `a` / `span`.
+    - **The frame owns the border, the radius and `overflow: hidden`; the image
+      owns the zoom.** A radius on the image alone leaves a scaled image
+      spilling past the corners. `line-height: 0` on the frame is what kills
+      the inline gap under the `<img>` that the template's own whitespace would
+      otherwise leave.
+    - **Alignment is auto margins, not `text-align` or flex.** The figure is a
+      block with a width of its own, so moving the *box* is the job;
+      `margin-inline: var(--rfi-margin-start) var(--rfi-margin-end)` through a
+      `selectors_dictionary` does it and follows the document direction.
+      `featured-image-rtl.css` came out byte-identical to `featured-image.css`,
+      which is the check that every directional property here is logical.
+    - **`aspect-ratio: auto` is a real value**, so "Original" is the
+      stylesheet's own default rather than a missing declaration — no
+      `condition` needed on the property and no invalid-at-computed-value trap.
+    - **Custom image dimensions are excluded from the size control**, for a
+      stronger reason than W-32's: Elementor's on-the-fly resize means building
+      the `<img>` here, and the markup would then never pass through
+      `post_thumbnail_html`.
+    - A `media` link needs the image, which `PostFns::post_link()` has not got —
+      so `FeaturedImageFns::LINK_MODES` is the family's three plus `media`, and
+      `FeaturedImageFns::link()` resolves that one and delegates the rest. The
+      test asserts the difference is exactly `media`. There is no lightbox; the
+      control says so rather than implying one.
+    - `esc_url()` on the media URL is for the next caller, not this template —
+      everything the template hands it has already been escaped. It is asserted
+      directly against the method, because a template-level test cannot reach it
+      and the mutant survived until it was.
+    - The no-image notice changes wording when the theme has no
+      `post-thumbnails` support: without it there is no Featured Image box in
+      the post editor, so "set a featured image" is advice with nowhere to
+      follow it.
+    - **Class prefix is `rfi-`**: `rpti-`, `rpco-` and `rpex-` are the other
+      three post widgets', and `rsl-` is the Site Logo's.
+  - `dev.sh render` gained `featured image` / `fi post image` / `fi fallback` /
+    `fi figure` / `fi caption` / `fi link` markers. `fi post image` counts
+    core's `wp-post-image`, so `fi image 1` with `fi post image 0` means either
+    the fallback rendered or the delegation was lost — the one marker worth
+    watching. As with the rest of the family, `current` resolves nothing under
+    wp-cli. `fixtures` now gives **RawTest Classic Post** a featured image (the
+    first placeholder) and a caption on that attachment, leaves **RawTest
+    Excerpt Post** without one so the fallback path is on the page, and adds
+    three configurations: plain; cropped to 16:9, captioned, linked to the file
+    and zoomed on hover at 60% width centred; and the fallback with a typed
+    caption linked to the post.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twenty-fourth session running (`test.local` → 502, no MySQL socket),
+    so `dev.sh render`, `dev.sh fixtures` and every browser check were
+    impossible. **The widget has not been seen in the Elementor panel, in a
+    preview, on a frontend page or on the settings screen**, no real attachment
+    has been through it, and the `lucide-image-plus` icon name is unverified
+    (the icon font is neither tracked nor built on disk; the name does exist in
+    the installed `lucide-react`). Unverified by anything: the visual result of
+    the ratio crop, the clipped hover zoom and the CSS-filter hover tab.
+  - Static and executed checks that passed: `php -l` on every file; the
+    control-id checker on the two widgets changed in the tree (0 problems);
+    the grid-collapse check; HookScope 36/36; account forms 26/26 executed and
+    116/116 static; menu 71/71; site logo 68/68; post title 43/43; post content
+    47/47; post excerpt 76/76; the widget build with `featured-image.css` and
+    its RTL copy on disk and byte-identical; `npx wp-scripts build` with
+    `rawadd_module_featured_image` and its description confirmed in
+    `assets/js/settings.js` and no missing-export warning for the new
+    `ImagePlus` import; `composer dump-autoload`; and **the new
+    `test-featured-image.php` (66/66, executed)** — core's real
+    `get_the_post_thumbnail()` and `get_post_thumbnail_id()` loaded from
+    `post-thumbnail-template.php`, both fetch actions asserted to fire with
+    core's arguments, a filter hung off them proven to reach the image, the
+    three filters, the fallback and its four shapes, the `post_thumbnail_html`
+    default beating the fallback, the caption through kses, the four link modes,
+    the globals proven restored, and static contracts with comments stripped —
+    plus the four lines of `media.php` / `default-filters.php` the whole
+    delegation argument rests on.
+  - **The test was proven able to fail**: eighteen mutants in a scratchpad copy,
+    each confirmed applied by hash (failing assertions in brackets) — the
+    attachment fetched directly instead of delegating (8), a `class` passed to
+    the thumbnail (4), `has_post_thumbnail()` asked first (3), `with_post()`
+    dropped (3), the media link pointing at the rendered size rather than the
+    full file (2), `esc_html()` instead of kses on the caption (1), one notice
+    wording for both theme cases (1), `esc_url()` dropped from the media link
+    (1), always a `<figure>` (2), always an `<a>` (3), the `is-fallback` class
+    removed (1), the empty guard removed (5), the fallback used even when
+    switched off (1), the caption switch ignored (4), a custom property renamed
+    (3), an extra ratio option (1) and an extra link mode (1). **One passed on
+    the first run** — the `esc_url()` on the media URL, which this template can
+    never reach because it escapes earlier; the assertion added for it calls the
+    method directly.
+- [x] **W-37 · Post Meta**
+  - Files: `app/Elementor/Widgets/PostMeta.php`, `app/Helper/PostMetaFns.php`,
+    `templates/elementor/post-meta/default.php`,
+    `src/sass/blocks/_post-meta.scss`, plus
+    `features/new-widgets/test-post-meta.php` (executable, wired into
+    `dev.sh checks`). No JS module — nothing about it is interactive.
+  - Nothing was extracted: the post family's foundation (`PostFns`,
+    `PostSourceTrait`, `_post-notice.scss`, `LinkFns`) already covered
+    everything shared. What this widget *adds* is a helper three later widgets
+    should reuse — see the Post foundation box above.
+  - The byline of the current post, page or loop item, or of a post chosen
+    with the picker: a repeater of items, each one an Author, Date, Last
+    Updated, Time, Comments, Terms or Custom Field, with its own icon, prefix
+    and Link switch. Dates take the site's setting, a custom PHP format, or a
+    relative "2 hours ago". Layout is one line or stacked (responsive), with
+    logical alignment and a separator between items. Style: item gap, colour,
+    typography, prefix colour, link colour and hover; icon colour, size and
+    inner gap; separator colour and size.
+  - **Why W-19–W-25 are still skipped:** no form plugin is in
+    `wp-content/plugins/` yet and W-25 still needs a Mailchimp key. Phase 2's
+    own note says to carry on with Phase 3 until one is installed.
+  - Things worth not rediscovering:
+    - **Two of core's meta functions answer about the global post, not the one
+      you name.** `get_the_author()` returns `$authordata`, which only
+      `setup_postdata()` sets — in a sidebar or a header template it is the
+      previous loop's author. The author is read off `$post->post_author`
+      through `get_the_author_meta( 'display_name', $id )`, which is the
+      overload that skips the global entirely.
+    - **`get_comments_number_text()` grew a `$post` parameter in WordPress
+      5.4, and it is still the *fourth and optional* one.** The obvious call —
+      no arguments — is not an error, it just counts whatever the global
+      happens to be. (A first draft of this widget's test asserted the
+      function "still takes no post"; core had moved on, and the assertion was
+      corrected against `comment-template.php` rather than the other way
+      round.) The count is passed the post **and** taken inside
+      `PostFns::with_post()`, for two different reasons: the argument is what
+      counts correctly, and the scope is because the `comments_number` filter
+      fires inside and theme callbacks read `get_the_ID()` rather than the
+      number they were handed. A mutant that passed the post but dropped the
+      scope is caught by that second half.
+    - **`get_the_terms()` answers `false` for "none" but a `WP_Error` for a
+      taxonomy that is not registered for this post type** — which is the
+      normal state of a taxonomy chosen here after its plugin is switched off.
+      Guarding with `false === $terms` instead of `! is_array( $terms )`
+      produces *identical output*, because `foreach` over a `WP_Error` walks
+      its `$code` property and `$term->name` on a string is null. The only
+      visible difference is a PHP warning, so the test asserts on warnings —
+      that mutant survived until it did.
+    - **A `terms` item links each term, so its resolver must return a link
+      that goes nowhere.** Wrapping the value in another `<a>` nests anchors,
+      and the parser closes the first one early: the terms stop being links at
+      all. `PostMetaFns::terms()` therefore ignores its own `$link` when it
+      builds the returned link.
+    - **The date link is always the *published* day archive, even on a Last
+      Updated item.** Day archives are indexed by publication date, so a
+      modified date linking to its own day lands on an archive the post is not
+      in. The fixture that proves this needs a post published in one month and
+      edited in another — with both on the same day the mutant passes.
+    - **`human_time_diff()` only reports distance, never direction**, so "ago"
+      on a scheduled post is simply wrong. `human()` compares against `time()`
+      and says "in 3 days" for anything not yet published. Its wording is also
+      core's, not a guess: "10 **minutes** ago", not "10 mins" — an expectation
+      written from memory got that wrong and was corrected against the real
+      output.
+    - **`the_date()` is not `get_the_date()`.** The printing version has a
+      static guard that prints nothing the second time it is called for the
+      same day, so a loop of posts published together would show the date once.
+      Asserted statically.
+    - **A custom field is refused when `is_protected_meta()` says so**, which
+      is core's own "not for display" marker — the leading underscore plus
+      whatever a plugin has registered as hidden. Without it, typing
+      `_edit_lock`, an ACF reference or a licence key into the Field Key box
+      prints it on a public page. Arrays are refused too, or the page says
+      "Array".
+    - **Items are resolved before anything is printed.** An item with nothing
+      to say — a post in no categories, an unset field — disappears with its
+      icon, its prefix *and* the separator that would have preceded it.
+      Deciding that while printing is what leaves a bullet hanging at the start
+      of the line.
+    - **The separator is markup, not a CSS `content:` string.** The text comes
+      from a control, and a quote mark in it would close the CSS string and
+      leak into the rule. Its `display` is still the stylesheet's, which is
+      what lets a responsive Layout drop the separators only on the
+      breakpoints where the items stack.
+    - **One responsive control writes three custom properties.** No rule can
+      read the *value* of `--rpme-direction`, so the Layout dictionary also
+      sets `--rpme-separator-display` (the separator has to go when items
+      stack) and `--rpme-cross` — because Alignment means `justify-content` on
+      one line but `align-items` when stacked. `--rpme-cross: var(--rpme-align)`
+      in a dictionary value is legal and resolves lazily; on one line it stays
+      `center`, which is what keeps a large icon from pushing its neighbours'
+      text off the baseline.
+    - **Class prefix is `rpme-`**: `rpti-`, `rpco-`, `rpex-` and `rfi-` are the
+      rest of the family's, and `rsl-` is the Site Logo's.
+    - The taxonomy control's options are read from
+      `get_taxonomies( [ 'public' => true ] )` at control-registration time,
+      which only happens in the editor — where every plugin that registers one
+      is loaded.
+  - `dev.sh render` gained `post meta` / `meta items` / `meta seps` /
+    `meta links` / `meta terms` markers. `meta items` counts the items that
+    survived resolving, so it is lower than the number configured whenever one
+    had nothing to say, and `meta seps` should always be one less than
+    `meta items` (or 0). As with the rest of the family, `current` resolves
+    nothing under wp-cli. `fixtures` gives **RawTest Classic Post** a category,
+    two tags and both a public and a protected custom field, and adds three
+    configurations: the default linked byline; a stacked, centred one with
+    icons, a relative date and a custom modified format; and one on the excerpt
+    post whose first two configured items are empty, which is where a dangling
+    separator would show.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the twenty-fifth session running (`test.local` → 502, no MySQL socket),
+    so `dev.sh render`, `dev.sh fixtures` and every browser check were
+    impossible. **The widget has not been seen in the Elementor panel, in a
+    preview, on a frontend page or on the settings screen**, no real taxonomy,
+    comment or user has been through it, and the `lucide-info` icon name is
+    unverified (the icon font is neither tracked nor built on disk; `Info` does
+    exist in the installed `lucide-react`, and is already imported by the
+    settings screen). Unverified by anything: the stacked layout, the
+    responsive breakpoint behaviour, and whether the repeater's `title_field`
+    reads well in the panel.
+  - Static and executed checks that passed: `php -l` on every file; the
+    control-id checker on the three widgets changed in the tree (0 problems);
+    the grid-collapse check; HookScope 36/36; account forms 26/26 executed and
+    116/116 static; menu 71/71; site logo 68/68; post title 43/43; post content
+    47/47; post excerpt 76/76; featured image 66/66; the widget build with
+    `post-meta.css` and its RTL copy on disk and byte-identical; `npx
+    wp-scripts build` with `rawadd_module_post_meta` and its description
+    confirmed in `assets/js/settings.js` and no new missing-export warning;
+    `composer dump-autoload`; and **the new `test-post-meta.php` (100/100,
+    executed)** — core's real `get_the_date()`, `get_the_modified_date()`,
+    `get_the_time()`, `get_post_timestamp()`, `human_time_diff()`,
+    `get_the_author_meta()`, `get_author_posts_url()`,
+    `get_comments_number_text()` and `is_protected_meta()` loaded from
+    `general-template.php`, `author-template.php`, `comment-template.php` and
+    `meta.php`, a stale global deliberately pointed at another post and another
+    user for the author and the comment count, both date branches and the
+    future case, the day-archive link, the four term cases, the protected and
+    array meta cases, the separator and empty-item rules, the globals and the
+    hook table proven intact, and static contracts with comments stripped —
+    plus the six lines of `comment-template.php`, `author-template.php` and
+    `meta.php` the whole design rests on.
+  - **The test was proven able to fail**: twenty-seven mutants in a scratchpad
+    copy, each confirmed applied by hash (failing assertions in brackets) — the
+    author read from the global (3), the comment count neither scoped nor
+    passed the post (3), passed the post but not scoped (2), the comment text
+    escaped with `esc_html()` instead of kses (1), empty items not dropped (3),
+    the modified date linked to its own day (3), "ago" on a future post (1),
+    the modified item reading the published timestamp (1), the `WP_Error`
+    guard weakened to `false ===` (2), the terms wrapped in a link (2), term
+    names unescaped (3), `get_term_link()`'s error unguarded (1), protected
+    meta keys allowed through (3), array values printed (1), a custom value
+    unescaped (1), `time` made linkable (1), a separator in front of the first
+    item (2), the separator exposed to screen readers (1), the separator
+    unescaped (1), the icon rendered when none was chosen (1), the no-items
+    notice dropped (2), an extra item type (1), the Link switch offered for a
+    custom field (1), the stacked layout forgetting to hide the separator (1),
+    a custom property renamed on one side only (3), and an SCSS default removed
+    (2). **Three passed on the first run**, two of them the fixtures' fault and
+    fixed above (the same-day modified date, and a "broken" taxonomy that
+    returned `false` rather than the `WP_Error` it was supposed to model). The
+    third — swapping the `TYPES` allowlist for an emptiness check — is
+    **equivalent**, not a gap: `resolve()`'s `switch` has no arm for an unknown
+    type and returns nothing, which the empty-item guard then drops. The
+    allowlist stays as the first of two defences.
 - [ ] **W-38 · Author Box**
 - [ ] **W-39 · Post Comments**
 - [ ] **W-40 · Post Navigation** — prev/next

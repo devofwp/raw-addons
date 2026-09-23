@@ -338,7 +338,7 @@ function control_options( string $src, string $id ): array {
 preg_match( '/\$rpti_tags\s*=\s*\[([^\]]*)\]/', $tpl, $m );
 preg_match_all( "/'([a-z0-9]+)'/", $m[1] ?? '', $tags );
 t( 'title_tag options === the template whitelist', control_options( $widget, 'title_tag' ) === $tags[1] && $tags[1] );
-t( 'link_to options === PostTitleFns::LINK_MODES', control_options( $widget, 'link_to' ) === PostTitleFns::LINK_MODES );
+t( 'link_to options === PostFns::LINK_MODES', control_options( $widget, 'link_to' ) === PostFns::LINK_MODES );
 t( 'post_source options === PostFns::SOURCES', control_options( $widget, 'post_source' ) === PostFns::SOURCES );
 
 preg_match_all( "/add_(?:responsive_)?control\(\s*'([a-z0-9_]+)'/", $widget, $ids );

@@ -237,6 +237,27 @@ cmd_checks() {
 	# stop — including A -> B -> A, which Elementor's own guard does not catch.
 	php "$PLUGIN_DIR/features/new-widgets/test-post-content.php" "$( find_wp_root )" | tail -n 2 || fail=1
 
+	echo
+	echo "--- post excerpt (executed: core's real wp_trim_excerpt) ---"
+	# WordPress shortens the two kinds of excerpt in two different places, and
+	# a Length control that picks the wrong one is silent: it does nothing at
+	# all on posts with a hand-written excerpt.
+	php "$PLUGIN_DIR/features/new-widgets/test-post-excerpt.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- featured image (executed: core's real get_the_post_thumbnail) ---"
+	# wp-post-image is added by a filter core hooks and unhooks around two
+	# actions, so fetching the attachment directly instead of delegating emits
+	# an image no theme rule matches.
+	php "$PLUGIN_DIR/features/new-widgets/test-featured-image.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- post meta (executed: core's real author, date and comment functions) ---"
+	# Two of core's functions answer about the global post rather than the one
+	# they were given, and an item that resolves to nothing has to take its
+	# separator with it.
+	php "$PLUGIN_DIR/features/new-widgets/test-post-meta.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
 	return "$fail"
 }
 

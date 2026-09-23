@@ -23,14 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * (`<em>`, `<br>`) and core prints them unescaped; kses keeps that and drops
  * anything that runs.
  *
- * Which post, and the editor notices, are the family's: @see PostFns.
+ * Which post, the editor notices and where a link points are the family's:
+ * @see PostFns — `resolve_post()`, `post_link()` and `LINK_MODES`, which this
+ * class used to own until the Post Excerpt needed the same link.
  */
 class PostTitleFns {
-
-	/**
-	 * Every value the `link_to` control offers.
-	 */
-	const LINK_MODES = [ 'none', 'post', 'custom' ];
 
 	/**
 	 * The title as markup: core's title, through core's filters, made safe.
@@ -50,30 +47,5 @@ class PostTitleFns {
 		}
 
 		return trim( wp_kses( (string) get_the_title( $post ), $allowed ) );
-	}
-
-	/**
-	 * Where the title points.
-	 *
-	 * @param string   $mode One of self::LINK_MODES.
-	 * @param array    $url  Elementor URL control value, for `custom`.
-	 * @param \WP_Post $post The post, for `post`.
-	 */
-	public static function link( string $mode, array $url, \WP_Post $post ): array {
-		$mode = in_array( $mode, self::LINK_MODES, true ) ? $mode : 'none';
-
-		if ( 'custom' === $mode ) {
-			return LinkFns::from_url_control( $url );
-		}
-
-		$link = LinkFns::none( $mode );
-
-		if ( 'post' === $mode ) {
-			$link['href'] = (string) get_permalink( $post );
-			// A title linking to the page it is already on says so.
-			$link['current'] = is_singular() && get_queried_object_id() === $post->ID;
-		}
-
-		return $link;
 	}
 }

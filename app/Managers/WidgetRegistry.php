@@ -174,6 +174,9 @@ class WidgetRegistry {
 			'SiteLogo'                => 'rawadd_module_site_logo',
 			'PostTitle'               => 'rawadd_module_post_title',
 			'PostContent'             => 'rawadd_module_post_content',
+			'PostExcerpt'             => 'rawadd_module_post_excerpt',
+			'FeaturedImage'           => 'rawadd_module_featured_image',
+			'PostMeta'                => 'rawadd_module_post_meta',
 
 			// Pro widgets — keys live here so the free plugin can honour the
 			// same toggles when the pro plugin is active.
@@ -332,6 +335,9 @@ class WidgetRegistry {
 			'SiteLogo'                => 'site-logo',
 			'PostTitle'               => 'post-title',
 			'PostContent'             => 'post-content',
+			'PostExcerpt'             => 'post-excerpt',
+			'FeaturedImage'           => 'featured-image',
+			'PostMeta'                => 'post-meta',
 		] );
 
 		return self::$css_map;
@@ -567,6 +573,9 @@ class WidgetRegistry {
 			'SiteLogo'                => 'theme',
 			'PostTitle'               => 'theme',
 			'PostContent'             => 'theme',
+			'PostExcerpt'             => 'theme',
+			'FeaturedImage'           => 'theme',
+			'PostMeta'                => 'theme',
 
 			// Content.
 			'SectionTitle'            => 'content',

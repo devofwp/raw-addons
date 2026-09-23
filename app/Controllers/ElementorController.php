@@ -234,6 +234,9 @@ class ElementorController {
 				'SiteLogo',
 				'PostTitle',
 				'PostContent',
+				'PostExcerpt',
+				'FeaturedImage',
+				'PostMeta',
 			]
 		);
 

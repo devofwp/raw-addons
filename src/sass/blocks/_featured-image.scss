@@ -1,0 +1,81 @@
+// Featured Image Widget
+//
+// The post thumbnail, optionally cropped to a ratio, optionally captioned.
+// The image itself is core's `<img>` with core's own classes, so every rule
+// here is keyed on `.rfi-frame img` — which reaches the fallback image too.
+
+@use '../components/post-notice';
+
+.raw-addons-featured-image {
+	// Default for every property a control writes. An undefined `var()` is
+	// invalid at computed-value time and drops the declaration, so a control
+	// nobody has touched would otherwise delete the property outright.
+	--rfi-width: 100%;
+	--rfi-margin-start: 0;
+	--rfi-margin-end: auto;
+	--rfi-ratio: auto;
+	--rfi-fit: cover;
+	--rfi-object-position: center;
+	--rfi-opacity: 1;
+	--rfi-opacity-hover: 1;
+	--rfi-scale-hover: 1;
+	--rfi-speed: 300ms;
+	--rfi-caption-align: start;
+	--rfi-caption-gap: 8px;
+
+	.rfi-figure {
+		display: block;
+		width: var(--rfi-width);
+		max-width: 100%;
+		// Auto margins, not text-align: the figure is a block with a width of
+		// its own, so this is what moves it. Logical, so RTL follows.
+		margin-block: 0;
+		margin-inline: var(--rfi-margin-start) var(--rfi-margin-end);
+	}
+
+	// The frame owns the border, the radius and the clipping — a zoom on the
+	// image would otherwise spill past both.
+	.rfi-frame {
+		display: block;
+		overflow: hidden;
+		line-height: 0;
+	}
+
+	.rfi-frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: var(--rfi-ratio);
+		object-fit: var(--rfi-fit);
+		object-position: var(--rfi-object-position);
+		opacity: var(--rfi-opacity);
+		transition:
+			opacity var(--rfi-speed) ease,
+			filter var(--rfi-speed) ease,
+			transform var(--rfi-speed) ease;
+	}
+
+	.rfi-figure:hover .rfi-frame img {
+		opacity: var(--rfi-opacity-hover);
+		transform: scale(var(--rfi-scale-hover));
+	}
+
+	.rfi-caption {
+		margin-block-start: var(--rfi-caption-gap);
+		// The frame sets line-height 0 to kill the inline gap under the image;
+		// the caption is outside it, but a theme may still be inheriting from
+		// somewhere odd, so it states its own.
+		line-height: 1.5;
+		text-align: var(--rfi-caption-align);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.raw-addons-featured-image .rfi-frame img {
+		transition: none;
+	}
+
+	.raw-addons-featured-image .rfi-figure:hover .rfi-frame img {
+		transform: none;
+	}
+}

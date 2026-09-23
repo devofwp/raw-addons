@@ -17,7 +17,7 @@ import {
 	Type, MousePointerClick, Info, List, Download, Film, Maximize2,
 	Cpu, ShieldCheck, Calendar,
 	// Typography
-	Heading, Paintbrush, BadgeInfo, TrendingUp, Zap, Navigation2,
+	Heading, Paintbrush, BadgeInfo, TrendingUp, Zap, Navigation2, TextQuote,
 	Trophy, Bold,
 	// Cards & Info
 	Box, ListChecks, LayoutList, MousePointer, GitFork, Megaphone,
@@ -28,7 +28,7 @@ import {
 	// Buttons & CTA
 	Columns2, Wand2, Stars, Link,
 	// Image & Gallery
-	Images, LayoutPanelLeft, FlipVertical2, ImagePlay, SwitchCamera,
+	Images, LayoutPanelLeft, FlipVertical2, ImagePlay, ImagePlus, SwitchCamera,
 	Layers3, Scroll, Layers, AlignJustify, Grid2X2, Rotate3D,
 	// Sliders & Carousels
 	GalleryHorizontalEnd, GalleryVertical, Flame, GalleryHorizontal,
@@ -307,6 +307,24 @@ const MODULE_GROUPS = [
 				label: 'Post Content',
 				description: 'The content of the current post or a chosen one, rendered as WordPress or Elementor would.',
 				icon: FileText,
+			},
+			{
+				key: 'rawadd_module_post_excerpt',
+				label: 'Post Excerpt',
+				description: 'The excerpt of the current post or a chosen one, at your own length, with a Read More link.',
+				icon: TextQuote,
+			},
+			{
+				key: 'rawadd_module_featured_image',
+				label: 'Featured Image',
+				description: 'The featured image of the current post or a chosen one, with a fallback and a caption.',
+				icon: ImagePlus,
+			},
+			{
+				key: 'rawadd_module_post_meta',
+				label: 'Post Meta',
+				description: 'The byline: author, date, comments, terms and custom fields, each with its own icon.',
+				icon: Info,
 			},
 		],
 	},

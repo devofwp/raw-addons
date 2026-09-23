@@ -34,7 +34,7 @@ if ( ! $rpti_post ) {
 	return;
 }
 
-$rpti_link = PostTitleFns::link(
+$rpti_link = PostFns::post_link(
 	(string) ( $link_to ?? 'none' ),
 	is_array( $link_url ?? null ) ? $link_url : [],
 	$rpti_post

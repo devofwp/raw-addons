@@ -33,6 +33,16 @@ class PostFns {
 	const SOURCES = [ 'current', 'manual' ];
 
 	/**
+	 * Every value a "where does this link go" control offers.
+	 *
+	 * Shared because the family keeps growing links: the Post Title's heading
+	 * and the Post Excerpt's Read More both offer nothing / the post / a
+	 * custom URL, and a second copy of the list is a second thing to keep in
+	 * step with `post_link()`.
+	 */
+	const LINK_MODES = [ 'none', 'post', 'custom' ];
+
+	/**
 	 * The post a widget should render, or null.
 	 *
 	 * `current` never guesses. It is the post being looped over, or the
@@ -165,5 +175,34 @@ class PostFns {
 				? __( 'Choose a post, or set Source to the current post.', 'raw-addons' )
 				: __( 'No post to show here. Place this widget on a post, a page or a loop template, or choose a post.', 'raw-addons' )
 		);
+	}
+
+	/**
+	 * Where a link on a post widget points.
+	 *
+	 * Extracted from `PostTitleFns::link()` when the Post Excerpt's Read More
+	 * became the second one; the shape of a resolved link, and its attributes,
+	 * are `LinkFns`'.
+	 *
+	 * @param string   $mode One of self::LINK_MODES.
+	 * @param array    $url  Elementor URL control value, for `custom`.
+	 * @param \WP_Post $post The post, for `post`.
+	 */
+	public static function post_link( string $mode, array $url, \WP_Post $post ): array {
+		$mode = in_array( $mode, self::LINK_MODES, true ) ? $mode : 'none';
+
+		if ( 'custom' === $mode ) {
+			return LinkFns::from_url_control( $url );
+		}
+
+		$link = LinkFns::none( $mode );
+
+		if ( 'post' === $mode ) {
+			$link['href'] = (string) get_permalink( $post );
+			// A link to the page it is already on says so.
+			$link['current'] = is_singular() && get_queried_object_id() === $post->ID;
+		}
+
+		return $link;
 	}
 }
