@@ -43,11 +43,11 @@ $thumbnail_size = 'full';
 		<div class="text"><?php echo wp_kses_post( $content ); ?></div>
 	<?php endif; ?>
 
-	<?php if ( 'hide' !== $btn_visibility ) : ?>
+	<?php if ( 'hide' !== $btn_visibility && ! empty( $link['url'] ) ) : // No link, no button: an empty footer still took space (style 12: a green strip). ?>
 		<footer class="info-footer <?php echo esc_attr( $btn_visibility ); ?>">
 			<?php
 			if ( ! empty( $link['url'] ) ) :
-				$class = 'readmore ' . $button_style;
+				$class = 'btn' === $button_style ? 'readmore raw-btn' : 'readmore'; // the stylesheet styles .raw-btn; a bare `btn` class matched nothing, so both styles looked the same
 				?>
 				<a class="<?php echo esc_attr( $class ); ?>" <?php Fns::link_attr( $link ); ?>>
 					<span class="button-text"><?php echo esc_html( $read_more_btn ); ?></span>

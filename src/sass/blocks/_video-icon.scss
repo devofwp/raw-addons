@@ -28,6 +28,12 @@
             display: inline-flex;
             align-items: center;
         }
+
+        // Grey #70778b is unreadable on the image overlay. The Text Color
+        // control still wins (its selector is more specific).
+        .button-text {
+            color: $white_color;
+        }
     }
 
 
@@ -47,6 +53,19 @@
 
         &:hover {
             background-color: $secondary_color;
+        }
+
+        // Default play glyph (outline SVG, filled here) and SVG icons from the
+        // icon picker: size with the font, colour with the text.
+        svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+        }
+
+        .raw-addons-icon-play {
+            display: inline-flex;
+            margin-left: .15em; // optical centre of a triangle
         }
     }
 
@@ -75,6 +94,25 @@
     left: 0;
     border-radius: 50px;
     z-index: 1;
+}
+
+// Clear the label from the rings: 15px would put it under them.
+.ripple-backgrounded .raw-addons-video-icon-wrapper .icon-box {
+    gap: 50px;
+}
+
+.ripple-bordered .raw-addons-video-icon-wrapper .icon-box {
+    gap: 35px;
+}
+
+// Keep the ripple inside the widget's own box — it reaches 45px past the
+// button (30px for the bordered rings), over whatever sits beside the widget.
+.ripple-backgrounded .raw-addons-video-icon-wrapper:not(.has-image) {
+    padding: 45px;
+}
+
+.ripple-bordered .raw-addons-video-icon-wrapper:not(.has-image) {
+    padding: 30px;
 }
 
 .ripple-backgrounded {
@@ -145,4 +183,14 @@
         opacity: 0;
         transform: scale3d(1.7, 1.7, 1);
     }
+}
+
+// On an image the black rings vanish into the overlay — light rings instead.
+// The Ripple Color control's selector is more specific and still wins.
+.ripple-backgrounded .raw-addons-video-icon-wrapper.has-image .ripple-circle {
+    --rippleColor: rgb(255 255 255 / 18%);
+}
+
+.ripple-bordered .raw-addons-video-icon-wrapper.has-image .video-popup-icon {
+    --rippleColor2: rgb(255 255 255 / 55%);
 }

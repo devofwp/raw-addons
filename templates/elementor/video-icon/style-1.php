@@ -27,7 +27,8 @@ if ( ! empty( $video_image['url'] ) ) {
             if( ! empty($button_icon['value']) ){
 	            Icons_Manager::render_icon( $button_icon, [ 'aria-hidden' => 'true' ] );
             } else {
-	            echo "<i class='icon-play'></i>";
+	            // The `icon-*` font is not shipped — the plugin's own SVG, so the button is never blank.
+	            Svg::get_svg( 'play' );
             }
             ?>
             <span class="ripple-circle"></span>

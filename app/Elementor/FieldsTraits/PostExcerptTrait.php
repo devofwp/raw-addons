@@ -52,7 +52,7 @@ trait PostExcerptTrait {
 				'options'      => [
 					'full'       => __( '-Select-', 'raw-addons' ),
 					'one-line'   => esc_html__( 'One line', 'raw-addons' ),
-					'tow-line'   => esc_html__( 'Tow line', 'raw-addons' ),
+					'tow-line'   => esc_html__( 'Two lines', 'raw-addons' ),
 					'three-line' => esc_html__( 'Three line', 'raw-addons' ),
 				],
 				'description'  => __( 'Select how many lines of excerpt text to display.', 'raw-addons' ),

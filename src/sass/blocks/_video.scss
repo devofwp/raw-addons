@@ -18,14 +18,18 @@
 	position:relative;
 	width:100%;
 	min-height:240px;
-	height:480px;
+	/* --rawadd-vid-h: the Video Height control. --rawadd-vid-h-layout: each
+	   layout's own height, lowered by the responsive rules at the bottom. */
+	height:var(--rawadd-vid-h, var(--rawadd-vid-h-layout, 480px));
 	background:#0b1220 center/cover no-repeat;
 	overflow:hidden;
 	border-radius:var(--rawadd-radius);
 	isolation:isolate;
 }
 
-.rawadd-vid-cover{
+/* (0,2,0): Elementor's `.elementor img { height:auto }` (0,1,1) otherwise
+   wins, and the cover runs past the stage (top-cropped, not centred). */
+.rawadd-vid .rawadd-vid-cover{
 	position:absolute; inset:0;
 	width:100%; height:100%;
 	object-fit:cover;
@@ -33,6 +37,9 @@
 	transition:transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
 }
 .rawadd-vid:hover .rawadd-vid-cover{ transform:scale(1.04); }
+
+/* Decorative hook, unused by the JS — keep it out of the v3/v7 grid flow. */
+.rawadd-vid-frame{ position:absolute; inset:0; pointer-events:none; }
 
 /* ---------- Overlays ---------- */
 .rawadd-vid-overlay{
@@ -66,15 +73,16 @@
 	font-size:12px; font-weight:600;
 	letter-spacing:.02em;
 	border-radius:999px;
-	color:#fff;
-	background:rgba(0,0,0,.55);
+	color:var(--rawadd-badge-color, #fff);
+	background:var(--rawadd-badge-bg, rgba(0,0,0,.55));
 	backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
 	line-height:1;
 }
 .rawadd-vid-badge-dur{ bottom:18px; right:18px; }
 .rawadd-vid-cat{
 	top:18px; left:18px;
-	background:linear-gradient(135deg, var(--rawadd-accent), var(--rawadd-accent-2));
+	color:var(--rawadd-cat-color, #fff);
+	background:var(--rawadd-cat-bg, linear-gradient(135deg, var(--rawadd-accent), var(--rawadd-accent-2)));
 	text-transform:uppercase;
 	font-size:11px;
 }
@@ -89,14 +97,16 @@
 .rawadd-vid-title{
 	margin:0 0 6px;
 	font-size:24px; font-weight:800; line-height:1.2;
-	color:#fff; letter-spacing:-.01em;
+	letter-spacing:-.01em;
 }
 .rawadd-vid-subtitle{
 	margin:0;
 	font-size:14px; line-height:1.55;
-	color:rgba(255,255,255,.78);
 	max-width:680px;
 }
+/* (0,2,0) so a theme's `.entry-content h3` colour does not win. */
+.rawadd-vid .rawadd-vid-title{ color:var(--rawadd-title-color, #fff); }
+.rawadd-vid .rawadd-vid-subtitle{ color:var(--rawadd-sub-color, rgba(255,255,255,.78)); }
 
 /* ---------- Center play button ---------- */
 .rawadd-vid-center{
@@ -109,10 +119,10 @@
 .rawadd-vid-play{
 	--rawadd-ring: rgba(255,255,255,.7);
 	pointer-events:auto;
-	width:90px; height:90px;
+	width:var(--rawadd-play-size, 90px); height:var(--rawadd-play-size, 90px);
 	border:0; padding:0;
 	display:inline-flex; align-items:center; justify-content:center;
-	background:#fff; color:#0f172a;
+	background-color:var(--rawadd-play-bg, #fff); color:#0f172a;
 	border-radius:50%;
 	cursor:pointer;
 	box-shadow:0 16px 40px rgba(0,0,0,.35);
@@ -121,7 +131,7 @@
 }
 .rawadd-vid-play svg{
 	width:38%; height:38%;
-	fill:#0f172a;
+	fill:var(--rawadd-play-color, #0f172a);
 	margin-left:6%;
 	transition:fill .25s ease;
 }
@@ -165,26 +175,28 @@
 	border-radius:18px;
 	width:auto !important; min-width:120px; padding:0 28px;
 	gap:10px;
-	height:64px;
+	height:var(--rawadd-play-size, 64px);
 }
+.rawadd-vid-play-rounded .rawadd-vid-play svg{ width:22px; height:22px; margin:0; }
 .rawadd-vid-play-rounded .rawadd-vid-play::after{
 	content:"Play"; font-size:14px; font-weight:700; letter-spacing:.04em;
 }
 
 /* Minimal outline */
 .rawadd-vid-play-minimal .rawadd-vid-play{
-	background:transparent;
+	background-color:var(--rawadd-play-bg, transparent);
 	border:2px solid #fff;
 	color:#fff;
+	box-shadow:none;
 }
-.rawadd-vid-play-minimal .rawadd-vid-play svg{ fill:#fff; }
+.rawadd-vid-play-minimal .rawadd-vid-play svg{ fill:var(--rawadd-play-color, #fff); }
 .rawadd-vid-play-minimal .rawadd-vid-play:hover{ background:rgba(255,255,255,.12); }
 
 /* Gradient glow */
 .rawadd-vid-play-gradient .rawadd-vid-play{
 	background:linear-gradient(135deg, var(--rawadd-accent), var(--rawadd-accent-2));
 }
-.rawadd-vid-play-gradient .rawadd-vid-play svg{ fill:#fff; }
+.rawadd-vid-play-gradient .rawadd-vid-play svg{ fill:var(--rawadd-play-color, #fff); }
 .rawadd-vid-play-gradient .rawadd-vid-play::before{
 	content:""; position:absolute; inset:-6px;
 	border-radius:inherit;
@@ -340,7 +352,7 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 /* =========================================================
    LAYOUT 01 — Hero Banner
    ========================================================= */
-.rawadd-vid-v1 .rawadd-vid-stage{ height:560px; }
+.rawadd-vid-v1{ --rawadd-vid-h-layout:560px; }
 .rawadd-vid-v1 .rawadd-vid-textbar{ padding:36px 36px 32px; }
 .rawadd-vid-v1 .rawadd-vid-title{ font-size:34px; }
 
@@ -366,7 +378,7 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 }
 .rawadd-vid-v3 .rawadd-vid-cover{ position:relative; inset:auto; width:100%; height:100%; grid-row:1; grid-column:1; }
 .rawadd-vid-v3 .rawadd-vid-overlay,
-.rawadd-vid-v3 .rawadd-vid-center{ grid-row:1; grid-column:1; }
+.rawadd-vid-v3 .rawadd-vid-center{ grid-area:1 / 1 / 2 / 2; } /* explicit end lines: `1` alone is `1 / auto`, which for an absolute child runs to the stage edge */
 .rawadd-vid-v3 .rawadd-vid-textbar{
 	position:relative; grid-row:1; grid-column:2;
 	background:linear-gradient(180deg, #0f172a, #111827);
@@ -377,7 +389,7 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 @media (max-width:768px){
 	.rawadd-vid-v3 .rawadd-vid-stage{ grid-template-columns:1fr; height:auto; min-height:0; }
 	.rawadd-vid-v3 .rawadd-vid-cover{ height:280px; }
-	.rawadd-vid-v3 .rawadd-vid-textbar{ padding:24px; }
+	.rawadd-vid-v3 .rawadd-vid-textbar{ padding:24px; grid-column:1; grid-row:2; }
 }
 
 
@@ -423,6 +435,7 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 .rawadd-vid-v6 .rawadd-vid-stage::after{ bottom:0; }
 .rawadd-vid-v6 .rawadd-vid-cat{ top:50px; }
 .rawadd-vid-v6 .rawadd-vid-badge-dur{ bottom:50px; }
+.rawadd-vid-v6 .rawadd-vid-textbar{ bottom:38px; }
 
 
 /* =========================================================
@@ -433,16 +446,22 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 	border-radius:20px;
 	box-shadow:0 30px 60px -20px rgba(2,6,23,.45);
 	transform:translateZ(0);
+	/* Video on top, white caption underneath — both inside the card. */
+	display:grid; grid-template-rows:minmax(0,1fr) auto;
+	background-color:#fff;
 }
+.rawadd-vid-v7 .rawadd-vid-cover{ position:relative; inset:auto; grid-area:1 / 1 / 2 / 2; }
+.rawadd-vid-v7 .rawadd-vid-overlay,
+.rawadd-vid-v7 .rawadd-vid-center,
+.rawadd-vid-v7 .rawadd-vid-cat,
+.rawadd-vid-v7 .rawadd-vid-badge{ grid-area:1 / 1 / 2 / 2; }
 .rawadd-vid-v7 .rawadd-vid-textbar{
-	position:relative;
+	position:relative; grid-area:2 / 1 / 3 / 2;
 	background:#fff; color:#0f172a;
 	padding:20px 22px;
-	margin-top:-2px;
-	border-radius:0 0 20px 20px;
 }
-.rawadd-vid-v7 .rawadd-vid-title{ color:#0f172a; font-size:20px; }
-.rawadd-vid-v7 .rawadd-vid-subtitle{ color:#64748b; }
+.rawadd-vid-v7 .rawadd-vid-title{ color:var(--rawadd-title-color, #0f172a); font-size:20px; }
+.rawadd-vid-v7 .rawadd-vid-subtitle{ color:var(--rawadd-sub-color, #64748b); }
 
 
 /* =========================================================
@@ -451,8 +470,8 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 .rawadd-vid-v8 .rawadd-vid-stage{ border-radius:8px; }
 .rawadd-vid-v8 .rawadd-vid-overlay{ background:rgba(0,0,0,.25) !important; }
 .rawadd-vid-v8 .rawadd-vid-textbar{ display:none; }
-.rawadd-vid-v8 .rawadd-vid-cat,
-.rawadd-vid-v8 .rawadd-vid-badge{ background:rgba(255,255,255,.92); color:#0f172a; }
+.rawadd-vid-v8 .rawadd-vid-cat{ background:var(--rawadd-cat-bg, rgba(255,255,255,.92)); color:var(--rawadd-cat-color, #0f172a); }
+.rawadd-vid-v8 .rawadd-vid-badge{ background:var(--rawadd-badge-bg, rgba(255,255,255,.92)); color:var(--rawadd-badge-color, #0f172a); }
 
 
 /* =========================================================
@@ -466,15 +485,16 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 		0 0 60px rgba(255,51,102,.25);
 }
 .rawadd-vid-v9 .rawadd-vid-play{
-	background:#0b0f1d; color:#fff;
+	background-color:var(--rawadd-play-bg, #0b0f1d); color:#fff;
 	box-shadow:
 		0 0 0 1px rgba(255,255,255,.08),
 		0 0 40px rgba(255,51,102,.55);
 }
-.rawadd-vid-v9 .rawadd-vid-play svg{ fill:var(--rawadd-accent); }
+.rawadd-vid-v9 .rawadd-vid-play svg{ fill:var(--rawadd-play-color, var(--rawadd-accent)); }
 .rawadd-vid-v9 .rawadd-vid-title{
 	background:linear-gradient(90deg, #fff, var(--rawadd-accent));
-	-webkit-background-clip:text; background-clip:text; color:transparent;
+	-webkit-background-clip:text; background-clip:text; color:var(--rawadd-title-color, transparent);
+	display:inline-block; /* gradient spans the words, not the whole bar */
 }
 
 
@@ -482,19 +502,26 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
    LAYOUT 10 — Polaroid
    ========================================================= */
 .rawadd-vid-v10{
+	--rawadd-vid-h-layout:380px;
 	background:#fff;
 	padding:14px 14px 64px;
 	border-radius:6px;
 	box-shadow:0 20px 50px rgba(15,23,42,.18);
 	transform:rotate(-1.2deg);
 }
-.rawadd-vid-v10 .rawadd-vid-stage{ border-radius:4px; height:380px; }
+.rawadd-vid-v10 .rawadd-vid-stage{
+	border-radius:4px;
+	/* The caption lives in the white strip below the photo, outside the stage. */
+	overflow:visible;
+}
+.rawadd-vid-v10 .rawadd-vid-cover{ border-radius:inherit; }
+.rawadd-vid-v10:hover .rawadd-vid-cover{ transform:none; }
 .rawadd-vid-v10 .rawadd-vid-textbar{
-	position:absolute; left:14px; right:14px; bottom:14px; top:auto;
+	position:absolute; left:0; right:0; top:calc(100% + 16px); bottom:auto;
 	background:none; padding:0;
 	text-align:center;
 }
-.rawadd-vid-v10 .rawadd-vid-title{ color:#0f172a; font-size:18px; font-family:'Caveat','Georgia',cursive; font-weight:700; }
+.rawadd-vid-v10 .rawadd-vid-title{ color:var(--rawadd-title-color, #0f172a); font-size:18px; font-family:'Caveat','Georgia',cursive; font-weight:700; }
 .rawadd-vid-v10 .rawadd-vid-subtitle{ display:none; }
 
 
@@ -504,21 +531,23 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 .rawadd-vid-v11 .rawadd-vid-stage{
 	clip-path:polygon(0 0, 100% 0, 100% 92%, 0 100%);
 	border-radius:0;
-	height:520px;
 }
+.rawadd-vid-v11{ --rawadd-vid-h-layout:520px; }
 .rawadd-vid-v11 .rawadd-vid-textbar{ padding-bottom:50px; }
+/* Lift the badge above the cut — the stage is sliced 8% up at the right edge. */
+.rawadd-vid-v11 .rawadd-vid-badge-dur{ bottom:calc(8% + 14px); }
 
 
 /* =========================================================
    LAYOUT 12 — Magazine Cover
    ========================================================= */
-.rawadd-vid-v12 .rawadd-vid-stage{ height:600px; }
+.rawadd-vid-v12{ --rawadd-vid-h-layout:600px; }
 .rawadd-vid-v12 .rawadd-vid-cat{
 	top:28px; left:28px;
 	font-size:13px; padding:8px 16px;
 	border-radius:4px;
-	background:#000;
-	color:var(--rawadd-accent);
+	background:var(--rawadd-cat-bg, #000);
+	color:var(--rawadd-cat-color, var(--rawadd-accent));
 	font-weight:800; letter-spacing:.15em;
 }
 .rawadd-vid-v12 .rawadd-vid-textbar{
@@ -534,18 +563,18 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
 }
 .rawadd-vid-v12 .rawadd-vid-subtitle{
 	margin-top:14px;
+	max-width:520px; /* the play button sits in the middle */
 	font-size:13px; text-transform:uppercase; letter-spacing:.18em;
-	color:#fff;
+	color:var(--rawadd-sub-color, #fff);
 }
 .rawadd-vid-v12 .rawadd-vid-badge-dur{
 	bottom:28px; left:28px; right:auto;
-	background:var(--rawadd-accent); color:#fff;
+	background:var(--rawadd-badge-bg, var(--rawadd-accent)); color:var(--rawadd-badge-color, #fff);
 	border-radius:0; padding:10px 16px;
 	font-size:13px; font-weight:800; letter-spacing:.1em;
 }
 @media (max-width:768px){
 	.rawadd-vid-v12 .rawadd-vid-title{ font-size:34px; }
-	.rawadd-vid-v12 .rawadd-vid-stage{ height:480px; }
 }
 
 
@@ -553,12 +582,37 @@ body.rawadd-vid-popup-open{ overflow:hidden; }
    Responsive baseline
    ========================================================= */
 @media (max-width:768px){
-	.rawadd-vid-stage{ height:340px; }
+	.rawadd-vid{ --rawadd-vid-h-layout:340px; }
+	.rawadd-vid-v12{ --rawadd-vid-h-layout:480px; } /* room for the cover title */
 	.rawadd-vid-play{ width:72px !important; height:72px !important; }
 	.rawadd-vid-title{ font-size:20px; }
 	.rawadd-vid-textbar{ padding:20px 18px; }
+	.rawadd-vid-v1 .rawadd-vid-title,
+	.rawadd-vid-v2 .rawadd-vid-title{ font-size:24px; }
+	.rawadd-vid-v1 .rawadd-vid-textbar{ padding:20px 18px; }
 }
+/* Phones: 260px left no room between the play button and a two-line caption. */
 @media (max-width:480px){
-	.rawadd-vid-stage{ height:260px; }
+	.rawadd-vid{ --rawadd-vid-h-layout:320px; }
+	.rawadd-vid-v12{ --rawadd-vid-h-layout:420px; }
+	.rawadd-vid-v1 .rawadd-vid-title,
+	.rawadd-vid-v2 .rawadd-vid-title{ font-size:20px; }
+	.rawadd-vid-subtitle{ font-size:13px; }
+
+	/* The duration badge sat on the caption's last line — top-right instead
+	   (Magazine Cover keeps its own bottom-left placement). */
+	.rawadd-vid:not(.rawadd-vid-v12) .rawadd-vid-badge-dur{ top:18px; bottom:auto; }
+	.rawadd-vid-v6.rawadd-vid .rawadd-vid-badge-dur{ top:50px; }
+
+	.rawadd-vid-v4 .rawadd-vid-textbar{ left:12px; right:12px; bottom:12px; padding:14px 16px; }
+	.rawadd-vid-v11 .rawadd-vid-textbar{ padding-bottom:36px; }
+
+	/* 21:9 is ~140px tall on a phone: give the letterbox room, drop the subtitle. */
+	.rawadd-vid-v6 .rawadd-vid-stage{ min-height:320px; }
+	.rawadd-vid-v6 .rawadd-vid-subtitle{ display:none; }
+
+	/* Magazine Cover: the cover text fills the top half — play button down
+	   to the badge row (badge is bottom-left, the button centred). */
+	.rawadd-vid-v12 .rawadd-vid-center{ align-items:flex-end; padding-bottom:24px; }
 	.rawadd-vid-play{ width:62px !important; height:62px !important; }
 }

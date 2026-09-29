@@ -165,6 +165,15 @@
             opacity: 1;
             visibility: visible;
         }
+
+        // Touch screens never hover, so the button could never appear there.
+        @media (hover: none) {
+            .info-footer .readmore {
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+            }
+        }
     }
 
     .text + .info-footer {
@@ -257,6 +266,12 @@
     }
     .content-holder {
         padding: 0 30px 30px;
+    }
+
+    // The text sits in the header here, so the base `.text + .info-footer`
+    // gap never applies and the button met the subtitle.
+    .info-footer {
+        margin-top: 15px;
     }
 }
 
@@ -353,6 +368,23 @@
     .icon-shape-default & .elementor-icon {
         color: $white_color;
         fill: $white_color;
+    }
+}
+
+// Styles 7 and 12 put the button on colour and make its label white; the
+// default grey Button-style pill (#ddd) would leave white on light grey.
+.raw-addons-info-box-wrapper:is(.style-7, .style-12) .readmore.raw-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: $white_color;
+
+    &:hover {
+        background: $white_color;
+        color: $primary_color;
+
+        .elementor-icon {
+            color: $primary_color;
+            fill: $primary_color;
+        }
     }
 }
 

@@ -71,6 +71,16 @@
 	.input-group-addon {
 		width: 100%;
 	}
+	// Themes give inputs/selects/buttons a 1px shadow (Astra: 0 1px 2px) —
+	// inside the pill it draws a box around each part and a seam between them.
+	.search-box-input,
+	.category-selector select,
+	.raw-addons-search-box-btn {
+		box-shadow: none;
+	}
+	.category-selector select {
+		background-color: transparent;
+	}
 	.search-box-input {
 		background-color: transparent;
 		color: $black_color;
@@ -185,13 +195,34 @@
 			transition: all 0.4s ease-in-out;
 			background-position: 100% 0;
 		}
+		// Icon-only button (Button Text Display off).
+		&.raw-addons-search-hide-text {
+			width: 60px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			svg {
+				width: 20px;
+				height: 20px;
+				fill: currentColor;
+			}
+			span {
+				display: inline-flex;
+			}
+		}
 	}
 	@media(max-width: 575px) {
 		display: block;
 		border-radius: 12px;
 		padding: 0 20px 20px;
 		.search-box-input {
+			width: 100%;
 			border-bottom: 1px solid $border_color !important;
+		}
+		// Stacked form: a 150px button left-aligned under full-width fields.
+		.raw-addons-search-box-btn,
+		.raw-addons-search-box-btn.raw-addons-search-hide-text {
+			width: 100%;
 		}
 		.category-selector {
 			margin-bottom: 20px;
@@ -228,6 +259,8 @@
 		margin: 0;
 		padding: 0;
 		display: inline-flex;
+		flex-wrap: wrap; // more or longer keywords ran off a phone screen
+		justify-content: center;
 		gap: 7px;
 		li {
 			position: relative;

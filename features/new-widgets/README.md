@@ -14,11 +14,11 @@ widget those plugins ship that this plugin does **not** have.
 |---|---|---|---|
 | 1 | WooCommerce | 18 | 18 |
 | 2 | Forms | 4 | 11 |
-| 3 | Theme Builder / Dynamic | 8 | 19 |
+| 3 | Theme Builder / Dynamic | 10 | 19 |
 | 4 | Utility & Content | 0 | 33 |
 | 5 | Feeds & Integrations | 0 | 15 |
 | 6 | Data & Charts | 0 | 8 |
-| | **Total** | **30** | **104** |
+| | **Total** | **32** | **104** |
 
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` complete
 
@@ -2279,7 +2279,7 @@ onwards rather than starting Phase 2.
     adding a second binding to the same statement would have failed the bundle.
     Check the existing lucide imports before adding one.
 
-## Phase 3 — Theme Builder / Dynamic (8/19)
+## Phase 3 — Theme Builder / Dynamic (10/19)
 
 > **Menu foundation** — started by W-30, extracted by W-31. The two menu
 > widgets are the same WordPress menu with different chrome:
@@ -2323,8 +2323,33 @@ onwards rather than starting Phase 2.
 >
 > **W-37 added `PostMetaFns`, which the rest of Phase 3 should mine rather
 > than re-derive**: `terms()` is what W-44 (Post Terms) needs whole,
-> `author()` is most of W-38 (Author Box), and `comments()` is W-39's count.
+> `author()` was most of W-38 (Author Box), and `comments()` is W-39's count.
 > Each already carries the guard that makes it correct outside the loop.
+>
+> **W-39 added `Helper\CommentScope`** — the undo for everything
+> `comments_template()` writes, shared by the Post Comments widget and the
+> WooCommerce Product Reviews widget (`WooFns::with_product_comments()` now
+> delegates to it). It is deliberately orthogonal to whatever stands the post
+> up, so a third widget rendering somebody's comments wraps its own
+> `with_*()` in `CommentScope::around()` and needs nothing else.
+> `Helper\PostCommentsFns` is the post family's side: both of its modes run
+> `comments_template()` and only choose which file it includes.
+>
+> **W-38 added `Helper\AuthorFns`, the *user* half of the family.** Anything
+> about a person rather than a post belongs there, and anything that needs an
+> author's display name or archive link should call it rather than reading
+> `$post->post_author` again — `PostMetaFns::author()` now delegates to
+> `AuthorFns::name()`:
+>
+> | Method | Role |
+> |---|---|
+> | `SOURCES` / `resolve_user()` | Which user: the current post's author, the author an archive is about, or a chosen one |
+> | `name()` / `display_name()` / `archive_url()` / `archive_link()` | The name, escaped or raw, and the link to their archive |
+> | `avatar()` / `avatars_enabled()` | Core's `get_avatar()`, and whether the site allows one at all |
+> | `bio()` | The profile's biographical info, through both of core's filters |
+> | `post_count()` / `count_text()` | How many posts, counted **public-only** |
+> | `field()` | One profile field, with the refusals that keep a password hash off the page |
+> | `profile_url()` / `profile_links()` / `profile_link()` | A contact field as a link, whether it holds a URL or a handle |
 >
 > A third menu widget should need only its own chrome and its own block SCSS —
 > and should be added to the executed test, not just to the roadmap.
@@ -3317,8 +3342,286 @@ onwards rather than starting Phase 2.
     **equivalent**, not a gap: `resolve()`'s `switch` has no arm for an unknown
     type and returns nothing, which the empty-item guard then drops. The
     allowlist stays as the first of two defences.
-- [ ] **W-38 · Author Box**
-- [ ] **W-39 · Post Comments**
+- [x] **W-38 · Author Box**
+  - Files: `app/Elementor/Widgets/AuthorBox.php`,
+    `app/Helper/AuthorFns.php` (new — the family's *user* half),
+    `templates/elementor/author-box/default.php`,
+    `src/sass/blocks/_author-box.scss`,
+    `features/new-widgets/test-author-box.php` (executable, wired into
+    `dev.sh checks`), plus render markers and three demo configurations in
+    `fixtures.php`. No JS module — nothing here is interactive.
+  - Plus, to the shared foundation: **`PostMetaFns::author()` now delegates to
+    `AuthorFns::name()`**. The Author Box was the second widget to need "this
+    user's display name, optionally linked to their archive", and the post-meta
+    test's 100 lines of output came out **byte-identical** after the move.
+  - Who wrote this: avatar, name, biographical info, post count, website and a
+    repeater of profile links — from the author of the current post, from the
+    author an archive is about, or from a chosen user. Avatar beside the text
+    at either end or above it, everything switchable, ten style sections.
+  - Things worth not rediscovering:
+    - **`get_the_author_meta()` will hand over the password hash.** It maps
+      `pass`, `email`, `login`, `activation_key` and `status` onto the `user_*`
+      columns of the user row, so a widget with a free-text "field key" control
+      is one typo away from printing `user_pass`, or a live
+      `user_activation_key`, on a public page. `AuthorFns::field()` refuses
+      `FORBIDDEN_FIELDS` (both spellings of each), anything
+      `is_protected_meta( $key, 'user' )` calls hidden, and anything that is
+      not a scalar. This is the single most important line in the widget and
+      the reason the free-text key needed a guard at all rather than a select.
+    - **`count_user_posts()` counts private posts by default.** `$public_only`
+      defaults to `false`, and `get_posts_by_author_sql()` then adds
+      `post_status = 'private'` for anyone who can read them — so the same page
+      says "12 Posts" to an editor and "9 Posts" to a visitor, and whichever of
+      them warms the page cache decides what everybody else sees. The widget
+      passes `true`.
+    - **`wp_get_user_contact_methods()` returns an empty array on current
+      WordPress.** Core registers *no* contact methods any more; the whole list
+      comes from the `user_contactmethods` filter, which Yoast, Jetpack and
+      themes add to. A select built from it would be empty on a plain site, so
+      the profile-links repeater takes a free-text key and the section's
+      description *names* whatever the site has registered. (This is also why
+      the field guard above is load-bearing.)
+    - **A contact field holds one of two things and there is no telling which.**
+      Some plugins store `https://example.com/ada`, others store `ada` or
+      `@ada`. A value that already has a scheme is used as it is; anything else
+      needs the row's own URL pattern, and without one the row is **dropped**
+      rather than linked to nowhere. `str_replace( '%s', … )`, never
+      `sprintf()` — a handle may legitimately contain a `%`, which would throw
+      on PHP 8. Same reasoning for the post-count wording control.
+    - **The avatar is `get_avatar()`, and it returns `false`.** Not an empty
+      string — `false`, whenever Settings → Discussion has avatars switched
+      off. The widget does **not** pass `force_display` to override that (it is
+      a site-wide privacy decision), so the empty result becomes an editor
+      notice that names the setting. `pre_get_avatar` / `get_avatar` are how
+      local-avatar plugins work, which is why nothing here builds a Gravatar
+      URL.
+    - **`get_avatar()`'s `class` argument is *merged* into core's own classes**
+      — `avatar avatar-{size} photo` survive — which is the **opposite** of
+      `wp_get_attachment_image()`'s `$attr`, where passing `class` deletes
+      core's. Two core image functions, two opposite conventions; check which
+      one you are in.
+    - **Three elements can link to one author archive**, and three tab stops to
+      the same place with the same name is two too many. The avatar, the name
+      and the count each resolve *before* any of them is printed, and only the
+      first named one stays in the tab order; the rest keep the anchor and take
+      `aria-hidden` + `tabindex="-1"`. The knot is the avatar's `alt`: empty
+      while the name is beside it (or a screen reader says the name twice), but
+      a *linked* avatar with `alt=""` and nothing named after it is a link with
+      no accessible name — worse than the repetition. So the alt carries the
+      name in exactly that case, and the duplicate marking follows from whether
+      the alt is empty.
+    - **A dead argument the mutation pass found.** The name link was passing
+      `$duplicate` too, and the mutant that deleted it *survived*: the avatar
+      only claims the accessible name when no name link follows, so
+      `$rab_archive_named` can never be true at the name link. The argument was
+      removed and the invariant written next to it, rather than a fixture
+      invented to justify keeping it.
+    - **`rel="me"` belongs on profile links, not on the archive link.** It
+      claims the thing at the other end is the same person *somewhere else*; an
+      archive on this very site is not somewhere else. That is why
+      `archive_link()` exists beside `profile_link()` — and why the archive
+      link never opens in a new tab.
+    - **The post count counts the post type the box is under.** An author box
+      below a `product` counts that author's products; for an archive or a
+      chosen user there is no post to ask and WordPress's own author archive
+      lists posts, so `post` is the answer there.
+    - **There is deliberately no "author of a chosen post" source.** Picking a
+      post to get at its author is a longer way of picking the author, which
+      the "Choose a User" source already does — which is why this widget does
+      *not* use `PostSourceTrait`, the only Phase 3 post widget that does not.
+    - **This is the first use of the select2 `user` source in this plugin.**
+      `Ajax\ElementorAjax` has had a `case 'user':` in both of its handlers all
+      along but nothing was pointed at it. It reads correctly, and the search
+      handler is fine; note that the *titles* handler labels each user
+      `display_name . '-' . ID`, which will look odd in the control. **It has
+      not been opened in a browser** — a session with a running site should
+      check that control first.
+    - `AuthorFns::bio()` applies **both** of core's filters, in core's order:
+      `get_the_author_description` (retrieval) and `the_author_description`
+      (display, which is what `the_author_meta()` applies). Then `wp_kses_post()`
+      — the field legitimately carries limited markup, since WordPress runs it
+      through `wp_filter_kses` on save — and then `wpautop()`, because the
+      profile field is a plain textarea and a three-paragraph bio would
+      otherwise render as one run-on line.
+    - The compiled `author-box-rtl.css` is **byte-identical** to
+      `author-box.css`, which is the proof that every alignment in the layout is
+      logical (`start`/`end`, `flex-start`/`flex-end`) rather than physical.
+  - `dev.sh render` gained author-box markers; `dev.sh fixtures` now fills the
+    demo author's profile in (bio, website, two contact keys and one protected
+    one) — without that the widget would have had a name and nothing else to
+    show — and the demo page gained three configurations: the default box, an
+    everything-on centred one with both kinds of profile link plus two rows
+    that must disappear, and a no-name box whose avatar link has to pick the
+    accessible name up.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the sixteenth session running (no MySQL socket), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No avatar has
+    been fetched, no real profile read, and the new select2 `user` control has
+    never been opened.**
+  - Static checks that passed: `php -l`; the control-id checker; the
+    grid-collapse check; every other executed test unchanged (including the
+    post-meta test **byte-identical** across the `author()` extraction); both
+    asset builds; the settings bundle (`npx wp-scripts build`, with
+    `rawadd_module_author_box` confirmed in the output); and the new
+    **152-assertion executed test** — core's real `get_avatar()` from
+    `pluggable.php`, which turns out to load standalone given four stubs, core's
+    real `get_the_author_meta()`, `wp_kses_post()`, `wpautop()`,
+    `wp_parse_url()` and `is_protected_meta()`, a stale global `$authordata`
+    deliberately pointed at another user, every refused field asserted against a
+    fixture that really holds a hash and a live activation key, the four-way
+    duplicate-link interaction, the globals and the hook table proven intact,
+    and static contracts with comments stripped — plus twelve lines of
+    `author-template.php`, `pluggable.php`, `user.php` and `post.php` the whole
+    design rests on.
+  - **The test was proven able to fail**: thirty mutants in a scratchpad copy,
+    each confirmed applied, **29 killed**. The survivor —
+    `get_userdata()`'s return checked with `$user ?` instead of
+    `instanceof \WP_User` — is **equivalent**, not a gap: core's
+    `get_userdata()` returns `WP_User|false` and nothing filters it, so no input
+    can tell the two apart. The `instanceof` stays as the declared return
+    type's guarantee. Two earlier survivors were real and were fixed: a missing
+    `esc_url()` case on the URL-pattern branch (now asserted) and the dead
+    `$duplicate` argument above (now deleted).
+- [x] **W-39 · Post Comments**
+  - Files: `app/Elementor/Widgets/PostComments.php`,
+    `app/Helper/PostCommentsFns.php`,
+    `app/Helper/CommentScope.php` (new — shared with the Woo reviews widget),
+    `templates/elementor/post-comments/default.php` (the widget template) **and
+    `templates/elementor/post-comments/comments.php`** (the one core
+    `require`s),
+    `src/sass/blocks/_post-comments.scss`,
+    `features/new-widgets/test-post-comments.php` (executable, wired into
+    `dev.sh checks`), plus render markers, comment fixtures and three demo
+    configurations. No JS module — core's `comment-reply` is the only script,
+    and the template enqueues it.
+  - Plus, to the shared foundation: **`WooFns::with_product_comments()` now
+    delegates to `CommentScope::around()`.** W-16 wrote that restore for the
+    Product Reviews widget; this is the second widget to need it, so the part
+    that is really about `comments_template()` moved out and the part that is
+    about WooCommerce stayed.
+  - The comment thread and the reply form for a post: the theme's own comment
+    template, or this widget's layout with ten style sections over it.
+  - **The design in one line: both modes run `comments_template()`, and the
+    mode only decides which file it includes.** That is the entry worth
+    reading before touching any of this:
+    - **`wp_list_comments()` returns early when `$wp_query->comments` is
+      empty**, and the only thing in WordPress that fills it is
+      `comments_template()` — which also applies `comments_array`, works out
+      `max_num_comment_pages`, honours the threading / page-comments /
+      comment-order settings, includes the visitor's own unapproved comment and
+      sets `cpage`. Fetching comments here and handing them over instead skips
+      every one of those, pagination first. "Just call `wp_list_comments()`"
+      looks simpler and is wrong.
+    - So `default` points the `comments_template` filter at this plugin's own
+      file through `HookScope`, for the length of one call — which is exactly
+      how `WC_Template_Loader::comments_template_loader` swaps in WooCommerce's
+      review template. `theme` adds nothing, so Jetpack Comments, wpDiscuz and
+      the theme keep working; that is what that mode is *for*.
+    - Core `require`s the file, so nothing can be passed to it. The settings
+      are parked on a static (`PostCommentsFns::$args`) and cleared in a
+      `finally`, the same channel WooCommerce uses.
+  - Things worth not rediscovering:
+    - **`comments_template()` writes six things and puts none of them back**:
+      `$wp_query->comments`, `comment_count`, `max_num_comment_pages` and
+      `comments_by_type`, the global `$overridden_cpage`, and the `cpage` query
+      var. On a page that has comments of its own, leaving that in place hands
+      the page's own comment section somebody else's comments. `CommentScope`
+      is the undo, and the executed test **parses core's function body** and
+      diffs every `$wp_query->… =` and every assigned global against the
+      scope's list — so a WordPress release adding a seventh fails the check
+      rather than corrupting pages quietly.
+    - **It also returns immediately unless `is_single() || is_page() ||
+      $withcomments`.** The global is WordPress's own escape hatch and the only
+      reason it exists; without it the widget renders nothing in a template
+      part or an archive header.
+    - **`wp_list_comments()` picks its markup from the theme.** `format`
+      defaults to `current_theme_supports( 'html5', 'comment-list' ) ? 'html5'
+      : 'xhtml'`, and the two emit *different class names* —
+      `<article class="comment-body">` with `.comment-metadata`, against
+      `<div class="comment-body">` with `.comment-meta.commentmetadata`. Every
+      style control in this widget targets one set, so the bundled template
+      pins `html5`. The test's fixture theme deliberately supports neither, so
+      an unpinned format would produce the xhtml markup and the assertion
+      fails. **This is the single most likely thing to have shipped broken.**
+    - **Core does not check the post password before showing comments.** The
+      *theme's* `comments.php` is what usually does (`if (
+      post_password_required() ) return;`), so a widget that renders its own
+      template and skips the check publishes the replies to a post nobody is
+      allowed to read. `PostCommentsFns::render()` checks before
+      `comments_template()` is reached at all.
+    - **`comment_form()` prints nothing when comments are closed** — it fires
+      `comment_form_comments_closed` and returns — so the "Comments are closed"
+      line is the widget's to add. It is shown only when there *are* comments;
+      a post that never took one has not closed anything.
+    - **`paginate_comments_links()` returns immediately unless `is_singular()`**
+      — it asks the *main* query, not the post the widget stood up. In a
+      template part on an archive the links are silently nothing. The template
+      has no `is_singular()` guard of its own: the mutation pass proved one
+      could not fail, because the empty-result check already keeps a bare
+      `<nav>` off the page. The behaviour is still surprising enough to be
+      worth the comment that is there.
+    - **Only three arguments are passed to `comment_form()`** (`title_reply`,
+      `label_submit`, `class_submit`), and `array_filter`ed so an empty control
+      leaves core's own wording. Everything else stays core's, which is what
+      keeps `comment_form_defaults`, `comment_form_default_fields` and the
+      captcha or consent plugins hooked to them working. A widget that
+      rebuilt the fields would break all of them.
+    - **`comment-reply` is enqueued from the template, not
+      `get_script_depends()`** — that is per widget *type* and cannot know
+      whether this instance has threading on and comments open. Same reasoning
+      as the quick-view script.
+    - **The wrapper carries `id="comments"`** because that is the anchor core's
+      own `get_comments_link()` builds and the Post Meta widget's comment item
+      points at. Two comment blocks on one page share the id, exactly as two
+      theme comment sections would — and core's own `#respond` has the same
+      property.
+    - **`HookScope::value()`'s default priority of 20 is load bearing**, and
+      the first version of the test could not tell: a plugin hooked at 10 loses
+      to a filter added at 10 *later*, which ours always is. The assertion that
+      matters uses a plugin at priority **15**.
+    - Every local in the bundled template is prefixed `rpcm_` because
+      `comments_template()`'s own locals — `$comments`, `$comment_author`,
+      `$req` — are in scope and themes expect them intact.
+    - The class prefix is `rpcm-`; `rpc-` already belongs to Product Compare.
+      Almost every *style* selector, though, targets a class this plugin did
+      not invent (`comment-body`, `comment-metadata`, `comment-content`,
+      `reply`, `children`, `comment-form`, `comment-reply-title`), which is the
+      point of rendering core's markup.
+    - The compiled `post-comments-rtl.css` is **byte-identical** to
+      `post-comments.css` — the reply indent is `padding-inline-start`.
+  - `dev.sh render` gained post-comment markers; `dev.sh fixtures` now **adds
+    three comments to `RawTest Classic Post`** (one of them a threaded reply,
+    without which the indent control has nothing to act on) and **closes
+    comments on the excerpt post** with one comment already there, so the
+    closed case is on screen. The demo page gained three configurations: the
+    default box, the closed post with a custom heading and no avatars, and the
+    same post through the theme's template.
+  - **Runtime verification did not happen** — the Local site `test` was stopped
+    for the seventeenth session running (no MySQL socket), so `dev.sh render`,
+    `dev.sh fixtures` and every browser check were impossible. **No real
+    comment has been rendered, no reply link clicked and no form submitted**,
+    and the `theme` mode has never met an actual theme's `comments.php`.
+  - Static checks that passed: `php -l`; the control-id checker across both
+    changed widgets; the grid-collapse check; every other executed test
+    unchanged; both asset builds; the settings bundle (with
+    `rawadd_module_post_comments` confirmed in the output); and the new
+    **112-assertion executed test**, which runs **core's own
+    `comments_template()`, `wp_list_comments()`, `Walker_Comment` and
+    `comment_form()`** — `class-walker-comment.php` and `comment-template.php`
+    load standalone, and only the database layer (`WP_Comment_Query`,
+    `get_post()`, `get_option()` through `pre_option`) is stubbed. It renders a
+    real threaded list, a real reply form, a fake theme's template for the
+    other mode, and asserts the whole comment state is byte-identical before
+    and after — plus eleven lines of `comment-template.php` and
+    `link-template.php` the design rests on.
+  - **The test was proven able to fail**: thirty-three mutants in a scratchpad
+    copy, each confirmed applied, **33 killed, none surviving**. Four survived
+    the first pass and every one was worth the trip: the priority-20 filter
+    (the assertion was too weak — fixed with a plugin at priority 15), the
+    closed-notice count guard (no fixture had "closed and empty" reaching the
+    helper — added), the `is_singular()` pagination guard (**genuinely
+    redundant — deleted**), and one mutant that turned out to have edited only
+    a comment, which is a broken harness rather than a result.
 - [ ] **W-40 · Post Navigation** — prev/next
 - [ ] **W-41 · Archive Title**
 - [ ] **W-42 · Archive Posts**

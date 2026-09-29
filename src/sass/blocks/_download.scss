@@ -9,7 +9,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		flex-wrap: wrap;
+		gap: 16px; // a long title wrapped the download icon onto its own line
+		flex-wrap: nowrap;
 		background-color: $gray10;
 		border: 1px solid $border_color;
 		color: $title_color;
@@ -17,12 +18,42 @@
 		padding: 24px 40px;
 		font-size: 18px;
 		font-weight: 600;
-		i {
+		@include transition_default;
+		// Default hover feedback; the Hover Color / Background controls win.
+		&:hover {
+			color: $primary_color;
+			border-color: $primary_color;
+		}
+		// Elementor prints Font Awesome icons as inline SVG (`e-font-icon-svg`),
+		// so style both — an unsized SVG took the text's height and squeezed
+		// the title onto one word per line.
+		:is(i, svg) {
 			font-size: 22px;
 			color: $primary_color;
 			@include transition_default;
 		}
+		svg {
+			width: 1em;
+			height: 1em;
+			flex-shrink: 0;
+			fill: currentColor;
+		}
+		.raw-addons-icon-download svg {
+			fill: none; // stroke icon
+		}
 		.text {
+			min-width: 0;
+		}
+		.icon {
+			flex-shrink: 0;
+		}
+		@media (max-width: 575px) {
+			padding: 20px;
+			font-size: 16px;
+		}
+		.text,
+		.icon,
+		.raw-addons-icon-download {
 			display: flex;
 			align-items: center;
 			column-gap: 12px;

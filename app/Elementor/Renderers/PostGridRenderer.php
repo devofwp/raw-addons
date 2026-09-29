@@ -72,7 +72,10 @@ class PostGridRenderer {
 	public function __construct( $settings ) {
 		$this->settings           = $settings;
 		$this->query              = PostQuery::query( $this->settings );
-		$this->ajax_filter        = AjaxFilter::instance( $settings );
+		// One per widget, not the singleton: instance() kept the *first* post
+		// widget's settings, so a second grid on the page lost its filter and
+		// load-more settings.
+		$this->ajax_filter        = new AjaxFilter( $settings );
 		$this->main_wrapper_class = $this->main_wrapper_class();
 		$this->post_classes       = $this->build_post_classes();
 		$this->layout_settings    = Fns::post_layout_settings( $this->settings, $this->post_classes );

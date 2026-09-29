@@ -151,6 +151,20 @@
     display: block;
 }
 
+// The mark is an Elementor icon, and Elementor's `.elementor-icon` rule
+// (grey, 50px) beat every layout's colour and size — T5/T6/T12's white
+// marks were grey and T7's 220px watermark was a 50px glyph over the stars.
+.rawadd-tm-quote-mark .elementor-icon {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+// Equal-height cards in a row (T4's shorter card stood out).
+.rawadd-tm:not(.rawadd-is-slider) .rawadd-tm-card {
+    height: 100%;
+}
+
 .rawadd-tm-stars {
     display: flex;
     gap: 4px;
@@ -437,6 +451,22 @@
     border-radius: 6px;
     box-shadow: 0 12px 28px rgba(15, 23, 42, .12);
     text-align: center;
+    // The photo lives inside .rawadd-tm-person at the end of the card, so it
+    // rendered under the quote; lift it to the top, name stays at the bottom.
+    display: flex;
+    flex-direction: column;
+}
+
+.rawadd-tm-t8 .rawadd-tm-person {
+    display: contents;
+}
+
+.rawadd-tm-t8 .rawadd-tm-avatar {
+    order: -1;
+}
+
+.rawadd-tm-t8 .rawadd-tm-meta {
+    margin-top: 14px;
 }
 
 .rawadd-tm-t8 .rawadd-tm-quote-mark {
@@ -563,12 +593,26 @@
     box-shadow: 8px 8px 0 0 var(--rawadd-primary-color);
 }
 
+// A white mark sized to sit inside the 40px accent square. At 50px in the
+// flow most of it landed on the white card, white on white.
+.rawadd-tm-t11 .rawadd-tm-card {
+    padding-top: 52px;
+}
+
 .rawadd-tm-t11 .rawadd-tm-quote-mark {
-    position: relative;
+    position: absolute;
     z-index: 1;
+    top: -2px;
+    left: -2px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #fff;
-    margin: -12px 0 8px -8px;
-    font-size: 50px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1;
 }
 
 /* =========================================================

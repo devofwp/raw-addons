@@ -99,7 +99,8 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists {{CURRENT_ITEM}} .elementor-icon' => 'color: {{VALUE}}',
+					// Was Pricing Table's selector (copy-paste) — matched nothing here.
+					'{{WRAPPER}} {{CURRENT_ITEM}} .title-link .elementor-icon' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -111,7 +112,7 @@ class ListsItem extends ElementorBase {
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
+					'{{WRAPPER}} {{CURRENT_ITEM}} .title-link' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -122,47 +123,49 @@ class ListsItem extends ElementorBase {
 				'label'       => __( 'Icon List', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
+				// Font Awesome (ships with Elementor): the `icon-raw-addons-*` font the
+				// old defaults named is not in the plugin, so they rendered blank.
 				'default'     => [
 					[
 						'title'     => __( 'Financing Management', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-data-service',
-							'library' => 'solid',
+							'value'   => 'fas fa-coins',
+							'library' => 'fa-solid',
 						],
 					],
 					[
 						'title'     => __( 'Business Analytics', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-secure-data-service',
-							'library' => 'solid',
+							'value'   => 'fas fa-chart-pie',
+							'library' => 'fa-solid',
 						],
 					],
 					[
 						'title'     => __( 'Investment Planning', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-app-service-alt',
-							'library' => 'solid',
+							'value'   => 'fas fa-chart-line',
+							'library' => 'fa-solid',
 						],
 					],
 					[
 						'title'     => __( 'Tax Advisory', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-tax-service',
-							'library' => 'solid',
+							'value'   => 'fas fa-file-invoice-dollar',
+							'library' => 'fa-solid',
 						],
 					],
 					[
 						'title'     => __( 'Financial Guidance', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-guidance-service',
-							'library' => 'solid',
+							'value'   => 'fas fa-compass',
+							'library' => 'fa-solid',
 						],
 					],
 					[
 						'title'     => __( 'Money Analytics', 'raw-addons' ),
 						'list_icon' => [
-							'value'   => 'icon-raw-addons-money-analysis-service',
-							'library' => 'solid',
+							'value'   => 'fas fa-money-bill-wave',
+							'library' => 'fa-solid',
 						],
 					],
 				],
@@ -264,7 +267,7 @@ class ListsItem extends ElementorBase {
 			[
 				'name'     => 'icon_typo',
 				'label'    => esc_html__( 'Typo', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .raw-addons-icon-list .title-link i',
+				'selector' => '{{WRAPPER}} .raw-addons-icon-list .title-link .elementor-icon',
 			]
 		);
 		$this->add_responsive_control(
@@ -295,7 +298,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-icon-list .title-link i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-icon-list .title-link .elementor-icon' => 'color: {{VALUE}}',
 
 				],
 			]
@@ -306,7 +309,7 @@ class ListsItem extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Hover Color', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-icon-list .title-link:hover i' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-icon-list .title-link:hover .elementor-icon' => 'color: {{VALUE}}',
 
 				],
 			]

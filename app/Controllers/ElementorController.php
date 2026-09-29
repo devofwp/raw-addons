@@ -237,6 +237,8 @@ class ElementorController {
 				'PostExcerpt',
 				'FeaturedImage',
 				'PostMeta',
+				'AuthorBox',
+				'PostComments',
 			]
 		);
 

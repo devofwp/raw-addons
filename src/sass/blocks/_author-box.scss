@@ -1,0 +1,151 @@
+// Author Box Widget
+//
+// Avatar beside (or above) a column holding the name, the bio, the post count,
+// the website and the profile links. Flex rather than grid on purpose: the
+// avatar has to be able to sit at either end and on its own line, which is one
+// `flex-direction` — a grid would need placed children and the mobile reset
+// that goes with them.
+
+@use '../components/post-notice';
+
+.raw-addons-author-box {
+	// Default for every property a control writes. An undefined `var()` is
+	// invalid at computed-value time and drops the declaration, so a control
+	// nobody has touched would otherwise delete the property outright.
+	--rab-direction: row;
+	--rab-align: flex-start;
+	--rab-text-align: start;
+	--rab-avatar-align: flex-start;
+	--rab-avatar-size: 96px;
+	--rab-gap: 20px;
+	--rab-content-gap: 8px;
+	--rab-name-spacing: 0px;
+	--rab-meta-gap: 16px;
+	--rab-profiles-gap: 12px;
+	--rab-profiles-spacing: 8px;
+
+	display: flex;
+	flex-direction: var(--rab-direction);
+	align-items: var(--rab-avatar-align);
+	gap: var(--rab-gap);
+	text-align: var(--rab-text-align);
+
+	.rab-avatar {
+		// The frame is what clips, so the radius and the border belong here
+		// and not on the image — a radius on the image alone leaves a
+		// cover-fitted picture spilling past the corners.
+		display: block;
+		flex: 0 0 auto;
+		overflow: hidden;
+		width: var(--rab-avatar-size);
+		height: var(--rab-avatar-size);
+		// Removes the inline gap under an <img> that this template's own
+		// whitespace leaves.
+		line-height: 0;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			// Core's avatar carries width/height attributes at the requested
+			// size; an `auto` here would let those beat the frame.
+			max-width: 100%;
+		}
+	}
+
+	.rab-body {
+		display: flex;
+		flex-direction: column;
+		align-items: var(--rab-align);
+		gap: var(--rab-content-gap);
+		// Without this a long bio makes the flex item refuse to shrink and the
+		// box overflows its column.
+		min-width: 0;
+	}
+
+	.rab-name {
+		margin: 0 0 var(--rab-name-spacing);
+	}
+
+	.rab-name-link,
+	.rab-meta-link,
+	.rab-profile {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.rab-name-link:hover,
+	.rab-name-link:focus,
+	.rab-meta-link:hover,
+	.rab-meta-link:focus {
+		text-decoration: underline;
+	}
+
+	.rab-bio {
+		// Themes give <p> a top margin; inside the box the gap is the layout's.
+		p {
+			margin: 0 0 0.75em;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	.rab-meta,
+	.rab-profiles {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: var(--rab-align);
+		// Themes give lists their own bullets, padding and margin.
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rab-meta {
+		gap: var(--rab-meta-gap);
+	}
+
+	.rab-meta-item {
+		margin: 0;
+	}
+
+	.rab-profiles {
+		gap: var(--rab-profiles-gap);
+		margin-top: var(--rab-profiles-spacing);
+	}
+
+	.rab-profile-item {
+		margin: 0;
+	}
+
+	.rab-profile {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		line-height: 1;
+
+		svg {
+			width: 1em;
+			height: 1em;
+		}
+	}
+
+	// Named for assistive technology, invisible on screen. `display: none`
+	// would take it out of the accessibility tree along with the name.
+	.rab-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+}

@@ -15,6 +15,7 @@
  */
 
 use Elementor\Icons_Manager;
+use RawAddons\Modules\Svg;
 
 ?>
 <?php if ( $query->have_posts() ) : ?>
@@ -61,11 +62,12 @@ use Elementor\Icons_Manager;
 			$right = is_rtl() ? 'left' : 'right';
 			?>
             <div class="ticker-controls">
-                <button class="ticker-arrow"><span class="bn-prev"><i class="icon-angle-<?php echo esc_attr($left) ?>"></i></span></button>
+				<?php // SVGs: the `icon-*` font these used is not shipped, so the buttons were blank. ?>
+                <button class="ticker-arrow" aria-label="<?php esc_attr_e( 'Previous', 'raw-addons' ); ?>"><span class="bn-prev"><?php Svg::get_svg( 'chevron-right', true, is_rtl() ? '' : '180' ); ?></span></button>
 				<?php if ( $pause_visibility ) : ?>
-                    <button class="ticker-pause"><span class="ticker-action"><i class="icon-pause-thin pause-icon"></i><i class="icon-play play-icon"></i></span></button>
+                    <button class="ticker-pause" aria-label="<?php esc_attr_e( 'Pause / Play', 'raw-addons' ); ?>"><span class="ticker-action"><span class="pause-icon"><?php Svg::get_svg( 'pause' ); ?></span><span class="play-icon"><?php Svg::get_svg( 'play' ); ?></span></span></button>
 				<?php endif; ?>
-                <button class="ticker-arrow"><span class="bn-next"><i class="icon-angle-<?php echo esc_attr($right) ?>"></i></span></button>
+                <button class="ticker-arrow" aria-label="<?php esc_attr_e( 'Next', 'raw-addons' ); ?>"><span class="bn-next"><?php Svg::get_svg( 'chevron-right', true, is_rtl() ? '180' : '' ); ?></span></button>
             </div>
 		<?php endif; ?>
     </div>

@@ -2,6 +2,14 @@
 
 /* Post Block
 ===================================*/
+
+// Post Grid / Modern Post Grid rows: the columns' 15px side padding gives a
+// 30px gutter across, but nothing spaced the rows — list thumbnails stacked
+// into one strip and hover tiles touched top-to-bottom. (Post Flex uses
+// `.row-grid` with its own gap and is not matched.)
+.row.raw-addons-article-wrap {
+    row-gap: 30px;
+}
 .blog-post-card {
     .article-inner-wrapper {
         position: relative;
@@ -20,8 +28,12 @@
         @include line_clamp(1)
     }
 
+    // The controls save `tow-line` (typo kept: renaming the value would break
+    // saved pages), so `two-line` alone never matched and 2 lines never clamped.
     .excerpt-two-line & .post-content,
-    .title-two-line & .post-title a {
+    .excerpt-tow-line & .post-content,
+    .title-two-line & .post-title a,
+    .title-tow-line & .post-title a {
         @include line_clamp(2)
     }
 
@@ -58,9 +70,20 @@
     }
 
 
+    // Zoom in is the default hover (the control's default is empty). It used
+    // to apply to every effect: "Zoon Out" zoomed *in*, and it out-ranked the
+    // blur-move effects' own transforms. The saved values are `zoon-*`.
     .img-hover-zoom-in &:hover .post-thumbnail-wrap img,
-    &:not(.single-article-content):hover .post-thumbnail-wrap img {
+    &:not(.single-article-content):hover .post-thumbnail-wrap img:not(.img-hover-blur-move img, .img-hover-zoon-out img) {
         transform: scale(1.05);
+    }
+
+    .img-hover-zoon-out & .post-thumbnail-wrap img {
+        transform: scale(1.08);
+    }
+
+    .img-hover-zoon-out &:hover .post-thumbnail-wrap img {
+        transform: scale(1);
     }
 
 }
@@ -172,6 +195,10 @@
 
     .post-thumbnail-wrap .post-thumbnail {
         aspect-ratio: 10/7.6;
+        // A post with no featured image left the frame transparent: the white
+        // title then sat on the white page under a faint gradient. Covered by
+        // the image whenever there is one.
+        background-color: #1f2937;
 
         &:before {
             background: linear-gradient(180deg, rgb(0 0 0 / 11%) 44.82%, rgb(0 0 0 / 89%) 100%)
@@ -197,6 +224,9 @@
         @media (max-width: 1000px) {
             gap: 30px;
         }
+        @media (max-width: 480px) {
+            gap: 16px;
+        }
 
         .post-thumbnail-wrap {
             flex: 0 0 240px;
@@ -216,6 +246,13 @@
             @media (max-width: 800px) {
                 flex: 0 0 120px;
                 max-width: 120px;
+            }
+
+            // Phones: 120px left the card-style list (list-2) ~150px of text,
+            // one or two words a line.
+            @media (max-width: 480px) {
+                flex: 0 0 90px;
+                max-width: 90px;
             }
         }
 

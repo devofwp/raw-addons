@@ -279,8 +279,11 @@ class Video extends ElementorBase {
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px' ],
 			'range'      => [ 'px' => [ 'min' => 40, 'max' => 200 ] ],
-			'default'    => [ 'size' => 90, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-play' => 'width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}};' ],
+			// No defaults on the Style controls below that restate the base look:
+			// Elementor prints a default on every widget, and its selector
+			// out-ranks the layout / play-style CSS. They write custom
+			// properties the SCSS reads with a per-layout fallback instead.
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-play-size: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -312,8 +315,7 @@ class Video extends ElementorBase {
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => [ 'px', 'vh' ],
 			'range'      => [ 'px' => [ 'min' => 180, 'max' => 900 ], 'vh' => [ 'min' => 20, 'max' => 100 ] ],
-			'default'    => [ 'size' => 480, 'unit' => 'px' ],
-			'selectors'  => [ '{{WRAPPER}} .rawadd-vid-stage' => 'height: {{SIZE}}{{UNIT}};' ],
+			'selectors'  => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-vid-h: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'wrap_radius', [
@@ -399,15 +401,13 @@ class Video extends ElementorBase {
 		$this->add_control( 'play_bg', [
 			'label'     => __( 'Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-play-bg: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_color', [
 			'label'     => __( 'Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#0f172a',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-play svg' => 'fill: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-play-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'play_hover_bg', [
@@ -443,8 +443,7 @@ class Video extends ElementorBase {
 		$this->add_control( 'title_color', [
 			'label'     => __( 'Title Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-title' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-title-color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
@@ -455,8 +454,7 @@ class Video extends ElementorBase {
 		$this->add_control( 'subtitle_color', [
 			'label'     => __( 'Subtitle Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => 'rgba(255,255,255,.78)',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-subtitle' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-sub-color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [
@@ -477,28 +475,26 @@ class Video extends ElementorBase {
 		$this->add_control( 'badge_bg', [
 			'label'     => __( 'Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => 'rgba(0,0,0,.55)',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-badge' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-badge-bg: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'badge_color', [
 			'label'     => __( 'Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-badge' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-badge-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'category_bg', [
 			'label'     => __( 'Category Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-cat' => 'background-color: {{VALUE}};' ],
+			// Read as `background` (not -color): the pill's default is a gradient image.
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-cat-bg: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'category_color', [
 			'label'     => __( 'Category Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .rawadd-vid-cat' => 'color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .rawadd-vid' => '--rawadd-cat-color: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();

@@ -29,6 +29,15 @@
         a {
             display: block;
             white-space: nowrap;
+            // Nothing styled the tabs, so they took the theme's link colour and
+            // the active tab looked like every other one.
+            color: $title_color;
+            transition: color .2s, background-color .2s, border-color .2s;
+
+            &:hover,
+            &.active {
+                color: $primary_color;
+            }
         }
 
         .filter-control-wrap,
@@ -39,6 +48,17 @@
         }
         .filter-control-wrap {
             gap: 5px;
+        }
+
+        // Tabs never wrapped, so four categories ran ~200px off a phone
+        // screen (prev/next page the *posts*, they do not scroll the tabs).
+        @media (max-width: 767px) {
+            max-width: 100%;
+            flex-wrap: wrap;
+
+            .filter-items-wrap {
+                flex-wrap: wrap;
+            }
         }
 
         .raw-addons-ajax-nav-icon {
@@ -191,21 +211,37 @@
     }
 }
 
+// Border / Background styles: one pill per tab. The border used to go on
+// the tab bar's two children — one box round every tab, plus an empty box
+// round the (icon-less) prev/next buttons — and Background had no CSS at all,
+// so it rendered exactly like Default.
+.raw-addons-filter-border .raw-addons-ajax-filter-tab .filter-items-wrap > a,
+.raw-addons-filter-background .raw-addons-ajax-filter-tab .filter-items-wrap > a {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+
+    &.active,
+    &:hover {
+        background: $primary_color;
+        border-color: $primary_color;
+        color: $white_color;
+    }
+}
+
+.raw-addons-filter-border .raw-addons-ajax-filter-tab .filter-items-wrap > a {
+    border: 1px solid $border_color;
+}
+
+.raw-addons-filter-background .raw-addons-ajax-filter-tab .filter-items-wrap > a {
+    background: #f1f3f5;
+}
+
 .raw-addons-filter-border {
     .raw-addons-ajax-filter-tab {
-        > * {
-            border: 1px solid $border_color;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 14px;
-
-            &:hover {
-                background: $secondary_color;
-
-                &, i {
-                    color: $white_color;
-                }
-            }
+        .filter-items-wrap,
+        .filter-control-wrap {
+            gap: 8px;
         }
 
         .raw-addons-ajax-nav-icon {

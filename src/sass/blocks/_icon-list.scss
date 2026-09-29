@@ -29,7 +29,11 @@
         line-height: 22px;
         z-index: 1;
 
+        // The Icon Typo / Color controls target this wrapper; the glyph is an
+        // <i> for font icons and an inline <svg> for Font Awesome.
         .elementor-icon {
+            display: inline-flex;
+            flex-shrink: 0;
             font-size: 22px;
             color: currentColor;
         }
@@ -37,6 +41,12 @@
         i {
             font-size: inherit;
             color: currentColor;
+        }
+
+        svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
         }
 
         &:hover {

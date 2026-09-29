@@ -708,11 +708,13 @@ class Fns {
 			}
 		}
 
-		if ( $data['quick_query'] ) {
+		// Not every caller registers these controls (News Ticker has neither) —
+		// reading them unguarded printed two PHP warnings into the page.
+		if ( ! empty( $data['quick_query'] ) ) {
 			$args = QuickQuery::apply_quick_query( $data['quick_query'], $args );
 		}
 
-		if ( $data['author'] ) {
+		if ( ! empty( $data['author'] ) ) {
 			$args['author__in'] = array_map( 'intval', $data['author'] );
 		}
 

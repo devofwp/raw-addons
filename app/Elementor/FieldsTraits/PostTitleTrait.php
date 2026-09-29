@@ -59,7 +59,7 @@ trait PostTitleTrait {
 				'options'      => [
 					'full'       => esc_html__( '-Select-', 'raw-addons' ),
 					'one-line'   => esc_html__( 'One line', 'raw-addons' ),
-					'tow-line'   => esc_html__( 'Tow line', 'raw-addons' ),
+					'tow-line'   => esc_html__( 'Two lines', 'raw-addons' ),
 					'three-line' => esc_html__( 'Three line', 'raw-addons' ),
 				],
 				'prefix_class' => 'title-',

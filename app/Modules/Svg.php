@@ -62,6 +62,8 @@ class Svg {
 				'view'             => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path fill-rule="evenodd" d="M255.998 136.222c-71.972 0-139.587 28.013-190.481 78.901-9.061 9.06-23.783 9.06-32.843 0s-9.06-23.779 0-32.838c123.405-123.404 323.236-123.402 446.642 0 9.074 9.073 9.073 23.765 0 32.838-9.059 9.059-23.778 9.059-32.837.001-50.891-50.887-118.513-78.902-190.481-78.902zm-39.056 246.989c0-21.587 17.469-39.056 39.056-39.056 21.586 0 39.056 17.471 39.056 39.056 0 21.58-17.476 39.056-39.056 39.056-21.579 0-39.056-17.477-39.056-39.056zm39.056-120.003c38.057 0 73.778 14.79 100.688 41.701a23.158 23.158 0 0 0 16.422 6.805c20.497 0 31.065-24.991 16.418-39.642-73.779-73.803-193.282-73.785-267.066-.002-9.061 9.061-9.061 23.786.004 32.843 9.084 9.076 23.781 9.06 32.845-.004 26.911-26.911 62.632-41.701 100.689-41.701z" clip-rule="evenodd" fill="currentColor" opacity="1" data-original="currentColor" class=""></path></g></svg>',
 				'reading'          => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" x="0" y="0" viewBox="0 0 512 512"  xml:space="preserve"><g><path d="m347.216 301.211-71.387-53.54V138.609c0-10.966-8.864-19.83-19.83-19.83-10.966 0-19.83 8.864-19.83 19.83v118.978c0 6.246 2.935 12.136 7.932 15.864l79.318 59.489a19.713 19.713 0 0 0 11.878 3.966c6.048 0 11.997-2.717 15.884-7.952 6.585-8.746 4.8-21.179-3.965-27.743z" fill="currentColor" opacity="1" data-original="currentColor"></path><path d="M256 0C114.833 0 0 114.833 0 256s114.833 256 256 256 256-114.833 256-256S397.167 0 256 0zm0 472.341c-119.275 0-216.341-97.066-216.341-216.341S136.725 39.659 256 39.659c119.295 0 216.341 97.066 216.341 216.341S375.275 472.341 256 472.341z" fill="currentColor" opacity="1" data-original="currentColor"></path></g></svg>',
 				'play'             => '<svg width="17" height="20" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.35001 1L15.35 10L1.35001 19V1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+				'pause'            => '<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>',
+				'download'         => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
 				'audio'            => '<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.46005 16.7829V10.7829C1.46005 8.39598 2.40826 6.10679 4.09609 4.41897C5.78392 2.73114 8.0731 1.78293 10.4601 1.78293C12.847 1.78293 15.1362 2.73114 16.824 4.41897C18.5118 6.10679 19.4601 8.39598 19.4601 10.7829V16.7829M19.4601 17.7829C19.4601 18.3134 19.2493 18.8221 18.8743 19.1971C18.4992 19.5722 17.9905 19.7829 17.4601 19.7829H16.4601C15.9296 19.7829 15.4209 19.5722 15.0458 19.1971C14.6708 18.8221 14.4601 18.3134 14.4601 17.7829V14.7829C14.4601 14.2525 14.6708 13.7438 15.0458 13.3687C15.4209 12.9936 15.9296 12.7829 16.4601 12.7829H19.4601V17.7829ZM1.46005 17.7829C1.46005 18.3134 1.67077 18.8221 2.04584 19.1971C2.42091 19.5722 2.92962 19.7829 3.46005 19.7829H4.46005C4.99049 19.7829 5.49919 19.5722 5.87427 19.1971C6.24934 18.8221 6.46005 18.3134 6.46005 17.7829V14.7829C6.46005 14.2525 6.24934 13.7438 5.87427 13.3687C5.49919 12.9936 4.99049 12.7829 4.46005 12.7829H1.46005V17.7829Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
 				'star'             => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" x="0" y="0" viewBox="0 0 24 24" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path fill="currentColor" d="M0 12c6 0 12-6 12-12 0 6 6 12 12 12-6 0-12 6-12 12 0-6-6-12-12-12z" opacity="1" data-original="currentColor" class=""></path></g></svg>',
 				'load'			   => '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" x="0" y="0" viewBox="0 0 128 128" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M16 64a4 4 0 0 1-8 0C8 33.121 33.121 8 64 8c15.391 0 29.632 6.133 40 16.693V12a4 4 0 0 1 8 0v24a4 4 0 0 1-4 4H84a4 4 0 0 1 0-8h15.908C90.933 21.904 78.022 16 64 16c-26.467 0-48 21.533-48 48zm100-4a4 4 0 0 0-4 4c0 26.467-21.533 48-48 48-14.022 0-26.933-5.904-35.908-16H44a4 4 0 0 0 0-8H20a4 4 0 0 0-4 4v24a4 4 0 0 0 8 0v-12.693C34.368 113.867 48.609 120 64 120c30.879 0 56-25.121 56-56a4 4 0 0 0-4-4z" fill="currentColor" opacity="1" data-original="currentColor" class=""></path></g></svg>'
@@ -78,7 +80,7 @@ class Svg {
 			$icon = '<span ' . esc_attr( $rotate_style ) . " class='raw-addons-icon-{$name}'>{$svg_list[ $name ]}</span>";
 
 			if ( $echo ) { ?>
-				<span <?php echo esc_attr( $rotate_style ) ?> class='raw-addons-icon-<?php echo esc_attr( $name ) ?>'><?php echo wp_kses_post( $svg_list[ $name ] ) ?></span>
+				<span <?php echo esc_attr( $rotate_style ) ?> class='raw-addons-icon-<?php echo esc_attr( $name ) ?>'><?php echo wp_kses( $svg_list[ $name ], self::allowed_svg_html() ) ?></span>
 				<?php
 			} else {
 				return $icon;
@@ -86,6 +88,71 @@ class Svg {
 		}
 
 		return '';
+	}
+
+	/**
+	 * Tags and attributes the icons above use. `wp_kses_post()` knows no SVG,
+	 * so it stripped every icon and echo mode printed an empty span.
+	 *
+	 * @return array
+	 */
+	public static function allowed_svg_html() {
+		$shape = [
+			'd'               => [],
+			'fill'            => [],
+			'stroke'          => [],
+			'stroke-width'    => [],
+			'stroke-linecap'  => [],
+			'stroke-linejoin' => [],
+			'fill-rule'       => [],
+			'clip-rule'       => [],
+			'opacity'         => [],
+			'transform'       => [],
+			'class'           => [],
+			'data-original'   => [],
+			'cx'              => [],
+			'cy'              => [],
+			'r'               => [],
+			'x'               => [],
+			'y'               => [],
+			'width'           => [],
+			'height'          => [],
+			'rx'              => [],
+			'points'          => [],
+			'x1'              => [],
+			'x2'              => [],
+			'y1'              => [],
+			'y2'              => [],
+			'clip-path'       => [],
+			'id'              => [],
+		];
+
+		return [
+			'svg'      => [
+				'xmlns'       => [],
+				'width'       => [],
+				'height'      => [],
+				'viewbox'     => [],
+				'fill'        => [],
+				'x'           => [],
+				'y'           => [],
+				'style'       => [],
+				'class'       => [],
+				'xml:space'   => [],
+				'aria-hidden' => [],
+			],
+			'g'        => $shape,
+			'path'     => $shape,
+			'circle'   => $shape,
+			'rect'     => $shape,
+			'line'     => $shape,
+			'polyline' => $shape,
+			'polygon'  => $shape,
+			// Without these the clip rect of `chevron-right` etc. was kept and
+			// painted as a solid white bar.
+			'defs'     => [],
+			'clippath' => [ 'id' => [] ],
+		];
 	}
 
 }

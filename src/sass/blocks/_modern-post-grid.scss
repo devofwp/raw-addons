@@ -53,6 +53,42 @@
 		box-shadow: var(--rawmod-shadow);
 	}
 
+	// Media that fill a frame (split, cover, glass bg, tall hero, row) --------
+	// WordPress wraps the <img> in .post-thumbnail-wrap > figure > a, and none
+	// of those carried the frame's height: covers stopped at the image's
+	// natural height (modern-3/5/10) and, in the grid layouts, the image's
+	// intrinsic width pushed the text column off the card (modern-2/11).
+	.rawmod-media {
+		min-width: 0;
+
+		.post-thumbnail-wrap,
+		.post-thumb-link {
+			display: block;
+			height: 100%;
+		}
+
+		img {
+			width: 100%;
+			object-fit: cover;
+		}
+	}
+
+	// In the frames that fill a height, the figure's aspect-ratio turned the
+	// 100% height into a width several times the column (854px in a 164px
+	// split column) — the photo slid under the text. Width from the column,
+	// height from the frame.
+	:is(.rawmod-media--split, .rawmod-media--cover, .rawmod-media--bg, .rawmod-media--tall, .rawmod-media--row) .post-thumbnail {
+		width: 100%;
+		aspect-ratio: auto;
+	}
+
+	// A cover/background layout with no featured image: white text on the
+	// white card otherwise.
+	.rawmod-media--cover,
+	.rawmod-media--bg {
+		background: #1f2937;
+	}
+
 	// Shared inner element styles -------------------------------------------
 	.rawmod-body {
 		padding: 24px 24px 22px;
@@ -112,7 +148,9 @@
 		}
 	}
 
-	&:hover .post-thumbnail img {
+	// Default hover zoom — not for the blur-move / zoom-out effects, whose own
+	// transforms this rule (same specificity, later in the file) overrode.
+	&:hover .post-thumbnail img:not(.img-hover-blur-move img, .img-hover-zoon-out img) {
 		transform: scale(1.05);
 	}
 
@@ -191,7 +229,7 @@
 	&.modern-2 {
 		.rawmod-split {
 			display: grid;
-			grid-template-columns: 5fr 6fr;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			height: 100%;
 		}
 
@@ -261,6 +299,16 @@
 			.post-meta,
 			.entry-content {
 				color: rgba(255, 255, 255, 0.78);
+			}
+
+			// The author/category links kept their own green and grey — dark
+			// on the photo overlay.
+			.post-meta a {
+				color: inherit;
+
+				&:hover {
+					color: #fff;
+				}
 			}
 		}
 	}
@@ -429,14 +477,17 @@
 			padding: 24px;
 		}
 
+		// Was absolute, top-right, in #f1f5f9 on the white card and under the
+		// image that follows it — invisible twice over. In the flow above the
+		// image as an outlined accent numeral it reads with or without a photo.
 		.rawmod-bignum__index {
-			position: absolute;
-			top: 8px;
-			right: 12px;
-			font-size: clamp(64px, 7vw, 96px);
+			display: block;
+			margin-bottom: 12px;
+			font-size: clamp(48px, 5vw, 72px);
 			font-weight: 800;
 			line-height: 1;
-			color: var(--rawmod-bg-soft);
+			color: transparent;
+			-webkit-text-stroke: 1.5px var(--rawmod-accent);
 			pointer-events: none;
 			user-select: none;
 		}
@@ -503,7 +554,7 @@
 	&.modern-11 {
 		.rawmod-row {
 			display: grid;
-			grid-template-columns: 36% 1fr;
+			grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
 			height: 100%;
 		}
 

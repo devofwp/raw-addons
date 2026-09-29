@@ -184,7 +184,10 @@ trait PostMetaTrait {
 				'multiple'    => true,
 				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
-				'default'     => [ 'author', 'date', 'category' ],
+				// Category only: the regular meta below the title already
+				// defaults to author/date/category, so the same default here
+				// printed date and category twice on every card.
+				'default'     => [ 'category' ],
 				'description' => __( 'Select general post meta.', 'raw-addons' ),
 			]
 		);

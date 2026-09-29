@@ -177,6 +177,8 @@ class WidgetRegistry {
 			'PostExcerpt'             => 'rawadd_module_post_excerpt',
 			'FeaturedImage'           => 'rawadd_module_featured_image',
 			'PostMeta'                => 'rawadd_module_post_meta',
+			'AuthorBox'               => 'rawadd_module_author_box',
+			'PostComments'            => 'rawadd_module_post_comments',
 
 			// Pro widgets — keys live here so the free plugin can honour the
 			// same toggles when the pro plugin is active.
@@ -338,6 +340,8 @@ class WidgetRegistry {
 			'PostExcerpt'             => 'post-excerpt',
 			'FeaturedImage'           => 'featured-image',
 			'PostMeta'                => 'post-meta',
+			'AuthorBox'               => 'author-box',
+			'PostComments'            => 'post-comments',
 		] );
 
 		return self::$css_map;
@@ -576,6 +580,8 @@ class WidgetRegistry {
 			'PostExcerpt'             => 'theme',
 			'FeaturedImage'           => 'theme',
 			'PostMeta'                => 'theme',
+			'AuthorBox'               => 'theme',
+			'PostComments'            => 'theme',
 
 			// Content.
 			'SectionTitle'            => 'content',

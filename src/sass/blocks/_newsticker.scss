@@ -3,9 +3,9 @@
 $tickerPrimary: var(--ticker-primary-color, $primary_color);
 $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
-.raw-addons-newsticker {
-    opacity: 0;
-}
+// (Was `opacity: 0` until the old jQuery plugin revealed it; the native
+// module never did, so every ticker was invisible. Only the first item shows
+// before the script runs — see `li` below.)
 
 .raw-addons-breaking-news-ticker {
     display: block;
@@ -64,6 +64,13 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
             color: #ffffff;
             font-size: 14px;
         }
+
+        // Phones: "BREAKING NEWS" took ~45% of the bar — icon only when there is one.
+        @media (max-width: 500px) {
+            &:has(.elementor-icon) .breaking-title {
+                display: none;
+            }
+        }
     }
 
     .ticker-news {
@@ -99,8 +106,14 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
         transition: color .2s linear;
         position: absolute;
         width: 100%;
-        display: none;
+        height: 100%;
+        display: block; // the script cycles opacity, it never sets display
+        opacity: 0;
         color: #333;
+
+        &:first-child {
+            opacity: 1;
+        }
     }
 
     .ticker-news ul li a {
@@ -114,6 +127,15 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
         display: flex;
         align-items: center;
         column-gap: 6px;
+        height: 100%;
+
+        // The link is a flex box, so the li's ellipsis never reached the text.
+        .title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
         &:hover,
         .elementor-icon {
@@ -146,7 +168,17 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 11px;
+            font-size: 12px;
+
+            svg {
+                width: 1em;
+                height: 1em;
+            }
+
+            > span,
+            [class^="raw-addons-icon-"] {
+                display: inline-flex;
+            }
 
             &:hover {
                 background-color: $tickerPrimary;
@@ -168,25 +200,38 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
     //Play button
 
-    .ticker-action i {
-        display: none;
-    }
+    // The script toggles `is-paused` on the button.
+    .ticker-action {
+        .pause-icon svg,
+        .play-icon svg {
+            fill: currentColor;
+        }
 
-    .ticker-action.ticker-play {
-        i.play-icon {
-            display: block;
+        .play-icon {
+            display: none;
         }
     }
 
+    .ticker-pause.is-paused {
+        .pause-icon {
+            display: none;
+        }
 
-    .ticker-action.ticker-pause {
-        i.pause-icon {
-            display: block;
+        .play-icon {
+            display: inline-flex;
         }
     }
 
     .elementor-icon {
+        display: inline-flex;
         font-size: 1em;
+
+        // Font Awesome icons arrive as inline SVG.
+        svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+        }
     }
 }
 
@@ -428,10 +473,6 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
             height: 68%;
             top: auto;
             margin-left: 10px;
-
-            @media (max-width: 500px) {
-                margin-left: 30px;
-            }
 
             .elementor-icon,
             a {

@@ -16,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Blog posts for the post-list widgets — no WooCommerce needed, so before the check.
+require __DIR__ . '/fixtures-posts.php';
+
 if ( ! class_exists( 'WooCommerce' ) ) {
 	echo "WooCommerce is not active — nothing to do.\n";
 	return;
@@ -1460,6 +1463,188 @@ $post_meta_widgets = [
 	],
 ];
 
+// ---------------------------------------------------------------------------
+// Author Box
+//
+// The demo user is whoever wrote the classic post — normally the admin, who
+// has no biographical info and no website out of the box, so the widget would
+// show a name and nothing else. These fill the profile in. `rawtest_twitter`
+// and `rawtest_site` are plain user meta and are *not* registered contact
+// methods, which is the point: the widget reads a key, not a registry.
+$demo_author_id = (int) get_post_field( 'post_author', $classic_id );
+
+if ( $demo_author_id ) {
+	wp_update_user(
+		[
+			'ID'          => $demo_author_id,
+			'description' => "Writes about the things this plugin is tested with.\n\nSecond paragraph, so the Author Box has two to lay out.",
+			'user_url'    => 'https://example.com/',
+		]
+	);
+	update_user_meta( $demo_author_id, 'rawtest_twitter', 'rawtesthandle' );
+	update_user_meta( $demo_author_id, 'rawtest_site', 'https://example.org/profile' );
+	// Refused by AuthorFns::field(): the key is protected.
+	update_user_meta( $demo_author_id, '_rawtest_hidden', 'Never shown' );
+}
+
+$author_box_widgets = [
+	[
+		'raw-addons-author-box',
+		[
+			// The default: avatar beside the name, bio, everything linked.
+			'author_source' => 'post',
+		],
+	],
+	[
+		'raw-addons-author-box',
+		[
+			// Everything on, avatar above, centred — and both kinds of profile
+			// link: one stored as a handle with a URL pattern, one stored as a
+			// full URL with no pattern at all.
+			'author_source' => 'manual',
+			'author_id'     => (string) $demo_author_id,
+			'layout'        => 'top',
+			'align'         => 'center',
+			'name_tag'      => 'h3',
+			'show_count'    => 'yes',
+			'show_website'  => 'yes',
+			'avatar_size'   => 120,
+			'profile_links' => [
+				[
+					'_id'         => 'rab1',
+					'field_key'   => 'rawtest_twitter',
+					'url_pattern' => 'https://x.com/%s',
+					'item_icon'   => [ 'value' => 'fab fa-twitter', 'library' => 'fa-brands' ],
+					'item_label'  => 'On X',
+				],
+				[
+					'_id'        => 'rab2',
+					'field_key'  => 'rawtest_site',
+					'item_icon'  => [ 'value' => 'fas fa-globe', 'library' => 'fa-solid' ],
+					'item_label' => 'Profile',
+					'show_label' => 'yes',
+				],
+				[
+					// Protected: this row must disappear, icon and all.
+					'_id'       => 'rab3',
+					'field_key' => '_rawtest_hidden',
+					'item_icon' => [ 'value' => 'fas fa-lock', 'library' => 'fa-solid' ],
+				],
+				[
+					// A handle with no pattern: dropped rather than linked to
+					// nowhere.
+					'_id'       => 'rab4',
+					'field_key' => 'rawtest_twitter',
+					'item_icon' => [ 'value' => 'fas fa-at', 'library' => 'fa-solid' ],
+				],
+			],
+		],
+	],
+	[
+		'raw-addons-author-box',
+		[
+			// No name: the avatar link has to pick the accessible name up, and
+			// the count wording is the user's own.
+			'author_source' => 'manual',
+			'author_id'     => (string) $demo_author_id,
+			'layout'        => 'end',
+			'show_name'     => '',
+			'show_bio'      => '',
+			'show_count'    => 'yes',
+			'count_label'   => '%s articles here',
+		],
+	],
+];
+
+// ---------------------------------------------------------------------------
+// Post Comments
+//
+// The classic post needs comments to show, including a threaded reply — a flat
+// list never exercises the walker's <ol class="children">. Inserted only when
+// the post has none, so re-running fixtures does not pile up duplicates.
+if ( 0 === (int) get_comments_number( $classic_id ) ) {
+	$rawtest_parent = wp_insert_comment(
+		[
+			'comment_post_ID'      => $classic_id,
+			'comment_author'       => 'RawTest Ada',
+			'comment_author_email' => 'ada@rawtest.test',
+			'comment_author_url'   => 'https://example.com/',
+			'comment_content'      => 'A first comment, long enough to wrap onto a second line so the spacing controls have something to act on.',
+			'comment_approved'     => 1,
+		]
+	);
+
+	if ( $rawtest_parent ) {
+		wp_insert_comment(
+			[
+				'comment_post_ID'      => $classic_id,
+				'comment_parent'       => $rawtest_parent,
+				'comment_author'       => 'RawTest Bob',
+				'comment_author_email' => 'bob@rawtest.test',
+				'comment_content'      => 'A threaded reply, which is the only way to see the indent control work.',
+				'comment_approved'     => 1,
+			]
+		);
+	}
+
+	wp_insert_comment(
+		[
+			'comment_post_ID'      => $classic_id,
+			'comment_author'       => 'RawTest Carol',
+			'comment_author_email' => 'carol@rawtest.test',
+			'comment_content'      => 'A second top-level comment.',
+			'comment_approved'     => 1,
+		]
+	);
+}
+
+// The excerpt post is the closed case: comments already on it, none accepted.
+wp_update_post( [ 'ID' => $excerpt_id, 'comment_status' => 'closed' ] );
+
+if ( 0 === (int) get_comments_number( $excerpt_id ) ) {
+	wp_insert_comment(
+		[
+			'comment_post_ID'      => $excerpt_id,
+			'comment_author'       => 'RawTest Dave',
+			'comment_author_email' => 'dave@rawtest.test',
+			'comment_content'      => 'Said before the door was closed.',
+			'comment_approved'     => 1,
+		]
+	);
+}
+
+$post_comments_widgets = [
+	[
+		'raw-addons-post-comments',
+		[
+			// The default: this widget's own layout, everything on.
+			'post_source' => 'manual',
+			'post_id'     => (string) $classic_id,
+		],
+	],
+	[
+		'raw-addons-post-comments',
+		[
+			// The closed case — the notice shows, the form does not.
+			'post_source'  => 'manual',
+			'post_id'      => (string) $excerpt_id,
+			'title_label'  => '%s replies so far',
+			'title_tag'    => 'h4',
+			'avatar_size'  => 0,
+			'closed_text'  => 'This discussion is over.',
+		],
+	],
+	[
+		'raw-addons-post-comments',
+		[
+			// The theme's own template, which ignores every setting above it.
+			'post_source'     => 'manual',
+			'post_id'         => (string) $classic_id,
+			'comments_source' => 'theme',
+		],
+	],
+];
+
 $post_title_widgets = [
 	[
 		'raw-addons-post-title',
@@ -1611,6 +1796,12 @@ foreach ( $featured_image_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 foreach ( $post_meta_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $author_box_widgets as [ $type, $settings ] ) {
+	$queue[] = [ $type, $settings ];
+}
+foreach ( $post_comments_widgets as [ $type, $settings ] ) {
 	$queue[] = [ $type, $settings ];
 }
 

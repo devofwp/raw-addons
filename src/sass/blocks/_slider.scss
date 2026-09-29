@@ -280,6 +280,8 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         display: flex;
         align-items: center;
         justify-content: center;
+        align-self: stretch; // full slide height, so the thumbnail overlay below lines up with the picture
+        margin: 0; // other plugins' grids give every `col-*` a bottom margin
         padding: 30px;
     }
 
@@ -308,8 +310,40 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
     }
 
     @media (max-width: 767px) {
+        // Stacked, the split cannot fit the fixed Slider Height (600px by
+        // default, set on the slide with a stronger selector): the row wrapped
+        // the image into a clipped second column. Grow with the content.
+        .raw-addons-swiper-slider .swiper-slide {
+            height: auto !important;
+        }
+
+        .raw-addons-slider-wrapper .slider-inner-wrapper {
+            .container,
+            .row {
+                height: auto;
+            }
+        }
+
+        .slider-image-col {
+            align-self: auto;
+        }
+
+        // `height: 100%` of an auto-height column is nothing.
+        .slider-split-image {
+            height: auto;
+            aspect-ratio: 16 / 10;
+        }
+
+        // The overlay corner would sit on the text; show the strip under the slide.
+        .raw-addons-swiper-gallery-wrapper {
+            position: relative;
+            height: auto;
+            padding: 15px 0 0;
+        }
+
         .raw-addons-slider-wrapper .slider-inner-wrapper .row {
             flex-direction: column-reverse;
+            flex-wrap: nowrap;
         }
 
         .slider-content-wrap {
@@ -320,6 +354,43 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         .slider-image-col {
             padding: 15px;
         }
+    }
+}
+
+// Keep slide text clear of the prev/next arrows when they are rendered.
+// Without this the prev arrow (10px in, 50px wide; 35px on phones) sat on
+// the first letters of the title in the left-aligned and split layouts.
+.raw-addons-main-slider-wrapper:has(.elementor-swiper-button-prev) {
+    .slider-content-wrap {
+        padding-left: 80px;
+        padding-right: 80px;
+    }
+
+    @media (max-width: 767px) {
+        .slider-content-wrap {
+            padding-left: 55px;
+            padding-right: 55px;
+        }
+    }
+}
+
+// Split layout: the thumbnail strip is an overlay over the whole slide,
+// pinned to a corner — which put it on top of the text column's button.
+// Confine the overlay to the image (col padding: 30px) so the chosen corner
+// is a corner of the picture, as on the full-image layouts.
+@media (min-width: 768px) {
+    .slider-layout-3 .raw-addons-swiper-gallery-wrapper {
+        left: calc(50% + 30px);
+        top: 30px;
+        width: calc(50% - 60px);
+        height: calc(100% - 60px);
+    }
+}
+
+// Split layout: the next arrow sits over the image column, not the text.
+@media (min-width: 768px) {
+    .slider-layout-3 .raw-addons-main-slider-wrapper:has(.elementor-swiper-button-prev) .slider-content-wrap {
+        padding-right: 40px;
     }
 }
 

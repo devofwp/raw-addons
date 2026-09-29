@@ -47,7 +47,9 @@
         object-fit: cover;
     }
 
-    .cat-thumb:hover img {
+    // Keyed on the card, not the thumb: in the on-image layouts the title
+    // sits on top of the thumb and would otherwise swallow the hover.
+    .card-inner-wrapper:hover .cat-thumb img {
         transform: scale(1.1);
     }
 
@@ -130,6 +132,11 @@
             border-radius: 30px;
         }
 
+        // The pill has its own background — no shadow from the on-image presets.
+        .cat-link {
+            text-shadow: none;
+        }
+
     }
 }
 
@@ -157,6 +164,7 @@
         left: 0;
         right: 0;
         margin: 0;
+        padding: 0 10px;
         top: auto;
         transform: none;
     }
@@ -171,28 +179,40 @@
         left: 0;
         right: 0;
         margin: 0;
+        padding: 0 10px;
+    }
+}
+
+// Title on top of the image: light text by default. Kept at (0,3,0) so the
+// pill preset and the Style-tab colour control both still win.
+.presets-title-img-bottom,
+.presets-title-img-center {
+    .category-name .cat-link {
+        color: #fff;
+        text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
     }
 }
 
 .presets-overlay-flat {
-    .card-inner-wrapper .cat-thumb {
-        .overlay {
+    .card-inner-wrapper {
+        .cat-thumb .overlay {
             background: rgba(0, 0, 0, .4);
         }
 
-        &:hover {
+        // Was set on the thumb's own background, which the image covers.
+        &:hover .cat-thumb .overlay {
             background: rgba(0, 0, 0, .2);
         }
     }
 }
 
 .presets-overlay-gradient {
-    .card-inner-wrapper .cat-thumb {
-        .overlay {
+    .card-inner-wrapper {
+        .cat-thumb .overlay {
             background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.3) 59%, rgba(0, 0, 0, 0.6) 100%);
         }
 
-        &:hover .overlay {
+        &:hover .cat-thumb .overlay {
             opacity: .3;
         }
     }
@@ -210,6 +230,8 @@
 .raw-addons-cat-style-3 {
 
     .card-inner-wrapper {
+        box-sizing: border-box;
+        height: 100%;
         padding: 20px 10px;
         border-radius: 10px;
         box-shadow: 8px 8px 28px rgba(26, 53, 89, 5%);
@@ -219,6 +241,7 @@
     .cat-thumb {
         margin: auto;
         width: 60%;
+        height: auto; // the card has a height now; 100% would stretch the circle
         aspect-ratio: 1;
         border-radius: 50%;
         border: 5px solid #efefef;
@@ -243,10 +266,10 @@
         img {
             border-radius: 50%;
         }
+    }
 
-        &:hover {
-            outline-color: $primary_color;
-        }
+    .card-inner-wrapper:hover .cat-thumb {
+        outline-color: $primary_color;
     }
 
     .category-name {
@@ -298,6 +321,8 @@
         padding: 0 15px;
         display: flex;
         justify-content: space-between;
+        column-gap: 10px; // a wrapped name must not run into the count badge
+        text-align: left;
 
         .cat-link {
             color: #FFFFFF;
@@ -317,6 +342,30 @@
         margin: 0;
         line-height: 1;
         padding: 8px;
+    }
+
+    // Phones: a 2-column tile is ~110px wide — beside the badge a long name is
+    // clipped mid-word. Badge to the corner, the name gets the full width.
+    @media (max-width: 575px) {
+        .category-name {
+            // Fill the tile so the badge below anchors to the tile's corner.
+            top: 0;
+            bottom: 0;
+            transform: none;
+            justify-content: center;
+            text-align: center;
+            padding: 0 8px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .count-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 5px;
+            font-size: 12px;
+        }
     }
 }
 

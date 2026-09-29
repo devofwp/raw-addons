@@ -765,7 +765,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-controls' => '--raadd-ticker-pos:{{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-controls' => '--raw-addons-ticker-pos:{{SIZE}}{{UNIT}};',
 				],
 			]
 		);

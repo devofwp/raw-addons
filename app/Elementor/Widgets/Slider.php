@@ -930,7 +930,9 @@ class Slider extends ElementorBase {
 			[
 				'label'     => __( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
+				// No default: the stylesheet already makes titles white on the
+				// image layouts, and a #fff default out-ranked Layout 3's dark
+				// title — white text on the split layout's white background.
 				'selectors' => [ '{{WRAPPER}} .raw-addons-slider-wrapper .slider_title_wrap h2' => 'color: {{VALUE}};' ],
 			]
 		);
@@ -1407,6 +1409,15 @@ class Slider extends ElementorBase {
 	}
 
 
+	/**
+	 * Namespaced background-animation class. The bare `zoom-in` / `zoom-out`
+	 * values are common utility classes in other plugins — The Post Grid ships
+	 * `.zoom-in { opacity: 0 }` globally, which hid every slide image.
+	 */
+	protected function bg_animation_class( $slide ) {
+		return empty( $slide['slider_bg_animation'] ) ? '' : 'rawadd-bg-' . $slide['slider_bg_animation'];
+	}
+
 	protected function slider_image_video( $slide, $data, $imgsize = '' ) {
 		$media = $slide['slider_image'];
 		$video = $slide['slider_video'];
@@ -1418,7 +1429,7 @@ class Slider extends ElementorBase {
 				$image = $media['url'];
 			}
 			?>
-			<div class="image-wrapper <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>"
+			<div class="image-wrapper <?php echo esc_attr( $this->bg_animation_class( $slide ) ); ?>"
 				 style="background-image:url(<?php echo esc_url( $image ); ?>)">
 				<?php
 				if ( strpos( $mime_type, 'video/' ) === 0 ) {
@@ -1444,7 +1455,7 @@ class Slider extends ElementorBase {
 				$image_url = $media['url'];
 			}
 			?>
-			<div class="slider-split-image <?php echo esc_attr( $slide['slider_bg_animation'] ); ?>">
+			<div class="slider-split-image <?php echo esc_attr( $this->bg_animation_class( $slide ) ); ?>">
 				<img src="<?php echo esc_url( $image_url ); ?>" alt="" />
 			</div>
 			<?php

@@ -335,6 +335,8 @@ $template = $plugin . '/templates/elementor/post-meta/default.php';
 
 require $plugin . '/app/Helper/LinkFns.php';
 require $plugin . '/app/Helper/PostFns.php';
+// The author name resolver moved here in W-38; PostMetaFns::author() delegates.
+require $plugin . '/app/Helper/AuthorFns.php';
 require $plugin . '/app/Helper/PostMetaFns.php';
 
 use RawAddons\Helper\PostFns;

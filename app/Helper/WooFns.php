@@ -182,39 +182,21 @@ class WooFns {
 	 * calling `comments_template()`, and getting this wrong is silent: the
 	 * reviews simply do not appear, or somebody else's comments do.
 	 *
+	 * **The undo itself is `Helper\CommentScope`**, extracted in W-39 when the
+	 * Post Comments widget needed the same list restored around
+	 * `PostFns::with_post()` instead of around this. Everything specific to
+	 * WooCommerce stays here; everything that is really about
+	 * `comments_template()` lives there, with the list of globals it writes.
+	 *
 	 * @param \WC_Product $product  Product whose reviews are wanted.
 	 * @param callable    $callback Receives the product.
 	 */
 	public static function with_product_comments( $product, callable $callback ): void {
-		global $wp_query, $withcomments, $overridden_cpage;
-
-		$prev_withcomments = $withcomments;
-		$prev_overridden   = $overridden_cpage;
-		$prev_cpage        = get_query_var( 'cpage' );
-
-		$has_query      = $wp_query instanceof \WP_Query;
-		$prev_comments  = $has_query ? $wp_query->comments : null;
-		$prev_count     = $has_query ? $wp_query->comment_count : null;
-		$prev_max_pages = $has_query ? $wp_query->max_num_comment_pages : null;
-		$prev_by_type   = $has_query ? $wp_query->comments_by_type : null;
-
-		$withcomments = true;
-
-		try {
-			self::with_product( $product, $callback );
-		} finally {
-			$withcomments     = $prev_withcomments;
-			$overridden_cpage = $prev_overridden;
-
-			set_query_var( 'cpage', $prev_cpage );
-
-			if ( $has_query ) {
-				$wp_query->comments               = $prev_comments;
-				$wp_query->comment_count          = $prev_count;
-				$wp_query->max_num_comment_pages  = $prev_max_pages;
-				$wp_query->comments_by_type       = $prev_by_type;
+		CommentScope::around(
+			static function () use ( $product, $callback ) {
+				self::with_product( $product, $callback );
 			}
-		}
+		);
 	}
 
 	/**

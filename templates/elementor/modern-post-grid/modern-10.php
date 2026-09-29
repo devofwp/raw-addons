@@ -17,7 +17,14 @@ use RawAddons\Modules\Thumbnail;
 	<div class="rawmod-media rawmod-media--tall">
 		<?php Thumbnail::get_thumbnail( $thumbnail, $post_meta ); ?>
 		<div class="rawmod-hero__badge">
-			<?php Fns::thumb_separate_meta( $post_meta ); ?>
+			<?php
+			// This layout *is* the in-thumbnail badge: honour the visibility
+			// switch, not the position (whose default, above-title, is never
+			// printed here — so the badge never showed).
+			if ( 'on' === ( $post_meta['separate_meta_visibility'] ?? '' ) ) {
+				Fns::separate_meta_html( $post_meta );
+			}
+			?>
 		</div>
 	</div>
 	<div class="content-wrapper rawmod-body">

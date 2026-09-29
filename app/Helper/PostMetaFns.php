@@ -43,7 +43,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    not a link the browser will keep.
  *
  * Which post, the editor notices and the resolved-link shape are the family's:
- * @see PostFns, @see LinkFns.
+ * @see PostFns, @see LinkFns. Everything about the *user* — the display name
+ * this class shows, and the profile the Author Box shows — is @see AuthorFns.
  */
 class PostMetaFns {
 
@@ -158,27 +159,15 @@ class PostMetaFns {
 	 * sidebar, a header template or anywhere else outside the loop it is the
 	 * previous loop's author — the wrong name, printed with total confidence.
 	 *
+	 * The name itself is `AuthorFns::name()`, which W-38's Author Box needed
+	 * whole. This method is the "which user?" half: everything a post knows
+	 * about its author is the id in that column.
+	 *
 	 * @param \WP_Post $post The post.
 	 * @param bool     $link Whether to link to the author archive.
 	 */
 	public static function author( \WP_Post $post, bool $link ): array {
-		$user_id = (int) $post->post_author;
-		$name    = trim( (string) get_the_author_meta( 'display_name', $user_id ) );
-
-		if ( '' === $name ) {
-			return self::nothing();
-		}
-
-		$out = [
-			'html' => esc_html( $name ),
-			'link' => LinkFns::none( 'author' ),
-		];
-
-		if ( $link && $user_id ) {
-			$out['link']['href'] = esc_url( (string) get_author_posts_url( $user_id ) );
-		}
-
-		return $out;
+		return AuthorFns::name( (int) $post->post_author, $link );
 	}
 
 	/**

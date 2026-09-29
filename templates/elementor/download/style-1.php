@@ -12,6 +12,7 @@
  */
 
 use RawAddons\Helper\Fns;
+use RawAddons\Modules\Svg;
 
 ?>
 
@@ -33,7 +34,7 @@ use RawAddons\Helper\Fns;
 	                <?php \Elementor\Icons_Manager::render_icon( $item['list_icon'] ) ; ?>
 	                <?php Fns::html( $item['title'], 'title' );?>
                 </span>
-                <span class="icon"><i class="icon-raw-addons-download"></i></span>
+                <span class="icon"><?php Svg::get_svg( 'download' ); // the `icon-*` font is not shipped ?></span>
             </a>
         </div>
 	<?php endforeach; ?>

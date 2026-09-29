@@ -364,6 +364,35 @@ $markers = [
 	'meta seps'      => substr_count( $html, 'class="rpme-separator"' ),
 	'meta links'     => substr_count( $html, 'class="rpme-link"' ),
 	'meta terms'     => substr_count( $html, 'class="rpme-term"' ),
+	// Author box. The `post` source resolves nothing under wp-cli, same as the
+	// rest of the family, and `archive` never resolves there at all — render
+	// with '{"author_source":"manual","author_id":"1"}'. `ab avatar 0` with a
+	// user resolved means Settings -> Discussion has avatars switched off, not
+	// a broken widget. `ab dup link` counts archive links hidden from
+	// assistive technology; at most one archive link is ever left named.
+	'author box'     => substr_count( $html, 'class="raw-addons-author-box"' ),
+	'ab avatar'      => substr_count( $html, 'class="rab-avatar-img' ),
+	'ab name'        => substr_count( $html, 'class="rab-name"' ),
+	'ab bio'         => substr_count( $html, 'class="rab-bio"' ),
+	'ab count'       => substr_count( $html, 'rab-meta-item rab-count' ),
+	'ab website'     => substr_count( $html, 'rab-meta-item rab-website' ),
+	'ab profiles'    => substr_count( $html, 'class="rab-profile"' ),
+	'ab rel me'      => substr_count( $html, 'rel="me"' ),
+	'ab dup link'    => substr_count( $html, 'aria-hidden="true" tabindex="-1"' ),
+	// Post comments. `current` resolves nothing under wp-cli, same as the rest
+	// of the family — render with '{"post_source":"manual","post_id":"<id>"}'.
+	// `pc pagination 0` is expected here whatever the settings say:
+	// paginate_comments_links() returns immediately unless the *main* query is
+	// singular, and under wp-cli it is not. `pc form 0` on a post that is not
+	// accepting comments is also correct, not broken — comment_form() prints
+	// nothing at all when comments are closed.
+	'post comments'  => substr_count( $html, 'class="raw-addons-post-comments"' ),
+	'pc title'       => substr_count( $html, 'class="rpcm-title"' ),
+	'pc items'       => substr_count( $html, '<article id="div-comment-' ),
+	'pc children'    => substr_count( $html, 'class="children"' ),
+	'pc pagination'  => substr_count( $html, 'class="rpcm-pagination"' ),
+	'pc closed'      => substr_count( $html, 'class="rpcm-closed"' ),
+	'pc form'        => substr_count( $html, 'class="comment-form"' ),
 ];
 
 foreach ( $markers as $label => $count ) {

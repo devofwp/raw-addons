@@ -17,6 +17,7 @@
     .marque-dark-yes & {
         --marqueBg: #212121;
         --titleColor: #FFFFFF;
+        --iconColor: #FFFFFF; // the #212121 separator vanished into the dark bar
     }
 
     .raw-addons-marquee-inner {
@@ -84,10 +85,17 @@
         }
     }
 
+    // Brand colours on the default white bar: the neon yellow→teal below starts
+    // at #EEF85B, which all but disappears on white. The neon stays for Dark.
     .title-gradient-yes & .post-title .title {
-        background: -webkit-linear-gradient(-86deg, #EEF85B 5%, #7AEC8D 53%, #09E5C3 91%);
+        background: -webkit-linear-gradient(-86deg, $primary_color 5%, $secondary_color 91%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+    }
+
+    .marque-dark-yes.title-gradient-yes & .post-title .title {
+        background: -webkit-linear-gradient(-86deg, #EEF85B 5%, #7AEC8D 53%, #09E5C3 91%);
+        -webkit-background-clip: text;
     }
 
     .title-stroke-yes & .post-title {

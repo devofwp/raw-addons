@@ -179,7 +179,7 @@ class PricingTable extends ElementorBase {
 				'default'     => 'Featured',
 				'label_block' => false,
 				'condition'   => [
-					'is_featured' => 'is-featured',
+					'enable_badge' => 'yes', // was `is_featured`, a control that does not exist — the field never showed
 				],
 			]
 		);
@@ -631,7 +631,7 @@ class PricingTable extends ElementorBase {
 				'label'     => esc_html__( 'Feature Badge Settings', 'raw-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'is_featured' => 'yes',
+					'enable_badge' => 'yes', // was `is_featured` (no such control): the badge could not be styled
 				],
 			]
 		);

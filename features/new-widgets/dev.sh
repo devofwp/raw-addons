@@ -14,6 +14,8 @@
 #   ./features/new-widgets/dev.sh render <widget> [settings-json]
 #   ./features/new-widgets/dev.sh fixtures            Sample products + demo page
 #   ./features/new-widgets/dev.sh checks              Static checks + the HookScope test
+#   ./features/new-widgets/dev.sh visual <widget|list|queue|restore> [settings-json]
+#                                                     Visual-test page, one block per style
 #
 # Environment
 #   RAW_SITE   Local site name (default: test)
@@ -157,6 +159,12 @@ cmd_render() {
 	wp_cli eval-file "$PLUGIN_DIR/features/new-widgets/render.php" "$widget" "$settings"
 }
 
+# Puts one widget onto the visual-test page (RAW_VISUAL_PAGE, default test-4)
+# once per style variant. See visual.php for the modes.
+cmd_visual() {
+	wp_cli eval-file "$PLUGIN_DIR/features/new-widgets/visual.php" "$@"
+}
+
 cmd_fixtures() {
 	wp_cli eval-file "$PLUGIN_DIR/features/new-widgets/fixtures.php"
 }
@@ -258,6 +266,21 @@ cmd_checks() {
 	# separator with it.
 	php "$PLUGIN_DIR/features/new-widgets/test-post-meta.php" "$( find_wp_root )" | tail -n 2 || fail=1
 
+	echo
+	echo "--- author box (executed: core's real get_avatar and get_the_author_meta) ---"
+	# get_the_author_meta() maps `pass` and `activation_key` onto the user row,
+	# so a free-text field key is one typo away from printing a password hash;
+	# and get_avatar() is somebody else's function all the way down.
+	php "$PLUGIN_DIR/features/new-widgets/test-author-box.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
+	echo
+	echo "--- post comments (executed: core's real comments_template and walker) ---"
+	# comments_template() writes six things and puts none of them back, and
+	# wp_list_comments() picks its markup from the theme unless told. Both are
+	# run here rather than described, and the scope's list is diffed against
+	# core's own function body.
+	php "$PLUGIN_DIR/features/new-widgets/test-post-comments.php" "$( find_wp_root )" | tail -n 2 || fail=1
+
 	return "$fail"
 }
 
@@ -267,6 +290,7 @@ case "${1:-doctor}" in
 	wp)       shift; wp_cli "$@" ;;
 	render)   shift; cmd_render "$@" ;;
 	fixtures) shift; cmd_fixtures "$@" ;;
+	visual)   shift; cmd_visual "$@" ;;
 	checks)   shift; cmd_checks "$@" ;;
 	*)
 		sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'

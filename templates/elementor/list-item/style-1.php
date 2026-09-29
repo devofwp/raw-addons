@@ -17,7 +17,7 @@ use Elementor\Icons_Manager;
 		foreach ( $list as $item ) {
 			$link = $item['url'] ?? '';
 			?>
-			<li class="icon-list">
+			<li class="icon-list elementor-repeater-item-<?php echo esc_attr( $item['_id'] ?? '' ); ?>">
 				<a class="title-link" <?php Fns::link_attr( $link ); ?>>
 					<?php
 					if ( $icon_display === 'yes' && ! empty( $item['list_icon']['value'] ) ) {

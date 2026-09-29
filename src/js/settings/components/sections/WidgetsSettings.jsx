@@ -18,6 +18,7 @@ import {
 	Cpu, ShieldCheck, Calendar,
 	// Typography
 	Heading, Paintbrush, BadgeInfo, TrendingUp, Zap, Navigation2, TextQuote,
+	UserRound, MessagesSquare,
 	Trophy, Bold,
 	// Cards & Info
 	Box, ListChecks, LayoutList, MousePointer, GitFork, Megaphone,
@@ -325,6 +326,18 @@ const MODULE_GROUPS = [
 				label: 'Post Meta',
 				description: 'The byline: author, date, comments, terms and custom fields, each with its own icon.',
 				icon: Info,
+			},
+			{
+				key: 'rawadd_module_author_box',
+				label: 'Author Box',
+				description: 'Who wrote this: avatar, name, bio, post count, website and profile links.',
+				icon: UserRound,
+			},
+			{
+				key: 'rawadd_module_post_comments',
+				label: 'Post Comments',
+				description: 'The comment thread and reply form, in your own layout or the theme\'s.',
+				icon: MessagesSquare,
 			},
 		],
 	},

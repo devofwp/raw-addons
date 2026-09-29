@@ -572,7 +572,7 @@ class CategoryBlock extends ElementorBase {
 			[
 				'name'     => 'img_border_hover',
 				'label'    => esc_html__( 'Image Border:hover', 'raw-addons' ),
-				'selector' => '{{WRAPPER}} .cat-thumb:hover',
+				'selector' => '{{WRAPPER}} .card-inner-wrapper:hover .cat-thumb',
 			]
 		);
 
@@ -582,7 +582,7 @@ class CategoryBlock extends ElementorBase {
 				'name'           => 'cat_thumb_bg_hover',
 				'label'          => esc_html__( 'Image Overlay - Hover', 'raw-addons' ),
 				'types'          => [ 'classic', 'gradient' ],
-				'selector'       => '{{WRAPPER}} .cat-thumb:hover .overlay',
+				'selector'       => '{{WRAPPER}} .card-inner-wrapper:hover .cat-thumb .overlay',
 				'exclude'        => [ 'image' ],
 				'fields_options' => [
 					'background' => [
@@ -905,8 +905,9 @@ class CategoryBlock extends ElementorBase {
 					if ( ! empty( $data['category_number'] ) && $data['category_number'] < $count ) {
 						break;
 					}
-					$cat_bg    = get_term_meta( $cat, 'raw_addons_tax_color', true );
-					$cat_thumb = get_term_meta( $cat, 'raw_addons_tax_image', true );
+					// The pro plugin's term fields save under `rawadd_tax_*`; `raw_addons_tax_*` is the older key.
+					$cat_bg    = get_term_meta( $cat, 'rawadd_tax_color', true ) ?: get_term_meta( $cat, 'raw_addons_tax_color', true );
+					$cat_thumb = get_term_meta( $cat, 'rawadd_tax_image', true ) ?: get_term_meta( $cat, 'raw_addons_tax_image', true );
 
 					$sendData['cat']            = $cat;
 					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';

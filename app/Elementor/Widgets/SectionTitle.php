@@ -197,7 +197,7 @@ class SectionTitle extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .section-title-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .section-title-wrapper' => 'margin-top: {{TOP}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
 				],
 			]
 		);
@@ -259,7 +259,7 @@ class SectionTitle extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .main-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .main-title' => 'margin-top: {{TOP}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
 				],
 			]
 		);
@@ -329,7 +329,7 @@ class SectionTitle extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .top-sub-title-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .top-sub-title-wrap' => 'margin-top: {{TOP}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
 				],
 			]
 		);
@@ -490,7 +490,7 @@ class SectionTitle extends ElementorBase {
 					'isLinked' => false,
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .section-title-wrapper .description' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .section-title-wrapper .description' => 'margin-top: {{TOP}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
 				],
 			]
 		);
@@ -602,7 +602,7 @@ class SectionTitle extends ElementorBase {
 				],
 				'allowed_dimensions' => [ 'top', 'left' ],
 				'selectors'          => [
-					'{{WRAPPER}} .section-title-wrapper .background-title' => 'top: {{TOP}}{{UNIT}}; right: {{RIGHT}}{{UNIT}};',
+					'{{WRAPPER}} .section-title-wrapper .background-title' => 'top: {{TOP}}{{UNIT}}; left: {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -918,7 +918,7 @@ class SectionTitle extends ElementorBase {
 		}
 		?>
 
-        <div class="background-title elementor-element <?php echo esc_attr( $classes ) ?>" <?php echo esc_attr( $attribute ) ?>>
+        <div class="background-title elementor-element <?php echo 'outline' === $data['bg_title_style'] ? 'outline ' : ''; ?><?php echo esc_attr( $classes ) ?>" <?php echo esc_attr( $attribute ) ?>>
 			<?php
 			if ( $enable_animation && $split_title ) {
 				$description       = wp_strip_all_tags( $data['bg_title'] );

@@ -488,10 +488,12 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
 
     &.animi-dir-horizontal {
         .raw-addons-btn {
+            // Each half 1px past the middle: two exact 50% halves leave a
+            // sub-pixel seam of the white background across the label.
             &:before,
             &:after {
                 width: 100%;
-                height: 50%;
+                height: calc(50% + 1px);
                 left: 0;
                 transition: all 0.3s ease;
             }
@@ -517,7 +519,7 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
         .raw-addons-btn {
             &:before,
             &:after {
-                width: 50%;
+                width: calc(50% + 1px);
                 height: 100%;
                 top: 0;
                 transition: all 0.4s ease;
@@ -604,6 +606,17 @@ $buttonSecondary: var(--button-secondary-color, $secondary_color);
             align-items: center;
             justify-content: center;
         }
+    }
+}
+
+// The white label suits the Slider, where this pill sits on a slide image.
+// The standalone Button usually sits on a light section, where white on the
+// 10% grey pill was unreadable — dark at rest, white once the fill is behind it.
+.elementor-widget-raw-addons-button.raw-addons-btn-creative .raw-addons-btn {
+    color: $title_color;
+
+    &:hover {
+        color: $white_color;
     }
 }
 

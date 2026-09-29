@@ -24,8 +24,24 @@ function initTicker( el ) {
 
     if ( items.length === 0 ) return;
 
-    // Apply height to the news container so items don't overflow.
-    if ( newsWrap ) newsWrap.style.height = `${ height }px`;
+    // The ticker's height (per layout, or the Height control) — on the bar,
+    // not the news box: layouts size the news box as a share of the bar.
+    el.style.height = `${ height }px`;
+
+    // The label and the control buttons are absolutely positioned over the
+    // bar; keep the news box between them (the old jQuery plugin did this).
+    const label    = el.querySelector( '.ticker-label' );
+    const controls = el.querySelector( '.ticker-controls' );
+    const rtl      = direction === 'rtl';
+    function layout() {
+        const start = label ? ( rtl ? el.clientWidth - label.offsetLeft : label.offsetLeft + label.offsetWidth ) : 0;
+        const end   = controls ? ( rtl ? controls.offsetLeft + controls.offsetWidth : el.clientWidth - controls.offsetLeft ) : 0;
+        newsWrap.style[ rtl ? 'right' : 'left' ] = `${ start }px`;
+        newsWrap.style[ rtl ? 'left' : 'right' ] = `${ end + 6 }px`;
+    }
+    layout();
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver( layout ) : null;
+    if ( resizeObserver ) resizeObserver.observe( el );
 
     // Position all items absolutely inside the container.
     items.forEach( ( item, i ) => {
@@ -38,6 +54,9 @@ function initTicker( el ) {
         }
         item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
     } );
+
+    // The stylesheet hides the ticker until it has been laid out.
+    el.classList.add( 'is-ready' );
 
     let current = 0;
     let paused  = false;
@@ -94,6 +113,7 @@ function initTicker( el ) {
         if ( ! document.contains( el ) ) {
             clearInterval( interval );
             observer.disconnect();
+            if ( resizeObserver ) resizeObserver.disconnect();
         }
     } );
     observer.observe( document.body, { childList: true, subtree: true } );

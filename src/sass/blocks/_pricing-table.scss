@@ -49,6 +49,17 @@
         transform: rotate(45deg);
     }
 
+    // Left-side badges sit in the header icon's corner: the vertical strip is
+    // ~37px wide against a 40px padding, and the 45° ribbon's band reaches
+    // x+y ≈ 102px from the corner — right over an icon at (40, 40).
+    .badge-style-1 &:not(.preset-4) .pricing-header .icon-holder {
+        margin-left: 20px;
+    }
+
+    .badge-style-3 &:not(.preset-4) .pricing-header .icon-holder {
+        margin-left: 36px;
+    }
+
     .badge-style-5 & {
         overflow: initial;
     }
@@ -83,8 +94,31 @@
         font-size: 40px;
     }
 
+    // Taken out of the flow for the X/Y Position controls — but with no
+    // default offset it stayed put and the title slid underneath it. Default
+    // to the top-right corner; X/Y (left/top) still override.
     .icon-move-yes & .icon-holder {
         position: absolute;
+        top: 40px;
+        right: 40px;
+    }
+
+    // Header text must not run under the moved icon (on phones it spans the
+    // whole box width).
+    .icon-move-yes & .pricing-header {
+        padding-right: 56px;
+    }
+
+    // …clear of a right-side badge (vertical strip / 45° ribbon): beside it
+    // on wider screens, below it on phones, where 100px in would leave the
+    // header text a ~150px column.
+    .icon-move-yes:is(.badge-style-2, .badge-style-4) &:has(.featured-badge) .icon-holder {
+        right: 100px;
+
+        @media (max-width: 767px) {
+            right: 40px;
+            top: 80px;
+        }
     }
 
     .footer-text {
@@ -175,9 +209,19 @@
         border-bottom: 1px solid var(--pricing-list-border, #DDDDDD);
     }
 
+    // No default colours existed, so the button rendered as a bare link in
+    // the theme's link colour. The Style tab's colour/background still win.
     .pricing-btn {
         margin-top: 22px;
         gap: 5px;
+        background: $primary_color;
+        color: $white_color;
+
+        &:hover {
+            background: $secondary_color;
+            color: $white_color;
+        }
+
         .elementor-icon {
             font-size: inherit;
             color: currentColor;

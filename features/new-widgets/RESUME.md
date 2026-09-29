@@ -21,6 +21,13 @@ here depends on the conversation it came from.
 widget from the roadmap, builds it against the guide, verifies it, and ticks the box.
 `/next-widget W-05` targets a specific one.
 
+`/test-next` (`.claude/commands/test-next.md`) is the visual pass: it takes the next
+unchecked widget in [`VISUAL-TEST.md`](./VISUAL-TEST.md), puts it on the test page
+(`http://test.local/test-4/`) once per style variant with `dev.sh visual <widget>`,
+screenshots every variant at desktop/tablet/mobile in Chrome, runs
+`visual-check.js` in the page, fixes what is broken, and records the result.
+`dev.sh visual restore` puts the test page back as it was.
+
 The command is committed to the repo, so it works from any machine that has this
 repo checked out — including a cloud session at claude.ai/code.
 
@@ -50,7 +57,7 @@ bun install                              # or npm install — node_modules is gi
 ./features/new-widgets/dev.sh wp <args...>       # wp-cli against the site
 ./features/new-widgets/dev.sh render <widget>    # render a widget headlessly
 ./features/new-widgets/dev.sh fixtures           # sample products + demo page
-./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, the account-form contract check, and the four executable tests
+./features/new-widgets/dev.sh checks             # static checks, the grid-collapse check, the account-form contract check, and the eleven executable tests
 ```
 
 Set `RAW_SITE` if the Local site is not called `test`. Set `RAW_SOCK` / `RAW_WP` to
@@ -943,8 +950,161 @@ final report that runtime verification did not run, rather than implying it pass
   unreachable through the template, which escapes earlier. That is not a reason
   to delete it; it is a reason to assert it against the method itself. Decide
   which of the two the survivor means before touching the code.
+- **A control that reads a key off a user is a credential leak waiting to
+  happen.** `get_the_author_meta()` maps `pass`, `email`, `login`,
+  `activation_key` and `status` onto the `user_*` columns of the user row, so a
+  free-text field key can print `user_pass`, or a live `user_activation_key`,
+  on a public page. Any widget reading an arbitrary user field must go through
+  `AuthorFns::field()`, which refuses both spellings of each of those,
+  `is_protected_meta( $key, 'user' )` and anything non-scalar. The same
+  question is worth asking of every "read whatever key the editor typed"
+  control: what does the function you are delegating to *also* reach? (W-38.)
+- **Read what a core counter counts before showing the number.**
+  `count_user_posts()`'s `$public_only` defaults to `false`, and
+  `get_posts_by_author_sql()` then includes private posts for whoever can read
+  them — so the page says one number to an editor and another to a visitor, and
+  whichever of them warms the cache decides what everybody sees. Pass `true`.
+  A number that changes with the viewer is a bug even when neither number is
+  secret. (W-38.)
+- **Two core image functions, two opposite conventions for `class`.**
+  `get_avatar()` *merges* the class argument into its own `avatar avatar-{size}
+  photo`; `wp_get_attachment_image()`'s `$attr` *replaces* core's classes. Check
+  which one you are in before passing a class, and assert it — the failure is
+  invisible locally and breaks somebody else's theme rules.
+- **A core function that returns `false` is not a core function that returns
+  `''`.** `get_avatar()` answers `false` when Settings → Discussion has avatars
+  off, and `force_display` would override a site-wide privacy decision a widget
+  has no business reversing. Normalise to `''` in the helper, and make the
+  editor notice say *which* of "no picture" and "no avatars on this site" it
+  is — they need different advice.
+- **`wp_get_user_contact_methods()` is empty on current WordPress.** Core
+  registers none; the entire list comes from the `user_contactmethods` filter
+  that Yoast, Jetpack and themes add to. A select built from it is an empty
+  control on a plain site, so take a free-text key and *name* what is
+  registered in the description instead. And expect the values to be
+  inconsistent: some plugins store a URL, others a bare handle or `@handle`.
+  Use the value when it has a scheme, substitute it into the row's own URL
+  pattern when it does not, and drop the row when there is no pattern — a link
+  to nowhere is worse than no link.
+- **`str_replace( '%s', … )`, not `sprintf()`, for any pattern a user typed.**
+  A `%` in a label ("100% of %s") or in a social handle makes `sprintf()` throw
+  on PHP 8. The placeholder is a convenience, not a format string.
+- **`rel="me"` means "the same person, somewhere else".** It belongs on links
+  to a profile on another site, not on a link to an archive on this one — which
+  is why `AuthorFns` has `archive_link()` beside `profile_link()`. An internal
+  link also never wants `target="_blank"`: the visitor is not leaving.
+- **When several elements can link to one place, work out which links exist
+  before printing any of them.** Only the first *named* one may stay in the tab
+  order; the rest keep their anchor and take `aria-hidden` + `tabindex="-1"`.
+  The subtlety is what "named" means: an avatar's `alt` is rightly empty while
+  the name is beside it, but a *linked* avatar with `alt=""` and nothing named
+  after it is a link with no accessible name — worse than the repetition. Let
+  the alt carry the name in exactly that case, and derive the duplicate marking
+  from whether the alt came out empty. (W-38.)
+- **A surviving mutant can mean the argument is dead, not that the test is.**
+  W-38's name link was passing a `$duplicate` flag that the structure made
+  permanently false; the mutant deleting it survived because nothing could tell
+  the two apart. The fix was to delete the argument and write the invariant
+  beside it, not to invent a fixture that justified keeping it. Ask "what input
+  distinguishes these?" first — if the answer is "none, and here is why", the
+  code is the thing to change.
+- **`wp-includes/pluggable.php` loads standalone**, given `is_wp_error()`,
+  `get_comment()` and the two avatar data helpers as stubs, on top of
+  `plugin.php` / `functions.php` / `formatting.php`. So `get_avatar()`,
+  `wp_mail()`, `wp_redirect()` and the rest of core's pluggable layer can be
+  *executed* in a test rather than described. `http.php` (for `wp_parse_url()`)
+  loads on its own too. The standalone-loadable list this project has found so
+  far: `plugin.php`, `functions.php`, `compat.php`, `utf8.php`,
+  `formatting.php`, `kses.php` (+ the `html-api/` files), `general-template.php`,
+  `author-template.php`, `comment-template.php`, `meta.php`, `http.php`,
+  `pluggable.php` and core's `Walker_Nav_Menu`.
+- **A shell mutation harness is better written in Python than in zsh.** W-38's
+  first attempt lost `$key` and `$value` to shell interpolation inside the
+  `perl -0pe` expressions and reported 19 of 25 mutants as "did not apply" — a
+  broken harness that looks exactly like a thorough one if you do not read it.
+  Literal string replacement in Python, with an assertion that the file
+  actually changed, has no quoting layer to get wrong. (The older note about
+  zsh arrays still stands; this is the layer above it.)
+- **The undo for a core template function belongs in its own class, not in the
+  widget family that needed it first.** `WooFns::with_product_comments()`
+  carried the whole `comments_template()` restore for three sessions; the
+  moment a *post* widget needed the same list put back, the half that is about
+  core moved to `Helper\CommentScope` and the half that is about WooCommerce
+  stayed. The give-away is that the restore was orthogonal to what stood the
+  post up — `with_product()` on one side, `PostFns::with_post()` on the
+  other. Same shape as `HookScope`. (W-39.)
+- **Have the test parse the core function whose side effects you are undoing.**
+  `CommentScope::WP_QUERY_PROPS` is compared against every `$wp_query->… =` in
+  core's `comments_template()` body, and the globals it declares against the
+  ones it actually assigns. A WordPress release adding a seventh thing to write
+  then fails the check instead of corrupting the page around the widget
+  silently. This is cheap — one `preg_match_all` over
+  `file_get_contents( $wp . '/wp-includes/…' )` — and it is the only defence
+  against a restore that was complete when it was written. (W-39.)
+- **Ask what fills the global the core function you want to call reads from.**
+  `wp_list_comments()` returns early on an empty `$wp_query->comments`, and
+  only `comments_template()` fills it — along with the `comments_array` filter,
+  `max_num_comment_pages`, the threading and paging settings, the visitor's own
+  unapproved comment and `cpage`. Calling the inner function with a list
+  fetched yourself compiles, renders something, and quietly loses all of that.
+  The right move was to run the real entry point and swap *which template it
+  includes* through its own filter, which is what WooCommerce does for reviews.
+- **A core renderer whose markup depends on `add_theme_support` has to be
+  pinned.** `wp_list_comments()` defaults `format` to
+  `current_theme_supports( 'html5', 'comment-list' ) ? 'html5' : 'xhtml'`, and
+  the two emit different class names — so a stylesheet written against one
+  silently misses on half of all sites. Pass the format explicitly when you own
+  the layout, and make the test's fixture theme support *neither*, so an
+  unpinned version fails rather than passing by luck. Same family as the
+  product gallery's theme-support gating.
+- **Check whether core's own template function makes the security check you
+  are assuming.** `comments_template()` does **not** check
+  `post_password_required()` — the theme's `comments.php` is what conventionally
+  does. Render your own template in its place and you have quietly published
+  the replies to a post nobody may read. Ask "which layer was doing this?"
+  before replacing a layer.
+- **`wp-includes/comment-template.php`, `class-walker-comment.php` and
+  `class-wp-walker.php` load standalone**, so `comments_template()`,
+  `wp_list_comments()`, `Walker_Comment` and `comment_form()` can all be
+  *executed* against fixtures — only the database layer (`WP_Comment_Query`,
+  `get_post()`) and a dozen link/nonce builders need stubbing, and `get_option()`
+  goes through the generic `pre_option` filter rather than being redefined. A
+  fake theme written to `sys_get_temp_dir()` with a `register_shutdown_function`
+  cleanup gives the "theme's own template" path something real to include.
+- **A test that only proves a tie does not prove a priority.**
+  `HookScope::value()` defaults to priority 20 so a comment plugin's
+  `comments_template` filter loses; the first assertion used a plugin at
+  priority 10, which loses to *any* filter added later at 10 — so the mutant
+  that dropped the priority to 10 survived. Assert against a hook registered
+  at a priority **between** the default and yours.
+- **When a mutant proves a guard cannot fail, delete the guard.** The bundled
+  comment template had an `is_singular()` check in front of
+  `paginate_comments_links()`; core returns nothing there anyway and the
+  empty-result check already kept the `<nav>` off the page, so no input could
+  tell the two versions apart. The comment explaining *why* core returns
+  nothing stayed — that is the part a future reader needs. (Third time this
+  has come up: see the Featured Image's `esc_url()` and the Author Box's dead
+  `$duplicate`. Decide which of the three the survivor is.)
+- **A mutant that edits only a comment is a broken harness, not a survivor.**
+  One of W-39's thirty-three replaced a `} finally {` block whose only
+  difference from the replacement was the comment inside it, and reported
+  "SURVIVED". Check that the mutation changes *code* — strip comments from both
+  sides before comparing, or pick anchors that contain none.
 
 ## Known issues, not caused by this work
+
+- **`assets/fonts/lucid/lucide.css` does not exist**, but
+  `Controllers\ScriptController` enqueues it on every admin page
+  (`ScriptController.php:108`). `assets/fonts/` is *not* gitignored — unlike
+  `assets/css/` and `assets/js/` — and no build script writes it, so this is a
+  missing file rather than an unbuilt one. Every widget in this plugin returns
+  a `lucide-*` icon name from `get_icon()`, so every icon in the Elementor
+  panel is presumably blank and the stylesheet 404s. Found while trying to
+  check W-38's `lucide-user-round` against the font; it is pre-existing and
+  affects all ~120 widgets equally, so it is a release/packaging question
+  rather than a widget one. The names follow lucide's own kebab-case
+  (`UserRound` → `lucide-user-round`, as `ImagePlus` → `lucide-image-plus`),
+  which is all a new widget can go on until the font is there.
 
 - **`raw-addons-pro/templates/elementor/site-logo/style-1.php` calls
   `raw_addons_site_logo()`, which is defined nowhere in either plugin**, so anything
@@ -964,7 +1124,7 @@ final report that runtime verification did not run, rather than implying it pass
   (`Projects`); control ids built by string concatenation (`SectionTitle`'s
   `$id . '_enable_animation'`), the same limitation the "do not register
   controls in a loop" convention describes; and at least one genuine dangling
-  condition plus a duplicated array key in `PricingTable`'s `is_featured`.
+  condition plus a duplicated array key in `PricingTable`'s `is_featured`. (The `is_featured` conditions were repointed to `enable_badge` in the visual pass, 2026-09-29; `icon_type` is still dangling.)
   This is why the checker defaults to the widgets changed in the working tree.
 - **The product card-list widgets still duplicate their layout *controls*.**
   Grid, Carousel, Filters and Related each register their own `layout` /
@@ -974,15 +1134,137 @@ final report that runtime verification did not run, rather than implying it pass
   identical parts moved. A trait taking the differences as arguments would
   remove maybe 60 more lines across four widgets; worth doing with a browser
   available, not blind.
-- `check-grid-collapse.py --all` reports one genuine layout bug in the **Video**
-  widget's v3 layout: `.rawadd-vid-textbar` is placed at `grid-column: 2`, and
-  the `@media (max-width: 768px)` block collapses
-  `.rawadd-vid-v3 .rawadd-vid-stage` to a single track without resetting it — so
-  below 768px the text bar sits in an implicit second column. Pre-existing, not
-  touched by this work, and the reason that checker also defaults to the widgets
-  changed in the working tree. Fix needs a browser to confirm.
+- ~~`check-grid-collapse.py --all` reported the **Video** v3 text bar keeping
+  column 2 below 768px~~ — fixed in the Video visual pass (2026-09-29);
+  `--all` is clean. The checker reads `grid-column`/`grid-row`, not the
+  `grid-area` shorthand — write resets longhand.
+
+- **Vertical-only DIMENSIONS controls whose selector uses all four sides never
+  output CSS.** With `'allowed_dimensions' => 'vertical'` the editor only fills
+  TOP/BOTTOM, so `margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} …` has an empty
+  placeholder and Elementor (`core/files/css/base.php`) throws and drops the
+  whole rule. Use Elementor core's form: `margin-top: {{TOP}}{{UNIT}};
+  margin-bottom: {{BOTTOM}}{{UNIT}};`. Fixed in `SectionTitle` (visual pass);
+  still present in `PostReadMoreTrait`, `Projects`, `InfoBox` (×3),
+  `PricingTable` and pro `AnimatedCounter`.
+- **Visual pass browser notes** (`/test-next`): `resize_window` does nothing when
+  the Chrome window is maximised — load the test page in a same-origin iframe of
+  the target width instead. `window.scrollTo` / `scrollIntoView` do not move the
+  Astra page; use wheel scroll, or scroll the outer page when using the iframe.
+  Never cache-bust with `?m=` — it is WordPress's archive-month query var and
+  404s the page. `assets/blocks/main.js` 404s until `npm run build` runs
+  (Gutenberg build, not a widget fault).
+
+- **Other plugins' global CSS reaches into our widgets.** Found in the Slider
+  visual pass: The Post Grid ships `.zoom-in, .scale-up { opacity: 0 }` and some
+  plugin's `style.css` gives every `[class*=" col-"]` a 30px bottom margin. Never
+  emit a bare utility-looking class (`zoom-in`, `fade`, `active`…) as a *value*
+  — prefix it (`rawadd-bg-zoom-in`) — and reset margins on any `col-*` we style.
+- **Widgets that use `ButtonTraits` and also declare their own `layout` control
+  collide** — the trait registers `layout` too. Elementor keeps the first and
+  prints a "Cannot redeclare control" notice on every page (Slider today). The
+  control checker cannot see it because the trait registers through
+  `$object->add_control()`.
+- **Visual harness:** option keys that look numeric come back from `array_keys()`
+  as ints; `visual.php` casts them back to strings, because widgets compare
+  strictly (`'3' !== $layout`). Pages saved by Elementor always hold strings.
+  Also, `computer` `scroll_to` / ref-clicks call `scrollIntoView`, which scrolls
+  an `overflow: hidden` slider sideways (`scrollLeft`) — click sliders by
+  coordinates, or reset `scrollLeft = 0` before judging a screenshot.
+
+- **Patterns from the Info Box visual pass — look for them in other widgets:**
+  a Style-tab *Hover* tab whose selectors lack `:hover` (the "hover" values
+  silently overwrite the normal state); a control value echoed as a class
+  (`'readmore ' . $button_style` → `btn`) while the SCSS styles a different
+  name (`.raw-btn`), so two options render identically; and "show on hover"
+  UI with no `@media (hover: none)` fallback, invisible on phones.
+  `grep -n "_h'" -A12` over a widget's hover tab finds the first quickly.
+
+- **An icon rendered inside `.elementor-icon` ignores its wrapper's colour and
+  size**: Elementor's frontend sets `.elementor-icon { color: #69727d;
+  font-size: 50px }`. A widget that styles the *wrapper* (Testimonial's
+  `.rawadd-tm-quote-mark`) must add `.wrapper .elementor-icon { color: inherit;
+  font-size: inherit }`, or every colour/size it sets is silently dead.
+
+- **The frontend `icon-*` icon font is not in the plugin at all** (wider than the
+  admin `lucide.css` note above): `icon-user`, `icon-calendar`, `icon-folder`,
+  `icon-angle-left/right` have no @font-face or rules anywhere, and there is no
+  `assets/fonts/` directory. Post meta icons and the post filter's prev/next
+  buttons render blank. Packaging question, not a widget fix.
+- **Pro Post Slider fatals on render**: `PostSliderRenderer` calls
+  `RawAddonsPro\Helper\Fns::class_list()`, which exists only in the free
+  `RawAddons\Helper\Fns`. Found while regression-checking Post Grid.
+- **Two more patterns from the Post Grid visual pass**: option *values* with
+  typos (`tow-line`, `zoon-in`) used as classes while the SCSS spells them
+  correctly — fix in CSS (accept both), never rename a saved value; and
+  singletons that take settings (`AjaxFilter::instance( $settings )`) — the
+  first widget on the page wins for all.
+- **Term image/colour meta keys differ between the plugins.** Pro's
+  `Hooks/TaxonomyHooks.php` saves `rawadd_tax_color` / `rawadd_tax_image`; the
+  free plugin read `raw_addons_tax_*`, so a colour or image set on a category
+  never reached the front end. Category Block now reads `rawadd_tax_*` with the
+  old key as fallback (visual pass, 2026-09-29). **Still wrong in
+  `Modules/PostMeta.php::posted_in()`** — category colour pills on post meta.
+- **Style-control defaults that restate the base CSS silently override
+  every layout.** Elementor prints a control's `default` on every widget
+  instance, at (0,3,0)+ specificity — so `title_color: #fff` beats a layout's
+  own dark title, `video_height: 480` beats every per-layout height *and* the
+  mobile heights. Found on Video (10 controls). The fix that keeps the control
+  useful: no default, `selectors` write a custom property on the widget root,
+  and the SCSS reads it with each layout's fallback —
+  `color: var(--x-title-color, #0f172a)`. Look for it on any widget whose
+  layouts differ in colour or size.
+- **`.elementor img { height:auto }` (0,1,1)** beats a bare `.my-cover
+  { height:100% }` (0,1,0). A cover image then takes its natural height; with
+  `overflow:hidden` it just looks top-cropped instead of centred. Scope cover
+  rules under the widget root.
+- **An absolutely positioned grid child needs explicit end lines.**
+  `grid-column: 1` is `1 / auto`, and for an abspos child `auto` is the
+  container's padding edge, so it spans the whole grid. Write `1 / 2`.
+- **Themes style bare form controls.** Astra gives every `input`, `select`
+  and `button` a `0 1px 2px` shadow (plus radius/background); inside a
+  composite control — a pill search bar — that draws a box around each part.
+  Reset `box-shadow` / `background` on the widget's own fields. (Ajax Search.)
+- **Elementor renders icon-picker icons as inline SVG** (`<svg
+  class="e-font-icon-svg">`, the "Inline Font Icons" feature, on here), not
+  `<i>`. SCSS that sizes/colours only `i` leaves an unsized black SVG that
+  can take its parent's height and crush the neighbouring text. Style
+  `:is(i, svg)` and give the svg `width/height: 1em; fill: currentColor`.
+  (Download; grep `\bi {` in a widget's SCSS to find others.)
+- **`assets/images/` is not in the tree** (last touched in `b1b8185`). Every
+  `raw-addons-image-select` layout picker points at
+  `assets/images/layout/…svg`, so all layout thumbnails in the Elementor panel
+  404. Packaging, not a widget fix. (Found on News Ticker.)
+- **CSS written for a replaced jQuery plugin.** News Ticker's SCSS still hid
+  the widget until the old `breakingNews` plugin revealed and laid it out;
+  the native rewrite never did, so the widget was invisible. When a module's
+  header says "replaces the old … plugin", check the SCSS for state classes and
+  hidden-until-ready rules the old plugin used to drive.
+- **`wp_kses_post()` strips inline SVG.** It has no `svg`/`path` in its
+  allowlist, so any SVG echoed through it prints nothing. `Svg::get_svg()`'s
+  echo mode did exactly that (fixed in the Video Button pass — use
+  `Svg::allowed_svg_html()` with `wp_kses()`). A widget whose icon falls back
+  to `<i class="icon-…">` is blank for the same reason as the post meta icons
+  (the `icon-*` font is not shipped) — fall back to `Svg::get_svg()` instead.
+- **Where SCSS lands**: `dev.sh build` compiles per-widget files in
+  `assets/css/widgets/`, but partials `@forward`ed from `blocks/blocks-base.scss`
+  (e.g. `_ajax-tab-filter.scss`) also go into `assets/css/style.css`, which only
+  `npx wp-scripts build` rebuilds — and style.css is what the frontend loads.
 
 ## Test fixtures on the dev site
+
+The demo author (whoever wrote `RawTest Classic Post`, normally the admin) has
+their biographical info, website, `rawtest_twitter`, `rawtest_site` and a
+protected `_rawtest_hidden` filled in by `fixtures`, because the Author Box
+would otherwise have a name and nothing else to show. `fixtures` writes to that
+real user account — it is the one thing in there that is not a `RawTest *`
+object and not safe to simply delete.
+
+`RawTest Classic Post` carries three comments (one a threaded reply) and the
+excerpt post has comments **closed** with one already on it, both written by
+`fixtures` for the Post Comments widget — without the reply the indent control
+has nothing to act on, and without the closed post the "Comments are closed"
+path is never on screen.
 
 `RawTest *` products — `RawTest Canvas Tote` is the one the single-product
 widgets point at, and carries three gallery images so the Product Images widget
@@ -999,6 +1281,14 @@ does not recreate a product that already exists, so a change to its definition
 normally only reaches a fresh site — the gallery is the one field it reconciles
 on an existing product, because deleting eight products to pick up one extra
 picture is a poor trade.
+
+Blog categories `RawTest News`, `RawTest Guides`, `RawTest Travel`, `RawTest Food`
+and `RawTest Design and Architecture` (created by `fixtures-posts.php`, WooCommerce not
+needed) carry a category image in `rawadd_tax_image`, and `RawTest Guides` a colour in
+`rawadd_tax_color` — for the Category Block. The long name is on purpose: it is what
+breaks the tile layouts. Pass them explicitly to keep `Uncategorized` out:
+`dev.sh visual raw-addons-category-block '{"category":["21","22","23","24","25"]}'`
+(ids are this site's).
 
 Note that the cart widgets on the demo page (mini cart, side cart, cart page)
 show nothing until something is actually in the session cart — add a product

@@ -1254,7 +1254,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Icon Color Hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore:hover is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore:hover :is(i, svg)' => 'color: {{VALUE}}; fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1265,7 +1265,7 @@ class InfoBox extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background:hover', 'raw-addons' ),
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore:hover' => 'background-color: {{VALUE}}',
 				],
 				'condition' => [
 					'button_style' => 'btn',
@@ -1278,7 +1278,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_shadow_h',
 				'label'     => __( 'Box Shadow:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .raw-addons-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .raw-addons-info-box-wrapper .readmore:hover',
 				'condition' => [
 					'button_style' => 'btn',
 				],
@@ -1290,7 +1290,7 @@ class InfoBox extends ElementorBase {
 			[
 				'name'      => 'btn_border_h',
 				'label'     => __( 'Border:hover', 'raw-addons' ),
-				'selector'  => '{{WRAPPER}} .raw-addons-info-box-wrapper .readmore',
+				'selector'  => '{{WRAPPER}} .raw-addons-info-box-wrapper .readmore:hover',
 				'condition' => [
 					'button_style' => 'btn',
 				],

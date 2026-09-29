@@ -11,6 +11,7 @@
  * @var $word_repeat                      string
  */
 use RawAddons\Helper\Fns;
+use RawAddons\Modules\Svg;
 $terms             = get_terms( array( 'taxonomy' => 'category' ) );
 $category_dropdown = array( 0 => __( 'All Category', 'raw-addons' ) );
 foreach ( $terms as $category ) {
@@ -45,7 +46,7 @@ foreach ( $terms as $category ) {
 						<?php echo esc_html( $button_text ); ?>
 					</button>
 				<?php } else { ?>
-					<button class="search-btn raw-addons-search-hide-text coolBeans btn-dark raw-addons-search-box-btn" type="submit"><i class="icon-raw-addons-filter-2"></i></button>
+					<button class="search-btn raw-addons-search-hide-text coolBeans btn-dark raw-addons-search-box-btn" type="submit" aria-label="<?php esc_attr_e( 'Search', 'raw-addons' ); ?>"><?php Svg::get_svg( 'search' ); // the `icon-*` font is not shipped ?></button>
 				<?php } ?>
 			</div>
 			<div id="raw_addons_datafetch" class="raw-addons-data-fetch"></div>
