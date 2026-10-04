@@ -88,7 +88,7 @@ class SuperButton extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Primary Icon', 'raw-addons' ),
 				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => 'fas fa-arrow-right', 'library' => 'solid' ],
+				'default' => [ 'value' => 'fas fa-arrow-right', 'library' => 'fa-solid' ],
 			]
 		);
 

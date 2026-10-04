@@ -48,6 +48,8 @@
 		color: #3b82f6;
 		display: flex;
 		i, svg { font-size: inherit; }
+		// Inline-SVG icons have no intrinsic size; as a flex child they collapse to 0×0.
+		svg { width: 1em; height: 1em; fill: currentColor; }
 	}
 
 	// Layout 1 — Simple center (default, no card bg)
@@ -127,6 +129,7 @@
 			color: #c9d1d9;
 			border-radius: 8px;
 			align-items: flex-start;
+			text-align: left; // the prompt line inherited centre alignment
 			font-family: 'JetBrains Mono', 'Fira Mono', monospace;
 			padding: 24px 28px;
 		}

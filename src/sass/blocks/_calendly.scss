@@ -3,6 +3,8 @@
   .cly-frame {
     display: block;
     width: 100%;
+    // Calendly asks for 320px, but never more than the padded wrapper has.
+    min-width: min(320px, 100%);
     min-height: 630px;
   }
 
@@ -50,7 +52,10 @@
 
   // Style 9 — Glassmorphism
   &.layout-9 {
-    background: rgba(255,255,255,.15);
+    // Frosted panel needs something behind it to frost.
+    background:
+      linear-gradient(rgba(255,255,255,.15), rgba(255,255,255,.15)),
+      linear-gradient(135deg, #6366f1, #8b5cf6 50%, #ec4899);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255,255,255,.3);
     border-radius: 16px;
@@ -60,4 +65,8 @@
 
   // Style 10 — Full Width
   &.layout-10 { margin-inline: 0; .cly-frame { min-height: 700px; } }
+
+  @media (max-width: 480px) {
+    &.layout-6, &.layout-9 { padding: 8px; }
+  }
 }

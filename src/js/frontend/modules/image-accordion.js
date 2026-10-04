@@ -1,6 +1,6 @@
 export function init() {
-    document.querySelectorAll('.mew-ia[data-trigger="click"]').forEach((root) => {
-        const items = root.querySelectorAll('.mew-ia-item');
+    document.querySelectorAll('.rawadd-ia[data-trigger="click"]').forEach((root) => {
+        const items = root.querySelectorAll('.rawadd-ia-item');
         if (!items.length) return;
 
         items.forEach((item) => {

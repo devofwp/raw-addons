@@ -24,6 +24,17 @@ $show_badge   = 'yes' === ( $show_badge ?? '' );
 $badge_pos    = esc_attr( $badge_position ?? 'top-right' );
 $progress_val = isset( $progress_value['size'] ) ? (int) $progress_value['size'] : 65;
 
+// Older saves used library 'solid', which Elementor does not recognise — it then
+// never enqueues Font Awesome and the icon renders blank.
+$sb_fix_library = static function ( $ic ) {
+	if ( isset( $ic['library'] ) && in_array( $ic['library'], [ 'solid', 'regular', 'brands' ], true ) ) {
+		$ic['library'] = 'fa-' . $ic['library'];
+	}
+	return $ic;
+};
+$icon        = $sb_fix_library( $icon ?? [] );
+$second_icon = $sb_fix_library( $second_icon ?? [] );
+
 $has_icon = ! empty( $icon['value'] );
 $icon_html = '';
 if ( $has_icon ) {

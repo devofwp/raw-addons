@@ -174,7 +174,7 @@ class FeatureList extends ElementorBase {
 				'label'      => esc_html__( 'Row Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 16 ],
+				// no default (16px is the SCSS gap): it overrode L7's gap: 0
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-feature-list' => 'row-gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -254,7 +254,7 @@ class FeatureList extends ElementorBase {
 				'label'      => esc_html__( 'Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 18 ],
+				// no default (18px now in the SCSS): it overrode L5's large icon
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-feature-list .fl-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .raw-addons-feature-list .fl-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
@@ -286,7 +286,7 @@ class FeatureList extends ElementorBase {
 				'label'      => esc_html__( 'Box Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 40 ],
+				// no default: it restated the SCSS 40px and overrode L5's 60px large icon
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-feature-list .fl-icon-wrap' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],

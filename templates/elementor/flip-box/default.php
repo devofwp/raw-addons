@@ -21,7 +21,11 @@
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 ?>
-<div class="raw-addons-flip-box"
+<?php
+// prefix_class puts these on the Elementor wrapper; the SCSS and JS read them from this root
+$flip_classes = 'flip-direction-' . ( $flip_direction ?? 'horizontal' ) . ' flip-trigger-' . ( $flip_trigger ?? 'hover' );
+?>
+<div class="raw-addons-flip-box <?php echo esc_attr( $flip_classes ); ?>"
 	data-flip-trigger="<?php echo esc_attr( $flip_trigger ); ?>"
 	role="region"
 	aria-label="<?php echo esc_attr( $front_title ); ?>">

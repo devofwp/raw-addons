@@ -1,5 +1,8 @@
 // Breadcrumbs Widget
 .raw-addons-breadcrumbs {
+	// Elementor's inline-SVG icons have no size of their own (0×0)
+	.bc-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
 	nav {
 		display: flex;
 		align-items: center;

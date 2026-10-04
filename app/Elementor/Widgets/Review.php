@@ -195,8 +195,8 @@ class Review extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Columns', 'raw-addons' ),
 				'type'      => Controls_Manager::SELECT,
-				'default'   => '1',
-				'options'   => [ '1' => '1', '2' => '2', '3' => '3' ],
+				// no default: '1' was printed on every widget and kept L9 "Grid Card" a single column
+				'options'   => [ '' => esc_html__( 'Default', 'raw-addons' ), '1' => '1', '2' => '2', '3' => '3' ],
 				'selectors' => [ '{{WRAPPER}} .raw-addons-review' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
 			]
 		);
@@ -216,7 +216,7 @@ class Review extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Star Color', 'raw-addons' ),
-				'default'   => '#f59e0b',
+				// no default: same as the SCSS star colour
 				'selectors' => [ '{{WRAPPER}} .raw-addons-review .rv-stars .star-filled' => 'color: {{VALUE}};' ],
 				'condition' => [ 'show_rating' => 'yes' ],
 			]
@@ -249,7 +249,7 @@ class Review extends ElementorBase {
 				'label'      => esc_html__( 'Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 20 ],
+				// no default: restated the SCSS and out-specified the per-layout sizes
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-review' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -312,7 +312,7 @@ class Review extends ElementorBase {
 				'label'      => esc_html__( 'Star Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 16 ],
+				// no default: restated the SCSS and out-specified the per-layout sizes
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-review .rv-stars' => 'font-size: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -361,7 +361,7 @@ class Review extends ElementorBase {
 				'label'      => esc_html__( 'Avatar Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 44 ],
+				// no default: restated the SCSS and out-specified the per-layout sizes
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-review .rv-avatar img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],

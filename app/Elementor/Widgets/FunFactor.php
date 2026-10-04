@@ -124,7 +124,7 @@ class FunFactor extends ElementorBase {
 			[
 				'label'   => esc_html__( 'Icon', 'raw-addons' ),
 				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => 'fas fa-smile', 'library' => 'solid' ],
+				'default' => [ 'value' => 'fas fa-smile', 'library' => 'fa-solid' ],
 			]
 		);
 

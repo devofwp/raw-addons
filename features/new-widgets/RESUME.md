@@ -1246,6 +1246,29 @@ final report that runtime verification did not run, rather than implying it pass
   `Svg::allowed_svg_html()` with `wp_kses()`). A widget whose icon falls back
   to `<i class="icon-…">` is blank for the same reason as the post meta icons
   (the `icon-*` font is not shipped) — fall back to `Svg::get_svg()` instead.
+- **Elementor's mobile containers wrap by default** (`--flex-wrap-mobile: wrap` on
+  every `.e-con`). A wrapping flex column sizes each widget at fit-content first, so a
+  widget whose cards have *no in-flow content* (an `aspect-ratio` box with absolutely
+  positioned photo/info) collapses to ~0 height and overlaps the next element below
+  767px. Fix as Elementor does for Video/Accordion: `.e-con > .elementor-widget-X,
+  .e-con-inner > .elementor-widget-X { width: var(--container-widget-width, 100%) }`.
+  (Team L3/L7.) Look for it in any card widget built from absolute layers.
+- **Old `mew-` class prefix in frontend JS.** Widgets were renamed `mew-*` → `rawadd-*`
+  but some `src/js/frontend/modules/*.js` kept querying `.mew-*`, so the JS silently did
+  nothing (Skill Bars fill, Image Accordion click, Team/Testimonial slider, Image Grid
+  filter/popup — all fixed 2026-10-04). `grep -rn "mew-" src/js` should stay empty.
+- **`prefix_class` lands on the Elementor wrapper, not the widget's root element.**
+  SCSS written as `.my-root.prefix-value` (or JS querying `.my-root.prefix-value`) never
+  matches. Write `.prefix-value .my-root`, or echo the class onto the root in the
+  template. (Flip Box never flipped because of this.) `grep -n "prefix_class"` a widget,
+  then check its SCSS uses the class as an ancestor.
+- **`Fns::get_template()` now also exposes `$settings`** (= the args array). 18
+  templates (Promo Box, the charts, pricing/comparison tables, price menu, social
+  share/icon, light box, the feed widgets…) read `$settings['key'] ?? fallback`, but
+  get_template only `extract()`ed the args, so `$settings` was undefined and `??`
+  silently rendered every setting as its fallback (verified on Promo Box: title and
+  layout ignored). Fixed centrally 2026-10-04; those widgets will look different
+  — i.e. finally honour their settings — on their visual pass.
 - **Where SCSS lands**: `dev.sh build` compiles per-widget files in
   `assets/css/widgets/`, but partials `@forward`ed from `blocks/blocks-base.scss`
   (e.g. `_ajax-tab-filter.scss`) also go into `assets/css/style.css`, which only
@@ -1293,3 +1316,40 @@ breaks the tile layouts. Pass them explicitly to keep `Uncategorized` out:
 Note that the cart widgets on the demo page (mini cart, side cart, cart page)
 show nothing until something is actually in the session cart — add a product
 from one of the add-to-cart widgets higher up the page first.
+- **Astra draws a grid on every table** (`table, td, th { border: 1px solid
+  var(--ast-border-color) }`, cells `border-width: 0 1px 1px 0`). Any widget that
+  renders a `<table>` inherits vertical rules and a table border unless it resets
+  `border: 0` on `table, th, td` under its own wrapper and then sets its own lines.
+  Found on Data Table; the comparison/pricing table widgets are likely affected too.
+- **Visual pass: embedded PDFs break the browser harness.** A real PDF in an
+  `<iframe>` loads Chrome's PDF viewer, after which claude-in-chrome detaches or the
+  renderer stops answering. Point PDF/embed widgets at a same-origin HTML stand-in
+  (`uploads/rawtest/pdf-stand-in.html`). Also: the Astra page ignores `scrollTo(0,y)`
+  because of smooth scrolling — `scrollTo({ top: y, behavior: 'instant' })` after
+  setting `documentElement.style.scrollBehavior = 'auto'` works directly on the page.
+- **Elementor lazy-loads container backgrounds:** `.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded) *`
+  gets `background-image: none !important` until its IntersectionObserver fires,
+  which it often does not inside the test iframe. A gradient that "does not apply"
+  below the third block is this, not the widget — add `e-lazyloaded` to every
+  `.e-con` in the iframe before judging backgrounds.
+- **Two bug shapes seen across the "creative" widget family (Animated Link, Creative
+  Button):** (1) an "Accent / Effect Color" control with a default whose selectors
+  target `::before`/`::after` of *every* layout — it paints pseudo-elements a layout
+  uses for something else (a border, a gradient) solid. Emit a CSS variable instead
+  (`--x-accent`) with no default and read it in SCSS. (2) A class that sits on the
+  widget's *root* element written in SCSS as a descendant of the root class
+  (`.raw-addons-x { .x-wrap {…} }` when the root is `class="raw-addons-x x-wrap"`) —
+  the rule never matches; use `&.x-wrap`.
+- **ICONS control defaults must use Elementor's library keys** (`fa-solid`,
+  `fa-regular`, `fa-brands`), not `solid`. An unknown library renders the `<i>` but
+  never enqueues Font Awesome, so the icon is blank on the frontend. With the inline
+  SVG icon mode on, icons come out as `<svg>` with no size — style them `width/height:
+  1em; fill: currentColor`. (`grep -rn "'library' *=> *'solid'" app` — fixed in
+  Super Button and Fun Factor.)
+- **Marquee/ticker loops (Logo Grid, Text Scroll):** a seamless loop needs (a) the
+  translate to equal exactly one copy's width — `-100%` when each copy animates
+  itself, `-50%` only when one track holds both copies — with spacing as trailing
+  margin/padding, not `gap`; and (b) each copy wider than the widget, so short lists
+  must be repeated server-side (scale the duration by the repeat so the speed setting
+  still means the same thing). Check by pausing every animation at 0% and ~99.9% of
+  its duration: the two frames must match.

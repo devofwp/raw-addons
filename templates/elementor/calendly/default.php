@@ -47,8 +47,7 @@ $embed_url = esc_url( add_query_arg( $params, rtrim( $calendly_url, '/' ) ) );
 
 	<div class="cly-embed-wrap">
 		<div class="calendly-inline-widget cly-frame"
-			data-url="<?php echo $embed_url; ?>"
-			style="min-width:320px;"></div>
+			data-url="<?php echo $embed_url; ?>"></div>
 	</div>
 
 </div>

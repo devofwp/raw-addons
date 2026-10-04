@@ -15,7 +15,8 @@ $has_labels = 'yes' === $show_labels;
 $offset     = isset( $scroll_offset ) ? intval( $scroll_offset ) : 0;
 $duration   = isset( $scroll_duration ) ? intval( $scroll_duration ) : 600;
 ?>
-<nav class="raw-addons-one-page-nav"
+<?php // prefix_class puts opn-position-* on the Elementor wrapper; the SCSS reads it from this root ?>
+<nav class="raw-addons-one-page-nav opn-position-<?php echo esc_attr( $nav_position ?? 'right' ); ?>"
 	data-offset="<?php echo esc_attr( $offset ); ?>"
 	data-duration="<?php echo esc_attr( $duration ); ?>"
 	aria-label="<?php esc_attr_e( 'Page navigation', 'raw-addons' ); ?>">

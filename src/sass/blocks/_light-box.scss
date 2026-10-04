@@ -198,6 +198,7 @@
 		padding: .6rem 1.4rem;
 		border: 2px solid #00ff96;
 		color: #00ff96;
+		background: #0d0d0d; // neon green on a white page was barely legible
 		border-radius: 6px;
 		font-size: 1rem;
 		cursor: pointer;
@@ -221,4 +222,48 @@
 			background: linear-gradient(135deg, #5a67d8, #6b46c1);
 		}
 	}
+
+	// Elementor's inline-SVG icons have no size of their own: unsized they render as a
+	// huge black shape (L4/L6/L9) or not at all (the overlay icon on L1/L2)
+	svg.e-font-icon-svg { width: 1em; height: 1em; fill: currentColor; }
+
+	// L1, L2, L5 and L8 share the image markup and rendered identically — give each
+	// the look its name promises.
+
+	// L2 — Image with Play Button: the button is always there, not only on hover
+	&.layout-2 .lb-trigger-overlay { opacity: 1; background: rgba(0,0,0,.2); }
+	&.layout-2 .lb-trigger-icon {
+		display: grid;
+		place-items: center;
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		background: rgba(255,255,255,.95);
+		color: #3b82f6;
+		font-size: 1.5rem;
+		filter: none;
+		box-shadow: 0 8px 24px rgba(0,0,0,.25);
+		transition: transform .2s;
+	}
+	&.layout-2 .lb-trigger-img:hover .lb-trigger-icon { transform: scale(1.08); }
+
+	// L5 — Card with Hover Overlay
+	&.layout-5 .lb-trigger-img {
+		border-radius: 14px;
+		box-shadow: 0 12px 30px rgba(15,23,42,.15);
+	}
+	&.layout-5 .lb-trigger-overlay {
+		align-items: flex-end;
+		padding-bottom: 1.5rem;
+		background: linear-gradient(to top, rgba(15,23,42,.75), rgba(15,23,42,0) 60%);
+	}
+
+	// L8 — Thumbnail Strip: a small framed thumbnail, not the full image
+	&.layout-8 .lb-trigger-img {
+		max-width: 160px;
+		border-radius: 8px;
+		border: 3px solid #fff;
+		box-shadow: 0 0 0 1px #e5e7eb, 0 4px 12px rgba(15,23,42,.1);
+	}
+	&.layout-8 .lb-trigger-icon { font-size: 1.25rem; }
 }

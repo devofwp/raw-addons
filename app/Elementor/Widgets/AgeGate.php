@@ -292,7 +292,6 @@ class AgeGate extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Enter Button BG', 'raw-addons' ),
-				'default'   => '#3b82f6',
 				'selectors' => [ '{{WRAPPER}} .raw-addons-age-gate .ag-enter-btn' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -302,7 +301,6 @@ class AgeGate extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Enter Button Color', 'raw-addons' ),
-				'default'   => '#fff',
 				'selectors' => [ '{{WRAPPER}} .raw-addons-age-gate .ag-enter-btn' => 'color: {{VALUE}};' ],
 			]
 		);

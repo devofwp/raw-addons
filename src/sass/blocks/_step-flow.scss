@@ -1,5 +1,9 @@
 // Step Flow widget
+// --sf-num (indicator size), --sf-line / --sf-line-w (connector colour / thickness)
+// are set by the Style controls; the defaults here are the per-layout look.
 .raw-addons-step-flow {
+  --sf-num: 44px;
+  --sf-line-w: 2px;
   display: flex;
   gap: 0;
 
@@ -36,9 +40,21 @@
     align-items: center;
   }
 
+  // The circle is centred over the text; the connector runs from this circle's
+  // edge to the next item's circle (items are equal width, so that is 100% - circle).
   &.horizontal .sf-indicator {
-    flex-direction: row;
+    position: relative;
+    justify-content: center;
     width: 100%;
+  }
+
+  &.horizontal .sf-connector {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + var(--sf-num) / 2 + 8px);
+    width: calc(100% - var(--sf-num) - 16px);
+    height: var(--sf-line-w);
+    transform: translateY(-50%);
   }
 
   &.vertical .sf-indicator {
@@ -47,8 +63,8 @@
   }
 
   .sf-step-num {
-    width: 44px;
-    height: 44px;
+    width: var(--sf-num);
+    height: var(--sf-num);
     border-radius: 50%;
     background: #3b82f6;
     color: #fff;
@@ -60,17 +76,15 @@
     flex-shrink: 0;
     z-index: 1;
     span { line-height: 1; }
+    svg { width: 1em; height: 1em; fill: currentColor; }
   }
 
   .sf-connector {
-    flex: 1;
-    height: 2px;
-    background: #e5e7eb;
+    background: var(--sf-line, #e5e7eb);
   }
 
   &.vertical .sf-connector {
-    width: 2px;
-    height: auto;
+    width: var(--sf-line-w);
     flex: 1;
     min-height: 32px;
   }
@@ -96,14 +110,33 @@
     line-height: 1.6;
   }
 
-  // Style 1 — Horizontal Arrow (default, no extra classes needed)
+  // Style 1 — Horizontal Arrow
+  &.layout-1 { --sf-line: #93c5fd; }
+  &.layout-1 .sf-connector {
+    &::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 8px solid var(--sf-line, #93c5fd);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+  }
 
   // Style 2 — Vertical Left (vertical orientation handled above)
 
-  // Style 3 — Numbered Circle (accent color circle)
-  &.layout-3 .sf-step-num {
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(59,130,246,.3);
+  // Style 3 — Numbered Circle (outlined ring)
+  &.layout-3 {
+    --sf-num: 52px;
+    .sf-step-num {
+      background: #fff;
+      color: #3b82f6;
+      border: 3px solid #3b82f6;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(59,130,246,.25);
+    }
   }
 
   // Style 4 — Icon Cards
@@ -124,25 +157,31 @@
     .sf-connector { display: none; }
   }
 
-  // Style 5 — Zigzag
+  // Style 5 — Zigzag: tinted cards that alternate sides
   &.layout-5 {
     flex-direction: column;
+    gap: 16px;
     .sf-item {
       flex-direction: row;
-      gap: 24px;
-      align-items: flex-start;
-      padding: 16px;
+      gap: 20px;
+      align-items: center;
+      width: 75%;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-radius: 12px;
       &:nth-child(even) {
         flex-direction: row-reverse;
         text-align: right;
+        margin-left: auto;
       }
     }
-    .sf-indicator { flex-direction: column; }
-    .sf-connector { width: 2px; height: 40px; min-height: 0; }
+    .sf-connector { display: none; }
+    .sf-content { padding: 0; }
   }
 
-  // Style 6 — Progress Track
+  // Style 6 — Progress Track: thick accent track, haloed markers
   &.layout-6 {
+    --sf-line-w: 4px;
     flex-direction: column;
     gap: 0;
     .sf-item {
@@ -156,8 +195,13 @@
       width: 56px;
       flex-shrink: 0;
     }
-    .sf-connector { width: 2px; flex: 1; min-height: 20px; }
-    .sf-content { padding: 4px 16px 28px; }
+    .sf-step-num { box-shadow: 0 0 0 5px #dbeafe; }
+    .sf-connector {
+      background: var(--sf-line, linear-gradient(#3b82f6, #bfdbfe));
+      border-radius: 2px;
+      min-height: 20px;
+    }
+    .sf-content { padding: 8px 16px 32px; }
   }
 
   // Style 7 — Boxed Fill
@@ -182,14 +226,8 @@
   // Style 8 — Dotted Line
   &.layout-8 .sf-connector {
     background: none;
-    border-top: 2px dashed #d1d5db;
     height: 0;
-  }
-
-  &.layout-8.vertical .sf-connector {
-    border-top: none;
-    border-left: 2px dashed #d1d5db;
-    width: 0;
+    border-top: var(--sf-line-w) dashed var(--sf-line, #cbd5e1);
   }
 
   // Style 9 — Gradient Number
@@ -199,19 +237,63 @@
     font-size: 1.1rem;
   }
 
-  // Style 10 — Minimal Inline
+  // Style 10 — Minimal Inline: number beside the text, thin dividers
   &.layout-10 {
-    gap: 4px;
+    --sf-num: 28px;
+    gap: 24px;
     .sf-item {
       flex-direction: row;
-      align-items: center;
+      align-items: flex-start;
+      text-align: left;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #e5e7eb;
     }
-    .sf-indicator { flex-direction: row; align-items: center; gap: 12px; }
-    .sf-step-num { width: 28px; height: 28px; font-size: .8rem; flex-shrink: 0; }
+    .sf-indicator { width: auto; }
+    .sf-step-num { font-size: .8rem; }
     .sf-connector { display: none; }
-    .sf-content { padding: 0; }
+    .sf-content { padding: 2px 0 0; }
   }
+}
+
+// Phones: horizontal flows stack into a left-aligned vertical list.
+@media (max-width: 767px) {
+  .raw-addons-step-flow.horizontal {
+    flex-direction: column;
+    align-items: stretch;
+
+    &:not(.layout-4):not(.layout-7):not(.layout-10) {
+      .sf-item {
+        flex-direction: row;
+        align-items: stretch;
+        text-align: left;
+        gap: 16px;
+      }
+      .sf-indicator {
+        flex-direction: column;
+        width: auto;
+      }
+      .sf-connector {
+        position: static;
+        transform: none;
+        width: var(--sf-line-w);
+        height: auto;
+        flex: 1;
+        min-height: 24px;
+        &::after { display: none; }
+      }
+      .sf-content { padding: 4px 0 20px; }
+    }
+
+    &.layout-8 .sf-connector {
+      width: 0;
+      border-top: 0;
+      border-left: var(--sf-line-w) dashed var(--sf-line, #cbd5e1);
+    }
+
+    &.layout-4 .sf-item,
+    &.layout-7 .sf-item { flex-basis: auto; }
+  }
+
+  .raw-addons-step-flow.layout-5 .sf-item { width: 100%; }
 }

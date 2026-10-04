@@ -397,6 +397,9 @@
 }
 .rawadd-sk-l12 .rawadd-sk-card {
 	aspect-ratio: 1 / 1;
+	width: 100%;
+	max-width: 220px;
+	margin-inline: auto;
 	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 	background: linear-gradient(135deg, var(--rawadd-accent), color-mix(in srgb, var(--rawadd-accent) 55%, #f472b6));
 	color: #fff;

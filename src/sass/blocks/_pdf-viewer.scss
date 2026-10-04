@@ -65,13 +65,15 @@
     .pv-footer { background: #0f172a; border-top-color: #334155; }
   }
 
-  // Style 7 — Floating Card
+  // Style 7 — Floating Card: the document sits inset on a lifted white card.
+  // (No 3D transform — it resampled the embedded document and blurred its text.)
   &.layout-7 {
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,.15);
-    transform: perspective(800px) rotateX(1deg);
-    transform-origin: top center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.06);
+    .pv-frame { border-radius: 8px; }
+    .pv-footer { background: transparent; border-top: 0; padding-bottom: 4px; }
   }
 
   // Style 8 — Minimal Inline
@@ -81,7 +83,11 @@
 
   // Style 9 — Glassmorphism
   &.layout-9 {
-    background: rgba(255,255,255,.15);
+    // Frosted panel needs something behind it to frost.
+    background:
+      linear-gradient(rgba(255,255,255,.15), rgba(255,255,255,.15)),
+      linear-gradient(135deg, #6366f1, #8b5cf6 50%, #ec4899);
+    .pv-footer { background: transparent; border-top: 0; }
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255,255,255,.3);
     border-radius: 12px;

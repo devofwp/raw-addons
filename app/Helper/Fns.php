@@ -54,6 +54,9 @@ class Fns {
 	 */
 	public static function get_template( $template_name, $args = null, $pro_check = false, $template_path = '', $default_path = '' ) {
 		if ( ! empty( $args ) && is_array( $args ) ) {
+			// Many templates read `$settings['key'] ?? …` rather than the extracted
+			// variables; without this they silently render every setting as its fallback.
+			$settings = $args;
 			extract( $args ); // @codingStandardsIgnoreLine
 		}
 

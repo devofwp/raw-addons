@@ -45,12 +45,14 @@ $build_items = function( $items, $extra_cls = '' ) {
 	return $html;
 };
 
-// Duplicate items for seamless loop
-$items_html = $build_items( $items );
+// Each copy must be wider than the widget or the loop shows an empty band,
+// so short lists are repeated to at least 12 items per copy.
+$repeat     = $items ? (int) ceil( 12 / count( $items ) ) : 1;
+$items_html = str_repeat( $build_items( $items ), $repeat );
 $items_html_dup = $items_html; // second copy for seamless infinite
 ?>
 <div class="raw-addons-text-scroll ts-wrap <?php echo $layout_cls; echo $pause_cls; ?>"
-	style="--ts-speed:<?php echo round( $speed_val, 2 ); ?>s"
+	style="--ts-speed:<?php echo round( $speed_val * $repeat, 2 ); /* Speed is per list, not per repeated copy. */ ?>s"
 	<?php echo $pause ? 'data-ts-pause="1"' : ''; ?>>
 
 	<?php if ( $is_news ) : ?>
@@ -70,10 +72,12 @@ $items_html_dup = $items_html; // second copy for seamless infinite
 			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; ?></div>
 		</div>
 	<?php else : ?>
-		<div class="ts-track <?php echo $is_reverse ? 'ts-reverse' : ''; ?> <?php echo $is_vertical ? 'ts-vertical' : ''; ?>">
+		<?php for ( $row = 0, $rows = 'layout-9' === $layout ? 2 : 1; $row < $rows; $row++ ) : // Style 9 stacks two rows ?>
+		<div class="ts-track <?php echo $is_reverse ? 'ts-reverse' : ''; ?> <?php echo $is_vertical ? 'ts-vertical' : ''; ?>"<?php echo $row ? ' aria-hidden="true"' : ''; ?>>
 			<div class="ts-inner"><?php echo $items_html; ?></div>
 			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; ?></div>
 		</div>
+		<?php endfor; ?>
 	<?php endif; ?>
 
 </div>

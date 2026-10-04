@@ -64,9 +64,10 @@ class ImageGrid extends ElementorBase {
 		$this->add_responsive_control( 'columns', [
 			'label'     => __( 'Columns', 'raw-addons' ),
 			'type'      => Controls_Manager::SELECT,
-			'default'   => '3',
-			'options'   => [ '2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6' ],
-			'selectors' => [ '{{WRAPPER}} .rawadd-ig' => '--rawadd-cols: {{VALUE}};' ],
+			'default'        => '3',
+			'mobile_default' => '2',
+			'options'        => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4', '5' => '5', '6' => '6' ],
+			'selectors'      => [ '{{WRAPPER}} .rawadd-ig' => '--rawadd-cols: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'enable_popup', [

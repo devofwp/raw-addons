@@ -2,7 +2,7 @@ function initMewSwipers(root) {
 
     if (typeof Swiper === 'undefined') return;
 
-    const nodes = root.querySelectorAll('.mew-swiper');
+    const nodes = root.querySelectorAll('.rawadd-swiper');
 
 
 
@@ -16,7 +16,7 @@ function initMewSwipers(root) {
 
         let opts = {};
         try {
-            opts = JSON.parse(el.getAttribute('data-mew-swiper') || '{}');
+            opts = JSON.parse(el.getAttribute('data-rawadd-swiper') || '{}');
         } catch (e) {
             opts = {};
         }

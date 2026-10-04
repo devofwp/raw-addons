@@ -65,7 +65,8 @@
 	text-decoration: none;
 }
 
-.rawadd-ig-img {
+/* scoped: Elementor's `.elementor img { height:auto }` (0,1,1) would win */
+.rawadd-ig .rawadd-ig-img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -123,8 +124,8 @@
 }
 .rawadd-ig-item:hover .rawadd-ig-icon { opacity: 1; transform: scale(1); }
 
-@media (max-width: 1024px) { .rawadd-ig { --rawadd-cols: min(3, var(--rawadd-cols)); } }
-@media (max-width: 640px)  { .rawadd-ig { --rawadd-cols: 2; } }
+/* phone/tablet columns come from the responsive `columns` control (mobile_default 2);
+   a media rule here loses to Elementor's {{WRAPPER}} selector */
 
 
 /* =========================================================
@@ -214,6 +215,11 @@
 .rawadd-ig-l7 .rawadd-ig-item:nth-child(6n+1) { grid-column: span 2; grid-row: span 2; }
 .rawadd-ig-l7 .rawadd-ig-item:nth-child(6n+4) { grid-column: span 2; }
 .rawadd-ig-l7 .rawadd-ig-item:nth-child(6n+6) { grid-row: span 2; }
+/* 4 tracks at phone width are ~70px slivers: go to 2 tracks, keep the big tile */
+@media (max-width: 640px) {
+	.rawadd-ig-l7 .rawadd-ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
+	.rawadd-ig-l7 .rawadd-ig-item:nth-child(6n+6) { grid-row: auto; }
+}
 
 
 /* =========================================================
@@ -245,7 +251,12 @@
 /* =========================================================
    L10 — Stacked Offset
    ========================================================= */
-.rawadd-ig-l10 .rawadd-ig-grid { grid-auto-rows: 240px; }
+.rawadd-ig-l10 .rawadd-ig-grid {
+	grid-auto-rows: 240px;
+	/* even items drop 40px — leave room so they do not cover the next row */
+	row-gap: calc(var(--rawadd-gap) + 40px);
+	padding-bottom: 40px;
+}
 .rawadd-ig-l10 .rawadd-ig-item { transition: transform .35s ease; }
 .rawadd-ig-l10 .rawadd-ig-item:nth-child(even) { transform: translateY(40px); }
 .rawadd-ig-l10 .rawadd-ig-item:hover { transform: translateY(-6px); z-index: 2; }
@@ -262,7 +273,9 @@
 	transition: transform .3s ease, box-shadow .3s ease;
 }
 .rawadd-ig-l11 .rawadd-ig-item:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(15,23,42,.14); }
-.rawadd-ig-l11 .rawadd-ig-link { aspect-ratio: 4 / 3; border-radius: 0; }
+.rawadd-ig-l11 .rawadd-ig-link { border-radius: 0; height: auto; }
+/* the ratio goes on the image: on the link it clipped the caption below */
+.rawadd-ig-l11 .rawadd-ig-img { aspect-ratio: 4 / 3; height: auto; }
 .rawadd-ig-l11 .rawadd-ig-overlay {
 	position: static;
 	opacity: 1;

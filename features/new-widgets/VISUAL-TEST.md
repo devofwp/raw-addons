@@ -133,44 +133,160 @@ Worked through by `/test-next`, one widget per run. Regenerate with
   Fixed `_newsticker.scss`: phones — titles cut hard (ellipsis sat on the li, text is in a flex span) → ellipsis on `.title`; label is icon-only ≤500px when it has an icon; stale 30px phone margin on layout 8 removed.
   OPEN (behaviour, not style): the Effect control offers slide-left/right/up/down, typography, scroll, fade — the native module implements only 'fade' and 'slide', so every effect is a cross-fade. Fixed Top/Bottom Position is not implemented either (no `bn-fixed-*` class is ever added).
   OPEN (not style): the module initialises on document ready only — an Elementor editor re-render of the widget is not re-initialised (it stays on its first item).
-- [ ] `raw-addons-team` — Team (free) — 12 blocks: layout ×12
-- [ ] `raw-addons-partical` — Partical (pro) — 2 blocks: style ×2
-- [ ] `raw-addons-skill-bars` — Skill Bars (free) — 12 blocks: layout ×12
-- [ ] `raw-addons-advanced-heading` — Advanced Heading (free) — 12 blocks: layout ×12
-- [ ] `raw-addons-image-accordion` — Image Accordion (free) — 12 blocks: layout ×12
-- [ ] `raw-addons-image-grid` — Image Grid (free) — 12 blocks: layout ×12
-- [ ] `raw-addons-card` — Card (free) — 3 blocks: layout ×3
-- [ ] `raw-addons-flip-box` — Flip Box (free) — 5 blocks: front_bg_slideshow_ken_burns_zoom_direction ×2, back_bg_slideshow_ken_burns_zoom_direction ×2, flip_direction ×2, flip_trigger ×2
-- [ ] `raw-addons-hot-spot` — Hot Spot (free) — 1 blocks: no variants
-- [ ] `raw-addons-gradient-heading` — Gradient Heading (free) — 1 blocks: no variants
-- [ ] `raw-addons-hover-box` — Hover Box (free) — 5 blocks: normal_bg_slideshow_ken_burns_zoom_direction ×2, hover_bg_slideshow_ken_burns_zoom_direction ×2, hover_effect ×3
-- [ ] `raw-addons-off-canvas` — Off Canvas (free) — 3 blocks: trigger_type ×3
-- [ ] `raw-addons-one-page-nav` — One Page Nav (free) — 2 blocks: nav_position ×2
-- [ ] `raw-addons-countdown` — Countdown (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-accordion` — Advanced Accordion (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-tab` — Advanced Tab (free) — 12 blocks: layout ×10, icon_position ×3
-- [ ] `raw-addons-light-box` — Light Box (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-dual-button` — Dual Button (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-feature-list` — Feature List (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-list-group` — List Group (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-timeline` — Timeline (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-breadcrumbs` — Breadcrumbs (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-review` — Review (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-step-flow` — Step Flow (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-logo-grid` — Logo Grid (free) — 11 blocks: layout ×10, grayscale ×2
-- [ ] `raw-addons-toc` — Table of Content (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-data-table` — Data Table (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-source-code` — Source Code (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-pdf-viewer` — PDF Viewer (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-age-gate` — Age Gate (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-calendly` — Calendly (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-google-map` — Advanced Google Map (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-animated-link` — Animated Link (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-creative-button` — Creative Button (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-super-button` — Super Button (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-title-tips` — Title Tips (free) — 11 blocks: layout ×10, trigger_type ×2
-- [ ] `raw-addons-fun-factor` — Fun Factor (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-text-scroll` — Text Scroll (free) — 10 blocks: layout ×10
+- [x] `raw-addons-team` — Team (free) — 12 blocks: layout ×12
+  - Fixed `_team.scss`: L3/L7 collapsed and overlapped the next element on mobile (Elementor's wrapping mobile container) — widget width = `--container-widget-width`, as Elementor's Video does.
+  - Fixed `_team.scss`: grid cards now equal height (L11 bios made uneven cards); L8 horizontal cards go single-column ≤1024 (its 720 rule lost to the base 2-col rule).
+  - Fixed `_team.scss`: `@media (hover: none)` shows L1/L3 social and the L7 bio on touch.
+  - Not tested: slider mode (`enable_slider`) — not a style variant.
+- [!] `raw-addons-partical` — Partical (pro) — 2 blocks: style ×2
+  - Open: both styles render an empty 0px div — `particlesJS` never loads. The particles.js lib (`assets/lib/particles/`) was deleted in `b1b8185` and the `particles` handle is registered nowhere.
+  - Needs a decision: restore the lib + handle, or port the widget to the tsparticles engine the Particles Background extension uses.
+  - Also: `id="particles-js"` is hard-coded (pro and free `Particals.php`), so a second instance on a page would never init — make it per-widget.
+- [x] `raw-addons-skill-bars` — Skill Bars (free) — 12 blocks: layout ×12
+  - Fixed `modules/skill-bars.js`: queried `.mew-sk-card` (old prefix) — no bar ever filled in any layout. Now `.rawadd-sk-card`; editor shows bars filled (no scroll-in there).
+  - Fixed `_skill-bars.scss`: L12 hexagons grew to full width at 1 column — capped at 220px, centred.
+  - Fixed `modules/particles.js`: guard missing `particlesJS` — its throw would stop every later frontend module (skill bars included) when a Partical widget is on the page.
+  - Default `columns` is 1, so L5/L8/L12 stack — by design. Tablet checked with visual-check only (same 1-col layout).
+- [x] `raw-addons-advanced-heading` — Advanced Heading (free) — 12 blocks: layout ×12
+  - Fixed `_advanced-heading.scss`: L9 number touched the text (90px pad vs ~88px "01") — pad 104px; ≤640px number 50px, pad 72px.
+  - L12 at mobile: visual-check only (looked at desktop/tablet).
+- [x] `raw-addons-image-accordion` — Image Accordion (free) — 12 blocks: layout ×12
+  - Fixed `_image-accordion.scss`: images covered only the top of each panel (`.elementor img{height:auto}`) — rule scoped under `.rawadd-ia`.
+  - Fixed `_image-accordion.scss`: L3 black wedges at slat edges — counter-skewed image wider, `max-width:none` (theme capped it).
+  - Fixed `_image-accordion.scss`: ≤640px panels stack vertically (L6 captions clipped at ~75px wide); L3 skew / L7 rotation undone there.
+  - Fixed `modules/image-accordion.js`: queried `.mew-ia` — click trigger never worked. Same `mew-` leftover fixed in `team-testimonial-slider.js` (Team/Testimonial slider mode never initialised) and `image-grid.js` (filter + popup).
+- [x] `raw-addons-image-grid` — Image Grid (free) — 12 blocks: layout ×12
+  - Fixed `_image-grid.scss`: img rule scoped under `.rawadd-ig` (`.elementor img{height:auto}` pattern).
+  - Fixed `_image-grid.scss`: L10 even items dropped 40px over the next row — row-gap +40px; L11 caption was clipped by the 4:3 link — ratio moved to the image.
+  - Fixed `ImageGrid.php`: phones got 3 columns of 97px — `columns` now has `mobile_default` 2 (+ a "1" option); the media rules were dead (lost to `{{WRAPPER}}`, one was self-referencing `min(3, var(--rawadd-cols))`).
+  - Fixed `_image-grid.scss`: L7 bento ≤640px uses 2 tracks (4 tracks were 70px slivers).
+  - Tablet: visual-check + geometry only. The 74 large picsum images paint slowly — force `loading=eager` and wait before screenshots.
+- [x] `raw-addons-card` — Card (free) — 3 blocks: layout ×3
+  - Fixed `Card.php`: template read `$settings` that render() never passed — image never printed, two PHP warnings per card. Now passes `settings` (and uses get_settings_for_display).
+  - Fixed `_card.scss`: badge stretched full width (card-body is a flex column) — `align-self: flex-start`.
+  - Test with image: settings JSON `{"image":{"id":66,"url":".../rawtest-a.png"},"badge_text":"New","link":{"url":"#"},"button_text":"Read More"}`.
+- [x] `raw-addons-flip-box` — Flip Box (free) — 5 blocks: front_bg_slideshow_ken_burns_zoom_direction ×2, back_bg_slideshow_ken_burns_zoom_direction ×2, flip_direction ×2, flip_trigger ×2
+  - Fixed `flip-box/default.php`: never flipped and showed the BACK face at rest — `prefix_class` puts `flip-direction-*`/`flip-trigger-*` on the Elementor wrapper, but SCSS + JS read them from `.raw-addons-flip-box`. Template now adds them to its root.
+  - Fixed `_flip-box.scss`: face title took the theme's dark heading colour (unreadable on the back) — `color: inherit`.
+  - Ken Burns direction blocks look the same as the default — they only act with a background slideshow (not a bug).
+  - Tablet: visual-check only.
+- [x] `raw-addons-hot-spot` — Hot Spot (free) — 1 blocks: no variants
+  - Fixed `_hot-spot.scss`: dots were 64×36 ovals — Astra pads every `<button>` 15px 30px; reset padding/box-shadow, sized icon svg.
+  - Fixed `Fns::get_template()` (found here): exposes `$settings` — 18 templates read it and silently ignored all settings. See RESUME.
+  - Mobile tooltips stay inside 375px (measured).
+- [x] `raw-addons-gradient-heading` — Gradient Heading (free) — 1 blocks: no variants
+  - Passes as is (desktop + mobile shot; tablet same single line). No changes.
+- [x] `raw-addons-hover-box` — Hover Box (free) — 5 blocks: normal_bg_slideshow_ken_burns_zoom_direction ×2, hover_bg_slideshow_ken_burns_zoom_direction ×2, hover_effect ×3
+  - Fixed `hover-box/default.php`: effect never applied (`prefix_class` on the wrapper, SCSS reads the root) — root now carries `hoverbox-effect-*`. Fade/slide-up/scale verified by computed transform/opacity.
+  - Fixed `_hover-box.scss`: inline-SVG icon unsized → giant black shape covering the box; title took the theme's dark heading colour on the purple hover face.
+  - Same svg sizing added to `_flip-box.scss` (`.face-icon`) — its defaults have no icon, so it never showed.
+  - Tablet: visual-check only.
+- [x] `raw-addons-off-canvas` — Off Canvas (free) — 3 blocks: trigger_type ×3
+  - Fixed `_off-canvas.scss` + template: trigger icon and close × were 0×0 inline SVGs (icon-only was an empty pill, close invisible); text-only looked like the button — `oc-trigger--{type}` class, square icon-only, link-style text-only.
+  - Fixed `_off-canvas.scss`: logged-in, the admin bar covered the panel's close button — panels offset by `--wp-admin--admin-bar--height`; close lost Astra's button shadow.
+  - Open/close verified (panel 960..1300 open, off-screen after close). Tablet: visual-check only.
+- [x] `raw-addons-one-page-nav` — One Page Nav (free) — 2 blocks: nav_position ×2
+  - Fixed `one-page-nav/default.php`: left/right never applied (`prefix_class` on the wrapper) — root now carries `opn-position-*`.
+  - Fixed `_one-page-nav.scss`: default white dots were invisible on light pages — thin dark ring (defaults left as they are).
+  - visual-check reports 0px: expected, the nav is position:fixed. Tablet not shot.
+- [x] `raw-addons-countdown` — Countdown (free) — 10 blocks: layout ×10
+  - Fixed `_countdown.scss`: L6 glassmorphism was white-on-white (invisible) — gives the layout a gradient backdrop like L5's dark panel.
+  - Fixed `_countdown.scss` + `Countdown.php`: phones wrapped units 3+1 with a dangling ":" — ≤480px one row, no separators; `box_min_width`/`box_gap` defaults removed (restated the SCSS and out-specified it).
+  - Tablet: visual-check only.
+- [x] `raw-addons-advanced-accordion` — Advanced Accordion (free) — 10 blocks: layout ×10
+  - Fixed `_advanced-accordion.scss`: every toggle chevron and item icon was a 0×0 inline SVG (no open/close indicator in any layout) — sized 1em/currentColor.
+  - L7 needs per-item icons to show its tiles: test with `items[].icon` set (fa-star/cog/paint-brush). Open/close verified (single-open). Tablet: visual-check only.
+  - Note: L2 "Plus / Minus" shows chevrons — the open/close icons are control defaults (chevron), not a layout bug.
+- [x] `raw-addons-advanced-tab` — Advanced Tab (free) — 12 blocks: layout ×10, icon_position ×3
+  - Fixed `advanced-tab/default.php`: icon position "top" never stacked (`prefix_class` on the wrapper) — root carries `tab-icon-*`.
+  - Fixed `_advanced-tab.scss`: tab icons were 0×0 inline SVGs; Astra button shadow reset.
+  - Fixed `AdvancedTab.php`: `nav_gap` default 4px out-specified L8's 1.5rem gap — default removed.
+  - Test with `tabs[].tab_icon` set. Tab switching verified. Mobile: 3 tabs wrap to 2 rows (acceptable). Tablet: visual-check only.
+- [x] `raw-addons-light-box` — Light Box (free) — 10 blocks: layout ×10
+  - Image layouts only render since the `Fns::get_template` `$settings` fix (template reads `$settings` for the trigger image).
+  - Fixed `_light-box.scss`: inline-SVG icons unsized — giant black triangles on L4/L6/L9, no overlay icon on L1/L2.
+  - Fixed `_light-box.scss`: L1/L2/L5/L8 share markup and rendered identically — L2 always-visible play button, L5 card + caption gradient, L8 framed 160px thumbnail. L9 neon got a dark fill (green on white was illegible).
+  - Open/close verified. Test data: `trigger_image` id 67 (the content image key is not `image` — lightbox showed the placeholder). Tablet: visual-check only.
+- [x] `raw-addons-dual-button` — Dual Button (free) — 10 blocks: layout ×10
+  - Fixed `_dual-button.scss`: icon svg sizing (L9 arrows); L10 neon button got a dark fill (green on white illegible).
+  - Hover states not exercised (static colour rules only). Tablet: visual-check only.
+- [x] `raw-addons-feature-list` — Feature List (free) — 10 blocks: layout ×10
+  - Fixed `_feature-list.scss`: L9 defined a per-item `$gradients` map but never applied it — looked identical to L5; now cycles per item.
+  - Fixed `FeatureList.php`: `icon_box_size` (40), `icon_size` (18), `row_gap` (16) defaults restated the SCSS and out-specified L5's 60px large icon and L7's gap 0 — removed (18px moved into SCSS).
+  - Icon svg sizing added. Desktop + mobile shot; tablet visual-check only.
+- [x] `raw-addons-list-group` — List Group (free) — 10 blocks: layout ×10
+  - Fixed `_list-group.scss`: item icons were 0×0 inline SVGs (L4 "Icon Left" showed no icons) — sized.
+  - Test with `items[].icon` + `items[].badge` set; the fixture has neither. Mobile shot (first 4 layouts), tablet visual-check only.
+- [x] `raw-addons-timeline` — Timeline (free) — 10 blocks: layout ×10
+  - Fixed `_timeline.scss`: L4 "Center Line" bunched every card on the left (flex, no widths) — 1fr|dot|1fr grid; phones (≤767) had no rules at all — L3/L4 fall back to the left line.
+  - Fixed `Timeline.php`: `line_width`/`dot_size`/`item_gap`/`line_color`/`dot_color` defaults restated the SCSS and overrode L5/L6/L8/L9/L10 (L9's purple dot rendered blue) — removed.
+  - Dot icon svg sized (L9 "Icon Centered" needs `items[].icon`; fixture has none). Tablet: visual-check only.
+- [x] `raw-addons-breadcrumbs` — Breadcrumbs (free) — 10 blocks: layout ×10
+  - Fixed `_breadcrumbs.scss`: home icon was a 0×0 inline SVG.
+  - Fixed `breadcrumbs/default.php`: L2 "Arrow", L3 "Chevron", L6 "Icon Separator" all used the control's default "/" and looked like L1 — they now get →, ›, » while the separator control is left at "/" (a custom separator still wins).
+  - Only 2 crumbs on the test page (Home / page). Tablet: visual-check only.
+- [x] `raw-addons-review` — Review (free) — 10 blocks: layout ×10
+  - Fixed `Review.php`: `columns` default '1' kept L9 "Grid Card" a single column; `star_size`/`avatar_size`/`card_gap`/`star_color` defaults restated the SCSS and overrode L2/L4/L8 sizes — removed.
+  - Fixed `_review.scss`: L2 "Avatar Left" put the author on the RIGHT (author is last in the markup) — grid; L5 bubble white-on-white looked like L1 — tinted bubble + tail; L9 3/2/1-column grid; L10 glass got a gradient backdrop; ≤640px L2 and L4 stack (text was a word per line).
+  - Tablet: not shot. The Chrome tab froze twice mid-run (site was fine) — reopen the tab if `vt()` times out.
+- [x] `raw-addons-step-flow` — Step Flow (free) — 10 blocks: layout ×10
+  - Fixed `StepFlow.php`: size/bg/colour/radius/connector defaults restated the SCSS and overrode L3/L7/L8/L10 (L7 circle blue-on-blue, L8 dash solid) — removed; controls now set `--sf-num`/`--sf-line`/`--sf-line-w`.
+  - Fixed `_step-flow.scss`: horizontal circles sat left of centred text — centred, connector absolutely spans circle to circle; L1 got its arrowhead; L3 outlined ring (was = L1); L5 alternating tinted cards (connector was invisible); L6 thick gradient track (was = L2); L10 number beside left-aligned text (wrapped a word per line); ≤767 horizontal layouts stack into a left vertical list.
+- [x] `raw-addons-logo-grid` — Logo Grid (free) — 11 blocks: layout ×10, grayscale ×2
+  - Fixed `_logo-grid.scss`: Grayscale switch did nothing — `prefix_class` lands on the Elementor wrapper, SCSS looked on the inner div (also kept off L10 Dark); L5 circles hugged the cell's left edge — centred; L9 ticker `gap` made the −50% loop jump — trailing margin instead.
+  - Fixed `logo-grid/default.php`: L9 ticker showed an empty band mid-loop with 6 logos — each half now repeats to ≥12 logos.
+  - Fixed `LogoGrid.php`: gap 20 / image height 60 defaults overrode L5/L7/L9 sizes — removed.
+  - Fixture logos have no image — test with `logos[].logo` = attachments 66–69. Not a style bug: the ticker's duplicate half is not `aria-hidden`.
+- [x] `raw-addons-toc` — Table of Content (free) — 10 blocks: layout ×10
+  - Fixed `_table-of-content.scss`: L9 pills nested sub-headings inside the parent pill — sub-lists flattened (`display: contents`), long pills ellipsised; L5 numbered only top level — nested `counters()` (1.1, 1.2); L10 header divider; theme box-shadow on the toggle button reset.
+  - Fixed `table-of-content/default.php` + `TableOfContent.php`: L10 "Collapsible" had no toggle unless the Collapsible switch was on (= L1) — L10 always collapsible, "Collapsed by Default" shown for it.
+  - The test page has no h2/h3, so every TOC hides itself — seed headings into the iframe and re-eval `assets/js/widgets/table-of-content.js`. Open (not style): in the editor the widget is invisible on a page without headings — no placeholder; L5 + "Show Numbers" double-numbers; L7 "Sidebar Fixed" is not sticky.
+- [x] `raw-addons-data-table` — Data Table (free) — 10 blocks: layout ×10
+  - Fixed `_data-table.scss`: Astra's `table, td, th { border }` grid showed on every layout (L4 "Minimal Lines" had vertical rules, last row open at the bottom) — widget resets borders, each layout sets its own; L1 = L2 (both striped) — L1 now row dividers; L9 gradient restarted per header cell — moved to `thead tr`; L10 glass invisible on white — gradient backdrop.
+  - Faint sub-pixel seams between solid header cells are Chrome antialiasing at fractional column widths, not borders. Not style: `tfoot` (Show Footer) has no styling in any layout.
+- [x] `raw-addons-source-code` — Source Code (free) — 10 blocks: layout ×10
+  - Fixed `_source-code.scss`: Astra's bare-`pre` light background/padding painted over every dark theme's body (L1/L3/L5–L9 code unreadable) — `.sc-pre` resets it; L10 "Minimal" hid the whole header and with it the Copy button — header now floats as just the button; L5–L9 differed only by a shade of near-black — each gets its palette's accent on the language label.
+  - Not style: Copy does nothing when `navigator.clipboard.writeText` rejects (e.g. in the test iframe) — no fallback or feedback. No syntax highlighting, so the "VS Code / Monokai / Dracula" themes are background + text colour only. Tablet: L1–L3, L9–L10 shot + checker.
+- [!] `raw-addons-pdf-viewer` — PDF Viewer (free) — 10 blocks: layout ×10
+  - Fixed `PdfViewer.php`: Height default 600px overrode L10's 80vh (L10 = L1) — removed (SCSS keeps 600px).
+  - Fixed `_pdf-viewer.scss`: L7 `perspective rotateX` resampled the embedded document (jagged text) — inset white floating card instead; L9 glass invisible on white — gradient backdrop, transparent footer.
+  - Open (product decision): L10 "Full Bleed" never bleeds — `--page-padding` is defined nowhere; true bleed needs `100vw`, which adds a horizontal scrollbar on classic-scrollbar systems.
+  - Test with `{"pdf_url":"http://test.local/wp-content/uploads/rawtest/pdf-stand-in.html","show_download":"yes"}` — a real PDF (`uploads/rawtest/rawtest.pdf`) loads Chrome's PDF viewer, which detaches/freezes the claude-in-chrome harness. Desktop shot on the page directly (1642px); mobile all blocks seen at top, tablet L5–L6 + checker.
+- [x] `raw-addons-age-gate` — Age Gate (free) — 10 blocks: layout ×10
+  - Fixed `_age-gate.scss`: L2/L8 title invisible (theme colours h2) — title inherits the card colour; theme box-shadow on the Exit button; L6/L10 bars squashed buttons into 2 lines and the disclaimer into a column — grid (text | buttons, disclaimer under), flush to the screen edge, stacked ≤767; L7 = L1 — logo/18+ badge on the card's top edge; editor: fixed overlays covered the whole canvas — previewed in place under `.elementor-editor-active`.
+  - Fixed `default.php`: L5 "DOB Picker" = L1 unless "Use DOB" was on — L5 always asks; L7 renders an `{min_age}+` badge when no logo. `AgeGate.php`: Enter button colour defaults overrode L9's red — removed.
+  - Test one overlay at a time in a viewport-sized iframe (they are `position: fixed`, so a tall iframe stretches them). A clicked Enter is remembered in sessionStorage per widget id — clear it, or the gate (also in the editor) stays hidden.
+- [!] `raw-addons-calendly` — Calendly (free) — 10 blocks: layout ×10
+  - Fixed `_calendly.scss`: L9 glass invisible on white — gradient backdrop; ≤480 L6/L9 padding 8px. `calendly/default.php`: inline `min-width:320px` overflowed the padded L9 wrapper at 375 — now `min(320px, 100%)` in SCSS.
+  - Open (product decision, same as PDF Viewer L10): L10 "Full Width" is only a taller L1 — `margin-inline: 0` does nothing; a real bleed needs `100vw`.
+  - The default URL embeds Calendly's 404 page — fine for frame styling; a real event page needs an account. Calendly frames paint late (8s+) in a background tab. Not style: the template prints Calendly's `widget.js` `<script>` once per widget.
+- [-] `raw-addons-advanced-google-map` — Advanced Google Map (free) — 10 blocks: layout ×10
+  - Not testable: needs a Google Maps API key (`api_key` setting) — without one every layout is an empty 420px canvas, so the map styles (L6–L9 JSON styles, L8 satellite) cannot be judged. Re-run with `'{"api_key":"…"}'` once a key exists.
+  - Seen without a key (not style): the red "API key is required" notice prints on the public frontend for visitors, under a blank 420px box — should be editor-only. L10 "Full Bleed" has the same undefined `--page-padding` as PDF Viewer / Calendly L10.
+  - Fixed `AdvancedGoogleMap.php`: `Height` default 420px restated the SCSS and overrode L10's 60vh — removed (blank-canvas heights confirmed: L10 now taller).
+- [x] `raw-addons-animated-link` — Animated Link (free) — 10 blocks: layout ×10
+  - Fixed `_animated-link.scss`: `.al-link { overflow: hidden }` clipped the −2px underline (L1/L2 hover showed nothing) and cut L5's glow into a hard box — removed; L7 "Clip Reveal" was invisible at rest (chars `clip-path`-ed away) — readable at rest, staggered accent recolour on hover; L10 shimmer band rested on the first letter — 300% gradient so it is off-screen at both ends.
+  - Fixed `AnimatedLink.php`: accent default painted `::before` solid for every layout — L8 "Border Draw" hover was an opaque blue box over the text — accent is now `--al-accent`, no default.
+  - Hover verified by real mouse hover at desktop; L10 sweep checked by pausing the animation at 400ms. Not style: L7 uses `str_split`, which breaks multibyte text into bytes.
+- [x] `raw-addons-creative-button` — Creative Button (free) — 10 blocks: layout ×10
+  - Fixed `_creative-button.scss`: `.cb-wrap` is the root, written as a descendant — never flex, so Alignment (default center) did nothing and every button sat left — `&.cb-wrap`; L1 skewed fill peeked in at rest — −110%; L3 bare text at rest — faint inset outline; L4 fixed 48px height mis-centred the text and L10 double-padded (span + size padding) — both stack their two labels in one grid cell, L4 swaps downward, L10 slides up and turns accent; L9 ring clipped by `overflow: hidden` — visible.
+  - Fixed `CreativeButton.php`: accent default painted `::before/::after` of every layout — now `--cb-accent`, no default; SCSS effect colours read it.
+  - All 10 hovered with the real mouse at desktop; L7 ripple adds `is-rippling` on click.
+- [x] `raw-addons-super-button` — Super Button (free) — 10 blocks: layout ×10
+  - Fixed `SuperButton.php` (+ `FunFactor.php`): icon default used library `'solid'`, which Elementor does not know, so Font Awesome was never enqueued and every icon was blank (L3 split had an empty slot, L8 an empty icon button) — `'fa-solid'`; `super-button/default.php` maps saved `solid/regular/brands` to `fa-*` so existing widgets heal too.
+  - Fixed `_super-button.scss`: the inline-SVG icon was unsized (huge, black, wrapped the label) — 1em, `currentColor`, raised above L6's ripple fill; L10 banner stacks ≤600.
+  - Hovered L5/L6/L8 with the mouse; all others rest-checked at 3 viewports.
+- [x] `raw-addons-title-tips` — Title Tips (free) — 11 blocks: layout ×10, trigger_type ×2
+  - Fixed `_title-tips.scss`: every tooltip shrank to ~70px (absolute at `left:50%` of a tiny inline trigger) and wrapped every other word — `width: max-content`; CSS `:hover` also opened the "click" trigger variant — tooltips open only on `.is-visible` (JS adds it on hover or click); L6 glass white-on-white — frosted dark glass; L8 "Neon" = L1 — cyan neon border/glow.
+  - Fixed `title-tips.js`: tooltips on triggers near the screen edge ran off it (all of them at 375/768) — `keepInViewport()` slides top/bottom tips by `--tt-shift` (arrow stays on the trigger) and flips L3/L4 sides; the click handler now goes through `show()`. `TitleTips.php`: Max Width default 220 overrode L10's 320 — removed.
+  - Verified: real mouse hover (L1), click variant ignores hover / opens on click / closes on outside click. Checker's remaining flag is the open tooltip extending above its block — expected for a popup.
+- [x] `raw-addons-fun-factor` — Fun Factor (free) — 10 blocks: layout ×10
+  - Fixed `_fun-factor.scss`: the icon (inline SVG) collapsed to 0×0 in its flex wrapper, so no layout showed one — L2 "Icon + Number Card" and L3 "Inline" lost their point — sized 1em, `currentColor`; L6 terminal prompt inherited centre alignment — left. (`FunFactor.php` icon library `solid` → `fa-solid` was fixed in the Super Button run.)
+  - Counters animate on scroll-in with rAF, which crawls in a background tab — set `.ff-number` text by hand to judge the final width (250 fits L10 at 375). L5's ring always ends full (it fills to `current / end`): decorative, not a percentage.
+- [x] `raw-addons-text-scroll` — Text Scroll (free) — 10 blocks: layout ×10
+  - Fixed `_text-scroll.scss`: each `.ts-inner` is one copy but animated `-50%` of its own width — every loop jumped (end frame ≠ start) — `-100%` for left/right/up; L9 "Stacked Rows" rendered one row — two rows, the second 1.5× slower.
+  - Fixed `text-scroll/default.php`: 5 items made an 875px copy in a 1140px track, so the loop showed an empty band — repeat to ≥12 items per copy, `--ts-speed` scaled by the repeat so the configured speed holds; L9 renders two tracks. `TextScroll.php`: Gap default 60 overrode L3's 0 (vertical items off-centre) and L4's 80 — removed.
+  - Verified seamless by pausing every animation at 0% and 99.95% of its duration — identical frames.
 - [ ] `raw-addons-scrolling-image` — Scrolling Image (free) — 12 blocks: layout ×10, direction ×3
 - [ ] `raw-addons-image-hover-effect` — Image Hover Effect (free) — 10 blocks: layout ×10
 - [ ] `raw-addons-image-swap` — Image Swap (free) — 10 blocks: layout ×10

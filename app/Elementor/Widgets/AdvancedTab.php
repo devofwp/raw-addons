@@ -207,7 +207,7 @@ class AdvancedTab extends ElementorBase {
 				'label'      => esc_html__( 'Tab Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 4 ],
+				// no default: it restated the SCSS 4px and overrode per-layout gaps (L8's 1.5rem)
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-advanced-tab .at-nav' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);

@@ -25,12 +25,6 @@
     }
   }
 
-  // Grayscale option
-  &[class*="lg-grayscale-yes"] .lg-item img {
-    filter: grayscale(100%);
-    opacity: .6;
-    &:hover { filter: none; opacity: 1; }
-  }
 
   // Style 1 — Simple Grid (default)
 
@@ -62,6 +56,7 @@
 
   // Style 5 — Circular Frame
   &.layout-5 .lg-item {
+    justify-self: center;
     width: 80px;
     height: 80px;
     border-radius: 50%;
@@ -104,15 +99,17 @@
   // Style 9 — Ticker Scroll
   &.layout-9 {
     overflow: hidden;
+    // Spacing is a trailing margin, not `gap`, so the two halves are exactly
+    // equal and the -50% loop has no jump.
     .lg-ticker-track {
       display: flex;
-      gap: 40px;
       animation: raw-lg-ticker 20s linear infinite;
       width: max-content;
     }
     .lg-item {
       flex-shrink: 0;
       padding: 8px;
+      margin-right: 40px;
       img { max-height: 50px; }
     }
     &:hover .lg-ticker-track { animation-play-state: paused; }
@@ -125,6 +122,17 @@
     padding: 24px;
     .lg-item img { filter: brightness(0) invert(1); opacity: .7; &:hover { opacity: 1; } }
   }
+}
+
+// Grayscale switch — its prefix_class lands on the Elementor widget wrapper.
+// Not on Dark (layout-10), whose white-silhouette filter it would replace.
+.lg-grayscale-yes .raw-addons-logo-grid:not(.layout-10) .lg-item img {
+  filter: grayscale(100%);
+  opacity: .6;
+}
+.lg-grayscale-yes .raw-addons-logo-grid:not(.layout-10) .lg-item:hover img {
+  filter: none;
+  opacity: 1;
 }
 
 @keyframes raw-lg-ticker {

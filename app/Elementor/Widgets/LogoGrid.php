@@ -154,7 +154,6 @@ class LogoGrid extends ElementorBase {
 				'label'      => esc_html__( 'Gap', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 20 ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-logo-grid .lg-grid' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -175,7 +174,6 @@ class LogoGrid extends ElementorBase {
 				'label'      => esc_html__( 'Logo Max Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 60 ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-logo-grid .lg-item img' => 'max-height: {{SIZE}}{{UNIT}};' ],
 			]
 		);

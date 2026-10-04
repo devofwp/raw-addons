@@ -1,8 +1,10 @@
 export function init() {
-    const cards = document.querySelectorAll('.mew-sk-card');
+    const cards = document.querySelectorAll('.rawadd-sk-card');
     if (!cards.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    // editor preview: show the values; the scroll-in animation never fires there
+    const editMode = window.elementorFrontend?.isEditMode?.();
+    if (editMode || !('IntersectionObserver' in window)) {
         cards.forEach((c) => c.classList.add('is-visible'));
         return;
     }

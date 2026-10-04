@@ -534,7 +534,7 @@ class Card extends ElementorBase {
 	}
 
 	protected function render() {
-		$data = $this->get_settings();
+		$data = $this->get_settings_for_display();
 		Fns::get_template( 'elementor/card/default', $data );
 	}
 }

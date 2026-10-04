@@ -40,6 +40,10 @@
 		.icon-close { display: block; }
 	}
 
+	// Elementor's inline-SVG icons have no size of their own — rendered 0×0
+	.acc-toggle-icon svg,
+	.acc-item-icon svg { display: block; width: 1em; height: 1em; fill: currentColor; }
+
 	.acc-item.is-open .acc-toggle-icon {
 		.icon-open  { display: block; }
 		.icon-close { display: none; }

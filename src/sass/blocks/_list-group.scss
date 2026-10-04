@@ -1,5 +1,8 @@
 // List Group Widget
 .raw-addons-list-group {
+	// Elementor's inline-SVG icons have no size of their own (render 0×0)
+	.lg-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
 	display: flex;
 	flex-direction: column;
 

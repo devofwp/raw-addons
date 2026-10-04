@@ -1,5 +1,8 @@
 // Dual Button Widget
 .raw-addons-dual-button {
+	// Elementor's inline-SVG icons have no size of their own (render 0×0)
+	.db-btn-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
 	display: inline-flex;
 	flex-wrap: wrap;
 	gap: 12px;
@@ -143,11 +146,11 @@
 	// ── Style 10 — Neon + Minimal ─────────────────────────────────────────────
 	&.layout-10 {
 		.db-btn-a {
-			background: transparent;
+			background: #0d0d0d; // neon green on a white page was barely legible
 			color: #00ff96;
 			border-color: #00ff96;
 			box-shadow: 0 0 10px rgba(0,255,150,.3), inset 0 0 10px rgba(0,255,150,.05);
-			&:hover { background: rgba(0,255,150,.1); box-shadow: 0 0 20px rgba(0,255,150,.6); }
+			&:hover { background: #10261c; box-shadow: 0 0 20px rgba(0,255,150,.6); }
 		}
 		.db-btn-b {
 			background: transparent;

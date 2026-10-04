@@ -145,7 +145,6 @@ class TextScroll extends ElementorBase {
 				'label'      => esc_html__( 'Gap Between Items', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => [ 'px' => [ 'min' => 10, 'max' => 200 ] ],
-				'default'    => [ 'size' => 60 ],
 				'selectors'  => [ '{{WRAPPER}} .ts-item' => 'padding-inline-end: {{SIZE}}px;' ],
 			]
 		);

@@ -20,7 +20,8 @@
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 ?>
-<div class="raw-addons-hover-box">
+<?php // prefix_class puts this on the Elementor wrapper; the SCSS reads it from this root ?>
+<div class="raw-addons-hover-box hoverbox-effect-<?php echo esc_attr( $hover_effect ?? 'fade' ); ?>">
 
 	<!-- Normal State -->
 	<div class="hb-state hb-normal">

@@ -110,7 +110,6 @@ class PDFViewer extends ElementorBase {
 				'label'      => esc_html__( 'Height (px)', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
-				'default'    => [ 'size' => 600, 'unit' => 'px' ],
 				'range'      => [ 'px' => [ 'min' => 200, 'max' => 1600 ] ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-pdf-viewer .pv-frame' => 'height: {{SIZE}}{{UNIT}};' ],
 			]

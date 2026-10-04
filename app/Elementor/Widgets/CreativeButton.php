@@ -175,10 +175,8 @@ class CreativeButton extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Accent / Effect Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#3b82f6',
 				'selectors' => [
-					'{{WRAPPER}} .cb-btn::before' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} .cb-btn::after'  => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+					'{{WRAPPER}} .cb-btn' => '--cb-accent: {{VALUE}};',
 				],
 			]
 		);

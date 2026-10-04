@@ -162,6 +162,11 @@
 
 	// ── Style 6 — Glassmorphism ─────────────────────────────────────────────────
 	&.layout-6 {
+		// glass needs something behind it: white-on-white was invisible on a plain page
+		background: linear-gradient(135deg, #6366f1, #a855f7 55%, #ec4899);
+		padding: 1.5rem;
+		border-radius: 16px;
+
 		.cd-item {
 			background: rgba(255,255,255,.15);
 			backdrop-filter: blur(12px);
@@ -277,5 +282,26 @@
 			opacity: .2;
 			padding-top: .25rem;
 		}
+	}
+}
+
+// Phones: four units wrapped 3 + 1 and left a ":" dangling at a row end.
+// Keep one row — units share the width, separators drop out.
+@media (max-width: 480px) {
+	.raw-addons-countdown {
+		--cd-number-size: 1.6rem;
+		--cd-gap: .4rem;
+
+		.cd-items { flex-wrap: nowrap; }
+		.cd-sep { display: none; }
+		.cd-label { font-size: .6rem; letter-spacing: .04em; }
+
+		// [class*=…] lifts this over the per-layout min-width/width rules
+		&[class*="layout-"] .cd-item {
+			flex: 1 1 0;
+			min-width: 0;
+			padding: .6rem .2rem;
+		}
+		&.layout-2 .cd-item { width: auto; height: auto; aspect-ratio: 1; }
 	}
 }

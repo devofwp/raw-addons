@@ -22,7 +22,7 @@ $close_overlay  = 'yes' === $close_on_overlay ? 'yes' : 'no';
 	id="<?php echo esc_attr( $uid ); ?>">
 
 	<!-- Trigger -->
-	<button class="oc-trigger" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid ); ?>-panel" type="button">
+	<button class="oc-trigger oc-trigger--<?php echo esc_attr( $trigger_type ); ?>"<?php echo 'icon-only' === $trigger_type ? ' aria-label="' . esc_attr( $trigger_text ?: __( 'Open menu', 'raw-addons' ) ) . '"' : ''; ?> aria-expanded="false" aria-controls="<?php echo esc_attr( $uid ); ?>-panel" type="button">
 		<?php if ( 'button' === $trigger_type || 'icon-only' === $trigger_type ) : ?>
 			<?php if ( ! empty( $trigger_icon['value'] ) && 'before' === ( $trigger_icon_position ?? 'before' ) ) : ?>
 				<span class="oc-trigger-icon">

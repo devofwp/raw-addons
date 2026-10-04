@@ -21,6 +21,26 @@
 			display: inline-flex;
 			align-items: center;
 			i, svg { font-size: 1em; }
+			// Elementor's inline-SVG icons have no size of their own (rendered 0×0)
+			svg { width: 1em; height: 1em; fill: currentColor; }
+		}
+
+		&.oc-trigger--icon-only {
+			padding: 0;
+			width: 42px;
+			height: 42px;
+			justify-content: center;
+			font-size: 18px;
+		}
+
+		&.oc-trigger--text-only {
+			padding: 0;
+			border: 0;
+			background: none;
+			color: #6c63ff;
+			text-decoration: underline;
+			text-underline-offset: 4px;
+			&:hover { background: none; color: darken(#6c63ff, 12%); }
 		}
 	}
 
@@ -49,6 +69,11 @@
 		&.pos-right { top: 0; right: 0; bottom: 0; width: 340px; transform: translateX(100%); }
 		&.pos-top    { top: 0; left: 0; right: 0; height: auto; min-height: 200px; transform: translateY(-100%); }
 		&.pos-bottom { bottom: 0; left: 0; right: 0; height: auto; min-height: 200px; transform: translateY(100%); }
+
+		// logged-in: the fixed admin bar (z 99999) covered the close button
+		.admin-bar &.pos-left,
+		.admin-bar &.pos-right,
+		.admin-bar &.pos-top { top: var(--wp-admin--admin-bar--height, 32px); }
 	}
 
 	.oc-close {
@@ -61,7 +86,9 @@
 		line-height: 1;
 		color: inherit;
 		transition: opacity 0.2s;
+		box-shadow: none; // Astra gives every <button> a shadow — drew a box round the ×
 		&:hover { opacity: 0.6; }
+		svg { width: 1em; height: 1em; fill: currentColor; display: block; } // was 0×0
 	}
 
 	.oc-content {

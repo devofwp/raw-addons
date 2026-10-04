@@ -36,9 +36,13 @@ $ticker = 'layout-9' === $layout;
 			}
 			$logo_markup .= '</div>';
 		}
+		// Each half must be wider than the container or the loop shows an empty
+		// band, so short lists are repeated to at least 12 logos per half.
+		$repeat = $logos ? (int) ceil( 12 / count( $logos ) ) : 1;
+		$half   = str_repeat( $logo_markup, $repeat );
 		// Output twice for seamless infinite ticker
-		echo $logo_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo $logo_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $half; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $half; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>
 	</div>
 	<?php else : ?>

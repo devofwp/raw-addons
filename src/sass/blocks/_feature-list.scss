@@ -1,5 +1,8 @@
 // Feature List Widget
 .raw-addons-feature-list {
+	// Elementor's inline-SVG icons have no size of their own (render 0×0)
+	.fl-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 16px;
@@ -16,6 +19,7 @@
 		place-items: center;
 		width: 40px;
 		height: 40px;
+		font-size: 18px; // icon size — was the icon_size control default
 		border-radius: 8px;
 	}
 
@@ -193,6 +197,13 @@
 			background: linear-gradient(135deg, #667eea, #764ba2);
 			color: #fff;
 			box-shadow: 0 3px 10px rgba(0,0,0,.15);
+		}
+
+		// the per-item gradients were defined but never applied — L9 looked exactly like L5
+		@each $i, $g in $gradients {
+			.fl-item:nth-child(5n + #{$i}) .fl-icon-wrap {
+				background: linear-gradient(nth($g, 1), nth($g, 2), nth($g, 3));
+			}
 		}
 	}
 

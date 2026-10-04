@@ -109,7 +109,7 @@ class StepFlow extends ElementorBase {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .sf-step-num' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} {{CURRENT_ITEM}} .sf-connector' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} {{CURRENT_ITEM}}' => '--sf-line: {{VALUE}};',
 				],
 			]
 		);
@@ -146,8 +146,7 @@ class StepFlow extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Color', 'raw-addons' ),
-				'default'   => '#e5e7eb',
-				'selectors' => [ '{{WRAPPER}} .raw-addons-step-flow .sf-connector' => 'background-color: {{VALUE}};' ],
+				'selectors' => [ '{{WRAPPER}} .raw-addons-step-flow' => '--sf-line: {{VALUE}};' ],
 			]
 		);
 
@@ -157,10 +156,8 @@ class StepFlow extends ElementorBase {
 				'label'      => esc_html__( 'Thickness', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 2 ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-step-flow.horizontal .sf-connector' => 'height: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .raw-addons-step-flow.vertical .sf-connector'   => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-step-flow' => '--sf-line-w: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -183,9 +180,8 @@ class StepFlow extends ElementorBase {
 				'label'      => esc_html__( 'Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 44 ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-step-flow .sf-step-num' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-step-flow' => '--sf-num: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -195,7 +191,6 @@ class StepFlow extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Background', 'raw-addons' ),
-				'default'   => '#3b82f6',
 				'selectors' => [ '{{WRAPPER}} .raw-addons-step-flow .sf-step-num' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -205,7 +200,6 @@ class StepFlow extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Text / Icon Color', 'raw-addons' ),
-				'default'   => '#fff',
 				'selectors' => [ '{{WRAPPER}} .raw-addons-step-flow .sf-step-num' => 'color: {{VALUE}};' ],
 			]
 		);
@@ -216,10 +210,6 @@ class StepFlow extends ElementorBase {
 				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
-				'default'    => [
-					'top' => '50', 'right' => '50', 'bottom' => '50', 'left' => '50',
-					'unit' => '%', 'isLinked' => true,
-				],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-step-flow .sf-step-num' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);

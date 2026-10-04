@@ -23,7 +23,8 @@ $enter_text  = $enter_text ?? 'I am 18 or older — Enter';
 $exit_text   = $exit_text ?? 'I am under 18 — Exit';
 $redirect    = $redirect_url['url'] ?? 'https://google.com';
 $min_age     = absint( $min_age ?? 18 );
-$use_dob     = $use_dob ?? '';
+// Style 5 is the date-of-birth style, so it always asks for one.
+$use_dob     = 'layout-5' === $layout ? 'yes' : ( $use_dob ?? '' );
 $remember    = $remember ?? 'session';
 $disclaimer  = $disclaimer ?? '';
 $logo_url    = $logo['url'] ?? '';
@@ -50,6 +51,8 @@ $cfg = wp_json_encode( [
 			<div class="ag-logo">
 				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php esc_attr_e( 'Logo', 'raw-addons' ); ?>">
 			</div>
+			<?php elseif ( 'layout-7' === $layout ) : ?>
+			<div class="ag-logo ag-logo-badge" aria-hidden="true"><?php echo esc_html( $min_age . '+' ); ?></div>
 			<?php endif; ?>
 
 			<?php if ( $title ) : ?>

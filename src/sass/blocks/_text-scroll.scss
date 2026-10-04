@@ -47,9 +47,11 @@
 	&.ts-pause-hover:hover .ts-inner { animation-play-state: paused; }
 
 	// ── Animations ──
-	@keyframes ts-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-	@keyframes ts-scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-	@keyframes ts-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+	// Each .ts-inner is ONE copy and the two copies move together, so a seamless
+	// loop shifts each by its own full width (-100%); -50% jumped every cycle.
+	@keyframes ts-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+	@keyframes ts-scroll-right { 0% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
+	@keyframes ts-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
 
 	// ── Layout variations ──
 
@@ -136,7 +138,9 @@
 		flex-direction: column;
 		gap: 4px;
 		.ts-track { background-color: #f8fafc; padding: 10px 0; border-radius: 6px; }
-		.ts-track + .ts-track { margin-top: 4px; }
+		.ts-track { width: 100%; }
+		// Second row drifts at a different pace, so the rows don't move in lockstep.
+		.ts-track + .ts-track .ts-inner { animation-duration: calc(var(--ts-speed, 20s) * 1.5); }
 	}
 
 	// Layout 10 — News Label ticker

@@ -10,6 +10,11 @@
 use Elementor\Icons_Manager;
 
 $sep = ! empty( $separator ) ? $separator : '/';
+// Layouts named for their separator only get it while the control is left at the default '/'.
+$layout_seps = [ 'layout-2' => '→', 'layout-3' => '›', 'layout-6' => '»' ];
+if ( '/' === $sep && isset( $layout_seps[ $layout ?? '' ] ) ) {
+	$sep = $layout_seps[ $layout ];
+}
 ?>
 <div class="raw-addons-breadcrumbs <?php echo esc_attr( $layout ); ?>">
 	<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'raw-addons' ); ?>">

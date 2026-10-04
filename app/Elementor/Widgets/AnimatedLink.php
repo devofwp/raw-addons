@@ -160,10 +160,8 @@ class AnimatedLink extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Accent / Effect Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#3b82f6',
 				'selectors' => [
-					'{{WRAPPER}} .al-link::after'  => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} .al-link::before' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+					'{{WRAPPER}} .al-link' => '--al-accent: {{VALUE}};',
 				],
 			]
 		);

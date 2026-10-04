@@ -36,7 +36,8 @@
 	flex: 4 1 0;
 }
 
-.rawadd-ia-img {
+/* scoped: Elementor's `.elementor img { height:auto }` (0,1,1) would win */
+.rawadd-ia .rawadd-ia-img {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -122,7 +123,8 @@
 .rawadd-ia-l3 .rawadd-ia-content {
 	transform: skewX(8deg);
 }
-.rawadd-ia-l3 .rawadd-ia-img { width: calc(100% + 60px); left: -30px; }
+/* 8deg over 480px shifts the corners ~34px; cover that with margin */
+.rawadd-ia-l3 .rawadd-ia-img { width: calc(100% + 120px); max-width: none; left: -60px; }
 
 
 /* =========================================================
@@ -291,4 +293,21 @@
 .rawadd-ia[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-content {
 	opacity: 1;
 	transform: translateY(0);
+}
+
+/* =========================================================
+   Phones: four side-by-side panels are ~75px wide and clip
+   captions — stack them like L2, and undo the skew/rotation
+   that only work sideways.
+   ========================================================= */
+@media (max-width: 640px) {
+	.rawadd-ia {
+		flex-direction: column;
+		height: calc(var(--rawadd-height) * 1.4);
+	}
+	.rawadd-ia-l3 { padding: 0; gap: 8px; }
+	.rawadd-ia-l3 .rawadd-ia-item,
+	.rawadd-ia-l3 .rawadd-ia-content { transform: none; margin: 0; }
+	.rawadd-ia-l3 .rawadd-ia-img { transform: none; width: 100%; left: 0; }
+	.rawadd-ia-l7 .rawadd-ia-title { writing-mode: horizontal-tb; transform: none; }
 }

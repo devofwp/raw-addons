@@ -67,8 +67,14 @@
     span { display: block; padding: 0 10px; }
   }
 
+  // Themes style a bare `pre` (Astra: light background, 1.6em padding, margin),
+  // which painted over every dark theme's body.
   .sc-pre {
     margin: 0; padding: 16px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    max-width: none;
     overflow: auto; flex: 1;
     &.has-line-numbers { padding-left: 16px; }
     code {
@@ -122,6 +128,7 @@
     .sc-header { background: #1e1e1e; }
     .sc-body { background: #1e1e1e; }
     .sc-pre code { color: #d4d4d4; }
+    .sc-lang-label { color: #569cd6; }
     .sc-line-numbers { background: #1e1e1e; color: #858585; }
   }
 
@@ -130,6 +137,7 @@
     .sc-header { background: #1b2b34; }
     .sc-body { background: #1b2b34; }
     .sc-pre code { color: #cdd3de; }
+    .sc-lang-label { color: #5fb3b3; }
   }
 
   // Style 7 — Monokai
@@ -137,13 +145,15 @@
     .sc-header { background: #272822; }
     .sc-body { background: #272822; }
     .sc-pre code { color: #f8f8f2; }
+    .sc-lang-label { color: #a6e22e; }
   }
 
   // Style 8 — Dracula
   &.layout-8 {
-    .sc-header { background: #282a36; }
+    .sc-header { background: #21222c; }
     .sc-body { background: #282a36; }
     .sc-pre code { color: #f8f8f2; }
+    .sc-lang-label { color: #bd93f9; }
   }
 
   // Style 9 — Solarized
@@ -151,17 +161,25 @@
     .sc-header { background: #073642; }
     .sc-body { background: #002b36; }
     .sc-pre code { color: #93a1a1; }
+    .sc-lang-label { color: #b58900; }
   }
 
-  // Style 10 — Minimal
+  // Style 10 — Minimal: no title bar, the copy button floats top-right
   &.layout-10 {
+    position: relative;
     border: 1px solid #e5e7eb;
-    .sc-header { display: none; }
+    .sc-header {
+      position: absolute;
+      top: 10px; right: 10px;
+      z-index: 1;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .sc-header-dots, .sc-lang-label { display: none; }
     .sc-body { background: #f9fafb; }
     .sc-pre { padding: 20px; code { color: #374151; } }
     .sc-copy-btn {
-      position: absolute;
-      top: 10px; right: 10px;
       background: #f1f5f9;
       border-color: #e2e8f0;
       color: #374151;

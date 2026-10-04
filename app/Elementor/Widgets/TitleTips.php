@@ -225,7 +225,6 @@ class TitleTips extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 100, 'max' => 400 ] ],
-				'default'    => [ 'size' => 220 ],
 				'selectors'  => [ '{{WRAPPER}} .tt-box' => 'max-width: {{SIZE}}px;' ],
 			]
 		);

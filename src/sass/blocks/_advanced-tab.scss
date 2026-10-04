@@ -19,6 +19,11 @@
 		font-size: inherit;
 		font-family: inherit;
 		transition: background .2s, color .2s;
+		box-shadow: none; // Astra gives every <button> a shadow
+
+		.at-tab-icon { display: inline-flex; }
+		// Elementor's inline-SVG icons have no size of their own (0×0)
+		.at-tab-icon svg { width: 1em; height: 1em; fill: currentColor; }
 
 		&:focus-visible {
 			outline: 2px solid currentColor;

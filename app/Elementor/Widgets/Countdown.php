@@ -274,7 +274,7 @@ class Countdown extends ElementorBase {
 				'label'      => esc_html__( 'Box Min Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 80 ],
+				// no default: it restated the SCSS (80px) at higher specificity and blocked the phone layout
 				'range'      => [ 'px' => [ 'min' => 40, 'max' => 240 ] ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-countdown .cd-item' => 'min-width: {{SIZE}}{{UNIT}};' ],
 			]
@@ -306,7 +306,7 @@ class Countdown extends ElementorBase {
 				'label'      => esc_html__( 'Gap Between Items', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 16 ],
+				// no default: same as the SCSS --cd-gap, and it blocked the phone layout
 				'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-countdown .cd-items' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]

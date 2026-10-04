@@ -14,7 +14,8 @@ $active_idx  = max( 1, (int) ( $default_active ?? 1 ) ) - 1;
 $base_id     = uniqid( 'at-' );
 $icon_pos    = $icon_position ?? 'before';
 ?>
-<div class="raw-addons-advanced-tab <?php echo esc_attr( $layout ); ?>">
+<?php // prefix_class puts tab-icon-* on the Elementor wrapper; the SCSS reads it from this root ?>
+<div class="raw-addons-advanced-tab <?php echo esc_attr( $layout ); ?> tab-icon-<?php echo esc_attr( $icon_pos ); ?>">
 
 	<div class="at-nav" role="tablist">
 		<?php foreach ( ( $tabs ?? [] ) as $idx => $tab ) :

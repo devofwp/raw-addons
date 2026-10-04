@@ -44,11 +44,13 @@
 
 	.face-icon {
 		margin-bottom: 16px;
-		i { font-size: 40px; line-height: 1; }
+		i, svg { font-size: 40px; line-height: 1; }
+		svg { width: 1em; height: 1em; fill: currentColor; } // Elementor inline-SVG icons
 		img { max-width: 60px; height: auto; }
 	}
 
 	.face-title {
+		color: inherit; // themes colour headings dark — unreadable on the dark back face
 		font-size: 20px;
 		font-weight: 700;
 		margin: 0 0 10px;

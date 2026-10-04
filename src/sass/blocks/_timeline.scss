@@ -38,6 +38,9 @@
 		box-shadow: 0 0 0 2px #e5e7eb;
 		font-size: .6rem;
 		color: #fff;
+
+		// Elementor's inline-SVG icons have no size of their own (0×0)
+		svg { width: 1em; height: 1em; fill: currentColor; }
 	}
 
 	.tl-content {
@@ -102,23 +105,26 @@
 	&.layout-4 {
 		&::before { left: 50%; transform: translateX(-50%); }
 
+		// symmetric 1fr | dot | 1fr keeps the dot on the 50% line and gives each side
+		// half the width (flex left every card bunched on the left)
 		.tl-item {
-			display: flex;
-			gap: 24px;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			column-gap: 24px;
 			padding-left: 0;
-			align-items: flex-start;
+			align-items: start;
 		}
 
 		.tl-dot-wrap {
 			position: relative;
 			left: auto;
-			top: auto;
-			flex-shrink: 0;
-			order: 2;
+			top: .3rem;
+			grid-column: 2;
+			grid-row: 1;
 		}
 
-		.tl-item:nth-child(even) .tl-content { order: 3; }
-		.tl-item:nth-child(odd)  .tl-content { order: 1; text-align: right; }
+		.tl-item:nth-child(odd)  .tl-content { grid-column: 1; grid-row: 1; text-align: right; }
+		.tl-item:nth-child(even) .tl-content { grid-column: 3; grid-row: 1; }
 	}
 
 	// ── Style 5 — Minimal Dots ─────────────────────────────────────────────────
@@ -243,5 +249,34 @@
 		.tl-date  { margin-bottom: 0; }
 		.tl-title { margin-bottom: 0; }
 		.tl-body  { display: none; }
+	}
+}
+
+// Phones: the centred layouts (L3 alternating, L4 centre line) split into two
+// ~150px columns — fall back to the left-line layout.
+@media (max-width: 767px) {
+	.raw-addons-timeline {
+		&.layout-3::before,
+		&.layout-4::before { left: 7px; transform: none; }
+
+		&.layout-3 {
+			.tl-item,
+			.tl-item.tl-left,
+			.tl-item.tl-right {
+				width: auto;
+				margin: 0;
+				padding: 0 0 0 36px;
+				text-align: left;
+			}
+			.tl-dot-wrap,
+			.tl-item.tl-right .tl-dot-wrap { left: 0; right: auto; }
+		}
+
+		&.layout-4 {
+			.tl-item { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; }
+			.tl-dot-wrap { grid-column: 1; }
+			.tl-item:nth-child(odd) .tl-content,
+			.tl-item:nth-child(even) .tl-content { grid-column: 2; text-align: left; }
+		}
 	}
 }

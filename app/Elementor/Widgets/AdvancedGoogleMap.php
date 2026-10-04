@@ -130,7 +130,6 @@ class AdvancedGoogleMap extends ElementorBase {
 				'label'      => esc_html__( 'Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
-				'default'    => [ 'size' => 420, 'unit' => 'px' ],
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-advanced-google-map .agm-canvas' => 'height: {{SIZE}}{{UNIT}};' ],
 			]
 		);

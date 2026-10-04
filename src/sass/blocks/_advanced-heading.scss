@@ -164,7 +164,7 @@
 /* =========================================================
    L9 — Number Prefix
    ========================================================= */
-.rawadd-ah-l9 { padding-left: 90px; min-height: 80px; }
+.rawadd-ah-l9 { padding-left: 104px; min-height: 80px; }
 .rawadd-ah-l9 .rawadd-ah-num {
 	position: absolute;
 	left: 0;
@@ -174,6 +174,10 @@
 	line-height: 1;
 	color: transparent;
 	-webkit-text-stroke: 1.5px var(--rawadd-accent);
+}
+@media (max-width: 640px) {
+	.rawadd-ah-l9 { padding-left: 72px; min-height: 56px; }
+	.rawadd-ah-l9 .rawadd-ah-num { font-size: 50px; top: -4px; }
 }
 
 

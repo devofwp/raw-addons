@@ -24,6 +24,7 @@
   .toc-toggle {
     background: none;
     border: none;
+    box-shadow: none;
     cursor: pointer;
     padding: 4px;
     color: inherit;
@@ -94,12 +95,12 @@
     background: #fff;
   }
 
-  // Style 5 — Numbered (CSS counters)
+  // Style 5 — Numbered (nested CSS counters: 1., 1.1., 1.2., 2. …)
   &.layout-5 {
-    counter-reset: toc-counter;
-    .toc-list > li { counter-increment: toc-counter; }
-    .toc-list > li > a::before {
-      content: counter(toc-counter) '. ';
+    .toc-list, .toc-list ol { counter-reset: toc-counter; }
+    .toc-list li { counter-increment: toc-counter; }
+    .toc-list li > a::before {
+      content: counters(toc-counter, '.') '. ';
       font-weight: 700;
       color: #3b82f6;
       margin-right: 4px;
@@ -140,11 +141,12 @@
   &.layout-9 {
     background: transparent;
     border: none;
+    // Sub-lists are flattened so every heading is a pill in one wrapping row.
     .toc-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      li { margin: 0; }
+      li, ol { display: contents; }
       a {
         background: #f1f5f9;
         border-radius: 999px;
@@ -152,14 +154,30 @@
         font-size: .8rem;
         font-weight: 500;
         white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
         &:hover { background: #3b82f6; color: #fff; }
       }
-      li.is-active > a { background: #3b82f6; color: #fff; }
+      ol a {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px #e2e8f0;
+      }
+      li.is-active > a { background: #3b82f6; color: #fff; box-shadow: none; }
     }
   }
 
-  // Style 10 — Collapsible (style matches layout-1 + toggle; behavior via JS)
+  // Style 10 — Collapsible (always has the toggle — see the template)
   &.layout-10 {
+    .toc-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    &.toc-collapsed .toc-header {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
     .toc-list a { transition: padding-left .2s; }
     li.is-active > a { padding-left: 16px; border-left: 2px solid #3b82f6; }
   }

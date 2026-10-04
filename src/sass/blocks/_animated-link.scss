@@ -12,7 +12,8 @@
 		font-size: 1.1rem;
 		color: #1e293b;
 		transition: color .3s ease;
-		overflow: hidden;
+		// No overflow:hidden — it clipped the -2px underlines (L1/L2) and cut
+		// L5's glow into a hard-edged box. The accent comes from --al-accent.
 
 		&::before,
 		&::after {
@@ -30,7 +31,7 @@
 		&::after {
 			bottom: -2px; left: 0;
 			width: 100%; height: 2px;
-			background-color: #3b82f6;
+			background-color: var(--al-accent, #3b82f6);
 			transform: scaleX(0);
 			transform-origin: left;
 		}
@@ -42,7 +43,7 @@
 		&::after {
 			bottom: -2px; left: 0;
 			width: 100%; height: 2px;
-			background-color: #3b82f6;
+			background-color: var(--al-accent, #3b82f6);
 			transform: scaleX(0);
 			transform-origin: center;
 		}
@@ -55,7 +56,7 @@
 		z-index: 0;
 		&::before {
 			inset: 0;
-			background-color: #3b82f6;
+			background-color: var(--al-accent, #3b82f6);
 			transform: scaleY(0);
 			transform-origin: bottom;
 			z-index: -1;
@@ -97,16 +98,17 @@
 		&:hover::after { transform: scaleX(1); }
 	}
 
-	// Layout 7 — Clip Reveal (char by char)
+	// Layout 7 — Clip Reveal: readable at rest; on hover the accent colour is
+	// revealed character by character (a resting clip-path hid the whole link).
 	.al-link.layout-7 {
 		.al-text-inner { display: inline-flex; }
 		.al-char {
 			display: inline-block;
-			clip-path: inset(0 100% 0 0);
-			transition: clip-path .4s ease;
+			transition: color .25s ease, transform .25s ease;
 		}
 		&:hover .al-char {
-			clip-path: inset(0 0% 0 0);
+			color: var(--al-accent, #3b82f6);
+			transform: translateY(-2px);
 			@for $i from 1 through 30 {
 				&:nth-child(#{$i}) { transition-delay: #{($i - 1) * 30}ms; }
 			}
@@ -118,7 +120,7 @@
 		padding: .35em .7em;
 		&::before {
 			inset: 0;
-			border: 2px solid #3b82f6;
+			border: 2px solid var(--al-accent, #3b82f6);
 			transform: scaleX(0);
 			transform-origin: left;
 		}
@@ -142,22 +144,24 @@
 		background: linear-gradient(
 			90deg,
 			currentColor 0%,
-			currentColor 35%,
+			currentColor 40%,
 			rgba(255,255,255,.7) 50%,
-			currentColor 65%,
+			currentColor 60%,
 			currentColor 100%
 		);
-		background-size: 200%;
+		// 300% wide: at 0% and 100% only solid colour is in view, so the
+		// highlight never rests on the first letters.
+		background-size: 300%;
 		background-clip: text;
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
-		background-position: 100%;
+		background-position: 0%;
 		&:hover {
 			animation: al-shimmer .8s linear forwards;
 		}
 	}
 	@keyframes al-shimmer {
 		0%   { background-position: 100%; }
-		100% { background-position: -100%; }
+		100% { background-position: 0%; }
 	}
 }

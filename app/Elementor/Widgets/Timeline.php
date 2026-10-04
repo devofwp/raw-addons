@@ -165,7 +165,7 @@ class Timeline extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Line Color', 'raw-addons' ),
-				'default'   => '#e5e7eb',
+				// no default: restated the SCSS colour and overrode L6/L9's own colours
 				'selectors' => [ '{{WRAPPER}} .raw-addons-timeline::before' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -176,7 +176,7 @@ class Timeline extends ElementorBase {
 				'label'      => esc_html__( 'Line Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 2 ],
+				// no default: restated the SCSS and out-specified the per-layout values
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-timeline::before' => 'width: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -186,7 +186,7 @@ class Timeline extends ElementorBase {
 			[
 				'type'      => Controls_Manager::COLOR,
 				'label'     => esc_html__( 'Dot Color', 'raw-addons' ),
-				'default'   => '#3b82f6',
+				// no default: restated the SCSS colour and overrode L6/L9's own colours
 				'selectors' => [ '{{WRAPPER}} .raw-addons-timeline .tl-dot' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -197,7 +197,7 @@ class Timeline extends ElementorBase {
 				'label'      => esc_html__( 'Dot Size', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 14 ],
+				// no default: restated the SCSS and out-specified the per-layout values
 				'selectors'  => [
 					'{{WRAPPER}} .raw-addons-timeline .tl-dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],
@@ -222,7 +222,7 @@ class Timeline extends ElementorBase {
 				'label'      => esc_html__( 'Gap Between Items', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
-				'default'    => [ 'size' => 40 ],
+				// no default: restated the SCSS and out-specified the per-layout values
 				'selectors'  => [ '{{WRAPPER}} .raw-addons-timeline' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);

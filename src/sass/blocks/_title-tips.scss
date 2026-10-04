@@ -32,6 +32,9 @@
 		color: #fff;
 		font-size: .82rem;
 		line-height: 1.5;
+		// max-content: an absolutely positioned box at left:50% of a tiny inline
+		// trigger otherwise shrinks to ~70px and wraps every second word.
+		width: max-content;
 		max-width: 220px;
 		white-space: normal;
 		pointer-events: none;
@@ -41,8 +44,8 @@
 		min-width: 140px;
 	}
 
-	.tt-trigger-wrap.is-visible .tt-box,
-	.tt-trigger-wrap:hover .tt-box {
+	// Opened by JS (.is-visible) — on hover or on click, per the Trigger setting.
+	.tt-trigger-wrap.is-visible .tt-box {
 		opacity: 1;
 		transform: translateY(0) scale(1);
 	}
@@ -58,22 +61,18 @@
 
 	// Position modifiers (set by JS data-tt-position)
 	.tt-trigger-wrap[data-tt-pos="top"] .tt-box,
-	.tt-box { bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(6px) scale(.95); }
-	.tt-trigger-wrap.is-visible .tt-box,
-	.tt-trigger-wrap:hover .tt-box { transform: translateX(-50%) translateY(0) scale(1); }
+	.tt-box { bottom: calc(100% + 10px); left: 50%; transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(6px) scale(.95); }
+	.tt-trigger-wrap.is-visible .tt-box { transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(0) scale(1); }
 
-	.tt-trigger-wrap[data-tt-pos="top"] .tt-arrow    { bottom: -4px; left: 50%; margin-left: -4px; }
-	.tt-trigger-wrap[data-tt-pos="bottom"] .tt-box   { top: calc(100% + 10px); bottom: auto; left: 50%; transform: translateX(-50%) translateY(-6px) scale(.95); }
-	.tt-trigger-wrap[data-tt-pos="bottom"]:hover .tt-box,
-	.tt-trigger-wrap[data-tt-pos="bottom"].is-visible .tt-box { transform: translateX(-50%) translateY(0) scale(1); }
-	.tt-trigger-wrap[data-tt-pos="bottom"] .tt-arrow { top: -4px; left: 50%; margin-left: -4px; }
+	.tt-trigger-wrap[data-tt-pos="top"] .tt-arrow    { bottom: -4px; left: calc(50% - var(--tt-shift, 0px)); margin-left: -4px; }
+	.tt-trigger-wrap[data-tt-pos="bottom"] .tt-box   { top: calc(100% + 10px); bottom: auto; left: 50%; transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(-6px) scale(.95); }
+		.tt-trigger-wrap[data-tt-pos="bottom"].is-visible .tt-box { transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(0) scale(1); }
+	.tt-trigger-wrap[data-tt-pos="bottom"] .tt-arrow { top: -4px; left: calc(50% - var(--tt-shift, 0px)); margin-left: -4px; }
 	.tt-trigger-wrap[data-tt-pos="left"] .tt-box     { right: calc(100% + 10px); bottom: auto; top: 50%; left: auto; transform: translate(6px, -50%) scale(.95); }
-	.tt-trigger-wrap[data-tt-pos="left"]:hover .tt-box,
-	.tt-trigger-wrap[data-tt-pos="left"].is-visible .tt-box { transform: translate(0, -50%) scale(1); }
+		.tt-trigger-wrap[data-tt-pos="left"].is-visible .tt-box { transform: translate(0, -50%) scale(1); }
 	.tt-trigger-wrap[data-tt-pos="left"] .tt-arrow   { right: -4px; top: 50%; margin-top: -4px; }
 	.tt-trigger-wrap[data-tt-pos="right"] .tt-box    { left: calc(100% + 10px); bottom: auto; top: 50%; right: auto; transform: translate(-6px, -50%) scale(.95); }
-	.tt-trigger-wrap[data-tt-pos="right"]:hover .tt-box,
-	.tt-trigger-wrap[data-tt-pos="right"].is-visible .tt-box { transform: translate(0, -50%) scale(1); }
+		.tt-trigger-wrap[data-tt-pos="right"].is-visible .tt-box { transform: translate(0, -50%) scale(1); }
 	.tt-trigger-wrap[data-tt-pos="right"] .tt-arrow  { left: -4px; top: 50%; margin-top: -4px; }
 
 	// ── Per-layout themes ──
@@ -81,20 +80,20 @@
 	&.layout-1 .tt-arrow { background-color: #0f172a; }
 
 	&.layout-2 {
-		.tt-box { top: calc(100% + 10px); bottom: auto; left: 50%; transform: translateX(-50%) translateY(-6px) scale(.95); }
-		.tt-trigger-wrap:hover .tt-box { transform: translateX(-50%) translateY(0) scale(1); }
-		.tt-arrow { top: -4px; bottom: auto; left: 50%; margin-left: -4px; }
+		.tt-box { top: calc(100% + 10px); bottom: auto; left: 50%; transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(-6px) scale(.95); }
+		.tt-trigger-wrap.is-visible .tt-box { transform: translateX(calc(-50% + var(--tt-shift, 0px))) translateY(0) scale(1); }
+		.tt-arrow { top: -4px; bottom: auto; left: calc(50% - var(--tt-shift, 0px)); margin-left: -4px; }
 	}
 
 	&.layout-3 {
 		.tt-box { right: calc(100% + 10px); left: auto; bottom: auto; top: 50%; transform: translate(6px,-50%) scale(.95); }
-		.tt-trigger-wrap:hover .tt-box { transform: translate(0,-50%) scale(1); }
+		.tt-trigger-wrap.is-visible .tt-box { transform: translate(0,-50%) scale(1); }
 		.tt-arrow { right: -4px; left: auto; top: 50%; margin-top: -4px; }
 	}
 
 	&.layout-4 {
 		.tt-box { left: calc(100% + 10px); right: auto; bottom: auto; top: 50%; transform: translate(-6px,-50%) scale(.95); }
-		.tt-trigger-wrap:hover .tt-box { transform: translate(0,-50%) scale(1); }
+		.tt-trigger-wrap.is-visible .tt-box { transform: translate(0,-50%) scale(1); }
 		.tt-arrow { left: -4px; right: auto; top: 50%; margin-top: -4px; }
 	}
 
@@ -103,15 +102,17 @@
 		.tt-arrow { background-color: #fff; border: 1px solid #e2e8f0; }
 	}
 
+	// Frosted dark glass — the white version vanished on a white page.
 	&.layout-6 {
 		.tt-box {
-			background: rgba(255,255,255,.15);
+			background: rgba(15,23,42,.55);
 			backdrop-filter: blur(12px);
 			-webkit-backdrop-filter: blur(12px);
-			border: 1px solid rgba(255,255,255,.3);
+			border: 1px solid rgba(255,255,255,.25);
+			box-shadow: 0 8px 24px rgba(15,23,42,.18);
 			color: #fff;
 		}
-		.tt-arrow { background: rgba(255,255,255,.15); }
+		.tt-arrow { background: rgba(15,23,42,.55); }
 	}
 
 	&.layout-7 {
@@ -127,7 +128,15 @@
 			border-radius: 4px;
 			color: #3b82f6;
 		}
-		.tt-box { background-color: #0f172a; border-radius: 10px; font-size: .85rem; }
+		.tt-box {
+			background-color: #0b1120;
+			border: 1px solid #22d3ee;
+			border-radius: 10px;
+			font-size: .85rem;
+			color: #a5f3fc;
+			box-shadow: 0 0 12px rgba(34,211,238,.55), inset 0 0 8px rgba(34,211,238,.15);
+		}
+		.tt-arrow { background-color: #0b1120; border: 1px solid #22d3ee; }
 	}
 
 	&.layout-9 {

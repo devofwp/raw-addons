@@ -1,14 +1,25 @@
 ---
 description: Visually test the next widget in every style variant, in a real browser, and fix what is broken.
-argument-hint: "[widget name, e.g. raw-addons-card — omit to take the next unchecked one]"
+argument-hint: "[-N | widget name(s), e.g. -3 or raw-addons-card raw-addons-tabs — omit for the next one]"
 ---
 
-Visually test one widget in all of its style variants and fix every problem found.
+Visually test widgets in all of their style variants and fix every problem found.
 
-Target: **$1** — if that is empty, take the first `[ ]` entry in
-`features/new-widgets/VISUAL-TEST.md`. If that file does not exist, create it with
+Arguments: **$ARGUMENTS** — decide the batch from it:
+
+- empty → **1** widget: the first `[ ]` entry in `features/new-widgets/VISUAL-TEST.md`.
+- `-N` (e.g. `-2`, `-3`) → the first **N** `[ ]` entries, in queue order.
+- one or more widget names → exactly those widgets, in the order given.
+
+If VISUAL-TEST.md does not exist, create it with
 `./features/new-widgets/dev.sh visual queue`. Entries marked `[!]` are revisited only
-when named explicitly.
+when named explicitly. If fewer `[ ]` entries remain than N, test what is left.
+
+**Batches run sequentially.** The test page holds one widget at a time, so do Setup
+steps 1–3 once, then for each widget in the batch run Setup 4–5, Test, Fix and the
+per-widget Finish steps fully, before moving to the next. Update that widget's
+VISUAL-TEST.md line as soon as it is done, so an interrupted batch loses nothing.
+Re-run `dev.sh build` before a widget only if a previous widget's fix touched code.
 
 ## Setup
 
@@ -148,11 +159,12 @@ leave it, and record it.
   shared partial), make sure it cannot regress a sibling widget that uses the same
   variant in a different context (e.g. the Slider puts buttons on images) — scope
   the fix to this widget's wrapper class if it could.
-- Report: variants × viewports tested, issues found, what was fixed and how it was
-  verified, what is still open and why. Never say a variant passed if you did not
-  look at its screenshot.
+- Report — one section per widget in the batch: variants × viewports tested, issues
+  found, what was fixed and how it was verified, what is still open and why. Never
+  say a variant passed if you did not look at its screenshot. For a batch, open with
+  a one-line summary per widget (`[x]` / `[!]` / `[-]`).
 
 End the report with the queue progress on its own line — tested entries (`[x]`,
 `[!]`, `[-]`) over all entries in VISUAL-TEST.md, e.g. **Progress: 2/139**.
 
-Do not commit — ask first. One widget per invocation.
+Do not commit — ask first. Batch size is set by the argument (default one widget).

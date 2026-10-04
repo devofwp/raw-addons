@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 $layout      = $layout ?? 'layout-1';
 $toc_title   = $toc_title ?? 'Table of Contents';
-$collapsible = $collapsible ?? '';
+// Style 10 is the collapsible style, so it always gets the toggle.
+$collapsible = 'layout-10' === $layout ? 'yes' : ( $collapsible ?? '' );
 $collapsed   = 'yes' === ( $collapsed_by_default ?? '' );
 $cfg         = $_toc_cfg ?? '{}';
 

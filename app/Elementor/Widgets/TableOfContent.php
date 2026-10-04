@@ -126,7 +126,13 @@ class TableOfContent extends ElementorBase {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'condition'    => [ 'collapsible' => 'yes' ],
+				'conditions'   => [
+					'relation' => 'or',
+					'terms'    => [
+						[ 'name' => 'collapsible', 'operator' => '===', 'value' => 'yes' ],
+						[ 'name' => 'layout', 'operator' => '===', 'value' => 'layout-10' ],
+					],
+				],
 			]
 		);
 

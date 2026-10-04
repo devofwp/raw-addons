@@ -7,14 +7,20 @@
 
   table {
     width: 100%;
+    margin: 0;
+    border: 0;
     border-collapse: collapse;
     font-size: .9rem;
   }
 
+  // Themes (Astra) draw a full grid on every table; each layout sets its own lines.
   th, td {
     padding: 12px 16px;
     text-align: left;
+    border: 0;
   }
+
+  tbody td { border-bottom: 1px solid #eef2f7; }
 
   thead th {
     background: #f1f5f9;
@@ -50,15 +56,15 @@
     }
   }
 
-  // Style 1 — Classic (default above)
+  // Style 1 — Classic: accent header, row dividers
   &.layout-1 {
     thead th { background: #3b82f6; color: #fff; }
-    tbody tr:nth-child(even) td { background: #f8fafc; }
   }
 
-  // Style 2 — Striped Rows
+  // Style 2 — Striped Rows: zebra fill instead of dividers
   &.layout-2 {
     thead th { background: #1e293b; color: #fff; }
+    tbody td { border-bottom: 0; }
     tbody tr:nth-child(odd) td { background: #f8fafc; }
     tbody tr:nth-child(even) td { background: #fff; }
   }
@@ -70,9 +76,9 @@
     thead th { background: #f8fafc; }
   }
 
-  // Style 4 — Minimal Lines
+  // Style 4 — Minimal Lines: horizontal rules only
   &.layout-4 {
-    th, td { border-bottom: 1px solid #e5e7eb; }
+    tbody td { border-bottom: 1px solid #e5e7eb; }
     thead th { background: transparent; border-bottom: 2px solid #3b82f6; }
   }
 
@@ -117,12 +123,19 @@
 
   // Style 9 — Gradient Header
   &.layout-9 {
-    thead th { background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; }
+    // On the row, so the gradient spans the header instead of restarting per cell.
+    thead tr { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    thead th { background: transparent; color: #fff; }
     tbody tr:hover td { background: #faf5ff; }
   }
 
-  // Style 10 — Glassmorphism
+  // Style 10 — Glassmorphism (frosted cells need something behind them)
   &.layout-10 {
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6 50%, #ec4899);
+    color: #fff;
+    table { border-radius: 10px; overflow: hidden; }
     thead th {
       background: rgba(255,255,255,.2);
       backdrop-filter: blur(8px);

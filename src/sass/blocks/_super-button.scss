@@ -26,6 +26,20 @@
 
 	.sb-btn-text { position: relative; z-index: 1; }
 
+	// Elementor renders icons as inline SVG (font-icon-svg) with no intrinsic
+	// size — unsized, they blow up and paint black. Raised above L6's fill.
+	.sb-icon,
+	.sb-btn-primary svg,
+	.sb-btn-secondary svg,
+	.sb-icon-btn svg {
+		position: relative;
+		z-index: 1;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+		fill: currentColor;
+	}
+
 	// Badge
 	.sb-badge {
 		display: inline-flex;
@@ -182,6 +196,11 @@
 			padding: 20px 32px;
 			background: linear-gradient(135deg, #1e293b, #3b82f6);
 			border-radius: 12px;
+			@media (max-width: 600px) {
+				flex-direction: column;
+				padding: 20px;
+				text-align: center;
+			}
 		}
 		.sb-sub-text { margin: 0; color: rgba(255,255,255,.75); font-size: .9rem; }
 		.sb-btn-primary {

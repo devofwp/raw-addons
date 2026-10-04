@@ -17,6 +17,20 @@
     color: var(--rawadd-text);
 }
 
+/* Elementor's mobile containers wrap (--flex-wrap-mobile: wrap), which sizes a
+   widget at fit-content first; L3/L7 cards have no in-flow content, so they
+   collapse and overlap the next element. Same fix Elementor uses for Video. */
+.e-con-inner > .elementor-widget-raw-addons-team,
+.e-con > .elementor-widget-raw-addons-team {
+    width: var(--container-widget-width, 100%);
+    --flex-grow: var(--container-widget-flex-grow);
+}
+
+/* equal-height cards in a grid row, as in slider mode */
+.rawadd-team .rawadd-team-card {
+    height: 100%;
+}
+
 @media (max-width: 1024px) {
     .rawadd-team:not(.rawadd-is-slider) {
         grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -599,8 +613,9 @@
     grid-template-columns:repeat(2, minmax(0, 1fr));
 }
 
-@media (max-width: 720px) {
-    .rawadd-team-l8 {
+/* two horizontal cards are too narrow below desktop; beat the base 2-col rule */
+@media (max-width: 1024px) {
+    .rawadd-team.rawadd-team-l8:not(.rawadd-is-slider) {
         grid-template-columns:1fr;
     }
 }
@@ -884,4 +899,18 @@
     margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--rawadd-border);
+}
+
+/* Touch screens have no hover: show what L1/L3/L7 reveal on hover */
+@media (hover: none) {
+    .rawadd-team-l1 .rawadd-team-photo-overlay,
+    .rawadd-team-l1 .rawadd-team-social,
+    .rawadd-team-l3 .rawadd-team-social-inline {
+        opacity: 1;
+        transform: none;
+    }
+
+    .rawadd-team-l7 .rawadd-team-info {
+        max-height: 80%;
+    }
 }

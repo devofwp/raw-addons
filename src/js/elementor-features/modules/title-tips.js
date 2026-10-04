@@ -19,6 +19,7 @@ export function initTitleTips( root ) {
 			const show = () => {
 				item.classList.add( 'is-visible' );
 				box.setAttribute( 'aria-hidden', 'false' );
+				keepInViewport( item, box, pos );
 			};
 			const hide = () => {
 				item.classList.remove( 'is-visible' );
@@ -33,9 +34,11 @@ export function initTitleTips( root ) {
 			} else {
 				btn.addEventListener( 'click', e => {
 					e.stopPropagation();
-					item.classList.toggle( 'is-visible' );
-					const visible = item.classList.contains( 'is-visible' );
-					box.setAttribute( 'aria-hidden', visible ? 'false' : 'true' );
+					if ( item.classList.contains( 'is-visible' ) ) {
+						hide();
+					} else {
+						show();
+					}
 				} );
 				document.addEventListener( 'click', () => {
 					hide();
@@ -54,4 +57,34 @@ function getLayoutPos( wrap ) {
 	if ( wrap.classList.contains( 'layout-3' ) ) return 'left';
 	if ( wrap.classList.contains( 'layout-4' ) ) return 'right';
 	return 'top';
+}
+
+// A tooltip on a trigger near the screen edge would run off it. Side tooltips
+// (left/right) flip to the other side; top/bottom ones slide along by
+// --tt-shift, which the SCSS adds to the box and subtracts from the arrow.
+function keepInViewport( item, box, pos ) {
+	const gap = 8;
+	const vw  = document.documentElement.clientWidth;
+
+	item.dataset.ttPos = pos;
+	box.style.setProperty( '--tt-shift', '0px' );
+
+	let r = box.getBoundingClientRect();
+	if ( pos === 'left' && r.left < gap ) {
+		item.dataset.ttPos = 'right';
+	} else if ( pos === 'right' && r.right > vw - gap ) {
+		item.dataset.ttPos = 'left';
+	}
+	if ( item.dataset.ttPos !== 'top' && item.dataset.ttPos !== 'bottom' ) {
+		return;
+	}
+
+	r = box.getBoundingClientRect();
+	let shift = 0;
+	if ( r.left < gap ) {
+		shift = gap - r.left;
+	} else if ( r.right > vw - gap ) {
+		shift = vw - gap - r.right;
+	}
+	box.style.setProperty( '--tt-shift', Math.round( shift ) + 'px' );
 }

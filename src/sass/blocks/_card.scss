@@ -27,6 +27,8 @@
 
 	.card-badge {
 		display: inline-block;
+		align-self: flex-start; // card-body is a flex column
+
 		font-size: 12px;
 		font-weight: 600;
 		letter-spacing: 0.5px;
