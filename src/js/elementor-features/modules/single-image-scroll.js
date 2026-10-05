@@ -23,12 +23,15 @@ export function initSingleImageScroll( root ) {
 
 		// Layout 1 — Parallax on scroll
 		if ( layout === 'layout-1' && img ) {
+			// Scale with the intensity so the travel never exceeds the image's
+			// overscan: at most ±(scale − 1) / 2 of the height, else edges show.
+			const scale    = 1 + speed * 0.3;
 			const onScroll = () => {
-				const rect    = outer.getBoundingClientRect();
-				const wh      = window.innerHeight;
-				const progress = ( wh - rect.top ) / ( wh + rect.height );
-				const offset  = ( progress - 0.5 ) * speed * 100;
-				img.style.transform = `scale(1.1) translateY(${offset}px)`;
+				const rect     = outer.getBoundingClientRect();
+				const wh       = window.innerHeight;
+				const progress = Math.min( 1, Math.max( 0, ( wh - rect.top ) / ( wh + rect.height ) ) );
+				const offset   = ( progress - 0.5 ) * ( scale - 1 ) * rect.height / scale;
+				img.style.transform = `scale(${scale}) translateY(${offset}px)`;
 			};
 			window.addEventListener( 'scroll', onScroll, { passive: true } );
 			onScroll();

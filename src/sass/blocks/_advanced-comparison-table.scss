@@ -21,7 +21,9 @@
 		vertical-align: top;
 	}
 
-	.act-feature-head { width: 200px; background: transparent; border: none; }
+	// The empty corner cell: `.act-header-row th` (0,2,1) out-specified a
+	// bare .act-feature-head, so it showed as a dark box.
+	.act-header-row th.act-feature-head { width: 200px; background: transparent; border: none; }
 
 	.act-col-head {
 		border-top: 4px solid transparent;
@@ -132,10 +134,29 @@
 	// ---- Layout variants ---- //
 
 	// Layout 2 — Sticky Header
-	&.layout-2 .act-header-row { position: sticky; top: 0; z-index: 10; }
+	// Sticks to the window: the overflow-x box is a scroll container, which
+	// pinned the header to itself (it never stuck); unclipped where the table
+	// fits, static on phones (where it scrolls sideways).
+	&.layout-2 .act-header-row th {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 0px);
+		z-index: 10;
+	}
+	// Opaque, or the rows scroll visibly through the stuck corner cell.
+	&.layout-2 .act-header-row th.act-feature-head { background: #fff; }
+	@media (min-width: 768px) {
+		&.layout-2 .act-table-scroll { overflow: visible; }
+	}
+	@media (max-width: 767px) {
+		&.layout-2 .act-header-row th { position: static; }
+	}
 
 	// Layout 3 — Highlighted Winner column
-	&.layout-3 .act-col-head.is-highlighted { background: var(--act-accent, #3b82f6); }
+	&.layout-3 .act-col-head.is-highlighted {
+		background: var(--act-accent, #3b82f6);
+		.act-col-btn { background: #fff; color: var(--act-accent, #3b82f6); } // was blue on blue
+		.act-col-badge { background: rgba(255,255,255,.25); }
+	}
 	&.layout-3 .act-cell.is-highlighted { background: rgba(59,130,246,.1); border-left: 2px solid var(--act-accent, #3b82f6); border-right: 2px solid var(--act-accent, #3b82f6); }
 
 	// Layout 4 — Dark Mode
@@ -170,8 +191,16 @@
 
 	// Layout 9 — Scrollable (capped height)
 	&.layout-9 .act-table-scroll { max-height: 520px; overflow-y: auto; }
-	&.layout-9 .act-header-row { position: sticky; top: 0; z-index: 10; }
+	&.layout-9 .act-header-row th { position: sticky; top: 0; z-index: 10; }
 
 	// Layout 10 — Tooltip Values (already handled via .act-tooltip)
 	&.layout-10 .act-tooltip { width: 20px; height: 20px; font-size: 12px; }
+
+	// Phones: a narrower feature column and tighter cells, so more than one
+	// plan shows before the table scrolls sideways.
+	@media (max-width: 767px) {
+		.act-header-row th.act-feature-head { width: 110px; }
+		.act-header-row th, td { padding-left: 10px; padding-right: 10px; }
+		.act-table { font-size: 13px; }
+	}
 }

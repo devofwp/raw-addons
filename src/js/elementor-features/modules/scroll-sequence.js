@@ -27,7 +27,10 @@ export function initScrollSequence( root ) {
 
 		const onScroll = () => {
 			const rect  = outer.getBoundingClientRect();
-			const total = outer.offsetHeight - window.innerHeight;
+			// The sticky box (not the window) is what stays put while the
+			// outer scrolls past, so the run length is outer − box.
+			const sticky = outer.querySelector( '.ssq-sticky' );
+			const total  = outer.offsetHeight - ( sticky ? sticky.offsetHeight : window.innerHeight );
 			if ( total <= 0 ) return;
 
 			const prog = Math.max( 0, Math.min( 1, -rect.top / total ) );

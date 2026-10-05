@@ -37,10 +37,8 @@
 	}
 
 	// Layout 6 — Vivid
-	&.layout-6 .pac-chart-wrap {
-		border-radius: 50%;
-		overflow: hidden;
-	}
+	// (a 50% radius with overflow:hidden clipped the chart and legend into a
+	// circle; the seams are drawn by the chart config)
 
 	// Layout 7 — Monochrome
 	&.layout-7 { filter: grayscale(1); }

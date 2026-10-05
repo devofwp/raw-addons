@@ -12,9 +12,12 @@
 	line-height: 0;
 }
 
-.ic-img {
+// Scoped under .ic-wrap: themes' `.entry-content img { height: auto }`
+// (0,1,1) beats a bare .ic-img and the slides grow to the image's height.
+.ic-wrap .ic-img {
 	width: 100%;
 	height: 280px;
+	max-width: none;
 	object-fit: cover;
 	display: block;
 	transition: transform .5s ease;
@@ -55,7 +58,7 @@
 }
 
 // Hover triggers
-.ic-card:hover .ic-img          { transform: scale(1.06); }
+.ic-wrap .ic-card:hover .ic-img { transform: scale(1.06); }
 .ic-card:hover .ic-overlay      { opacity: 1; }
 
 // Layout-specific
@@ -106,9 +109,12 @@
 
 	// layout-6 — glassmorphism overlay
 	&.ic-layout-6 {
+		// A frosted strip along the bottom, not a blur over the whole image.
 		.ic-overlay {
-			background: rgba(255,255,255,.12);
+			top: auto;
+			background: rgba(15,23,42,.35); // dark frost: white text over light photos
 			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
 			opacity: 1;
 			justify-content: flex-end;
 			align-items: flex-start;
@@ -180,4 +186,13 @@
 		box-shadow: 0 2px 8px rgba(0,0,0,.15);
 		&::after { font-size: 14px; font-weight: 700; }
 	}
+}
+
+// Dots sit in their own row under the slides instead of on top of the
+// captions (Swiper places them absolutely at the bottom of the track).
+.ic-wrap .swiper:has(> .swiper-pagination) {
+	padding-bottom: 36px;
+	.swiper-pagination { bottom: 6px; }
+	.swiper-button-next,
+	.swiper-button-prev { margin-top: -38px; } // re-centre on the slides, not the padded box
 }

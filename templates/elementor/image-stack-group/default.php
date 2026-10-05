@@ -31,7 +31,7 @@ $count      = count( $images );
 			$tag_close = $url ? '</a>' : '</div>';
 		?>
 			<div class="isg-item isg-item-<?php echo $idx + 1; ?>"
-				style="--isg-rot:<?php echo $angle; ?>deg; --isg-z:<?php echo $z_idx; ?>;"
+				style="--isg-rot:<?php echo $angle; ?>deg; --isg-z:<?php echo $z_idx; ?>; --isg-off:<?php echo round( $idx - ( $count - 1 ) / 2, 2 ); ?>;"
 				title="<?php echo esc_attr( $name ); ?>">
 				<?php echo $tag_open; ?>
 					<?php if ( $img_url ) : ?>

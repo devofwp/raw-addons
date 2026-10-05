@@ -41,7 +41,7 @@ if ( $do_arrows ) {
 $opts_json = wp_json_encode( $opts );
 ?>
 <div class="ic-wrap ic-<?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $slides as $slide ) :
 				$img_url   = $slide['image']['url'] ?? '';

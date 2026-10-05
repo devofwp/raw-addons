@@ -109,6 +109,8 @@
 			border-radius: 16px;
 			color: #fff;
 			.li-title, .li-desc { color: #fff; }
+			// The icon's own blue/purple vanished on the blue→purple card.
+			.li-icon-wrap { background: #fff; border-radius: 50%; padding: 14px; box-shadow: 0 6px 18px rgba(15,23,42,.18); }
 		}
 	}
 
@@ -142,7 +144,10 @@
 			font-weight: 600;
 			transition: background .25s, transform .2s;
 			&:hover { background: #2563eb; transform: translateY(-1px); }
-			.li-icon-wrap { background: none; }
+			// A white chip so the blue icon reads on the blue button, sized to
+			// the label rather than the 80px default.
+			.li-icon-wrap { background: #fff; border-radius: 6px; padding: 4px; }
+			lord-icon { width: 28px !important; height: 28px !important; }
 		}
 	}
 

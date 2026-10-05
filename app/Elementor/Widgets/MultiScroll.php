@@ -217,7 +217,7 @@ class MultiScroll extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => [ 'px' => [ 'min' => 40, 'max' => 100 ] ],
 				'default'    => [ 'size' => 100 ],
-				'selectors'  => [ '{{WRAPPER}} .ms-section' => 'height: {{SIZE}}vh;' ],
+				'selectors'  => [ '{{WRAPPER}} .ms-wrap' => '--ms-panel-h: {{SIZE}}vh;' ],
 			]
 		);
 

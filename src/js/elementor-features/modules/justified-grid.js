@@ -4,7 +4,7 @@ export function initJustifiedGrid( root ) {
 		wrap._jgBound = true;
 
 		const cfg      = JSON.parse( wrap.dataset.jg || '{}' );
-		const rowH     = cfg.rowHeight || 200;
+		const baseRowH = cfg.rowHeight || 200;
 		const gap      = cfg.gap       || 6;
 		const lastRow  = cfg.lastRow   || 'left';
 
@@ -14,6 +14,9 @@ export function initJustifiedGrid( root ) {
 
 			const totalW = wrap.getBoundingClientRect().width;
 			if ( totalW <= 0 ) return;
+			// On a narrow column the configured height leaves one image per
+			// row; cap it so a phone still gets two or three.
+			const rowH = Math.min( baseRowH, totalW / 2.5 );
 
 			// Group items into rows by greedy fill
 			const rows = [];
@@ -38,32 +41,31 @@ export function initJustifiedGrid( root ) {
 			if ( current.length ) rows.push( current );
 
 			rows.forEach( ( row, ri ) => {
-				const isLast  = ri === rows.length - 1;
+				const isLast   = ri === rows.length - 1;
 				const ratioSum = row.reduce( ( s, x ) => s + x.ratio, 0 );
 				const totalGap = ( row.length - 1 ) * gap;
 				const availW   = totalW - totalGap;
+				// A full row takes the height that makes it exactly fill the
+				// width at each image's own ratio (forcing rowH and stretching
+				// the widths cropped every image). A left-aligned last row keeps
+				// rowH, unless it would overfill.
+				const leftLast = isLast && lastRow === 'left';
+				const fillH    = availW / ratioSum;
+				const h        = leftLast ? Math.min( rowH, fillH ) : fillH;
 
-				row.forEach( ( { item, ratio } ) => {
-					let w;
-					if ( isLast && lastRow === 'left' ) {
-						w = ratio * rowH;
-					} else if ( isLast && lastRow === 'hide' && row.length < rows[ 0 ]?.length ) {
+				row.forEach( ( { item, ratio }, i ) => {
+					if ( isLast && lastRow === 'hide' && rows.length > 1 && fillH > rowH ) { // incomplete row
 						item.style.display = 'none';
 						return;
-					} else {
-						w = ( ratio / ratioSum ) * availW;
 					}
-					item.style.display  = '';
-					item.style.width    = w + 'px';
-					item.style.height   = rowH + 'px';
-					item.style.flexGrow = isLast && lastRow === 'left' ? '0' : '1';
+					// Floor to 0.01px so rounding can never push the last item
+					// onto a new line.
+					item.style.display      = '';
+					item.style.width        = Math.floor( ratio * h * 100 ) / 100 + 'px';
+					item.style.height       = h + 'px';
+					item.style.flexGrow     = '0';
 					item.style.marginBottom = gap + 'px';
-					item.style.marginRight  = '';
-				} );
-
-				// Add gap between items
-				row.slice( 0, -1 ).forEach( ( { item } ) => {
-					item.style.marginRight = gap + 'px';
+					item.style.marginRight  = i < row.length - 1 ? gap + 'px' : '';
 				} );
 			} );
 

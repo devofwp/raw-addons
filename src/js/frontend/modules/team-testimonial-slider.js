@@ -21,15 +21,18 @@ function initMewSwipers(root) {
             opts = {};
         }
 
-        const hasPagination = !!opts.__pagination;
-        const hasNavigation = !!opts.__navigation;
+        const hasPagination  = !!opts.__pagination;
+        const hasNavigation  = !!opts.__navigation;
+        const paginationType = opts.__paginationType || 'bullets'; // bullets | fraction | progressbar
         delete opts.__pagination;
         delete opts.__navigation;
+        delete opts.__paginationType;
 
         if (hasPagination) {
             opts.pagination = {
                 el: el.querySelector('.swiper-pagination'),
                 clickable: true,
+                type: paginationType,
             };
         }
         if (hasNavigation) {

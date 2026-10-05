@@ -2,8 +2,8 @@
 /**
  * Template: WooCommerce Product Carousel
  *
- * Follows the shared `.mew-swiper` pattern — the swiper options ride along in
- * data-mew-swiper and the plugin's frontend bundle boots every instance,
+ * Follows the shared `.rawadd-swiper` pattern — the swiper options ride along in
+ * data-rawadd-swiper and the plugin's frontend bundle boots every instance,
  * including after an Elementor editor re-render.
  *
  * @var string    $layout
@@ -81,7 +81,7 @@ $opts_json = false === $opts_json ? '{}' : $opts_json;
 <div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>">
 	<?php if ( $_query->have_posts() ) : ?>
 		<div class="rpc-slider">
-			<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+			<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 				<div class="swiper-wrapper">
 					<?php
 					while ( $_query->have_posts() ) :

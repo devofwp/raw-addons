@@ -133,9 +133,8 @@ class ImageStackGroup extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 40, 'max' => 300 ] ],
-				'default'    => [ 'size' => 80 ],
 				'selectors'  => [
-					'{{WRAPPER}} .isg-item' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
+					'{{WRAPPER}} .isg-wrap' => '--isg-size: {{SIZE}}px;',
 				],
 			]
 		);
@@ -156,11 +155,7 @@ class ImageStackGroup extends ElementorBase {
 				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
-				'default'    => [
-					'top' => '50', 'right' => '50', 'bottom' => '50', 'left' => '50',
-					'unit' => '%', 'isLinked' => true,
-				],
-				'selectors'  => [ '{{WRAPPER}} .isg-item, {{WRAPPER}} .isg-item img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .isg-wrap' => '--isg-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 

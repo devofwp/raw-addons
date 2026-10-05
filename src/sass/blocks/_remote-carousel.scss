@@ -102,6 +102,7 @@
 
 	.rc-dot-btn {
 		width: 40px; height: 40px;
+		padding: 0; // theme button padding turned the circles into pills
 		border-radius: 50%;
 		border: 2px solid #e2e8f0;
 		background: transparent;
@@ -126,10 +127,14 @@
 	flex-direction: column;
 	gap: 0;
 
+	// Number in its own column, title over caption (as a flex row the three
+	// ran together on one line).
 	.rc-list-item {
-		display: flex;
-		align-items: flex-start;
-		gap: 16px;
+		display: grid;
+		grid-template-columns: 24px 1fr;
+		column-gap: 16px;
+		row-gap: 2px;
+		width: 100%;
 		padding: 14px 20px;
 		border: none;
 		background: transparent;
@@ -144,7 +149,7 @@
 		}
 	}
 
-	.rc-list-num   { font-size: .75rem; font-weight: 700; color: #3b82f6; min-width: 24px; }
+	.rc-list-num   { font-size: .75rem; font-weight: 700; color: #3b82f6; grid-row: span 2; padding-top: 2px; }
 	.rc-list-title { font-weight: 600; font-size: .9rem; color: #1e293b; }
 	.rc-list-caption { font-size: .8rem; color: #64748b; display: block; margin-top: 2px; }
 }
@@ -167,6 +172,9 @@
 		transition: border-color .25s;
 
 		.rc-accordion-body { display: none; margin-top: 8px; }
+		// The item is a <button>: without its own colour the caption took the
+		// theme's white button text and vanished.
+		.rc-accordion-body p { margin: 0; color: #64748b; font-size: .85rem; line-height: 1.5; }
 		.rc-accordion-title { font-weight: 600; font-size: .9rem; color: #1e293b; }
 		.rc-accordion-num { font-size: .75rem; color: #94a3b8; margin-bottom: 4px; display: block; }
 
@@ -207,13 +215,43 @@
 	.rc-map-title { font-size: .875rem; font-weight: 500; color: #64748b; }
 }
 
+// layout-7 — Top Strip Nav: the thumbnail strip above the slide (it had no
+// rules, so it rendered exactly like Layout 1's bottom thumbnails)
+.rc-wrap.rc-layout-7 {
+	display: flex;
+	flex-direction: column-reverse;
+	.rc-thumbs { margin: 0 0 12px; }
+}
+
+// layout-9 — Film Strip: thumbnails on a dark film band
+.rc-wrap.rc-layout-9 {
+	.rc-thumbs {
+		background: #0f172a;
+		padding: 10px 12px 6px;
+		border-radius: 0 0 8px 8px;
+		margin-top: 0;
+		// sprocket holes along the top and bottom edges
+		background-image:
+			radial-gradient(circle, rgba(255,255,255,.18) 2px, transparent 2.5px),
+			radial-gradient(circle, rgba(255,255,255,.18) 2px, transparent 2.5px);
+		background-size: 14px 6px, 14px 6px;
+		background-position: 0 2px, 0 calc(100% - 2px);
+		background-repeat: repeat-x;
+	}
+	.rc-thumb-slide img { border-radius: 2px; }
+	.rc-film-num { color: #94a3b8; }
+}
+
 // Sidebar layout (layout-2 left, layout-3 right)
 .rc-sidebar {
 	display: flex;
 	gap: 16px;
 	align-items: flex-start;
 
-	.rc-main { flex: 1; }
+	// min-width:0 — a Swiper inside a flex item with the default
+	// min-width:auto measures its own wrapper and grows without limit
+	// (the page was 220,080px wide).
+	.rc-main { flex: 1; min-width: 0; }
 
 	.rc-thumbs {
 		margin-top: 0;
@@ -222,6 +260,9 @@
 
 		.rc-thumb-swiper { height: 500px; }
 		.swiper-wrapper { flex-direction: column; }
+		// Swiper gives every slide height:100%, so each vertical thumb was the
+		// full 500px column and only the first showed.
+		.rc-thumb-slide { height: auto !important; }
 		.rc-thumb-slide img { width: 100%; height: 80px; }
 	}
 }
@@ -244,7 +285,10 @@
 }
 
 @media (max-width: 768px) {
-	.rc-sidebar { flex-direction: column !important; }
+	// stretch: with the desktop flex-start the stacked slider sized to its
+	// own (unbounded) Swiper content and ran 70,000px+ wide again.
+	.rc-sidebar { flex-direction: column !important; align-items: stretch; }
+	.rc-sidebar .rc-main { width: 100%; }
 	.rc-sidebar .rc-thumbs { width: 100%; }
 	.rc-sidebar .rc-thumbs .rc-thumb-swiper { height: auto !important; }
 	.rc-sidebar .swiper-wrapper { flex-direction: row !important; }

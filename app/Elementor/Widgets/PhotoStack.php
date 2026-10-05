@@ -109,8 +109,7 @@ class PhotoStack extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 80, 'max' => 400 ] ],
-				'default'    => [ 'size' => 200 ],
-				'selectors'  => [ '{{WRAPPER}} .ps-photo' => 'width: {{SIZE}}px;' ],
+				'selectors'  => [ '{{WRAPPER}} .ps-wrap' => '--ps-w: {{SIZE}}px;' ],
 			]
 		);
 
@@ -121,8 +120,7 @@ class PhotoStack extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 80, 'max' => 400 ] ],
-				'default'    => [ 'size' => 240 ],
-				'selectors'  => [ '{{WRAPPER}} .ps-photo' => 'height: {{SIZE}}px;' ],
+				'selectors'  => [ '{{WRAPPER}} .ps-wrap' => '--ps-h: {{SIZE}}px;' ],
 			]
 		);
 

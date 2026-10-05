@@ -60,6 +60,19 @@ foreach ( $datasets as $i => $ds ) {
 		'pointBackgroundColor' => $color,
 	];
 
+	if ( 'layout-4' === $layout ) {
+		// Comparison: heavier lines, a different marker per series and the
+		// legend keyed by marker (it had no settings of its own = Layout 1).
+		$point_styles         = [ 'circle', 'rectRounded', 'triangle', 'rectRot', 'star', 'crossRot' ];
+		$entry['borderWidth'] = 3;
+		$entry['pointRadius'] = 6;
+		$entry['pointHoverRadius'] = 8;
+		$entry['pointStyle']  = $point_styles[ $i % count( $point_styles ) ];
+		$entry['pointBackgroundColor'] = '#fff';
+		$entry['pointBorderWidth']     = 2;
+		$entry['pointBorderColor']     = $color;
+	}
+
 	if ( $is_dashed ) {
 		$entry['borderDash'] = [ 6, 4 ];
 	}
@@ -93,8 +106,8 @@ $config = [
 		'plugins'             => [
 			'legend' => [
 				'display'  => $show_leg,
-				'position' => 'bottom',
-				'labels'   => [ 'color' => $tick_color ],
+				'position' => 'layout-4' === $layout ? 'top' : 'bottom',
+				'labels'   => [ 'color' => $tick_color, 'usePointStyle' => in_array( $layout, [ 'layout-4', 'layout-10' ], true ) ],
 			],
 		],
 		'scales' => [
@@ -103,8 +116,9 @@ $config = [
 				'grid'    => [ 'display' => false ],
 				'ticks'   => [ 'color' => $tick_color ],
 			],
+			// "No grid" drops gridlines and the axis line, not the value labels.
 			'y' => [
-				'display' => ! $no_grid,
+				'display' => true,
 				'grid'    => [ 'display' => ( $show_grid && ! $no_grid ), 'color' => $grid_color ],
 				'ticks'   => [ 'color' => $tick_color ],
 				'border'  => [ 'display' => false ],

@@ -180,7 +180,6 @@ class ScrollTabs extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Active Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#3b82f6',
 				'selectors' => [ '{{WRAPPER}} .sct-nav-item.is-active' => 'color: {{VALUE}};' ],
 			]
 		);
@@ -190,7 +189,6 @@ class ScrollTabs extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Nav Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => [ '{{WRAPPER}} .sct-nav' => 'background-color: {{VALUE}};' ],
 			]
 		);

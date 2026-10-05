@@ -24,7 +24,10 @@
 	.ct-col-icon {
 		display: block;
 		font-size: 1.4rem;
-		margin-bottom: 4px;
+		line-height: 1;
+		margin-bottom: 6px;
+		// Elementor's inline-SVG icons have no size (they filled the header).
+		svg { width: 1em; height: 1em; fill: currentColor; display: inline-block; }
 	}
 
 	.ct-col-label { display: block; font-size: 1rem; }
@@ -63,8 +66,9 @@
 	.ct-check { color: #22c55e; font-weight: 700; }
 	.ct-cross  { color: #cbd5e1; }
 
-	.ct-head-highlight { background: #3b82f6 !important; }
-	.ct-col-highlight  { background: rgba(59,130,246,.06); }
+	// No !important: it blocked the Highlight Color control.
+	.ct-head-row th.ct-head-highlight { background: #3b82f6; color: #fff; }
+	.ct-col-highlight { background: rgba(59,130,246,.09); }
 
 	// ---- Layout variants ---- //
 
@@ -73,8 +77,20 @@
 	&.layout-2 .ct-head-row th { border-radius: 12px 12px 0 0; }
 	&.layout-2 td { background: #fff; border: 1px solid #e2e8f0; }
 
-	// Layout 3 — Dark Header
-	&.layout-3 .ct-head-row th { background: #0f172a; }
+	// Layout 3 — Dark: a dark table throughout (a #0f172a header alone was
+	// indistinguishable from Layout 1's #1e293b)
+	&.layout-3 {
+		.ct-table { background: #0f172a; border-radius: 12px; overflow: hidden; }
+		.ct-head-row th { background: #020617; }
+		.ct-row, .ct-row:nth-child(even) { background: transparent; }
+		.ct-row:nth-child(even) { background: rgba(255,255,255,.03); }
+		.ct-row:hover { background: rgba(255,255,255,.06); }
+		td { border-bottom-color: rgba(255,255,255,.08); color: #cbd5e1; }
+		.ct-feature-label { color: #f1f5f9; }
+		.ct-cross { color: #475569; }
+		.ct-section-row { background: rgba(255,255,255,.05) !important; }
+		.ct-section-label { color: #94a3b8; }
+	}
 
 	// Layout 4 — Highlighted Winner
 	&.layout-4 .ct-col-highlight { background: rgba(59,130,246,.1); border-left: 2px solid #3b82f6; border-right: 2px solid #3b82f6; }
@@ -92,16 +108,47 @@
 
 	// Layout 7 — Vertical Scroll
 	&.layout-7 .ct-table-scroll { max-height: 480px; overflow-y: auto; }
-	&.layout-7 .ct-head-row { position: sticky; top: 0; z-index: 10; }
+	&.layout-7 .ct-head-row th { position: sticky; top: 0; z-index: 10; }
 
 	// Layout 8 — Color Coded
-	&.layout-8 .ct-check { color: #fff; background: #22c55e; border-radius: 4px; padding: 2px 8px; }
-	&.layout-8 .ct-cross  { color: #fff; background: #ef4444; border-radius: 4px; padding: 2px 8px; }
+	// Badges on the value, not a flood-filled cell.
+	&.layout-8 .ct-check .ct-val { color: #fff; background: #22c55e; border-radius: 999px; padding: 2px 10px; display: inline-block; min-width: 32px; }
+	&.layout-8 .ct-cross .ct-val { color: #fff; background: #ef4444; border-radius: 999px; padding: 2px 10px; display: inline-block; min-width: 32px; }
 
 	// Layout 9 — Sticky Header
-	&.layout-9 .ct-head-row { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+	// Sticks to the window: the horizontal-scroll box is a scroll container,
+	// which pinned the header to itself (it never stuck), so it is unclipped
+	// on screens wide enough not to need it.
+	&.layout-9 .ct-head-row th {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 0px);
+		z-index: 10;
+		box-shadow: 0 2px 8px rgba(0,0,0,.12);
+	}
+	@media (min-width: 768px) {
+		&.layout-9 .ct-table-scroll { overflow: visible; }
+	}
+	// Below that the table scrolls sideways in its own box, where the
+	// admin-bar offset pushed the header down over the first row.
+	@media (max-width: 767px) {
+		&.layout-9 .ct-head-row th { position: static; }
+	}
 
-	// Layout 10 — Glassmorphism
+	// Layout 10 — Glassmorphism (on a gradient: glass over a white page was
+	// invisible)
+	&.layout-10 {
+		background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+		border-radius: 20px;
+		padding: 24px;
+		td, .ct-feature-label { color: #fff; }
+		.ct-row, .ct-row:nth-child(even) { background: transparent; }
+		.ct-row:hover { background: rgba(255,255,255,.08); }
+		.ct-check { color: #bbf7d0; }
+		.ct-cross { color: rgba(255,255,255,.4); }
+		.ct-col-highlight { background: rgba(255,255,255,.12); }
+		.ct-section-row { background: rgba(255,255,255,.14) !important; }
+		.ct-section-label { color: #fff; }
+	}
 	&.layout-10 .ct-table-scroll {
 		background: rgba(255,255,255,.1);
 		backdrop-filter: blur(12px);

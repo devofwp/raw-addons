@@ -72,7 +72,9 @@ class AdvancedPricingTable extends ElementorBase {
 			'type'    => Controls_Manager::SELECT,
 			'default' => '3',
 			'options' => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
-			'selectors' => [ '{{WRAPPER}} .apt-grid' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
+			// A variable, not the property: written directly it beat the
+			// tablet/phone collapse and the single-column layouts (7, 10).
+			'selectors' => [ '{{WRAPPER}} .apt-wrap' => '--apt-cols: {{VALUE}};' ],
 		] );
 
 		$repeater = new Repeater();
@@ -179,7 +181,6 @@ class AdvancedPricingTable extends ElementorBase {
 		$this->add_control( 'card_bg', [
 			'label'     => esc_html__( 'Card Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
 			'selectors' => [ '{{WRAPPER}} .apt-card' => 'background-color: {{VALUE}};' ],
 		] );
 
@@ -204,7 +205,6 @@ class AdvancedPricingTable extends ElementorBase {
 		$this->add_control( 'feature_check_color', [
 			'label'     => esc_html__( 'Feature ✓ Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#22c55e',
 			'selectors' => [ '{{WRAPPER}} .apt-feature.is-avail::before' => 'color: {{VALUE}};' ],
 		] );
 

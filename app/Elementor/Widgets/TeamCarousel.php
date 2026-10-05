@@ -271,7 +271,6 @@ class TeamCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Card Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => [ '{{WRAPPER}} .tc-card' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -293,7 +292,6 @@ class TeamCarousel extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [ 'px' => [ 'min' => 80, 'max' => 400 ] ],
-				'default'    => [ 'size' => 220 ],
 				'selectors'  => [ '{{WRAPPER}} .tc-photo' => 'height: {{SIZE}}px;' ],
 			]
 		);

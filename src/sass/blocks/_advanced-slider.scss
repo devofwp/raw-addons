@@ -71,6 +71,7 @@
 
 .ads-btn {
 	display: inline-flex;
+	cursor: pointer;
 	align-items: center;
 	padding: 12px 28px;
 	border-radius: 6px;
@@ -145,10 +146,11 @@
 
 	// layout-5 — side caption
 	&.ads-layout-5 {
-		.ads-slide { justify-content: flex-end; }
+		// stretch: a full-height panel (min-height:100% on a centred flex
+		// child left it floating mid-slide)
+		.ads-slide { justify-content: flex-end; align-items: stretch; }
 		.ads-content {
 			width: 380px;
-			min-height: 100%;
 			background: rgba(15,23,42,.85);
 			backdrop-filter: blur(8px);
 			justify-content: center;
@@ -159,12 +161,23 @@
 	// layout-6 — minimal text (no overlay tint, bg-less content)
 	&.ads-layout-6 {
 		.ads-overlay { opacity: .2 !important; }
+		// With almost no tint the white text needs its own contrast.
+		.ads-content { text-shadow: 0 2px 12px rgba(0,0,0,.55); }
 		.ads-title { font-size: clamp(1.5rem,3vw,2.5rem); }
 	}
 
 	// layout-7 — Ken Burns zoom animation
+	// Zoom a copy of the slide's background, not the slide: Swiper positions
+	// slides with `transform`, which the animation overwrote (slides after the
+	// first went blank under the fade effect), and the text zoomed with it.
 	&.ads-layout-7 {
-		.ads-slide { animation: ads-kenburns 8s ease-in-out infinite alternate; }
+		.ads-slide::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: inherit; // the inline background-image/colour
+			animation: ads-kenburns 8s ease-in-out infinite alternate;
+		}
 	}
 
 	// layout-8 — gradient overlay (diagonal)
@@ -230,6 +243,16 @@
 @media (max-width: 768px) {
 	.ads-split { flex-direction: column; }
 	.ads-split-img, .ads-split-content { width: 100%; }
+	// Stacked, the photo took its natural height and pushed the text out of
+	// the (overflow-hidden) slide.
+	.ads-split-img { height: 42%; flex: none; }
+	.ads-split-content { flex: 1; min-height: 0; padding: 28px 24px; }
 	.ads-content { padding: 32px 24px; }
 	.ads-wrap.ads-layout-5 .ads-content { width: 100%; }
+}
+
+// Phones: the arrows sat on top of the slide text — swipe and dots remain.
+@media (max-width: 767px) {
+	.ads-wrap .swiper-button-next,
+	.ads-wrap .swiper-button-prev { display: none; }
 }

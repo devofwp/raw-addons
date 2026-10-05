@@ -17,7 +17,7 @@ export function initRemoteCarousel( root ) {
 
 		if ( ! mainEl ) return;
 
-		// Rebuild nav/pagination opts (mew-swiper pattern)
+		// Rebuild nav/pagination opts (rawadd-swiper pattern)
 		const hasNav  = !! mainOpts.__navigation;
 		const hasDots = !! mainOpts.__pagination;
 		delete mainOpts.__navigation;
@@ -39,8 +39,11 @@ export function initRemoteCarousel( root ) {
 		// -- Thumb Swiper layouts (1, 2, 3, 7, 9) --
 		if ( thumbEl && thumbOpts ) {
 			// Vertical direction for sidebar layouts
+			// Vertical only while the thumbs sit beside the slide; the SCSS
+			// stacks them under it at 768px and below.
 			if ( layout === 'layout-2' || layout === 'layout-3' ) {
-				thumbOpts.direction = 'vertical';
+				thumbOpts.direction   = 'horizontal';
+				thumbOpts.breakpoints = { 769: { direction: 'vertical' } };
 			}
 
 			const thumbSwiper = new Swiper( thumbEl, thumbOpts );

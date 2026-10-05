@@ -22,7 +22,7 @@ $count = max( count( $left_items ), count( $right_items ) );
 <div class="ms-wrap <?php echo esc_attr( $layout ); ?>"
 	data-ms="<?php echo esc_attr( $cfg ); ?>"
 	id="ms-<?php echo esc_attr( $widget_id ); ?>"
-	style="--ms-left-w:<?php echo esc_attr( $left_w ); ?>%">
+	style="--ms-left-w:<?php echo esc_attr( $left_w ); ?>%; --ms-count:<?php echo (int) max( 1, $count ); ?>">
 
 	<?php if ( $layout === 'layout-8' ) : /* Three columns — left / mid / right */ ?>
 

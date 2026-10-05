@@ -156,8 +156,7 @@ class ScrollingImage extends ElementorBase {
 				'label'     => esc_html__( 'Gap', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
-				'default'   => [ 'size' => 24 ],
-				'selectors' => [ '{{WRAPPER}} .si-item' => 'padding-inline-end: {{SIZE}}px;' ],
+				'selectors' => [ '{{WRAPPER}} .si-wrap' => '--si-gap: {{SIZE}}px;' ],
 			]
 		);
 
@@ -168,8 +167,7 @@ class ScrollingImage extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vw' ],
 				'range'      => [ 'px' => [ 'min' => 80, 'max' => 600 ] ],
-				'default'    => [ 'size' => 200 ],
-				'selectors'  => [ '{{WRAPPER}} .si-item img' => 'width: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .si-wrap' => '--si-img-w: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 
@@ -180,8 +178,7 @@ class ScrollingImage extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
 				'range'      => [ 'px' => [ 'min' => 60, 'max' => 500 ] ],
-				'default'    => [ 'size' => 140 ],
-				'selectors'  => [ '{{WRAPPER}} .si-item img' => 'height: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .si-wrap' => '--si-img-h: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 

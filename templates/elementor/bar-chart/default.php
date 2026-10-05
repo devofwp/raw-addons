@@ -30,6 +30,7 @@ $is_horiz   = $layout === 'layout-2';
 $no_grid    = $layout === 'layout-8';
 $is_rounded = $layout === 'layout-7';
 $is_outline = $layout === 'layout-9';
+$is_grouped = $layout === 'layout-3';
 
 $palette = $is_neon ? $neon_colors : ( $is_pastel ? $pastel_colors : ( $is_dark ? $dark_colors : $default_colors ) );
 
@@ -59,8 +60,23 @@ foreach ( $datasets as $i => $ds ) {
 	}
 	if ( $is_neon ) {
 		$entry['borderWidth'] = 0;
-		// Flag for JS to apply glow
+		// chart-widgets.js draws a glow in the dataset's colour.
 		$entry['_neon'] = true;
+	}
+	if ( $is_grouped ) {
+		// Slim bars with clear gaps between groups (Chart.js groups by
+		// default, so without this Layout 3 rendered exactly like Layout 1).
+		$entry['categoryPercentage'] = 0.6;
+		$entry['barPercentage']      = 0.85;
+		$entry['borderRadius']       = 4;
+	}
+	if ( $is_pastel ) {
+		// Bars fade from the colour to a pale tint (chart-widgets.js builds
+		// the gradient against the canvas).
+		$entry['_gradientFill']  = true;
+		$entry['_gradientColor'] = $color;
+		$entry['_gradientStops'] = [ 0.95, 0.25 ];
+		$entry['borderRadius']   = 6;
 	}
 	$chart_datasets[] = $entry;
 }
@@ -87,14 +103,17 @@ $config = [
 			],
 		],
 		'scales' => [
+			// "No grid" drops the gridlines and axis lines, not the axes:
+			// hiding the axis also hid the category labels (L8 had no months).
 			'x' => [
-				'display' => ! $no_grid || $is_horiz,
+				'display' => true,
+				'border'  => [ 'display' => ! $no_grid ],
 				'stacked' => $is_stacked,
 				'grid'    => [ 'display' => ( ! $no_grid && $is_horiz ), 'color' => $grid_color ],
 				'ticks'   => [ 'color' => $tick_color ],
 			],
 			'y' => [
-				'display' => ! $no_grid || ! $is_horiz,
+				'display' => true,
 				'stacked' => $is_stacked,
 				'grid'    => [ 'display' => ( $show_grid && ! $no_grid && ! $is_horiz ), 'color' => $grid_color ],
 				'ticks'   => [ 'color' => $tick_color ],

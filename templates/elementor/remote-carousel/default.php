@@ -151,7 +151,7 @@ $cfg = wp_json_encode( [
 			<?php endforeach; ?>
 		</nav>
 
-	<?php else : /* Thumb Swiper: layouts 1,2,3,7,9 */ ?>
+	<?php elseif ( 'layout-6' !== $layout ) : /* Thumb Swiper: layouts 1,2,3,7,9 (L6 navigates by its progress bar + counter; the strip it used to get here was never wired up) */ ?>
 		<div class="rc-thumbs">
 			<div class="swiper rc-thumb-swiper">
 				<div class="swiper-wrapper">

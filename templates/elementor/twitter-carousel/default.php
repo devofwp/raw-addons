@@ -100,7 +100,7 @@ if ( $do_arrows )   { $opts['__navigation'] = true; }
 
 ?>
 <div class="twc-wrap <?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( wp_json_encode( $opts ) ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( wp_json_encode( $opts ) ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $tweets as $tweet ) :
 				$tw_text = $tweet['text'] ?? '';

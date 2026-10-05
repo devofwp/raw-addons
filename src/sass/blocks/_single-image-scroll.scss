@@ -76,12 +76,17 @@
 		&.is-visible .sis-img { opacity: 1; transform: scale(1); }
 	}
 
-	// Layout 7 — Sticky Scroll
+	// Layout 7 — Sticky Scroll: the image stays pinned to the viewport while
+	// the frame scrolls over it. clip-path (unlike overflow) clips a fixed
+	// descendant to the frame. (The old sticky <img> sat in an overflow:hidden
+	// figure of its own height, so it never stuck.)
 	&.layout-7 {
-		.sis-figure { height: 100vh; }
+		.sis-figure { clip-path: inset(0); }
 		.sis-img {
-			position: sticky;
+			position: fixed;
 			top: 0;
+			left: 0;
+			width: 100vw;
 			height: 100vh;
 		}
 	}
@@ -100,19 +105,26 @@
 	&.layout-9 .sis-figure {
 		transform-style: preserve-3d;
 		perspective: 800px;
+		transition: transform .2s ease-out; // eases the JS tilt in and back out
+		.sis-img { transition: transform .2s ease-out; }
 	}
 
 	// Layout 10 — Split Reveal
 	&.layout-10 {
-		.sis-figure { overflow: visible; display: flex; }
+		// The halves sit inside .sis-link, so that is the flex row (the figure
+		// being flex left them stacked, each at the image's natural height).
+		.sis-link { display: flex; }
 		.sis-half {
 			flex: 1;
 			overflow: hidden;
 			position: relative;
-			img { width: 100%; height: 100%; object-fit: cover; display: block; }
+			// Each half shows its own half of one image: the img spans both
+			// halves (200%) and the right one is shifted back by a half.
+			img { width: 200%; max-width: none; height: 100%; object-fit: cover; display: block; }
 		}
-		.sis-half-left img  { transform: translateX(-100%); transition: transform .9s cubic-bezier(.4,0,.2,1); }
-		.sis-half-right img { transform: translateX(100%);  transition: transform .9s cubic-bezier(.4,0,.2,1) .1s; }
+		.sis-half-right img { margin-inline-start: -100%; }
+		.sis-half-left img  { transform: translateX(-50%); transition: transform .9s cubic-bezier(.4,0,.2,1); }
+		.sis-half-right img { transform: translateX(50%);  transition: transform .9s cubic-bezier(.4,0,.2,1) .1s; }
 		&.is-visible {
 			.sis-half-left img, .sis-half-right img { transform: translateX(0); }
 		}

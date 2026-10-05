@@ -160,7 +160,6 @@ class JustifiedGrid extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(15,23,42,0.65)',
 				'selectors' => [ '{{WRAPPER}} .jg-overlay' => 'background-color: {{VALUE}};' ],
 			]
 		);

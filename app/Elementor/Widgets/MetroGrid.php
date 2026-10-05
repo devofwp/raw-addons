@@ -158,7 +158,6 @@ class MetroGrid extends ElementorBase {
 				'label'      => esc_html__( 'Base Cell Height (px)', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => [ 'px' => [ 'min' => 80, 'max' => 400 ] ],
-				'default'    => [ 'size' => 180 ],
 				'selectors'  => [ '{{WRAPPER}} .mg-grid' => 'grid-auto-rows: {{SIZE}}px;' ],
 			]
 		);
@@ -196,7 +195,6 @@ class MetroGrid extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(15,23,42,0.5)',
 				'selectors' => [ '{{WRAPPER}} .mg-overlay' => 'background-color: {{VALUE}};' ],
 			]
 		);

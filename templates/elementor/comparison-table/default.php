@@ -67,7 +67,7 @@ if ( empty( $columns ) || empty( $rows ) ) {
 								$val_cls = $is_chk ? ' ct-check' : ( $is_crs ? ' ct-cross' : '' );
 							?>
 							<td class="ct-cell<?php echo esc_attr( $cls . $val_cls ); ?>">
-								<?php echo esc_html( $val ); ?>
+								<span class="ct-val"><?php echo esc_html( $val ); ?></span>
 							</td>
 							<?php endif; ?>
 						<?php endforeach; ?>

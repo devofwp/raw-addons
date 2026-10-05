@@ -146,27 +146,29 @@ class ComparisonTable extends ElementorBase {
 			'label'     => esc_html__( 'Highlight Column Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#3b82f6',
-			'selectors' => [ '{{WRAPPER}} .ct-col-highlight' => 'background-color: {{VALUE}};', '{{WRAPPER}} .ct-head-highlight' => 'background-color: {{VALUE}};' ],
+			// Body cells get a tint of it, not the solid colour (solid blue under
+			// dark cell text was unreadable); the header cell takes it solid.
+			'selectors' => [ '{{WRAPPER}} .ct-col-highlight' => 'background-color: color-mix(in srgb, {{VALUE}} 9%, transparent);', '{{WRAPPER}} .ct-head-highlight' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'header_bg', [
 			'label'     => esc_html__( 'Header Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#1e293b',
-			'selectors' => [ '{{WRAPPER}} .ct-head-row' => 'background-color: {{VALUE}};' ],
+			// On the cells (the row's colour was hidden behind them, except in
+			// L5, whose transparent header it turned dark). No default: the
+			// layouts set their own.
+			'selectors' => [ '{{WRAPPER}} .ct-head-row th:not(.ct-head-highlight)' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'header_color', [
 			'label'     => esc_html__( 'Header Text Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
 			'selectors' => [ '{{WRAPPER}} .ct-head-row th' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'stripe_color', [
 			'label'     => esc_html__( 'Stripe Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#f8fafc',
 			'selectors' => [ '{{WRAPPER}} .ct-row:nth-child(even)' => 'background-color: {{VALUE}};' ],
 		] );
 

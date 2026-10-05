@@ -55,8 +55,11 @@
 
 .tec-avatar-wrap { flex-shrink: 0; }
 
-.tec-avatar {
+// Scoped under .tec-wrap: themes' `.entry-content img { height: auto }`
+// otherwise beats a bare .tec-avatar and non-square photos turn oval.
+.tec-wrap .tec-avatar {
 	width: 48px; height: 48px;
+	max-width: none;
 	border-radius: 50%;
 	object-fit: cover;
 	display: block;
@@ -83,7 +86,7 @@
 	color: #94a3b8;
 }
 
-.tec-logo {
+.tec-wrap .tec-logo {
 	height: 28px;
 	width: auto;
 	object-fit: contain;
@@ -98,9 +101,23 @@
 	&.tec-layout-1 { /* default */ }
 
 	// layout-2 — avatar left (full row with avatar beside text)
+	// Avatar in its own column beside the stars, quote and name (it was a
+	// row under the quote — the same as Layout 1).
 	&.tec-layout-2 {
-		.tec-card { flex-direction: column; }
-		.tec-author { margin-top: 0; }
+		.tec-card {
+			display: grid;
+			grid-template-columns: 64px 1fr;
+			grid-template-areas: "avatar stars" "avatar quote" "avatar meta";
+			grid-template-rows: auto 1fr auto;
+			column-gap: 18px;
+			row-gap: 12px;
+		}
+		.tec-author { display: contents; }
+		.tec-avatar-wrap { grid-area: avatar; }
+		.tec-avatar { width: 64px; height: 64px; }
+		.tec-stars { grid-area: stars; }
+		.tec-quote { grid-area: quote; }
+		.tec-meta { grid-area: meta; }
 	}
 
 	// layout-3 — large quote mark
@@ -112,15 +129,19 @@
 	// layout-4 — speech bubble
 	&.tec-layout-4 {
 		.tec-card {
-			border-radius: 12px;
+			// Tinted, so the bubble and its tail read on a white page (white on
+			// white, it was indistinguishable from Layout 1).
+			background: #eff6ff;
+			box-shadow: none;
+			border-radius: 16px;
 			position: relative;
-			margin-bottom: 28px;
+			margin-bottom: 20px;
 			&::after {
 				content: '';
 				position: absolute;
-				bottom: -20px; left: 28px;
+				bottom: -20px; left: 36px;
 				border: 10px solid transparent;
-				border-top-color: #fff;
+				border-top-color: #eff6ff;
 				filter: drop-shadow(0 2px 2px rgba(0,0,0,.06));
 			}
 		}
@@ -153,8 +174,12 @@
 		.tec-role { color: #64748b; }
 	}
 
-	// layout-7 — glassmorphism
+	// layout-7 — glassmorphism (glass needs a backdrop; on a white page its
+	// white text was invisible)
 	&.tec-layout-7 {
+		background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+		border-radius: 20px;
+		padding: 24px;
 		.tec-card {
 			background: rgba(255,255,255,.1);
 			backdrop-filter: blur(20px);
@@ -207,4 +232,12 @@
 	}
 	.swiper-pagination-bullet { width: 8px; height: 8px; }
 	.swiper-pagination-bullet-active { width: 24px; border-radius: 4px; }
+}
+
+// Room inside the overflow-hidden track for card shadows and the L4 bubble
+// tail, and a row of its own for the dots.
+.tec-wrap .swiper {
+	padding: 8px 6px 16px;
+	&:has(> .swiper-pagination) { padding-bottom: 40px; }
+	.swiper-pagination { bottom: 8px; }
 }

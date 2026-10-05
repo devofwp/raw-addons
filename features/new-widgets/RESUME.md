@@ -102,7 +102,7 @@ final report that runtime verification did not run, rather than implying it pass
 - Widgets that render WooCommerce data need `woocommerce` on the wrapper element and
   `woocommerce-general` in `get_style_depends()` — Woo scopes its own card CSS, star
   ratings included, under that class.
-- Carousels emit the `.mew-swiper` + `data-mew-swiper` contract and need no JS module of
+- Carousels emit the `.rawadd-swiper` + `data-rawadd-swiper` contract (renamed from `mew-swiper` in cd13fc1) and need no JS module of
   their own; the plugin's frontend bundle initialises them, including after an editor
   re-render.
 - **Text that sits on top of an image needs its colour set by a control, not by CSS
@@ -1147,6 +1147,49 @@ final report that runtime verification did not run, rather than implying it pass
   margin-bottom: {{BOTTOM}}{{UNIT}};`. Fixed in `SectionTitle` (visual pass);
   still present in `PostReadMoreTrait`, `Projects`, `InfoBox` (×3),
   `PricingTable` and pro `AnimatedCounter`.
+- **Recurring widget-SCSS bugs from the visual pass** — check for these first:
+  (1) Elementor inline-SVG icons have no intrinsic size and collapse to 0×0 in a
+  flex parent — give `svg` `width/height: 1em; fill: currentColor` (Fun Factor,
+  Image Hover Effect); (2) rules nested as `.raw-addons-x { .x-wrap {…} }` when the
+  root element *is* `.x-wrap` never match (Scrolling Image lost `overflow:hidden`);
+  (3) marquee copies animating `-50%` of one copy instead of `-100%` (Text Scroll,
+  Scrolling Image); (4) a control `default` that overrides per-layout sizes — drop
+  the default and route the control through a CSS variable with a per-layout
+  fallback; (5) "diagonal" clip-path wipes that are actually horizontal;
+  (6) labels absolutely placed outside an `overflow:hidden` item never show —
+  clip the img (`border-radius: inherit`) instead; (7) layouts that read a
+  per-item custom property the template only emits for some layouts.
+  (8) a widget `img`/`select` rule at (0,1,1) loses to Astra's `.entry-content
+  img { height:auto }` on source order — scope it one class deeper; (9) sticky
+  or fixed UI at `top:0` hides under the admin bar — use
+  `var(--wp-admin--admin-bar--height, 0px)`; (10) `overflow:hidden` on an
+  ancestor silently disables `position:sticky` — use `overflow: clip`.
+  (11) a template that calls `wp_enqueue_script()` during render works on the
+  frontend but not in the editor preview (ajax render) — register the handle in
+  `ScriptController` and return it from `get_script_depends()`.
+  (12) bare `<i class="fab fa-…">` icons render empty — Font Awesome is not
+  loaded on this site (inline-SVG icons experiment); render them through
+  `\Elementor\Icons_Manager::render_icon( [ 'value' => …, 'library' => 'fa-brands' ] )`
+  and size `svg` at 1em. Still bare in social-share, twitter-carousel,
+  instagram-feed, facebook-feed, twitter-x-feed templates.
+  (13) a Swiper inside a flex item needs `min-width: 0` (row) or a stretched
+  width (column) — otherwise it measures its own wrapper and grows to tens of
+  thousands of px, which can freeze the browser tab; (14) a `<button>` used as a
+  nav item inherits Astra's white button text and padding — set both on it.
+  (15) a "Columns" control that writes `grid-template-columns` straight onto
+  the grid out-specifies the SCSS tablet/phone media queries (3 columns at
+  375px) — have it set a `--x-cols` variable the grid reads.
+  (16) chart "palette" layouts (pastel/vivid/neon/dark) do nothing once the
+  user sets per-series colours — the palette is only a fallback — so they need
+  a non-colour difference too (tint the colours in use, borders, markers,
+  grid shape). Charts mount via IntersectionObserver on the first paint and
+  animate slowly in a background tab: screenshot once, then
+  `chart.options.animation=false; chart.update()` before judging.
+  Widgets sized in `vh` or driven by scroll position (Multi Scroll, Scroll
+  Tabs, Scroll Sequence) must be tested in an iframe the size of a real window,
+  scrolled from inside (`contentWindow.scrollTo` + a `scroll` event).
+  RawTest images (66–69) are flat colours, so zoom/parallax/split effects are
+  invisible on them — use a photo such as `uploads/2026/01/hoodie-with-logo-2.jpg`.
 - **Visual pass browser notes** (`/test-next`): `resize_window` does nothing when
   the Chrome window is maximised — load the test page in a same-origin iframe of
   the target width instead. `window.scrollTo` / `scrollIntoView` do not move the

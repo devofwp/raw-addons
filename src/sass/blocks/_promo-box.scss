@@ -62,8 +62,11 @@
 		pointer-events: none;
 	}
 
+	// The Alignment control sets text-align, which a flex row ignores (buttons
+	// stayed left under centred text) — it also sets --pb-justify for these.
 	.pb-buttons {
 		display: flex;
+		justify-content: var(--pb-justify, center);
 		flex-wrap: wrap;
 		gap: 12px;
 		margin-top: 24px;
@@ -94,8 +97,8 @@
 	// Countdown
 	.pb-countdown {
 		display: flex;
+		justify-content: var(--pb-justify, center); // see .pb-buttons
 		gap: 16px;
-		justify-content: inherit;
 		margin: 20px 0;
 	}
 
@@ -133,19 +136,21 @@
 		padding: 12px 20px;
 	}
 
-	.pb-coupon-label { font-size: 14px; color: #64748b; }
+	.pb-coupon-label { font-size: 14px; color: #64748b; white-space: nowrap; }
 
 	.pb-coupon-code {
 		background: #f1f5f9;
+		color: #1e293b; // a <button>: the theme's white button text hid the code
 		border: none;
 		border-radius: 6px;
 		padding: 6px 14px;
 		font-weight: 700;
 		font-size: 1.1rem;
 		letter-spacing: .08em;
+		white-space: nowrap;
 		cursor: pointer;
 		transition: background .2s;
-		&:hover { background: #e2e8f0; }
+		&:hover, &:focus { background: #e2e8f0; color: #1e293b; }
 	}
 
 	.pb-copy-msg {
@@ -177,6 +182,8 @@
 
 	// Layout 4 — Floating Badge Card
 	&.layout-4 .pb-box {
+		overflow: visible; // the badge floats 12px above the card
+		margin-top: 14px;
 		border: 1px solid #e2e8f0;
 		box-shadow: 0 16px 48px rgba(0,0,0,.12);
 		.pb-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); }
@@ -216,12 +223,24 @@
 			gap: 20px;
 			padding: 24px 32px;
 		}
-		.pb-title { flex: 1; font-size: 1.4rem; margin: 0; }
-		.pb-subtitle { margin: 0; flex: 1; }
-		.pb-buttons { margin-top: 0; }
+		// One line: badge, title, subtitle, buttons. Description and image
+		// squeezed the title into a one-word-per-line column.
+		.pb-badge { margin: 0; }
+		.pb-title { flex: 1 1 auto; font-size: 1.4rem; margin: 0; }
+		.pb-subtitle { margin: 0; flex: 0 1 auto; }
+		.pb-desc, .pb-image-inline { display: none; }
+		.pb-buttons { margin: 0 0 0 auto; justify-content: flex-end; }
 	}
 
 	// Layout 8 — Glassmorphism
+	// Glass needs something behind it (white on a white page was invisible).
+	&.layout-8 {
+		background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+		border-radius: 16px;
+		padding: 28px;
+		.pb-title, .pb-subtitle, .pb-desc { color: #fff; }
+		.pb-btn-secondary { color: #fff; }
+	}
 	&.layout-8 .pb-box {
 		background: rgba(255,255,255,.15);
 		backdrop-filter: blur(16px);
@@ -253,5 +272,11 @@
 		}
 		&::before { left: -12px; }
 		&::after  { right: -12px; }
+	}
+
+	// Phones: the coupon row and the strip's buttons wrap and centre.
+	@media (max-width: 767px) {
+		.pb-coupon { flex-wrap: wrap; justify-content: center; }
+		&.layout-7 .pb-box .pb-buttons { margin: 0; justify-content: center; width: 100%; }
 	}
 }

@@ -93,7 +93,7 @@ if ( $do_arrows ) $opts['__navigation'] = true;
 $opts_json = wp_json_encode( $opts );
 ?>
 <div class="cs-wrap cs-<?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $slides as $slide ) :
 				$img_id  = $slide['image']['id'] ?? 0;

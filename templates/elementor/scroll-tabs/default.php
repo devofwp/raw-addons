@@ -20,7 +20,8 @@ $cfg = wp_json_encode( [
 	id="sct-<?php echo esc_attr( $widget_id ); ?>">
 
 	<!-- Navigation -->
-	<nav class="sct-nav" role="tablist" style="top:<?php echo esc_attr( $sticky_top ); ?>px">
+	<?php // Stick below the admin bar when it is showing, not under it. ?>
+	<nav class="sct-nav" role="tablist" style="top:calc(var(--wp-admin--admin-bar--height, 0px) + <?php echo (int) $sticky_top; ?>px)">
 		<?php foreach ( $items as $idx => $item ) :
 			$id_slug = 'sct-sec-' . $widget_id . '-' . $idx;
 		?>

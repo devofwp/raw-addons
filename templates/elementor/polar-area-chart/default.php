@@ -36,11 +36,27 @@ else              { $palette = $default_colors; }
 $labels = [];
 $values = [];
 $colors = [];
+$solid  = [];
 
 foreach ( $segments as $i => $seg ) {
 	$labels[] = $seg['seg_label'] ?? '';
 	$values[] = floatval( $seg['seg_value'] ?? 0 );
 	$raw_color = ! empty( $seg['seg_color'] ) ? $seg['seg_color'] : $palette[ $i % count( $palette ) ];
+
+	// Pastel and Outlined work from whatever colour is in use: with
+	// per-segment colours set the palettes were skipped, so these layouts
+	// rendered exactly like Layout 1.
+	$hex6 = ltrim( $raw_color, '#' );
+	if ( strlen( $hex6 ) === 3 ) { $hex6 = $hex6[0].$hex6[0].$hex6[1].$hex6[1].$hex6[2].$hex6[2]; }
+	$rgb = ( 6 === strlen( $hex6 ) && ctype_xdigit( $hex6 ) ) ? [ hexdec( substr( $hex6, 0, 2 ) ), hexdec( substr( $hex6, 2, 2 ) ), hexdec( substr( $hex6, 4, 2 ) ) ] : null;
+	if ( $rgb && $is_pastel ) {
+		$raw_color = sprintf( '#%02x%02x%02x', ...array_map( function ( $c ) { return (int) round( $c + ( 255 - $c ) * 0.5 ); }, $rgb ) );
+	}
+	$solid[] = $raw_color;
+	if ( $rgb && $layout === 'layout-4' ) {
+		$colors[] = "rgba({$rgb[0]},{$rgb[1]},{$rgb[2]},0.18)";
+		continue;
+	}
 
 	if ( $is_semi ) {
 		$hex = ltrim( $raw_color, '#' );
@@ -58,8 +74,14 @@ $is_outlined  = $layout === 'layout-4';
 $tick_color   = $is_dark ? '#94a3b8' : '#64748b';
 $grid_color   = $is_dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.07)';
 $no_grid      = $layout === 'layout-5';
-$border_width = $is_outlined ? 2 : 0;
-$border_color = $is_outlined ? $colors : 'transparent';
+// Outlined: a tinted fill with a solid edge (the edge was the fill colour,
+// so it never showed). Vivid: segments split by white seams.
+$border_width = $is_outlined ? 2 : ( $is_vivid ? 3 : 0 );
+$border_color = $is_outlined ? $solid : ( $is_vivid ? '#ffffff' : 'transparent' );
+// Large means large.
+if ( 'layout-8' === $layout ) {
+	$height = (int) round( $height * 1.4 );
+}
 
 $config = [
 	'type' => 'polarArea',
@@ -88,7 +110,9 @@ $config = [
 		'scales' => [
 			'r' => [
 				'display'    => ! $no_grid,
-				'ticks'      => [ 'display' => ! $no_grid, 'color' => $tick_color ],
+				// Chart.js backs radial tick labels with a white box by default —
+				// glaring on the dark layout; the grid rings already carry them.
+				'ticks'      => [ 'display' => ! $no_grid, 'color' => $tick_color, 'backdropColor' => 'transparent' ],
 				'grid'       => [ 'display' => ! $no_grid, 'color' => $grid_color ],
 				'pointLabels'=> [ 'display' => false ],
 			],

@@ -278,7 +278,6 @@ class TestimonialCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Card Background', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => [ '{{WRAPPER}} .tec-card' => 'background-color: {{VALUE}};' ],
 			]
 		);
@@ -344,7 +343,6 @@ class TestimonialCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Star Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#f59e0b',
 				'selectors' => [ '{{WRAPPER}} .tec-star.is-filled' => 'color: {{VALUE}};' ],
 			]
 		);
@@ -354,7 +352,6 @@ class TestimonialCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Quote Mark Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#3b82f6',
 				'selectors' => [ '{{WRAPPER}} .tec-quote-mark' => 'color: {{VALUE}};' ],
 			]
 		);

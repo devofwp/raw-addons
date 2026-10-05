@@ -1,7 +1,11 @@
 // Creative Slider Widget
 .cs-wrap {
 	position: relative;
-	overflow: visible; // Swiper 3D effects need overflow visible on wrapper
+	// The 3D/creative effects park neighbouring slides beside (or above and
+	// below) the active one; with the track at overflow:visible they spilled
+	// over the page (1291px horizontal scroll) and over the next widget.
+	// The track may stay visible for depth, but the widget box clips.
+	overflow: hidden;
 
 	// Cube / Cards / Flip effects need perspective
 	&.cs-layout-1,
@@ -57,8 +61,9 @@
 // Layout-specific overrides
 .cs-wrap {
 
-	// layout-1 — 3D cube
+	// layout-1 — 3D cube (room below for its floor shadow)
 	&.cs-layout-1 {
+		padding-bottom: 50px;
 		.swiper { overflow: visible; }
 	}
 
@@ -69,14 +74,20 @@
 	}
 
 	// layout-3 — coverflow
+	// slidesPerView:auto takes the slide's own width; at the default 100% the
+	// coverflow had nothing beside the active slide to tilt.
 	&.cs-layout-3 {
 		.swiper { padding: 40px 0; }
+		.swiper-slide { width: min(60%, 640px); }
 		.cs-slide { transition: transform .4s ease; }
 	}
 
 	// layout-4 — cards stack
+	// The card stack needs a card-sized track with room around it for the
+	// cards fanned out behind.
 	&.cs-layout-4 {
-		.swiper { overflow: visible; padding-bottom: 50px; }
+		padding: 10px 40px;
+		.swiper { overflow: visible; padding-bottom: 50px; width: min(100%, 560px); }
 		.cs-slide img { border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
 	}
 
@@ -111,3 +122,6 @@
 	.swiper-pagination-bullet { background: #cbd5e1; opacity: 1; }
 	.swiper-pagination-bullet-active { background: #3b82f6; }
 }
+
+// Keep captions clear of the dots, which sit over the bottom of the slide.
+.cs-wrap .swiper:has(> .swiper-pagination) .cs-overlay { padding-bottom: 44px; }

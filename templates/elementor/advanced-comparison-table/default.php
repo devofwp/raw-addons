@@ -46,10 +46,13 @@ if ( empty( $columns ) || empty( $rows ) ) {
 							$btn_text = $col['col_btn_text'] ?? '';
 							$btn_url  = $col['col_btn_url']['url'] ?? '';
 							$btn_ext  = ! empty( $col['col_btn_url']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+							// A button without a link still shows (it rendered nothing).
 							if ( $btn_text && $btn_url ) : ?>
 							<a href="<?php echo esc_url( $btn_url ); ?>" class="act-col-btn"<?php echo $btn_ext; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 								<?php echo esc_html( $btn_text ); ?>
 							</a>
+							<?php elseif ( $btn_text ) : ?>
+							<span class="act-col-btn"><?php echo esc_html( $btn_text ); ?></span>
 							<?php endif; ?>
 						</div>
 					</th>

@@ -6,6 +6,10 @@ $members     = ! empty( $members ) ? $members : [];
 $spv         = ! empty( $slides_per_view ) ? (int) $slides_per_view : 3;
 $spv_tablet  = ! empty( $slides_per_view_tablet ) ? (int) $slides_per_view_tablet : 2;
 $spv_mobile  = ! empty( $slides_per_view_mobile ) ? (int) $slides_per_view_mobile : 1;
+// The full-width banner (photo beside a 40px-padded body) only works one per view.
+if ( 'layout-9' === $layout ) {
+	$spv = $spv_tablet = $spv_mobile = 1;
+}
 $gap         = isset( $gap ) ? (int) $gap : 24;
 $do_loop     = ! empty( $loop ) && 'yes' === $loop;
 $do_autoplay = ! empty( $autoplay ) && 'yes' === $autoplay;
@@ -46,7 +50,7 @@ $socials = [
 $is_horizontal = $layout === 'layout-3';
 ?>
 <div class="tc-wrap tc-<?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $members as $m ) :
 				$photo_url = $m['photo']['url'] ?? '';
@@ -134,7 +138,12 @@ $is_horizontal = $layout === 'layout-3';
 									$s_ext = ! empty( $m[ $key ]['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 								?>
 									<a href="<?php echo esc_url( $m[ $key ]['url'] ); ?>"<?php echo $s_ext; ?> aria-label="<?php echo esc_attr( $s['label'] ); ?>">
-										<i class="<?php echo esc_attr( $s['icon'] ); ?>"></i>
+										<?php
+										// Through Elementor's icon manager: inline SVG when that
+										// experiment is on, and it loads the brands font when not
+										// (a bare <i class="fab …"> rendered as an empty circle).
+										\Elementor\Icons_Manager::render_icon( [ 'value' => $s['icon'], 'library' => 'fa-brands' ], [ 'aria-hidden' => 'true' ] );
+										?>
 									</a>
 								<?php endforeach; ?>
 							</div>

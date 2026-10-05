@@ -60,6 +60,27 @@ foreach ( $segments as $i => $seg ) {
 	$colors[] = ! empty( $seg['seg_color'] ) ? $seg['seg_color'] : $palette[ $i % count( $palette ) ];
 }
 
+// Pastel tints whatever colours are in use: with per-segment colours set the
+// palette was skipped, so Layout 8 rendered exactly like Layout 2.
+if ( 'layout-8' === $layout ) {
+	$colors = array_map(
+		function ( $hex ) {
+			$hex = ltrim( (string) $hex, '#' );
+			if ( 3 === strlen( $hex ) ) {
+				$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+			}
+			if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+				return '#' . $hex;
+			}
+			$mix = function ( $c ) {
+				return (int) round( $c + ( 255 - $c ) * 0.5 );
+			};
+			return sprintf( '#%02x%02x%02x', $mix( hexdec( substr( $hex, 0, 2 ) ) ), $mix( hexdec( substr( $hex, 2, 2 ) ) ), $mix( hexdec( substr( $hex, 4, 2 ) ) ) );
+		},
+		$colors
+	);
+}
+
 $tick_color   = $is_dark ? '#94a3b8' : '#64748b';
 $border_width = ( $layout === 'layout-7' ) ? 0 : 2;
 $border_color = $is_dark ? '#0f172a' : '#ffffff';
@@ -75,6 +96,8 @@ $config = [
 				'borderColor'     => $border_color,
 				'borderWidth'     => $border_width,
 				'hoverOffset'     => $is_pie ? 10 : 4,
+				// Layout 10: exploded segments; Layout 7: flat, edge to edge.
+				'offset'          => 'layout-10' === $layout ? 14 : 0,
 			],
 		],
 	],
@@ -82,13 +105,15 @@ $config = [
 		'responsive'          => true,
 		'maintainAspectRatio' => false,
 		'cutout'              => $cutout,
+		'layout'              => [ 'padding' => 'layout-10' === $layout ? 16 : 0 ],
 		'rotation'            => $is_half ? -90 : 0,
 		'circumference'       => $is_half ? 180 : 360,
 		'animation'           => [ 'duration' => $anim ],
 		'plugins'             => [
 			'legend' => [
 				'display'  => $show_leg,
-				'position' => 'bottom',
+				// Layout 7 keys its flat pie from the side.
+				'position' => 'layout-7' === $layout ? 'right' : 'bottom',
 				'labels'   => [ 'color' => $tick_color, 'usePointStyle' => true, 'pointStyleWidth' => 10 ],
 			],
 		],

@@ -163,7 +163,6 @@ class ImageCarousel extends ElementorBase {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'vh' ],
 				'range'      => [ 'px' => [ 'min' => 100, 'max' => 700 ] ],
-				'default'    => [ 'size' => 280, 'unit' => 'px' ],
 				'selectors'  => [ '{{WRAPPER}} .ic-img' => 'height: {{SIZE}}{{UNIT}};' ],
 			]
 		);
@@ -245,7 +244,6 @@ class ImageCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(0,0,0,0.45)',
 				'selectors' => [ '{{WRAPPER}} .ic-overlay' => 'background: {{VALUE}};' ],
 			]
 		);
@@ -264,7 +262,6 @@ class ImageCarousel extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Title Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
 				'selectors' => [ '{{WRAPPER}} .ic-title' => 'color: {{VALUE}};' ],
 			]
 		);

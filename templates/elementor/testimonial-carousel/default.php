@@ -45,7 +45,7 @@ $big_quote   = in_array( $layout, [ 'layout-3', 'layout-6', 'layout-7' ], true )
 $show_logo   = $layout === 'layout-10';
 ?>
 <div class="tec-wrap tec-<?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $items as $item ) :
 				$avatar_id  = $item['avatar']['id'] ?? 0;

@@ -49,8 +49,21 @@ $build_items = function( $images ) {
 };
 
 $items_html = $build_items( $images );
+
+// Each .si-inner is one copy of the loop and must be wider (or taller) than
+// the visible window, or the loop shows an empty band. Repeat short lists to
+// at least 12 items per copy, and scale the duration so the speed holds.
+$count  = count( array_filter( $images, function( $item ) {
+	return ! empty( $item['image']['url'] );
+} ) );
+$repeat = $count ? (int) ceil( 12 / $count ) : 1;
+if ( $repeat > 1 ) {
+	$items_html = str_repeat( $items_html, $repeat );
+	$speed_val *= $repeat;
+}
+$vert_cls = ( $is_vert && ! $is_dual ) ? ' si-is-vertical' : '';
 ?>
-<div class="raw-addons-scrolling-image si-wrap <?php echo $layout_cls; echo $pause_cls; ?>"
+<div class="raw-addons-scrolling-image si-wrap <?php echo $layout_cls; echo $pause_cls; echo $vert_cls; ?>"
 	style="--si-speed:<?php echo round( $speed_val, 2 ); ?>s"
 	<?php echo $pause ? 'data-si-pause="1"' : ''; ?>>
 

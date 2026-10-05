@@ -137,7 +137,8 @@ class PromoBox extends ElementorBase {
 				'right'  => [ 'title' => esc_html__( 'Right', 'raw-addons' ),  'icon' => 'eicon-text-align-right' ],
 			],
 			'default'   => 'center',
-			'selectors' => [ '{{WRAPPER}} .pb-inner' => 'text-align: {{VALUE}};' ],
+			// --pb-justify lines up the flex rows (buttons, countdown) with the text.
+			'selectors' => [ '{{WRAPPER}} .pb-inner' => 'text-align: {{VALUE}}; --pb-justify: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();
@@ -193,14 +194,12 @@ class PromoBox extends ElementorBase {
 		$this->add_control( 'btn1_bg', [
 			'label'     => esc_html__( 'Button 1 Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#3b82f6',
 			'selectors' => [ '{{WRAPPER}} .pb-btn-primary' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'btn1_color', [
 			'label'     => esc_html__( 'Button 1 Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
 			'selectors' => [ '{{WRAPPER}} .pb-btn-primary' => 'color: {{VALUE}};' ],
 		] );
 

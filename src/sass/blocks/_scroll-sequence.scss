@@ -5,7 +5,7 @@
 
 .ssq-sticky {
 	position: sticky;
-	top: 0;
+	top: var(--wp-admin--admin-bar--height, 0px); // below the admin bar, not under it
 	width: 100%;
 	overflow: hidden;
 	display: flex;
@@ -24,17 +24,24 @@
 	opacity: 0;
 	pointer-events: none;
 
-	img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
+	// Written as .ssq-outer .ssq-frame img below: themes' `.entry-content img
+	// { height: auto }` ties with .ssq-frame img and wins on order, leaving a
+	// width-scaled image overflowing its frame instead of cover-fitting it.
+
 
 	&.is-active {
 		opacity: 1;
 		pointer-events: auto;
 	}
+}
+
+// Frame images (see above).
+.ssq-outer .ssq-frame img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	display: block;
 }
 
 // Progress bar
@@ -116,9 +123,11 @@
 	&.layout-6 {
 		.ssq-frame {
 			clip-path: inset(0 100% 0 0);
-			transition: clip-path .4s ease, opacity .05s;
+			// The outgoing frame waits until the incoming one has covered it;
+			// collapsing both at once showed the background past half-way.
+			transition: clip-path .4s ease .4s, opacity .05s;
 			opacity: 1;
-			&.is-active { clip-path: inset(0 0% 0 0); }
+			&.is-active { clip-path: inset(0 0% 0 0); z-index: 2; transition-delay: 0s; }
 		}
 	}
 
@@ -135,9 +144,9 @@
 	&.layout-8 {
 		.ssq-frame {
 			clip-path: polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%);
-			transition: clip-path .4s ease, opacity .05s;
+			transition: clip-path .4s ease .4s, opacity .05s; // see layout-6
 			opacity: 1;
-			&.is-active { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+			&.is-active { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); z-index: 2; transition-delay: 0s; }
 		}
 	}
 
@@ -158,7 +167,11 @@
 
 	// layout-10 — progress + frames (full HUD)
 	&.layout-10 {
-		.ssq-sticky { padding-bottom: 60px; }
-		.ssq-caption { font-size: 1.1rem; }
+		// Frames stop above a 60px HUD strip holding the progress bar and
+		// counter (padding on the sticky box never moved the absolute frames).
+		.ssq-frame { inset: 0 0 60px 0; }
+		.ssq-progress-wrap { bottom: 28px; left: 20px; width: calc(100% - 120px); border-radius: 4px; overflow: hidden; }
+		.ssq-counter { bottom: 18px; }
+		.ssq-caption { font-size: 1.1rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 	}
 }

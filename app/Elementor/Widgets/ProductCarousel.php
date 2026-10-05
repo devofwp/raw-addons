@@ -47,7 +47,7 @@ class ProductCarousel extends ElementorBase {
 
 	/**
 	 * Swiper comes from Elementor, the ajax cart handler from WooCommerce.
-	 * The `.mew-swiper` initialiser lives in the plugin's frontend bundle.
+	 * The `.rawadd-swiper` initialiser lives in the plugin's frontend bundle.
 	 */
 	public function get_script_depends() {
 		$deps = [ 'swiper' ];

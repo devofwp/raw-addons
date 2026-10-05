@@ -10,9 +10,12 @@ export function initLoopTab( root ) {
 		const interval    = cfg.interval    || 3000;
 		const pauseHover  = cfg.pauseHover  !== false;
 
-		const buttons = Array.from( wrap.querySelectorAll( '.lt-nav-btn' ) );
+		// The accordion renders a (hidden) tab nav too: index its triggers, not
+		// the nav buttons, or button i never lines up with panel i.
+		const buttons = Array.from( wrap.querySelectorAll( isAccordion ? '.lt-accordion-trigger' : '.lt-nav .lt-nav-btn' ) );
 		const panels  = Array.from( wrap.querySelectorAll( '.lt-panel' ) );
 		const progBar = wrap.querySelector( '.lt-progress-bar' );
+		const select  = wrap.querySelector( '.lt-dropdown-select' );
 
 		let current  = 0;
 		let timer    = null;
@@ -31,8 +34,11 @@ export function initLoopTab( root ) {
 			buttons.forEach( ( b, i ) => {
 				const isActive = i === idx;
 				b.classList.toggle( 'is-active', isActive );
-				b.setAttribute( 'aria-selected', isActive ? 'true' : 'false' );
+				b.setAttribute( isAccordion ? 'aria-expanded' : 'aria-selected', isActive ? 'true' : 'false' );
 			} );
+
+			// Keep the dropdown in step when autoplay moves on.
+			if ( select && select.value !== String( idx ) ) select.value = String( idx );
 
 			restartProgress();
 		};
@@ -86,11 +92,15 @@ export function initLoopTab( root ) {
 						p.classList.remove( 'is-active' );
 						const t = p.querySelector( '.lt-accordion-trigger' );
 						const b = p.querySelector( '.lt-accordion-body' );
-						if ( t ) t.setAttribute( 'aria-expanded', 'false' );
+						if ( t ) {
+							t.setAttribute( 'aria-expanded', 'false' );
+							t.classList.remove( 'is-active' );
+						}
 					} );
 					if ( opening ) {
 						panel.classList.add( 'is-active' );
 						trigger.setAttribute( 'aria-expanded', 'true' );
+						trigger.classList.add( 'is-active' );
 					}
 				} );
 			} );
@@ -98,7 +108,6 @@ export function initLoopTab( root ) {
 
 		// Dropdown handler
 		if ( isDropdown ) {
-			const select = wrap.querySelector( '.lt-dropdown-select' );
 			if ( select ) {
 				select.addEventListener( 'change', () => activateTab( parseInt( select.value, 10 ) ) );
 			}

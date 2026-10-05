@@ -10,14 +10,16 @@ $images     = $images ?? [];
 $layout_cls = esc_attr( $layout ?? 'layout-1' );
 $count      = count( $images );
 
-// Pre-compute rotation/offset for non-CSS-only layouts
-$fan_angles = [ -18, -9, 0, 9, 18 ];
-$scatter    = [
-	[ 'r' => -12, 'tx' => -20, 'ty' => 10 ],
-	[ 'r' => 6,   'tx' => 15,  'ty' => -8 ],
-	[ 'r' => -3,  'tx' => 0,   'ty' => 0  ],
-	[ 'r' => 15,  'tx' => -10, 'ty' => 12 ],
-	[ 'r' => -8,  'tx' => 20,  'ty' => -5 ],
+// Per-item custom properties the layouts read:
+//   --ps-i   position in the stack (0 = top)    --ps-z   z-index (top = highest)
+//   --ps-off offset from the middle item         --ps-rot / --ps-tx / --ps-ty
+// Layout 4's scatter offsets are absolute; everything else derives from these.
+$scatter = [
+	[ 'r' => -10, 'tx' => -150, 'ty' => 14 ],
+	[ 'r' => 7,   'tx' => 120,  'ty' => -18 ],
+	[ 'r' => -3,  'tx' => 0,    'ty' => 10 ],
+	[ 'r' => 12,  'tx' => -60,  'ty' => -22 ],
+	[ 'r' => -7,  'tx' => 190,  'ty' => 16 ],
 ];
 ?>
 <div class="raw-addons-photo-stack ps-wrap <?php echo $layout_cls; ?>"
@@ -30,16 +32,37 @@ $scatter    = [
 		$url     = ! empty( $item['link']['url'] ) ? esc_url( $item['link']['url'] ) : '';
 		$target  = ! empty( $item['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-		// Inline transforms for non-JS layouts
-		$inline_style = '';
-		if ( in_array( $layout, [ 'layout-1', 'layout-2', 'layout-4', 'layout-6' ], true ) ) {
-			$angle = $fan_angles[ $idx % count( $fan_angles ) ];
-			if ( 'layout-2' === $layout ) $angle = -$angle;
-			$inline_style = ' style="--ps-rot:' . $angle . 'deg; --ps-z:' . ( $count - $idx ) . ';"';
-		} elseif ( 'layout-4' === $layout ) {
-			$d = $scatter[ $idx % count( $scatter ) ];
-			$inline_style = ' style="--ps-rot:' . $d['r'] . 'deg; --ps-tx:' . $d['tx'] . 'px; --ps-ty:' . $d['ty'] . 'px; --ps-z:' . ( $count - $idx ) . ';"';
+		$off = $idx - ( $count - 1 ) / 2;
+		$rot = 0;
+		$tx  = 0;
+		$ty  = 0;
+		switch ( $layout ) {
+			case 'layout-1':
+				$rot = $idx * 10;
+				break;
+			case 'layout-2':
+				$rot = -$idx * 10;
+				break;
+			case 'layout-4':
+				$d   = $scatter[ $idx % count( $scatter ) ];
+				$rot = $d['r'];
+				$tx  = $d['tx'];
+				$ty  = $d['ty'];
+				break;
+			case 'layout-6':
+			case 'layout-10':
+				$rot = $off * 9;
+				break;
 		}
+		$inline_style = sprintf(
+			' style="--ps-i:%d;--ps-z:%d;--ps-off:%s;--ps-rot:%sdeg;--ps-tx:%dpx;--ps-ty:%dpx;"',
+			$idx,
+			$count - $idx,
+			round( $off, 2 ),
+			round( $rot, 2 ),
+			$tx,
+			$ty
+		);
 		$inner_tag_open  = $url ? '<a href="' . $url . '"' . $target . ' class="ps-photo-link">' : '<div class="ps-photo-link">';
 		$inner_tag_close = $url ? '</a>' : '</div>';
 	?>

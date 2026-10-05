@@ -37,7 +37,13 @@
 		text-align: center;
 	}
 
-	.ihe-icon-wrap { font-size: 2rem; color: #fff; }
+	.ihe-icon-wrap {
+		font-size: 2rem;
+		line-height: 1;
+		color: #fff;
+		// Elementor's inline-SVG icons have no intrinsic size and collapse to 0×0.
+		svg { width: 1em; height: 1em; fill: currentColor; display: block; }
+	}
 	.ihe-title    { font-size: 1.2rem; font-weight: 700; color: #fff; }
 	.ihe-subtitle { font-size: .88rem; color: rgba(255,255,255,.8); }
 
@@ -78,6 +84,7 @@
 	// Layout 6 — Tilt 3D (JS driven, CSS fallback = zoom)
 	.ihe-figure.layout-6 {
 		transform-style: preserve-3d;
+		transition: transform .2s ease-out; // eases the JS tilt in and back out
 		.ihe-overlay { opacity: 0; background-color: rgba(15,23,42,.65); }
 		&:hover .ihe-overlay { opacity: 1; }
 	}
@@ -110,9 +117,12 @@
 	// Layout 10 — Clip Reveal (diagonal wipe)
 	.ihe-figure.layout-10 {
 		.ihe-overlay {
-			clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-			transition: clip-path .5s cubic-bezier(.4,0,.2,1);
+			// A triangle growing from the top-left corner: its hypotenuse sweeps
+			// diagonally and clears the far corner at 200%. (The old polygon
+			// grew left-to-right — the same wipe as Layout 7.)
+			clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+			transition: clip-path .6s cubic-bezier(.4,0,.2,1);
 		}
-		&:hover .ihe-overlay { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+		&:hover .ihe-overlay { clip-path: polygon(0 0, 200% 0, 0 200%, 0 0); }
 	}
 }

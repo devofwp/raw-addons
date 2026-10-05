@@ -180,21 +180,20 @@ class AdvancedComparisonTable extends ElementorBase {
 		$this->add_control( 'header_bg', [
 			'label'     => esc_html__( 'Header Row Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#1e293b',
-			'selectors' => [ '{{WRAPPER}} .act-header-row th' => 'background-color: {{VALUE}};' ],
+			// Not the empty corner cell, and no default: it painted that cell and
+			// L5's transparent header dark.
+			'selectors' => [ '{{WRAPPER}} .act-header-row th:not(.act-feature-head)' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'header_color', [
 			'label'     => esc_html__( 'Header Text Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
 			'selectors' => [ '{{WRAPPER}} .act-header-row th' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'stripe_color', [
 			'label'     => esc_html__( 'Row Stripe Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#f8fafc',
 			'selectors' => [ '{{WRAPPER}} .act-row:nth-child(even)' => 'background-color: {{VALUE}};' ],
 		] );
 

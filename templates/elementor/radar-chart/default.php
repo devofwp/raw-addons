@@ -39,6 +39,14 @@ foreach ( $datasets as $i => $ds ) {
 	$r = hexdec( substr( $hex, 0, 2 ) );
 	$g = hexdec( substr( $hex, 2, 2 ) );
 	$b = hexdec( substr( $hex, 4, 2 ) );
+	// Pastel tints the colour in use (per-dataset colours skipped the
+	// palette, so Layout 5 rendered like Layout 1).
+	if ( $is_pastel ) {
+		$r = (int) round( $r + ( 255 - $r ) * 0.45 );
+		$g = (int) round( $g + ( 255 - $g ) * 0.45 );
+		$b = (int) round( $b + ( 255 - $b ) * 0.45 );
+		$color = sprintf( '#%02x%02x%02x', $r, $g, $b );
+	}
 	$fill_alpha = $big_fill ? 0.35 : 0.15;
 	$rgba_fill  = "rgba({$r},{$g},{$b},{$fill_alpha})";
 
@@ -51,6 +59,23 @@ foreach ( $datasets as $i => $ds ) {
 		'pointBackgroundColor' => $color,
 		'pointRadius'          => in_array( $layout, [ 'layout-9', 'layout-10' ], true ) ? 5 : 3,
 	];
+	if ( $is_neon ) {
+		$entry['_neon'] = true; // chart-widgets.js draws the glow
+	}
+	if ( 'layout-4' === $layout ) {
+		// Multi-dataset: a marker and dash pattern per series so overlapping
+		// shapes stay tellable apart (it had no settings of its own = L1).
+		$styles               = [ 'circle', 'rectRounded', 'triangle', 'rectRot', 'star' ];
+		$entry['pointStyle']  = $styles[ $i % count( $styles ) ];
+		$entry['pointRadius'] = 5;
+		$entry['pointBackgroundColor'] = '#fff';
+		$entry['pointBorderColor']     = $color;
+		$entry['pointBorderWidth']     = 2;
+		$entry['backgroundColor']      = 'rgba(0,0,0,0)';
+		if ( $i % 2 ) {
+			$entry['borderDash'] = [ 6, 4 ];
+		}
+	}
 	$chart_datasets[] = $entry;
 }
 
@@ -73,12 +98,13 @@ $config = [
 			'legend' => [
 				'display'  => $show_leg,
 				'position' => 'bottom',
-				'labels'   => [ 'color' => $tick_color ],
+				'labels'   => [ 'color' => $tick_color, 'usePointStyle' => 'layout-4' === $layout ],
 			],
 		],
 		'scales' => [
 			'r' => [
-				'grid'        => [ 'color' => $grid_color ],
+				// Layout 10: a circular web (it was Layout 3 with bigger points).
+				'grid'        => [ 'color' => $grid_color, 'circular' => 'layout-10' === $layout ],
 				'angleLines'  => [ 'color' => $grid_color ],
 				'ticks'       => [ 'display' => ! $is_minimal, 'color' => $tick_color, 'backdropColor' => 'transparent' ],
 				'pointLabels' => [ 'color' => $label_color, 'font' => [ 'size' => 12 ] ],
@@ -86,6 +112,11 @@ $config = [
 		],
 	],
 ];
+
+// Large means large.
+if ( 'layout-7' === $layout ) {
+	$height = (int) round( $height * 1.4 );
+}
 
 $config_json = wp_json_encode( $config );
 

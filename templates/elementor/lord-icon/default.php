@@ -15,10 +15,7 @@ $badge_text    = ! empty( $badge_text ) ? $badge_text : 'New';
 $link_url      = ! empty( $link['url'] ) ? $link['url'] : '';
 $link_ext      = ! empty( $link['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-// Lordicon web component script — registered as web component, load once per page
-if ( ! wp_script_is( 'lordicon-player', 'done' ) ) :
-	wp_enqueue_script( 'lordicon-player', 'https://cdn.lordicon.com/lordicon.js', [], null, true );
-endif;
+// The Lordicon player loads through LordIcon::get_script_depends().
 
 $icon_el = sprintf(
 	'<lord-icon src="%s" trigger="%s" colors="primary:%s,secondary:%s" stroke="%d" style="width:%dpx;height:%dpx"></lord-icon>',
@@ -32,14 +29,18 @@ $icon_el = sprintf(
 );
 ?>
 
-<?php if ( $layout === 'layout-9' && $link_url ) : ?>
+<?php if ( $layout === 'layout-9' ) : // The button look does not depend on a link being set. ?>
 	<div class="li-wrap <?php echo esc_attr( $layout ); ?>">
-		<a class="li-btn-link" href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext; ?>>
+		<?php if ( $link_url ) : ?>
+			<a class="li-btn-link" href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext; ?>>
+		<?php else : ?>
+			<span class="li-btn-link">
+		<?php endif; ?>
 			<span class="li-icon-wrap"><?php echo $icon_el; ?></span>
 			<?php if ( $title_text ) : ?>
 				<span class="li-title"><?php echo esc_html( $title_text ); ?></span>
 			<?php endif; ?>
-		</a>
+		<?php echo $link_url ? '</a>' : '</span>'; ?>
 	</div>
 
 <?php elseif ( $layout === 'layout-8' ) : ?>

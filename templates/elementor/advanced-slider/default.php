@@ -37,7 +37,7 @@ if ( $do_arrows ) {
 $opts_json = wp_json_encode( $opts );
 ?>
 <div class="ads-wrap ads-<?php echo esc_attr( $layout ); ?>">
-	<div class="swiper mew-swiper" data-mew-swiper="<?php echo esc_attr( $opts_json ); ?>">
+	<div class="swiper rawadd-swiper" data-rawadd-swiper="<?php echo esc_attr( $opts_json ); ?>">
 		<div class="swiper-wrapper">
 			<?php foreach ( $slides as $slide ) :
 				$bg_id    = $slide['bg_image']['id'] ?? 0;
@@ -87,8 +87,22 @@ $opts_json = wp_json_encode( $opts );
 								<?php if ( $desc ) echo '<p class="ads-desc">' . esc_html( $desc ) . '</p>'; ?>
 								<?php if ( $btn1_t || $btn2_t ) : ?>
 									<div class="ads-btns">
-										<?php if ( $btn1_t && $btn1_url ) echo '<a class="ads-btn ads-btn-primary" href="' . esc_url( $btn1_url ) . '"' . $btn1_ext . '>' . esc_html( $btn1_t ) . '</a>'; ?>
-										<?php if ( $btn2_t && $btn2_url ) echo '<a class="ads-btn ads-btn-outline" href="' . esc_url( $btn2_url ) . '"' . $btn2_ext . '>' . esc_html( $btn2_t ) . '</a>'; ?>
+										<?php
+										// A button without a link still shows (it rendered nothing).
+										if ( $btn1_t ) {
+											echo $btn1_url
+												? '<a class="ads-btn ads-btn-primary" href="' . esc_url( $btn1_url ) . '"' . $btn1_ext . '>' . esc_html( $btn1_t ) . '</a>'
+												: '<span class="ads-btn ads-btn-primary">' . esc_html( $btn1_t ) . '</span>';
+										}
+										?>
+										<?php
+										// A button without a link still shows (it rendered nothing).
+										if ( $btn2_t ) {
+											echo $btn2_url
+												? '<a class="ads-btn ads-btn-outline" href="' . esc_url( $btn2_url ) . '"' . $btn2_ext . '>' . esc_html( $btn2_t ) . '</a>'
+												: '<span class="ads-btn ads-btn-outline">' . esc_html( $btn2_t ) . '</span>';
+										}
+										?>
 									</div>
 								<?php endif; ?>
 							</div>
@@ -103,8 +117,22 @@ $opts_json = wp_json_encode( $opts );
 							<?php if ( $desc ) echo '<p class="ads-desc">' . esc_html( $desc ) . '</p>'; ?>
 							<?php if ( $btn1_t || $btn2_t ) : ?>
 								<div class="ads-btns">
-									<?php if ( $btn1_t && $btn1_url ) echo '<a class="ads-btn ads-btn-primary" href="' . esc_url( $btn1_url ) . '"' . $btn1_ext . '>' . esc_html( $btn1_t ) . '</a>'; ?>
-									<?php if ( $btn2_t && $btn2_url ) echo '<a class="ads-btn ads-btn-outline" href="' . esc_url( $btn2_url ) . '"' . $btn2_ext . '>' . esc_html( $btn2_t ) . '</a>'; ?>
+									<?php
+										// A button without a link still shows (it rendered nothing).
+										if ( $btn1_t ) {
+											echo $btn1_url
+												? '<a class="ads-btn ads-btn-primary" href="' . esc_url( $btn1_url ) . '"' . $btn1_ext . '>' . esc_html( $btn1_t ) . '</a>'
+												: '<span class="ads-btn ads-btn-primary">' . esc_html( $btn1_t ) . '</span>';
+										}
+										?>
+									<?php
+										// A button without a link still shows (it rendered nothing).
+										if ( $btn2_t ) {
+											echo $btn2_url
+												? '<a class="ads-btn ads-btn-outline" href="' . esc_url( $btn2_url ) . '"' . $btn2_ext . '>' . esc_html( $btn2_t ) . '</a>'
+												: '<span class="ads-btn ads-btn-outline">' . esc_html( $btn2_t ) . '</span>';
+										}
+										?>
 								</div>
 							<?php endif; ?>
 						</div>

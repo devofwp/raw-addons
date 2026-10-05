@@ -22,30 +22,33 @@ export function initMultiScroll( root ) {
 	} );
 }
 
-function initFixedLeft( wrap ) {
-	// Left panel is sticky via CSS; nothing needed beyond resize guard.
-	const left = wrap.querySelector( '.ms-panel-left' );
-	if ( ! left ) return;
-	const update = () => { left.style.height = window.innerHeight + 'px'; };
-	update();
-	window.addEventListener( 'resize', update, { passive: true } );
+function initFixedLeft() {
+	// Layout 2 is pure CSS (a sticky left panel sized by --ms-panel-h).
+}
+
+// Scroll progress through a wrapper whose panels are sticky windows: 0 when
+// the wrapper's top reaches the window top, 1 when its bottom meets the panel.
+function stickyProgress( wrap, panel ) {
+	const total = wrap.offsetHeight - panel.offsetHeight;
+	if ( total <= 0 ) return null;
+	return Math.max( 0, Math.min( 1, -wrap.getBoundingClientRect().top / total ) );
 }
 
 function initOppositeDir( wrap ) {
+	const left  = wrap.querySelector( '.ms-panel-left' );
 	const right = wrap.querySelector( '.ms-panel-right' );
-	if ( ! right ) return;
+	if ( ! left || ! right ) return;
 
+	// Left runs top-to-bottom, right bottom-to-top.
 	const onScroll = () => {
-		const rect  = wrap.getBoundingClientRect();
-		const total = wrap.offsetHeight - window.innerHeight;
-		if ( total <= 0 ) return;
-		const prog = Math.max( 0, Math.min( 1, -rect.top / total ) );
-		// Scroll right panel in the opposite direction
-		const maxOffset = right.scrollHeight - right.clientHeight;
-		right.scrollTop = maxOffset * ( 1 - prog );
+		const prog = stickyProgress( wrap, left );
+		if ( prog === null ) return;
+		left.scrollTop  = ( left.scrollHeight - left.clientHeight ) * prog;
+		right.scrollTop = ( right.scrollHeight - right.clientHeight ) * ( 1 - prog );
 	};
 
 	window.addEventListener( 'scroll', onScroll, { passive: true } );
+	onScroll();
 	wrap._cleanup = () => window.removeEventListener( 'scroll', onScroll );
 }
 
@@ -58,10 +61,8 @@ function initSpeedDiff( wrap, cfg ) {
 	const spRight = ( cfg.spRight || 1.0 );
 
 	const onScroll = () => {
-		const rect  = wrap.getBoundingClientRect();
-		const total = wrap.offsetHeight - window.innerHeight;
-		if ( total <= 0 ) return;
-		const prog = Math.max( 0, Math.min( 1, -rect.top / total ) );
+		const prog = stickyProgress( wrap, left );
+		if ( prog === null ) return;
 		const maxL = left.scrollHeight  - left.clientHeight;
 		const maxR = right.scrollHeight - right.clientHeight;
 		left.scrollTop  = maxL * prog * spLeft;
@@ -69,6 +70,7 @@ function initSpeedDiff( wrap, cfg ) {
 	};
 
 	window.addEventListener( 'scroll', onScroll, { passive: true } );
+	onScroll();
 }
 
 function initFadeDepth( wrap ) {

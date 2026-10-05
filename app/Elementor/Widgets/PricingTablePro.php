@@ -98,7 +98,9 @@ class PricingTablePro extends ElementorBase {
 			'type'    => Controls_Manager::SELECT,
 			'default' => '3',
 			'options' => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
-			'selectors' => [ '{{WRAPPER}} .ptp-grid' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
+			// A variable, not the property: written directly it beat the
+			// tablet/phone collapse (3 columns at 375px).
+			'selectors' => [ '{{WRAPPER}} .ptp-wrap' => '--ptp-cols: {{VALUE}};' ],
 		] );
 
 		$repeater = new Repeater();
@@ -209,7 +211,6 @@ class PricingTablePro extends ElementorBase {
 		$this->add_control( 'card_bg', [
 			'label'     => esc_html__( 'Card Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
 			'selectors' => [ '{{WRAPPER}} .ptp-card' => 'background-color: {{VALUE}};' ],
 		] );
 
@@ -223,14 +224,12 @@ class PricingTablePro extends ElementorBase {
 		$this->add_control( 'toggle_active_bg', [
 			'label'     => esc_html__( 'Toggle Active Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#3b82f6',
 			'selectors' => [ '{{WRAPPER}} .ptp-toggle-btn.is-active' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'feature_check_color', [
 			'label'     => esc_html__( 'Feature ✓ Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#22c55e',
 			'selectors' => [ '{{WRAPPER}} .ptp-feature.is-avail::before' => 'color: {{VALUE}};' ],
 		] );
 

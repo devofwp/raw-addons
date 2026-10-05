@@ -70,6 +70,15 @@ class ScriptController {
 				'footer'   => true,
 				'strategy' => 'defer',
 			],
+
+			// Lordicon web component — a widget script dependency (not enqueued
+			// from the template), so the editor preview loads it too.
+			'lordicon-player' => [
+				'src'      => 'https://cdn.lordicon.com/lordicon.js',
+				'version'  => null,
+				'footer'   => true,
+				'strategy' => 'defer',
+			],
 		];
 
 

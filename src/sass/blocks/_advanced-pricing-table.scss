@@ -2,7 +2,7 @@
 .apt-wrap {
 	.apt-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(var(--apt-cols, 3), 1fr);
 		gap: 24px;
 		@media (max-width: 991px) { grid-template-columns: repeat(2, 1fr); }
 		@media (max-width: 640px) { grid-template-columns: 1fr; }
@@ -123,8 +123,31 @@
 	}
 
 	// Layout 5 — Minimal Outlined
-	&.layout-5 .apt-card { background: transparent; box-shadow: none; }
-	&.layout-5 .apt-card.is-highlighted { border-width: 2px; }
+	// Centred, outlined buttons, no shadow or lift (a transparent card on a
+	// white page was indistinguishable from Layout 1).
+	&.layout-5 .apt-card {
+		background: transparent;
+		box-shadow: none;
+		border-radius: 8px;
+		text-align: center;
+		align-items: center;
+		&:hover { transform: none; box-shadow: none; border-color: var(--apt-accent, #3b82f6); }
+		.apt-badge { align-self: center; }
+		.apt-pricing { justify-content: center; }
+		.apt-features { align-items: center; }
+		.apt-btn {
+			align-self: stretch;
+			background: transparent;
+			color: var(--apt-accent, #3b82f6);
+			border: 2px solid var(--apt-accent, #3b82f6);
+			box-shadow: none;
+		}
+	}
+	&.layout-5 .apt-card.is-highlighted {
+		border-width: 2px;
+		box-shadow: none;
+		.apt-btn { background: var(--apt-accent, #3b82f6); color: #fff; }
+	}
 
 	// Layout 6 — Floating Badge
 	&.layout-6 .apt-badge {
@@ -141,11 +164,43 @@
 	&.layout-7 .apt-header, &.layout-7 .apt-pricing { flex: 0 1 auto; margin-bottom: 0; }
 	&.layout-7 .apt-features { flex-direction: row; flex-wrap: wrap; margin: 0; gap: 6px 20px; }
 	&.layout-7 .apt-btn { flex: 0 0 auto; margin-top: 0; }
+	@media (max-width: 767px) {
+		// The row squeezed the features to one word per line on phones.
+		&.layout-7 .apt-card { flex-direction: column; align-items: stretch; gap: 16px; }
+		&.layout-7 .apt-features { flex-direction: column; }
+	}
 
-	// Layout 8 — Icon Feature (icon‐size feature check)
-	&.layout-8 .apt-feature.is-avail::before { font-size: 1rem; }
+	// Layout 8 — Icon Feature: the marks sit in round icon chips (a 1rem
+	// check alone was identical to Layout 1)
+	&.layout-8 .apt-feature {
+		padding-left: 32px;
+		&::before {
+			top: 0;
+			width: 22px;
+			height: 22px;
+			border-radius: 50%;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: .75rem;
+		}
+		&.is-avail::before { background: #dcfce7; color: #16a34a; }
+		&.is-unavail { opacity: .6; }
+		&.is-unavail::before { content: '✕'; background: #fee2e2; color: #dc2626; }
+	}
 
-	// Layout 9 — Glassmorphism
+	// Layout 9 — Glassmorphism (on a gradient: glass over a white page was
+	// invisible)
+	&.layout-9 {
+		background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+		border-radius: 20px;
+		padding: 32px;
+		.apt-card { color: #fff; }
+		.apt-plan-name, .apt-currency, .apt-price { color: #fff; }
+		.apt-plan-desc, .apt-period { color: rgba(255,255,255,.75); }
+		.apt-feature.is-avail::before { color: #bbf7d0; }
+		.apt-btn { background: #fff; color: #4f46e5; }
+	}
 	&.layout-9 .apt-card {
 		background: rgba(255,255,255,.15);
 		backdrop-filter: blur(16px);

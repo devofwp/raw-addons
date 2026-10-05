@@ -68,9 +68,8 @@
 		.sct-nav {
 			flex-direction: column;
 			position: sticky;
-			top: 0;
 			align-self: flex-start;
-			height: 100vh;
+			height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
 			overflow-y: auto;
 			flex-shrink: 0;
 			width: 200px;
@@ -110,6 +109,8 @@
 			padding: 8px 20px;
 			&::before {
 				content: '';
+				position: relative;
+				z-index: 1; // above the connecting line
 				width: 12px; height: 12px;
 				border-radius: 50%;
 				background: #cbd5e1;
@@ -119,10 +120,12 @@
 			&::after {
 				content: '';
 				position: absolute;
-				left: 50%; top: 28px;
+				// Through the dot's centre (8px padding + 6px), to the next dot.
+				left: 50%; top: 13px;
 				width: 100%; height: 2px;
 				background: #e2e8f0;
 			}
+			&:last-child::after { display: none; }
 			&.is-active::before {
 				background: #3b82f6;
 				transform: scale(1.3);
@@ -132,9 +135,12 @@
 
 	// layout-5 — progress bar below nav
 	&.layout-5 {
+		// A row with a track under it; the active tab's bar grows across.
+		// (It was a vertical column — a tall stack pinned to the top.)
 		.sct-nav {
-			flex-direction: column;
 			padding: 0;
+			gap: 0;
+			box-shadow: inset 0 -3px 0 #e2e8f0;
 		}
 		.sct-nav-item {
 			position: relative;
@@ -219,14 +225,20 @@
 		.sct-nav {
 			position: fixed;
 			right: 24px;
-			top: 50%;
+			top: 50% !important; // beats the inline sticky offset the nav carries
 			transform: translateY(-50%);
+			// Fixed to the window, so only show while the widget is on screen
+			// (JS sets .is-in-view); otherwise the dots float over the whole page.
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity .3s ease, visibility .3s;
 			flex-direction: column;
 			gap: 12px;
 			background: transparent;
 			padding: 0;
 			z-index: 999;
 		}
+		&.is-in-view .sct-nav { opacity: 1; visibility: visible; }
 		.sct-nav-label { display: none; }
 		.sct-nav-item {
 			width: 12px; height: 12px;
@@ -262,7 +274,17 @@
 }
 
 @media (max-width: 768px) {
+	// One scrollable row rather than a pinned bar several rows tall.
+	.sct-wrap:not(.layout-9) .sct-nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: none; // swipe, no scrollbar band under the tabs
+		&::-webkit-scrollbar { display: none; }
+	}
+	.sct-wrap.layout-6 .sct-nav { max-width: 100%; }
+	.sct-section { padding: 40px 20px; }
 	.sct-wrap.layout-2 { flex-direction: column; }
 	.sct-wrap.layout-2 .sct-nav { width: 100%; height: auto; flex-direction: row; overflow-x: auto; }
-	.sct-wrap.layout-9 .sct-nav { position: static; flex-direction: row; transform: none; padding: 8px; background: #f1f5f9; border-radius: 50px; }
+	.sct-wrap.layout-9 .sct-nav { position: static; flex-direction: row; transform: none; padding: 8px; background: #f1f5f9; border-radius: 50px; opacity: 1; visibility: visible; width: fit-content; }
 }

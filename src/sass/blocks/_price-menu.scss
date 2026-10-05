@@ -25,7 +25,9 @@
 		img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
 	}
 
-	.pm-body { flex: 1; min-width: 0; }
+	// Content width, so the dotted leader runs from the name to the price
+	// (with both at flex:1 the leader started half-way across).
+	.pm-body { flex: 0 1 auto; min-width: 0; }
 
 	.pm-header {
 		display: flex;
@@ -57,14 +59,16 @@
 	}
 
 	.pm-dots {
-		flex: 1;
-		border-bottom: 2px dotted #e2e8f0;
+		flex: 1 1 24px;
+		min-width: 24px;
+		border-bottom: 2px dotted #cbd5e1;
 		margin: 0 8px;
 		align-self: flex-end;
 		margin-bottom: 6px;
 	}
 
 	.pm-price-wrap {
+		margin-left: auto; // right edge even where a layout hides the leader
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
@@ -92,11 +96,18 @@
 
 	// ---- Layout variants ---- //
 
+	// Grid layouts: a section title spans the row; dividers are not grid
+	// cells (in L10 they took every other cell, so all dishes stacked left).
+	&.layout-2, &.layout-3, &.layout-7, &.layout-10 {
+		.pm-section-title { grid-column: 1 / -1; }
+		.pm-divider { display: none; }
+	}
+
 	// Layout 2 — Card Grid
 	&.layout-2 .pm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 	&.layout-2 .pm-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
 	&.layout-2 .pm-dots { display: none; }
-	&.layout-2 .pm-price-wrap { align-items: flex-start; margin-top: 12px; }
+	&.layout-2 .pm-price-wrap { align-items: flex-start; margin-top: 12px; margin-left: 0; }
 	&.layout-2 .pm-divider { display: none; }
 
 	// Layout 3 — Image Card
@@ -105,11 +116,12 @@
 	&.layout-3 .pm-image { flex: none; width: 100%; img { width: 100%; height: 180px; border-radius: 0; } }
 	&.layout-3 .pm-body { padding: 16px; }
 	&.layout-3 .pm-dots { display: none; }
-	&.layout-3 .pm-price-wrap { padding: 0 16px 16px; align-items: flex-start; }
+	&.layout-3 .pm-price-wrap { padding: 0 16px 16px; align-items: flex-start; margin-left: 0; }
 	&.layout-3 .pm-divider { display: none; }
 
 	// Layout 4 — Horizontal Row
 	&.layout-4 .pm-item { border-bottom: 1px solid #e2e8f0; }
+	&.layout-4 .pm-divider { display: none; } // the item border is the line (it was doubled)
 	&.layout-4 .pm-image img { width: 56px; height: 56px; border-radius: 50%; }
 
 	// Layout 5 — Chalkboard Dark
@@ -132,7 +144,11 @@
 	&.layout-7 .pm-divider { display: none; }
 
 	// Layout 8 — Minimal Dotted (default, exaggerated dots)
-	&.layout-8 .pm-dots { border-bottom-style: dashed; }
+	// Leaders carry the layout: no dividers, a bolder dotted leader (a dashed
+	// leader alone was indistinguishable from Layout 1).
+	&.layout-8 .pm-dots { border-bottom: 3px dotted #94a3b8; margin-bottom: 8px; }
+	&.layout-8 .pm-divider { display: none; }
+	&.layout-8 .pm-item { padding: 10px 0; align-items: flex-end; }
 
 	// Layout 9 — Tag Badge
 	&.layout-9 .pm-name { font-size: .9rem; font-weight: 600; }
@@ -140,8 +156,22 @@
 	&.layout-9 .pm-popular { background: #fffbeb; border-radius: 8px; padding: 14px 10px; }
 
 	// Layout 10 — Two-Column Split
-	&.layout-10 .pm-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-	&.layout-10 .pm-item:nth-child(odd) { border-right: 1px solid #e2e8f0; }
+	// The column rule is drawn down the middle of the grid: nth-child borders
+	// miscounted once section titles and dividers sat between the items.
+	&.layout-10 .pm-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 48px;
+		background: linear-gradient(#e2e8f0, #e2e8f0) center / 1px 100% no-repeat;
+	}
+	&.layout-10 .pm-section-title { background: #fff; }
 	&.layout-10 .pm-dots { display: none; }
 	&.layout-10 .pm-price-wrap { align-items: flex-start; }
+
+	// Phones: the two-column layouts stack.
+	@media (max-width: 767px) {
+		.pm-dots { display: none; } // no room for a leader; it shrank to a stub
+		&.layout-7 .pm-list,
+		&.layout-10 .pm-list { grid-template-columns: 1fr; background: none; }
+	}
 }

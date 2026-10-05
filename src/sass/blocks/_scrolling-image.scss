@@ -1,41 +1,38 @@
 // ─── Scrolling Image ─────────────────────────────────────────────────────────
 .raw-addons-scrolling-image {
-	.si-wrap {
-		overflow: hidden;
-		width: 100%;
-		display: flex;
-	}
+	// The root element *is* .si-wrap, so these rules sit on `&`.
+	overflow: hidden;
+	width: 100%;
+	display: flex;
 
 	.si-track {
 		display: flex;
+		flex-shrink: 0;
 		width: max-content;
 	}
 
 	.si-inner {
 		display: flex;
+		flex-shrink: 0;
 		align-items: center;
+		// Each .si-inner is one full copy, so it travels its own width (-100%).
 		animation: si-scroll-left var(--si-speed, 25s) linear infinite;
 	}
 
 	.si-track.si-reverse .si-inner { animation-name: si-scroll-right; }
 
-	.si-track.si-vertical {
-		flex-direction: column;
-		width: auto;
-		.si-inner { flex-direction: column; animation-name: si-scroll-up; }
-	}
-
 	.si-item {
 		display: inline-block;
 		flex-shrink: 0;
-		padding-inline-end: 24px;
+		padding-inline-end: var(--si-gap, 24px);
 		position: relative;
 	}
 
 	.si-item img {
 		display: block;
-		width: 200px;
-		height: 140px;
+		width: var(--si-img-w, 200px);
+		height: var(--si-img-h, 140px);
+		max-width: none;
 		object-fit: cover;
 	}
 
@@ -51,10 +48,31 @@
 
 	&.si-pause-hover:hover .si-inner { animation-play-state: paused; }
 
+	// Vertical (Direction: Up, or Layout 10) — a fixed-height window.
+	&.si-is-vertical {
+		height: 400px;
+		justify-content: center;
+
+		.si-track {
+			flex-direction: column;
+			width: auto;
+		}
+
+		.si-inner {
+			flex-direction: column;
+			animation-name: si-scroll-up;
+		}
+
+		.si-item {
+			padding-inline-end: 0;
+			padding-block-end: var(--si-gap, 20px);
+		}
+	}
+
 	// ── Keyframes ──
-	@keyframes si-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-	@keyframes si-scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-	@keyframes si-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+	@keyframes si-scroll-left  { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+	@keyframes si-scroll-right { 0% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
+	@keyframes si-scroll-up    { 0% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
 
 	// ── Layout variations ──
 
@@ -93,7 +111,11 @@
 
 	// Layout 5 — Large Banner
 	&.layout-5 {
-		.si-item img { width: 400px; height: 220px; border-radius: 0; }
+		.si-item img { width: var(--si-img-w, 400px); height: var(--si-img-h, 220px); border-radius: 0; }
+		// A 400px banner is wider than a phone; keep one-and-a-bit in view.
+		@media (max-width: 767px) {
+			.si-item img { width: var(--si-img-w, 280px); height: var(--si-img-h, 160px); }
+		}
 	}
 
 	// Layout 6 — Bordered Frame
@@ -109,8 +131,11 @@
 
 	// Layout 7 — 3D Perspective
 	&.layout-7 {
-		perspective: 800px;
-		.si-track { transform: rotateY(5deg); }
+		// Tilt the whole window, not the track: the track is several thousand
+		// px wide, so rotating it about its own centre magnified the visible
+		// left end ~1.9x. The scale keeps the near edge inside the column.
+		transform: perspective(1200px) rotateY(8deg) scale(.92);
+		padding: 24px 0; // room for the drop shadow inside overflow: hidden
 		.si-item img {
 			border-radius: 8px;
 			box-shadow: -8px 8px 24px rgba(0,0,0,.15);
@@ -119,6 +144,7 @@
 
 	// Layout 8 — Zoom Spotlight
 	&.layout-8 {
+		padding: 12px 0; // room for the 1.06 zoom inside overflow: hidden
 		.si-item img {
 			border-radius: 8px;
 			transition: transform .4s ease, filter .4s ease;
@@ -140,27 +166,12 @@
 		.si-item img { border-radius: 8px; }
 	}
 
-	// Layout 10 — Vertical Strip
+	// Layout 10 — Vertical Strip (window and direction come from .si-is-vertical)
 	&.layout-10 {
-		height: 400px;
-		justify-content: center;
-		.si-track {
-			flex-direction: column;
-			width: auto;
-		}
-		.si-inner {
-			flex-direction: column;
-			animation-name: si-scroll-up;
-		}
-		.si-item {
-			padding-inline-end: 0;
-			padding-block-end: 20px;
-		}
 		.si-item img {
-			width: 160px;
-			height: 120px;
+			width: var(--si-img-w, 160px);
+			height: var(--si-img-h, 120px);
 			border-radius: 8px;
-			object-fit: cover;
 		}
 	}
 }

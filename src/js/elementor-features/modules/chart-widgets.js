@@ -7,6 +7,8 @@ export function initChartWidgets( root ) {
 		try {
 			const config = JSON.parse( canvas.dataset.chart );
 			applyGradients( canvas, config );
+			applyNeon( config );
+			applyCenterText( canvas, config );
 			canvas._chartInstance = new window.Chart( canvas, config );
 		} catch ( e ) {
 			// silent: canvas may not be in DOM yet
@@ -60,11 +62,16 @@ function applyGradients( canvas, config ) {
 		const ctx = canvas.getContext( '2d' );
 		if ( ! ctx ) return;
 
+		// Opacity at the top and bottom: line fills fade out (0.4 → 0); bar
+		// gradients pass their own stops.
+		const [ top, bottom ] = ds._gradientStops || [ 0.4, 0 ];
+		delete ds._gradientStops;
+
 		const gradient = ctx.createLinearGradient( 0, 0, 0, h );
-		gradient.addColorStop( 0, hexToRgba( color, 0.4 ) );
-		gradient.addColorStop( 1, hexToRgba( color, 0 ) );
+		gradient.addColorStop( 0, hexToRgba( color, top ) );
+		gradient.addColorStop( 1, hexToRgba( color, bottom ) );
 		ds.backgroundColor = gradient;
-		ds.fill = true;
+		if ( config.type === 'line' ) ds.fill = true;
 	} );
 }
 
@@ -77,4 +84,44 @@ function hexToRgba( hex, alpha ) {
 	const g = parseInt( hex.substr(2,2), 16 );
 	const b = parseInt( hex.substr(4,2), 16 );
 	return `rgba(${ r },${ g },${ b },${ alpha })`;
+}
+
+// Neon layouts flag their datasets with _neon: draw each one with a glow in
+// its own colour (the flag used to reach Chart.js and do nothing).
+function applyNeon( config ) {
+	const datasets = config?.data?.datasets;
+	if ( ! datasets || ! datasets.some( ( ds ) => ds._neon ) ) return;
+	datasets.forEach( ( ds ) => delete ds._neon );
+
+	config.plugins = ( config.plugins || [] ).concat( {
+		id: 'rawNeonGlow',
+		beforeDatasetDraw( chart, args ) {
+			const ds  = chart.data.datasets[ args.index ];
+			const ctx = chart.ctx;
+			ctx.save();
+			ctx.shadowColor = typeof ds.borderColor === 'string' ? ds.borderColor : '#00f5ff';
+			ctx.shadowBlur  = 18;
+		},
+		afterDatasetDraw( chart ) {
+			chart.ctx.restore();
+		},
+	} );
+}
+
+// A doughnut's HTML centre label (.pdc-center-text) is centred on the
+// doughnut itself, not the canvas box — the legend under it shifted the ring
+// up and left the label low.
+function applyCenterText( canvas, config ) {
+	const label = canvas.parentElement?.querySelector( '.pdc-center-text' );
+	if ( ! label ) return;
+
+	config.plugins = ( config.plugins || [] ).concat( {
+		id: 'rawCenterText',
+		afterLayout( chart ) {
+			const area = chart.chartArea;
+			if ( ! area ) return;
+			label.style.top  = ( area.top + area.bottom ) / 2 + 'px';
+			label.style.left = ( area.left + area.right ) / 2 + 'px';
+		},
+	} );
 }

@@ -33,6 +33,10 @@ class LordIcon extends ElementorBase {
 		return [ 'lord', 'icon', 'animated', 'lottie', 'lordicon', 'raw' ];
 	}
 
+	public function get_script_depends() {
+		return [ 'lordicon-player' ];
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'sec_content',

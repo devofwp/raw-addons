@@ -1,11 +1,10 @@
 // ─── Metro Grid ──────────────────────────────────────────────────────────────
 .raw-addons-metro-grid {
-	.mg-wrap { display: block; }
-
 	.mg-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		grid-auto-rows: 180px;
+		grid-auto-flow: dense; // backfill the holes mixed tile sizes leave
 		gap: 12px;
 	}
 
@@ -71,8 +70,12 @@
 
 	// Layout 2 — Featured First
 	&.layout-2 {
+		// A full-width banner on top (span 2 in 3 columns rendered exactly
+		// like Layout 3 whenever the first tile was already Large).
 		.mg-grid { grid-template-columns: repeat(3, 1fr); }
-		.mg-tile-1 { grid-column: span 2; grid-row: span 2; }
+		.mg-tile-1 { grid-column: 1 / -1; grid-row: span 2; }
+		.mg-tile-1 .mg-content { padding: 28px; }
+		.mg-tile-1 .mg-title { font-size: 1.6rem; }
 	}
 
 	// Layout 3 — 3-Col Equal
@@ -96,7 +99,8 @@
 	// Layout 7 — Checkerboard (alternating accent)
 	&.layout-7 {
 		.mg-grid { grid-template-columns: repeat(3, 1fr); }
-		.mg-tile:nth-child(even) .mg-overlay { background-color: rgba(59,130,246,.55); }
+		// Tile Accent Color (--mg-accent) tints the alternate tiles.
+		.mg-tile:nth-child(even) .mg-overlay { background-color: color-mix(in srgb, var(--mg-accent, #3b82f6) 60%, transparent); }
 	}
 
 	// Layout 8 — Magazine Style
@@ -121,8 +125,29 @@
 
 	// Layout 10 — Asymmetric Hero
 	&.layout-10 {
-		.mg-grid { grid-template-columns: 3fr 1fr; }
-		.mg-tile-1 { grid-row: span 3; }
-		.mg-grid { grid-auto-rows: 120px; }
+		// Hero in the wide column, the next three stacked beside it; tile
+		// sizes are ignored for those so a Large/Wide first tile cannot turn
+		// the hero into a full-width banner.
+		.mg-grid { grid-template-columns: 3fr 1fr; grid-auto-rows: 120px; }
+		.mg-tile-1 { grid-column: 1; grid-row: 1 / span 3; }
+		.mg-tile-2, .mg-tile-3, .mg-tile-4 { grid-column: 2; grid-row: span 1; }
+		.mg-tile-1 .mg-title { font-size: 1.4rem; }
+	}
+
+	// Any tile with an accent: a bar along the bottom edge (every layout).
+	.mg-tile[style*="--mg-accent"] .mg-content { border-bottom: 3px solid var(--mg-accent); }
+
+	// Phones: two columns; layout-specific placements reset to plain spans.
+	@media (max-width: 767px) {
+		&[class*="layout-"] .mg-grid {
+			grid-template-columns: repeat(2, 1fr);
+			grid-auto-rows: 140px;
+			gap: 8px;
+		}
+		&[class*="layout-"] .mg-tile-1 { grid-column: span 2; grid-row: span 2; }
+		&.layout-10 :is(.mg-tile-2, .mg-tile-3, .mg-tile-4) { grid-column: auto; }
+		.mg-content { padding: 10px; }
+		.mg-title { font-size: .88rem; }
+		.mg-desc { display: none; }
 	}
 }

@@ -287,36 +287,129 @@ Worked through by `/test-next`, one widget per run. Regenerate with
   - Fixed `_text-scroll.scss`: each `.ts-inner` is one copy but animated `-50%` of its own width — every loop jumped (end frame ≠ start) — `-100%` for left/right/up; L9 "Stacked Rows" rendered one row — two rows, the second 1.5× slower.
   - Fixed `text-scroll/default.php`: 5 items made an 875px copy in a 1140px track, so the loop showed an empty band — repeat to ≥12 items per copy, `--ts-speed` scaled by the repeat so the configured speed holds; L9 renders two tracks. `TextScroll.php`: Gap default 60 overrode L3's 0 (vertical items off-centre) and L4's 80 — removed.
   - Verified seamless by pausing every animation at 0% and 99.95% of its duration — identical frames.
-- [ ] `raw-addons-scrolling-image` — Scrolling Image (free) — 12 blocks: layout ×10, direction ×3
-- [ ] `raw-addons-image-hover-effect` — Image Hover Effect (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-image-swap` — Image Swap (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-photo-stack` — Photo Stack (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-single-image-scroll` — Single Image Scroll (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-image-stack-group` — Image Stack Group (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-justified-grid` — Justified Grid (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-metro-grid` — Metro Grid (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-loop-tab` — Loop Tab (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-multi-scroll` — Multi Scroll (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-scroll-tabs` — Scroll Tabs (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-scroll-sequence` — Scroll Sequence (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-lord-icon` — Lord Icon (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-image-carousel` — Image Carousel (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-team-carousel` — Team Carousel (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-testimonial-carousel` — Testimonial Carousel (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-slider` — Advanced Slider (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-creative-slider` — Creative Slider (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-remote-carousel` — Remote Carousel (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-promo-box` — Promo Box (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-comparison-table` — Comparison Table (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-price-menu` — Price Menu (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-pricing-table` — Advanced Pricing Table (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-pricing-table-pro` — Pricing Table Pro (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-advanced-comparison-table` — Adv. Comparison Table (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-bar-chart` — Bar Chart (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-line-chart` — Line Chart (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-pie-doughnut-chart` — Pie &amp; Doughnut Chart (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-polar-area-chart` — Polar Area Chart (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-radar-chart` — Radar Chart (free) — 10 blocks: layout ×10
+- [x] `raw-addons-scrolling-image` — Scrolling Image (free) — 12 blocks: layout ×10, direction ×3
+  - Fixed `_scrolling-image.scss`: root rules were written as `.si-wrap` *inside* `.raw-addons-scrolling-image` (same element), so no `overflow:hidden` — every strip ran past the column (1020px page scroll); `.si-inner` animated `-50%` of one copy — loop jumped — `-100%`; L9 row copies shrank (570px) — `flex-shrink:0`; Direction "Up" had no window (1400px tall) — `.si-is-vertical` 400px window shared with L10; L7 rotated the 3360px track about its own centre (visible end ~1.9× magnified) — tilt the window instead; L7/L8 shadow/zoom clipped — vertical padding; L5 400px banner on mobile — 280×160.
+  - Fixed `scrolling-image/default.php`: 5 images = 1120px copy in a 1140px window (empty band) — repeat to ≥12 items, speed scaled; adds `si-is-vertical`. `ScrollingImage.php`: Gap/Width/Height defaults (24/200/140) overrode L5's 400×220 and L10's 160×120 — now no default, set `--si-gap/--si-img-w/--si-img-h`.
+  - Feed real images (attachments 66–69) — the placeholder default makes every layout look alike. Pause-on-hover not exercised (behavioural).
+- [x] `raw-addons-image-hover-effect` — Image Hover Effect (free) — 10 blocks: layout ×10
+  - Fixed `_image-hover-effect.scss`: overlay icon (Elementor inline SVG) collapsed to 0×0 — sized 1em, `currentColor`; L10 "Clip Reveal (diagonal)" grew left→right, the same wipe as L7 — triangle from the top-left corner; L6 JS tilt snapped — `transition: transform`.
+  - Verified hover end-states by reading computed styles under a real mouse hover (transitions off): all 10 distinct. RawTest images are flat colours, so zoom/rotate are only visible in the numbers. Pass an `icon` in the settings JSON — no default icon.
+  - Open (product call, not fixed): overlay title/text is hover-only, so touch devices never see it.
+- [x] `raw-addons-image-swap` — Image Swap (free) — 10 blocks: layout ×10
+  - Fixed `_image-swap.scss`: CSS `:hover` also swapped the "Click" trigger — hover rules now `:not([data-isw-trigger="click"])`; L8 "Diagonal Wipe" was a straight right→left wipe — triangle from the bottom-right corner; L5/L6 flips had no depth (`perspective` on `.isw-wrap` never reaches the grandchild flipper) — perspective on `.isw-link`.
+  - Verified hover end-states via computed styles under real hover (all 10 distinct), mid-flip / mid-wipe frames by setting the transform by hand, click trigger ignores hover. Images render `alt=""` (non-style, not chased).
+- [x] `raw-addons-photo-stack` — Photo Stack (free) — 10 blocks: layout ×10
+  - Fixed `_photo-stack.scss` (rewritten): root rules nested as `.ps-wrap` under the root (same element) never matched — no flex centring, no height, items piled top-left; L1/L2 "Fan Right/Left" were the same symmetric fan — pivot on opposite bottom corners; L3/L5/L7 read `--ps-z` nobody set, so all photos sat on one spot; L10 was an empty block until hovered — now a neat pile that fans out; mobile: photos 130×160, L3 tighter spread, L9 two columns.
+  - Fixed `photo-stack/default.php`: vars only emitted for L1/2/4/6 and L4's scatter branch was unreachable (`elseif` after an array containing layout-4) — every item now gets `--ps-i/z/off/rot/tx/ty`. `PhotoStack.php`: Width/Height defaults overrode L9's 100% — no default, `--ps-w/--ps-h`.
+  - Fixed `photo-stack.js`: L8 arc wrote an inline `transform` (killed the CSS hover scale) — writes vars; radius scales to the photo and is capped to the wrapper (overflowed at 375); L10 stagger timers cleared on mouseleave.
+  - Arc radius is computed once at init; resizing across breakpoints without reload keeps the old arc (not chased).
+- [x] `raw-addons-single-image-scroll` — Single Image Scroll (free) — 10 blocks: layout ×10
+  - Fixed `_single-image-scroll.scss`: L10 "Split Reveal" halves sat inside `.sis-link`, not the flex figure — stacked at natural height (~2× too tall), and each half showed the same centre crop — `.sis-link` is the flex row, img 200% wide with the right one shifted back, slides ±50%; L7 "Sticky Scroll" never stuck (sticky img inside an overflow:hidden figure of its own height) — image `position:fixed` clipped by `clip-path: inset(0)` on the frame; L9 JS tilt snapped — eased.
+  - Fixed `single-image-scroll.js`: L1 parallax travel (±speed·50px) exceeded the fixed 1.1 overscan (±21px) at high intensity — scale grows with intensity, travel capped to it.
+  - Use a photo (`uploads/2026/01/hoodie-with-logo-2.jpg`), not the flat RawTest images — the split/parallax are invisible on a flat colour. L7 cannot be judged inside the test iframe (100vh = iframe height); check it on the page itself. Reveal layouts crawl in a background tab — inject `*{transition:none!important}` before judging them.
+  - L7 fixed image breaks under any ancestor with a transform (Elementor motion effects) — inherent to the technique.
+- [x] `raw-addons-image-stack-group` — Image Stack Group (free) — 10 blocks: layout ×10
+  - Fixed `ImageStackGroup.php`: Item Size (80) and Border Radius (50%) defaults overrode every layout's shape (L2 12px, L7 8px, L10 needed `!important`) — no default, `--isg-size` / `--isg-radius` with per-layout fallbacks.
+  - Fixed `_image-stack-group.scss` (rewritten): names were inside `overflow:hidden` items, so L6's never showed — img clips itself, L6 names sit beside the timeline, L8 names are the polaroid caption strip; L5 "Spread on Hover" claimed JS that does not exist and looked like L4 — CSS deck fans into a row on hover (`--isg-off` from the template); L7 collage scattered 80px tiles across 1140px — compact box; L10 dark band ran full width — hugs the frames; L3 offset alternate tiles; mobile: L5 tighter spread, L9 56px avatars (badge overflowed 53px).
+  - Pass names + `show_count_badge` in the settings JSON — L6/L8/L9 decorate them.
+- [x] `raw-addons-justified-grid` — Justified Grid (free) — 10 blocks: layout ×10
+  - Fixed `_justified-grid.scss`: root `display:flex; flex-wrap` was nested as `.jg-wrap` under the root (same element) — every image sat on its own line; badges showed on all layouts — now only L10 "Label Badge"; L3 caption-below column; L9 caption contrast on the light glass; mobile overlay/polaroid tightened.
+  - Fixed `justified-grid.js`: rows forced `rowHeight` and stretched widths, so every image was cropped — a full row now takes the height that fills the width at the images' own ratios; widths floored to 0.01px (no wrap from rounding); "Hide Incomplete" hid by item count, now by "would be stretched"; row height capped at width/2.5 so phones get 2–3 per row.
+  - `JustifiedGrid.php`: Overlay Color default overrode L2's lighter tint and L9's glass — removed (SCSS base is the same .65).
+  - All test attachments are square: set varied `data-ratio` on the items in the browser and nudge the iframe width (ResizeObserver re-lays out) to exercise justification.
+- [x] `raw-addons-metro-grid` — Metro Grid (free) — 10 blocks: layout ×10
+  - Fixed `MetroGrid.php`: Row Height (180) and Overlay Color defaults overrode L8/L9/L10's row heights, L7's checker tint, L9's lighter overlay *and* the hover lighten on every layout — no defaults.
+  - Fixed `_metro-grid.scss`: per-tile Accent Color (`--mg-accent`) was emitted but never read — tints L7's alternate tiles, bottom bar elsewhere; L2 rendered exactly like L3 when tile 1 was already Large — full-width banner; L10 "Asymmetric Hero" became a full-width banner (tile 1's Large span) — hero pinned to the wide column, tiles 2–4 beside it; `grid-auto-flow: dense`; no mobile collapse (4 columns at 375) — 2 columns, layout placements reset.
+  - Per-tile sizes (Large/Wide/Tall) dominate the layouts — feed mixed sizes; small-only tiles make the layouts look alike.
+- [x] `raw-addons-loop-tab` — Loop Tab (free) — 10 blocks: layout ×10
+  - Fixed `_loop-tab.scss`: root `display:flex` and every layout's `flex-direction` were nested as `.lt-wrap` under the root (same element) — L2 Left / L3 Right / L4 Bottom all rendered as top tabs; L8 open state keyed on the trigger class (never set right) — now `.lt-panel.is-active`, chevron 9px and centred; L10 select text clipped by the theme's fixed height; mobile: L2/L3 nav stacks on top and scrolls sideways (no stray scrollbar), tighter buttons/panels.
+  - Fixed `loop-tab.js`: accordion indexed the hidden tab-nav buttons, so trigger i never matched panel i and the closed trigger stayed blue — indexes triggers, toggles their class/`aria-expanded`; autoplay now moves the L10 dropdown with the panel.
+  - Test with `{"auto_play":""}` — autoplay (3s) swaps tabs between screenshots.
+- [x] `raw-addons-multi-scroll` — Multi Scroll (free) — 10 blocks: layout ×10
+  - Fixed `_multi-scroll.scss`: `overflow:hidden` on the wrapper made it a scroll container, so L2's sticky left panel never stuck — `overflow: clip`; L3/L4 scrolled panels that had no height (nothing to scroll), so both rendered like L1 — both panels are sticky one-section windows (under the admin bar, `--wp-admin--admin-bar--height`) over a wrapper `--ms-count × --ms-panel-h` tall; L7 sections half height (two rows share a screen); L6 image did not fill — theme `.entry-content img {height:auto}` beat `.ms-img`; L9 slide exposed the panel edge — wider sections; mobile: sticky off, sections 50vh.
+  - Fixed `multi-scroll.js`: progress measured against `innerHeight` instead of the sticky panel; L3 only moved the right panel — left runs down, right runs up; runs once on init. `MultiScroll.php`: Section Height now sets `--ms-panel-h` (panels and sections read the same value). Template emits `--ms-count`.
+  - Test in an iframe the size of a real window (e.g. 1300×860) and scroll *inside* it (`contentWindow.scrollTo` + a `scroll` event, `scroll-behavior:auto`) — a tall iframe makes `100vh` its own height.
+- [x] `raw-addons-scroll-tabs` — Scroll Tabs (free) — 10 blocks: layout ×10
+  - Fixed `ScrollTabs.php`: Nav Background (#fff) and Active Color (blue) defaults overrode L10's dark bar (its light labels vanished on white), L6's active pill (blue on blue), L7/L9 transparency and L8's tint — no defaults.
+  - Fixed `_scroll-tabs.scss`: L4 timeline line ran 14px below the dots and past the last one — through the dot centres, stops at the last; L5 was a vertical column pinned to the top — a row with a track; L9 dots: inline sticky `top` beat `top:50%` (dots half off-screen) and, being fixed, floated over the whole page — centred, shown only while the widget is on screen; mobile: one swipeable nav row, no scrollbar band.
+  - Fixed `scroll-tabs/default.php` + `.js`: the sticky nav hid under the admin bar — `top` adds `--wp-admin--admin-bar--height`; click/observer offset subtracted L2's full-height sidebar (100vh) — side navs no longer count their height; L9 visibility observer.
+  - Background-tab IntersectionObservers only fire when a frame paints — take a screenshot before reading an IO-driven class.
+- [x] `raw-addons-scroll-sequence` — Scroll Sequence (free) — 10 blocks: layout ×10
+  - Fixed `_scroll-sequence.scss`: frame images never cover-fit — theme `.entry-content img {height:auto}` tied with `.ssq-frame img` and won, so a width-scaled image overflowed each frame — `.ssq-outer .ssq-frame img`; sticky box hid under the admin bar; L6/L8 wipes showed the background past half-way (outgoing frame collapsed while the new one was still wiping) — outgoing waits .4s, active on top; L10 "HUD" padding never moved the absolute frames — frames stop 60px short, progress + counter sit in the dark strip; L10 caption contrast.
+  - Fixed `scroll-sequence.js`: progress ran against `innerHeight` instead of the 80vh sticky box (last frame reached early).
+  - Feed 4 distinct frames + captions (L9/L10). End states only were judged (transitions do not advance in a background tab); the wipe fix is by construction.
+- [x] `raw-addons-lord-icon` — Lord Icon (free) — 10 blocks: layout ×10
+  - Fixed `lord-icon/default.php`: L9 "Button Style" only rendered when a link was set, else fell through to the bare icon (= L1) — renders as a `<span>` button without a link.
+  - Fixed `_lord-icon.scss`: L6 icon (blue/purple) vanished on the blue→purple card — white disc; L9 icon vanished on the blue button and was 80px tall — white chip, 28px.
+  - Fixed: icons were blank in the Elementor editor — the template `wp_enqueue_script`ed the Lordicon player during render, which never prints in the editor's ajax render. Registered `lordicon-player` in `ScriptController` and returned it from `LordIcon::get_script_depends()`; verified 10/10 icons draw in the editor preview and on the frontend.
+  - The checker's "no text and no media" on L1/2/3/7/10 is a false positive — the icon draws inside `<lord-icon>`'s shadow root (needs cdn.lordicon.com). Not chased: the Alignment control sets `text-align` on a flex wrapper, so it does nothing.
+- [x] `raw-addons-image-carousel` — Image Carousel (free) — 10 blocks: layout ×10
+  - Fixed (shared): no carousel initialised — cd13fc1 renamed the initialiser (`team-testimonial-slider.js`) to `.rawadd-swiper` / `data-rawadd-swiper` but 7 templates still emitted `mew-swiper` (image/team/testimonial/product/twitter carousels, advanced/creative slider). Renamed them to match; RESUME convention updated.
+  - Fixed `ImageCarousel.php`: Title Color default (#fff) made the below-image titles of L3/L5/L8/L10 invisible; Overlay Color default replaced L6/L7/L9's glass/gradients; Image Height default overrode L5/L10 — no defaults.
+  - Fixed `_image-carousel.scss`: `.ic-img` lost to the theme's `img {height:auto}` once the height default went — `.ic-wrap .ic-img`; L6 glass blurred the whole image — dark frosted strip at the bottom; pagination dots sat on the captions — own row under the slides, arrows re-centred.
+  - Verified: 10/10 swipers initialise (frontend + editor), next arrow moves `realIndex` 0→1, 3/2/1 slides per view at desktop/tablet/mobile.
+- [x] `raw-addons-team-carousel` — Team Carousel (free) — 10 blocks: layout ×10
+  - Fixed `TeamCarousel.php`: Card Background default (#fff) hid L6's light text and L8's glass; Photo Height default (220) turned L2's 100px avatar into an oval — no defaults.
+  - Fixed `team-carousel/default.php`: social links were bare `<i class="fab …">` — Font Awesome brands is never loaded (Elementor's inline-SVG icons experiment), so empty circles — rendered through `Icons_Manager::render_icon()`; L9 banner forced to one per view.
+  - Fixed `_team-carousel.scss`: `.tc-wrap .tc-photo` (theme `img` height); white cards had no edge on a white page — shadow; L8 glass got a gradient backdrop; L9 socials floated as a third column — grid card; track padding so the shadow/hover lift is not clipped; dots in their own row.
+  - Elementor caches a page's asset list in `_elementor_page_assets` — after changing `get_style_depends()` regenerate the page (or delete that meta) before judging.
+- [x] `raw-addons-testimonial-carousel` — Testimonial Carousel (free) — 10 blocks: layout ×10
+  - Fixed `TestimonialCarousel.php`: Card Background (#fff) default turned L6's dark card, L7's glass and L8's transparent card white (L6/L7 light text invisible); Star/Quote-mark colour defaults overrode L5/L7 — no defaults.
+  - Fixed `_testimonial-carousel.scss`: L2 "Avatar Left" rendered like L1 — grid card, avatar column beside stars/quote/name; L4 speech bubble white-on-white (tail invisible) — tinted bubble + tail; L7 glass got a gradient backdrop; avatar/logo scoped above the theme `img` rule; track padding for shadows/tail, dots in their own row.
+  - Carousel init relies on the `rawadd-swiper` rename (Image Carousel run). Arrows default off — test navigation with a dot (realIndex 0→1 verified).
+- [x] `raw-addons-advanced-slider` — Advanced Slider (free) — 10 blocks: layout ×10
+  - Fixed `advanced-slider/default.php`: buttons rendered only with a URL, so the default/fixture slides had none — a `<span>` button without a link.
+  - Fixed `_advanced-slider.scss`: L7 Ken Burns animated the slide's own `transform`, overwriting Swiper's fade positioning (slides after the first could go blank) and zooming the text — zooms a `::before` copy of the background; L5 side caption floated mid-slide — full-height panel; L6 white text on a 0.2 tint — text shadow; mobile: stacked split pushed the text out of the slide — photo 42%, arrows hidden (they covered the text).
+  - Fixed (shared) `team-testimonial-slider.js`: `__paginationType` (fraction/progressbar) was never passed to Swiper — `pagination.type`; needs `npx wp-scripts build` (lands in `assets/js/frontend.js`).
+  - 100vh slides: test in a window-sized iframe. Verified L7 next arrow → realIndex 1 with the slide transform intact.
+- [x] `raw-addons-creative-slider` — Creative Slider (free) — 10 blocks: layout ×10
+  - Fixed `_creative-slider.scss`: L1/2/4/6–10 put the track at `overflow:visible`, so the parked neighbour slides spilled over the page (1291px horizontal scroll) and over the next widget (L8/L9) — the widget box clips (`overflow:hidden` on `.cs-wrap`), with room for L1's cube shadow and L4's fanned cards; L3 coverflow used full-width slides (nothing to tilt) — 60%; L4 card stack sized to a card; captions lifted clear of the dots.
+  - L5–L10 are transition variants: at rest they look alike by design (L6–10 show the caption, L1–5 on hover). Verified L9 (vertical creative) next → realIndex 1, no spill.
+- [x] `raw-addons-remote-carousel` — Remote Carousel (free) — 10 blocks: layout ×10
+  - Fixed `_remote-carousel.scss`: L2/L3 sidebar — the main Swiper sat in a flex item at `min-width:auto` and grew without limit (page 220,080px wide; froze the tab) — `min-width:0`, and `align-items:stretch` when stacked (≤768 still ran 70,000px+); vertical thumbs were each 500px tall (Swiper's `height:100%`), so only one showed — auto height; L7 "Top Strip" had no rules (= L1) — strip above; L9 film strip on a dark sprocket band; L4 dots were pills (theme button padding); L5 number/title/caption ran on one line — grid; L8 accordion caption took the theme's white button text.
+  - Fixed `remote-carousel/default.php`: L6 got a dead (never initialised) thumbnail strip — removed. `remote-carousel.js`: sidebar thumbs vertical only above 768px (Swiper breakpoint) instead of a CSS row hack.
+  - Verified: accordion click syncs the slide; 15/15 swipers initialise on desktop/tablet/mobile and in the editor.
+- [x] `raw-addons-promo-box` — Promo Box (free) — 10 blocks: layout ×10
+  - Fixed `PromoBox.php`: Button BG/Text defaults overrode L3's white-on-gradient button — no defaults; Alignment also sets `--pb-justify` (text-align never moved the flex rows, so buttons/countdown stayed left under centred text).
+  - Fixed `_promo-box.scss`: buttons/countdown follow `--pb-justify`; L4 floating badge was half clipped by `overflow:hidden`; L10 coupon code is a `<button>` that took the theme's white text (invisible); L7 strip squeezed the title to one word per line — badge/title/subtitle/buttons only; L8 glass got a gradient backdrop; mobile coupon/strip wrap and centre.
+  - Pass an `image` (L2/L5/L8 split/hero, inline in L4/L7/L9/L10) — no default image.
+- [x] `raw-addons-comparison-table` — Comparison Table (free) — 10 blocks: layout ×10
+  - Fixed `ComparisonTable.php`: Highlight Color painted the highlighted column's body cells solid blue under dark text — body cells get a 9% tint; Header Background (set on the `<tr>`, hidden behind the cells) turned L5's transparent header dark; Header Text/Stripe defaults overrode L5/L3/L10 — no defaults; header-bg selector moved to the cells.
+  - Fixed `_comparison-table.scss`: `!important` on the highlighted header blocked the control; L3 was #0f172a vs L1's #1e293b (identical) — a dark table; L8 flood-filled whole cells — pill badges on a new `.ct-val` span (template); L9 sticky header never stuck (the overflow-x box is a scroll container) — unclipped ≥768px, under the admin bar, static on phones; L10 glass got a gradient backdrop; column icons (inline SVG) filled the header — 1em.
+  - Feed `col_icon`s and 10+ rows with section rows (L7 needs >480px to scroll; L9 to stick). Verified L9 header at 32px (admin bar) mid-scroll.
+- [x] `raw-addons-price-menu` — Price Menu (free) — 10 blocks: layout ×10
+  - Fixed `PriceMenu.php`: Price Color / Divider Color defaults overrode L5's chalkboard (yellow prices, dark dividers) — no defaults.
+  - Fixed `_price-menu.scss`: in the grid layouts section titles and `.pm-divider`s were grid cells — in L10 every dish stacked in the left column with dividers on the right — titles span the row, dividers hidden, L10 column rule drawn as a centred background line; L4 double lines (item border + divider); L8 = L1 — bold dotted leaders, no dividers; leader started half-way (body and leader both flex:1) — body sized to content, price pushed right; mobile: two-column layouts stack, leaders hidden.
+  - Feed items with section titles, images, badges, a popular flag and an old price — the fixture has no images (L3 is an image card).
+- [x] `raw-addons-advanced-pricing-table` — Advanced Pricing Table (free) — 10 blocks: layout ×10
+  - Fixed `AdvancedPricingTable.php`: Columns wrote `grid-template-columns` at Elementor specificity — beat the tablet/phone collapse (3 columns at 375) and L7/L10's single column — now sets `--apt-cols`; Card Background (#fff) whitewashed L3's dark cards and L9's glass, Check colour overrode L3 — no defaults.
+  - Fixed `_advanced-pricing-table.scss`: grid reads `--apt-cols`; L5 "Minimal Outlined" = L1 on a white page — centred, outlined buttons, no shadow/lift; L8 "Icon Feature" = L1 — check/cross in round chips; L9 glass got a gradient backdrop; L7 horizontal rows stack on phones.
+- [x] `raw-addons-pricing-table-pro` — Pricing Table Pro (free) — 10 blocks: layout ×10
+  - Fixed `PricingTablePro.php`: Columns wrote `grid-template-columns` and beat the tablet/phone collapse — sets `--ptp-cols`; Card Background (#fff) whitewashed L3's dark cards, Toggle Active Color overrode L7's dark segment, Check colour — no defaults.
+  - Fixed `_pricing-table-pro.scss`: grid reads `--ptp-cols`; "Billed $X / year" sat inline after "/ mo" (flex item) — own line; L10 sticky toggle offset below the admin bar.
+  - Verified the Monthly/Annual toggle with a real click (9/29/79 → 7/23/63). L1/2/4/5/7/8/9 differ only in the toggle's look — by design.
+- [x] `raw-addons-advanced-comparison-table` — Adv. Comparison Table (free) — 10 blocks: layout ×10
+  - Fixed `AdvancedComparisonTable.php`: Header Background painted the empty corner cell and L5's transparent header dark, Header Text (#fff) hid L5's header, Stripe painted light rows into L4's dark mode — no defaults; header-bg skips the corner cell.
+  - Fixed `advanced-comparison-table/default.php`: plan buttons needed a URL (fixture had none) — `<span>` button without one.
+  - Fixed `_advanced-comparison-table.scss`: corner cell lost its transparency to `.act-header-row th`; L2 sticky header never stuck inside the overflow-x box — unclipped ≥768px, under the admin bar, opaque corner, static on phones; L9 sticky on the cells; L3 highlighted button blue on blue; phones: 110px feature column, tighter cells.
+  - Verified L2 header at 32px mid-scroll and the L10 tooltip under a real hover. Outer page is 1774 CSS px wide but screenshots are 1512 px — scale hover coordinates by ~0.85.
+- [x] `raw-addons-bar-chart` — Bar Chart (free) — 10 blocks: layout ×10
+  - Fixed `bar-chart/default.php`: L3 "Grouped" = L1 (Chart.js groups by default) — slim bars with clear group gaps; L6 "Gradient Tones" only tinted the background — bars fade from colour to a pale tint; L8 "No Grid" hid the whole x axis (no month labels) — only gridlines/axis lines go.
+  - Fixed (shared) `chart-widgets.js`: the `_neon` flag (bar L10, radar) reached Chart.js and did nothing — a glow plugin draws each dataset with a shadow in its colour; `applyGradients` takes per-dataset stops and only sets `fill` on line charts.
+  - The fixture's per-dataset colours override the dark/pastel/neon palettes — by design. Bars animate in slowly in a background tab — wait or call `chart.update('none')` before judging heights.
+- [x] `raw-addons-line-chart` — Line Chart (free) — 10 blocks: layout ×10
+  - Fixed `line-chart/default.php`: L4 "Multi-Line Comparison" had no settings of its own (= L1) — heavier lines, a different hollow marker per series, legend on top keyed by marker; L8 "No Grid" hid the whole y axis — keeps the value labels; L10 points-only legend had empty swatches (line width 0) — point-style legend.
+  - L9's gradient area relies on the shared `chart-widgets.js` (Bar Chart run) — still fills for line charts.
+- [x] `raw-addons-pie-doughnut-chart` — Pie &amp; Doughnut Chart (free) — 10 blocks: layout ×10
+  - Fixed `pie-doughnut-chart/default.php`: L7/L8/L10 differed only by palette, which per-segment colours skip — rendered like L1/L2 — L7 flat pie keyed from the side, L8 tints the colours in use to pastel, L10 exploded segments.
+  - Fixed (shared) `chart-widgets.js`: L6's HTML centre label was centred on the canvas box, so the bottom legend left it below the ring's centre — positioned from `chart.chartArea` after layout.
+  - Pass `center_text` / `center_value` for L6. Charts animate slowly in a background tab — set `options.animation=false; chart.update()` before judging shapes.
+- [x] `raw-addons-polar-area-chart` — Polar Area Chart (free) — 10 blocks: layout ×10
+  - Fixed `polar-area-chart/default.php`: L4 "Outlined" drew the border in the fill colour (invisible) — tinted fill + solid edge; L3 pastel skipped by per-segment colours (= L1) — tints the colours in use; L6 "Vivid" = L1 — white seams; L8 "Large" was the default height — ×1.4; radial tick labels sat on Chart.js's white backdrop (white boxes on L2 dark) — transparent.
+  - Fixed `_polar-area-chart.scss`: L6 `border-radius:50%; overflow:hidden` clipped the chart and legend into a circle — removed.
+  - Charts mount on the first paint after load (IntersectionObserver) — screenshot, then `chart.options.animation=false; chart.update()`, then judge.
+- [x] `raw-addons-radar-chart` — Radar Chart (free) — 10 blocks: layout ×10
+  - Fixed `radar-chart/default.php`: L4 "Multi-Dataset" had no settings of its own (= L1) — hollow per-series markers, every other series dashed, point-style legend; L5 pastel skipped by per-dataset colours — tints the colours in use; L7 "Large" was the default height — ×1.4; L9 "Neon" never set the glow flag — `_neon` (drawn by the shared plugin from the Bar Chart run); L10 ≈ L3 — circular web.
 - [ ] `raw-addons-social-icon` — Social Icon (free) — 10 blocks: layout ×10
 - [ ] `raw-addons-social-share` — Social Share (free) — 10 blocks: layout ×10
 - [ ] `raw-addons-instagram-feed` — Instagram Feed (free) — 10 blocks: layout ×10

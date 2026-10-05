@@ -168,7 +168,6 @@ class PriceMenu extends ElementorBase {
 		$this->add_control( 'price_color', [
 			'label'     => esc_html__( 'Price Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#3b82f6',
 			'selectors' => [ '{{WRAPPER}} .pm-price' => 'color: {{VALUE}};' ],
 		] );
 
@@ -181,7 +180,6 @@ class PriceMenu extends ElementorBase {
 		$this->add_control( 'divider_color', [
 			'label'     => esc_html__( 'Divider Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#e2e8f0',
 			'selectors' => [ '{{WRAPPER}} .pm-divider' => 'background-color: {{VALUE}};', '{{WRAPPER}} .pm-dots' => 'border-bottom-color: {{VALUE}};' ],
 		] );
 
