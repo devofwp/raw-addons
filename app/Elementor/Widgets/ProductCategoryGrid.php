@@ -654,7 +654,7 @@ class ProductCategoryGrid extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(0, 0, 0, 0.35)',
+				// No default: the stylesheet's --rcg-overlay fallback applies until set.
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-product-category-grid' => '--rcg-overlay: {{VALUE}};',
 				],
@@ -666,7 +666,6 @@ class ProductCategoryGrid extends ElementorBase {
 			[
 				'label'     => esc_html__( 'Overlay Color (Hover)', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(0, 0, 0, 0.55)',
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-product-category-grid' => '--rcg-overlay-hover: {{VALUE}};',
 				],

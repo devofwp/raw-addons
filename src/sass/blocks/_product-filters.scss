@@ -185,6 +185,12 @@
 		margin: 0;
 	}
 
+	// Themes (Astra) set `select { width: 100% }`, which pushed the sort onto
+	// its own full-width line under the count.
+	.rpf-sort {
+		width: auto;
+	}
+
 	// -- Results -----------------------------------------------------------
 	.rpf-results {
 		position: relative;

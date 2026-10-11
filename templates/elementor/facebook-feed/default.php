@@ -43,8 +43,8 @@ if ( $token && $page_id ) {
 
 // ---- Placeholder ----
 if ( empty( $posts ) ) : ?>
-<div class="fbf-placeholder">
-	<div class="fbf-ph-icon"><i class="fab fa-facebook-f" aria-hidden="true"></i></div>
+<div class="fbf-wrap fbf-placeholder">
+	<div class="fbf-ph-icon"><?php \Elementor\Icons_Manager::render_icon( [ 'value' => 'fab fa-facebook-f', 'library' => 'fa-brands' ], [ 'aria-hidden' => 'true' ] ); ?></div>
 	<p class="fbf-ph-text">
 		<?php
 		if ( ! $token || ! $page_id ) {
@@ -78,7 +78,7 @@ if ( empty( $posts ) ) : ?>
 			<?php endif; ?>
 			<div class="fbf-body">
 				<div class="fbf-meta">
-					<i class="fab fa-facebook-f fbf-fb-icon" aria-hidden="true"></i>
+					<span class="fbf-fb-icon"><?php \Elementor\Icons_Manager::render_icon( [ 'value' => 'fab fa-facebook-f', 'library' => 'fa-brands' ], [ 'aria-hidden' => 'true' ] ); ?></span>
 					<?php if ( $show_date && $date ) : ?>
 					<time class="fbf-date" datetime="<?php echo esc_attr( $created ); ?>"><?php echo esc_html( $date ); ?></time>
 					<?php endif; ?>

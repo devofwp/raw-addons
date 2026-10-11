@@ -65,7 +65,16 @@ if ( empty( $platforms ) ) {
 			style="--ss-color:<?php echo esc_attr( $meta['color'] ); ?>"
 			aria-label="<?php echo esc_attr( sprintf( esc_html__( 'Share on %s', 'raw-addons' ), $label ) ); ?>"
 			type="button">
-			<i class="<?php echo esc_attr( $meta['icon'] ); ?>" aria-hidden="true"></i>
+			<?php
+			// Font Awesome may not be enqueued (inline-SVG icons experiment), so render through Elementor.
+			\Elementor\Icons_Manager::render_icon(
+				[
+					'value'   => $meta['icon'],
+					'library' => 0 === strpos( $meta['icon'], 'fab ' ) ? 'fa-brands' : 'fa-solid',
+				],
+				[ 'aria-hidden' => 'true' ]
+			);
+			?>
 			<?php if ( in_array( $layout, [ 'layout-2', 'layout-3', 'layout-6', 'layout-7', 'layout-9', 'layout-10' ], true ) ) : ?>
 			<span class="ss-btn-label"><?php echo esc_html( $label ); ?></span>
 			<?php endif; ?>

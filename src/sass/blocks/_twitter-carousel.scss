@@ -1,11 +1,34 @@
 // Twitter Carousel
+@use '../components/feed-placeholder';
+
 .twc-wrap {
+	// Arrows and dots sit in the wrapper's gutter, not on top of the tweet: the swiper is
+	// made static so they position against .twc-wrap and escape its overflow clip.
+	position: relative;
+	padding: 0 52px 40px;
+	.swiper { position: static; }
+	.swiper-button-prev { left: 4px; }
+	.swiper-button-next { right: 4px; }
+	.swiper-button-next, .swiper-button-prev { top: calc(50% - 20px); }
+	.swiper-pagination { bottom: 8px; }
+	@media (max-width: 767px) {
+		padding: 0 0 40px;
+		.swiper-button-next, .swiper-button-prev { display: none; } // swipe + dots on phones
+	}
+
+	// Equal-height cards across a row of slides.
+	.swiper-slide { height: auto; }
+
+	// Inline-SVG icons have no intrinsic size.
+	svg { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
+
 	.twc-slide {
 		background: #fff;
 		border: 1px solid #e2e8f0;
 		border-radius: 16px;
 		padding: 24px;
-		height: auto;
+		height: 100%;
+		box-sizing: border-box;
 	}
 
 	.twc-slide-header {
@@ -27,7 +50,7 @@
 	.twc-author-name   { display: block; font-weight: 700; font-size: .95rem; }
 	.twc-author-handle { display: block; font-size: .8rem; color: #94a3b8; }
 
-	.twc-x-icon { color: #000; font-size: 1.1rem; margin-left: auto; }
+	.twc-x-icon { display: inline-flex; color: #000; font-size: 1.1rem; margin-left: auto; }
 
 	.twc-text { font-size: .95rem; line-height: 1.65; margin: 0 0 14px; a { color: #1da1f2; } }
 
@@ -52,8 +75,22 @@
 	&.layout-3 .swiper-pagination-bullet-active { background: #60a5fa; }
 
 	// Layout 4 — Quote Style
-	&.layout-4 .twc-text { font-size: 1.2rem; font-style: italic; }
-	&.layout-4 .twc-text::before { content: '"'; font-size: 4rem; color: #e2e8f0; line-height: .5; display: block; margin-bottom: 8px; font-style: normal; }
+	&.layout-4 .twc-text {
+		position: relative;
+		padding-left: 2.75rem;
+		font-size: 1.2rem;
+		font-style: italic;
+		&::before {
+			content: '\201C';
+			position: absolute;
+			left: 0;
+			top: -.15em;
+			font: 700 3.5rem/1 Georgia, 'Times New Roman', serif;
+			font-style: normal;
+			color: #1da1f2;
+			opacity: .45;
+		}
+	}
 
 	// Layout 5 — Mini Cards
 	&.layout-5 .twc-slide { padding: 14px; border-radius: 12px; }
@@ -61,15 +98,21 @@
 	&.layout-5 .twc-text { font-size: .85rem; }
 
 	// Layout 6 — Glass Card
+	// Tinted so the frosted card still reads on a plain white section.
 	&.layout-6 .twc-slide {
-		background: rgba(255,255,255,.15);
+		background: linear-gradient(135deg, rgba(29, 161, 242, .14), rgba(255, 255, 255, .55));
 		backdrop-filter: blur(16px);
-		border: 1px solid rgba(255,255,255,.25);
-		box-shadow: 0 8px 32px rgba(0,0,0,.1);
+		-webkit-backdrop-filter: blur(16px);
+		border: 1px solid rgba(29, 161, 242, .25);
+		box-shadow: 0 8px 32px rgba(15, 23, 42, .08);
 	}
 
 	// Layout 7 — Stacked Peek
-	&.layout-7 { .swiper { padding-bottom: 16px; } }
+	// (the template adds a 0.15-slide peek of the next tweet)
+	&.layout-7 {
+		.swiper-slide { transition: opacity .3s, transform .3s; }
+		.swiper-slide:not(.swiper-slide-active) { opacity: .55; transform: scale(.94); }
+	}
 
 	// Layout 8 — Minimal Slide
 	&.layout-8 .twc-slide { border: none; border-bottom: 2px solid #e2e8f0; border-radius: 0; background: transparent; }
@@ -78,5 +121,15 @@
 	&.layout-9 .twc-slide-header { background: #f8fafc; border-radius: 12px; padding: 12px; margin-bottom: 16px; }
 
 	// Layout 10 — Full-Width Banner
-	&.layout-10 .twc-slide { border-radius: 20px; padding: 40px; text-align: center; .twc-slide-header { justify-content: center; } .twc-text { font-size: 1.3rem; } }
+	&.layout-10 .twc-slide {
+		border-radius: 20px;
+		padding: 40px;
+		text-align: center;
+		.twc-slide-header { position: relative; flex-direction: column; justify-content: center; }
+		.twc-author-info { flex: none; }
+		.twc-x-icon { position: absolute; top: 0; right: 0; }
+		.twc-text { font-size: 1.3rem; }
+		.twc-footer { justify-content: center; }
+		@media (max-width: 767px) { padding: 28px 20px; .twc-text { font-size: 1.1rem; } }
+	}
 }

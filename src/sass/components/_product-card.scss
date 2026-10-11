@@ -132,6 +132,14 @@
 		margin-bottom: 8px;
 		line-height: 1;
 
+		// Woo 11 wraps the stars in `.review-rating` and themes make `.star-rating`
+		// a block, so text-align cannot move it — align with flex instead.
+		&,
+		.review-rating {
+			display: flex;
+			justify-content: var(--rpg-align);
+		}
+
 		// `.woocommerce .star-rating` floats right — that rule is written for the
 		// shop loop and drags the stars out of our content flow.
 		.star-rating {
@@ -185,11 +193,21 @@
 			border: 1px solid currentColor;
 			border-radius: 3px;
 			background-color: transparent;
+			// Set explicitly: themes (Astra) give `.woocommerce a.button` white text,
+			// which on this transparent outline button made it invisible.
+			color: #1f2937;
 			font-size: .875rem;
 			line-height: 1.4;
 			text-decoration: none;
 			cursor: pointer;
 			transition: color .25s, background-color .25s, border-color .25s;
+
+			&:hover,
+			&:focus-visible {
+				background-color: #1f2937;
+				border-color: #1f2937;
+				color: #fff;
+			}
 		}
 
 		.added_to_cart {
@@ -230,6 +248,15 @@
 	.rpg-cart-hover:focus-within {
 		opacity: 1;
 		transform: translateY(0);
+	}
+
+	// Touch screens never trigger :hover either — without this the button is
+	// unreachable on phones.
+	@media (hover: none) {
+		.rpg-cart-hover {
+			opacity: 1;
+			transform: none;
+		}
 	}
 
 	// -- Card styles -------------------------------------------------------
@@ -338,9 +365,27 @@
 		transition: opacity var(--rpg-speed) ease, transform var(--rpg-speed) ease;
 	}
 
-	.rpg-item:hover .rpg-actions-hover {
+	.rpg-item:hover .rpg-actions-hover,
+	.rpg-actions-hover:focus-within {
 		opacity: 1;
 		transform: translateY(0);
+	}
+
+	@media (hover: none) {
+		.rpg-actions-hover {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	// The saved-list toggles share this corner; stack the hover actions under
+	// them. One toggle is the icon plus 8px padding each side, plus the 8px gap.
+	.rpg-thumb:has(> .rpg-list-actions) .rpg-actions-hover {
+		top: calc(var(--rpg-badge-offset) + var(--rpg-list-icon) + 24px);
+	}
+
+	.rpg-thumb:has(> .rpg-list-actions .rpg-list-toggle + .rpg-list-toggle) .rpg-actions-hover {
+		top: calc(var(--rpg-badge-offset) + 2 * (var(--rpg-list-icon) + 24px));
 	}
 
 	.rpg-actions:not(.rpg-actions-hover) {
@@ -418,16 +463,19 @@
 		border-radius: 999px;
 	}
 
-	// The image slot: top-left, opposite the badges, and always visible —
+	// The image slot: the top corner opposite the badges, and always visible —
 	// unlike the hover actions, saving something should not need a hover.
 	// A column, so both toggles can sit there without overlapping.
 	.rpg-list-actions {
 		position: absolute;
 		top: var(--rpg-badge-offset);
-		left: var(--rpg-badge-offset);
+		inset-inline-end: var(--rpg-badge-offset);
 		z-index: 2;
 		display: flex;
 		flex-direction: column;
+		// Not stretched — an icon-only heart next to a "Compare" pill would
+		// otherwise widen into an oval.
+		align-items: flex-end;
 		gap: 8px;
 	}
 

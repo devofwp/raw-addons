@@ -114,6 +114,9 @@
 	// the layout as it appears. Empty until the script fills it.
 	.raf-message {
 		display: none;
+		// A tinted box needs room around its text; the Padding control has
+		// no default, so without this the message sat flush on its edges.
+		padding: 10px 14px;
 		border-radius: 4px;
 	}
 
@@ -139,13 +142,18 @@
 	// A honeypot field: off screen for a person, perfectly ordinary to a bot
 	// filling every input it finds. `display: none` is skipped by some bots,
 	// so it is moved out of view instead and taken out of the tab order and
-	// the accessibility tree in the markup.
+	// the accessibility tree in the markup. Clipped in place rather than
+	// pushed to `left: -9999px`, which on an RTL page is a scrollable
+	// overflow — a 10,000px horizontal scrollbar under every account form.
 	.raf-hp-wrap {
 		position: absolute;
-		left: -9999px;
-		top: auto;
 		width: 1px;
 		height: 1px;
+		margin: -1px;
+		padding: 0;
 		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 }

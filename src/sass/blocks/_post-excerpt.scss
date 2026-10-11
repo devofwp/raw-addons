@@ -23,9 +23,13 @@
 	}
 
 	// (0,2,0) beats a theme's `a:link` (0,1,1), so the link keeps the
-	// excerpt's colour until the Color control says otherwise.
+	// excerpt's colour until the Color control says otherwise. In the
+	// excerpt's own colour it needs an underline to read as a link at all —
+	// "Read More" was indistinguishable from the sentence it follows.
 	.rpex-more {
 		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: .2em;
 		transition: color var(--rpex-more-speed) ease;
 	}
 

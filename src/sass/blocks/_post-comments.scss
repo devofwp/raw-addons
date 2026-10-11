@@ -63,10 +63,12 @@
 		position: relative;
 	}
 
+	// Centre, not baseline: the author block is a flex row whose baseline is
+	// the avatar's bottom edge, so on baselines the date hung below the name.
 	.comment-meta {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: center;
 		gap: 4px var(--rpcm-avatar-gap);
 		margin-bottom: 8px;
 	}
@@ -172,6 +174,16 @@
 		// Core's own field paragraphs, which themes lay out themselves.
 		p {
 			margin: 0 0 16px;
+		}
+
+		// Astra wraps the textarea in a <fieldset> and only resets it in the
+		// stylesheet it loads on real singular posts. Anywhere else the browser
+		// default showed: a 1px box, 30px of padding and a legend notch.
+		fieldset {
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
 		}
 
 		label {

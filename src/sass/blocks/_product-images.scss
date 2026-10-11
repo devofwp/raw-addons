@@ -37,7 +37,10 @@
 		aspect-ratio: var(--rpi-ratio);
 	}
 
-	.rpi-main-image {
+	// One class deeper than `&.woocommerce img { height: auto }` below, which
+	// is (0,2,1) and otherwise wins — the image then kept its natural height
+	// and the Ratio / Fit controls cropped it from the top instead of fitting.
+	&.woocommerce .rpi-main-image {
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -100,6 +103,9 @@
 	.rpi-thumb {
 		display: block;
 		padding: 0;
+		// Themes colour <button> text (Astra: white), and the active border is
+		// `currentColor` — white on white without this.
+		color: inherit;
 		overflow: hidden;
 		border: var(--rpi-thumb-border) solid var(--rpi-thumb-border-color);
 		background: none;

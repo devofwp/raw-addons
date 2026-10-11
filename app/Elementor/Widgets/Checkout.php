@@ -450,7 +450,7 @@ class Checkout extends ElementorBase {
 		);
 
 		$this->add_control(
-			'review_border_color',
+			'review_row_border_color',
 			[
 				'label'     => esc_html__( 'Row Border Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
@@ -812,6 +812,30 @@ class Checkout extends ElementorBase {
 				},
 				20,
 				2
+			);
+		}
+
+		if ( 'columns' === ( $s['layout'] ?? '' ) ) {
+			// The side column is two siblings — heading and review — and a grid
+			// cannot keep them flush: the details column has to span both rows,
+			// and the extra height it brings is shared out into the heading's
+			// row too, opening a gap through the middle of the order box. One
+			// wrapper makes the side column a single grid item.
+			$scope->filter(
+				'woocommerce_checkout_before_order_review_heading',
+				static function () {
+					echo '<div class="rck-side">';
+				},
+				1,
+				0
+			);
+			$scope->filter(
+				'woocommerce_checkout_after_order_review',
+				static function () {
+					echo '</div>';
+				},
+				999,
+				0
 			);
 		}
 

@@ -63,6 +63,18 @@ class Wishlist extends ElementorBase {
 		$this->layout_section();
 		$this->product_elements_section();
 
+		// The card's wishlist button is what removes an item here, so it is
+		// always on. Defaulting the switcher to `yes` (and hiding it) is what
+		// keeps its icon/text/position controls — which are conditioned on it —
+		// visible in the panel and present in the rendered settings.
+		$this->update_control(
+			'show_wishlist',
+			[
+				'type'    => Controls_Manager::HIDDEN,
+				'default' => 'yes',
+			]
+		);
+
 		$this->product_card_style_sections();
 		$this->style_empty_section();
 	}
@@ -339,6 +351,15 @@ class Wishlist extends ElementorBase {
 		// forced on regardless of the card controls — a wishlist you cannot
 		// remove things from is not a wishlist.
 		$settings['show_wishlist'] = 'yes';
+
+		// get_settings_for_display() drops controls whose condition failed, so
+		// a widget saved with the switcher off would still lose its icons.
+		// Fall back to the unfiltered values for the button's own controls.
+		foreach ( [ 'wishlist_icon', 'wishlist_icon_active', 'wishlist_text', 'wishlist_position' ] as $key ) {
+			if ( ! isset( $settings[ $key ] ) ) {
+				$settings[ $key ] = $this->get_parsed_dynamic_settings( $key );
+			}
+		}
 
 		$settings['_settings'] = $settings;
 		$settings['_query']    = ProductListFns::query( ProductListFns::WISHLIST, $settings );

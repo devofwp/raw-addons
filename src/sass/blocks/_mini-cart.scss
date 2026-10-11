@@ -14,9 +14,15 @@
 	// does not.
 	--rct-list-max-height: 70vh;
 
+	// Shrink-wrapped so the panel anchors to the toggle rather than to the far
+	// edge of the column, and so hover-to-open only fires over the toggle.
+	// Alignment is done with margins; see the `align` control's dictionary.
 	position: relative;
 	display: flex;
 	justify-content: var(--rct-align);
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: 0 auto;
 
 	.rmc-panel {
 		position: absolute;
@@ -25,6 +31,9 @@
 		width: var(--rmc-panel-width);
 		max-width: calc(100vw - 32px);
 		margin-top: var(--rmc-panel-offset);
+		// Set by mini-cart.js on open to pull the panel back inside the
+		// viewport; `translate` composes with the open/close `transform`.
+		translate: var(--rmc-shift, 0px) 0;
 		background-color: #fff;
 		box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
 

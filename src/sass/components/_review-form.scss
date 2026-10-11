@@ -1,0 +1,20 @@
+// WooCommerce's review form, as rendered by a widget off a product page.
+//
+// Astra lays the rating row out as a flex row sized for WooCommerce's star
+// picker, which `wc-single-product` builds — and that script only loads on
+// product pages. Elsewhere the plain <select> stays, and the row squeezed its
+// label into a two-line column beside it. Stack the label over the select
+// whenever the picker is not there. `#reviews` because Astra's rule is
+// `.woocommerce-js #reviews .comment-form-rating` (1,2,0).
+//
+// Include inside the widget's root rule. Used by Product Reviews and Product
+// Tabs (whose Reviews tab renders the same template).
+@mixin rating-row {
+	#reviews .comment-form-rating:not(:has(.stars)) {
+		display: block;
+
+		label {
+			margin-bottom: .4em;
+		}
+	}
+}

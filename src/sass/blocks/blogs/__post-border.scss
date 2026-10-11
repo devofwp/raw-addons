@@ -1,4 +1,7 @@
 @use '../../abstract' as *;
+// Keyed on `.blog-flex-N` — the Layout control's `prefix_class` is `blog-`.
+// These were still written for an older `raw-addons-flex-N` class, so the
+// Flex Border control drew nothing at all.
 .flex-border-solid,
 .flex-border-dashed {
 	$border: 1px var(--flex-border-style) $border_color;
@@ -31,8 +34,8 @@
 		padding-top: $borderPadding;
 	}
 
-	&.raw-addons-flex-1,
-	&.raw-addons-flex-2 {
+	&.blog-flex-1,
+	&.blog-flex-2 {
 
 		@media (min-width: 992px) {
 			.blog-post-card {
@@ -55,7 +58,7 @@
 		}
 	}
 
-	&.raw-addons-flex-2 {
+	&.blog-flex-2 {
 		&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
 			padding-right: 0;
 			border-right: none;
@@ -63,7 +66,7 @@
 	}
 
 
-	&.raw-addons-flex-3 {
+	&.blog-flex-3 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5) {
@@ -86,7 +89,7 @@
 	}
 
 
-	&.raw-addons-flex-4 {
+	&.blog-flex-4 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3) {
@@ -109,7 +112,7 @@
 	}
 
 
-	&.raw-addons-flex-5 {
+	&.blog-flex-5 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3), &:nth-child(4), &:nth-child(5) {
@@ -132,7 +135,7 @@
 		}
 	}
 
-	&.raw-addons-flex-7 {
+	&.blog-flex-7 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2), &:nth-child(3) {
@@ -155,7 +158,7 @@
 		}
 	}
 
-	&.raw-addons-flex-8 {
+	&.blog-flex-8 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(3) {
@@ -169,7 +172,7 @@
 			}
 		}
 	}
-	&.raw-addons-flex-9 {
+	&.blog-flex-9 {
 		@media (min-width: 1220px) {
 
 			&.raw-addons-preset-2 .blog-post-card:nth-child(1) {
@@ -178,7 +181,7 @@
 		}
 	}
 
-	&.raw-addons-flex-10 {
+	&.blog-flex-10 {
 		@media (min-width: 1220px) {
 			.blog-post-card {
 				&:nth-child(2) {
@@ -212,7 +215,7 @@
 		}
 	}
 
-	&.raw-addons-flex-12 {
+	&.blog-flex-12 {
 		@media (min-width: 768px) {
 			.blog-post-card {
 				&:nth-child(2) {

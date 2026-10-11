@@ -1,8 +1,13 @@
 // Facebook Feed
 .fbf-wrap {
-	.fbf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; @media (max-width: 640px) { grid-template-columns: 1fr; } }
+	// Inline-SVG icons have no intrinsic size.
+	svg { width: 1em; height: 1em; fill: currentColor; }
+
+	// Each layout sets --fbf-cols; the phone/tablet collapse below then wins for every layout.
+	.fbf-grid { display: grid; grid-template-columns: repeat(var(--fbf-cols, 2), minmax(0, 1fr)); gap: 20px; }
 
 	.fbf-card {
+		position: relative;
 		background: #fff;
 		border: 1px solid #e2e8f0;
 		border-radius: 16px;
@@ -17,7 +22,7 @@
 
 	.fbf-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 
-	.fbf-fb-icon { color: #1877f2; font-size: 1rem; }
+	.fbf-fb-icon { display: inline-flex; color: #1877f2; font-size: 1rem; }
 
 	.fbf-date { font-size: .8rem; color: #94a3b8; }
 
@@ -25,9 +30,9 @@
 
 	.fbf-read-more { font-size: .8rem; font-weight: 600; color: #1877f2; text-decoration: none; &:hover { text-decoration: underline; } }
 
-	// Placeholder
-	.fbf-placeholder { text-align: center; padding: 40px 20px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 16px; }
-	.fbf-ph-icon { font-size: 2.5rem; color: #1877f2; display: block; margin-bottom: 12px; }
+	// Placeholder (rendered as .fbf-wrap.fbf-placeholder)
+	&.fbf-placeholder { text-align: center; padding: 40px 20px; background: #f8fafc; border: 2px dashed #e2e8f0; border-radius: 16px; }
+	.fbf-ph-icon { font-size: 2.5rem; line-height: 1; color: #1877f2; display: flex; justify-content: center; margin-bottom: 12px; }
 	.fbf-ph-text { color: #64748b; margin: 0; }
 
 	// ---- Layout variants ---- //
@@ -35,7 +40,7 @@
 	// Layout 1 — Classic Card (default, 2-col)
 
 	// Layout 2 — Photo Grid (3-col, tighter)
-	&.layout-2 .fbf-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+	&.layout-2 .fbf-grid { --fbf-cols: 3; gap: 12px; }
 	&.layout-2 .fbf-image { height: 160px; }
 	&.layout-2 .fbf-body  { padding: 12px; }
 
@@ -43,22 +48,44 @@
 	&.layout-3 { background: #0f172a; border-radius: 16px; padding: 20px; }
 	&.layout-3 .fbf-card { background: #1e293b; border-color: #334155; }
 	&.layout-3 .fbf-message { color: #e2e8f0; }
-	&.layout-3 .fbf-date { color: #64748b; }
+	&.layout-3 .fbf-date { color: #94a3b8; } // #64748b failed contrast on #1e293b
+	&.layout-3 .fbf-read-more { color: #60a5fa; }
 
 	// Layout 4 — Minimal List
-	&.layout-4 .fbf-grid { grid-template-columns: 1fr; gap: 0; }
+	&.layout-4 .fbf-grid { --fbf-cols: 1; gap: 0; }
 	&.layout-4 .fbf-card { border: none; border-bottom: 1px solid #e2e8f0; border-radius: 0; }
 	&.layout-4 .fbf-image { height: 180px; }
 
 	// Layout 5 — Magazine Card
-	&.layout-5 .fbf-card { border-top: 3px solid #1877f2; }
+	// A bar, not border-top: a 3px top border tapers into the 16px corners.
+	&.layout-5 .fbf-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: #1877f2; z-index: 1; }
 
 	// Layout 6 — Wide Timeline
-	&.layout-6 .fbf-grid { grid-template-columns: 1fr; }
-	&.layout-6 .fbf-card { display: flex; flex-direction: row; .fbf-image { width: 280px; height: 100%; flex-shrink: 0; } @media (max-width: 640px) { flex-direction: column; .fbf-image { width: 100%; height: 200px; } } }
+	&.layout-6 .fbf-grid { --fbf-cols: 1; }
+	// The photo fills the column at whatever height the text needs, rather than its own
+	// natural height setting the card's.
+	&.layout-6 .fbf-card {
+		display: flex;
+		flex-direction: row;
+		.fbf-image-link { position: relative; flex: 0 0 280px; min-height: 180px; }
+		.fbf-image { position: absolute; inset: 0; height: 100%; }
+		@media (max-width: 640px) {
+			flex-direction: column;
+			.fbf-image-link { flex-basis: auto; min-height: 0; }
+			.fbf-image { position: static; height: 200px; }
+		}
+	}
 
-	// Layout 7 — Compact Row
-	&.layout-7 { .fbf-grid { grid-template-columns: repeat(3, 1fr); } .fbf-image { height: 140px; } .fbf-body { padding: 10px; } .fbf-message { font-size: .8rem; } }
+	// Layout 7 — Compact Row: small square thumbnail beside the text (Style 2 is the photo grid)
+	&.layout-7 {
+		.fbf-grid { gap: 12px; }
+		.fbf-card { display: flex; align-items: stretch; border-radius: 12px; }
+		.fbf-image-link { position: relative; flex: 0 0 112px; min-height: 112px; }
+		.fbf-image { position: absolute; inset: 0; height: 100%; }
+		.fbf-body { padding: 12px 14px; min-width: 0; }
+		.fbf-meta { margin-bottom: 6px; }
+		.fbf-message { font-size: .85rem; margin-bottom: 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+	}
 
 	// Layout 8 — Featured Post
 	&.layout-8 .fbf-featured { grid-column: span 2; }
@@ -67,5 +94,19 @@
 	&.layout-9 .fbf-card { border: 2px solid #1877f2; }
 
 	// Layout 10 — Mosaic Grid
-	&.layout-10 { .fbf-grid { grid-template-columns: repeat(3, 1fr); } .fbf-card:first-child { grid-column: span 2; } }
+	&.layout-10 { .fbf-grid { --fbf-cols: 3; } .fbf-card:first-child { grid-column: span 2; .fbf-image { height: 320px; } } }
+
+	// Collapse: 3-col layouts go to 2 on tablets; everything is one column on phones
+	// (spans reset, or a span-2 card would add an implicit second column).
+	@media (max-width: 1024px) {
+		&.layout-2 .fbf-grid,
+		&.layout-10 .fbf-grid { --fbf-cols: 2; }
+	}
+	@media (max-width: 640px) {
+		.fbf-grid { --fbf-cols: 1; }
+		&.layout-2 .fbf-grid,
+		&.layout-10 .fbf-grid { --fbf-cols: 1; }
+		&.layout-8 .fbf-featured,
+		&.layout-10 .fbf-card:first-child { grid-column: auto; }
+	}
 }

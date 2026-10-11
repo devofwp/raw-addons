@@ -410,51 +410,191 @@ Worked through by `/test-next`, one widget per run. Regenerate with
   - Charts mount on the first paint after load (IntersectionObserver) — screenshot, then `chart.options.animation=false; chart.update()`, then judge.
 - [x] `raw-addons-radar-chart` — Radar Chart (free) — 10 blocks: layout ×10
   - Fixed `radar-chart/default.php`: L4 "Multi-Dataset" had no settings of its own (= L1) — hollow per-series markers, every other series dashed, point-style legend; L5 pastel skipped by per-dataset colours — tints the colours in use; L7 "Large" was the default height — ×1.4; L9 "Neon" never set the glow flag — `_neon` (drawn by the shared plugin from the Bar Chart run); L10 ≈ L3 — circular web.
-- [ ] `raw-addons-social-icon` — Social Icon (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-social-share` — Social Share (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-instagram-feed` — Instagram Feed (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-twitter-x-feed` — Twitter/X Feed (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-facebook-feed` — Facebook Feed (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-twitter-carousel` — Twitter Carousel (free) — 10 blocks: layout ×10
-- [ ] `raw-addons-product-grid` — Product Grid (free) — 5 blocks: layout ×4, badge_type ×2
-- [ ] `raw-addons-product-carousel` — Product Carousel (free) — 5 blocks: layout ×4, badge_type ×2
-- [ ] `raw-addons-product-category-grid` — Product Category Grid (free) — 4 blocks: layout ×4
-- [ ] `raw-addons-product-add-to-cart` — Add to Cart (free) — 1 blocks: no variants
-- [ ] `raw-addons-mini-cart` — Mini Cart (free) — 2 blocks: count_style ×2
-- [ ] `raw-addons-side-cart` — Side Cart (free) — 2 blocks: count_style ×2
-- [ ] `raw-addons-product-filters` — Product Filters (free) — 7 blocks: layout ×4, category_style ×3, badge_type ×2
-- [ ] `raw-addons-product-quick-view` — Product Quick View (free) — 3 blocks: trigger_type ×3
-- [ ] `raw-addons-wishlist` — Wishlist (free) — 5 blocks: layout ×4, badge_type ×2
-- [ ] `raw-addons-product-compare` — Product Compare (free) — 1 blocks: no variants
-- [ ] `raw-addons-cart-page` — Cart Page (free) — 2 blocks: layout ×2
-- [ ] `raw-addons-checkout` — Checkout (free) — 3 blocks: layout ×3
-- [ ] `raw-addons-my-account` — My Account (free) — 3 blocks: layout ×3
-- [ ] `raw-addons-product-data` — Product Data (free) — 1 blocks: no variants
-- [ ] `raw-addons-product-images` — Product Images (free) — 1 blocks: no variants
-- [ ] `raw-addons-product-reviews` — Product Reviews (free) — 1 blocks: no variants
-- [ ] `raw-addons-product-tabs` — Product Tabs (free) — 3 blocks: layout ×3
-- [ ] `raw-addons-product-related` — Related Products (free) — 5 blocks: layout ×4, badge_type ×2
-- [ ] `raw-addons-login-form` — Login Form (free) — 2 blocks: form_layout ×2
-- [ ] `raw-addons-registration-form` — Registration Form (free) — 2 blocks: form_layout ×2
-- [ ] `raw-addons-password-reset` — Password Reset Form (free) — 1 blocks: no variants
-- [ ] `raw-addons-search-form` — Search Form (free) — 7 blocks: layout ×3, button_type ×4, expand_direction ×2
-- [ ] `raw-addons-nav-menu` — Nav Menu (free) — 2 blocks: layout ×2
-- [ ] `raw-addons-mobile-menu` — Mobile Menu (free) — 1 blocks: no variants
-- [ ] `raw-addons-site-logo` — Site Logo (free) — 1 blocks: no variants
-- [ ] `raw-addons-post-title` — Post Title (free) — 1 blocks: no variants
-- [ ] `raw-addons-post-content` — Post Content (free) — 1 blocks: no variants
-- [ ] `raw-addons-post-excerpt` — Post Excerpt (free) — 1 blocks: no variants
-- [ ] `raw-addons-featured-image` — Featured Image (free) — 1 blocks: no variants
-- [ ] `raw-addons-post-meta` — Post Meta (free) — 2 blocks: layout ×2
-- [ ] `raw-addons-author-box` — Author Box (free) — 3 blocks: layout ×3
-- [ ] `raw-addons-post-comments` — Post Comments (free) — 1 blocks: no variants
-- [ ] `raw-addons-animated-counter` — Animated Counter (pro) — 3 blocks: layout ×3
-- [ ] `raw-addons-animated-heading` — Animated Heading (pro) — 4 blocks: split_type ×4
-- [ ] `raw-addons-before-after` — Before After (pro) — 1 blocks: no variants
-- [ ] `raw-addons-horizontal-scroll` — Horizontal Scroll (pro) — 1 blocks: no variants
-- [ ] `raw-addons-image-reveal` — Image Reveal (pro) — 4 blocks: reveal_direction ×4
-- [ ] `raw-addons-parallax-img` — Parallax Image (pro) — 2 blocks: parallax_direction ×2
-- [ ] `raw-addons-post-flex` — Post Flex (pro) — 40 blocks: layout ×14, presets ×4, presets2 ×2, flex_border ×3, separate_meta_visibility ×2, thumb_hover_effect ×4, title_line_number ×4, excerpt_line ×4, thumb_meta_position ×3, readmore_btn_style ×3, filter_style ×3, filter_ui ×3
+- [x] `raw-addons-social-icon` — Social Icon (free) — 10 blocks: layout ×10
+  Fixed: `_social-icon.scss` — inline SVG unsized (one icon filled the page); sized 1em, fill currentColor.
+  Fixed: template now emits per-item colours as `--si-bg`/`--si-color`, not inline background — inline fill flattened outline/minimal/glass/pill layouts into one look.
+  Fixed: `SocialIcon.php` global icon/bg colour controls had defaults that overrode every layout; now set the same vars, no default.
+  Fixed: Dark Pill (layout-5) showed icon-only pills — template now renders labels; icon stays light (brand black vanished).
+  Restyled: layout-4 (pressed-key edge, was identical to layout-2), layout-10 (tinted glass, was invisible white-on-white), layout-6 larger bare icons.
+- [x] `raw-addons-social-share` — Social Share (free) — 10 blocks: layout ×10
+  Fixed: template — bare `<i class="fab …">` icons rendered empty (FA not loaded); now `Icons_Manager::render_icon()`, SVG sized 1em in `_social-share.scss`.
+  Fixed: layout-4 floating rail covered the text column ≤1024px; now docks as a full-width bottom bar there.
+  Fixed: theme `button` box-shadow leaked onto the minimal text links (layout-6); reset on `.ss-btn`.
+  Note: layout-4 block reads "empty" in visual-check — it is position:fixed by design. Copy-link click not exercised (clipboard, not style).
+- [x] `raw-addons-instagram-feed` — Instagram Feed (free) — 10 blocks: layout ×10
+  Tested with seeded data: token `rawtest-ig-token`, 9 posts cached in the widget's own transient (images `uploads/2026/09/rawtest-ig-*.jpg`, varied heights for masonry). Seed expires 30 days; re-seed the transient if layouts show the placeholder.
+  Fixed: `InstagramFeed.php` Columns/Gap controls had defaults written straight to the grid — Style 2 showed 3 cols, No-Gap had 12px gap. Now `--igf-cols`/`--igf-gap`, no defaults.
+  Fixed: Style 7 had no CSS (identical to Style 1) — now a bottom caption bar sliding up, always shown on touch screens.
+  Fixed: Style 10 identical to Style 5 — now 4-col mosaic (full-width lead tile on phones).
+  Fixed: placeholder rules never matched (placeholder sat outside `.igf-wrap`); bare FA icons (instagram, video play) now `Icons_Manager`.
+  Fixed: captions spilled over small tiles on phones (overlay clip + line clamp); card/polaroid hover zoom clipped to photo; card caption padding; cards 2-col on phones.
+  Note (non-style): template's `$is_editor` is unused. Styles 1–6/8–10 show captions only on hover (no touch fallback) — by design, Style 7 is the touch-friendly one.
+- [x] `raw-addons-twitter-x-feed` — Twitter/X Feed (free) — 10 blocks: layout ×10
+  Tested with seeded data: token `rawtest-x-token`, username `rawtest`, `tweet_count` 6, 6 tweets in transient `raw_twx_<md5(token.user)[0:12]>_6` (30 days).
+  Fixed: template — bare FA icons (X logo, heart, retweet, placeholder) rendered empty; now `Icons_Manager`, SVG sized in `_twitter-x-feed.scss`.
+  Fixed: Style 5 "Quote Blocks" showed an invisible straight quote and a gap; now a hanging blue curly quote, italic text.
+  Fixed: Style 10 top accent tapered into the 16px corners (border-top) — now an inset shadow; Style 3 date/actions contrast raised.
+- [x] `raw-addons-facebook-feed` — Facebook Feed (free) — 10 blocks: layout ×10
+  Tested with seeded data: token `rawtest-fb-token`, page `rawtest`, `post_count` 6 (one post without image), transient `raw_fbf_<md5(token.page)[0:12]>_6` (30 days).
+  Fixed: `_facebook-feed.scss` — layouts 2/7/10 forced 3 cols over the 640px collapse (3 cols at 375px); columns now via `--fbf-cols`, 2 cols ≤1024, 1 col ≤640 with span resets (Style 8/10 spans made an implicit column).
+  Fixed: Style 7 "Compact Row" was a near-copy of Style 2 — now thumbnail-beside-text rows.
+  Fixed: Style 6 photo's natural height set the card height (tall empty cards) — photo now fills the column.
+  Fixed: placeholder rules never matched (outside `.fbf-wrap`); bare FA icons → `Icons_Manager`; Style 5 top border tapered → clipped bar; Style 3 date contrast.
+- [x] `raw-addons-twitter-carousel` — Twitter Carousel (free) — 10 blocks: layout ×10
+  Tested with seeded data: same token/user as Twitter/X Feed, `tweet_count` 6, transient `raw_twc_<md5(token.user)[0:12]>_6`.
+  Fixed: `_twitter-carousel.scss` — arrows sat on the tweet text and dots inside the card; now in a wrapper gutter (swiper made static), arrows hidden on phones; equal-height slides.
+  Fixed: template — Slides per View is responsive but only the desktop value reached Swiper; now mobile/tablet/desktop breakpoints. Mini Cards (Style 5) default to 3/2/1, Stacked Peek (Style 7) peeks 0.15 of the next slide (was identical to Style 1).
+  Fixed: placeholder was styled only by the Twitter/X Feed stylesheet — moved to `components/_feed-placeholder.scss`, used by both. Bare FA icons → `Icons_Manager`.
+  Fixed: Style 4 quote invisible; Style 6 glass invisible on white (now tinted); Style 10 avatar/footer not centred.
+  Note: in a background tab Swiper's `animating` stays true after one click (transitionend never fires) — set `swiper.params.speed=0; swiper.animating=false` before testing the next arrow.
+- [x] `raw-addons-product-grid` — Product Grid (free) — 5 blocks: layout ×4, badge_type ×2
+  Tested with WooCommerce 11.1 (activated 2026-10-06 on request). Base overridden to `badge_type: text` so both badge variants render (fixture base is `percent`).
+  Fixed (shared `components/_product-card.scss`, all card widgets): Add to cart button was invisible — outline button set transparent bg but no colour, so Astra's white `.woocommerce a.button` text won. Now dark text, fills on hover.
+  Fixed (same partial): star rating stayed left in centred Style 3 — Woo 11 wraps stars in `.review-rating` and `.star-rating` is a block; row now flex-aligned by `--rpg-align`.
+  Note: checker's "clipped text" on prices/rating count is Woo's screen-reader-only text — expected.
+- [x] `raw-addons-product-carousel` — Product Carousel (free) — 5 blocks: layout ×4, badge_type ×2
+  Base overridden to `badge_type: text` (fixture base is `percent`). Fixture uses the hover Add-to-cart (`cart-hover`).
+  Fixed: `_product-carousel.scss` — arrows sat on the edge cards and covered the hover "Add to cart" bar; ≥768px they now sit in a gutter beside the track (swiper static). Arrow-offset control description updated.
+  Fixed: Style 4 (side-by-side card) crushed text into neighbouring slides at 4 per view — each slide is now a container and the card stacks under 460px.
+  Fixed (shared `_product-card.scss`): hover Add-to-cart and hover quick-view actions had no touch fallback (`@media (hover: none)`) — unreachable on phones; quick-view also gained `:focus-within`.
+  Note: arrows verified by click (realIndex 0→1→0).
+- [x] `raw-addons-product-category-grid` — Product Category Grid (free) — 4 blocks: layout ×4
+  Fixed: `_product-category-grid.scss` — count and "Shop Now" sat on one line when a category has no description (both inline-block); content is now a grid with `justify-items: var(--rcg-align)`.
+  Fixed: Style 2 overlay text pinned top / button bottom — equal-height `margin-top:auto` on the button beat the overlay-position control; reset in Style 2.
+  Fixed: Style 2 overlay .35 gave white text ~2.7:1 on light images — default now .5 (hover .65); `ProductCategoryGrid.php` overlay controls lost their defaults, which shadowed the SCSS fallback.
+  Note: only one test category has an image; the other two show the Woo placeholder.
+- [x] `raw-addons-product-add-to-cart` — Add to Cart (free) — 1 blocks: no variants
+  Default render is empty (product source `manual` with no id) — test with `{"product_source":"manual","product_id":"70","show_quantity":"yes","show_price":"yes"}`; also checked `mode: form` + `price_position: inline`.
+  No issues at 1300/768/375 (form mode checked at 1300/375). Checker's "clipped text" on the price is Woo's screen-reader-text — false positive.
+  Note: `Uncaught (in promise) #<Object>` on every /test-4/ load, even when the widget renders nothing — not this widget. Editor not checked: the browser was logged out.
+- [x] `raw-addons-mini-cart` — Mini Cart (free) — 2 blocks: count_style ×2
+  Test with an item in the cart (`/?add-to-cart=70&quantity=2`); the dropdown only shows content then.
+  Fixed (shared `_cart-panel-body.scss`): thumbnail covered the product name — Woo's `ul.product_list_widget li img` is `position:absolute`, and the img sits inside the link (so `order:-1` did nothing); img now static, link is a flex row.
+  Fixed: `_mini-cart.scss` + `MiniCart.php` — wrapper was full-width, so the panel anchored to the column edge, far from a left toggle (and hover-open fired across the row); wrapper is now `fit-content`, aligned by margins via the `align` control's `selectors_dictionary`.
+  Fixed: `mini-cart.js` — `fitPanel()` clamps the panel inside the viewport on open (`--rmc-shift` → CSS `translate`); left toggle + default right-anchored panel opened off-screen otherwise.
+  Not re-checked: Center/Right alignment values (not style variants on the test page).
+- [x] `raw-addons-side-cart` — Side Cart (free) — 2 blocks: count_style ×2
+  Open-state checks need a short iframe (~800px) — the drawer is `position:fixed` to the iframe viewport. Drawer open/close (button, Escape) and scroll-lock release verified.
+  Picked up the shared `_cart-panel-body.scss` thumbnail fix from the Mini Cart pass (it overlapped the name here too).
+- [x] `raw-addons-product-filters` — Product Filters (free) — 7 blocks: layout ×4, category_style ×3, badge_type ×2
+  Fixture uses `pos-top`; page is ~15.5k px at desktop, ~40k at mobile — size the iframe for it.
+  Fixed: `_product-filters.scss` — Astra's `select { width:100% }` put the sort dropdown on its own full-width line under the count; `.rpf-sort { width:auto }`.
+  Verified pills filter (Gear → 3 products → reset 8). Checker's "clipped text: 1" is a sub-pixel option count (6px in 5.87px) — false positive. Card hovers not re-walked (shared card, covered by Product Grid).
+- [x] `raw-addons-product-quick-view` — Product Quick View (free) — 3 blocks: trigger_type ×3
+  Default render is empty (no product) — test with `{"product_source":"manual","product_id":"70"}`.
+  No issues at 1300/768/375. Modal open/close verified at desktop (button) and mobile (icon): fits with 20px margins, scrolls inside, body scroll restored on close.
+- [x] `raw-addons-wishlist` — Wishlist (free) — 5 blocks: layout ×4, badge_type ×2
+  Needs items: guest list is the `raw_addons_wishlist` cookie — `document.cookie='raw_addons_wishlist=70,71,72,73,74; path=/'`. Empty state checked too.
+  Fixed: `Wishlist.php` — heart button rendered empty: icon controls are conditioned on `show_wishlist` (default off) and `get_settings_for_display()` drops them; switcher now hidden + default `yes`, render falls back to unfiltered values.
+  Fixed (shared `_product-card.scss`): `.rpg-list-actions` sat top-left on the badges (comment said "opposite"); now `inset-inline-end`, edge-aligned; hover actions stack below the toggles via `:has()`. Re-checked on Product Grid with heart+compare+quick-view hover.
+  Fixed: `_wishlist.scss` — mobile: last card row spilled ~50px into the next section (Chrome column-wrap flex sizing; see RESUME known issues); widget gets `width:100%` in `.e-con`.
+  Verified remove (5 → 4). Checker's "clipped text: 1" is Woo's star-rating text — false positive.
+- [x] `raw-addons-product-compare` — Product Compare (free) — 1 blocks: no variants
+  Fixed `_product-compare.scss`: fixed-layout 100% table ignored td min-width → 40px columns on phones; now auto layout + `td{width:--rpc-col}`, scrolls sideways.
+  Fixed: collapsed borders left the sticky label column without a divider while scrolling → separate borders, left border on first cell; label col 120px under 768.
+  Needs data: list is a cookie for guests — `document.cookie='raw_addons_compare=76,77,73,74; path=/'`. Editor not checked: browser logged out.
+- [x] `raw-addons-cart-page` — Cart Page (free) — 2 blocks: layout ×2
+  Fixed `_cart-page.scss`: `columns` rendered as stacked — grid was on our wrapper, but Woo's shortcode adds an inner `div.woocommerce` that holds form + collaterals; grid host is now `> .woocommerce` (clearfix pseudos + empty notices wrapper hidden, they cost a row gap).
+  Fixed: `.cart_totals` lost to Woo's float-right 48% (0,3,0) → selector raised; Astra's `.cart-collaterals h2` side padding zeroed.
+  Needs data: `fetch('/?add-to-cart=76')` in the tab. Tablet 768 stays two-column (collapse is ≤767). Editor not checked: browser logged out.
+- [x] `raw-addons-checkout` — Checkout (free) — 3 blocks: layout ×3
+  Fixed `components/_woo-page.scss`: plugin's global grid `.col-1{max-width:8.33%}` crushed Woo's `.col2-set` halves (billing form 95px wide, all layouts) → reset under `.raw-addons-woo-page .col2-set >`.
+  Fixed `Checkout.php`: `review_border_color` clashed with the `review_border` Border group (PHP notice on page, Row Border Color never registered) → renamed `review_row_border_color`.
+  Fixed columns: details spanning 2 auto rows inflated the heading row and split Astra's order box → `.rck-side` wrapper via `woocommerce_checkout_before_order_review_heading`/`after_order_review`; sticky moved to it.
+  Tablet 768 columns keeps the 34% side column (narrow, names wrap). Editor not checked: browser logged out.
+- [x] `raw-addons-my-account` — My Account (free) — 3 blocks: layout ×3
+  Fixed `_my-account.scss`: logged-in columns/tabs/stacked grid sat on our wrapper but Woo's inner `div.woocommerce` holds nav + content → host is `> .woocommerce` (same bug as Cart Page); doubled mobile gap removed.
+  Fixed `components/_woo-page.scss`: password show/hide toggle was a bare blue button — Astra replaces `woocommerce-layout.css` (where Woo styles it) → Woo's rules ported under `.raw-addons-woo-page form`.
+  Browser logged out: login view tested live; logged-in layouts tested by injecting real `[woocommerce_my_account]` markup (`dev.sh wp --user=1 eval 'WC()->frontend_includes(); WC()->initialize_session(); WC()->initialize_cart(); echo do_shortcode(...)'`) into each block. Editor not checked.
+- [x] `raw-addons-product-data` — Product Data (free) — 1 blocks: no variants
+  Fixed `_product-data.scss`: label `margin-right:.25em` on top of the markup's own space doubled the "SKU:  N/A" gap → margin dropped.
+  Tested with all 7 blocks on product 76 (`'{"product_source":"manual","product_id":"76","blocks":[...]}'`); 76 has no tags and unmanaged stock, so those blocks render nothing (expected).
+- [x] `raw-addons-product-images` — Product Images (free) — 1 blocks: no variants
+  Fixed `_product-images.scss`: `&.woocommerce img{height:auto}` (0,2,1) beat `.rpi-main-image{height:100%}` → Ratio/Fit cropped from the top; selector raised to `&.woocommerce .rpi-main-image`.
+  Fixed: active-thumb border is `currentColor` and Astra makes <button> text white → invisible; `.rpi-thumb{color:inherit}`.
+  thumbs-left/right checked by class swap at desktop (560px column) — not dev.sh variants. Thumb click switches main image. Product 76 (1 gallery image).
+- [x] `raw-addons-product-reviews` — Product Reviews (free) — 1 blocks: no variants
+  Fixed `_product-reviews.scss`: Astra's `#reviews .comment-form-rating{display:flex}` (1,2,0) squeezed "Your rating" beside the <select> → stacked when no `.stars` picker.
+  Open (non-style): the star picker needs `wc-single-product`, not in `get_script_depends()`, so off product pages the rating is a plain select.
+  Tested on product 73 (1 review) with `show_breakdown:yes`.
+- [x] `raw-addons-product-tabs` — Product Tabs (free) — 3 blocks: layout ×3
+  Fixed `_product-tabs.scss`: titles are <button>s and Astra paints them white → invisible; reset colour/bg/border in every state, default padding, active = bold + underline (tabs) / left bar (vertical) via box-shadow, idle .7 opacity.
+  Fixed: accordion panel flush against the title bar → default `padding:12px 16px 16px` (Panel Padding control overrides).
+  Reviews tab had the squeezed "Your rating" row → rule moved to new `components/_review-form.scss` mixin, used by Product Reviews + Product Tabs.
+  Accordion only closes with "allow several open" — by design (JS comment). Product 73.
+- [x] `raw-addons-product-related` — Related Products (free) — 5 blocks: layout ×4, badge_type ×2
+  All 5 blocks pass at 1300/768/375 with no changes (product 73). Card hover not re-walked — same shared card as Product Grid, already [x]. Related order is shuffled per load (Woo), not a bug.
+- [x] `raw-addons-login-form` — Login Form (free) — 2 blocks: form_layout ×2
+  Fixed `_login-form.scss`: inline row used `align-items:flex-end`, so the 20px "Remember me" line sat 10px below the inputs' text → `last baseline`.
+  Browser logged out, so the form renders (signed-in state not checked).
+- [x] `raw-addons-registration-form` — Registration Form (free) — 2 blocks: form_layout ×2
+  Fixed `components/_auth-form.scss`: honeypot `.raf-hp-wrap` was parked at `left:-9999px` — scrollable overflow on RTL pages → clipped in place (all auth forms).
+  Site has `users_can_register=0` — widget shows its "not open" notice; enabled temporarily for the test (`dev.sh wp option update users_can_register 1`), restored to 0.
+- [x] `raw-addons-password-reset` — Password Reset Form (free) — 1 blocks: no variants
+  Fixed `components/_auth-form.scss`: in-form `.raf-message` had no padding (control has no default) → error text flush on its tinted box; default `10px 14px` (all auth forms).
+  Error state checked by adding `is-error` + text from JS at 1300/375.
+- [x] `raw-addons-search-form` — Search Form (free) — 7 blocks: layout ×3, button_type ×4, expand_direction ×2
+  Fixed `_search-form.scss`: expand/overlay toggle (<button>) got Astra's white text + 15px 30px padding → invisible; reset via `:where()` at (0,2,0) so controls still win; same for the in-field submit.
+  Fixed: overlay field was dark-on-black (currentColor border, theme input colour) → light `:where()` defaults.
+  Open (product call): default `expand_direction=left` + default left alignment opens the field off the page edge; added a control description instead of changing the default.
+  Expand/overlay opened + closed by JS click; outside-click closes other open expands (by design).
+- [x] `raw-addons-nav-menu` — Nav Menu (free) — 2 blocks: layout ×2
+  Fixed `_nav-menu.scss`: toggle showed on desktop — component's `.rnm-toggle{display:inline-flex}` is re-emitted in mobile-menu.css, which loads later and won the tie → rule raised to `&.raw-addons-menu-scope .rnm-toggle`.
+  Fixed: vertical list stretched across 1140px — arrow at far edge, hidden flyouts parked off-page (+140px page scroll) → `width:max-content; max-width:100%` (open panel resets it).
+  Fixed: open mobile panel put the expanded submenu beside its link → items wrap, submenu `flex:0 0 100%`; default flyout shadow (white on white had no edge).
+  Fixed `components/_menu-list.scss`: hamburger <button> white-on-white (Astra) → `:where()` reset, padding 8px (Mobile Menu too).
+  Site had no menus: created "RawTest Menu" (term 26, Shop has 2 children); pass `'{"menu":"26"}'`.
+- [x] `raw-addons-mobile-menu` — Mobile Menu (free) — 1 blocks: no variants
+  Fixed `_mobile-menu.scss`: expanded submenu sat beside its link (flex row), overflowing the drawer and cutting labels off → items wrap, submenu `flex:0 0 100%`.
+  Hamburger invisible (Astra white button) — fixed in `components/_menu-list.scss` with Nav Menu. Drawer open/close + scroll-lock release checked at 375 and 1300. Menu 26.
+- [x] `raw-addons-site-logo` — Site Logo (free) — 1 blocks: no variants
+  Passes unchanged at 1300/375, text beside + below (class swap). Site has no custom logo and an empty tagline — test with `'{"logo_source":"custom","custom_logo_image":{"id":66,"url":""},"custom_logo_size":"thumbnail","show_title":"yes","show_tagline":"yes"}'`.
+- [x] `raw-addons-post-title` — Post Title (free) — 1 blocks: no variants
+  Passes unchanged at 1300/375 with post 188 (long title wraps cleanly).
+- [x] `raw-addons-post-content` — Post Content (free) — 1 blocks: no variants
+  Passes unchanged at 1300/375 with post 188; extra heading/list/2000px image/quote injected by JS — spacing and image max-width fine.
+- [x] `raw-addons-post-excerpt` — Post Excerpt (free) — 1 blocks: no variants
+  Fixed `_post-excerpt.scss`: "Read More" inherits the excerpt colour by design, so with no underline it read as plain text → default underline.
+  Read-more position block + inline checked at 1300/375 on post 188 (`more_link_to:post`). Checker's clipped-text hit is the `.rpex-sr` screen-reader span — intended.
+- [x] `raw-addons-featured-image` — Featured Image (free) — 1 blocks: no variants
+  Passes unchanged at 1300/375 on post 188 (thumb 67); `--rfi-width:480px` + `--rfi-ratio:16/9` + caption injected by JS render correctly (attachment has no caption of its own).
+- [x] `raw-addons-post-meta` — Post Meta (free) — 2 blocks: layout ×2
+  Passes unchanged — inline (dot separators) and stacked at 1300/375, fixture meta items (author/date/comments).
+- [x] `raw-addons-author-box` — Author Box (free) — 3 blocks: layout ×3
+  Passes unchanged — start/end/top at 1300/375 with `show_bio/show_count/show_website:yes`. User 1 has no bio: set one temporarily (`wp user meta update 1 description …`), restored after.
+  Note: at 375 start/end keep the 96px avatar beside a ~160px text column — readable, but a "stack on mobile" option may be worth a product look.
+- [x] `raw-addons-post-comments` — Post Comments (free) — 1 blocks: no variants
+  Fixed `_post-comments.scss`: `.comment-meta` on `align-items:baseline` hung the date at the avatar's bottom edge → `center`.
+  Fixed: Astra's comment-form <fieldset> showed browser-default border/30px padding/legend notch (Astra resets it only on singular posts) → reset in widget.
+  Needs data: no posts have threaded comments — created 3 on post 188 (one reply) with `wp comment create`, deleted after. 1300/375.
+- [x] `raw-addons-animated-counter` — Animated Counter (pro) — 3 blocks: layout ×3
+  Fixed (pro): counters stuck at 0 — `assets/lib/gsap/{gsap,ScrollTrigger}.min.js` were deleted in pro commit fff7179 but `ScriptController` still enqueues them (404) → restored from fff7179^ (GSAP 3.12.5). Untracked in pro — needs committing there.
+  Fixed (pro `_scrolltrigger-widgets.scss`): template whitespace rendered "250 +" → value is `inline-flex`; grid items keep `min-width:0`.
+  Fixed (pro `AnimatedCounter.php`): Columns had no `mobile_default` → phone grid of 4 ran 335px off-screen; now 2, and `minmax(0,1fr)`.
+  Pro CSS rebuild: `cd ../raw-addons-pro && node ../raw-addons/scripts/build-widget-css.js --root .` (pro has no node_modules). Counts freeze mid-tween in a background tab — not a bug.
+- [x] `raw-addons-animated-heading` — Animated Heading (pro) — 4 blocks: split_type ×4
+  Fixed (pro `AnimatedHeading.php`): `words` used `&nbsp;` inline-block spacers that started wrapped lines (indent); `chars` was a flat run of inline-block letters that broke mid-word ("withou/t") → real spaces between words; chars grouped per word in a `white-space:nowrap` box.
+  Free's `ElementorBase::custom_split_with_space_after()` (SectionTitle, Slider) has the same flat char run — not changed here. Long heading via `'{"heading_text":"Build beautiful websites without writing a single line of code"}'`.
+- [x] `raw-addons-before-after` — Before After (pro) — 1 blocks: no variants
+  Fixed (pro `_scrolltrigger-widgets.scss`): vertical AFTER label kept the horizontal `right:20px` plus `left:20px` → stretched full width; `right:auto`. Vertical handle chevrons rotated to up/down.
+  Horizontal (placeholders) + vertical (attachments 66/68) at 1300/375; drag verified by dispatching mousedown/mousemove on the handle (handle 24.7%, clip followed).
+- [x] `raw-addons-horizontal-scroll` — Horizontal Scroll (pro) — 1 blocks: no variants
+  Fixed (pro `HorizontalScroll.php`): Panel Width defaulted to 100vw — in a boxed 1140px container panels were 1300px and the scroll ended with the last panel's left 160px cut off → default `100%` (`%` unit added; px/vw kept).
+  Pinned scrub needs a real-height iframe (800px) and scrolling inside it; end state checked by `ScrollTrigger.getAll()` → `scrollTo(s.end)` + forcing tween progress (background tab freezes rAF).
+- [x] `raw-addons-image-reveal` — Image Reveal (pro) — 4 blocks: reveal_direction ×4
+  Passes unchanged — left/right/top/bottom at 1300/375; mid-state (progress .5) shows each direction, end state flush.
+  Testing tip: background tabs freeze rAF and ScrollTrigger restarts tweens — freeze with `ScrollTrigger.getAll().forEach(s=>s.disable(false)); gsap.globalTimeline.getChildren(true,true,false).forEach(t=>{t.progress(1);t.pause()})` before screenshots.
+- [x] `raw-addons-parallax-img` — Parallax Image (pro) — 2 blocks: parallax_direction ×2
+  Fixed (pro `gsap-scrolltrigger.js` parallaxImage): layer was a fixed 140%-tall box — vertical left 5px gaps at both scroll ends (15% of 700 > 100px overhang), horizontal a 171px empty strip (layer only 100% wide). Layer is now sized `100/(1-speed)%` on the moving axis (speed capped .8); SCSS fallback for horizontal.
+  Pro JS rebuilt with `../raw-addons/node_modules/.bin/terser src/js/frontend/gsap-scrolltrigger.js -c -m -o assets/js/gsap-scrolltrigger.js` (standalone IIFE, no imports) — a full pro `wp-scripts build` needs node_modules pro does not have. Verified flush L/R/T/B at progress 0 and 1.
+- [!] `raw-addons-post-flex` — Post Flex (pro) — 40 blocks: layout ×14, presets ×4, presets2 ×2, flex_border ×3, separate_meta_visibility ×2, thumb_hover_effect ×4, title_line_number ×4, excerpt_line ×4, thumb_meta_position ×3, readmore_btn_style ×3, filter_style ×3, filter_ui ×3
+  Fixed (pro `PostFlexRenderer.php`): grid wrapper carried `clearfix`; Astra's `.clearfix::before{content:" ";display:table}` became a grid item and pushed every card after the featured one a slot (empty cell, flex-1 et al.).
+  Fixed (free `blogs/__post-border.scss`): Flex Border drew nothing — selectors keyed on `raw-addons-flex-N`, markup is `blog-flex-N` (prefix_class `blog-` since cc5fae0).
+  Fixed (free `blogs/__blog-grid.scss`): Title Line Limit 1/3 rendered as 2 — per-layout 2-line clamps out-specified it; choice rules now on `.elementor-widget.elementor-element.title-*`.
+  Fixed (free `blogs/__blog-flex.scss`): overlay thumbnail kept 10/8.5 inside grid-stretched cards → white strip under white titles (flex-13); now fills the card. Image-less overlay cards get a dark fallback bg. Mobile `display:block` row-grid lost its gap — cards touched; sibling margin = `--flex-gap`.
+  Open: pro `__blog-flex-pro.scss` flex-6 `.is-overlay-layout` nesting fixed in SOURCE only — lives in pro `assets/css/style.css`, which needs pro `bun install && npm run build` (pro has no node_modules; borrowing free's failed on missing pro deps, assets untouched).
+  Open (non-style): category filter returns empty cards (`innerHTML` ~10 chars) after clicking a term (filter-border, post-flex).
+  Testing tip: hide every other block (`closest('.e-con').style.display='none'`) then scroll — on this 40-block page plain scrolling lands on the wrong block.
 - [ ] `raw-addons-post-slider` — Post Slider (pro) — 31 blocks: layout ×9, separate_meta_visibility ×2, thumb_hover_effect ×4, title_line_number ×4, excerpt_line ×4, thumb_meta_position ×3, readmore_btn_style ×3, dots ×2, arrows ×2, arrow_position ×5, arrow_show_on_hover ×2
 - [ ] `raw-addons-scroll-reveal` — Scroll Reveal (pro) — 1 blocks: no variants
 - [ ] `raw-addons-svg-drawing` — SVG Drawing (pro) — 1 blocks: no variants

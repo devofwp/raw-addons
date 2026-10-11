@@ -135,13 +135,23 @@
 	// both icons ship in the markup and neither widget should have to restate
 	// the rule that hides one of them.
 	// -----------------------------------------------------------------------
+	// A <button>: Astra gives buttons white text, 15px 30px padding and a blue
+	// hover, which left a white icon on a white page. Reset in every state at
+	// (0,2,0) via `:where()` — above Astra's `button:hover`, below the toggle
+	// style controls.
+	.rnm-toggle:where(*, :hover, :focus) {
+		background: transparent;
+		color: inherit;
+	}
+
 	.rnm-toggle {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 8px;
+		padding: 8px;
 		border: 0;
-		background: transparent;
+		border-radius: 0;
 		cursor: pointer;
 		line-height: 1;
 		font-size: var(--rnm-toggle-size);

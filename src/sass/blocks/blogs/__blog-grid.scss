@@ -23,22 +23,27 @@
         margin-bottom: 20px;
     }
 
-    .excerpt-one-line & .post-content,
-    .title-one-line & .post-title a {
+    // These are the user's explicit Line Limit choices, so they must beat
+    // the per-layout default clamps (`.blog-flex-1 .blog-post-card .post-title
+    // a { line-clamp: 2 }` and friends), which out-specified them — every
+    // "one/three line" option rendered as two. `.elementor-widget
+    // .elementor-element` are on the same root as the choice class.
+    .elementor-widget.elementor-element.excerpt-one-line & .post-content,
+    .elementor-widget.elementor-element.title-one-line & .post-title a {
         @include line_clamp(1)
     }
 
     // The controls save `tow-line` (typo kept: renaming the value would break
     // saved pages), so `two-line` alone never matched and 2 lines never clamped.
-    .excerpt-two-line & .post-content,
-    .excerpt-tow-line & .post-content,
-    .title-two-line & .post-title a,
-    .title-tow-line & .post-title a {
+    .elementor-widget.elementor-element.excerpt-two-line & .post-content,
+    .elementor-widget.elementor-element.excerpt-tow-line & .post-content,
+    .elementor-widget.elementor-element.title-two-line & .post-title a,
+    .elementor-widget.elementor-element.title-tow-line & .post-title a {
         @include line_clamp(2)
     }
 
-    .excerpt-three-line & .post-content,
-    .title-three-line & .post-title a {
+    .elementor-widget.elementor-element.excerpt-three-line & .post-content,
+    .elementor-widget.elementor-element.title-three-line & .post-title a {
         @include line_clamp(3)
     }
 

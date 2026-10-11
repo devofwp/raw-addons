@@ -55,8 +55,10 @@ if ( empty( $icons ) ) {
 			}
 
 			$style_parts = [];
-			if ( $bg_color )   { $style_parts[] = "background-color:{$bg_color}"; }
-			if ( $icon_color ) { $style_parts[] = "color:{$icon_color}"; }
+			// Per-item colours go through custom properties so each layout decides where they land
+			// (fill, outline, icon tint) instead of an inline background flattening every layout.
+			if ( $bg_color )   { $style_parts[] = "--si-bg:{$bg_color}"; }
+			if ( $icon_color ) { $style_parts[] = "--si-color:{$icon_color}"; }
 			$style_attr = $style_parts ? ' style="' . esc_attr( implode( ';', $style_parts ) ) . '"' : '';
 
 			$attrs  = ' href="' . esc_url( $url ) . '"';
@@ -65,7 +67,7 @@ if ( empty( $icons ) ) {
 		?>
 		<a class="si-link"<?php echo $attrs . $style_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
-			<?php if ( $label && in_array( $layout, [ 'layout-7', 'layout-8' ], true ) ) : ?>
+			<?php if ( $label && in_array( $layout, [ 'layout-5', 'layout-7', 'layout-8' ], true ) ) : ?>
 			<span class="si-label"><?php echo esc_html( $label ); ?></span>
 			<?php endif; ?>
 		</a>

@@ -11,6 +11,7 @@
 // back to whatever WooCommerce had.
 @use '../components/woo-page';
 @use '../components/woo-messages';
+@use '../components/review-form';
 
 .raw-addons-product-reviews {
 	--rpr-star-size: 18px;
@@ -119,6 +120,8 @@
 	&.hide-form #review_form_wrapper {
 		display: none;
 	}
+
+	@include review-form.rating-row;
 
 	&.woocommerce {
 		.commentlist {

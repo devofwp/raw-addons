@@ -1,9 +1,10 @@
 // Instagram Feed
+// Columns / gap controls set --igf-cols / --igf-gap; each layout supplies its own fallback.
 .igf-wrap {
 	.igf-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 12px;
+		grid-template-columns: repeat(var(--igf-cols, 3), minmax(0, 1fr));
+		gap: var(--igf-gap, 12px);
 	}
 
 	.igf-item {
@@ -14,7 +15,8 @@
 		background: #f1f5f9;
 	}
 
-	.igf-link { display: block; width: 100%; height: 100%; }
+	// The overlay positions against the link, so framed layouts (card, polaroid) only cover the photo.
+	.igf-link { display: block; position: relative; width: 100%; height: 100%; }
 
 	.igf-img {
 		width: 100%;
@@ -35,6 +37,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 12px;
+		overflow: hidden; // a long caption must not spill past a small tile
 		opacity: 0;
 		transition: opacity .3s;
 	}
@@ -46,6 +49,10 @@
 		font-size: .8rem;
 		text-align: center;
 		margin: 0;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		overflow: hidden;
 	}
 
 	.igf-date {
@@ -67,6 +74,7 @@
 		align-items: center;
 		justify-content: center;
 		font-size: 12px;
+		svg { width: 1em; height: 1em; fill: currentColor; }
 	}
 
 	.igf-card-caption {
@@ -77,24 +85,27 @@
 	}
 
 	// Placeholder
-	.igf-ph-icon { font-size: 3rem; color: #e1306c; margin-bottom: 12px; }
+	&.igf-placeholder { text-align: center; }
+	.igf-ph-icon { font-size: 3rem; line-height: 1; color: #e1306c; margin-bottom: 12px; svg { width: 1em; height: 1em; fill: currentColor; } }
 	.igf-ph-text { color: #64748b; margin-bottom: 16px; }
 	.igf-ph-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 6px;
-		opacity: .25;
+		max-width: 320px;
+		margin: 0 auto;
+		opacity: .5;
 	}
 	.igf-ph-item { background: #e2e8f0; aspect-ratio: 1; border-radius: 4px; }
 
 	// ---- Layout variants ---- //
 
 	// Layout 2 — 4-Column
-	&.layout-2 .igf-grid { grid-template-columns: repeat(4, 1fr); }
+	&.layout-2 .igf-grid { grid-template-columns: repeat(var(--igf-cols, 4), minmax(0, 1fr)); }
 
 	// Layout 3 — Masonry
-	&.layout-3 .igf-grid { columns: 3; display: block; gap: 0; }
-	&.layout-3 .igf-item { aspect-ratio: auto; margin-bottom: 12px; break-inside: avoid; }
+	&.layout-3 .igf-grid { columns: var(--igf-cols, 3); column-gap: var(--igf-gap, 12px); display: block; }
+	&.layout-3 .igf-item { aspect-ratio: auto; margin-bottom: var(--igf-gap, 12px); break-inside: avoid; }
 	&.layout-3 .igf-img  { height: auto; aspect-ratio: auto; }
 
 	// Layout 4 — Horizontal Scroll
@@ -103,10 +114,10 @@
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
-		gap: 12px;
 		padding-bottom: 8px;
+		scroll-snap-type: x mandatory;
 	}
-	&.layout-4 .igf-item { flex: 0 0 200px; aspect-ratio: 1; }
+	&.layout-4 .igf-item { flex: 0 0 200px; aspect-ratio: 1; scroll-snap-align: start; }
 
 	// Layout 5 — Featured + Grid
 	&.layout-5 .igf-grid { grid-template-columns: repeat(3, 1fr); }
@@ -116,16 +127,51 @@
 	&.layout-6 .igf-item { aspect-ratio: auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); overflow: visible; }
 	&.layout-6 .igf-img  { aspect-ratio: 1; border-radius: 12px 12px 0 0; }
 	&.layout-6 .igf-overlay { border-radius: 12px 12px 0 0; }
+	// The card is overflow:visible for its shadow, so clip the hover zoom at the photo.
+	&.layout-6 .igf-link { overflow: hidden; border-radius: 12px 12px 0 0; height: auto; }
+	&.layout-6 .igf-card-caption { margin: 0; padding: 12px 14px 14px; line-height: 1.5; }
 
-	// Layout 7 — Hover Overlay (always visible on mobile, hover on desktop)
+	// Layout 7 — Hover Overlay: caption bar slides up from the bottom; always shown on touch screens
+	&.layout-7 {
+		.igf-overlay {
+			justify-content: flex-end;
+			align-items: flex-start;
+			background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 60%);
+			padding: 16px;
+			opacity: 1;
+			transform: translateY(100%);
+			transition: transform .35s ease;
+		}
+		.igf-caption { text-align: left; font-weight: 600; }
+		.igf-item:hover .igf-overlay { transform: none; }
+		.igf-item:hover .igf-img { transform: none; }
+		@media (hover: none) { .igf-overlay { transform: none; } }
+	}
 
 	// Layout 8 — Polaroid
 	&.layout-8 .igf-item { background: #fff; padding: 10px 10px 40px; box-shadow: 0 4px 16px rgba(0,0,0,.1); border-radius: 4px; aspect-ratio: auto; }
 	&.layout-8 .igf-img  { aspect-ratio: 1; border-radius: 0; }
+	&.layout-8 .igf-link { overflow: hidden; height: auto; }
 
 	// Layout 9 — No-Gap Tiles
-	&.layout-9 { .igf-grid { gap: 0; } .igf-item { border-radius: 0; } }
+	&.layout-9 {
+		.igf-grid { gap: var(--igf-gap, 0px); }
+		.igf-item { border-radius: 0; }
+	}
 
-	// Layout 10 — Mosaic (first item featured)
+	// Layout 10 — Mosaic: 4 columns with a 2×2 lead tile (Style 5 is the 3-column version)
+	&.layout-10 .igf-grid { grid-template-columns: repeat(var(--igf-cols, 4), minmax(0, 1fr)); grid-auto-flow: dense; }
 	&.layout-10 .igf-featured { grid-column: span 2; grid-row: span 2; }
+
+	// Phones: dense 4-column grids become 3 unless the user picked a column count.
+	@media (max-width: 767px) {
+		&.layout-2 .igf-grid,
+		&.layout-10 .igf-grid { grid-template-columns: repeat(var(--igf-cols, 3), minmax(0, 1fr)); }
+		&.layout-3 .igf-grid { columns: var(--igf-cols, 2); }
+		&.layout-6 .igf-grid { grid-template-columns: repeat(var(--igf-cols, 2), minmax(0, 1fr)); }
+		// Mosaic keeps its own identity on phones: a full-width lead tile over the grid.
+		&.layout-10 .igf-featured { grid-column: 1 / -1; grid-row: auto; }
+		&.layout-7 .igf-caption { -webkit-line-clamp: 2; }
+		.igf-date { display: none; }
+	}
 }

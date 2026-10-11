@@ -34,9 +34,20 @@
 	// there among them — lands full width underneath instead of being squeezed
 	// into the totals column.
 	// -----------------------------------------------------------------------
-	// The cart lays out its *own* children, so the grid host is the wrapper.
-	&.layout-columns {
+	// The grid host is WooCommerce's own `div.woocommerce` shortcode wrapper,
+	// one level inside ours — the form and collaterals are *its* children, so
+	// a grid on our wrapper had a single item and rendered as stacked.
+	&.layout-columns > .woocommerce {
 		@include woo-page.two-column-grid;
+
+		// A clearfix `::before`/`::after` on `.woocommerce` is a grid item too,
+		// and so is the always-printed, usually empty notices wrapper — each
+		// costs a row gap.
+		&::before,
+		&::after,
+		> .woocommerce-notices-wrapper:empty {
+			display: none;
+		}
 
 		> .woocommerce-cart-form {
 			grid-column: 1;
@@ -121,14 +132,20 @@
 	// -----------------------------------------------------------------------
 	// Totals
 	// -----------------------------------------------------------------------
-	.cart_totals {
+	// Woo's `.woocommerce .cart-collaterals .cart_totals` (0,3,0) floats it
+	// right at 48%; this has to out-specify that to fill the column.
+	&.woocommerce .cart-collaterals .cart_totals {
 		// Woo floats the collaterals children for its own layout; inside the
 		// grid column, and stacked, they should simply fill it.
 		width: auto;
 		float: none;
 
+		// Astra pads `.cart-collaterals h2` 1em sideways for its own boxed
+		// totals; here it only pushes the heading off the table's edge.
 		> h2 {
 			margin-top: 0;
+			padding-right: 0;
+			padding-left: 0;
 		}
 	}
 
@@ -197,7 +214,7 @@
 	// grid on a phone is six slivers.
 	// -----------------------------------------------------------------------
 	@media (max-width: 767px) {
-		&.layout-columns {
+		&.layout-columns > .woocommerce {
 			@include woo-page.two-column-collapse(
 				'.woocommerce-cart-form',
 				'.cart-collaterals'

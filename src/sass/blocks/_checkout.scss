@@ -38,12 +38,12 @@
 
 		> #customer_details {
 			grid-column: 1;
-			// Spans the heading row and the review row, so the details column
-			// runs the full height of the pair rather than leaving the review
-			// stranded in a row of its own.
-			grid-row: span 2;
 		}
 
+		// The widget wraps heading + review in `.rck-side` (Checkout::
+		// scope_hooks) so the side column is one grid item. The bare-sibling
+		// placement stays for a theme template override that drops the hooks.
+		> .rck-side,
 		> #order_review_heading,
 		> #order_review {
 			grid-column: 2;
@@ -74,7 +74,7 @@
 	// leaves the slack for it to travel through. When the details column is the
 	// *shorter* one there is genuinely nowhere to stick to, and the control
 	// says so.
-	&.sidebar-sticky.layout-columns .checkout > #order_review {
+	&.sidebar-sticky.layout-columns .checkout > .rck-side {
 		position: sticky;
 		top: var(--rwp-sticky-top);
 		align-self: start;
@@ -153,15 +153,10 @@
 		&.layout-columns .checkout {
 			@include woo-page.two-column-collapse(
 				'#customer_details',
+				'.rck-side',
 				'#order_review_heading',
 				'#order_review'
 			);
-
-			> #customer_details {
-				// The desktop row span has to go too, or the heading and the
-				// review stack underneath an empty second row.
-				grid-row: auto;
-			}
 		}
 
 		&.layout-default .col2-set {

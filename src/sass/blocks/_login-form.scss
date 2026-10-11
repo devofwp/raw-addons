@@ -20,7 +20,11 @@
 		.raf-form {
 			flex-direction: row;
 			flex-wrap: wrap;
-			align-items: flex-end;
+			// Last baseline, not flex-end: the remember row is one 20px line
+			// and sat on the inputs' bottom edge, 10px below their text. On
+			// baselines its label lines up with the text in the inputs and
+			// the button.
+			align-items: last baseline;
 		}
 
 		.raf-row-username,

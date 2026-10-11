@@ -96,9 +96,10 @@ class InstagramFeed extends ElementorBase {
 		$this->add_control( 'columns', [
 			'label'   => esc_html__( 'Columns', 'raw-addons' ),
 			'type'    => Controls_Manager::SELECT,
-			'default' => '3',
-			'options' => [ '2' => '2', '3' => '3', '4' => '4', '5' => '5' ],
-			'selectors' => [ '{{WRAPPER}} .igf-grid' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
+			'options' => [ '' => esc_html__( 'Layout default', 'raw-addons' ), '2' => '2', '3' => '3', '4' => '4', '5' => '5' ],
+			// A variable, not grid-template-columns: written directly it out-specified every
+			// layout's own column count (Style 2 rendered 3 columns).
+			'selectors' => [ '{{WRAPPER}} .igf-wrap' => '--igf-cols: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'show_caption', [
@@ -130,8 +131,8 @@ class InstagramFeed extends ElementorBase {
 			'label'     => esc_html__( 'Grid Gap', 'raw-addons' ),
 			'type'      => Controls_Manager::SLIDER,
 			'range'     => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
-			'default'   => [ 'px' => 12, 'size' => 12 ],
-			'selectors' => [ '{{WRAPPER}} .igf-grid' => 'gap: {{SIZE}}{{UNIT}};' ],
+			// No default and a variable, so the No-Gap style keeps its own 0 gap.
+			'selectors' => [ '{{WRAPPER}} .igf-wrap' => '--igf-gap: {{SIZE}}{{UNIT}};' ],
 		] );
 
 		$this->add_responsive_control( 'image_radius', [

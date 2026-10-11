@@ -1,5 +1,10 @@
+@use '../components/feed-placeholder';
+
 // Twitter / X Feed
 .twf-wrap {
+	// Inline-SVG icons have no intrinsic size.
+	svg { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
+
 	.twf-list { display: flex; flex-direction: column; gap: 16px; }
 
 	.twf-card {
@@ -28,7 +33,7 @@
 	.twf-author-name  { display: block; font-weight: 700; font-size: .95rem; }
 	.twf-author-handle { display: block; font-size: .8rem; color: #94a3b8; }
 
-	.twf-platform-icon { color: #000; font-size: 1.1rem; margin-left: auto; }
+	.twf-platform-icon { display: inline-flex; color: #000; font-size: 1.1rem; margin-left: auto; }
 
 	.twf-text {
 		font-size: .95rem;
@@ -73,13 +78,28 @@
 	&.layout-3 .twf-author-name { color: #f1f5f9; }
 	&.layout-3 .twf-platform-icon { color: #e2e8f0; }
 	&.layout-3 .twf-text { color: #e2e8f0; a { color: #60a5fa; } }
-	&.layout-3 .twf-date, &.layout-3 .twf-action { color: #64748b; }
+	&.layout-3 .twf-date, &.layout-3 .twf-action { color: #94a3b8; } // #64748b failed contrast on #1e293b
 
 	// Layout 4 — Timeline (left border accent)
 	&.layout-4 .twf-card { border-left: 3px solid #1da1f2; border-radius: 0 12px 12px 0; padding-left: 16px; }
 
 	// Layout 5 — Quote Blocks
-	&.layout-5 .twf-text::before { content: '"'; font-size: 3rem; line-height: .5; color: #e2e8f0; display: block; margin-bottom: 8px; }
+	&.layout-5 .twf-text {
+		position: relative;
+		padding-left: 2.5rem;
+		font-size: 1.05rem;
+		font-style: italic;
+		&::before {
+			content: '\201C';
+			position: absolute;
+			left: 0;
+			top: -.1em;
+			font: 700 3.25rem/1 Georgia, 'Times New Roman', serif;
+			font-style: normal;
+			color: #1da1f2;
+			opacity: .45;
+		}
+	}
 
 	// Layout 6 — Compact List
 	&.layout-6 .twf-card { padding: 12px 16px; border-radius: 8px; }
@@ -99,16 +119,6 @@
 
 	// Layout 10 — Magazine Cards
 	&.layout-10 .twf-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; @media (max-width: 640px) { grid-template-columns: 1fr; } }
-	&.layout-10 .twf-card { border-top: 3px solid #1da1f2; }
-}
-
-// Placeholder shared
-.twf-placeholder, .twc-placeholder {
-	text-align: center;
-	padding: 40px 20px;
-	background: #f8fafc;
-	border: 2px dashed #e2e8f0;
-	border-radius: 16px;
-	i { font-size: 2.5rem; color: #94a3b8; display: block; margin-bottom: 12px; }
-	p { color: #64748b; margin: 0; }
+	// Inset shadow, not border-top: a 3px top border tapers into the 16px corners.
+	&.layout-10 .twf-card { box-shadow: inset 0 3px 0 #1da1f2; }
 }

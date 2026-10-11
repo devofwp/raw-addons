@@ -1,0 +1,15 @@
+// "Add your API token" placeholder shared by the social feed widgets.
+//
+// It used to live in _twitter-x-feed.scss only, so the Twitter Carousel —
+// which loads its own stylesheet — printed it unstyled.
+.twf-placeholder,
+.twc-placeholder {
+	text-align: center;
+	padding: 40px 20px;
+	background: #f8fafc;
+	border: 2px dashed #e2e8f0;
+	border-radius: 16px;
+	i, svg { font-size: 2.5rem; color: #94a3b8; display: block; margin: 0 auto 12px; }
+	svg { width: 1em; height: 1em; fill: currentColor; }
+	p { color: #64748b; margin: 0; }
+}

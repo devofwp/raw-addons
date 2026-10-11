@@ -67,12 +67,9 @@
 	}
 
 	// The meta rows read as "Label value" on one line; the label is a separate
-	// span so it can take its own colour and weight.
+	// span so it can take its own colour and weight. The markup already puts a
+	// space after it, as WooCommerce's does — no margin, or the gap doubles.
 	.rpd-meta {
-		.rpd-meta-label {
-			margin-right: .25em;
-		}
-
 		a {
 			text-decoration: none;
 		}

@@ -150,15 +150,14 @@ class SocialIcon extends ElementorBase {
 		$this->add_control( 'icon_color_global', [
 			'label'     => esc_html__( 'Default Icon Color', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#ffffff',
-			'selectors' => [ '{{WRAPPER}} .si-link' => 'color: {{VALUE}};' ],
+			// Feeds the same variable as the per-item colour, so each layout applies it its own way.
+			'selectors' => [ '{{WRAPPER}} .si-link' => '--si-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'bg_color_global', [
 			'label'     => esc_html__( 'Default Background', 'raw-addons' ),
 			'type'      => Controls_Manager::COLOR,
-			'default'   => '#64748b',
-			'selectors' => [ '{{WRAPPER}} .si-link' => 'background-color: {{VALUE}};' ],
+			'selectors' => [ '{{WRAPPER}} .si-link' => '--si-bg: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Box_Shadow::get_type(), [

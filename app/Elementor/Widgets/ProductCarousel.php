@@ -381,7 +381,7 @@ class ProductCarousel extends ElementorBase {
 				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-product-carousel' => '--rpc-arrow-offset: {{SIZE}}{{UNIT}};',
 				],
-				'description' => esc_html__( 'Distance from the slider edge. The arrows sit inside the track, so negative values would be clipped.', 'raw-addons' ),
+				'description' => esc_html__( 'Gap between the arrows and the slides (tablet and up, where the arrows sit beside the track); distance from the slider edge on phones.', 'raw-addons' ),
 			]
 		);
 

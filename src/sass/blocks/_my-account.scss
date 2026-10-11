@@ -47,38 +47,41 @@
 	// printed *inside* the content pane (`woocommerce_account_content`,
 	// priority 5), not before the nav. So the grid host is the wrapper.
 	// -----------------------------------------------------------------------
-	&.layout-columns {
+	// The grid host is WooCommerce's own `div.woocommerce` shortcode wrapper,
+	// one level inside ours: nav and content are *its* children, so a grid on
+	// our wrapper had one item and every layout rendered as stacked.
+	&.layout-columns > .woocommerce {
 		@include woo-page.two-column-grid;
 
-		// The mixin puts the wide track first, which is right when the side
-		// column is on the right. With the menu on the left the two swap.
-		&.nav-left {
-			grid-template-columns: minmax(0, var(--rwp-sidebar)) minmax(0, 1fr);
-
-			> .woocommerce-MyAccount-navigation {
-				grid-column: 1;
-			}
-
-			> .woocommerce-MyAccount-content {
-				grid-column: 2;
-			}
-		}
-
-		&.nav-right {
-			> .woocommerce-MyAccount-content {
-				grid-column: 1;
-			}
-
-			> .woocommerce-MyAccount-navigation {
-				grid-column: 2;
-			}
+		// Clearfix pseudos are grid items too, and each costs a row gap.
+		&::before,
+		&::after {
+			display: none;
 		}
 	}
 
-	// The nav *is* the grid item here, but both items sit in the same single
-	// row, so the row is as tall as the content pane and the menu has that
-	// whole height to travel through — a stronger position than the checkout's
-	// order review, which shares its column with a heading.
+	&.layout-columns.nav-left > .woocommerce {
+		grid-template-columns: minmax(0, var(--rwp-sidebar)) minmax(0, 1fr);
+
+		> .woocommerce-MyAccount-navigation {
+			grid-column: 1;
+		}
+
+		> .woocommerce-MyAccount-content {
+			grid-column: 2;
+		}
+	}
+
+	&.layout-columns.nav-right > .woocommerce {
+		> .woocommerce-MyAccount-content {
+			grid-column: 1;
+		}
+
+		> .woocommerce-MyAccount-navigation {
+			grid-column: 2;
+		}
+	}
+
 	&.sidebar-sticky .woocommerce-MyAccount-navigation {
 		position: sticky;
 		top: var(--rwp-sticky-top);
@@ -191,30 +194,25 @@
 	// Mobile
 	// -----------------------------------------------------------------------
 	@media (max-width: 767px) {
-		&.layout-columns {
+		&.layout-columns > .woocommerce {
 			@include woo-page.two-column-collapse(
 				'.woocommerce-MyAccount-navigation',
 				'.woocommerce-MyAccount-content'
 			);
+		}
 
+		// The desktop column rules carry `.nav-left` / `.nav-right`, so they
+		// out-specify the mixin's reset above. These repeat the reset at the
+		// same depth, where source order settles the tie. Both branches,
+		// because either could have placed a child in track 2. (The grid's
+		// row gap already separates nav from content — no margin needed.)
+		&.layout-columns.nav-left > .woocommerce,
+		&.layout-columns.nav-right > .woocommerce {
+			grid-template-columns: minmax(0, 1fr);
+
+			> .woocommerce-MyAccount-navigation,
 			> .woocommerce-MyAccount-content {
-				margin-top: var(--rwp-gap);
-			}
-
-			// The desktop column rules are nested one level deeper than the
-			// other two page stylers' — under `.nav-left` / `.nav-right` — so
-			// they are (0,4,0) and the mixin's (0,3,0) reset above loses to
-			// them. These repeat the reset at the same depth, where source
-			// order settles the tie. Both branches, because either could have
-			// placed a child in track 2.
-			&.nav-left,
-			&.nav-right {
-				grid-template-columns: minmax(0, 1fr);
-
-				> .woocommerce-MyAccount-navigation,
-				> .woocommerce-MyAccount-content {
-					grid-column: 1 / -1;
-				}
+				grid-column: 1 / -1;
 			}
 		}
 

@@ -21,6 +21,12 @@ $do_arrows   = ( $settings['arrows'] ?? 'yes' ) === 'yes';
 $do_dots     = ( $settings['pagination'] ?? 'yes' ) === 'yes';
 $widget_id   = $settings['_widget_id'] ?? uniqid( 'twc' );
 
+// Font Awesome may not be enqueued (inline-SVG icons experiment), so render through Elementor.
+$twc_icon = static function ( $value ) {
+	$library = 0 === strpos( $value, 'fab ' ) ? 'fa-brands' : ( 0 === strpos( $value, 'far ' ) ? 'fa-regular' : 'fa-solid' );
+	\Elementor\Icons_Manager::render_icon( [ 'value' => $value, 'library' => $library ], [ 'aria-hidden' => 'true' ] );
+};
+
 // ---- Fetch tweets ----
 $tweets = [];
 $author = [];
@@ -71,7 +77,7 @@ if ( $token && $username ) {
 // ---- Placeholder ----
 if ( empty( $tweets ) ) : ?>
 <div class="twc-placeholder">
-	<div class="twc-ph-icon"><i class="fab fa-x-twitter" aria-hidden="true"></i></div>
+	<div class="twc-ph-icon"><?php $twc_icon( 'fab fa-x-twitter' ); ?></div>
 	<p class="twc-ph-text">
 		<?php ( ! $token || ! $username )
 			? esc_html_e( 'Add your Twitter API Bearer Token and username to display the tweet carousel.', 'raw-addons' )
@@ -85,8 +91,23 @@ $profile_img  = $author['profile_image_url'] ?? '';
 $author_name  = $author['name'] ?? $username;
 $author_login = '@' . ( $author['username'] ?? $username );
 
+// Slides per view is a responsive control: hand Swiper all three values (mobile-first
+// breakpoints) instead of the desktop one alone. Mini Cards default to 3 on desktop
+// and Stacked Peek shows a sliver of the next tweet.
+$spv_tablet = empty( $settings['slides_per_view_tablet'] ) ? min( $spv, 2 ) : max( 1, (int) $settings['slides_per_view_tablet'] );
+$spv_mobile = max( 1, (int) ( $settings['slides_per_view_mobile'] ?? 1 ) );
+if ( 'layout-5' === $layout && 1 === $spv ) {
+	$spv        = 3;
+	$spv_tablet = empty( $settings['slides_per_view_tablet'] ) ? 2 : $spv_tablet;
+}
+$peek = 'layout-7' === $layout ? 0.15 : 0;
+
 $opts = [
-	'slidesPerView'  => $spv,
+	'slidesPerView'  => $spv_mobile + $peek,
+	'breakpoints'    => [
+		768  => [ 'slidesPerView' => $spv_tablet + $peek ],
+		1025 => [ 'slidesPerView' => $spv + $peek ],
+	],
 	'spaceBetween'   => 24,
 	'loop'           => $do_loop,
 	'speed'          => 600,
@@ -119,14 +140,14 @@ if ( $do_arrows )   { $opts['__navigation'] = true; }
 							<span class="twc-author-name"><?php echo esc_html( $author_name ); ?></span>
 							<span class="twc-author-handle"><?php echo esc_html( $author_login ); ?></span>
 						</div>
-						<i class="fab fa-x-twitter twc-x-icon" aria-hidden="true"></i>
+						<span class="twc-x-icon"><?php $twc_icon( 'fab fa-x-twitter' ); ?></span>
 					</div>
 					<p class="twc-text"><?php echo wp_kses_post( make_clickable( esc_html( $tw_text ) ) ); ?></p>
 					<?php if ( $tw_date ) : ?>
 					<div class="twc-footer">
 						<a href="<?php echo esc_url( $tw_link ); ?>" target="_blank" rel="noopener noreferrer" class="twc-date"><?php echo esc_html( $tw_date ); ?></a>
 						<?php if ( ! empty( $metrics['like_count'] ) ) : ?>
-						<span class="twc-likes"><i class="far fa-heart" aria-hidden="true"></i> <?php echo esc_html( number_format_i18n( $metrics['like_count'] ) ); ?></span>
+						<span class="twc-likes"><?php $twc_icon( 'far fa-heart' ); ?> <?php echo esc_html( number_format_i18n( $metrics['like_count'] ) ); ?></span>
 						<?php endif; ?>
 					</div>
 					<?php endif; ?>

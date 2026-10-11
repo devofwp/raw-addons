@@ -11,8 +11,9 @@
 	--rcg-align: left;
 	--rcg-zoom: 1.08;
 	--rcg-circle: 160px;
-	--rcg-overlay: rgba(0, 0, 0, .35);
-	--rcg-overlay-hover: rgba(0, 0, 0, .55);
+	// .35 left white text at ~2.7:1 over light images; .5 keeps it readable.
+	--rcg-overlay: rgba(0, 0, 0, .5);
+	--rcg-overlay-hover: rgba(0, 0, 0, .65);
 	--rcg-overlay-position: center;
 	--rcg-speed: .35s;
 
@@ -29,7 +30,13 @@
 		transition: transform var(--rcg-speed) ease, box-shadow var(--rcg-speed) ease;
 	}
 
+	// A grid, so the inline-block count and button each get their own row —
+	// without a description between them they sat side by side. justify-items
+	// takes left / center / right, so it follows the alignment control as is.
 	.rcg-content {
+		display: grid;
+		align-content: start;
+		justify-items: var(--rcg-align);
 		text-align: var(--rcg-align);
 	}
 
@@ -190,9 +197,15 @@
 			align-self: flex-start;
 		}
 
-		// Equal height is meaningless when the text sits on top of the image.
+		// Equal height is meaningless when the text sits on top of the image —
+		// and its `margin-top: auto` on the button would pin the text to the top
+		// and the button to the bottom, ignoring the overlay position control.
 		&.is-equal-height .rcg-content {
 			flex: 0 1 auto;
+		}
+
+		&.is-equal-height .rcg-btn {
+			margin-top: 0;
 		}
 	}
 

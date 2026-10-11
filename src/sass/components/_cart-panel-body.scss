@@ -43,18 +43,29 @@
 			border-bottom: 0;
 		}
 
+		// Woo nests the thumbnail inside the product link, and its
+		// `ul.product_list_widget li img` rule positions it absolutely against
+		// a left padding this row removes — so it covered the product name.
 		img {
-			order: -1;
+			position: static;
+			top: auto;
+			left: auto;
+			flex: 0 0 auto;
 			width: var(--rct-thumb-size);
-			height: auto;
+			height: var(--rct-thumb-size);
 			// Woo floats the thumbnail right for the sidebar layout, which
 			// drops it straight out of this flex row.
 			float: none;
 			margin: 0;
+			transform: none;
+			object-fit: cover;
 		}
 
 		a:not(.remove) {
+			display: flex;
 			flex: 1 1 auto;
+			align-items: center;
+			gap: 12px;
 			min-width: 0;
 			text-decoration: none;
 		}

@@ -7,13 +7,25 @@
 @use '../components/menu-list';
 
 .raw-addons-nav-menu {
+	// A white flyout on a white page had no edge at all. The Box Shadow
+	// control (`{{WRAPPER}} …`) out-specifies this default; the open panel
+	// below turns it off for its in-flow accordions.
+	.rnm-submenu {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+	}
+
 	// -----------------------------------------------------------------------
 	// Vertical
 	// -----------------------------------------------------------------------
 	&.layout-vertical {
+		// As wide as the longest item, not the column: stretched across a wide
+		// column the arrow sat at the far edge, and every flyout (`left: 100%`)
+		// was parked off the page — hidden, but still widening it.
 		.rnm-list {
 			flex-direction: column;
 			align-items: stretch;
+			width: max-content;
+			max-width: 100%;
 		}
 
 		.rnm-list > li {
@@ -37,7 +49,12 @@
 	// The toggle is shown only at the widths the responsive `collapse` control
 	// names — the shared component makes it `inline-flex`, and this puts it back
 	// under the control's custom property.
-	.rnm-toggle {
+	//
+	// One class heavier than the component's `.raw-addons-menu-scope
+	// .rnm-toggle { display: inline-flex }`: that rule is emitted again in
+	// every stylesheet that uses the component (Mobile Menu's too), and a
+	// later file won the tie — the toggle showed on desktop.
+	&.raw-addons-menu-scope .rnm-toggle {
 		display: var(--rnm-toggle-display);
 	}
 
@@ -50,6 +67,9 @@
 		top: 100%;
 		left: 0;
 		right: 0;
+		// Undo the vertical layout's content width — the panel spans the bar.
+		width: auto;
+		max-width: none;
 		z-index: 98;
 		background-color: var(--rnm-panel-bg);
 		padding: 8px;
@@ -57,8 +77,16 @@
 
 	// Inside the panel every submenu is an accordion: in the flow, opened only
 	// by its button, and indented rather than flown out.
-	&.is-open .rnm-list > li {
+	// Items are flex rows (link + arrow). Wrapping lets the in-flow submenu
+	// drop onto its own full-width line under them — without it the opened
+	// submenu sat to the right of its parent link.
+	&.is-open .rnm-list li {
 		width: 100%;
+		flex-wrap: wrap;
+	}
+
+	&.is-open .rnm-list li > a {
+		flex: 1 1 auto;
 	}
 
 	&.is-open .rnm-submenu {
@@ -68,6 +96,7 @@
 		transform: none;
 		display: none;
 		min-width: 0;
+		flex: 0 0 100%;
 		background-color: transparent;
 		padding-left: 16px;
 		box-shadow: none;

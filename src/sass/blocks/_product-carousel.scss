@@ -14,6 +14,28 @@
 		position: relative;
 	}
 
+	// Arrows live in a gutter beside the track instead of on top of the edge
+	// cards, where they covered the hover "Add to cart" bar. The swiper is made
+	// static so the arrows position against .rpc-slider and escape its clip.
+	// Phones keep them overlaid — there is no room for a gutter.
+	@media (min-width: 768px) {
+		.rpc-slider:has(.swiper-button-next) {
+			padding-inline: calc(var(--rpc-arrow-box) + var(--rpc-arrow-offset));
+
+			.swiper {
+				position: static;
+			}
+
+			.swiper-button-prev {
+				inset-inline-start: 0;
+			}
+
+			.swiper-button-next {
+				inset-inline-end: 0;
+			}
+		}
+	}
+
 	// Swiper sizes slides to the tallest one only when they opt out of the
 	// fixed height it sets on the wrapper.
 	&.is-equal-height {
@@ -36,6 +58,23 @@
 
 		.rpg-cart:not(.rpg-cart-hover) {
 			margin-top: auto;
+		}
+	}
+
+	// The side-by-side card (Style 4) needs ~460px; several slides per view
+	// leave far less, and its image column then crushed the text into the
+	// neighbouring slide. Each slide is a container, so the card stacks
+	// whenever its own slide is narrow, whatever the slides-per-view.
+	.swiper-slide {
+		container-type: inline-size;
+	}
+
+	// Every product widget's stylesheet repeats the shared card rules, and any
+	// of them may load after this one — hence the extra class.
+	@container (max-width: 460px) {
+		&.raw-addons-product-scope.layout-4 .rpg-item {
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
 		}
 	}
 

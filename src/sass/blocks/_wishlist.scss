@@ -6,6 +6,16 @@
 @use '../components/product-card';
 @use '../components/product-list';
 
+// Elementor containers wrap on mobile (`--flex-wrap-mobile: wrap`). In a
+// wrapping column, Chrome sizes the flex line from the widget's fit-content
+// width and only then stretches it, so square card images grow after the line
+// height is fixed and the last row spills into the next section. A definite
+// width avoids the two-pass sizing — Elementor does the same for its own video,
+// maps and swiper widgets. A custom width set in Advanced still wins.
+.e-con .elementor-widget-raw-addons-wishlist:not([class*='elementor-widget__width-']) {
+	width: 100%;
+}
+
 .raw-addons-wishlist {
 	--rpg-columns: 4;
 	--rpg-col-gap: 24px;

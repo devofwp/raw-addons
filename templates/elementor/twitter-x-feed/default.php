@@ -17,6 +17,16 @@ $show_avatar  = ( $settings['show_avatar'] ?? 'yes' ) === 'yes';
 $show_date    = ( $settings['show_date'] ?? 'yes' ) === 'yes';
 $show_actions = ( $settings['show_actions'] ?? '' ) === 'yes';
 
+// Font Awesome may not be enqueued (inline-SVG icons experiment), so render through Elementor.
+$twf_icon = static function ( $value, $class = '' ) {
+	$library = 0 === strpos( $value, 'fab ' ) ? 'fa-brands' : ( 0 === strpos( $value, 'far ' ) ? 'fa-regular' : 'fa-solid' );
+	$attrs   = [ 'aria-hidden' => 'true' ];
+	if ( $class ) {
+		$attrs['class'] = $class;
+	}
+	\Elementor\Icons_Manager::render_icon( [ 'value' => $value, 'library' => $library ], $attrs );
+};
+
 // ---- Fetch tweets ----
 $tweets = [];
 $author = [];
@@ -69,7 +79,7 @@ if ( $token && $username ) {
 // ---- Placeholder ----
 if ( empty( $tweets ) ) : ?>
 <div class="twf-placeholder">
-	<div class="twf-ph-icon"><i class="fab fa-x-twitter" aria-hidden="true"></i></div>
+	<div class="twf-ph-icon"><?php $twf_icon( 'fab fa-x-twitter' ); ?></div>
 	<p class="twf-ph-text">
 		<?php
 		if ( ! $token || ! $username ) {
@@ -103,7 +113,7 @@ $author_login = '@' . ( $author['username'] ?? $username );
 				<span class="twf-author-name"><?php echo esc_html( $author_name ); ?></span>
 				<span class="twf-author-handle"><?php echo esc_html( $author_login ); ?></span>
 			</div>
-			<i class="fab fa-x-twitter twf-platform-icon" aria-hidden="true"></i>
+			<span class="twf-platform-icon"><?php $twf_icon( 'fab fa-x-twitter' ); ?></span>
 		</div>
 		<p class="twf-text"><?php echo wp_kses_post( make_clickable( esc_html( $tw_text ) ) ); ?></p>
 		<?php if ( $show_date && $tw_date ) : ?>
@@ -128,7 +138,7 @@ $author_login = '@' . ( $author['username'] ?? $username );
 					<span class="twf-author-name"><?php echo esc_html( $author_name ); ?></span>
 					<span class="twf-author-handle"><?php echo esc_html( $author_login ); ?></span>
 				</div>
-				<i class="fab fa-x-twitter twf-platform-icon" aria-hidden="true"></i>
+				<span class="twf-platform-icon"><?php $twf_icon( 'fab fa-x-twitter' ); ?></span>
 			</div>
 			<p class="twf-text"><?php echo wp_kses_post( make_clickable( esc_html( $tw_text ) ) ); ?></p>
 			<div class="twf-footer">
@@ -138,11 +148,11 @@ $author_login = '@' . ( $author['username'] ?? $username );
 				<?php if ( $show_actions && $tw_id ) : ?>
 				<div class="twf-actions">
 					<a href="https://twitter.com/intent/like?tweet_id=<?php echo esc_attr( $tw_id ); ?>" target="_blank" rel="noopener noreferrer" class="twf-action">
-						<i class="far fa-heart" aria-hidden="true"></i>
+						<?php $twf_icon( 'far fa-heart' ); ?>
 						<?php if ( ! empty( $tw_metrics['like_count'] ) ) echo esc_html( number_format_i18n( $tw_metrics['like_count'] ) ); ?>
 					</a>
 					<a href="https://twitter.com/intent/retweet?tweet_id=<?php echo esc_attr( $tw_id ); ?>" target="_blank" rel="noopener noreferrer" class="twf-action">
-						<i class="fas fa-retweet" aria-hidden="true"></i>
+						<?php $twf_icon( 'fas fa-retweet' ); ?>
 						<?php if ( ! empty( $tw_metrics['retweet_count'] ) ) echo esc_html( number_format_i18n( $tw_metrics['retweet_count'] ) ); ?>
 					</a>
 				</div>

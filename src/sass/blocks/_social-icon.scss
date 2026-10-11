@@ -1,4 +1,6 @@
 // Social Icon
+// Per-item colours arrive as --si-bg / --si-color on each .si-link; every layout
+// decides where they land (fill, outline, icon tint).
 .si-wrap {
 	.si-list {
 		display: flex;
@@ -11,11 +13,16 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		flex-shrink: 0;
 		text-decoration: none;
-		transition: transform .2s, filter .2s, box-shadow .2s;
-		color: #fff;
-		background-color: #64748b;
+		transition: transform .2s, filter .2s, box-shadow .2s, background-color .2s, color .2s;
+		color: var(--si-color, #fff);
+		background-color: var(--si-bg, #64748b);
 		&:hover { transform: translateY(-3px); filter: brightness(1.15); }
+
+		// Inline-SVG icons have no intrinsic size.
+		svg { width: 1em; height: 1em; fill: currentColor; flex-shrink: 0; }
+		i { font-size: 1em; line-height: 1; }
 	}
 
 	// Size variants
@@ -24,7 +31,7 @@
 	&.si-size-lg .si-link { width: 52px;  height: 52px;  font-size: 20px; }
 	&.si-size-xl .si-link { width: 64px;  height: 64px;  font-size: 26px; }
 
-	.si-label { margin-left: 8px; font-weight: 600; font-size: .875rem; white-space: nowrap; }
+	.si-label { font-weight: 600; font-size: .875rem; line-height: 1; white-space: nowrap; }
 
 	// ---- Layout variants ---- //
 
@@ -34,51 +41,66 @@
 	// Layout 2 — Rounded Square
 	&.layout-2 .si-link { border-radius: 10px; }
 
-	// Layout 3 — Outlined Circle
+	// Layout 3 — Outlined Circle (item colour becomes the outline/icon, fills on hover)
 	&.layout-3 .si-link {
 		border-radius: 50%;
-		background: transparent;
+		background-color: transparent;
 		border: 2px solid currentColor;
-		color: #64748b;
-		&:hover { background: currentColor; color: #fff; }
+		color: var(--si-bg, #64748b);
+		&:hover {
+			background-color: var(--si-bg, #64748b);
+			border-color: var(--si-bg, #64748b);
+			color: var(--si-color, #fff);
+			filter: none;
+		}
 	}
 
-	// Layout 4 — Brand Colors (inline styles per icon via PHP)
-	&.layout-4 .si-link { border-radius: 10px; }
+	// Layout 4 — Brand Colors (auto brand fill when no colour is set) with a pressed-key edge
+	&.layout-4 .si-link {
+		border-radius: 6px;
+		box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25);
+	}
 
-	// Layout 5 — Dark Pill
+	// Layout 5 — Dark Pill (fixed dark fill; brand colours would vanish on it, e.g. X's black)
 	&.layout-5 .si-link {
 		border-radius: 999px;
-		background: #0f172a;
-		color: #e2e8f0;
-		padding: 0 16px;
+		background-color: #0f172a;
+		color: var(--si-color, #e2e8f0);
+		padding: 0 18px 0 14px;
 		width: auto;
 		gap: 8px;
-		&:hover { background: #1e293b; }
+		&:hover { background-color: #1e293b; filter: none; }
 	}
-	&.layout-5 .si-label { display: block; }
 
-	// Layout 6 — Icon Only Minimal
+	// Layout 6 — Icon Only Minimal (item colour tints the icon, no background)
 	&.layout-6 .si-link {
-		background: transparent;
-		color: #64748b;
+		background-color: transparent;
+		color: var(--si-bg, #64748b);
 		border-radius: 0;
-		&:hover { color: #0f172a; }
+		width: auto;
+		height: auto;
+		font-size: 1.5em;
+		&:hover { filter: brightness(.8); }
 	}
+	&.layout-6.si-size-sm .si-link { font-size: 18px; }
+	&.layout-6.si-size-md .si-link { font-size: 22px; }
+	&.layout-6.si-size-lg .si-link { font-size: 28px; }
+	&.layout-6.si-size-xl .si-link { font-size: 36px; }
 
 	// Layout 7 — Icon + Label Row
 	&.layout-7 .si-link {
 		border-radius: 8px;
 		width: auto;
-		padding: 0 14px;
+		padding: 0 16px 0 14px;
 		gap: 8px;
 	}
 
 	// Layout 8 — Icon + Label Vertical Stack
 	&.layout-8 {
-		.si-list { flex-direction: column; align-items: flex-start; }
+		.si-list { flex-direction: column; align-items: stretch; max-width: 280px; }
 		.si-link { border-radius: 8px; width: 100%; justify-content: flex-start; padding: 0 16px; gap: 12px; }
 		&.si-size-md .si-link { height: 46px; }
+		.si-link:hover { transform: translateX(4px); }
 	}
 
 	// Layout 9 — Floating Card
@@ -88,13 +110,15 @@
 		&:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 	}
 
-	// Layout 10 — Glassmorphism
+	// Layout 10 — Glassmorphism (tinted frosted tile, readable on light or dark backgrounds)
 	&.layout-10 .si-link {
 		border-radius: 12px;
-		background: rgba(255,255,255,.15);
+		background-color: color-mix(in srgb, var(--si-bg, #64748b) 14%, rgba(255, 255, 255, .15));
 		backdrop-filter: blur(12px);
-		border: 1px solid rgba(255,255,255,.25);
-		color: inherit;
+		-webkit-backdrop-filter: blur(12px);
+		border: 1px solid color-mix(in srgb, var(--si-bg, #64748b) 35%, rgba(255, 255, 255, .25));
+		color: var(--si-bg, #64748b);
 		box-shadow: 0 4px 16px rgba(0,0,0,.1);
+		&:hover { background-color: var(--si-bg, #64748b); color: var(--si-color, #fff); filter: none; }
 	}
 }

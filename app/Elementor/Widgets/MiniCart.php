@@ -115,9 +115,16 @@ class MiniCart extends ElementorBase {
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
-				'default'   => 'flex-start',
-				'separator' => 'before',
-				'selectors' => [
+				'default'              => 'flex-start',
+				'separator'            => 'before',
+				// The wrapper is shrink-wrapped so the dropdown anchors to the
+				// toggle; margins place it within the column.
+				'selectors_dictionary' => [
+					'flex-start' => 'flex-start; margin-inline: 0 auto',
+					'center'     => 'center; margin-inline: auto',
+					'flex-end'   => 'flex-end; margin-inline: auto 0',
+				],
+				'selectors'            => [
 					'{{WRAPPER}} .raw-addons-mini-cart' => '--rct-align: {{VALUE}};',
 				],
 			]

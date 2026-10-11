@@ -37,8 +37,15 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
     }
     .row-grid {
         grid-template-rows: auto;
+        // Block, not a one-column grid, so the desktop spans and row
+        // placements simply stop applying. But `gap` dies with the grid, and
+        // the stacked cards touched — put the Gap back between siblings.
         @media (max-width: 767px) {
             display: block;
+
+            > * + * {
+                margin-top: var(--flex-gap, 30px);
+            }
         }
     }
 
@@ -57,9 +64,13 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
         }
     }
 
+    // Dark fallback behind the overlay text: a post with no featured image
+    // otherwise rendered white title/meta on a white card. The image covers
+    // it whenever there is one.
     .is-overlay-layout .article-inner-wrapper {
         width: 100%;
         height: 100%;
+        background-color: #1f2937;
     }
     //Overlay Style
     .blog-post-card.is-overlay-layout {
@@ -72,6 +83,16 @@ $flex_bg: var(--flex-item-bg, #ebf6ff);
             &, a:not(:hover) {
                 color: $white_color;
             }
+        }
+
+        // Fill the card. A grid can stretch an overlay card taller than the
+        // image's 10/8.5 box (Post Flex's flex-13 rows), and the strip under
+        // the image was plain white — under white title text. `height: 100%`
+        // only bites when the card has a definite height; otherwise it
+        // resolves to auto and the aspect ratio applies as before.
+        .post-thumbnail-wrap,
+        .post-thumbnail {
+            height: 100%;
         }
 
         .post-thumbnail {

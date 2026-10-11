@@ -1147,6 +1147,40 @@ final report that runtime verification did not run, rather than implying it pass
   margin-bottom: {{BOTTOM}}{{UNIT}};`. Fixed in `SectionTitle` (visual pass);
   still present in `PostReadMoreTrait`, `Projects`, `InfoBox` (×3),
   `PricingTable` and pro `AnimatedCounter`.
+- **The plugin's global grid (`src/sass/base/_grid.scss`, in `style.css`) styles any
+  `.col-N` / `[class^='col-']` site-wide** — `max-width`, gutters, `margin-bottom`. WooCommerce
+  names its two-up halves `.col-1` / `.col-2`, so Woo's own checkout / my-account pages are
+  hit too, not just our widgets. Our Woo page widgets reset it in `_woo-page.scss`; the global
+  grid itself is untouched (scoping it is a product decision — who uses `.col-N` markup?).
+- **WooCommerce page shortcodes wrap their output in an inner `div.woocommerce`.** A grid on
+  our wrapper sees one child; the grid host must be `> .woocommerce` (Cart Page), or an
+  element inside the form (Checkout). Hide its clearfix `::before/::after` — pseudos with
+  `content` are grid items and each costs a row gap.
+- **Astra replaces WooCommerce's three stylesheets** (`woocommerce-layout/-smallscreen/-general`)
+  with its own `*-grid.min.css`, which lack some core rules (e.g. the password show/hide
+  toggle) that Astra re-adds only on the real Woo pages. A Woo template rendered by a widget
+  on an ordinary page loses them — port the rule under our wrapper (`_woo-page.scss`).
+- **Astra styles every `<button>` white-on-blue, hover and focus included.** A widget using a
+  `<button>` as a tab title, thumbnail or toggle with only `background: none` ends up white
+  text on a white page. Reset `color: inherit` (and bg/border) in the rest, `:hover` and
+  `:focus` states — found on Product Tabs titles and Product Images thumbs.
+- **A shared component's rules are emitted again in every widget stylesheet that `@use`s it.**
+  When two such widgets share a page, the *later* file's copy wins ties — so a widget that
+  overrides a component rule at equal specificity loses on some pages and not others (Nav Menu's
+  toggle showed on desktop once Mobile Menu's CSS loaded). Override one class heavier.
+- **Pro's GSAP libs were deleted in pro commit `fff7179`** while `ScriptController` still
+  enqueues `assets/lib/gsap/*.min.js`; restored (untracked) in the Animated Counter pass —
+  commit them in pro, or every ScrollTrigger widget silently stops animating.
+- **Screenshotting GSAP/ScrollTrigger widgets:** the test tab is a background tab, so rAF is
+  throttled and tweens sit mid-flight; ScrollTrigger also restarts them. Freeze first —
+  `ScrollTrigger.getAll().forEach(s=>s.disable(false))` then set every tween's
+  `progress(1)` and `pause()` (in the iframe's window).
+- **Never put a clearfix on a grid or flex container.** Themes give `.clearfix` a
+  `::before`/`::after` with `content`, and those are grid/flex items — they take a cell and
+  shift everything after them (Post Flex). Same for any `::before`/`::after` with content.
+- **Pro `assets/css/style.css` cannot be rebuilt in this environment** (pro has no
+  node_modules; free's toolchain lacks pro deps). Per-widget pro CSS can:
+  `cd ../raw-addons-pro && node ../raw-addons/scripts/build-widget-css.js --root .`.
 - **Recurring widget-SCSS bugs from the visual pass** — check for these first:
   (1) Elementor inline-SVG icons have no intrinsic size and collapse to 0×0 in a
   flex parent — give `svg` `width/height: 1em; fill: currentColor` (Fun Factor,
@@ -1170,12 +1204,22 @@ final report that runtime verification did not run, rather than implying it pass
   (12) bare `<i class="fab fa-…">` icons render empty — Font Awesome is not
   loaded on this site (inline-SVG icons experiment); render them through
   `\Elementor\Icons_Manager::render_icon( [ 'value' => …, 'library' => 'fa-brands' ] )`
-  and size `svg` at 1em. Still bare in social-share, twitter-carousel,
-  instagram-feed, facebook-feed, twitter-x-feed templates.
+  and size `svg` at 1em. (All social-feed widgets fixed in the 2026-10-06 visual pass.)
   (13) a Swiper inside a flex item needs `min-width: 0` (row) or a stretched
   width (column) — otherwise it measures its own wrapper and grows to tens of
   thousands of px, which can freeze the browser tab; (14) a `<button>` used as a
   nav item inherits Astra's white button text and padding — set both on it.
+  (14b) **mobile section overlap from Elementor's column-wrap containers.**
+  Elementor sets `.e-con { --flex-wrap-mobile: wrap }`, and in a wrapping
+  column Chrome sizes the line from the widget's fit-content width before
+  stretching it — square card images then grow after the height is fixed and
+  the last row spills into the next section. Only shows on a *fresh* load (any
+  later style injection re-lays it out and hides it — measure before poking).
+  Fix as Elementor does for video/maps/swiper:
+  `.e-con .elementor-widget-<name>:not([class*='elementor-widget__width-']) { width: 100% }`.
+  Found on Wishlist (2026-10-11); Product Grid did not reproduce.
+  (14c) Theme `select { width: 100% }` (Astra) stretches inline toolbar selects
+  (sort dropdowns) onto their own line — give them `width: auto`.
   (15) a "Columns" control that writes `grid-template-columns` straight onto
   the grid out-specifies the SCSS tablet/phone media queries (3 columns at
   375px) — have it set a `--x-cols` variable the grid reads.
@@ -1190,6 +1234,22 @@ final report that runtime verification did not run, rather than implying it pass
   scrolled from inside (`contentWindow.scrollTo` + a `scroll` event).
   RawTest images (66–69) are flat colours, so zoom/parallax/split effects are
   invisible on them — use a photo such as `uploads/2026/01/hoodie-with-logo-2.jpg`.
+- **The MCP tab can get frozen as a background tab** (visual pass, 2026-10-06): sync JS
+  keeps working but `await fetch`, timers and iframe `onload` never resolve, so every
+  `javascript_exec` with an `await` times out at 45s. Do not `await` in-page: use the
+  `computer wait` action between steps, and load the checker with a *synchronous* XHR
+  (`x.open('GET', url, false)`) then `w.eval(x.responseText)`. If even that throws a
+  NetworkError, close the tab and open a fresh one.
+- **API-fed feed widgets** (Instagram; likely Facebook/Twitter-X feeds): seed the widget's
+  own transient with fake posts under a fake token (`dev.sh wp eval-file`) rather than
+  judging ten identical placeholders. See the Instagram Feed note in VISUAL-TEST.md.
+- **Every product widget's stylesheet repeats the whole shared card CSS**
+  (`components/_product-card.scss` is `@use`d by grid, carousel, filters,
+  related, wishlist), and Elementor loads all of them on a page that has any
+  product widget. So a widget-specific override of a card rule at equal
+  specificity loses to whichever sibling stylesheet loads later — add a class
+  (e.g. `.raw-addons-product-carousel.raw-addons-product-scope.layout-4`).
+  Found in the Product Carousel visual pass, 2026-10-06.
 - **Visual pass browser notes** (`/test-next`): `resize_window` does nothing when
   the Chrome window is maximised — load the test page in a same-origin iframe of
   the target width instead. `window.scrollTo` / `scrollIntoView` do not move the

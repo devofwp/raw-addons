@@ -14,7 +14,33 @@
  */
 const OPEN_CLASS = 'is-open';
 
+// Keep the panel inside the viewport. The position control anchors it to one
+// edge of the toggle, so a left-aligned toggle with a right-anchored panel
+// would otherwise open off-screen. The panel is `visibility: hidden` while
+// closed, which still lays it out, so it can be measured before it shows.
+const VIEWPORT_GUTTER = 16;
+
+function fitPanel( widget ) {
+	const panel = widget.querySelector( '.rmc-panel' );
+	if ( ! panel ) return;
+
+	panel.style.setProperty( '--rmc-shift', '0px' );
+
+	const rect = panel.getBoundingClientRect();
+	const max  = document.documentElement.clientWidth - VIEWPORT_GUTTER;
+	let shift  = 0;
+
+	if ( rect.left < VIEWPORT_GUTTER ) {
+		shift = VIEWPORT_GUTTER - rect.left;
+	} else if ( rect.right > max ) {
+		shift = max - rect.right;
+	}
+
+	panel.style.setProperty( '--rmc-shift', Math.round( shift ) + 'px' );
+}
+
 function openCart( widget ) {
+	fitPanel( widget );
 	widget.classList.add( OPEN_CLASS );
 
 	const toggle = widget.querySelector( '.rct-toggle' );

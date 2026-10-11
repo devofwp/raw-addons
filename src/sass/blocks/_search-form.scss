@@ -101,8 +101,12 @@ body.raw-addons-search-locked {
 
 	// A button inside the field must not carry the field's own inset padding
 	// twice, and must not draw a second background over the field's corners.
-	&.button-inside .rsf-field .rsf-submit {
+	// Inside the field the button is transparent, so it must not keep a
+	// theme's white button text (Astra), in any state.
+	// (0,2,0) again, so the Button colour controls keep winning.
+	&:where(.button-inside) .rsf-submit:where(*, :hover, :focus) {
 		background-color: transparent;
+		color: inherit;
 		border-radius: 0;
 	}
 
@@ -127,12 +131,23 @@ body.raw-addons-search-locked {
 		border: 0;
 	}
 
+	// A <button>, and Astra paints buttons white text / 15px 30px padding /
+	// blue on hover — the transparent toggle was a white icon on a white
+	// page. Every state reset; the Toggle style controls still win.
+	// `:where()` keeps every state at (0,2,0): above Astra's `button:hover`
+	// (0,1,1), below the controls' `{{WRAPPER}} … .rsf-toggle(:hover)`.
+	.rsf-toggle:where(*, :hover, :focus) {
+		background: transparent;
+		color: inherit;
+	}
+
 	.rsf-toggle {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		padding: 8px;
 		border: 0;
-		background: transparent;
+		border-radius: 0;
 		cursor: pointer;
 		line-height: 1;
 		font-size: var(--rsf-toggle-size);
@@ -257,6 +272,24 @@ body.raw-addons-search-locked {
 			max-width: 90vw;
 		}
 
+		// The field sits on a near-black backdrop, but its border is
+		// `currentColor` and the input keeps the theme's dark text — a dark
+		// box on black. Light defaults, at (0,2,0) via `:where()` so the field
+		// style controls still override them.
+		:where(.rsf-field) {
+			color: #fff;
+			border-color: rgba(255, 255, 255, .6);
+		}
+
+		:where(.rsf-input),
+		:where(.rsf-input)::placeholder {
+			color: inherit;
+		}
+
+		:where(.rsf-input)::placeholder {
+			opacity: .6;
+		}
+
 		.rsf-overlay-title {
 			margin: 0 0 16px;
 			color: #fff;
@@ -271,6 +304,7 @@ body.raw-addons-search-locked {
 			justify-content: center;
 			border: 0;
 			background: transparent;
+			padding: 8px;
 			color: #fff;
 			cursor: pointer;
 			font-size: var(--rsf-toggle-size);

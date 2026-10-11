@@ -19,20 +19,44 @@
 		-webkit-overflow-scrolling: touch;
 	}
 
+	// Auto layout, not fixed: a fixed-layout table at width:100% ignores the
+	// cells' min-width and squeezes every column into the container, so on a
+	// phone four products became 40px columns instead of scrolling.
 	.rpc-table {
 		width: 100%;
-		border-collapse: collapse;
-		table-layout: fixed;
+		// Separate, not collapsed: collapsed borders belong to the table, so
+		// the sticky label column scrolled away from its own divider.
+		border-collapse: separate;
+		border-spacing: 0;
+		border-top: 1px solid var(--rpc-border);
+		table-layout: auto;
+	}
+
+	// On the first cell, not the table, so it sticks with the label column.
+	tr > :first-child {
+		border-left: 1px solid var(--rpc-border);
+	}
+
+	&.no-labels tr > td:first-of-type {
+		border-left: 1px solid var(--rpc-border);
 	}
 
 	th,
 	td {
 		min-width: var(--rpc-col);
 		padding: 14px 16px;
-		border: 1px solid var(--rpc-border);
+		border: 0;
+		border-right: 1px solid var(--rpc-border);
+		border-bottom: 1px solid var(--rpc-border);
 		text-align: left;
 		vertical-align: middle;
 		word-break: break-word;
+	}
+
+	// Equal product columns: the specified width is each column's floor, and
+	// leftover space is shared out in proportion.
+	td {
+		width: var(--rpc-col);
 	}
 
 	// The label column is narrower than a product column and stays put while
@@ -45,6 +69,14 @@
 		min-width: 160px;
 		background-color: #fff;
 		font-weight: 600;
+
+		// Leave a phone room for more than one product beside the labels.
+		@media (max-width: 767px) {
+			width: 120px;
+			min-width: 120px;
+			padding-right: 12px;
+			padding-left: 12px;
+		}
 	}
 
 	&.no-labels th {

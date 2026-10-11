@@ -201,6 +201,7 @@ class SearchForm extends ElementorBase {
 					'left'  => esc_html__( 'Left of the icon', 'raw-addons' ),
 					'right' => esc_html__( 'Right of the icon', 'raw-addons' ),
 				],
+				'description' => esc_html__( 'Left suits an icon at the right end of a header. For an icon at the left edge of a column, choose Right, or the field opens off the page.', 'raw-addons' ),
 				'condition' => [ 'layout' => 'expand' ],
 			]
 		);

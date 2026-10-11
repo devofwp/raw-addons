@@ -44,8 +44,8 @@ if ( $token ) {
 if ( empty( $posts ) ) {
 	$is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
 	?>
-	<div class="igf-placeholder">
-		<div class="igf-ph-icon"><i class="fab fa-instagram" aria-hidden="true"></i></div>
+	<div class="igf-wrap igf-placeholder">
+		<div class="igf-ph-icon"><?php \Elementor\Icons_Manager::render_icon( [ 'value' => 'fab fa-instagram', 'library' => 'fa-brands' ], [ 'aria-hidden' => 'true' ] ); ?></div>
 		<p class="igf-ph-text">
 			<?php if ( $token ) : ?>
 				<?php esc_html_e( 'Could not load Instagram posts. Check your Access Token or try refreshing.', 'raw-addons' ); ?>
@@ -95,7 +95,7 @@ $target = $open_in === 'instagram' ? ' target="_blank" rel="noopener noreferrer"
 					loading="lazy"
 					class="igf-img">
 				<?php if ( $media_type === 'VIDEO' ) : ?>
-				<span class="igf-video-badge" aria-hidden="true"><i class="fas fa-play"></i></span>
+				<span class="igf-video-badge" aria-hidden="true"><?php \Elementor\Icons_Manager::render_icon( [ 'value' => 'fas fa-play', 'library' => 'fa-solid' ], [ 'aria-hidden' => 'true' ] ); ?></span>
 				<?php endif; ?>
 				<div class="igf-overlay">
 					<?php if ( $show_caption && $caption ) : ?>
