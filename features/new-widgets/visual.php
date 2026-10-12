@@ -39,7 +39,7 @@ $rawtest_perf = new ReflectionProperty( \Elementor\Core\Frontend\Performance::cl
 $rawtest_perf->setAccessible( true );
 $rawtest_perf->setValue( null, false );
 
-const RAWTEST_VARIANT_RE = '/(^|_)(layout|style|skin|presets?|design|view|direction)$|^(trigger_type|button_type|animation_type|split_type|badge_type)$/';
+const RAWTEST_VARIANT_RE = '/(^|_)(layout|style|skin|presets?|design|view|direction)$|^(trigger_type|button_type|animation_type|split_type|badge_type|preset_svg)$/';
 // Variant-looking ids that are not a visual style of the widget itself.
 const RAWTEST_VARIANT_SKIP_RE = '/^(wawadd_|rawadd_)|_font_style$|^slides_per_view$|(^|_)(title_tag|html_tag)$/';
 
@@ -110,6 +110,7 @@ function rawtest_variant_controls( $widget ): array {
 
 		$found[ $id ] = [
 			'label'     => (string) ( $control['label'] ?? $id ),
+			'switcher'  => 'switcher' === $type,
 			// A multi-select (Pricing Table's stackable `presets`) saves an
 			// array: each block gets exactly one of its options.
 			'multiple'  => ! empty( $control['multiple'] ),
@@ -211,7 +212,12 @@ function rawtest_variant_blocks( $widget ): array {
 
 			$blocks[] = [
 				sprintf( '%s (%s) = %s', $control['label'], $id, $option ),
-				array_merge( rawtest_condition_settings( $control['condition'] ), [ $id => $control['multiple'] ? [ $option ] : $option ] ),
+				array_merge(
+					rawtest_condition_settings( $control['condition'] ),
+					// 'no' is only the label: Elementor saves a switched-off switcher
+					// as '', and widgets test it with ! empty().
+					[ $id => $control['multiple'] ? [ $option ] : ( $control['switcher'] && 'no' === $option ? '' : $option ) ]
+				),
 			];
 		}
 	}

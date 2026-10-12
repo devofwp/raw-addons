@@ -1456,3 +1456,36 @@ from one of the add-to-cart widgets higher up the page first.
   must be repeated server-side (scale the duration by the repeat so the speed setting
   still means the same thing). Check by pausing every animation at 0% and ~99.9% of
   its duration: the two frames must match.
+
+- **`dev.sh visual` wrote switched-off switchers as `'no'` until 2026-10-12**, but
+  Elementor saves `''`. Widgets that test a switcher with `! empty()` / `(bool)`
+  (slick `dots`/`arrows` in `Fns::slick_args()` and `PostSliderRenderer`) rendered
+  those "= no" blocks as *on*. Fixed in `visual.php`; switcher-off blocks in earlier
+  passes may have been judged against the wrong state.
+- **Slick arrows (`.slick-arrow`, `_slick.scss`) drew a solid square** — the mask
+  `../images/arrow.svg` never existed. Now an inline SVG chevron (2026-10-12), so every
+  slick slider's arrows changed appearance.
+
+- **Form controls inside widgets lose to the theme.** Astra styles `input[type=text]`,
+  `select` and `button` at (0,1,1) — border, radius, shadow, fixed height, hover
+  background. A widget rule of one class (0,1,0) loses all of it. Prefix the control
+  rules with the widget root class (`.rawadd-as .rawadd-as-input`) and reset
+  `border-radius`, `box-shadow`, `margin`, `min-height`, plus `:hover`/`:focus`.
+  (Advanced Search visual pass.)
+
+- **Elementor icons render as inline SVG with no size.** With the inline-SVG icon
+  experiment on (it is, here), `Icons_Manager::render_icon()` prints a bare `<svg>`
+  that is 0px wide unless the widget CSS gives it `width/height: 1em;
+  fill: currentColor`. A widget styled for `<i>` font icons shows nothing.
+  (Advanced Toggle visual pass.)
+- **Several pro widgets shipped without the JS their markup needs** (Advanced
+  Toggle had none; Modal Popup's targeted different classes). When a variant's
+  interactive state never appears, grep `src/js/elementor-features/modules/` for
+  the widget's classes before debugging CSS.
+
+- **Style-control defaults that flatten the layouts.** A colour/size control with a
+  `default` emits its CSS on every widget instance, at Elementor's specificity, so
+  it overrides each layout's own value — ten "styles" render as one. Seen on pro
+  Content Switcher (Off/On colour, Switch Width) and Horizontal Timeline (Dot Color,
+  Dot Size) and Business Hour (Today BG, Closed Color). Leave such controls default-less so the layout owns the look until the
+  user sets a value.

@@ -595,13 +595,62 @@ Worked through by `/test-next`, one widget per run. Regenerate with
   Open: pro `__blog-flex-pro.scss` flex-6 `.is-overlay-layout` nesting fixed in SOURCE only — lives in pro `assets/css/style.css`, which needs pro `bun install && npm run build` (pro has no node_modules; borrowing free's failed on missing pro deps, assets untouched).
   Open (non-style): category filter returns empty cards (`innerHTML` ~10 chars) after clicking a term (filter-border, post-flex).
   Testing tip: hide every other block (`closest('.e-con').style.display='none'`) then scroll — on this 40-block page plain scrolling lands on the wrong block.
-- [ ] `raw-addons-post-slider` — Post Slider (pro) — 31 blocks: layout ×9, separate_meta_visibility ×2, thumb_hover_effect ×4, title_line_number ×4, excerpt_line ×4, thumb_meta_position ×3, readmore_btn_style ×3, dots ×2, arrows ×2, arrow_position ×5, arrow_show_on_hover ×2
-- [ ] `raw-addons-scroll-reveal` — Scroll Reveal (pro) — 1 blocks: no variants
-- [ ] `raw-addons-svg-drawing` — SVG Drawing (pro) — 1 blocks: no variants
-- [ ] `raw-addons-advanced-search` — Advanced Search (pro) — 12 blocks: layout ×12
-- [ ] `raw-addons-animated-text` — Animated Text (pro) — 4 blocks: animation_type ×4
-- [ ] `raw-addons-modal-popup` — Modal Popup (pro) — 16 blocks: layout ×10, trigger_type ×7
-- [ ] `raw-addons-advanced-toggle` — Advanced Toggle (pro) — 10 blocks: layout ×10
-- [ ] `raw-addons-content-switcher` — Content Switcher (pro) — 10 blocks: layout ×10
-- [ ] `raw-addons-horizontal-timeline` — Horizontal Timeline (pro) — 10 blocks: layout ×10
-- [ ] `raw-addons-business-hour` — Business Hour (pro) — 10 blocks: layout ×10
+- [!] `raw-addons-post-slider` — Post Slider (pro) — 31 blocks: layout ×9, separate_meta_visibility ×2, thumb_hover_effect ×4, title_line_number ×4, excerpt_line ×4, thumb_meta_position ×3, readmore_btn_style ×3, dots ×2, arrows ×2, arrow_position ×5, arrow_show_on_hover ×2
+  Fixed: pro `PostSliderRenderer.php` imported the empty stub `RawAddonsPro\Helper\Fns` — every render fataled (`class_list()` undefined); now uses `RawAddons\Helper\Fns` like `PostFlexRenderer`.
+  Fixed: pro `templates/elementor/post-slider/list-3.php` was missing (layout printed a get_template notice); added — all slider templates share markup, layout is CSS.
+  Fixed: `src/sass/overwrite/_slick.scss` — slick arrows drew a solid white square (mask `arrow.svg` was never shipped, commented out); inline SVG chevron. Affects every slick slider.
+  Fixed: `_slick.scss` — "Arrow Show On: Show on Hover" had swiper rules only; slick `.navigation` arrows now hidden until hover/focus.
+  Fixed: `_slick.scss` — "Outside" arrows at ≤767px left a ~200px card; 44px gutters + 36px arrows, scoped to this widget.
+  Fixed (harness): `visual.php` wrote switcher-off as 'no'; Elementor saves '' — `dots/arrows = no` blocks rendered as on. Now writes ''.
+  OPEN (product decision): default "inside" arrows sit at 50% of the card and cover the badge/title/date on grid/list layouts (worst at mobile, list-1/2/3). Outside/top positions avoid it.
+  OPEN (not this widget): meta `icon-*` font not shipped (blank gap before date) — RESUME Known issues. Editor not checked: browser logged out.
+- [x] `raw-addons-scroll-reveal` — Scroll Reveal (pro) — 1 blocks: no variants
+  Tested content_type image / icon-box / text (settings JSON) at 1060/768/375, plus editor preview.
+  Fixed: pro `_scrolltrigger-widgets.scss` — Image type's description touched the image; 15px gap like the icon.
+  Note: GSAP reveals stay at opacity 0 in a hidden/background tab (rAF paused) — force `ScrollTrigger.getAll().forEach(t=>t.animation.progress(1))` before judging.
+- [!] `raw-addons-svg-drawing` — SVG Drawing (pro) — 1 blocks: no variants
+  Harness: `visual.php` variant regex now includes `preset_svg` → 10 blocks (one per preset). All 10 render correctly at 1060/768/375 and in the editor.
+  OPEN (product decision): Width defaults to 100%, so square presets (circle, checkmark, star, heart, spiral) render ~1020px tall on desktop. Suggest a px default or Max Height default; changing a default alters existing sites.
+- [x] `raw-addons-advanced-search` — Advanced Search (pro) — 12 blocks: layout ×12
+  All in pro `src/sass/blocks/_advanced-search.scss`, verified 1300/768/375 + suggestions dropdown (open, Escape close) + editor:
+  Fixed: Astra's `input[type=text]` / `button` (0,1,1) beat the widget's single-class rules — theme border, 4px radius, shadow, 40px height inside every bar. Base rules now `.rawadd-as .rawadd-as-*`.
+  Fixed: rounded bars (l1/l2/l5/l10/l12…) had square inner corners — bar can't clip (dropdown), so first piece + button inherit its corners; l6/l12 use a 12px inner radius.
+  Fixed: category arrow vanished on l4/l6/l7 (`background:` shorthand) and tiled on l8 — now `background-color`.
+  Fixed: l6 white text on #22d3ee (~1.8:1) → dark text. l3 and l8 had no outline, input invisible on white → 1px border.
+  Fixed: 375px left the input 48–80px — ≤767 select capped at 38% with ellipsis, tighter paddings; ≤480 button shows its icon.
+  Fixed: suggestion titles had ellipsis without overflow:hidden → dropdown scrolled sideways.
+  Note: l7 Glassmorphism needs a coloured/image backdrop to read; on a white section it is just borderless.
+- [x] `raw-addons-animated-text` — Animated Text (pro) — 4 blocks: animation_type ×4
+  4 types at 1300/768/375 + editor. Fixed: pro `src/js/elementor-features/modules/animated-text.js` — fade/slide-up/flip set `overflow:hidden` on the inline-block word, moving its baseline to the bottom edge so it sat ~6px above "We are"; removed (it could not clip its own transform anyway).
+  Note: pro `assets/js/elementor-features.js` (monolithic fallback, used only when per-widget JS is unbuilt) is stale — pro has no local wp-scripts to rebuild it.
+  Note: in a hidden tab the fade/slide/flip word can sit at opacity 0 (rAF paused) — force opacity:1 before judging.
+- [x] `raw-addons-modal-popup` — Modal Popup (pro) — 16 blocks: layout ×10, trigger_type ×7
+  Was non-functional: PHP render + its 31 style controls use `.mp-trigger` / in-wrapper `.mp-overlay` / `.mp-modal-box`, but the JS and SCSS (same commit) targeted `.mp-trigger-btn…` and a JS-built `body > .raw-addons-mp-overlay` reading `cfg.layout/title/content` the PHP never sent. Result: modal title/content printed inline, trigger unstyled and dead, all 10 styles identical, 16 empty overlays in <body>.
+  Fixed: pro `modal-popup.js` rewritten to drive the PHP markup (`.is-open` on wrapper, derived body scroll lock, one Escape listener per page, overlay/close/trigger, auto/scroll/exit + show-once; timed popups skipped in the editor).
+  Fixed: pro `_modal-popup.scss` rewritten for that markup — trigger kinds (button/icon/text/image), overlay, 10 styles; open state is `.is-open .mp-modal-box[class]` so per-style closed transforms don't stick (Full Screen opened at 96%).
+  Fixed: `ModalPopup.php` — trigger gets `mp-trigger--{kind}` + aria-haspopup/expanded/controls; image trigger alt from trigger text.
+  Verified 1300/768/375: all 10 styles open, trigger types render, open/close via button, Escape, overlay; auto (#13) opens itself; editor shows 13 triggers, nothing inline.
+  Note (not style): auto/scroll/exit modals have no visible placeholder in the editor, so their content cannot be previewed there.
+- [x] `raw-addons-advanced-toggle` — Advanced Toggle (pro) — 10 blocks: layout ×10
+  Tested with items carrying icons + badges (settings JSON) at 1300/768/375 + editor; click/Enter toggle verified (multi=no closes siblings).
+  Fixed: no script existed — items could never open/close. Added pro `src/js/elementor-features/modules/advanced-toggle.js`, registered in `WidgetAssets::JS_FILES` and `elementor-features/index.js`.
+  Fixed: pro `_advanced-toggle.scss` — +/− and item icons are Elementor inline SVGs with no size (0px wide); now 1em + currentColor.
+  Fixed: layout-7 timeline dots were clipped by the base `.at-item{overflow:hidden}` and off the rail; now on the rail, level with the title; ≤767 indent trimmed so titles don't wrap.
+- [x] `raw-addons-content-switcher` — Content Switcher (pro) — 10 blocks: layout ×10
+  Was non-functional: PHP renders `.cs-toggle`/`.cs-knob`/`.cs-label-a|b`/`.cs-panel-a|b` + `.is-b` on the wrapper (the style controls key on these), but JS + SCSS targeted `.cs-switch`, `.cs-btn[data-panel]`, `[data-label]` — nothing toggled, switch unstyled.
+  Fixed: pro `content-switcher.js` + `_content-switcher.scss` rewritten for the PHP markup; labels are clickable (role=button, aria-pressed); styles 2/5/7 are segmented (labels are the buttons, switch hidden); knob travels by `left` from CSS vars so a custom Switch Width keeps it aligned.
+  Fixed: `ContentSwitcher.php` — Off/On colour + Switch Width defaults (#ccc/#6c63ff/56) applied to every style and flattened 3/6/9/10 into one grey track; defaults removed.
+  Verified both states for all 10 at 1300/768/375 + editor. Not chased (non-style): template panels check `function_exists('Elementor\Plugin')` — a class — so "template" content never renders.
+- [x] `raw-addons-horizontal-timeline` — Horizontal Timeline (pro) — 10 blocks: layout ×10
+  All in pro, verified 1300/768/375 + editor + next-arrow scroll (progress 20%→42%, prev enables):
+  Fixed `_horizontal-timeline.scss`: track sat at 50% of the box, striking through titles while dots floated above — now at the dot row's centre via `--htl-pad`/`--htl-dot-h`; 80px empty padding → 1.5rem.
+  Fixed: layout-4 (alternate) had top/bottom halves reversed and dots off the line — now a 1fr/dot/1fr grid, every dot on one centre line.
+  Fixed: nav arrows white-on-white 15×30px ovals (Astra button rules) — reset; aligned with the track.
+  Fixed: layout-2 Progress Bar never filled — `horizontal-timeline.js` sets `--htl-progress` from scroll; also init guard + resize update.
+  Fixed: layout-10 cards (200px in 200px columns) touched — gutter.
+  Fixed `HorizontalTimeline.php`: Dot Color/Dot Size defaults applied to every style and flattened 5/7/8/10 — defaults removed.
+- [x] `raw-addons-business-hour` — Business Hour (pro) — 10 blocks: layout ×10
+  Verified 10 layouts at 1300/768/375 + editor (10 widgets, 70 rows).
+  Fixed `BusinessHour.php`: Today BG (#eff6ff) + Closed Color defaults applied to every style — layout-7's today row was white-on-pale (blank), layout-9's light-on-pale; defaults removed so styles own them.
+  Fixed `_business-hour.scss` layout-8: the clock icon took the first flex slot, so space-between centred the day name; day now pushed left, today row tinted.
+  Not chased (non-style): "today" uses `gmdate('N')`, i.e. UTC, not the site timezone — wrong day near midnight.
