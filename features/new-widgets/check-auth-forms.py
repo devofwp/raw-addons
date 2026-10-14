@@ -26,6 +26,8 @@ import sys
 
 # .../<plugin>/features/new-widgets/check-auth-forms.py -> .../<plugin>
 PLUGIN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Registration and Password Reset moved to the pro plugin; their widget and template live there.
+PRO = os.path.join(os.path.dirname(PLUGIN), 'raw-addons-pro')
 
 
 def find_wp(argv):
@@ -91,6 +93,7 @@ FORMS = {
     },
     'registration': {
         'template': 'templates/elementor/registration-form/default.php',
+        'root': PRO,
         'endpoint': 'app/Ajax/RegisterAjax.php',
         'fields': ['user_login', 'user_email', 'redirect_to'],
         'hooks': ["register_form", "registration_redirect"],
@@ -98,6 +101,7 @@ FORMS = {
     },
     'password reset': {
         'template': 'templates/elementor/password-reset/default.php',
+        'root': PRO,
         'endpoint': 'app/Ajax/PasswordResetAjax.php',
         'fields': ['user_login', 'pass1', 'pass2', 'rp_key'],
         'hooks': ["lostpassword_form", "validate_password_reset"],
@@ -127,7 +131,7 @@ core_hook_sources = (
 )
 
 for label, form in FORMS.items():
-    tpl = read(form['template'])
+    tpl = read(form['template'], form.get('root', PLUGIN))
     raw = read(form['endpoint'])
     code = strip_php_comments(raw)
     names = field_names(tpl)
@@ -257,8 +261,8 @@ for label, form in FORMS.items():
 
 # The widgets validate too — not instead of the endpoint, but so a mistyped URL
 # never reaches the page in the first place.
-for widget in ('LoginForm.php', 'RegistrationForm.php', 'PasswordReset.php'):
-    src = strip_php_comments(read('app/Elementor/Widgets/' + widget))
+for widget, root in (('LoginForm.php', PLUGIN), ('RegistrationForm.php', PRO), ('PasswordReset.php', PRO)):
+    src = strip_php_comments(read('app/Elementor/Widgets/' + widget, root))
     if 'redirect_url' in src or 'link_url' in src:
         check('wp_validate_redirect(' in src,
               "%s: a URL control is not validated in the widget" % widget)
@@ -274,7 +278,7 @@ check("AuthFns::HONEYPOT" in honeypot, "the honeypot partial does not use the co
 for label in ('registration', 'password reset'):
     code = strip_php_comments(read(FORMS[label]['endpoint']))
     check('honeypot_tripped()' in code, "%s: the endpoint does not check the honeypot" % label)
-    tpl = read(FORMS[label]['template'])
+    tpl = read(FORMS[label]['template'], FORMS[label].get('root', PLUGIN))
     check('auth-parts/honeypot' in tpl, "%s: the template does not render the honeypot" % label)
 
 # -----------------------------------------------------------------------------
@@ -283,13 +287,13 @@ for label in ('registration', 'password reset'):
 # -----------------------------------------------------------------------------
 
 js = read('src/js/elementor-features/modules/auth-form.js')
-templates = ''.join(read(f['template']) for f in FORMS.values())
+templates = ''.join(read(f['template'], f.get('root', PLUGIN)) for f in FORMS.values())
 
 for attr in sorted(set(re.findall(r"getAttribute\(\s*'(data-raf-[a-z-]+)'", js))):
     check(attr in templates, "%s is read by the module but no account template emits it" % attr)
 
 for label, form in FORMS.items():
-    check('raw-addons-auth-scope' in read(form['template']),
+    check('raw-addons-auth-scope' in read(form['template'], form.get('root', PLUGIN)),
           "%s: the wrapper does not carry raw-addons-auth-scope" % label)
 
 registry = read('app/Managers/WidgetRegistry.php')

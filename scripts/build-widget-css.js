@@ -35,6 +35,11 @@ const ROOT      = rootArg
 const BLOCKS    = path.join( ROOT, 'src/sass/blocks' );
 const OUT_DIR   = path.join( ROOT, 'assets/css/widgets' );
 const LOAD_PATH = path.join( ROOT, 'src/sass' );
+// When compiling another plugin (the pro one), fall back to this plugin's
+// partials so a widget moved free → pro can keep @use-ing the shared
+// components instead of carrying a copy of them.
+const OWN_SASS   = path.resolve( __dirname, '../src/sass' );
+const LOAD_PATHS = LOAD_PATH === OWN_SASS ? [ LOAD_PATH ] : [ LOAD_PATH, OWN_SASS ];
 
 if ( ! fs.existsSync( BLOCKS ) ) {
 	process.stderr.write( `Widget CSS: no blocks directory at ${ BLOCKS }\n` );
@@ -65,7 +70,7 @@ for ( const file of files ) {
 
 	try {
 		const result = sass.compile( input, {
-			loadPaths:              [ LOAD_PATH ],
+			loadPaths:              LOAD_PATHS,
 			style:                  isDev ? 'expanded' : 'compressed',
 			sourceMap:              isDev,
 			sourceMapIncludeSources: isDev,

@@ -456,6 +456,7 @@ eval( 'namespace Elementor; class Plugin { public static $instance; }' );
 ];
 
 $plugin = dirname( __DIR__, 2 );
+$pro    = dirname( $plugin ) . '/raw-addons-pro'; // widget, default template and SCSS moved to pro; comments.php stays
 
 define( 'RAW_ADDONS_BASE_DIR', $plugin . '/' );
 
@@ -549,7 +550,7 @@ function render_widget( array $settings = [] ): string {
 
 	extract( array_merge( $defaults, $settings ) ); // phpcs:ignore
 	ob_start();
-	include dirname( __DIR__, 2 ) . '/templates/elementor/post-comments/default.php';
+	include dirname( __DIR__, 3 ) . '/raw-addons-pro/templates/elementor/post-comments/default.php';
 
 	return (string) ob_get_clean();
 }
@@ -896,13 +897,13 @@ function scss_code( string $file ): string {
 	return preg_replace( '#^\s*//.*$#m', '', $s );
 }
 
-$widget   = php_code( $plugin . '/app/Elementor/Widgets/PostComments.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
-$tpl      = php_code( $plugin . '/templates/elementor/post-comments/default.php' );
+$widget   = php_code( $pro . '/app/Elementor/Widgets/PostComments.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
+$tpl      = php_code( $pro . '/templates/elementor/post-comments/default.php' );
 $bundled  = php_code( $plugin . '/templates/elementor/post-comments/comments.php' );
 $helper   = php_code( $plugin . '/app/Helper/PostCommentsFns.php' );
 $scope    = php_code( $plugin . '/app/Helper/CommentScope.php' );
 $woo      = php_code( $plugin . '/app/Helper/WooFns.php' );
-$scss     = scss_code( $plugin . '/src/sass/blocks/_post-comments.scss' );
+$scss     = scss_code( $pro . '/src/sass/blocks/_post-comments.scss' );
 
 /** Option keys of one control, read from the widget source. */
 function control_options( string $src, string $id ): array {

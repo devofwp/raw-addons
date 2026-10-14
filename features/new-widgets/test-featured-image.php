@@ -230,7 +230,8 @@ eval( 'namespace Elementor; class Plugin { public static $instance; }' );
 ];
 
 $plugin   = dirname( __DIR__, 2 );
-$template = $plugin . '/templates/elementor/featured-image/default.php';
+$pro      = dirname( $plugin ) . '/raw-addons-pro'; // widget, template and SCSS moved to pro
+$template = $pro . '/templates/elementor/featured-image/default.php';
 
 require $plugin . '/app/Helper/LinkFns.php';
 require $plugin . '/app/Helper/PostFns.php';
@@ -491,10 +492,10 @@ function scss_code( string $file ): string {
 	return preg_replace( '#^\s*//.*$#m', '', $s );
 }
 
-$widget = php_code( $plugin . '/app/Elementor/Widgets/FeaturedImage.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
+$widget = php_code( $pro . '/app/Elementor/Widgets/FeaturedImage.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
 $tpl    = php_code( $template );
 $helper = php_code( $plugin . '/app/Helper/FeaturedImageFns.php' );
-$scss   = scss_code( $plugin . '/src/sass/blocks/_featured-image.scss' );
+$scss   = scss_code( $pro . '/src/sass/blocks/_featured-image.scss' );
 
 /** Option keys of one control, read from the widget source. */
 function control_options( string $src, string $id ): array {

@@ -31,6 +31,8 @@ from pathlib import Path
 
 PLUGIN_DIR = Path(__file__).resolve().parents[2]
 CSS_DIR = PLUGIN_DIR / 'assets' / 'css' / 'widgets'
+# Widgets moved to the pro plugin show up as deleted SCSS here; their CSS is built there.
+PRO_CSS_DIR = PLUGIN_DIR.parent / 'raw-addons-pro' / 'assets' / 'css' / 'widgets'
 
 
 def changed_slugs():
@@ -129,7 +131,7 @@ def main():
     hosts_checked = 0
     files_checked = 0
 
-    for path in sorted(CSS_DIR.glob('*.css')):
+    for path in sorted(CSS_DIR.glob('*.css')) + sorted(PRO_CSS_DIR.glob('*.css')):
         if path.name.endswith('-rtl.css'):
             continue
         if slugs is not None and path.stem not in slugs:

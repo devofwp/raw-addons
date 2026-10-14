@@ -233,7 +233,8 @@ eval( 'namespace Elementor; class Plugin { public static $instance; }' );
 ];
 
 $plugin   = dirname( __DIR__, 2 );
-$template = $plugin . '/templates/elementor/post-content/default.php';
+$pro      = dirname( $plugin ) . '/raw-addons-pro'; // widget, template and SCSS moved to pro
+$template = $pro . '/templates/elementor/post-content/default.php';
 
 require $plugin . '/app/Helper/PostFns.php';
 require $plugin . '/app/Helper/PostContentFns.php';
@@ -465,10 +466,10 @@ function scss_code( string $file ): string {
 	return preg_replace( '#^\s*//.*$#m', '', $s );
 }
 
-$widget = php_code( $plugin . '/app/Elementor/Widgets/PostContent.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
+$widget = php_code( $pro . '/app/Elementor/Widgets/PostContent.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
 $tpl    = php_code( $template );
 $helper = php_code( $plugin . '/app/Helper/PostContentFns.php' );
-$scss   = scss_code( $plugin . '/src/sass/blocks/_post-content.scss' );
+$scss   = scss_code( $pro . '/src/sass/blocks/_post-content.scss' );
 
 preg_match( "/add_control\(\s*'post_source'.*?'options'\s*=>\s*\[(.*?)\n\t{4}\]/s", $widget, $m );
 preg_match_all( "/^\t{5}'([a-z0-9]+)'\s*=>/m", $m[1] ?? '', $k );

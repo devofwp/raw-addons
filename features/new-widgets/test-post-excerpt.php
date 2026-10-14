@@ -208,7 +208,8 @@ add_filter( 'get_the_excerpt', 'wp_trim_excerpt', 10, 2 );
 add_filter( 'the_excerpt', 'wpautop' );
 
 $plugin   = dirname( __DIR__, 2 );
-$template = $plugin . '/templates/elementor/post-excerpt/default.php';
+$pro      = dirname( $plugin ) . '/raw-addons-pro'; // widget, template and SCSS moved to pro
+$template = $pro . '/templates/elementor/post-excerpt/default.php';
 
 require $plugin . '/app/Helper/HookScope.php';
 require $plugin . '/app/Helper/LinkFns.php';
@@ -487,10 +488,10 @@ function scss_code( string $file ): string {
 	return preg_replace( '#^\s*//.*$#m', '', $s );
 }
 
-$widget = php_code( $plugin . '/app/Elementor/Widgets/PostExcerpt.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
-$tpl    = php_code( $template ) . php_code( $plugin . '/templates/elementor/post-excerpt/more-link.php' );
+$widget = php_code( $pro . '/app/Elementor/Widgets/PostExcerpt.php' ) . php_code( $plugin . '/app/Elementor/FieldsTraits/PostSourceTrait.php' );
+$tpl    = php_code( $template ) . php_code( $pro . '/templates/elementor/post-excerpt/more-link.php' );
 $helper = php_code( $plugin . '/app/Helper/PostExcerptFns.php' );
-$scss   = scss_code( $plugin . '/src/sass/blocks/_post-excerpt.scss' );
+$scss   = scss_code( $pro . '/src/sass/blocks/_post-excerpt.scss' );
 
 /** Option keys of one control, read from the widget source. */
 function control_options( string $src, string $id ): array {

@@ -296,52 +296,22 @@ class WidgetRegistry {
 			'PromoBox'                => 'promo-box',
 			'ComparisonTable'         => 'comparison-table',
 			'PriceMenu'               => 'price-menu',
-			'AdvancedPricingTable'    => 'advanced-pricing-table',
 			'PricingTablePro'         => 'pricing-table-pro',
 			'AdvancedComparisonTable' => 'advanced-comparison-table',
 			'BarChart'                => 'bar-chart',
-			'LineChart'               => 'line-chart',
 			'PieDoughnutChart'        => 'pie-doughnut-chart',
-			'PolarAreaChart'          => 'polar-area-chart',
-			'RadarChart'              => 'radar-chart',
 			'SocialIcon'              => 'social-icon',
 			'SocialShare'             => 'social-share',
-			'InstagramFeed'           => 'instagram-feed',
 			'TwitterXFeed'            => 'twitter-x-feed',
-			'FacebookFeed'            => 'facebook-feed',
-			'TwitterCarousel'         => 'twitter-carousel',
 			'ProductGrid'             => 'product-grid',
 			'ProductCarousel'         => 'product-carousel',
 			'ProductCategoryGrid'     => 'product-category-grid',
 			'ProductAddToCart'        => 'product-add-to-cart',
 			'MiniCart'                => 'mini-cart',
-			'SideCart'                => 'side-cart',
-			'ProductFilters'          => 'product-filters',
-			'ProductQuickView'        => 'product-quick-view',
-			'Wishlist'                => 'wishlist',
-			'ProductCompare'          => 'product-compare',
-			'CartPage'                => 'cart-page',
-			'Checkout'                => 'checkout',
-			'MyAccount'               => 'my-account',
-			'ProductData'             => 'product-data',
-			'ProductImages'           => 'product-images',
-			'ProductReviews'          => 'product-reviews',
-			'ProductTabs'             => 'product-tabs',
-			'ProductRelated'          => 'product-related',
 			'LoginForm'               => 'login-form',
-			'RegistrationForm'        => 'registration-form',
-			'PasswordReset'           => 'password-reset',
 			'SearchForm'              => 'search-form',
 			'NavMenu'                 => 'nav-menu',
-			'MobileMenu'              => 'mobile-menu',
 			'SiteLogo'                => 'site-logo',
-			'PostTitle'               => 'post-title',
-			'PostContent'             => 'post-content',
-			'PostExcerpt'             => 'post-excerpt',
-			'FeaturedImage'           => 'featured-image',
-			'PostMeta'                => 'post-meta',
-			'AuthorBox'               => 'author-box',
-			'PostComments'            => 'post-comments',
 		] );
 
 		return self::$css_map;
@@ -383,12 +353,11 @@ class WidgetRegistry {
 			'PricingTablePro'   => 'pricing-table-pro',
 			'ProductAddToCart'  => 'product-add-to-cart',
 			'MiniCart'          => 'mini-cart',
-			'SideCart'          => 'side-cart',
-			'ProductFilters'    => 'product-filters',
 			// The card's optional quick-view button lives in the shared card
 			// partial, so every widget that renders a card needs the module —
 			// not only the standalone Quick View widget. It no-ops on a page
-			// with no trigger on it.
+			// with no trigger on it. Quick View, Wishlist and Compare are pro
+			// widgets now, but these modules stay here because free cards use them.
 			'ProductQuickView'  => 'product-quick-view',
 			'ProductGrid'       => 'product-quick-view',
 			'ProductCarousel'   => 'product-quick-view',
@@ -399,9 +368,6 @@ class WidgetRegistry {
 			// descriptions say.
 			'Wishlist'          => 'product-list',
 			'ProductCompare'    => 'product-list',
-			'CartPage'          => 'cart-page',
-			'ProductImages'     => 'product-images',
-			'ProductTabs'       => 'product-tabs',
 			// One module for the whole account-form family; leaving either widget
 			// enabled is what ships it, the same many-to-one shape the saved-list
 			// and chart widgets use.

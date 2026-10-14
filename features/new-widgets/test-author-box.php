@@ -312,7 +312,8 @@ eval(
 );
 
 $plugin   = dirname( __DIR__, 2 );
-$template = $plugin . '/templates/elementor/author-box/default.php';
+$pro      = dirname( $plugin ) . '/raw-addons-pro'; // widget, template and SCSS moved to pro
+$template = $pro . '/templates/elementor/author-box/default.php';
 
 require $plugin . '/app/Helper/LinkFns.php';
 require $plugin . '/app/Helper/PostFns.php';
@@ -719,10 +720,10 @@ function scss_code( string $file ): string {
 	return preg_replace( '#^\s*//.*$#m', '', $s );
 }
 
-$widget = php_code( $plugin . '/app/Elementor/Widgets/AuthorBox.php' );
+$widget = php_code( $pro . '/app/Elementor/Widgets/AuthorBox.php' );
 $tpl    = php_code( $template );
 $helper = php_code( $plugin . '/app/Helper/AuthorFns.php' );
-$scss   = scss_code( $plugin . '/src/sass/blocks/_author-box.scss' );
+$scss   = scss_code( $pro . '/src/sass/blocks/_author-box.scss' );
 
 /** Option keys of one control, read from the widget source. */
 function control_options( string $src, string $id ): array {

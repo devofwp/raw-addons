@@ -434,8 +434,9 @@ foreach ( [ 'current-menu-item', 'current-menu-ancestor', 'current-menu-parent' 
 echo "\nboth widgets carry the scope class the trait and the CSS key on\n";
 // -----------------------------------------------------------------------------
 
-foreach ( [ 'nav-menu', 'mobile-menu' ] as $slug ) {
-	$tpl = file_get_contents( $plugin . "/templates/elementor/$slug/default.php" );
+// Mobile Menu moved to the pro plugin; Nav Menu stays free.
+foreach ( [ 'nav-menu' => $plugin, 'mobile-menu' => dirname( $plugin ) . '/raw-addons-pro' ] as $slug => $root ) {
+	$tpl = file_get_contents( $root . "/templates/elementor/$slug/default.php" );
 	t( "$slug puts raw-addons-menu-scope on its wrapper", false !== strpos( $tpl, "'raw-addons-menu-scope'" ) );
 	t( "$slug renders through MenuFns::render_menu()", false !== strpos( $tpl, 'MenuFns::render_menu(' ) );
 	t( "$slug shows the editor notice when there is nothing", false !== strpos( $tpl, 'no_menu_notice()' ) );

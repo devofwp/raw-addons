@@ -40,6 +40,7 @@ import sys
 
 PLUGIN_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WIDGET_DIR = os.path.join(PLUGIN_DIR, "app", "Elementor", "Widgets")
+PRO_WIDGET_DIR = os.path.join(os.path.dirname(PLUGIN_DIR), "raw-addons-pro", "app", "Elementor", "Widgets")
 
 # Only `$this->` registrations — `$repeater->add_control` is a separate namespace.
 REGISTER_RE = re.compile(
@@ -193,6 +194,9 @@ def changed_widgets():
 def check(name):
     """Check one widget. Returns a list of problem strings."""
     path = os.path.join(WIDGET_DIR, name + ".php")
+    if not os.path.isfile(path):
+        # Widgets moved to the pro plugin show up here as deletions; check the pro copy.
+        path = os.path.join(PRO_WIDGET_DIR, name + ".php")
     if not os.path.isfile(path):
         return [f"{name}: no such widget file"]
 
