@@ -196,6 +196,7 @@ class ScriptController {
 					'nonce'      => wp_create_nonce( RawAddons()->nonceText ),
 					'assetsUrl'  => RAW_ADDONS_BASE_URL . 'assets',
 					'userName'   => wp_get_current_user()->display_name,
+					'version'    => RAW_ADDONS_VERSION,
 					'all_blocks' => self::get_all_raw_addons_blocks(),
 				]
 			);

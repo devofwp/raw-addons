@@ -56,40 +56,40 @@ Inventory of one widget: `./features/free-to-pro/inventory.sh <Class>`.
 
 ### Pricing — advanced variants
 - [x] `AdvancedPricingTable`
-- [ ] `PricingTablePro`
-- [ ] `AdvancedComparisonTable`
+- [x] `PricingTablePro`
+- [x] `AdvancedComparisonTable`
 
 ### Sliders — advanced variants
-- [ ] `AdvancedSlider`
-- [ ] `CreativeSlider`
-- [ ] `RemoteCarousel`
+- [x] `AdvancedSlider`
+- [x] `CreativeSlider`
+- [x] `RemoteCarousel`
 
 ### Image effects and galleries
-- [ ] `ImageStackGroup`
-- [ ] `ImageSwap`
-- [ ] `JustifiedGrid`
-- [ ] `MetroGrid`
-- [ ] `PhotoStack`
-- [ ] `SingleImageScroll`
+- [x] `ImageStackGroup`
+- [x] `ImageSwap`
+- [x] `JustifiedGrid`
+- [x] `MetroGrid`
+- [x] `PhotoStack`
+- [x] `SingleImageScroll`
 
 ### Scroll effects
-- [ ] `MultiScroll`
-- [ ] `ScrollSequence`
-- [ ] `ScrollTabs`
+- [x] `MultiScroll`
+- [x] `ScrollSequence`
+- [x] `ScrollTabs`
 
 ### Navigation / interaction
-- [ ] `OffCanvas`
-- [ ] `OnePageNav`
-- [ ] `LoopTab`
+- [x] `OffCanvas`
+- [x] `OnePageNav`
+- [x] `LoopTab`
 
 ### Buttons, typography, misc
-- [ ] `AnimatedLink`
-- [ ] `SuperButton`
-- [ ] `TitleTips`
-- [ ] `TableOfContent`
-- [ ] `AdvancedGoogleMap`
-- [ ] `AgeGate`
-- [ ] `LordIcon`
+- [x] `AnimatedLink`
+- [x] `SuperButton`
+- [x] `TitleTips`
+- [x] `TableOfContent`
+- [x] `AdvancedGoogleMap`
+- [x] `AgeGate`
+- [x] `LordIcon`
 
 ### Duplicate — remove from free only
 - [ ] `Particals` — pro already ships its own `Particals` class (same name, also

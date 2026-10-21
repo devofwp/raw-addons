@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useRef } from '@wordpress/element';
+import { createContext, useContext, useState, useCallback, useMemo } from '@wordpress/element';
 import { toast } from 'react-toastify';
 import { buildFormData } from '../utils';
 
@@ -21,10 +21,13 @@ export const SettingsProvider = ({ children }) => {
 		nonce,
 		assetsUrl,
 		userName,
+		version,
 	} = typeof rawaddonsAdminSettings !== 'undefined' ? rawaddonsAdminSettings : {};
 
 	const [settings, setSettings] = useState(initialSettings || {});
-	const savedSettingsRef = useRef(initialSettings || {});
+	// Last saved snapshot; held in state so the unsaved-changes UI re-renders
+	// as soon as a save lands.
+	const [savedSettings, setSavedSettings] = useState(initialSettings || {});
 	const [saving, setSaving] = useState(false);
 	const [refreshing, setRefreshing] = useState(false);
 
@@ -53,7 +56,7 @@ export const SettingsProvider = ({ children }) => {
 					setRefreshing(true);
 					setTimeout(() => window.location.reload(), 1500);
 				} else {
-					savedSettingsRef.current = { ...settings };
+					setSavedSettings({ ...settings });
 				}
 			}
 		} catch {
@@ -62,6 +65,28 @@ export const SettingsProvider = ({ children }) => {
 			setSaving(false);
 		}
 	};
+
+	// Any value that differs from the last saved snapshot. Defaults are not
+	// known here, so a never-saved key toggled off and on again still counts.
+	const isDirty = useMemo(() => {
+		const keys = new Set([
+			...Object.keys(settings),
+			...Object.keys(savedSettings),
+		]);
+		for (const key of keys) {
+			if (
+				JSON.stringify(settings[key] ?? null) !==
+				JSON.stringify(savedSettings[key] ?? null)
+			) {
+				return true;
+			}
+		}
+		return false;
+	}, [settings, savedSettings]);
+
+	const discardChanges = useCallback(() => {
+		setSettings({ ...savedSettings });
+	}, [savedSettings]);
 
 	const v = useCallback(
 		(key, fallback = '') => settings[key] ?? fallback,
@@ -78,6 +103,9 @@ export const SettingsProvider = ({ children }) => {
 				saving,
 				refreshing,
 				hasPro: hasPro || false,
+				isDirty,
+				discardChanges,
+				version: version || '',
 				assetsUrl: assetsUrl || '',
 				userName: userName || 'A',
 				ajaxUrl,

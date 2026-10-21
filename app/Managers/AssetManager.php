@@ -45,15 +45,31 @@ abstract class AssetManager {
 	/** How long (seconds) a regeneration lock is held before it is ignored. */
 	const LOCK_TTL = 30;
 
+	/** One merged file holding the enabled widgets' assets (default). */
+	const MODE_MERGED = 'merged';
+
+	/** One file per enabled widget. */
+	const MODE_SEPARATE = 'separate';
+
+	/**
+	 * One file holding every widget's assets, enabled or not. A fallback for
+	 * sites where the enabled-widget bundle misbehaves: it does not depend on
+	 * the widget toggles, so nothing a page renders can be missing from it.
+	 */
+	const MODE_FULL = 'full';
+
+	/** Settings key holding the asset mode. */
+	const MODE_SETTING = 'rawadd_asset_mode';
+
 	// -------------------------------------------------------------------------
 	// Contract
 	// -------------------------------------------------------------------------
 
-	/** Option key storing the signature of the current merged file. */
-	abstract protected function hash_option(): string;
+	/** Option key storing the signature of the merged file (merged mode). */
+	abstract protected function base_hash_option(): string;
 
-	/** Merged filename, e.g. `widgets.css`. */
-	abstract protected function merged_filename(): string;
+	/** Merged filename for merged mode, e.g. `widgets.css`. */
+	abstract protected function base_filename(): string;
 
 	/** Absolute path to a single widget's source asset. */
 	abstract protected function file_path( string $slug ): string;
@@ -64,26 +80,113 @@ abstract class AssetManager {
 	/** Slugs for every currently enabled widget that has a built asset. */
 	abstract public function get_enabled_slugs(): array;
 
+	/** Slugs for every widget that has a built asset, enabled or not. */
+	abstract public function get_all_slugs(): array;
+
 	// -------------------------------------------------------------------------
-	// Merge toggle
+	// Asset mode
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Whether enabled widgets' assets should be served as one merged file.
+	 * How widget assets are delivered: merged, separate or full.
 	 *
-	 * Off under SCRIPT_DEBUG so developers keep per-file source maps, and
-	 * controllable from the settings screen (`rawadd_merge_assets`) — an
-	 * unsaved setting means "on", which keeps existing installs merging.
+	 * Read from the settings screen (`rawadd_asset_mode`). Installs saved
+	 * before that setting existed keep what their old `rawadd_merge_assets`
+	 * toggle said, and an unsaved setting means merged.
+	 *
+	 * SCRIPT_DEBUG turns merged into separate so developers keep per-file
+	 * source maps. Full is left alone: it is chosen deliberately to work
+	 * around a broken merge, so it has to keep working while debugging one.
 	 */
-	public static function merge_enabled(): bool {
-		if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-			return false;
+	public static function asset_mode(): string {
+		$settings = WidgetRegistry::settings();
+		$mode     = $settings[ self::MODE_SETTING ] ?? '';
+
+		if ( ! in_array( $mode, [ self::MODE_MERGED, self::MODE_SEPARATE, self::MODE_FULL ], true ) ) {
+			$legacy_off = isset( $settings['rawadd_merge_assets'] ) && empty( $settings['rawadd_merge_assets'] );
+			$mode       = $legacy_off ? self::MODE_SEPARATE : self::MODE_MERGED;
 		}
 
-		$settings = WidgetRegistry::settings();
-		$enabled  = ! isset( $settings['rawadd_merge_assets'] ) || ! empty( $settings['rawadd_merge_assets'] );
+		if ( self::MODE_MERGED === $mode ) {
+			$debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
 
-		return (bool) apply_filters( 'raw_addons_merge_assets', $enabled );
+			if ( $debug || ! apply_filters( 'raw_addons_merge_assets', true ) ) {
+				$mode = self::MODE_SEPARATE;
+			}
+		}
+
+		$mode = (string) apply_filters( 'raw_addons_asset_mode', $mode );
+
+		return in_array( $mode, [ self::MODE_MERGED, self::MODE_SEPARATE, self::MODE_FULL ], true )
+			? $mode
+			: self::MODE_MERGED;
+	}
+
+	/**
+	 * Whether assets are served from a single bundle (merged or full mode).
+	 * Kept for anything calling the old API.
+	 */
+	public static function merge_enabled(): bool {
+		return self::MODE_SEPARATE !== self::asset_mode();
+	}
+
+	/**
+	 * Slugs the current mode serves: every built widget in full mode, the
+	 * enabled ones otherwise.
+	 *
+	 * @return string[]
+	 */
+	public function get_mode_slugs(): array {
+		return self::MODE_FULL === self::asset_mode()
+			? $this->get_all_slugs()
+			: $this->get_enabled_slugs();
+	}
+
+	/**
+	 * The full bundle gets its own file and signature, so switching modes
+	 * never serves the other mode's bundle while it is being rebuilt.
+	 */
+	protected function hash_option(): string {
+		return $this->base_hash_option() . ( self::MODE_FULL === self::asset_mode() ? '_full' : '' );
+	}
+
+	protected function merged_filename(): string {
+		$name = $this->base_filename();
+
+		return self::MODE_FULL === self::asset_mode()
+			? preg_replace( '/(\.[a-z]+)$/', '-full$1', $name )
+			: $name;
+	}
+
+	// -------------------------------------------------------------------------
+	// Bundle resolution
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Makes sure the bundle for the given slugs is current, rebuilding it when
+	 * the slug set or the built assets have changed.
+	 *
+	 * Returns its signature (the `?ver=` value), or null when the caller has
+	 * to fall back to the individual files for this request: another request
+	 * holds the rebuild lock, or the uploads directory is not writable.
+	 *
+	 * @param string[] $slugs
+	 */
+	protected function ensure_bundle( array $slugs ): ?string {
+		$signature = $this->signature( $slugs );
+
+		if ( $this->is_fresh( $signature ) ) {
+			return $signature;
+		}
+
+		if ( ! $this->acquire_lock() ) {
+			return null;
+		}
+
+		$built = $this->build( $slugs, $signature );
+		$this->release_lock();
+
+		return $built ? $signature : null;
 	}
 
 	// -------------------------------------------------------------------------
@@ -203,26 +306,40 @@ abstract class AssetManager {
 	public function regenerate(): void {
 		$this->flush();
 
-		foreach ( $this->merged_files() as $file ) {
-			if ( file_exists( $file ) ) {
-				@unlink( $file ); // phpcs:ignore
+		// Both bundles go, so neither can be served stale after a mode switch.
+		$dir  = trailingslashit( $this->upload_dir()['path'] );
+		$name = $this->base_filename();
+		$full = preg_replace( '/(\.[a-z]+)$/', '-full$1', $name );
+
+		foreach ( [ $name, $full ] as $file ) {
+			foreach ( $this->bundle_variants( $dir . $file ) as $path ) {
+				if ( file_exists( $path ) ) {
+					@unlink( $path ); // phpcs:ignore
+				}
 			}
 		}
 
-		delete_option( $this->hash_option() );
-		$this->release_lock();
+		foreach ( [ $this->base_hash_option(), $this->base_hash_option() . '_full' ] as $option ) {
+			delete_option( $option );
+			delete_transient( $option . '_lock' );
+		}
 
-		$slugs = $this->get_enabled_slugs();
+		if ( self::MODE_SEPARATE === self::asset_mode() ) {
+			return;
+		}
+
+		$slugs = $this->get_mode_slugs();
 		$this->build( $slugs, $this->signature( $slugs ) );
 	}
 
 	/**
-	 * Every file the merge owns; overridden by CssManager to add the RTL file.
+	 * Every file one bundle writes; overridden by CssManager to add the RTL
+	 * file.
 	 *
 	 * @return string[]
 	 */
-	protected function merged_files(): array {
-		return [ $this->merged_path() ];
+	protected function bundle_variants( string $path ): array {
+		return [ $path ];
 	}
 
 	/**

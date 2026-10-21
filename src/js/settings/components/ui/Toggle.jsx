@@ -1,16 +1,16 @@
-const Toggle = ({ id, checked, onChange, disabled = false }) => {
-	return (
-		<label className={`rawadd-toggle ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>
-			<input
-				type="checkbox"
-				id={id}
-				checked={checked}
-				onChange={(e) => onChange(e.target.checked)}
-				disabled={disabled}
-			/>
-			<span className="slider" />
-		</label>
-	);
-};
+const Toggle = ({ id, checked, onChange, disabled = false, label }) => (
+	<label className={`ra-switch ${disabled ? 'is-disabled' : ''}`}>
+		<input
+			type="checkbox"
+			role="switch"
+			id={id}
+			checked={checked}
+			onChange={(e) => onChange(e.target.checked)}
+			disabled={disabled}
+			aria-label={label}
+		/>
+		<span className="ra-switch-track" />
+	</label>
+);
 
 export default Toggle;

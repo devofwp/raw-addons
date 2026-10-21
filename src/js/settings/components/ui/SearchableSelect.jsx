@@ -8,6 +8,7 @@ const SearchableSelect = ({
 	options = [],
 	placeholder = 'Select...',
 	searchPlaceholder = 'Search...',
+	searchable = true,
 }) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [query, setQuery] = useState('');
@@ -25,10 +26,10 @@ const SearchableSelect = ({
 	}, []);
 
 	useEffect(() => {
-		if (isOpen && searchRef.current) {
+		if (isOpen && searchable && searchRef.current) {
 			searchRef.current.focus();
 		}
-	}, [isOpen]);
+	}, [isOpen, searchable]);
 
 	const filtered = query
 		? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
@@ -37,20 +38,23 @@ const SearchableSelect = ({
 	const selected = options.find((o) => o.value === value);
 
 	return (
-		<div ref={wrapperRef} className="relative inline-block w-full max-w-xs" id={id}>
+		<div ref={wrapperRef} className="ra-select" id={id}>
 			<button
 				type="button"
 				onClick={() => setIsOpen(!isOpen)}
-				className="w-full flex items-center justify-between !px-3 !py-2 rounded-lg border border-border text-sm bg-white cursor-pointer text-left"
+				className={`ra-select-trigger ${isOpen ? 'is-open' : ''}`}
+				aria-haspopup="listbox"
+				aria-expanded={isOpen}
 			>
-				<span className={selected ? 'text-title' : 'text-ink-400'}>
+				<span className={selected ? 'ra-select-value' : 'ra-select-placeholder'}>
 					{selected ? selected.label : placeholder}
 				</span>
-				<ChevronDown size={14} className="text-ink-400" />
+				<ChevronDown size={15} className="ra-select-chevron" />
 			</button>
 
 			{isOpen && (
-				<div className="absolute z-50 mt-1 w-full bg-white rounded-lg border border-border shadow-lg overflow-hidden">
+				<div className="ra-popover ra-select-menu" role="listbox">
+					{searchable && (
 					<div className="p-2 border-b border-border">
 						<div className="relative">
 							<Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-400" />
@@ -64,6 +68,7 @@ const SearchableSelect = ({
 							/>
 						</div>
 					</div>
+					)}
 					<div className="max-h-[200px] overflow-y-auto">
 						{filtered.length === 0 ? (
 							<div className="px-3 py-2 text-sm text-ink-400">No results</div>
@@ -77,10 +82,10 @@ const SearchableSelect = ({
 										setIsOpen(false);
 										setQuery('');
 									}}
-									className={`w-full flex items-center justify-between px-3 py-2 text-left text-sm border-none cursor-pointer transition-colors ${
-										option.value === value
-											? 'bg-primary-soft text-primary font-medium'
-											: 'text-ink-700 hover:bg-ink-50 bg-transparent'
+									role="option"
+									aria-selected={option.value === value}
+									className={`ra-select-option ${
+										option.value === value ? 'is-selected' : ''
 									}`}
 								>
 									{option.label}

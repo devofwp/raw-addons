@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { useSettings } from '../../context/SettingsContext';
 import Toggle from '../ui/Toggle';
 import SettingsField from '../ui/SettingsField';
+import Card from '../ui/Card';
+import ModuleManager from '../ModuleManager';
 import {
 	// Post & Blog
 	Grid3X3, SlidersHorizontal, LayoutGrid, FolderOpen, Search,
@@ -47,30 +48,9 @@ import {
 	Table, Code2, FileText, BookOpen, MapPin, Table2, Clock, Flag,
 	// ScrollTrigger
 	Eye, Image, ImageOff, PanelLeftOpen, Hash, PenTool,
-	// UI controls
-	CheckCircle2, XCircle, Monitor,
+	// UI
+	Blocks,
 } from 'lucide-react';
-
-const FILTER_OPTIONS = [
-	{ key: 'all', label: 'All' },
-	{ key: 'free', label: 'Free' },
-	{ key: 'pro', label: 'Pro' },
-];
-
-const matchesFilter = ( mod, filter ) => {
-	if ( filter === 'free' ) return ! mod.pro;
-	if ( filter === 'pro' ) return !! mod.pro;
-	return true;
-};
-
-const matchesSearch = ( mod, query ) => {
-	if ( ! query ) return true;
-	const q = query.toLowerCase();
-	return (
-		mod.label.toLowerCase().includes( q ) ||
-		mod.description.toLowerCase().includes( q )
-	);
-};
 
 const MODULE_GROUPS = [
 	{
@@ -415,12 +395,14 @@ const MODULE_GROUPS = [
 				label: 'Lord Icon',
 				description: 'Animated Lordicon lottie icons.',
 				icon: Cpu,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_age_gate',
 				label: 'Age Gate',
 				description: 'Age verification gate for restricted content.',
 				icon: ShieldCheck,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_calendly',
@@ -451,6 +433,7 @@ const MODULE_GROUPS = [
 				label: 'Title Tips',
 				description: 'Heading with tooltip and badge labels.',
 				icon: BadgeInfo,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_skill_bars',
@@ -536,12 +519,14 @@ const MODULE_GROUPS = [
 				label: 'Off Canvas',
 				description: 'Slide-in off-canvas sidebar panel.',
 				icon: PanelLeft,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_one_page_nav',
 				label: 'One Page Nav',
 				description: 'Sticky one-page scroll navigation dots.',
 				icon: Navigation,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_countdown',
@@ -566,6 +551,7 @@ const MODULE_GROUPS = [
 				label: 'Loop Tab',
 				description: 'Auto-rotating tab content loops.',
 				icon: Repeat,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_timeline',
@@ -644,12 +630,14 @@ const MODULE_GROUPS = [
 				label: 'Super Button',
 				description: 'Feature-rich button with sub-text.',
 				icon: Stars,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_animated_link',
 				label: 'Animated Link',
 				description: 'Stylish animated text links.',
 				icon: Link,
+				pro: true,
 			},
 		],
 	},
@@ -686,36 +674,42 @@ const MODULE_GROUPS = [
 				label: 'Image Swap',
 				description: 'Swap between two images on hover.',
 				icon: SwitchCamera,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_photo_stack',
 				label: 'Photo Stack',
 				description: 'Stacked photo cards with hover spread.',
 				icon: Layers3,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_single_image_scroll',
 				label: 'Single Image Scroll',
 				description: 'Long image that scrolls on hover.',
 				icon: Scroll,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_image_stack_group',
 				label: 'Image Stack Group',
 				description: 'Layered grouped image composition.',
 				icon: Layers,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_justified_grid',
 				label: 'Justified Grid',
 				description: 'Masonry-style justified image grid.',
 				icon: AlignJustify,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_metro_grid',
 				label: 'Metro Grid',
 				description: 'Metro-style tiles image layout.',
 				icon: Grid2X2,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_rotation_360',
@@ -741,12 +735,14 @@ const MODULE_GROUPS = [
 				label: 'Advanced Slider',
 				description: 'Feature-rich slider with animations.',
 				icon: GalleryVertical,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_creative_slider',
 				label: 'Creative Slider',
 				description: 'Slider with creative transition effects.',
 				icon: Flame,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_image_carousel',
@@ -771,6 +767,7 @@ const MODULE_GROUPS = [
 				label: 'Remote Carousel',
 				description: 'Carousel controlled by an external trigger.',
 				icon: RadioTower,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_marquee',
@@ -795,6 +792,7 @@ const MODULE_GROUPS = [
 				label: 'Particles',
 				description: 'Animated particle background effects.',
 				icon: Sparkles,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_text_scroll',
@@ -813,18 +811,21 @@ const MODULE_GROUPS = [
 				label: 'Multi Scroll',
 				description: 'Split-screen multi-panel scroll sections.',
 				icon: Split,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_scroll_tabs',
 				label: 'Scroll Tabs',
 				description: 'Scroll-driven tab navigation.',
 				icon: Rows2,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_scroll_sequence',
 				label: 'Scroll Sequence',
 				description: 'Frame-by-frame scroll sequence animation.',
 				icon: ArrowUpDown,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_sticky_video',
@@ -920,6 +921,7 @@ const MODULE_GROUPS = [
 				label: 'Pricing Table Pro',
 				description: 'Pro-style pricing table layout.',
 				icon: BadgeDollarSign,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_price_menu',
@@ -938,6 +940,7 @@ const MODULE_GROUPS = [
 				label: 'Advanced Comparison Table',
 				description: 'Advanced multi-column comparison table.',
 				icon: Columns,
+				pro: true,
 			},
 		],
 	},
@@ -1007,12 +1010,14 @@ const MODULE_GROUPS = [
 				label: 'Table of Content',
 				description: 'Auto-generated table of contents.',
 				icon: BookOpen,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_advanced_google_map',
 				label: 'Advanced Google Map',
 				description: 'Google Map with custom markers and styles.',
 				icon: MapPin,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_logo_grid',
@@ -1108,191 +1113,37 @@ const MODULE_GROUPS = [
 	},
 ];
 
-// Flatten all modules for enable/disable all logic
-const ALL_MODULES = MODULE_GROUPS.flatMap( ( group ) => group.modules );
+export const WIDGET_GROUPS = MODULE_GROUPS.map( ( group ) => ( {
+	...group,
+	items: group.modules,
+} ) );
 
 const WidgetsSettings = () => {
-	const { onChange, v, hasPro, settings, setSettings } = useSettings();
-	const [ filter, setFilter ] = useState( 'all' );
-	const [ search, setSearch ] = useState( '' );
-
-	const availableModules = ALL_MODULES.filter( ( mod ) => ! mod.pro || hasPro );
-	const enabledCount = availableModules.filter(
-		( mod ) => v( mod.key, '1' ) === '1'
-	).length;
-
-	const setAll = ( enabled ) => {
-		const updated = { ...settings };
-		availableModules.forEach( ( mod ) => {
-			updated[ mod.key ] = enabled ? '1' : '';
-		} );
-		setSettings( updated );
-	};
-
-	const filteredGroups = MODULE_GROUPS.map( ( group ) => ( {
-		...group,
-		modules: group.modules.filter(
-			( mod ) => matchesFilter( mod, filter ) && matchesSearch( mod, search )
-		),
-	} ) ).filter( ( group ) => group.modules.length > 0 );
+	const { onChange, v } = useSettings();
 
 	return (
-		<div className="space-y-6">
-			{/* Bulk Actions Bar */}
-			<div className="bg-white rounded-xl border border-border overflow-hidden">
-				<div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border bg-ink-50/40">
-					<div>
-						<h3 className="text-base font-semibold text-title mb-0.5">
-							Manage Widgets
-						</h3>
-						<p className="text-xs text-body m-0">
-							<span className="font-semibold text-primary">
-								{ enabledCount }
-							</span>{ ' ' }
-							of { availableModules.length } enabled
-						</p>
-					</div>
-					<div className="inline-flex items-center gap-1 p-1 rounded-lg bg-ink-100">
-						{ FILTER_OPTIONS.map( ( opt ) => (
-							<button
-								key={ opt.key }
-								type="button"
-								onClick={ () => setFilter( opt.key ) }
-								className={ `px-3 py-1.5 text-xs font-semibold rounded-md transition-all border-none ${ filter === opt.key
-									? 'bg-white text-title shadow-sm'
-									: 'text-body hover:text-title'
-								}` }
-							>
-								{ opt.label }
-							</button>
-						) ) }
-					</div>
-				</div>
-				<div className="flex items-center justify-between gap-3 px-6 py-3 flex-wrap">
-					<div className="relative flex-1 min-w-[200px]">
-						<Search
-							size={ 16 }
-							className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"
-						/>
-						<input
-							type="text"
-							value={ search }
-							onChange={ ( e ) => setSearch( e.target.value ) }
-							placeholder="Search widgets..."
-							className="w-full !pl-9 pr-3 py-2 text-sm rounded-lg border border-border bg-white text-title placeholder:text-ink-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
-						/>
-					</div>
-					<div className="inline-flex items-center gap-2">
-						<button
-							type="button"
-							onClick={ () => setAll( true ) }
-							className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-primary text-white hover:bg-primary/90 transition-colors border-none"
-						>
-							<CheckCircle2 size={ 16 } />
-							Enable All
-						</button>
-						<button
-							type="button"
-							onClick={ () => setAll( false ) }
-							className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-md bg-ink-100 text-title hover:bg-ink-200 transition-colors border-none"
-						>
-							<XCircle size={ 16 } />
-							Disable All
-						</button>
-					</div>
-				</div>
-			</div>
+		<div className="ra-stack">
+			<ModuleManager groups={ WIDGET_GROUPS } noun="widget" nounPlural="widgets" />
 
-			{/* Grouped Widgets */}
-			{ filteredGroups.map( ( group ) => (
-				<div
-					key={ group.label }
-					className="bg-white rounded-xl border border-border p-6"
-				>
-					<div className="section-heading">
-						<h3 className="text-base font-semibold text-title mb-1">
-							{ group.label }
-						</h3>
-						<p className="text-sm text-body mb-4">
-							{ group.description }
-						</p>
-					</div>
-
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-4">
-						{ group.modules.map( ( mod ) => {
-							const Icon = mod.icon;
-							const isPro = mod.pro && ! hasPro;
-							const isEnabled = ! isPro && v( mod.key, '1' ) === '1';
-
-							return (
-								<div
-									key={ mod.key }
-									className={ `group flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all ${ isPro
-										? 'border-border bg-white opacity-60'
-										: 'border-border bg-white hover:border-ink-300 hover:shadow-sm'
-									}` }
-								>
-									<div className="flex-shrink-0 text-ink-400 group-hover:text-ink-600 transition-colors">
-										<Icon size={ 36 } strokeWidth={ 1.4 } />
-									</div>
-									<div className="flex-1 min-w-0 flex items-center gap-1.5">
-										<span className="text-sm font-semibold text-title leading-tight">
-											{ mod.label }
-										</span>
-										{ mod.pro && (
-											<span className="text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">
-												Pro
-											</span>
-										) }
-										<Monitor size={ 13 } className="text-ink-300 flex-shrink-0 ml-0.5" />
-									</div>
-									<div className="flex-shrink-0">
-										<Toggle
-											id={ mod.key }
-											checked={ isEnabled }
-											disabled={ isPro }
-											onChange={ ( checked ) =>
-												onChange( mod.key, checked ? '1' : '' )
-											}
-										/>
-									</div>
-								</div>
-							);
-						} ) }
-					</div>
-				</div>
-			) ) }
-
-			{/* Gutenberg Blocks */}
-			<div className="bg-white rounded-xl border border-border p-6">
-				<div className="section-heading">
-					<h3 className="text-base font-semibold text-title mb-1">
-						Gutenberg Blocks
-					</h3>
-					<p className="text-sm text-body mb-4">
-						Enable or disable Gutenberg block editor support.
-					</p>
-				</div>
-
+			<Card
+				title="Gutenberg Blocks"
+				description="Block editor support for Raw Addons."
+				icon={ Blocks }
+			>
 				<SettingsField
 					label="Enable Gutenberg Blocks"
 					htmlFor="rawadd_gutenberg_blocks"
-					description="Toggle Gutenberg block editor support for raw addons items."
+					description="Register the Raw Addons blocks in the block editor."
 				>
 					<Toggle
 						id="rawadd_gutenberg_blocks"
-						checked={
-							v( 'rawadd_gutenberg_blocks', '1' ) === '1'
-						}
+						checked={ v( 'rawadd_gutenberg_blocks', '1' ) === '1' }
 						onChange={ ( checked ) =>
-							onChange(
-								'rawadd_gutenberg_blocks',
-								checked ? '1' : ''
-							)
+							onChange( 'rawadd_gutenberg_blocks', checked ? '1' : '' )
 						}
 					/>
 				</SettingsField>
-			</div>
+			</Card>
 		</div>
 	);
 };

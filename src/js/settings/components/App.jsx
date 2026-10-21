@@ -8,36 +8,69 @@ import {
 } from 'react-router-dom';
 import {
 	Save,
-	Loader2,
 	Lock,
 	ExternalLink,
 	Search,
 	LifeBuoy,
 	RefreshCw,
-	ChevronRight,
 	PanelLeftClose,
 	PanelLeftOpen,
 	Sparkles,
-	HelpCircle,
-	Home,
+	BookOpen,
+	ShieldCheck,
+	CornerDownLeft,
+	Undo2,
 } from 'lucide-react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 import { useSettings } from '../context/SettingsContext';
-import {
-	NAV_ITEMS,
-	NAV_GROUPS,
-	PAGE_META,
-	SEARCH_INDEX,
-} from '../utils';
+import { NAV_ITEMS, NAV_GROUPS, PAGE_META, SEARCH_INDEX } from '../utils';
 
 import GeneralSettings from './sections/GeneralSettings';
-import WidgetsSettings from './sections/WidgetsSettings';
-import ExtensionsSettings from './sections/ExtensionsSettings';
+import WidgetsSettings, { WIDGET_GROUPS } from './sections/WidgetsSettings';
+import ExtensionsSettings, { EXTENSION_GROUPS } from './sections/ExtensionsSettings';
 import PluginSettings from './sections/PluginSettings';
 import SetupWizard from './sections/SetupWizard';
 import LicenseSettings from './sections/LicenseSettings';
+import Button from './ui/Button';
+import Badge from './ui/Badge';
+import Logo from './ui/Logo';
+
+const UPGRADE_URL = 'https://www.devofwp.com/downloads/raw-addons-pro-wordpress/';
+const DOCS_URL = 'https://www.devofwp.com/docs/raw-addons/';
+const SUPPORT_URL = 'https://www.devofwp.com/contact/';
+
+const isMac =
+	typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+
+/** Converts `#rrggbb` to the `h, s%, l%` triple the CSS variables use. */
+const hexToHsl = (hex) => {
+	const r = parseInt(hex.slice(1, 3), 16) / 255;
+	const g = parseInt(hex.slice(3, 5), 16) / 255;
+	const b = parseInt(hex.slice(5, 7), 16) / 255;
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	const delta = max - min;
+	let h = 0;
+	let s = 0;
+	const l = (max + min) / 2;
+
+	if (delta !== 0) {
+		s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+		if (max === r) h = ((g - b) / delta) % 6;
+		else if (max === g) h = (b - r) / delta + 2;
+		else h = (r - g) / delta + 4;
+		h *= 60;
+		if (h < 0) h += 360;
+	}
+
+	return [
+		Math.round(h * 10) / 10,
+		Math.round(s * 1000) / 10,
+		Math.round(l * 1000) / 10,
+	];
+};
 
 const App = () => {
 	const navigate = useNavigate();
@@ -45,8 +78,18 @@ const App = () => {
 	const searchRef = useRef(null);
 	const searchInputRef = useRef(null);
 
-	const { settings, onChange, handleSave, saving, refreshing, hasPro, assetsUrl, userName } =
-		useSettings();
+	const {
+		settings,
+		v,
+		handleSave,
+		saving,
+		refreshing,
+		hasPro,
+		userName,
+		version,
+		isDirty,
+		discardChanges,
+	} = useSettings();
 
 	const [sidebarCollapsed, setSidebarCollapsed] = useState(
 		typeof window !== 'undefined' && window.innerWidth < 778
@@ -55,6 +98,8 @@ const App = () => {
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [searchHighlight, setSearchHighlight] = useState(-1);
 
+	const currentPath = location.pathname.replace(/^\//, '');
+
 	// Sync initial route.
 	useEffect(() => {
 		if (location.pathname === '/') {
@@ -62,50 +107,33 @@ const App = () => {
 		}
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-	// Scroll to top whenever the route changes.
+	// Scroll the content back to the top whenever the route changes.
 	useEffect(() => {
 		window.scrollTo({ top: 0 });
+		document
+			.querySelector('.settings-content-inner')
+			?.scrollTo({ top: 0 });
 	}, [location.pathname]);
 
-	// Live-update CSS variables when primary color changes.
+	// Live-update CSS variables when the primary color changes.
 	useEffect(() => {
 		const hex = settings.rawadd_primary_color;
-		if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+		const root = document.documentElement;
+		const vars = ['--primary', '--primary-dark', '--primary-light', '--primary-soft', '--ring'];
 
-		const r = parseInt(hex.slice(1, 3), 16) / 255;
-		const g = parseInt(hex.slice(3, 5), 16) / 255;
-		const b = parseInt(hex.slice(5, 7), 16) / 255;
-		const max = Math.max(r, g, b),
-			min = Math.min(r, g, b);
-		const delta = max - min;
-		let h = 0,
-			s = 0;
-		const l = (max + min) / 2;
-
-		if (delta !== 0) {
-			s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min);
-			if (max === r) h = ((g - b) / delta) % 6;
-			else if (max === g) h = (b - r) / delta + 2;
-			else h = (r - g) / delta + 4;
-			h *= 60;
-			if (h < 0) h += 360;
+		// No valid color (cleared, or discarded back to never-saved): drop the
+		// overrides so the stylesheet defaults apply again.
+		if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) {
+			vars.forEach((name) => root.style.removeProperty(name));
+			return;
 		}
 
-		const hR = Math.round(h * 10) / 10;
-		const sR = Math.round(s * 1000) / 10;
-		const lR = Math.round(l * 1000) / 10;
-		const root = document.documentElement;
-		root.style.setProperty('--primary', `${hR}, ${sR}%, ${lR}%`);
-		root.style.setProperty(
-			'--primary-dark',
-			`${hR}, ${sR}%, ${Math.max(0, lR - 5)}%`
-		);
-		root.style.setProperty(
-			'--primary-light',
-			`${hR}, ${sR}%, ${Math.min(100, lR + 10)}%`
-		);
-		root.style.setProperty('--primary-soft', `${hR}, ${sR}%, 97%`);
-		root.style.setProperty('--ring', `${hR}, ${sR}%, ${lR}%`);
+		const [h, s, l] = hexToHsl(hex);
+		root.style.setProperty('--primary', `${h}, ${s}%, ${l}%`);
+		root.style.setProperty('--primary-dark', `${h}, ${s}%, ${Math.max(0, l - 6)}%`);
+		root.style.setProperty('--primary-light', `${h}, ${s}%, ${Math.min(100, l + 10)}%`);
+		root.style.setProperty('--primary-soft', `${h}, ${s}%, 96%`);
+		root.style.setProperty('--ring', `${h}, ${s}%, ${l}%`);
 	}, [settings.rawadd_primary_color]);
 
 	// Close search on outside click.
@@ -119,20 +147,45 @@ const App = () => {
 		return () => document.removeEventListener('mousedown', handleClick);
 	}, []);
 
-	// Cmd+K keyboard shortcut to focus search.
+	// "/" focuses search (⌘K belongs to WordPress's command palette), ⌘S saves.
 	useEffect(() => {
 		const handleKeyDown = (e) => {
-			if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
 				e.preventDefault();
+				if (!saving) handleSave();
+				return;
+			}
+
+			const typing = e.target.closest?.(
+				'input, textarea, select, [contenteditable="true"]'
+			);
+			if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+				e.preventDefault();
+				setSearchOpen(true);
+				// Focus now so the next keystrokes land in the field; a
+				// collapsed sidebar has no field yet, so expand it first.
 				if (searchInputRef.current) {
 					searchInputRef.current.focus();
-					setSearchOpen(true);
+				} else {
+					setSidebarCollapsed(false);
+					setTimeout(() => searchInputRef.current?.focus(), 0);
 				}
 			}
 		};
 		document.addEventListener('keydown', handleKeyDown);
 		return () => document.removeEventListener('keydown', handleKeyDown);
-	}, []);
+	}, [saving, handleSave]);
+
+	// Warn before leaving the page with unsaved changes.
+	useEffect(() => {
+		if (!isDirty) return;
+		const onBeforeUnload = (e) => {
+			e.preventDefault();
+			e.returnValue = '';
+		};
+		window.addEventListener('beforeunload', onBeforeUnload);
+		return () => window.removeEventListener('beforeunload', onBeforeUnload);
+	}, [isDirty]);
 
 	// Auto-collapse sidebar when viewport drops below 778px.
 	useEffect(() => {
@@ -142,6 +195,21 @@ const App = () => {
 		window.addEventListener('resize', onResize);
 		return () => window.removeEventListener('resize', onResize);
 	}, []);
+
+	// Enabled / available counts shown next to the toggle pages.
+	const navCounts = useMemo(() => {
+		const count = (groups) => {
+			const items = groups
+				.flatMap((g) => g.items)
+				.filter((item) => !item.pro || hasPro);
+			const on = items.filter((item) => v(item.key, '1') === '1').length;
+			return `${on}/${items.length}`;
+		};
+		return {
+			widgets: count(WIDGET_GROUPS),
+			extensions: count(EXTENSION_GROUPS),
+		};
+	}, [v, hasPro]);
 
 	const searchResults = searchQuery.trim()
 		? SEARCH_INDEX.filter((item) =>
@@ -154,9 +222,16 @@ const App = () => {
 		setSearchQuery('');
 		setSearchOpen(false);
 		setSearchHighlight(-1);
+		searchInputRef.current?.blur();
 	};
 
 	const handleSearchKeyDown = (e) => {
+		if (e.key === 'Escape') {
+			setSearchOpen(false);
+			setSearchHighlight(-1);
+			e.currentTarget.blur();
+			return;
+		}
 		if (!searchOpen || searchResults.length === 0) return;
 
 		if (e.key === 'ArrowDown') {
@@ -169,124 +244,57 @@ const App = () => {
 			setSearchHighlight((prev) =>
 				prev > 0 ? prev - 1 : searchResults.length - 1
 			);
-		} else if (e.key === 'Enter' && searchHighlight >= 0) {
+		} else if (e.key === 'Enter') {
 			e.preventDefault();
-			handleSearchSelect(searchResults[searchHighlight].tab);
-		} else if (e.key === 'Escape') {
-			setSearchOpen(false);
-			setSearchHighlight(-1);
+			handleSearchSelect(
+				searchResults[Math.max(0, searchHighlight)].tab
+			);
 		}
 	};
 
-	// Derive breadcrumb from current route.
-	const breadcrumbs = useMemo(() => {
-		const currentPath = location.pathname.replace(/^\//, '');
-		const segments = [{ label: 'Raw Addons' }, { label: 'Settings' }];
-
-		for (const item of NAV_ITEMS) {
-			if (item.key === currentPath) {
-				segments.push({ label: item.label, active: true });
-				return segments;
-			}
-		}
-
-		const meta = PAGE_META[currentPath];
-		if (meta) {
-			segments.push({ label: meta.title, active: true });
-		}
-		return segments;
-	}, [location.pathname]);
-
-	// Derive page title and description.
-	const currentPageMeta = useMemo(() => {
-		const currentPath = location.pathname.replace(/^\//, '');
-		return PAGE_META[currentPath] || { title: 'Settings', description: '' };
-	}, [location.pathname]);
-
-	const SaveButton = () => (
-		<button
-			onClick={handleSave}
-			disabled={saving}
-			className="rawadd-save-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[14px] font-bold hover:bg-primary-dark transition-all disabled:opacity-50 border-none cursor-pointer flex-shrink-0"
-			style={{
-				boxShadow:
-					'0 1px 0 rgba(255,255,255,.15) inset, 0 4px 12px -2px hsla(var(--primary), 0.35)',
-			}}
-		>
-			{saving ? (
-				<Loader2 size={15} className="animate-spin" />
-			) : (
-				<Save size={15} />
-			)}
-			{saving ? 'Saving...' : 'Save Changes'}
-		</button>
-	);
+	const currentNav = NAV_ITEMS.find((item) => item.key === currentPath);
+	const pageMeta = PAGE_META[currentPath] || { title: 'Settings', description: '' };
 
 	return (
-		<div className="rawadd-settings min-h-screen bg-background">
+		<div
+			className={`rawadd-settings ${
+				sidebarCollapsed ? 'is-sidebar-collapsed' : ''
+			}`}
+		>
 			{/* ==================== SIDEBAR ==================== */}
-			<aside
-				className={`rawadd-sidebar ${sidebarCollapsed ? 'rawadd-sidebar--collapsed' : ''}`}
-			>
-
-
-				{/* Brand Header */}
-				{!sidebarCollapsed ? (
-					<div className="rawadd-brand">
-						<div
-							className="rawadd-brand-logo"
-							aria-hidden="true"
-						>
-							<div className="w-[40px] h-[40px] rounded-[10px] bg-primary flex items-center justify-center text-white font-bold text-lg">
-								F
-							</div>
+			<aside className="ra-sidebar" aria-label="Raw Addons settings">
+				<div className="ra-brand">
+					<Logo size={sidebarCollapsed ? 34 : 36} />
+					{!sidebarCollapsed && (
+						<div className="ra-brand-text">
+							<span className="ra-brand-name">Raw Addons</span>
+							<span className="ra-brand-meta">
+								<Badge tone={hasPro ? 'pro' : 'neutral'}>
+									{hasPro ? 'Pro' : 'Free'}
+								</Badge>
+								{version && <span>v{version}</span>}
+							</span>
 						</div>
-						<div className="min-w-0 flex-1">
-							<div className="text-[15px] font-bold text-ink-900 leading-tight tracking-tight">
-								Raw Addons
-							</div>
-							<div className="text-[12px] text-ink-400 font-medium mt-0.5">
-								Settings
-							</div>
-						</div>
-						<button
-							type="button"
-							onClick={() => setSidebarCollapsed(true)}
-							className="w-8 h-8 rounded-lg border border-ink-200 bg-white grid place-items-center cursor-pointer text-ink-500 hover:bg-ink-50 hover:text-ink-800 hover:border-ink-300 transition-all flex-shrink-0"
-							style={{
-								transitionTimingFunction: 'var(--ease)',
-							}}
-							aria-label="Collapse sidebar"
-							title="Collapse sidebar"
-						>
-							<PanelLeftClose size={16} />
-						</button>
-					</div>
-				) : (
-					<div className="flex flex-col items-center gap-2 py-4 border-b border-border flex-shrink-0">
-						<div className="w-9 h-9 rounded-[8px] bg-primary flex items-center justify-center text-white font-bold text-base">
-							F
-						</div>
-						<button
-							type="button"
-							onClick={() => setSidebarCollapsed(false)}
-							className="w-8 h-8 rounded-lg text-ink-700 hover:bg-ink-50 hover:text-ink-900 bg-transparent border-none cursor-pointer grid place-items-center transition-colors"
-							aria-label="Expand sidebar"
-							title="Expand sidebar"
-						>
+					)}
+					<button
+						type="button"
+						onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+						className="ra-icon-btn ra-collapse-btn"
+						aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+						title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+					>
+						{sidebarCollapsed ? (
 							<PanelLeftOpen size={16} />
-						</button>
-					</div>
-				)}
+						) : (
+							<PanelLeftClose size={16} />
+						)}
+					</button>
+				</div>
 
-				{/* Sidebar Search */}
 				{!sidebarCollapsed && (
-					<div className="rawadd-search" ref={searchRef}>
-						<div className="relative">
-							<Search
-								size={15}
-								className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"
-							/>
+					<div className="ra-sidebar-search" ref={searchRef}>
+						<div className="ra-search-field ra-search-field--sidebar">
+							<Search size={15} className="ra-search-field-icon" />
 							<input
 								ref={searchInputRef}
 								type="text"
@@ -298,41 +306,37 @@ const App = () => {
 								}}
 								onFocus={() => setSearchOpen(true)}
 								onKeyDown={handleSearchKeyDown}
-								placeholder="Search settings..."
-								className="rawadd-search-input !pl-[36px] !min-h-[36px] !rounded-[10px]"
+								placeholder="Search settings"
+								aria-label="Search settings"
 							/>
-							<span className="rawadd-search-kbd">
-								&#8984;K
-							</span>
+							<kbd className="ra-kbd">/</kbd>
 						</div>
 
-						{/* Search Dropdown */}
 						{searchOpen && searchQuery.trim() && (
-							<div className="absolute left-4 right-4 mt-1 bg-white rounded-lg border border-border shadow-lg z-50 overflow-hidden max-h-[360px] overflow-y-auto">
+							<div className="ra-popover ra-search-results" role="listbox">
 								{searchResults.length === 0 ? (
-									<div className="px-4 py-3 text-[14px] text-ink-400">
-										No settings found
+									<div className="ra-search-empty">
+										No settings match “{searchQuery}”
 									</div>
 								) : (
 									searchResults.map((item, idx) => (
 										<button
 											key={`${item.tab}-${idx}`}
-											onClick={() =>
-												handleSearchSelect(
-													item.tab
-												)
-											}
-											className={`w-full flex items-center justify-between px-4 py-2.5 text-left text-[14px] transition-colors border-none cursor-pointer ${
-												idx === searchHighlight
-													? 'bg-primary-soft text-primary'
-													: 'text-ink-700 hover:bg-ink-50 bg-transparent'
+											type="button"
+											role="option"
+											aria-selected={idx === searchHighlight}
+											onMouseEnter={() => setSearchHighlight(idx)}
+											onClick={() => handleSearchSelect(item.tab)}
+											className={`ra-search-result ${
+												idx === searchHighlight ? 'is-active' : ''
 											}`}
 										>
-											<span className="truncate">
-												{item.label}
-											</span>
-											<span className="text-[11px] text-ink-400 ml-3 flex-shrink-0">
+											<span className="truncate">{item.label}</span>
+											<span className="ra-search-result-tab">
 												{item.tabLabel}
+												{idx === searchHighlight && (
+													<CornerDownLeft size={12} />
+												)}
 											</span>
 										</button>
 									))
@@ -342,88 +346,41 @@ const App = () => {
 					</div>
 				)}
 
-				{/* Grouped Navigation */}
-				<nav
-					className={`flex-1 overflow-y-auto py-2 ${sidebarCollapsed ? 'px-2' : 'px-2.5'}`}
-				>
+				<nav className="ra-nav">
 					{NAV_GROUPS.map((group) => {
-						const groupItems = NAV_ITEMS.filter(
-							(item) => item.group === group
-						);
+						const groupItems = NAV_ITEMS.filter((item) => item.group === group);
 						if (groupItems.length === 0) return null;
 
 						return (
-							<div key={group} className="rawadd-nav-group">
+							<div key={group} className="ra-nav-group">
 								{!sidebarCollapsed && (
-									<div className="rawadd-nav-group-label">
-										{group}
-									</div>
+									<div className="ra-nav-group-label">{group}</div>
 								)}
-
 								{groupItems.map((tab) => {
 									const Icon = tab.icon;
-									const currentPath =
-										location.pathname.replace(
-											/^\//,
-											''
-										);
-									const isActive =
-										currentPath === tab.key;
+									const isActive = currentPath === tab.key;
+									const count = navCounts[tab.key];
 
 									return (
-										<div key={tab.key}>
-											<button
-												onClick={() =>
-													navigate(
-														`/${tab.key}`
-													)
-												}
-												title={
-													sidebarCollapsed
-														? tab.label
-														: undefined
-												}
-												className={`rawadd-nav-item w-full flex items-center font-medium h-[38px] text-left text-[14px] border-none rounded-lg mb-0.5 transition-all ${
-													sidebarCollapsed
-														? 'justify-center px-0'
-														: 'gap-[11px] px-3'
-												} cursor-pointer ${
-													isActive
-														? 'rawadd-nav-active bg-primary-soft text-primary'
-														: 'text-ink-700 hover:bg-ink-50 hover:text-ink-900 bg-transparent'
-												}`}
-												style={{
-													transitionTimingFunction:
-														'var(--ease)',
-												}}
-											>
-												<Icon
-													size={18}
-													className="flex-shrink-0"
-													style={{
-														opacity: isActive
-															? 1
-															: 0.85,
-													}}
-												/>
-												{!sidebarCollapsed && (
-													<>
-														<span className="flex-1 truncate">
-															{tab.label}
-														</span>
-														{tab.pro &&
-															!hasPro && (
-																<Lock
-																	size={
-																		12
-																	}
-																	className="text-amber-600 flex-shrink-0"
-																/>
-															)}
-													</>
-												)}
-											</button>
-										</div>
+										<button
+											key={tab.key}
+											type="button"
+											onClick={() => navigate(`/${tab.key}`)}
+											title={sidebarCollapsed ? tab.label : undefined}
+											aria-current={isActive ? 'page' : undefined}
+											className={`ra-nav-item ${isActive ? 'is-active' : ''}`}
+										>
+											<Icon size={17} strokeWidth={1.85} className="ra-nav-icon" />
+											{!sidebarCollapsed && (
+												<>
+													<span className="ra-nav-label">{tab.label}</span>
+													{count && <span className="ra-nav-count">{count}</span>}
+													{tab.pro && !hasPro && (
+														<Lock size={12} className="ra-nav-lock" />
+													)}
+												</>
+											)}
+										</button>
 									);
 								})}
 							</div>
@@ -431,184 +388,159 @@ const App = () => {
 					})}
 				</nav>
 
-				{/* Sidebar Footer -- Upgrade CTA */}
-				{!sidebarCollapsed && !hasPro && (
-					<div
-						className="px-3.5 py-3 border-t border-border flex-shrink-0"
-						style={{
-							background:
-								'linear-gradient(180deg, white, hsl(var(--muted)))',
-						}}
-					>
-						<a
-							href="https://www.devofwp.com/downloads/raw-addons-pro-wordpress/"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="rawadd-license-card no-underline"
-						>
-							<div className="rawadd-license-icon">
-								<Sparkles size={16} />
-							</div>
-							<div className="flex-1 min-w-0 relative z-[1]">
-								<div className="text-[12.5px] font-bold text-ink-900">
-									Upgrade to Pro
-								</div>
-								<div className="text-[11px] text-ink-500 font-medium mt-0.5">
-									Unlock all features
+				{!sidebarCollapsed && (
+					<div className="ra-sidebar-footer">
+						{hasPro ? (
+							<div className="ra-plan-card">
+								<span className="ra-plan-icon ra-plan-icon--success">
+									<ShieldCheck size={16} />
+								</span>
+								<div className="ra-plan-text">
+									<span className="ra-plan-title">Pro license active</span>
+									<span className="ra-plan-desc">All features unlocked</span>
 								</div>
 							</div>
-							<ExternalLink
-								size={13}
-								className="text-ink-400 relative z-[1] flex-shrink-0"
-							/>
-						</a>
+						) : (
+							<a
+								href={UPGRADE_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="ra-plan-card ra-plan-card--upgrade"
+							>
+								<span className="ra-plan-icon">
+									<Sparkles size={16} />
+								</span>
+								<div className="ra-plan-text">
+									<span className="ra-plan-title">Upgrade to Pro</span>
+									<span className="ra-plan-desc">Unlock every widget</span>
+								</div>
+								<ExternalLink size={13} className="ra-plan-arrow" />
+							</a>
+						)}
 					</div>
 				)}
 			</aside>
 
 			{/* ==================== MAIN AREA ==================== */}
 			<div className="rawadd-main-area">
-				{/* Header / Topbar */}
-				<header className="rawadd-header bg-white border-b border-border sticky z-50 !shadow-none">
-					<div className="flex items-center justify-between px-8 h-[63px]">
-						{/* Breadcrumb */}
-						<div className="rawadd-breadcrumb">
-							<Home size={14} />
-							{breadcrumbs.map((crumb, idx) => (
-								<span
-									key={idx}
-									className="flex items-center gap-2"
-								>
-									<ChevronRight
-										size={12}
-										className="text-ink-300"
-									/>
-									<span
-										className={
-											crumb.active ? 'here' : ''
-										}
-									>
-										{crumb.label}
-									</span>
-								</span>
-							))}
-						</div>
+				<header className="ra-topbar">
+					<nav className="ra-breadcrumb" aria-label="Breadcrumb">
+						<span>Raw Addons</span>
+						<span className="ra-breadcrumb-sep">/</span>
+						<span className="ra-breadcrumb-current">
+							{currentNav?.label || pageMeta.title}
+						</span>
+					</nav>
 
-						{/* Right Actions */}
-						<div className="flex items-center gap-2.5 ml-4 flex-shrink-0 ml-auto">
-							<a
-								href="https://www.devofwp.com/docs/raw-addons/"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="rawadd-icon-btn no-underline hidden md:grid"
-								title="Documentation"
-							>
-								<HelpCircle size={17} />
-							</a>
-
-							<a
-								href="https://www.devofwp.com/contact/"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="rawadd-icon-btn no-underline hidden md:grid"
-								title="Support"
-							>
-								<LifeBuoy size={17} />
-							</a>
-
-							<div className="rawadd-avatar">
-								{userName.charAt(0).toUpperCase()}
-							</div>
-						</div>
+					<div className="ra-topbar-actions">
+						{isDirty && (
+							<span className="ra-unsaved-pill">
+								<span className="ra-unsaved-dot" />
+								Unsaved changes
+							</span>
+						)}
+						<a
+							href={DOCS_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="ra-icon-btn ra-hide-sm"
+							title="Documentation"
+							aria-label="Documentation"
+						>
+							<BookOpen size={16} />
+						</a>
+						<a
+							href={SUPPORT_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="ra-icon-btn ra-hide-sm"
+							title="Support"
+							aria-label="Support"
+						>
+							<LifeBuoy size={16} />
+						</a>
+						<span className="ra-topbar-divider ra-hide-sm" />
+						<Button
+							variant="primary"
+							icon={Save}
+							loading={saving}
+							onClick={handleSave}
+							title={`Save changes (${isMac ? '⌘' : 'Ctrl'}+S)`}
+						>
+							{saving ? 'Saving…' : 'Save changes'}
+						</Button>
+						<span className="ra-avatar" title={userName}>
+							{(userName || 'A').charAt(0).toUpperCase()}
+						</span>
 					</div>
 				</header>
 
-				{/* Content Body */}
-				<div className="px-8 py-8 settings-content-inner">
-					{/* Page Header */}
-					<div className="rawadd-page-header">
-						<div>
-							<h1 className="rawadd-page-title">
-								{currentPageMeta.title}
-							</h1>
-							{currentPageMeta.description && (
-								<p className="rawadd-page-desc">
-									{currentPageMeta.description}
-								</p>
+				<div className="settings-content-inner">
+					<div className="ra-page">
+						<div className="ra-page-header">
+							<h1 className="ra-page-title">{pageMeta.title}</h1>
+							{pageMeta.description && (
+								<p className="ra-page-desc">{pageMeta.description}</p>
 							)}
 						</div>
-						<SaveButton />
-					</div>
 
-					{/* Main Content */}
-					<div className="flex gap-8">
-						<main className="flex-1 min-w-0">
+						<main className="ra-page-body">
 							<Routes>
-								<Route
-									path="/general"
-									element={<GeneralSettings />}
-								/>
-								<Route
-									path="/widgets"
-									element={<WidgetsSettings />}
-								/>
-								<Route
-									path="/extensions"
-									element={<ExtensionsSettings />}
-								/>
-								<Route
-									path="/plugin-settings"
-									element={<PluginSettings />}
-								/>
-								<Route
-									path="/setup-wizard"
-									element={<SetupWizard />}
-								/>
-								<Route
-									path="/license"
-									element={<LicenseSettings />}
-								/>
-								<Route
-									path="*"
-									element={
-										<Navigate
-											to="/general"
-											replace
-										/>
-									}
-								/>
+								<Route path="/general" element={<GeneralSettings />} />
+								<Route path="/widgets" element={<WidgetsSettings />} />
+								<Route path="/extensions" element={<ExtensionsSettings />} />
+								<Route path="/plugin-settings" element={<PluginSettings />} />
+								<Route path="/setup-wizard" element={<SetupWizard />} />
+								<Route path="/license" element={<LicenseSettings />} />
+								<Route path="*" element={<Navigate to="/general" replace />} />
 							</Routes>
-
-							{/* Bottom save button */}
-							<div className="mt-8 flex justify-end">
-								<SaveButton />
-							</div>
 						</main>
-
 					</div>
+
+					{isDirty && (
+						<div className="ra-savebar" role="status">
+							<span className="ra-savebar-text">
+								<span className="ra-unsaved-dot" />
+								You have unsaved changes
+							</span>
+							<div className="ra-savebar-actions">
+								<Button
+									variant="ghost"
+									icon={Undo2}
+									onClick={discardChanges}
+									disabled={saving}
+								>
+									Discard
+								</Button>
+								<Button
+									variant="primary"
+									icon={Save}
+									loading={saving}
+									onClick={handleSave}
+								>
+									{saving ? 'Saving…' : 'Save changes'}
+								</Button>
+							</div>
+						</div>
+					)}
 				</div>
 			</div>
 
 			<ToastContainer
 				position="bottom-right"
 				autoClose={3000}
-				hideProgressBar={false}
+				hideProgressBar
 				newestOnTop
 				closeOnClick
 				pauseOnHover
+				className="ra-toasts"
 			/>
 
 			{refreshing && (
-				<div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40">
-					<div className="bg-white rounded-2xl shadow-xl px-10 py-8 flex flex-col items-center gap-4 max-w-sm text-center">
-						<RefreshCw
-							size={36}
-							className="text-primary animate-spin"
-						/>
-						<p className="text-base font-medium text-title m-0">
-							Refreshing page to enable all features
-							properly...
-						</p>
+				<div className="ra-overlay">
+					<div className="ra-overlay-card">
+						<RefreshCw size={28} className="animate-spin ra-overlay-icon" />
+						<p>Reloading to apply your changes…</p>
 					</div>
 				</div>
 			)}

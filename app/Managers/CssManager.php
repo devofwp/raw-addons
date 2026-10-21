@@ -38,11 +38,11 @@ class CssManager extends AssetManager {
 	private $path_overrides = null;
 	private $url_overrides  = null;
 
-	protected function hash_option(): string {
+	protected function base_hash_option(): string {
 		return self::HASH_OPTION;
 	}
 
-	protected function merged_filename(): string {
+	protected function base_filename(): string {
 		return self::MERGED_FILENAME;
 	}
 
@@ -67,8 +67,8 @@ class CssManager extends AssetManager {
 		return preg_replace( '/\.css$/', '-rtl.css', $file );
 	}
 
-	protected function merged_files(): array {
-		return [ $this->merged_path(), $this->merged_rtl_path() ];
+	protected function bundle_variants( string $path ): array {
+		return [ $path, $this->rtl_variant( $path ) ];
 	}
 
 	protected function flush_local_caches(): void {
@@ -139,6 +139,24 @@ class CssManager extends AssetManager {
 		return array_keys( $slugs );
 	}
 
+	/**
+	 * CSS slugs for every widget whose compiled file exists on disk, enabled
+	 * or not — the content of the full bundle.
+	 *
+	 * @return string[]
+	 */
+	public function get_all_slugs(): array {
+		$slugs = [];
+
+		foreach ( WidgetRegistry::css_map() as $slug ) {
+			if ( ! isset( $slugs[ $slug ] ) && file_exists( $this->file_path( $slug ) ) ) {
+				$slugs[ $slug ] = true;
+			}
+		}
+
+		return array_keys( $slugs );
+	}
+
 	// -------------------------------------------------------------------------
 	// Merged-file management
 	// -------------------------------------------------------------------------
@@ -189,7 +207,7 @@ class CssManager extends AssetManager {
 	 * Kept for backwards compatibility with anything calling the old API.
 	 */
 	public function generate_merged_css(): bool {
-		$slugs = $this->get_enabled_slugs();
+		$slugs = $this->get_mode_slugs();
 		return $this->build( $slugs, $this->signature( $slugs ) );
 	}
 
@@ -209,40 +227,31 @@ class CssManager extends AssetManager {
 	/**
 	 * Enqueues widget CSS on the frontend and inside the Elementor preview.
 	 *
-	 * Serves the merged bundle when merging is on and the bundle is current,
-	 * rebuilding it first if the enabled-widget set or the built assets have
-	 * changed. Every other path falls back to the individual files so a page
-	 * is never rendered without its widget CSS.
+	 * Merged and full mode serve one bundle (the enabled widgets, or all of
+	 * them), rebuilding it first if its slug set or the built assets have
+	 * changed. Separate mode, and any request where the bundle cannot be
+	 * built, enqueue the individual files so a page is never rendered without
+	 * its widget CSS.
 	 */
 	public function enqueue(): void {
-		$slugs = $this->get_enabled_slugs();
+		$slugs = $this->get_mode_slugs();
 
 		if ( ! $slugs ) {
 			return;
 		}
 
-		if ( ! self::merge_enabled() ) {
+		if ( self::MODE_SEPARATE === self::asset_mode() ) {
 			$this->enqueue_individual( $slugs );
 			return;
 		}
 
-		$signature = $this->signature( $slugs );
+		// Losing the lock race, or an unwritable uploads dir, means the
+		// individual files carry this request.
+		$signature = $this->ensure_bundle( $slugs );
 
-		if ( ! $this->is_fresh( $signature ) ) {
-			// Losing the lock race, or an unwritable uploads dir, means the
-			// individual files carry this request.
-			if ( ! $this->acquire_lock() ) {
-				$this->enqueue_individual( $slugs );
-				return;
-			}
-
-			$built = $this->build( $slugs, $signature );
-			$this->release_lock();
-
-			if ( ! $built ) {
-				$this->enqueue_individual( $slugs );
-				return;
-			}
+		if ( null === $signature ) {
+			$this->enqueue_individual( $slugs );
+			return;
 		}
 
 		$use_rtl = is_rtl() && file_exists( $this->merged_rtl_path() );

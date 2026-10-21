@@ -51,11 +51,11 @@ class JsManager extends AssetManager {
 	private $url_overrides  = null;
 	private $always_on      = null;
 
-	protected function hash_option(): string {
+	protected function base_hash_option(): string {
 		return self::HASH_OPTION;
 	}
 
-	protected function merged_filename(): string {
+	protected function base_filename(): string {
 		return self::MERGED_FILENAME;
 	}
 
@@ -157,6 +157,25 @@ class JsManager extends AssetManager {
 		return array_keys( $slugs );
 	}
 
+	/**
+	 * JS slugs for every widget whose compiled file exists on disk, enabled
+	 * or not, preceded by the always-on extension slugs — the content of the
+	 * full bundle.
+	 *
+	 * @return string[]
+	 */
+	public function get_all_slugs(): array {
+		$slugs = [];
+
+		foreach ( array_merge( $this->always_on_slugs(), array_values( WidgetRegistry::js_map() ) ) as $slug ) {
+			if ( ! isset( $slugs[ $slug ] ) && file_exists( $this->file_path( $slug ) ) ) {
+				$slugs[ $slug ] = true;
+			}
+		}
+
+		return array_keys( $slugs );
+	}
+
 	// -------------------------------------------------------------------------
 	// Merged-file management
 	// -------------------------------------------------------------------------
@@ -204,7 +223,7 @@ class JsManager extends AssetManager {
 	 * Kept for backwards compatibility with anything calling the old API.
 	 */
 	public function generate_merged_js(): bool {
-		$slugs = $this->get_enabled_slugs();
+		$slugs = $this->get_mode_slugs();
 		return $this->build( $slugs, $this->signature( $slugs ) );
 	}
 
@@ -220,33 +239,23 @@ class JsManager extends AssetManager {
 	 * assets/js/elementor-features.js bundle.
 	 */
 	public function enqueue(): bool {
-		$slugs = $this->get_enabled_slugs();
+		$slugs = $this->get_mode_slugs();
 
 		// Nothing built yet → caller loads the legacy bundle.
 		if ( ! $slugs ) {
 			return false;
 		}
 
-		if ( ! self::merge_enabled() ) {
+		if ( self::MODE_SEPARATE === self::asset_mode() ) {
 			$this->enqueue_individual( $slugs );
 			return true;
 		}
 
-		$signature = $this->signature( $slugs );
+		$signature = $this->ensure_bundle( $slugs );
 
-		if ( ! $this->is_fresh( $signature ) ) {
-			if ( ! $this->acquire_lock() ) {
-				$this->enqueue_individual( $slugs );
-				return true;
-			}
-
-			$built = $this->build( $slugs, $signature );
-			$this->release_lock();
-
-			if ( ! $built ) {
-				$this->enqueue_individual( $slugs );
-				return true;
-			}
+		if ( null === $signature ) {
+			$this->enqueue_individual( $slugs );
+			return true;
 		}
 
 		wp_enqueue_script(
@@ -295,7 +304,7 @@ class JsManager extends AssetManager {
 	 * chunk-splitting, so it must keep its own chunk URLs.
 	 */
 	public function enqueue_particles(): void {
-		if ( ! WidgetRegistry::is_enabled( 'Particals' ) ) {
+		if ( self::MODE_FULL !== self::asset_mode() && ! WidgetRegistry::is_enabled( 'Particals' ) ) {
 			return;
 		}
 
