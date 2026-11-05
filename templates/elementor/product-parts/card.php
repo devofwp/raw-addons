@@ -233,9 +233,9 @@ foreach ( $list_configs as $rpl_list => $rpl_cfg ) {
 
 		<?php if ( 'yes' === ( $show_title ?? 'yes' ) ) : ?>
 			<?php $tag = ! empty( $title_tag ) ? $title_tag : 'h3'; ?>
-			<<?php echo esc_attr( $tag ); ?> class="rpg-title">
+			<<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $tag ) ); ?> class="rpg-title">
 				<a href="<?php echo esc_url( $permalink ); ?>"><?php echo esc_html( $_product->get_name() ); ?></a>
-			</<?php echo esc_attr( $tag ); ?>>
+			</<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $tag ) ); ?>>
 		<?php endif; ?>
 
 		<?php if ( 'yes' === ( $show_rating ?? 'yes' ) ) : ?>

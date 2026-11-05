@@ -3,14 +3,17 @@
 /**
  * Plugin Name: Raw Addons
  * Plugin URI: https://github.com/habibjh88/raw-addons
- * Description: RawAddons is a plugin for make a webpage easily
+ * Description: 60+ free Elementor widgets: post grids, sliders, pricing tables, WooCommerce product grids, login form and more.
  * Author: devofwp
+ * Author URI: https://devofwp.com/
  * Version: 4.1.1
+ * Requires at least: 6.5
+ * Requires PHP: 8.0
+ * Requires Plugins: elementor
  * Text Domain: raw-addons
  * Domain Path: /languages
- * Author URI: https://devofwp.com/
  * License: GPLv3
- * License URI: http://www.gnu.org/licenses/gpl-3.0.html
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
  * @package RAW_ADDONS
  */

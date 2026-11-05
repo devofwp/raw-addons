@@ -61,14 +61,14 @@ class PasswordResetFns {
 		// phpcs:disable WordPress.Security.NonceVerification -- a link from an
 		// email cannot carry a nonce; the key itself is the credential, and it
 		// is verified by check_password_reset_key() before anything is shown.
-		if ( self::ACTION !== ( $_GET['action'] ?? '' ) || empty( $_GET['key'] ) || empty( $_GET['login'] ) ) {
+		if ( self::ACTION !== sanitize_key( wp_unslash( $_GET['action'] ?? '' ) ) || empty( $_GET['key'] ) || empty( $_GET['login'] ) ) {
 			return;
 		}
 
 		$value = sprintf(
 			'%s:%s',
-			wp_unslash( $_GET['login'] ),
-			wp_unslash( $_GET['key'] )
+			sanitize_text_field( wp_unslash( $_GET['login'] ) ),
+			preg_replace( '/[^a-zA-Z0-9]/', '', sanitize_text_field( wp_unslash( $_GET['key'] ) ) ) // core reset keys are alphanumeric.
 		);
 		// phpcs:enable WordPress.Security.NonceVerification
 
@@ -84,15 +84,12 @@ class PasswordResetFns {
 	}
 
 	/**
-	 * The path the cookie is scoped to — the page the reset link points at,
-	 * and nothing else on the site.
+	 * The path the cookie is scoped to: the site's cookie path. The reset form posts to
+	 * admin-ajax.php, so a cookie scoped to the reset page would never reach the handler.
+	 * Using a constant (not REQUEST_URI) also means a crafted URL cannot break setcookie().
 	 */
 	private static function cookie_path(): string {
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
-
-		list( $path ) = explode( '?', $uri );
-
-		return $path ? $path : '/';
+		return defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/';
 	}
 
 	/**
@@ -108,7 +105,7 @@ class PasswordResetFns {
 	 * @return array{login: string, key: string}|null
 	 */
 	public static function pending(): ?array {
-		$cookie = $_COOKIE[ self::cookie_name() ] ?? '';
+		$cookie = isset( $_COOKIE[ self::cookie_name() ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::cookie_name() ] ) ) : '';
 
 		if ( is_string( $cookie ) && 0 < strpos( $cookie, ':' ) ) {
 			list( $login, $key ) = explode( ':', wp_unslash( $cookie ), 2 );
@@ -120,10 +117,10 @@ class PasswordResetFns {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification -- see stash_key().
-		if ( self::ACTION === ( $_GET['action'] ?? '' ) && ! empty( $_GET['key'] ) && ! empty( $_GET['login'] ) ) {
+		if ( self::ACTION === sanitize_key( wp_unslash( $_GET['action'] ?? '' ) ) && ! empty( $_GET['key'] ) && ! empty( $_GET['login'] ) ) {
 			return [
-				'login' => wp_unslash( $_GET['login'] ),
-				'key'   => wp_unslash( $_GET['key'] ),
+				'login' => sanitize_text_field( wp_unslash( $_GET['login'] ) ),
+				'key'   => preg_replace( '/[^a-zA-Z0-9]/', '', sanitize_text_field( wp_unslash( $_GET['key'] ) ) ),
 			];
 		}
 		// phpcs:enable WordPress.Security.NonceVerification

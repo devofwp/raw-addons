@@ -4,7 +4,6 @@ export function init() {
     $('.raw-addons-btn-ripple .raw-addons-btn').each(function () {
         const $btn = $(this);
 
-        console.log('ripple')
         $btn.on('mouseenter', function (e) {
             const offset = $btn.offset();
             const x = e.pageX - offset.left;

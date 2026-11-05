@@ -24,6 +24,8 @@
  *
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
@@ -36,11 +38,11 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
         <div class="<?php echo esc_attr( $col_class );?> blog-post-card">
             <div class="raw-addons-gallery-item">
                 <?php if( $gallery_link == 'file' ) { ?>
-                <a style="line-height: 0; display: block" class="image-link" href="<?php echo wp_get_attachment_url( $image['id'] ); ?>"
+                <a style="line-height: 0; display: block" class="image-link" href="<?php echo esc_url( wp_get_attachment_url( $image['id'] ) ); ?>"
                     <?php if( $open_lightbox == 'yes' ) { ?>
                    data-elementor-open-lightbox="yes"
                    data-elementor-lightbox-slideshow="1"
-                   data-elementor-lightbox-title="<?php echo get_the_title($image['id'] ); ?>" <?php } ?> >
+                   data-elementor-lightbox-title="<?php echo esc_attr( wp_strip_all_tags( get_the_title( $image['id'] ) ) ); ?>" <?php } ?> >
                 <?php } ?>
 
                 <?php echo wp_get_attachment_image( $image['id'], $thumbnail_size ); ?>
@@ -51,7 +53,7 @@ $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm
                 </a>
                 <?php } ?>
 	            <?php if( $gallery_display_caption == '' ) { ?>
-                <div class="raw-addons-caption-text raw-addons-gallery-caption"><?php echo wp_get_attachment_caption($image['id']); ?></div>
+                <div class="raw-addons-caption-text raw-addons-gallery-caption"><?php echo wp_kses_post( wp_get_attachment_caption( $image['id'] ) ); ?></div>
 	            <?php } ?>
             </div>
         </div>

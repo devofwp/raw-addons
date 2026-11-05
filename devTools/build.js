@@ -11,14 +11,43 @@ const distDir = path.join(packagePath, "dist");
 
 // Files/folders to include in final package
 const includes = [
+    "app",
     "assets",
-    "main",
     "languages",
+    "templates",
     "vendor",
-    "index.html",
-    "README.txt",
+    "views",
+    "index.php",
+    "readme.txt",
     `${packageSlug}.php`,
+    // Human-readable source of the compiled JS/CSS (required by WordPress.org).
+    "src",
+    "scripts",
+    "package.json",
+    "webpack.config.js",
+    "postcss.config.js",
 ];
+
+// Never shipped: unregistered/legacy widgets, their templates, maps and OS files.
+const excludes = [
+    "app/Elementor/Widgets/PostSliderSwiper.php",
+    "app/Elementor/Widgets/ProjectIsotope.php",
+    "app/Elementor/Widgets/Projects.php",
+    "app/Elementor/Widgets/Slider_BackUp.php",
+    "app/Elementor/Widgets/TeamOld.php",
+    "app/Elementor/Widgets/Test.php",
+    "app/Modules/Pagination.php",   // unused; calls an undefined rawadd_option()
+    "app/Utils/DynamicStyles.php",  // unused; calls an undefined rawadd_option()
+    "templates/elementor/post-slider",
+    "templates/elementor/project-isotope",
+    "templates/elementor/projects",
+    "templates/elementor/team",
+].map((rel) => path.join(packagePath, rel));
+
+const isExcluded = (src) =>
+    src.endsWith(".map") ||
+    path.basename(src) === ".DS_Store" ||
+    excludes.some((ex) => src === ex || src.startsWith(ex + path.sep));
 
 /**
  * Extract version from plugin main file
@@ -48,7 +77,8 @@ async function runPackage() {
     await fs.ensureDir(distDir);
 
     const destination = path.join(distDir, packageSlug);
-    await fs.ensureDir(destination);
+    // Start clean so files removed from the plugin never linger in the package.
+    await fs.emptyDir(destination);
 
     console.log(cliColor.cyan(`Packaging → ${destination}`));
 
@@ -58,7 +88,7 @@ async function runPackage() {
 
         try {
             await fs.copy(from, to, {
-                filter: (src) => !src.endsWith(".map"),
+                filter: (src) => !isExcluded(src),
             });
             console.log(cliColor.white(`=> ${emojic.smiley}  ${item} copied...`));
         } catch (err) {

@@ -1,28 +1,39 @@
 <?php
+/**
+ * Header & Footer Builder helpers: display-rule options and rule matching.
+ *
+ * @package raw-addons
+ */
 
 namespace RawAddons\Helper;
+
+defined( 'ABSPATH' ) || exit;
 
 class FnsBuilder {
 
 	/**
-	 * Get builder type options for metabox
-	 * @return mixed|null
+	 * Post type that stores header / footer templates.
+	 */
+	const POST_TYPE = 'elementor-raw_addons';
+
+	/**
+	 * Template ids per type, cached for the request.
+	 *
+	 * @var array
+	 */
+	private static $templates = [];
+
+	/**
+	 * Display-rule options for the template settings box, grouped.
+	 *
+	 * @return array [ group => [ 'label' => string, 'value' => [ rule => label ] ] ]
 	 */
 	public static function get_builder_type() {
-
-		$allPost = [
-			'post' => __( 'Post', 'raw-addons' ),
-			'page' => __( 'Post', 'raw-addons' ),
-		];
-		if ( defined( 'RAW_ADDONS_VERSION' ) ) {
-			$allPost = Fns::get_post_types();
-		}
-
 		$default_pages = [
 			'is_front_page' => __( 'Front Page', 'raw-addons' ),
 			'is_home'       => __( 'Blog / Posts Page', 'raw-addons' ),
-			'is_search'     => __( 'Search Page', 'raw-addons' ),
-			'is_archive'    => __( 'Archive', 'raw-addons' ),
+			'is_search'     => __( 'Search Results', 'raw-addons' ),
+			'is_archive'    => __( 'All Archives (any type)', 'raw-addons' ),
 			'is_404'        => __( '404 Page', 'raw-addons' ),
 		];
 
@@ -30,8 +41,8 @@ class FnsBuilder {
 			$default_pages['is_shop'] = __( 'WooCommerce Shop Page', 'raw-addons' );
 		}
 
-		$selection_options = [
-			'sitewide' => [
+		$options = [
+			'sitewide'      => [
 				'label' => __( 'Sitewide', 'raw-addons' ),
 				'value' => [
 					'sitewide-global'    => __( 'Entire Website', 'raw-addons' ),
@@ -39,163 +50,168 @@ class FnsBuilder {
 					'sitewide-archives'  => __( 'All Archives', 'raw-addons' ),
 				],
 			],
-
 			'default-pages' => [
-				'label' => __( 'Default Pages', 'raw-addons' ),
+				'label' => __( 'Special Pages', 'raw-addons' ),
 				'value' => $default_pages,
 			],
 		];
 
-
-		foreach ( $allPost as $post_type => $post_type_name ) {
-			$pTypeVal = [];
-			if ( $post_type === 'page' ) {
-				$pTypeVal['single|page'] = __( "All Pages", "raw-addons" );
+		foreach ( Fns::get_post_types() as $post_type => $post_type_name ) {
+			$values = [];
+			if ( 'page' === $post_type ) {
+				$values['single-page'] = __( 'All Pages', 'raw-addons' );
 			} else {
-				$pTypeVal = [
-					"single-$post_type"  => sprintf( __( 'All %s Single', 'raw-addons' ), $post_type_name ),
-					"archive-$post_type" => sprintf( __( 'All %s Archive', 'raw-addons' ), $post_type_name ),
-				];
-			}
-
-			$taxonomies = get_taxonomies( [
-				'object_type' => [ $post_type ]
-			], 'object' );
-
-			if ( $taxonomies ) {
-				foreach ( $taxonomies as $taxonomy ) {
-					if ( in_array( $taxonomy->name, [ 'post_format' ] ) ) {
-						continue;
-					}
-					$pTypeVal[ 'tax-' . $taxonomy->name ] = $taxonomy->label;
+				/* translators: %s: post type name. */
+				$values[ "single-$post_type" ] = sprintf( __( 'All %s Single', 'raw-addons' ), $post_type_name );
+				if ( 'post' === $post_type || get_post_type_archive_link( $post_type ) ) {
+					/* translators: %s: post type name. */
+					$values[ "archive-$post_type" ] = sprintf( __( 'All %s Archive', 'raw-addons' ), $post_type_name );
 				}
 			}
 
-			$selection_options[ $post_type ] = [
+			foreach ( get_object_taxonomies( $post_type, 'objects' ) as $taxonomy ) {
+				if ( 'post_format' === $taxonomy->name || ! $taxonomy->public ) {
+					continue;
+				}
+				$values[ 'tax-' . $taxonomy->name ] = $taxonomy->label;
+			}
+
+			$options[ $post_type ] = [
 				'label' => $post_type_name,
-				'value' => $pTypeVal,
+				'value' => $values,
 			];
-
 		}
 
-		/*//Custom Page / Post
-		$selection_options['custom'] = [
-			'label' => __( 'Custom Page / Post', 'raw-addons' ),
-			'value' => [
-				'custom' => __( 'Choose custom page / post', 'raw-addons' )
-			]
-		];*/
-
-		return apply_filters( 'raw_addons_builder_type', $selection_options );
-
+		return apply_filters( 'raw_addons_builder_type', $options );
 	}
 
 	/**
-	 * Check meta condition for sitewide
+	 * Every valid rule key, for validating saved values.
 	 *
-	 * @param $current_page
-	 * @param $show_on
-	 * @param $choose_post
-	 *
-	 * @return bool
+	 * @return string[]
 	 */
-	public static function condition_by_sitewide( $current_page, $show_on, $choose_post ) {
-
-
-		if ( 'is_singular' == $current_page && ( is_array( $choose_post ) && in_array( get_the_ID(), $choose_post ) ) ) {
-			//Check selected singular page dependent on the 'choose_post' meta
-			return true;
+	public static function get_rule_keys() {
+		$keys = [];
+		foreach ( self::get_builder_type() as $group ) {
+			$keys = array_merge( $keys, array_keys( $group['value'] ) );
 		}
 
-		if ( ! $show_on ) {
-			return false;
-		}
-
-		if ( 'is_singular' == $current_page && in_array( 'sitewide-singulars', $show_on ) ) {
-			return true;
-		}
-
-		if ( 'is_archive' == $current_page ) {
-			if ( in_array( 'sitewide-archives', $show_on ) ) {
-				return true;
-			}
-		}
-
-		if ( in_array( 'sitewide-global', $show_on ) ) {
-			return true;
-		}
-
-
-		return false;
-
+		return $keys;
 	}
 
 	/**
-	 * Check condition for all page type of custom post type
+	 * Published template ids of a type (header / footer), most recently edited first.
 	 *
-	 * @param $current_page
-	 * @param $show_on
+	 * @param string $type header|footer.
 	 *
-	 * @return bool
-	 */
-	public static function condition_by_cpt( $current_page, $show_on ) {
-		$custom_post = Fns::get_post_types( [ 'page' ] );
-		if ( ! empty( $custom_post ) ) {
-			foreach ( $custom_post as $post_type => $label ) {
-
-				//Check CPT Archive page
-				if ( 'is_archive' == $current_page && is_post_type_archive( $post_type ) && in_array( 'archive-' . $post_type, $show_on ) ) {
-					return true;
-				}
-
-				//Check CPT Single page
-				if ( 'is_singular' == $current_page && is_singular( $post_type ) && in_array( 'single-' . $post_type, $show_on ) ) {
-					return true;
-				}
-
-				//Check CPT Taxonomy page
-				if ( 'is_tax' == $current_page ) {
-					$taxonomies = get_taxonomies( [
-						'object_type' => [ $post_type ]
-					], 'object' );
-
-					if ( $taxonomies ) {
-						foreach ( $taxonomies as $taxonomy ) {
-							if ( is_tax( $taxonomy->name ) && in_array( 'tax-' . $taxonomy->name, $show_on ) ) {
-								return true;
-							}
-						}
-					}
-				}
-
-			}
-		}
-
-
-		return false;
-	}
-
-	/**
-	 * Get
-	 *
-	 * @param $type
-	 *
-	 * @return int[]|\WP_Post[]
+	 * @return int[]
 	 */
 	public static function get_template_type( $type ) {
-		return get_posts( [
-			'post_type'      => 'elementor-raw_addons',
-			'posts_per_page' => - 1,
-			'post_status'    => 'publish',
-			'fields'         => 'ids',
-			'meta_query'     => [
+		if ( ! isset( self::$templates[ $type ] ) ) {
+			self::$templates[ $type ] = get_posts(
 				[
-					'key'     => 'template_type',
-					'value'   => $type,
-					'compare' => '=',
+					'post_type'      => self::POST_TYPE,
+					'posts_per_page' => - 1,
+					'post_status'    => 'publish',
+					'fields'         => 'ids',
+					'orderby'        => 'modified',
+					'order'          => 'DESC',
+					'no_found_rows'  => true,
+					'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- few templates, once per request, cached.
+						[
+							'key'   => 'template_type',
+							'value' => $type,
+						],
+					],
 				]
-			]
-		] );
+			);
+		}
+
+		return self::$templates[ $type ];
 	}
 
+	/**
+	 * How specifically a template's rules match the current request. 0 = no match.
+	 * The most specific template wins: a chosen post beats a page type, which beats
+	 * "all singulars / archives", which beats "entire website".
+	 *
+	 * @param array $show_on     Rule keys.
+	 * @param array $choose_post Chosen post ids.
+	 *
+	 * @return int
+	 */
+	public static function match_score( array $show_on, array $choose_post ) {
+		$score = 0;
+		$best  = function ( $points ) use ( &$score ) {
+			$score = max( $score, $points );
+		};
+
+		if ( is_singular() ) {
+			$id = get_queried_object_id();
+			if ( $id && in_array( $id, array_map( 'absint', $choose_post ), true ) ) {
+				$best( 100 );
+			}
+			if ( is_front_page() && in_array( 'is_front_page', $show_on, true ) ) {
+				$best( 80 );
+			}
+			$post_type = get_post_type( $id );
+			// 'single|page' is the key older versions saved for "All Pages".
+			if ( in_array( "single-$post_type", $show_on, true ) || ( 'page' === $post_type && in_array( 'single|page', $show_on, true ) ) ) {
+				$best( 60 );
+			}
+			if ( in_array( 'sitewide-singulars', $show_on, true ) ) {
+				$best( 20 );
+			}
+		}
+
+		if ( is_front_page() && is_home() && in_array( 'is_front_page', $show_on, true ) ) {
+			$best( 80 ); // Front page showing the latest posts.
+		}
+		if ( is_home() && in_array( 'is_home', $show_on, true ) ) {
+			$best( 70 );
+		}
+		if ( is_search() && in_array( 'is_search', $show_on, true ) ) {
+			$best( 70 );
+		}
+		if ( is_404() && in_array( 'is_404', $show_on, true ) ) {
+			$best( 70 );
+		}
+
+		if ( is_archive() ) {
+			if ( function_exists( 'is_shop' ) && is_shop() && in_array( 'is_shop', $show_on, true ) ) {
+				$best( 70 );
+			}
+			if ( is_post_type_archive() ) {
+				foreach ( (array) get_query_var( 'post_type' ) as $post_type ) {
+					if ( in_array( "archive-$post_type", $show_on, true ) ) {
+						$best( 60 );
+					}
+				}
+			}
+			if ( ( is_category() || is_tag() || is_tax() ) && get_queried_object() instanceof \WP_Term ) {
+				if ( in_array( 'tax-' . get_queried_object()->taxonomy, $show_on, true ) ) {
+					$best( 60 );
+				}
+			}
+			if ( ( is_date() || is_author() ) && in_array( 'archive-post', $show_on, true ) ) {
+				$best( 50 );
+			}
+			if ( in_array( 'is_archive', $show_on, true ) ) {
+				$best( 40 );
+			}
+			if ( in_array( 'sitewide-archives', $show_on, true ) ) {
+				$best( 20 );
+			}
+		}
+
+		if ( is_home() && ! is_front_page() && in_array( 'archive-post', $show_on, true ) ) {
+			$best( 50 ); // The posts page is the post archive.
+		}
+
+		if ( in_array( 'sitewide-global', $show_on, true ) ) {
+			$best( 10 );
+		}
+
+		return $score;
+	}
 }

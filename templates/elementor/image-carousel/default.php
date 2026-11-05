@@ -49,14 +49,14 @@ $opts_json = wp_json_encode( $opts );
 				$title     = $slide['title'] ?? '';
 				$caption   = $slide['caption'] ?? '';
 				$link_url  = $slide['link']['url'] ?? '';
-				$link_ext  = ! empty( $slide['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+				$link_ext  = ! empty( $slide['link']['is_external'] );
 				if ( ! $img_url ) continue;
 			?>
 				<div class="swiper-slide">
 					<div class="ic-card">
 
 						<?php if ( $link_url ) : ?>
-							<a class="ic-link" href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext; ?> aria-label="<?php echo esc_attr( $title ); ?>">
+							<a class="ic-link" href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> aria-label="<?php echo esc_attr( $title ); ?>">
 						<?php else : ?>
 							<div class="ic-link">
 						<?php endif; ?>

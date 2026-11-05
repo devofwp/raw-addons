@@ -23,6 +23,73 @@ if ( ! defined( 'ABSPATH' ) ) {
 class AuthFns {
 
 	/**
+	 * Count an attempt and report whether the limit is exceeded within the window.
+	 * Used to stop email bombing and mass sign-ups from one source.
+	 *
+	 * @param string $key    Bucket name (already unique per action and subject).
+	 * @param int    $limit  Allowed attempts per window.
+	 * @param int    $window Window length in seconds.
+	 *
+	 * @return bool True when the caller must refuse.
+	 */
+	public static function throttled( $key, $limit, $window ) {
+		$name  = 'rawadd_rl_' . md5( $key );
+		$count = (int) get_transient( $name );
+		if ( $count >= $limit ) {
+			return true;
+		}
+		set_transient( $name, $count + 1, $window );
+
+		return false;
+	}
+
+	/**
+	 * Client IP as seen by the server. Forwarded headers are not trusted: anyone can send them.
+	 *
+	 * @return string
+	 */
+	public static function client_ip() {
+		return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	}
+
+	/**
+	 * Hidden fields carrying widget flags (show errors, password field, auto login…) with a
+	 * server signature, so a visitor cannot switch them on by editing the request.
+	 *
+	 * @param array $flags Flag name => bool.
+	 *
+	 * @return string HTML.
+	 */
+	public static function flags_fields( array $flags ) {
+		$payload = http_build_query( array_map( function ( $value ) {
+			return $value ? 1 : 0;
+		}, $flags ) );
+
+		return '<input type="hidden" name="rawadd_flags" value="' . esc_attr( $payload ) . '" />'
+			. '<input type="hidden" name="rawadd_flags_sig" value="' . esc_attr( Fns::sign( 'auth|' . $payload ) ) . '" />';
+	}
+
+	/**
+	 * Read the signed widget flags from the request. Missing or edited flags give an empty
+	 * array, so every handler falls back to its safe default.
+	 *
+	 * @return array Flag name => 0|1.
+	 */
+	public static function flags() {
+		// phpcs:disable WordPress.Security.NonceVerification -- callers verify the nonce first.
+		$payload   = isset( $_POST['rawadd_flags'] ) && is_string( $_POST['rawadd_flags'] ) ? sanitize_text_field( wp_unslash( $_POST['rawadd_flags'] ) ) : '';
+		$signature = isset( $_POST['rawadd_flags_sig'] ) && is_string( $_POST['rawadd_flags_sig'] ) ? sanitize_text_field( wp_unslash( $_POST['rawadd_flags_sig'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification
+
+		if ( '' === $payload || ! Fns::verify_signature( 'auth|' . $payload, $signature ) ) {
+			return [];
+		}
+		parse_str( $payload, $flags );
+
+		return array_map( 'absint', (array) $flags );
+	}
+
+	/**
 	 * The honeypot field's name.
 	 *
 	 * Hidden from people, irresistible to a bot that fills every input it
@@ -39,7 +106,7 @@ class AuthFns {
 	 */
 	public static function honeypot_tripped(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification -- callers check first.
-		$value = isset( $_POST[ self::HONEYPOT ] ) ? trim( (string) wp_unslash( $_POST[ self::HONEYPOT ] ) ) : '';
+		$value = isset( $_POST[ self::HONEYPOT ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ self::HONEYPOT ] ) ) ) : '';
 
 		return '' !== $value;
 	}

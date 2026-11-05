@@ -28,6 +28,8 @@
  * @var $tab_separator_display      string
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 
@@ -126,7 +128,7 @@ $query = new WP_Query( $args );
                         </div>
                         <div class="project-content d-flex gap-15 align-items-center justify-content-between">
                             <div class="project-info">
-                                <<?php echo esc_attr( $title_tag ) ?> class="project-title"><a href="<?php the_permalink();?>"><?php the_title();?></a></<?php echo esc_attr( $title_tag ) ?>>
+                                <<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $title_tag ) ) ?> class="project-title"><a href="<?php the_permalink();?>"><?php the_title();?></a></<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $title_tag ) ) ?>>
 			                <?php if ( $category_display ) { ?>
                                 <span class="project-cat"><?php
 					                $i = 1;

@@ -2,6 +2,8 @@
 
 namespace RawAddons\Helper;
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Modules\PostMeta;
 use RawAddons\Modules\QuickQuery;
@@ -22,6 +24,29 @@ class Fns {
 	 *
 	 * @return mixed|void
 	 */
+	/**
+	 * Sign data printed into the page so an AJAX request can prove it was not edited.
+	 *
+	 * @param string $data Exact string that was printed.
+	 *
+	 * @return string
+	 */
+	public static function sign( $data ) {
+		return wp_hash( 'raw_addons_signed|' . $data );
+	}
+
+	/**
+	 * Check a signature made by self::sign().
+	 *
+	 * @param string $data
+	 * @param string $signature
+	 *
+	 * @return bool
+	 */
+	public static function verify_signature( $data, $signature ) {
+		return is_string( $data ) && is_string( $signature ) && '' !== $signature && hash_equals( self::sign( $data ), $signature );
+	}
+
 	public static function locate_template( $template_name, $template_path = '', $default_path = '', $pro_check = false ) {
 		$template_name = $template_name . ".php";
 
@@ -30,7 +55,9 @@ class Fns {
 		}
 
 		if ( ! $default_path ) {
-			$default_path = untrailingslashit( $pro_check ? RAW_ADDONS_PRO_BASE_DIR : RAW_ADDONS_BASE_DIR ) . '/templates/';
+			// Pro templates only when Raw Addons Pro is active; otherwise fall back to ours instead of a fatal error.
+			$base         = $pro_check && defined( 'RAW_ADDONS_PRO_BASE_DIR' ) ? RAW_ADDONS_PRO_BASE_DIR : RAW_ADDONS_BASE_DIR;
+			$default_path = untrailingslashit( $base ) . '/templates/';
 		}
 
 		$template_files = trailingslashit( $template_path ) . $template_name;
@@ -53,11 +80,17 @@ class Fns {
 	 * @param string $default_path Default path. (default: '').
 	 */
 	public static function get_template( $template_name, $args = null, $pro_check = false, $template_path = '', $default_path = '' ) {
+		// A template name never needs to leave the templates folder.
+		if ( ! is_string( $template_name ) || false !== strpos( $template_name, '..' ) ) {
+			return;
+		}
+
 		if ( ! empty( $args ) && is_array( $args ) ) {
 			// Many templates read `$settings['key'] ?? …` rather than the extracted
 			// variables; without this they silently render every setting as its fallback.
 			$settings = $args;
-			extract( $args ); // @codingStandardsIgnoreLine
+			// EXTR_SKIP: $args must never overwrite $template_name, $template_path, $default_path or $pro_check.
+			extract( $args, EXTR_SKIP ); // @codingStandardsIgnoreLine
 		}
 
 		$located = self::locate_template( $template_name, $template_path, $default_path, $pro_check );
@@ -367,10 +400,10 @@ class Fns {
 	public static function el_animation() {
 		return [
 			""                       => __( "None", "raw-addons-core" ),
-			'toptobottom'            => __( 'Top to Bottom', 'raw-addons-core' ),
-			'bottomtotop'            => __( 'Bottom to Top', 'raw-addons-core' ),
-			'lefttoright'            => __( 'Left to Right', 'raw-addons-core' ),
-			'righttoleft'            => __( 'Right to Left', 'raw-addons-core' ),
+			'toptobottom'            => __( 'Top to Bottom', 'raw-addons' ),
+			'bottomtotop'            => __( 'Bottom to Top', 'raw-addons' ),
+			'lefttoright'            => __( 'Left to Right', 'raw-addons' ),
+			'righttoleft'            => __( 'Right to Left', 'raw-addons' ),
 			"grow"                   => __( "Grow", "raw-addons-core" ),
 			"shrink"                 => __( "Shrink", "raw-addons-core" ),
 			"pulse"                  => __( "Pulse", "raw-addons-core" ),
@@ -1425,11 +1458,11 @@ class Fns {
 		$suffix = $reading_suffix ? ' ' . $reading_suffix : null;
 
 		/* translators: used time as singular and plular */
-		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'rawaddons' ), $m );
+		$text = sprintf( _n( '%s Min', '%s Mins', $m, 'raw-addons' ), $m );
 
 		if ( $m < 1 ) {
 			/* translators: used time as singular and plular */
-			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'rawaddons' ), $s );
+			$text = sprintf( _n( '%s Second', '%s Seconds', $s, 'raw-addons' ), $s );
 		}
 
 		return $text . $suffix;
@@ -1638,7 +1671,7 @@ class Fns {
 					<?php foreach ( $social_links as $icon ) : ?>
 
                         <li class="social-item">
-                            <a href="<?php echo esc_html( $icon['social_link'] ) ?>"
+                            <a href="<?php echo esc_url( $icon['social_link'] ) ?>"
                                class="social-link" target="_blank"
                                title="<?php echo esc_html( $icon['social_title'] ) ?>">
 

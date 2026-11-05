@@ -10,6 +10,8 @@
 
 namespace RawAddons\Abstracts;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Class BlockBase
  *

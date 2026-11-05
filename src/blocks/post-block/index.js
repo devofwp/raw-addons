@@ -3,7 +3,7 @@ import {__} from "@wordpress/i18n";
 import Edit from './edit';
 
 registerBlockType("rawaddons/post-block", {
-    title: __("RawAdd: Blog Post", "raw-addons-core-pro"),
+    title: __("RawAdd: Blog Post", "raw-addons"),
     category: "widgets",
     apiVersion: 2,
     description: "The post grid block, RawAdd: Blog Post",

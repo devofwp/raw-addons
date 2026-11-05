@@ -11,6 +11,8 @@
  * @var string $_lb_data
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use Elementor\Group_Control_Image_Size;
 
@@ -23,7 +25,7 @@ $uid = uniqid( 'lb-' );
 
 		<?php if ( in_array( $layout, [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ], true ) && ! empty( $trigger_image['id'] ) ) : ?>
 			<div class="lb-trigger-img">
-				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings ?? [], 'thumbnail', 'trigger_image' ); ?>
+				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings ?? [], 'thumbnail', 'trigger_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builds the <img> with escaped attributes; wp_kses_post() would strip decoding/srcset. ?>
 
 				<span class="lb-trigger-overlay">
 					<?php if ( ! empty( $trigger_icon['value'] ) ) : ?>

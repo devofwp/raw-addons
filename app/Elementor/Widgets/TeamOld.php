@@ -290,7 +290,7 @@ class TeamOld extends ElementorBase {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'label'      => esc_html__( 'Custom Image Height', 'elementor' ),
+				'label'      => esc_html__( 'Custom Image Height', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'custom' ],
 				'range'      => [
@@ -324,7 +324,7 @@ class TeamOld extends ElementorBase {
 
 		$this->start_controls_tab( 'normal',
 			[
-				'label' => esc_html__( 'Normal', 'elementor' ),
+				'label' => esc_html__( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -350,7 +350,7 @@ class TeamOld extends ElementorBase {
 		$this->add_control(
 			'image_opacity',
 			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
+				'label'     => esc_html__( 'Opacity', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -370,7 +370,7 @@ class TeamOld extends ElementorBase {
 
 		$this->start_controls_tab( 'hover',
 			[
-				'label' => esc_html__( 'Hover', 'elementor' ),
+				'label' => esc_html__( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -396,7 +396,7 @@ class TeamOld extends ElementorBase {
 		$this->add_control(
 			'image_opacity_hover',
 			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
+				'label'     => esc_html__( 'Opacity', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [

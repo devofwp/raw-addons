@@ -5,6 +5,8 @@
  * @version 1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 $thumbnail_size = 'full';

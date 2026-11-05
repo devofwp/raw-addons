@@ -224,11 +224,11 @@ trait ButtonTraits {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'md',
 				'options' => [
-					'xs' => esc_html__( 'Extra Small', 'elementor' ),
-					'sm' => esc_html__( 'Small', 'elementor' ),
-					'md' => esc_html__( 'Medium', 'elementor' ),
-					'lg' => esc_html__( 'Large', 'elementor' ),
-					'xl' => esc_html__( 'Extra Large', 'elementor' ),
+					'xs' => esc_html__( 'Extra Small', 'raw-addons' ),
+					'sm' => esc_html__( 'Small', 'raw-addons' ),
+					'md' => esc_html__( 'Medium', 'raw-addons' ),
+					'lg' => esc_html__( 'Large', 'raw-addons' ),
+					'xl' => esc_html__( 'Extra Large', 'raw-addons' ),
 				],
 			]
 		);
@@ -236,23 +236,23 @@ trait ButtonTraits {
 		$object->add_responsive_control(
 			'align',
 			[
-				'label'   => esc_html__( 'Position', 'elementor' ),
+				'label'   => esc_html__( 'Position', 'raw-addons' ),
 				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'left'    => [
-						'title' => esc_html__( 'Left', 'elementor' ),
+						'title' => esc_html__( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-h-align-left',
 					],
 					'center'  => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-h-align-center',
 					],
 					'right'   => [
-						'title' => esc_html__( 'Right', 'elementor' ),
+						'title' => esc_html__( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-h-align-right',
 					],
 					'justify' => [
-						'title' => esc_html__( 'Stretch', 'elementor' ),
+						'title' => esc_html__( 'Stretch', 'raw-addons' ),
 						'icon'  => 'eicon-h-align-stretch',
 					],
 				],
@@ -266,23 +266,23 @@ trait ButtonTraits {
 		$object->add_responsive_control(
 			'content_align',
 			[
-				'label'     => esc_html__( 'Alignment', 'elementor' ),
+				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'start'         => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => "eicon-text-align-{$start}",
 					],
 					'center'        => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'end'           => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => "eicon-text-align-{$end}",
 					],
 					'space-between' => [
-						'title' => esc_html__( 'Space between', 'elementor' ),
+						'title' => esc_html__( 'Space between', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-justify',
 					],
 				],
@@ -664,7 +664,7 @@ trait ButtonTraits {
 		$object->add_control(
 			'btn_icon',
 			[
-				'label'            => esc_html__( 'Icon', 'elementor' ),
+				'label'            => esc_html__( 'Icon', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',

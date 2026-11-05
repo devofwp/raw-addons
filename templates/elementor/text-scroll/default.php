@@ -10,8 +10,10 @@
  * @var array  $gap
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $items         = $items ?? [];
-$layout_cls    = esc_attr( $layout ?? 'layout-1' );
+$layout_cls    = $layout ?? 'layout-1';
 $speed_val     = isset( $speed['size'] ) ? (float) $speed['size'] : 20;
 $pause         = 'yes' === ( $pause_on_hover ?? 'yes' );
 $is_reverse    = 'layout-2' === $layout;
@@ -51,8 +53,8 @@ $repeat     = $items ? (int) ceil( 12 / count( $items ) ) : 1;
 $items_html = str_repeat( $build_items( $items ), $repeat );
 $items_html_dup = $items_html; // second copy for seamless infinite
 ?>
-<div class="raw-addons-text-scroll ts-wrap <?php echo $layout_cls; echo $pause_cls; ?>"
-	style="--ts-speed:<?php echo round( $speed_val * $repeat, 2 ); /* Speed is per list, not per repeated copy. */ ?>s"
+<div class="raw-addons-text-scroll ts-wrap <?php echo esc_attr( $layout_cls ); echo esc_attr( $pause_cls ); ?>"
+	style="--ts-speed:<?php echo esc_attr( round( $speed_val * $repeat, 2 ) ); /* Speed is per list, not per repeated copy. */ ?>s"
 	<?php echo $pause ? 'data-ts-pause="1"' : ''; ?>>
 
 	<?php if ( $is_news ) : ?>
@@ -64,18 +66,18 @@ $items_html_dup = $items_html; // second copy for seamless infinite
 	<?php if ( $is_dual ) : ?>
 		<?php /* Two rows scrolling opposite directions */ ?>
 		<div class="ts-row ts-row-fwd" aria-hidden="true">
-			<div class="ts-inner"><?php echo $items_html; ?></div>
-			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; ?></div>
+			<div class="ts-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
+			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
 		</div>
 		<div class="ts-row ts-row-rev" aria-hidden="true">
-			<div class="ts-inner"><?php echo $items_html; ?></div>
-			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; ?></div>
+			<div class="ts-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
+			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
 		</div>
 	<?php else : ?>
 		<?php for ( $row = 0, $rows = 'layout-9' === $layout ? 2 : 1; $row < $rows; $row++ ) : // Style 9 stacks two rows ?>
 		<div class="ts-track <?php echo $is_reverse ? 'ts-reverse' : ''; ?> <?php echo $is_vertical ? 'ts-vertical' : ''; ?>"<?php echo $row ? ' aria-hidden="true"' : ''; ?>>
-			<div class="ts-inner"><?php echo $items_html; ?></div>
-			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; ?></div>
+			<div class="ts-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
+			<div class="ts-inner" aria-hidden="true"><?php echo $items_html_dup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_html()/esc_attr() parts plus Elementor icon markup; kses would strip uploaded SVG icons. ?></div>
 		</div>
 		<?php endfor; ?>
 	<?php endif; ?>

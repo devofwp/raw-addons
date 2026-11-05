@@ -7,6 +7,8 @@
 
 namespace RawAddons\Api;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 

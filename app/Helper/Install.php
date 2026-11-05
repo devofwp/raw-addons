@@ -1,6 +1,9 @@
 <?php
 
 namespace RawAddons\Helper;
+
+defined( 'ABSPATH' ) || exit;
+
 class Install {
 
 	public static function activate() {

@@ -10,6 +10,8 @@
 
 namespace RawAddons;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Install;
 use RawAddons\Traits\SingletonTraits;
 

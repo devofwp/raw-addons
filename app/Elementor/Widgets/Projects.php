@@ -34,6 +34,7 @@ class Projects extends ElementorBase {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Project Grid', 'raw-addons' );
+		$this->raw_addons_icon = 'lucide-briefcase';
 		$this->raw_addons_base = 'raw-addons-projects-grid';
 		parent::__construct( $data, $args );
 	}
@@ -398,7 +399,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons-core' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -422,7 +423,7 @@ class Projects extends ElementorBase {
 		$object->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons-core' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 

@@ -9,6 +9,8 @@
 
 namespace devofwp\HomListi_Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 $image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'thumbnail';
 ?>
@@ -16,10 +18,9 @@ $image_size = $args['thumbnail_size'] ? $args['thumbnail_size'] : 'thumbnail';
     <div class="testimonial-inner-wrap">
 		<?php
 		if ( ! empty( $args['image']['id'] ) ) {
-			printf(
-				"<div class='testimonial-img'>%s</div>",
-				Fns::html( wp_get_attachment_image( $args['image']['id'], $image_size ), 'image', false )
-			);
+			echo "<div class='testimonial-img'>";
+			Fns::html( wp_get_attachment_image( $args['image']['id'], $image_size ), 'image' );
+			echo '</div>';
 		}
 		?>
         <div class="testimonial-content">

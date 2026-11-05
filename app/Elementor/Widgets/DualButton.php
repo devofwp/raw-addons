@@ -92,7 +92,8 @@ class DualButton extends ElementorBase {
 			$this->add_control(
 				"btn_{$side}_heading",
 				[
-					'label'     => esc_html__( "Button {$upper}", 'raw-addons' ),
+					/* translators: %s: button letter, A or B. */
+					'label'     => sprintf( esc_html__( 'Button %s', 'raw-addons' ), $upper ),
 					'type'      => Controls_Manager::HEADING,
 					'separator' => 'before',
 				]

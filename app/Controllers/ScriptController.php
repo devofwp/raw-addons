@@ -2,6 +2,8 @@
 
 namespace RawAddons\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Managers\CssManager;
 use RawAddons\Traits\SingletonTraits;
 
@@ -26,29 +28,33 @@ class ScriptController {
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_and_scripts' ] );
 //      add_action( 'admin_enqueue_scripts', [ $this, 'load_meta_scripts' ] ); //TODO should move to core plugins
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_gutenberg_style' ] ); //Gutenberg compatibility
-		add_filter( 'script_loader_tag', [ $this, 'as_module' ], 10, 3 );
+		add_filter( 'wp_script_attributes', [ $this, 'as_module' ] );
 		$this->min_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	}
 
 	/**
-	 * Output Vite-built bundles as ES modules so their `import` statements work.
+	 * Output our bundles as ES modules so their `import` statements work.
+	 * Adds type="module" to the tag WordPress builds, keeping its other attributes.
+	 *
+	 * @param array $attributes Script tag attributes.
+	 *
+	 * @return array
 	 */
-	public function as_module( $tag, $handle, $src ) {
+	public function as_module( $attributes ) {
 		$module_handles = [
 			'raw-addons-main',
 			'raw-settings',
 			'raw-addons-editor-script',
 		];
 
-		if ( ! in_array( $handle, $module_handles, true ) ) {
-			return $tag;
+		foreach ( $module_handles as $handle ) {
+			if ( isset( $attributes['id'] ) && $handle . '-js' === $attributes['id'] ) {
+				$attributes['type'] = 'module';
+				break;
+			}
 		}
 
-		return sprintf(
-			'<script type="module" src="%s" id="%s-js"></script>' . "\n",
-			esc_url( $src ),
-			esc_attr( $handle )
-		);
+		return $attributes;
 	}
 
 	public static function get_version() {
@@ -62,22 +68,6 @@ class ScriptController {
 			'raw-addons-main' => [
 				'src'  => RAW_ADDONS_BASE_URL . "assets/js/frontend.js",
 				'deps' => [ 'jquery', 'imagesloaded' ],
-			],
-
-			'chartjs' => [
-				'src'      => 'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js',
-				'version'  => '4.4.4',
-				'footer'   => true,
-				'strategy' => 'defer',
-			],
-
-			// Lordicon web component — a widget script dependency (not enqueued
-			// from the template), so the editor preview loads it too.
-			'lordicon-player' => [
-				'src'      => 'https://cdn.lordicon.com/lordicon.js',
-				'version'  => null,
-				'footer'   => true,
-				'strategy' => 'defer',
 			],
 		];
 
@@ -193,7 +183,8 @@ class ScriptController {
 					'settings'   => (object) $saved_settings,
 					'ajaxUrl'    => esc_url( admin_url( 'admin-ajax.php' ) ),
 					'nonceId'    => RawAddons()->nonceId,
-					'nonce'      => wp_create_nonce( RawAddons()->nonceText ),
+					// Admin-only nonce: front-end pages print the public one, which must not unlock settings.
+					'nonce'      => wp_create_nonce( 'raw_addons_settings' ),
 					'assetsUrl'  => RAW_ADDONS_BASE_URL . 'assets',
 					'userName'   => wp_get_current_user()->display_name,
 					'version'    => RAW_ADDONS_VERSION,

@@ -2,6 +2,8 @@
 
 namespace RawAddons\Modules;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 
 /**

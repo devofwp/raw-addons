@@ -11,6 +11,8 @@
  * @var $icon_ripple_color
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Modules\Svg;
 

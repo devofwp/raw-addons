@@ -7,6 +7,8 @@
 
 namespace RawAddons\Hooks;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\PasswordResetFns;
 use RawAddons\Helper\ProductListFns;
 use RawAddons\Traits\SingletonTraits;
@@ -87,14 +89,23 @@ class ActionHooks {
 				return $content;
 			}
 
-			$user_ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ); // retrieve the current IP address of the visitor.
-			$key     = 'raw_addons_cache_' . $user_ip . '_' . $post_id;
-			$value   = [ $user_ip, $post_id ];
-			$visited = get_transient( $key );
+			$user_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
-			if ( false === $visited ) {
-				// set_transient( $key, $value, HOUR_IN_SECONDS * 12 ); // store the unique key, Post ID & IP address for 12 hours if it does not exist.
-				set_transient( $key, $value, HOUR_IN_SECONDS * 12 ); // store the unique key, Post ID & IP address for 12 hours if it does not exist.
+			// One transient per post holding hashed recent visitors (not one row per IP), so
+			// visitors rotating addresses cannot flood wp_options. Entries expire after 12 hours.
+			$key      = 'raw_addons_viewers_' . $post_id;
+			$now      = time();
+			$visitors = array_filter(
+				(array) get_transient( $key ),
+				function ( $seen ) use ( $now ) {
+					return is_int( $seen ) && $seen > $now - 12 * HOUR_IN_SECONDS;
+				}
+			);
+			$visitor  = substr( wp_hash( $user_ip ), 0, 12 );
+
+			if ( ! isset( $visitors[ $visitor ] ) ) {
+				$visitors[ $visitor ] = $now;
+				set_transient( $key, array_slice( $visitors, -500, null, true ), 12 * HOUR_IN_SECONDS );
 
 				// now run post views function.
 				$count_key = RawAddons()->postMetaCountKey;// 'raw_addons_post_views';

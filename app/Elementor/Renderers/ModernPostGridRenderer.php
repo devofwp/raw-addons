@@ -2,6 +2,8 @@
 
 namespace RawAddons\Elementor\Renderers;
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Plugin;
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\AjaxFilter;
@@ -102,7 +104,9 @@ class ModernPostGridRenderer {
 
 		echo '<div class="rawadd-el-modern-post-wrapper rawadd-el-post-wrapper rawadd-post-ajax-filter raw-addons-post-ajax-filter blog-grid"';
 		echo ' data-query="' . esc_attr( $query_json ) . '"';
-		echo ' data-settings="' . esc_attr( $settings_json ) . '">';
+		echo ' data-settings="' . esc_attr( $settings_json ) . '"';
+		// The AJAX filter only accepts query/settings carrying this signature.
+		echo ' data-signature="' . esc_attr( Fns::sign( $query_json . '|' . $settings_json ) ) . '">';
 
 		$this->ajax_filter->ajax_filter();
 

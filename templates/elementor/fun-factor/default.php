@@ -15,13 +15,15 @@
  * @var string $_widget_id
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $end        = (float) ( $number_end ?? 0 );
 $start      = (float) ( $number_start ?? 0 );
-$prefix     = esc_html( $number_prefix ?? '' );
-$suffix     = esc_html( $number_suffix ?? '' );
+$prefix     = $number_prefix ?? '';
+$suffix     = $number_suffix ?? '';
 $sep        = 'yes' === ( $separator ?? '' );
 $dur        = absint( $duration ?? 2000 );
-$layout_cls = esc_attr( $layout ?? 'layout-1' );
+$layout_cls = $layout ?? 'layout-1';
 $is_ring    = 'layout-5' === $layout;
 
 $cfg = wp_json_encode( [
@@ -32,14 +34,8 @@ $cfg = wp_json_encode( [
 ] );
 
 $has_icon = ! empty( $icon['value'] );
-$icon_html = '';
-if ( $has_icon ) {
-	ob_start();
-	\Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] );
-	$icon_html = ob_get_clean();
-}
 ?>
-<div class="raw-addons-fun-factor ff-wrap <?php echo $layout_cls; ?>">
+<div class="raw-addons-fun-factor ff-wrap <?php echo esc_attr( $layout_cls ); ?>">
 	<div class="ff-card" data-ff="<?php echo esc_attr( $cfg ); ?>">
 
 		<?php if ( $is_ring ) : ?>
@@ -49,16 +45,16 @@ if ( $has_icon ) {
 			?>
 			<div class="ff-ring">
 				<svg class="ff-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
-					<circle class="ff-ring-bg" cx="70" cy="70" r="<?php echo $r; ?>"/>
-					<circle class="ff-ring-fill" cx="70" cy="70" r="<?php echo $r; ?>"
-						stroke-dasharray="<?php echo round( $c, 2 ); ?>"
-						stroke-dashoffset="<?php echo round( $c, 2 ); ?>"/>
+					<circle class="ff-ring-bg" cx="70" cy="70" r="<?php echo esc_attr( $r ); ?>"/>
+					<circle class="ff-ring-fill" cx="70" cy="70" r="<?php echo esc_attr( $r ); ?>"
+						stroke-dasharray="<?php echo esc_attr( round( $c, 2 ) ); ?>"
+						stroke-dashoffset="<?php echo esc_attr( round( $c, 2 ) ); ?>"/>
 				</svg>
 				<div class="ff-ring-inner">
 					<div class="ff-number-row">
-						<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
-						<span class="ff-number" aria-live="polite"><?php echo number_format( $start ); ?></span>
-						<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+						<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
+						<span class="ff-number" aria-live="polite"><?php echo esc_html( number_format( $start ) ); ?></span>
+						<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 					</div>
 				</div>
 			</div>
@@ -74,9 +70,9 @@ if ( $has_icon ) {
 			<div class="ff-terminal-body">
 				<span class="ff-terminal-prompt" aria-hidden="true">$ count</span>
 				<div class="ff-number-row">
-					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
-					<span class="ff-number"><?php echo number_format( $start ); ?></span>
-					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
+					<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 				</div>
 				<?php if ( ! empty( $label ) ) : ?>
 					<span class="ff-label"><?php echo esc_html( $label ); ?></span>
@@ -86,13 +82,13 @@ if ( $has_icon ) {
 		<?php elseif ( 'layout-3' === $layout ) : ?>
 			<?php /* Inline horizontal */ ?>
 			<?php if ( $has_icon ) : ?>
-				<span class="ff-icon" aria-hidden="true"><?php echo $icon_html; ?></span>
+				<span class="ff-icon" aria-hidden="true"><?php \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] ); ?></span>
 			<?php endif; ?>
 			<div class="ff-inline-body">
 				<div class="ff-number-row">
-					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
-					<span class="ff-number"><?php echo number_format( $start ); ?></span>
-					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
+					<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 				</div>
 				<?php if ( ! empty( $label ) ) : ?>
 					<span class="ff-label"><?php echo esc_html( $label ); ?></span>
@@ -102,12 +98,12 @@ if ( $has_icon ) {
 		<?php else : ?>
 			<?php /* Default: layouts 1,2,4,7,8,9,10 */ ?>
 			<?php if ( $has_icon ) : ?>
-				<span class="ff-icon" aria-hidden="true"><?php echo $icon_html; ?></span>
+				<span class="ff-icon" aria-hidden="true"><?php \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] ); ?></span>
 			<?php endif; ?>
 			<div class="ff-number-row">
-				<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo $prefix; ?></span><?php endif; ?>
-				<span class="ff-number"><?php echo number_format( $start ); ?></span>
-				<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo $suffix; ?></span><?php endif; ?>
+				<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
+				<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+				<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 			</div>
 			<?php if ( ! empty( $label ) ) : ?>
 				<span class="ff-label"><?php echo esc_html( $label ); ?></span>

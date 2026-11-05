@@ -18,11 +18,11 @@ trait ScrollTriggerTraits {
 	 *
 	 * @return void
 	 */
-	protected function scrolltrigger_controls( $id = 'st', $label = 'ScrollTrigger Animation' ) {
+	protected function scrolltrigger_controls( $id = 'st', $label = '' ) {
 		$this->start_controls_section(
 			$id . '_scrolltrigger_section',
 			[
-				'label' => esc_html__( $label, 'raw-addons' ),
+				'label' => '' !== $label ? esc_html( $label ) : esc_html__( 'ScrollTrigger Animation', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);

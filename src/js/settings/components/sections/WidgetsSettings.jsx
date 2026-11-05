@@ -409,6 +409,7 @@ const MODULE_GROUPS = [
 				label: 'Calendly',
 				description: 'Embed Calendly scheduling widget.',
 				icon: Calendar,
+				pro: true,
 			},
 		],
 	},
@@ -882,6 +883,7 @@ const MODULE_GROUPS = [
 				label: 'Twitter / X Feed',
 				description: 'Display your Twitter / X posts.',
 				icon: AtSign,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_facebook_feed',
@@ -953,6 +955,7 @@ const MODULE_GROUPS = [
 				label: 'Bar Chart',
 				description: 'Animated bar chart from custom data.',
 				icon: BarChart2,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_line_chart',
@@ -966,6 +969,7 @@ const MODULE_GROUPS = [
 				label: 'Pie / Doughnut Chart',
 				description: 'Pie and doughnut chart visualizations.',
 				icon: ChartPie,
+				pro: true,
 			},
 			{
 				key: 'rawadd_module_polar_area_chart',

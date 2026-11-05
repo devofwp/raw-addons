@@ -7,6 +7,9 @@
  */
 
 namespace RawAddons\Ajax;
+
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 
@@ -38,12 +41,26 @@ class Ajax {
 		// `wp_create_nonce( RawAddons()->nonceText )` in ScriptController.
 		check_ajax_referer( RawAddons()->nonceText, 'nonce' );
 
-		$args         = isset( $_REQUEST['query'] ) ? map_deep( $_REQUEST['query'], 'sanitize_text_field' ) : [];
-		$settings     = isset( $_REQUEST['settings'] ) ? map_deep( $_REQUEST['settings'], 'sanitize_text_field' ) : [];
-		$catId        = isset( $_REQUEST['catId'] ) ? sanitize_text_field( $_REQUEST['catId'] ) : '';
+		// Query and settings are the exact JSON the widget printed, signed on render.
+		// Anything edited or unsigned is refused, so a visitor cannot pick templates,
+		// post statuses, post types or meta queries.
+		$query_json    = isset( $_REQUEST['queryRaw'] ) && is_string( $_REQUEST['queryRaw'] ) ? wp_unslash( $_REQUEST['queryRaw'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- exact signed JSON, verified below.
+		$settings_json = isset( $_REQUEST['settingsRaw'] ) && is_string( $_REQUEST['settingsRaw'] ) ? wp_unslash( $_REQUEST['settingsRaw'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- exact signed JSON, verified below.
+		$signature     = isset( $_REQUEST['signature'] ) && is_string( $_REQUEST['signature'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['signature'] ) ) : '';
+
+		if ( ! Fns::verify_signature( $query_json . '|' . $settings_json, $signature ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid request.', 'raw-addons' ) ], 400 );
+		}
+
+		$args     = (array) json_decode( $query_json, true );
+		$settings = (array) json_decode( $settings_json, true );
+
+		// The only query values a visitor may change: the page number and the term filters below.
+		$args['paged'] = isset( $_REQUEST['paged'] ) ? max( 1, absint( $_REQUEST['paged'] ) ) : 1;
+		$catId        = isset( $_REQUEST['catId'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['catId'] ) ) : '';
 		$catTax       = isset( $_REQUEST['catTax'] ) ? sanitize_key( $_REQUEST['catTax'] ) : '';
-		$tax_filters  = isset( $_REQUEST['taxFilters'] ) ? (array) $_REQUEST['taxFilters'] : [];
-		$relation     = isset( $_REQUEST['relation'] ) && 'OR' === strtoupper( (string) $_REQUEST['relation'] ) ? 'OR' : 'AND';
+		$tax_filters  = isset( $_REQUEST['taxFilters'] ) ? map_deep( (array) wp_unslash( $_REQUEST['taxFilters'] ), 'sanitize_text_field' ) : [];
+		$relation     = isset( $_REQUEST['relation'] ) && 'OR' === strtoupper( sanitize_text_field( wp_unslash( $_REQUEST['relation'] ) ) ) ? 'OR' : 'AND';
 		$post_classes = $settings['post_class'] ?? '';
 
 		// Multi-dropdown payload: array of { taxonomy, term } pairs.
@@ -89,6 +106,9 @@ class Ajax {
 			}
 		}
 
+		// Post Flex templates ship with Raw Addons Pro.
+		$pro_template = 'post-flex' === ( $settings['template'] ?? '' ) && defined( 'RAW_ADDONS_PRO_BASE_DIR' );
+
 		$query = new \WP_Query( $args );
 		do_action( 'raw_addons_before_post_grid', $settings );
 		if ( $query->have_posts() ) :
@@ -101,7 +121,7 @@ class Ajax {
 				$settings['count'] = $count;
 				?>
 				<article style="animation-delay: <?php echo esc_attr( $count * 0.1 . 's' ); ?>;opacity:0" data-post-id="<?php the_ID(); ?>" <?php post_class( $post_classes . ' ' . $dynamic_classes . ' animation' ); ?>>
-					<?php Fns::get_template( "elementor/{$settings['template']}/{$settings['layout']}", $settings ); ?>
+					<?php Fns::get_template( "elementor/{$settings['template']}/{$settings['layout']}", $settings, $pro_template ); ?>
 				</article>
 				<?php
 				$count ++;
@@ -127,8 +147,8 @@ class Ajax {
 		$args = [
 			'post_type'      => 'post',
 			'posts_per_page' => 8,
-			's'              => esc_attr( $_POST['keyword'] ?? '' ),
-			'searchkey'      => esc_attr( $_POST['searchkey'] ?? '' ),
+			's'              => sanitize_text_field( wp_unslash( $_POST['keyword'] ?? '' ) ),
+			'searchkey'      => sanitize_text_field( wp_unslash( $_POST['searchkey'] ?? '' ) ),
 		];
 
 		$the_query = new \WP_Query( $args );

@@ -83,3 +83,6 @@ Rails
 
 # VSCode Workspace Settings #
 .vscode
+
+# Release package built by devTools/build.js
+/dist/

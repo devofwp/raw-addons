@@ -32,9 +32,9 @@ class SettingsController {
 			die( 'Verify nonce security' );
 		}
 
-		check_ajax_referer( RawAddons()->nonceText, RawAddons()->nonceId );
+		check_ajax_referer( 'raw_addons_settings', RawAddons()->nonceId );
 
-		$all_blocks = ! empty( $_POST['all_blocks'] ) ? map_deep( $_POST['all_blocks'], 'sanitize_text_field' ) : [];
+		$all_blocks = ! empty( $_POST['all_blocks'] ) ? map_deep( wp_unslash( $_POST['all_blocks'] ), 'sanitize_text_field' ) : [];
 		update_option( 'raw_addons_all_blocks', $all_blocks );
 
 		wp_send_json_success();
@@ -48,16 +48,16 @@ class SettingsController {
 			wp_send_json( [ 'error' => true, 'msg' => 'Permission denied.' ] );
 		}
 
-		check_ajax_referer( RawAddons()->nonceText, RawAddons()->nonceId );
+		check_ajax_referer( 'raw_addons_settings', RawAddons()->nonceId );
 
 		$settings = [];
 		$excluded = [ 'action', RawAddons()->nonceId, '_wp_http_referer' ];
 
-		foreach ( $_POST as $key => $value ) {
+		foreach ( wp_unslash( $_POST ) as $key => $value ) {
 			if ( in_array( $key, $excluded, true ) ) {
 				continue;
 			}
-			$settings[ sanitize_text_field( $key ) ] = is_array( $value )
+			$settings[ sanitize_key( $key ) ] = is_array( $value )
 				? map_deep( $value, 'sanitize_text_field' )
 				: sanitize_text_field( $value );
 		}

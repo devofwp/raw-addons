@@ -12,6 +12,8 @@
  * @version 1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 ?>
@@ -34,7 +36,7 @@ use RawAddons\Helper\Fns;
 					}
 
 					$image_url = ! empty( $item['image']['url'] ) ? $item['image']['url'] : '';
-					$image_alt = esc_attr( $item['title'] );
+					$image_alt = $item['title'];
 					$title = $item['title'];
 					if ( $image_url ) :
 						?>
@@ -43,12 +45,12 @@ use RawAddons\Helper\Fns;
 
                             <div class="image-wrap">
                                 <span class="overlay"></span>
-                                <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo $image_alt; ?>">
+                                <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>">
                             </div>
 
-                            <<?php echo esc_attr( $heading_tag ); ?> class="post-title">
-                            <span class="title"><?php echo Fns::html( $title ); ?></span>
-                            </<?php echo esc_attr( $heading_tag ); ?>>
+                            <<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $heading_tag ) ); ?> class="post-title">
+                            <span class="title"><?php Fns::html( $title ); ?></span>
+                            </<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $heading_tag ) ); ?>>
 
 							<?php Fns::html( $after, 'link' ); ?>
                         </div>

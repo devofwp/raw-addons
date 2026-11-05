@@ -2,6 +2,8 @@
 
 namespace RawAddons\Blocks;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Blocks\Renderer\PostRenderer;
 use RawAddons\Traits\SingletonTraits;
 use RawAddons\Abstracts\BlockBase;

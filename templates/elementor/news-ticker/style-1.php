@@ -14,12 +14,14 @@
  * @var $query_type
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Modules\Svg;
 
 ?>
 <?php if ( $query->have_posts() ) : ?>
-    <div class="raw-addons-breaking-news-ticker raw-addons-newsticker" data-newsticker="<?php echo esc_js( json_encode( $ticker_obj ) ) ?>">
+    <div class="raw-addons-breaking-news-ticker raw-addons-newsticker" data-newsticker="<?php echo esc_js( wp_json_encode( $ticker_obj ) ) ?>">
 		<?php if ( $breaking_title ) : ?>
             <div class="ticker-label">
 				<?php

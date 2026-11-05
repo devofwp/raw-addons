@@ -7,6 +7,8 @@
 
 namespace RawAddons\Api;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Traits\SingletonTraits;
 
 /**
@@ -62,7 +64,7 @@ class ImageSizeRestApi {
 
 		$image_sizes[] = [
 			'value' => 'full',
-			'label' => esc_html__( 'Full', 'raw-addons-core' ),
+			'label' => esc_html__( 'Full', 'raw-addons' ),
 		];
 
 		foreach ( $sizes as $size ) {

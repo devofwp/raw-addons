@@ -39,7 +39,7 @@ class InfoBox extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Info Box', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-info-box';
-		$this->raw_addons_icon = 'icon-info';
+		$this->raw_addons_icon = 'lucide-info';
 		parent::__construct( $data, $args );
 	}
 
@@ -304,15 +304,15 @@ class InfoBox extends ElementorBase {
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'flex-start' => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => 'eicon-align-start-v',
 					],
 					'center'     => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-align-center-v',
 					],
 					'flex-end'   => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => 'eicon-align-end-v',
 					],
 				],
@@ -788,7 +788,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'image_space',
 			[
-				'label'      => esc_html__( 'Spacing', 'elementor' ),
+				'label'      => esc_html__( 'Spacing', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'custom' ],
 				'range'      => [
@@ -808,7 +808,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'image_size',
 			[
-				'label'      => esc_html__( 'Width', 'elementor' ),
+				'label'      => esc_html__( 'Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'custom' ],
 				'range'      => [
@@ -836,7 +836,7 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'image_border_radius',
 			[
-				'label'      => esc_html__( 'Border Radius', 'elementor' ),
+				'label'      => esc_html__( 'Border Radius', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'separator'  => 'after',
@@ -849,7 +849,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'hover_animation',
 			[
-				'label'        => esc_html__( 'Hover Animation', 'elementor' ),
+				'label'        => esc_html__( 'Hover Animation', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT2,
 				'options'      => Fns::el_animation(),
 				'prefix_class' => 'raw-addons-animation-',
@@ -860,7 +860,7 @@ class InfoBox extends ElementorBase {
 
 		$this->start_controls_tab( 'normal',
 			[
-				'label' => esc_html__( 'Normal', 'elementor' ),
+				'label' => esc_html__( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -875,7 +875,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'image_opacity',
 			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
+				'label'     => esc_html__( 'Opacity', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -893,7 +893,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'background_hover_transition',
 			[
-				'label'     => esc_html__( 'Transition Duration', 'elementor' ) . ' (s)',
+				'label'     => esc_html__( 'Transition Duration', 'raw-addons' ) . ' (s)',
 				'type'      => Controls_Manager::SLIDER,
 				'default'   => [
 					'size' => 0.3,
@@ -915,7 +915,7 @@ class InfoBox extends ElementorBase {
 
 		$this->start_controls_tab( 'hover',
 			[
-				'label' => esc_html__( 'Hover', 'elementor' ),
+				'label' => esc_html__( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -930,7 +930,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'image_opacity_hover',
 			[
-				'label'     => esc_html__( 'Opacity', 'elementor' ),
+				'label'     => esc_html__( 'Opacity', 'raw-addons' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -974,7 +974,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'button_style',
 			[
-				'label'   => esc_html__( 'Button Style', 'elementor' ),
+				'label'   => esc_html__( 'Button Style', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'btn',
 				'options' => [
@@ -1048,7 +1048,7 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'button_icon',
 			[
-				'label'            => esc_html__( 'Icon', 'elementor' ),
+				'label'            => esc_html__( 'Icon', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [

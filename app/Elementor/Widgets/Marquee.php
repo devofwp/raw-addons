@@ -34,7 +34,7 @@ class Marquee extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Marquee', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-marquee';
-		$this->raw_addons_icon = 'icon-arrow-right-left';
+		$this->raw_addons_icon = 'lucide-arrow-right-left';
 		parent::__construct( $data, $args );
 	}
 
@@ -276,19 +276,19 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'     => __( 'Alignment', 'raw-addons-core' ),
+				'label'     => __( 'Alignment', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
-						'title' => __( 'Left', 'raw-addons-core' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center'     => [
-						'title' => __( 'Center', 'raw-addons-core' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'flex-end'   => [
-						'title' => __( 'Right', 'raw-addons-core' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],

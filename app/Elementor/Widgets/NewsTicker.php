@@ -35,7 +35,7 @@ class NewsTicker extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = __( 'News Ticker', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-news-ticker';
-		$this->raw_addons_icon = 'icon-newspaper';
+		$this->raw_addons_icon = 'lucide-newspaper';
 		parent::__construct( $data, $args );
 	}
 
@@ -173,10 +173,10 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'custom_pos_popover',
 			[
-				'label'        => esc_html__( 'Custom Position', 'textdomain' ),
+				'label'        => esc_html__( 'Custom Position', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'    => esc_html__( 'Default', 'textdomain' ),
-				'label_on'     => esc_html__( 'Custom', 'textdomain' ),
+				'label_off'    => esc_html__( 'Default', 'raw-addons' ),
+				'label_on'     => esc_html__( 'Custom', 'raw-addons' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 				'condition'    => [

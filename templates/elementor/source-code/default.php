@@ -77,7 +77,7 @@ $display_label = $header_label ?: $lang_label;
 		?>
 		<div class="sc-line-numbers" aria-hidden="true">
 			<?php for ( $i = 1; $i <= count( $lines ); $i++ ) : ?>
-			<span><?php echo $i; ?></span>
+			<span><?php echo (int) $i; ?></span>
 			<?php endfor; ?>
 		</div>
 		<?php endif; ?>

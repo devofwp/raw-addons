@@ -2,6 +2,8 @@
 
 namespace RawAddons\Modules;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Svg gination Class
  */

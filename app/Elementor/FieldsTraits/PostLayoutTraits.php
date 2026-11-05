@@ -179,19 +179,19 @@ trait PostLayoutTraits {
 		$this->add_responsive_control(
 			'list_v_alignment',
 			[
-				'label'     => esc_html__( 'Vertical Align', 'elementor' ),
+				'label'     => esc_html__( 'Vertical Align', 'raw-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => 'eicon-v-align-top',
 					],
 					'center'     => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-v-align-middle',
 					],
 					'flex-end'   => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => 'eicon-v-align-bottom',
 					],
 				],
@@ -336,8 +336,8 @@ trait PostLayoutTraits {
 	 */
 	public static function make_layout( $num, $svg_name = null, $is_pro = false ) {
 		return [
-			'title'  => esc_html__( "Layout {$num}", 'raw-addons' ),
-			// phpcs:ignore WordPress.WP.I18n.InterpolatedVariableText
+			/* translators: %d: layout number. */
+			'title'  => sprintf( esc_html__( 'Layout %d', 'raw-addons' ), $num ),
 			'url'  => esc_url( Fns::get_assets_url( 'images/layout/' . ( $svg_name ?: "flex-{$num}.svg" ) ) ),
 			'is_pro' => $is_pro && ! RawAddons()->has_pro(),
 		];

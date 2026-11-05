@@ -6,6 +6,9 @@
  */
 
 namespace devofwp\HomListi_Core;
+
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <div class="raw-addons-testimonial <?php echo esc_attr( $data['layout'] ) ?>">
     <div class="slide-wrap">

@@ -8,6 +8,9 @@
  *
  * @package raw_addons
  */
+
+defined( 'ABSPATH' ) || exit;
+
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -27,4 +30,4 @@
 	<?php do_action( 'raw_addons_hf_header_markup' ); ?>
 
     <div id="content" class="site-content">
-		<?php get_template_part( 'views/content', 'banner' ); ?>
+		<?php do_action( 'raw_addons_hf_after_header' ); ?>

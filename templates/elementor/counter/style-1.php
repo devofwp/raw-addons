@@ -14,6 +14,8 @@
  * @var $counter_shape
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 
 ?>

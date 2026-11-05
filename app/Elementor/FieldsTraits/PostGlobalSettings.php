@@ -308,15 +308,15 @@ trait PostGlobalSettings {
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'row'                            => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => 'eicon-align-start-h',
 					],
 					'column;justify-content:center;' => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-align-center-h',
 					],
 					'row-reverse'                    => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => 'eicon-align-end-h',
 					],
 				],
@@ -547,7 +547,7 @@ trait PostGlobalSettings {
 		$this->start_controls_tab(
 			'load_post_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons-core' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 
@@ -555,7 +555,7 @@ trait PostGlobalSettings {
 			'load_btn_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'color: {{VALUE}}',
 				],
@@ -566,7 +566,7 @@ trait PostGlobalSettings {
 			'load_btn_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Load More Background', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'background-color: {{VALUE}}',
 				],
@@ -577,7 +577,7 @@ trait PostGlobalSettings {
 			'load_btn_border',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Load Button Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon' => 'border-color: {{VALUE}}',
 				],
@@ -590,7 +590,7 @@ trait PostGlobalSettings {
 		$this->start_controls_tab(
 			'load_post_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons-core' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -598,7 +598,7 @@ trait PostGlobalSettings {
 			'load_btn_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load Button Color:hover', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Load Button Color:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon:hover' => 'color: {{VALUE}}',
 				],
@@ -609,7 +609,7 @@ trait PostGlobalSettings {
 			'load_btn_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Load More Background:hover', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Load More Background:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .raw-addons-post-ajax-filter .load-post-button .raw-addons-ajax-nav-icon:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}}',
 				],
@@ -662,8 +662,8 @@ trait PostGlobalSettings {
 			'flex_item_bg',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Background', 'raw-addons-core' ),
-				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'raw-addons-core' ),
+				'label'       => esc_html__( 'Flex Item Background', 'raw-addons' ),
+				'description' => esc_html__( 'If the top flex-item has a background, you can modify its color for emphasis.', 'raw-addons' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-bg: {{VALUE}}',
 				],
@@ -674,8 +674,8 @@ trait PostGlobalSettings {
 			'flex_item_border',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Flex Item Border', 'raw-addons-core' ),
-				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'raw-addons-core' ),
+				'label'       => esc_html__( 'Flex Item Border', 'raw-addons' ),
+				'description' => esc_html__( 'If the top flex-item has a border, you can modify its border color.', 'raw-addons' ),
 				'selectors'   => [
 					'{{WRAPPER}} .article-inner-wrapper' => '--flex-item-border: {{VALUE}}',
 				],

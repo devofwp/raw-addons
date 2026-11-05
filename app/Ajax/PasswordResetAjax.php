@@ -10,6 +10,7 @@
 namespace RawAddons\Ajax;
 
 use RawAddons\Helper\AuthFns;
+use RawAddons\Helper\Fns;
 use RawAddons\Helper\HookScope;
 use RawAddons\Helper\PasswordResetFns;
 use RawAddons\Traits\SingletonTraits;
@@ -93,8 +94,8 @@ class PasswordResetAjax {
 		// phpcs:disable WordPress.Security.NonceVerification -- checked above.
 		// The same field name wp-login.php's lost-password form uses, so a
 		// plugin hooked on `lostpassword_post` finds what it expects.
-		$user_login = isset( $_POST['user_login'] ) ? trim( (string) wp_unslash( $_POST['user_login'] ) ) : '';
-		$generic    = empty( $_POST['show_wp_errors'] );
+		$user_login = isset( $_POST['user_login'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) ) : '';
+		$generic    = empty( AuthFns::flags()['errors'] ); // signed by the widget, never taken from the visitor
 		$page       = isset( $_POST['reset_page'] ) ? esc_url_raw( wp_unslash( $_POST['reset_page'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification
 
@@ -105,12 +106,27 @@ class PasswordResetAjax {
 			);
 		}
 
+		// Throttle per account and per IP. Over the limit, answer exactly like a sent email so
+		// the limit reveals nothing, but send nothing.
+		$account_key = 'reset_account|' . strtolower( $user_login );
+		$ip_key      = 'reset_ip|' . AuthFns::client_ip();
+		if ( AuthFns::throttled( $ip_key, 10, HOUR_IN_SECONDS ) || AuthFns::throttled( $account_key, 3, 15 * MINUTE_IN_SECONDS ) ) {
+			wp_send_json_success(
+				[
+					'message' => $this->sent_message(),
+					'done'    => true,
+				]
+			);
+		}
+
 		$result = $this->send_link( $user_login, $page );
 
 		if ( is_wp_error( $result ) ) {
 			$code = $result->get_error_code();
 
-			if ( $generic && in_array( $code, self::ACCOUNT_CODES, true ) ) {
+			// In generic mode every failure looks like a sent email: errors such as
+			// "could not send" only happen for real accounts and would reveal them.
+			if ( $generic ) {
 				// Answered as a success on purpose. Two different answers for
 				// "that account exists" and "it does not" is the whole oracle,
 				// and nothing has actually gone wrong from the visitor's point
@@ -189,6 +205,14 @@ class PasswordResetAjax {
 	 * @param string $page Whatever arrived with the request.
 	 */
 	private function reset_page( string $page ): string {
+		// The page must be the one the widget printed (signed on render), so a
+		// visitor cannot point someone else's reset email at a page of their choice.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verified the nonce.
+		$signature = isset( $_POST['reset_page_sig'] ) ? sanitize_text_field( wp_unslash( $_POST['reset_page_sig'] ) ) : '';
+		if ( '' === $page || ! Fns::verify_signature( 'reset_page|' . $page, $signature ) ) {
+			return '';
+		}
+
 		// An empty fallback rather than the home page: a reset link pointing at
 		// a page with no reset form on it is worse than WordPress's own link,
 		// and '' is what tells send_link() to leave the email alone.
@@ -223,7 +247,7 @@ class PasswordResetAjax {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification -- checked above.
-		$posted_key = isset( $_POST['rp_key'] ) ? (string) wp_unslash( $_POST['rp_key'] ) : '';
+		$posted_key = isset( $_POST['rp_key'] ) ? preg_replace( '/[^a-zA-Z0-9]/', '', sanitize_text_field( wp_unslash( $_POST['rp_key'] ) ) ) : ''; // core reset keys are alphanumeric.
 
 		// wp-login.php's check, and worth keeping: the key that counts is the
 		// one in the cookie, and a form rendered before a *second* reset was
@@ -254,8 +278,8 @@ class PasswordResetAjax {
 		// Passwords are read byte for byte — no sanitising, no escaping. The
 		// one exception is the trim below, which is what wp-login.php does and
 		// is about *setting* a password rather than checking one.
-		$pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : '';
-		$pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : '';
+		$pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- password: every byte counts, compared as a hash.
+		$pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- password: every byte counts, compared as a hash.
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		if ( '' === $pass1 || '' === trim( $pass1 ) ) {

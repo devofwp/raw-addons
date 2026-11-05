@@ -31,7 +31,7 @@ class AjaxSearch extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Ajax Search', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-ajax-search';
-		$this->raw_addons_icon = 'icon-search';
+		$this->raw_addons_icon = 'lucide-search';
 		parent::__construct( $data, $args );
 	}
 
@@ -51,8 +51,8 @@ class AjaxSearch extends ElementorBase {
 		$repeater->add_control(
 			'searches_word', array(
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'label' => esc_html__( 'Search Word', 'docfi-core' ),
-				'default' => esc_html__( 'WordPress' , 'docfi-core' ),
+				'label' => esc_html__( 'Search Word', 'raw-addons' ),
+				'default' => esc_html__( 'WordPress' , 'raw-addons' ),
 				'label_block' => true,
 			)
 		);

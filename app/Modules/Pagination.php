@@ -2,6 +2,8 @@
 
 namespace RawAddons\Modules;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Pagination Class
  */
@@ -33,20 +35,18 @@ class Pagination {
 			$links[] = $paged + 2;
 			$links[] = $paged + 1;
 		}
-		echo '<div class="' . rawadd_option( 'raw_addons_blog_pagination_style' ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
+		echo '<div class="' . esc_attr( rawadd_option( 'raw_addons_blog_pagination_style' ) ) . '"><ul class="pagination-list d-flex flex-wrap align-items-center justify-content-center column-gap-8">' . "\n";
 
 		$previous_text = "<i class='icon-arrow-left'></i>";
 		$next_text     = "<i class='icon-arrow-right'></i>";
 		/**    Previous Post Link */
 		if ( get_previous_posts_link() ) {
-			printf( '<li>%s</li>' . "\n", get_previous_posts_link( $previous_text ) );
+			printf( '<li>%s</li>' . "\n", get_previous_posts_link( $previous_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core get_previous_posts_link() escapes the URL; label is static icon markup.
 		}
 
 		/**    Link to first page, plus ellipses if necessary */
 		if ( ! in_array( 1, $links ) ) {
-			$class = 1 == $paged ? ' class="active"' : '';
-
-			printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, esc_url( get_pagenum_link( 1 ) ), '1' );
+			printf( '<li%s><a href="%s">%s</a></li>' . "\n", 1 == $paged ? ' class="active"' : '', esc_url( get_pagenum_link( 1 ) ), '1' );
 
 			if ( ! in_array( 2, $links ) ) {
 				echo '<li>...</li>';
@@ -56,8 +56,7 @@ class Pagination {
 		/**    Link to current page, plus 2 pages in either direction if necessary */
 		sort( $links );
 		foreach ( (array) $links as $link ) {
-			$class = $paged == $link ? ' class="active"' : '';
-			printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, esc_url( get_pagenum_link( $link ) ), $link );
+			printf( '<li%s><a href="%s">%s</a></li>' . "\n", $paged == $link ? ' class="active"' : '', esc_url( get_pagenum_link( $link ) ), absint( $link ) );
 		}
 
 		/**    Link to last page, plus ellipses if necessary */
@@ -66,13 +65,12 @@ class Pagination {
 				echo '<li>...</li>' . "\n";
 			}
 
-			$class = $paged == $max ? ' class="active"' : '';
-			printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, esc_url( get_pagenum_link( $max ) ), $max );
+			printf( '<li%s><a href="%s">%s</a></li>' . "\n", $paged == $max ? ' class="active"' : '', esc_url( get_pagenum_link( $max ) ), absint( $max ) );
 		}
 
 		/**    Next Post Link */
 		if ( get_next_posts_link() ) {
-			printf( '<li>%s</li>' . "\n", get_next_posts_link( $next_text ) );
+			printf( '<li>%s</li>' . "\n", get_next_posts_link( $next_text ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core get_next_posts_link() escapes the URL; label is static icon markup.
 		}
 
 		echo '</ul></div>' . "\n";

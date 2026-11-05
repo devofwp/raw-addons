@@ -80,6 +80,9 @@ class CustomCss extends BaseExtension {
 			? '.elementor-element.elementor-element-' . $element->get_id()
 			: '.elementor-element.elementor-element-' . $element->get_id();
 
+		// CSS never needs markup; dropping tags and "<" stops a </style> break-out
+		// when Elementor prints the stylesheet inline.
+		$css = str_replace( '<', '', wp_strip_all_tags( $css ) );
 		$css = str_replace( 'selector', $wrapper, $css );
 
 		$post_css->get_stylesheet()->add_raw_css( $css );

@@ -35,6 +35,7 @@ class Select2AjaxControl extends Base_Data_Control {
 			[
 				'ajaxurl'     => esc_url( admin_url( 'admin-ajax.php' ) ),
 				'search_text' => esc_html__( 'Please Select', 'raw-addons' ),
+				'nonce'       => wp_create_nonce( 'raw_addons_select2' ),
 			]
 		);
 		?>

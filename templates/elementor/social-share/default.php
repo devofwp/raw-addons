@@ -63,7 +63,7 @@ if ( empty( $platforms ) ) {
 		<button class="ss-btn ss-btn-<?php echo esc_attr( $platform ); ?>"
 			data-ss-platform="<?php echo esc_attr( $platform ); ?>"
 			style="--ss-color:<?php echo esc_attr( $meta['color'] ); ?>"
-			aria-label="<?php echo esc_attr( sprintf( esc_html__( 'Share on %s', 'raw-addons' ), $label ) ); ?>"
+			aria-label="<?php echo esc_attr( sprintf( /* translators: %s: social network name. */ esc_html__( 'Share on %s', 'raw-addons' ), $label ) ); ?>"
 			type="button">
 			<?php
 			// Font Awesome may not be enqueued (inline-SVG icons experiment), so render through Elementor.

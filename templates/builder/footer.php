@@ -9,6 +9,8 @@
  * @package raw_addons
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 </div><!-- #content -->

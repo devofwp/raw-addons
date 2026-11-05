@@ -10,6 +10,8 @@
 
 namespace RawAddons\Api;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Blocks\Renderer\PostRenderer;
 use RawAddons\Traits\SingletonTraits;
 
@@ -39,7 +41,10 @@ class PostsRestApi {
 		register_rest_route( 'rawaddons/v2', '/posts', [
 			'methods'             => 'POST',
 			'callback'            => [ $this, 'raw_addons_get_posts' ],
-			'permission_callback' => '__return_true',
+			// Used by the block editor preview only.
+			'permission_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
 		] );
 	}
 

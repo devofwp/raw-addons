@@ -5,6 +5,8 @@
  * @version 1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Group_Control_Image_Size;
 use RawAddons\Helper\Fns;
 

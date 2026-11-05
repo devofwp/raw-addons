@@ -10,6 +10,8 @@
  * @var string $title_tag
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 
 $collapse   = 'yes' === ( $collapse_others ?? 'yes' );

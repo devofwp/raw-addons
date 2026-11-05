@@ -195,14 +195,14 @@ trait PostThumbnailTraits {
 		$this->start_controls_tab(
 			'icon_style_normal_tab',
 			[
-				'label' => __( 'Normal', 'raw-addons-core' ),
+				'label' => __( 'Normal', 'raw-addons' ),
 			]
 		);
 		$this->add_control(
 			'video_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
 				],
@@ -212,7 +212,7 @@ trait PostThumbnailTraits {
 			'video_icon_bg',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Background', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Background', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
 				],
@@ -240,7 +240,7 @@ trait PostThumbnailTraits {
 		$this->start_controls_tab(
 			'icon_style_hover_tab',
 			[
-				'label' => __( 'Hover', 'raw-addons-core' ),
+				'label' => __( 'Hover', 'raw-addons' ),
 			]
 		);
 
@@ -248,7 +248,7 @@ trait PostThumbnailTraits {
 			'video_icon_color_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
 				],
@@ -258,7 +258,7 @@ trait PostThumbnailTraits {
 			'video_icon_bg_hover',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
 				],

@@ -108,7 +108,10 @@ abstract class ElementorWidgetBase extends Widget_Base {
 			$this->raw_addons_category = WidgetRegistry::category_for( static::class );
 		}
 
-		$this->raw_addons_icon = 'rdtheme-el-custom';
+		// Keep the icon a widget set before calling this constructor.
+		if ( empty( $this->raw_addons_icon ) ) {
+			$this->raw_addons_icon = 'lucide-blocks';
+		}
 	}
 
 

@@ -7,6 +7,8 @@
  * @since   1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 
@@ -26,7 +28,7 @@ use Elementor\Icons_Manager;
 						echo '</span>';
 					}
 					?>
-					<span><?php echo Fns::html( $item['title'], 'title' ); ?></span>
+					<span><?php Fns::html( $item['title'], 'title' ); ?></span>
 				</a>
 			</li>
 			<?php

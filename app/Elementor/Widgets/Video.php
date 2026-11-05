@@ -586,7 +586,7 @@ class Video extends ElementorBase {
 	}
 
 	private function play_icon_svg() {
-		return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .79.87 1.27 1.54.85l10.78-6.86a1 1 0 0 0 0-1.7L9.54 4.29C8.87 3.87 8 4.35 8 5.14z"/></svg>';
+		echo '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .79.87 1.27 1.54.85l10.78-6.86a1 1 0 0 0 0-1.7L9.54 4.29C8.87 3.87 8 4.35 8 5.14z"/></svg>';
 	}
 
 	private function build_media_data( $s, $yt_id, $vm_id ) {
@@ -655,7 +655,7 @@ class Video extends ElementorBase {
 
                 <div class="rawadd-vid-center">
                     <button type="button" class="rawadd-vid-play" aria-label="<?php esc_attr_e( 'Play video', 'raw-addons' ); ?>">
-						<?php echo $this->play_icon_svg(); ?>
+						<?php $this->play_icon_svg(); ?>
                     </button>
                 </div>
 

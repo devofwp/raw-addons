@@ -11,6 +11,8 @@
  * @var $duration           string
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\Svg;
 

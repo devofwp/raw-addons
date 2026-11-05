@@ -115,13 +115,13 @@ class RegisterAjax {
 		// The same two field names wp-login.php's register form uses, so a
 		// plugin hooked on `register_post` or `register_form` finds what it
 		// expects in $_POST.
-		$user_login = isset( $_POST['user_login'] ) ? trim( (string) wp_unslash( $_POST['user_login'] ) ) : '';
-		$user_email = isset( $_POST['user_email'] ) ? trim( (string) wp_unslash( $_POST['user_email'] ) ) : '';
+		$user_login = isset( $_POST['user_login'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) ) : '';
+		$user_email = isset( $_POST['user_email'] ) ? trim( sanitize_email( wp_unslash( $_POST['user_email'] ) ) ) : '';
 
 		// Passwords are never sanitised or trimmed: every byte the visitor
 		// typed is part of it.
-		$pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : '';
-		$pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : '';
+		$pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- password: every byte counts, compared as a hash.
+		$pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- password: every byte counts, compared as a hash.
 
 		$first_name = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '';
 		$last_name  = isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '';
@@ -131,17 +131,27 @@ class RegisterAjax {
 		// These four ride along with the request because there is no page for the
 		// handler to read the widget's settings from. See the class docblock for
 		// what that does and does not mean.
-		$wants_password = ! empty( $_POST['has_password'] );
-		$wants_login    = ! empty( $_POST['auto_login'] );
-		$terms_required = ! empty( $_POST['terms_required'] );
+		// Flags are signed by the widget. Without a valid signature a visitor gets the
+		// safe defaults: no chosen password, no auto login (email ownership is verified).
+		$flags          = AuthFns::flags();
+		$wants_password = ! empty( $flags['has_password'] );
+		$wants_login    = ! empty( $flags['auto_login'] );
+		$terms_required = ! empty( $flags['terms_required'] );
 		$terms_agreed   = ! empty( $_POST['rawadd_terms'] );
-		$notify_user    = ! empty( $_POST['notify_user'] );
+		$notify_user    = ! empty( $flags['notify_user'] );
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		if ( '' === $user_login || '' === $user_email ) {
 			wp_send_json_error(
 				[ 'message' => __( 'Please enter a username and an email address.', 'raw-addons' ) ],
 				400
+			);
+		}
+
+		if ( AuthFns::throttled( 'register_ip|' . AuthFns::client_ip(), 5, HOUR_IN_SECONDS ) ) {
+			wp_send_json_error(
+				[ 'message' => __( 'Too many sign-ups from your connection. Please try again later.', 'raw-addons' ) ],
+				429
 			);
 		}
 
@@ -329,8 +339,8 @@ class RegisterAjax {
 		// that asks who is logged in.
 		wp_set_current_user( $user->ID );
 
-		/** This action is documented in wp-includes/user.php */
-		do_action( 'wp_login', $user->user_login, $user );
+		// No do_action( 'wp_login' ) here: wp_signon() already fires it, and firing it
+		// twice makes login-audit and limit-login plugins count every login double.
 
 		return true;
 	}

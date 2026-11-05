@@ -24,18 +24,25 @@ class GutenbergController {
 	public function __construct() {
 		PostGrid::instance();
 
-		add_action( 'init', [ $this, 'raw_addons_enqueue_block_assets' ] );
+		// Block editor only: this script registers the block's editor UI.
+		add_action( 'enqueue_block_editor_assets', [ $this, 'raw_addons_enqueue_block_assets' ] );
 	}
 
 	public function raw_addons_enqueue_block_assets() {
+		$asset_file = RAW_ADDONS_BASE_DIR . 'assets/blocks/index.asset.php';
+		if ( ! file_exists( $asset_file ) ) {
+			return;
+		}
+		$asset = include $asset_file;
 
 		wp_enqueue_script(
 			'raw-addons-post-block',
-			RAW_ADDONS_BASE_URL . 'assets/blocks/main.js',
-			[ 'wp-blocks', 'wp-components', 'wp-element', 'wp-i18n', 'wp-block-editor', 'wp-api-fetch', ],
-			time(),
+			RAW_ADDONS_BASE_URL . 'assets/blocks/index.js',
+			$asset['dependencies'] ?? [],
+			$asset['version'] ?? RAW_ADDONS_VERSION,
 			true
 		);
+		wp_set_script_translations( 'raw-addons-post-block', 'raw-addons', RAW_ADDONS_BASE_DIR . 'languages' );
 	}
 
 }

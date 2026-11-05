@@ -1,6 +1,34 @@
 # Changelog
 
 = 4.1.1.1 ( UNRELEASE ) =
+Fix: Missing widget icons in the Elementor panel; restored the Lucide icon font.
+New: Header & Footer Builder settings box with display rules and page search.
+Fix: Header & Footer Builder now picks the most specific matching template.
+Fix: "All Pages", latest-posts front page and all archive rules now match correctly.
+Fix: Builder templates load their CSS early and are hidden from visitors and sitemaps.
+Tweak: Header & Footer Builder moved under the Raw Addons menu; supports theme-integrated rendering.
+Fix: Security - settings save uses its own nonce; reset emails only link to the widget's page.
+Fix: Security - escaped widget and template output to pass WordPress.org Plugin Check.
+Tweak: Bar Chart, Pie/Doughnut Chart, Calendly and Twitter/X Feed moved to Raw Addons Pro.
+Fix: Post Grid block script was requested on every page and returned 404.
+Fix: Default widget images no longer load from external image sites.
+Fix: Release package was missing the app, templates and views folders.
+Tweak: Added readme.txt, plugin requirements and translation fixes for WordPress.org.
+Fix: Security - post grid AJAX filter could load any server file; requests are now signed.
+Fix: Security - post grid filter could reveal drafts, private posts and hidden post types.
+Fix: Security - Elementor search lookups no longer list users, coupons or private terms to visitors.
+Fix: Security - block posts REST endpoint now requires an editor login and public post types.
+Fix: Security - login and reset forms no longer reveal which accounts exist.
+Fix: Security - registration can no longer skip email verification by editing the request.
+Fix: Security - password reset emails and sign-ups are now rate limited.
+Fix: Password reset form failed because its cookie never reached the reset request.
+Fix: Login events fired twice, double-counting logins in audit plugins.
+Fix: Security - escaped Slider text, heading tags, LightBox content and Countdown redirect URL.
+Fix: Security - Custom CSS can no longer break out of the style tag.
+Fix: Post view counter no longer stores one database row per visitor IP.
+Fix: Pages no longer crash when a Pro layout is used without Raw Addons Pro.
+Fix: Security - plugin files opened directly no longer reveal server paths.
+Tweak: Removed leftover debug logging.
 Tweak: Product Quick View, Wishlist and Product Compare widgets moved to Raw Addons Pro.
 Tweak: Side Cart, Product Filters and Cart Page widgets moved to Raw Addons Pro.
 Tweak: Checkout, My Account and Product Data widgets moved to Raw Addons Pro.

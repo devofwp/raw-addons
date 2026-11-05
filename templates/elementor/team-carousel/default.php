@@ -59,7 +59,7 @@ $is_horizontal = $layout === 'layout-3';
 				$position  = $m['position'] ?? '';
 				$bio       = $m['bio'] ?? '';
 				$link_url  = $m['link']['url'] ?? '';
-				$link_ext  = ! empty( $m['link']['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+				$link_ext  = ! empty( $m['link']['is_external'] );
 			?>
 				<div class="swiper-slide">
 					<div class="tc-card">
@@ -108,7 +108,7 @@ $is_horizontal = $layout === 'layout-3';
 							<div class="tc-body">
 								<?php if ( $name ) : ?>
 									<?php if ( $link_url ) : ?>
-										<a href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext; ?> class="tc-name-link">
+										<a href="<?php echo esc_url( $link_url ); ?>"<?php echo $link_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="tc-name-link">
 											<h4 class="tc-name"><?php echo esc_html( $name ); ?></h4>
 										</a>
 									<?php else : ?>
@@ -135,9 +135,9 @@ $is_horizontal = $layout === 'layout-3';
 							<div class="tc-social">
 								<?php foreach ( $socials as $key => $s ) :
 									if ( empty( $m[ $key ]['url'] ) ) continue;
-									$s_ext = ! empty( $m[ $key ]['is_external'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+									$s_ext = ! empty( $m[ $key ]['is_external'] );
 								?>
-									<a href="<?php echo esc_url( $m[ $key ]['url'] ); ?>"<?php echo $s_ext; ?> aria-label="<?php echo esc_attr( $s['label'] ); ?>">
+									<a href="<?php echo esc_url( $m[ $key ]['url'] ); ?>"<?php echo $s_ext ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> aria-label="<?php echo esc_attr( $s['label'] ); ?>">
 										<?php
 										// Through Elementor's icon manager: inline SVG when that
 										// experiment is on, and it loads the brands font when not

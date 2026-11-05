@@ -17,6 +17,7 @@
  * @var $show_btn_icon
  */
 
+defined( 'ABSPATH' ) || exit;
 
 use RawAddons\Modules\PostMeta;
 use RawAddons\Modules\Svg;

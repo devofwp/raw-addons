@@ -130,7 +130,9 @@ trait AuthFormTrait {
 			[
 				'label'       => esc_html__( 'Message', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
+				/* translators: %s: the user's display name. */
 				'default'     => $default_text ? $default_text : esc_html__( 'You are signed in as %s.', 'raw-addons' ),
+				/* translators: %s: a literal placeholder token shown to the editor. */
 				'description' => esc_html__( '%s is replaced with the display name.', 'raw-addons' ),
 				'condition'   => [ 'logged_in_action' => 'message' ],
 			]

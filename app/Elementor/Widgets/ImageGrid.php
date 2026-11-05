@@ -90,7 +90,7 @@ class ImageGrid extends ElementorBase {
 		$rep->add_control( 'image', [
 			'label'   => __( 'Image', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
-			'default' => [ 'url' => 'https://picsum.photos/seed/ig1/800/800' ],
+			'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 		] );
 		$rep->add_control( 'title', [
 			'label'   => __( 'Title', 'raw-addons' ),
@@ -115,12 +115,12 @@ class ImageGrid extends ElementorBase {
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ title }}} — {{{ category }}}',
 			'default'     => [
-				[ 'title' => 'Northwind',  'category' => 'design',    'image' => [ 'url' => 'https://picsum.photos/seed/ig1/900/700' ] ],
-				[ 'title' => 'Atlas',      'category' => 'branding',  'image' => [ 'url' => 'https://picsum.photos/seed/ig2/700/900' ] ],
-				[ 'title' => 'Loop Labs',  'category' => 'web',       'image' => [ 'url' => 'https://picsum.photos/seed/ig3/800/800' ] ],
-				[ 'title' => 'Riverside',  'category' => 'design',    'image' => [ 'url' => 'https://picsum.photos/seed/ig4/900/800' ] ],
-				[ 'title' => 'Aperture',   'category' => 'photo',     'image' => [ 'url' => 'https://picsum.photos/seed/ig5/700/900' ] ],
-				[ 'title' => 'Studio Co',  'category' => 'branding',  'image' => [ 'url' => 'https://picsum.photos/seed/ig6/800/800' ] ],
+				[ 'title' => 'Northwind',  'category' => 'design',    'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Atlas',      'category' => 'branding',  'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Loop Labs',  'category' => 'web',       'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Riverside',  'category' => 'design',    'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Aperture',   'category' => 'photo',     'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Studio Co',  'category' => 'branding',  'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
 			],
 		] );
 
@@ -204,7 +204,7 @@ class ImageGrid extends ElementorBase {
 
             <div class="rawadd-ig-grid">
 				<?php foreach ( $items as $item ) :
-					$img         = ! empty( $item['image']['url'] ) ? $item['image']['url'] : 'https://picsum.photos/seed/ig/800/800';
+					$img         = ! empty( $item['image']['url'] ) ? $item['image']['url'] : \Elementor\Utils::get_placeholder_image_src();
 					$cat_slug    = sanitize_title( $item['category'] ?? '' );
 					$custom_link = ! empty( $item['link']['url'] ) ? $item['link']['url'] : '';
 					$href        = $custom_link ?: $img;

@@ -9,8 +9,10 @@
  * @var string $pause_on_hover
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $images     = $images ?? [];
-$layout_cls = esc_attr( $layout ?? 'layout-1' );
+$layout_cls = $layout ?? 'layout-1';
 $speed_val  = isset( $speed['size'] ) ? (float) $speed['size'] : 25;
 $pause      = 'yes' === ( $pause_on_hover ?? 'yes' );
 $direction  = $direction ?? 'left';
@@ -63,23 +65,23 @@ if ( $repeat > 1 ) {
 }
 $vert_cls = ( $is_vert && ! $is_dual ) ? ' si-is-vertical' : '';
 ?>
-<div class="raw-addons-scrolling-image si-wrap <?php echo $layout_cls; echo $pause_cls; echo $vert_cls; ?>"
-	style="--si-speed:<?php echo round( $speed_val, 2 ); ?>s"
+<div class="raw-addons-scrolling-image si-wrap <?php echo esc_attr( $layout_cls ); echo esc_attr( $pause_cls ); echo esc_attr( $vert_cls ); ?>"
+	style="--si-speed:<?php echo esc_attr( round( $speed_val, 2 ) ); ?>s"
 	<?php echo $pause ? 'data-si-pause="1"' : ''; ?>>
 
 	<?php if ( $is_dual ) : ?>
 		<div class="si-row si-row-fwd">
-			<div class="si-inner"><?php echo $items_html; ?></div>
-			<div class="si-inner" aria-hidden="true"><?php echo $items_html; ?></div>
+			<div class="si-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
+			<div class="si-inner" aria-hidden="true"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
 		</div>
 		<div class="si-row si-row-rev">
-			<div class="si-inner"><?php echo $items_html; ?></div>
-			<div class="si-inner" aria-hidden="true"><?php echo $items_html; ?></div>
+			<div class="si-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
+			<div class="si-inner" aria-hidden="true"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
 		</div>
 	<?php else : ?>
 		<div class="si-track <?php echo $is_reverse ? 'si-reverse' : ''; ?> <?php echo $is_vert ? 'si-vertical' : ''; ?>">
-			<div class="si-inner"><?php echo $items_html; ?></div>
-			<div class="si-inner" aria-hidden="true"><?php echo $items_html; ?></div>
+			<div class="si-inner"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
+			<div class="si-inner" aria-hidden="true"><?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in $build_items from esc_url()/esc_attr()/esc_html() parts; wp_kses would re-encode &#038; in URLs. ?></div>
 		</div>
 	<?php endif; ?>
 

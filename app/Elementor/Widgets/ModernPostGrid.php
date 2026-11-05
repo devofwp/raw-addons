@@ -35,7 +35,7 @@ class ModernPostGrid extends ElementorBase {
 		$this->raw_addons_name = esc_html__( 'Modern Post Grid', 'raw-addons' );
 		$this->prefix          = 'modern';
 		$this->raw_addons_base = 'raw-addons-post-' . $this->prefix;
-		$this->raw_addons_icon = 'icon-layout-dashboard';
+		$this->raw_addons_icon = 'lucide-layout-dashboard';
 		parent::__construct( $data, $args );
 	}
 
@@ -311,6 +311,7 @@ class ModernPostGrid extends ElementorBase {
 		$out = [];
 		for ( $i = 1; $i <= 12; $i++ ) {
 			$out[ "modern-{$i}" ] = [
+				/* translators: %d: layout number. */
 				'title'  => sprintf( esc_html__( 'Modern %d', 'raw-addons' ), $i ),
 				'url'    => esc_url( Fns::get_assets_url( "images/layout/modern-{$i}.svg" ) ),
 				'is_pro' => false,

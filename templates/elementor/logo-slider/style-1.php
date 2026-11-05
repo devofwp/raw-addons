@@ -12,6 +12,8 @@
  * @var $arrow_hover_visibility     string
  */
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <div class="raw-addons-logo-slider">
     <div class="raw-addons-swiper-slider <?php echo esc_attr( $arrow_hover_visibility ) ?>" data-xld ="<?php echo esc_attr( $swiper_data );?>">

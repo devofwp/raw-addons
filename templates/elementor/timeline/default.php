@@ -6,6 +6,8 @@
  * @var array  $items
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 ?>
 <div class="raw-addons-timeline <?php echo esc_attr( $layout ); ?>">
@@ -14,7 +16,7 @@ use Elementor\Icons_Manager;
 		$has_img  = ! empty( $item['image']['url'] );
 		$side     = ( 'layout-3' === $layout ) ? ( 0 === $idx % 2 ? 'left' : 'right' ) : '';
 	?>
-		<div class="tl-item elementor-repeater-item-<?php echo esc_attr( $item['_id'] ?? '' ); ?><?php echo $side ? " tl-{$side}" : ''; ?>">
+		<div class="tl-item elementor-repeater-item-<?php echo esc_attr( $item['_id'] ?? '' ); ?><?php echo $side ? ' tl-' . esc_attr( $side ) : ''; ?>">
 
 			<div class="tl-dot-wrap">
 				<span class="tl-dot">

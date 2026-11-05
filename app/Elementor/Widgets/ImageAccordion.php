@@ -80,7 +80,7 @@ class ImageAccordion extends ElementorBase {
 		$rep->add_control( 'image', [
 			'label'   => __( 'Image', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
-			'default' => [ 'url' => 'https://picsum.photos/seed/ia1/900/700' ],
+			'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 		] );
 		$rep->add_control( 'title', [
 			'label'   => __( 'Title', 'raw-addons' ),
@@ -109,10 +109,10 @@ class ImageAccordion extends ElementorBase {
 			'fields'      => $rep->get_controls(),
 			'title_field' => '{{{ title }}}',
 			'default'     => [
-				[ 'title' => 'Studio',     'desc' => 'Where ideas begin to take form.',      'image' => [ 'url' => 'https://picsum.photos/seed/ia1/900/700' ] ],
-				[ 'title' => 'Workshop',   'desc' => 'Hands-on craft, every detail by hand.', 'image' => [ 'url' => 'https://picsum.photos/seed/ia2/900/700' ] ],
-				[ 'title' => 'Gallery',    'desc' => 'A curated showcase of finished work.',  'image' => [ 'url' => 'https://picsum.photos/seed/ia3/900/700' ] ],
-				[ 'title' => 'Production', 'desc' => 'Where vision becomes reality.',         'image' => [ 'url' => 'https://picsum.photos/seed/ia4/900/700' ] ],
+				[ 'title' => 'Studio',     'desc' => 'Where ideas begin to take form.',      'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Workshop',   'desc' => 'Hands-on craft, every detail by hand.', 'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Gallery',    'desc' => 'A curated showcase of finished work.',  'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
+				[ 'title' => 'Production', 'desc' => 'Where vision becomes reality.',         'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ] ],
 			],
 		] );
 
@@ -168,15 +168,8 @@ class ImageAccordion extends ElementorBase {
 		?>
         <div class="rawadd-ia rawadd-ia-<?php echo esc_attr( $layout ); ?>" data-trigger="<?php echo esc_attr( $trigger ); ?>">
 			<?php foreach ( $items as $i => $item ) :
-				$img       = ! empty( $item['image']['url'] ) ? $item['image']['url'] : 'https://picsum.photos/seed/ia/900/700';
+				$img       = ! empty( $item['image']['url'] ) ? $item['image']['url'] : \Elementor\Utils::get_placeholder_image_src();
 				$link      = ! empty( $item['link']['url'] ) ? $item['link']['url'] : '';
-				$link_atts = '';
-				if ( ! empty( $item['link']['is_external'] ) ) {
-					$link_atts .= ' target="_blank"';
-				}
-				if ( ! empty( $item['link']['nofollow'] ) ) {
-					$link_atts .= ' rel="nofollow"';
-				}
 				?>
                 <div class="rawadd-ia-item<?php echo 0 === $i ? ' is-active' : ''; ?>" tabindex="0">
                     <img class="rawadd-ia-img" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $item['title'] ); ?>" loading="lazy">
@@ -186,7 +179,7 @@ class ImageAccordion extends ElementorBase {
                             <p class="rawadd-ia-desc"><?php echo esc_html( $item['desc'] ); ?></p>
 						<?php endif; ?>
 						<?php if ( ! empty( $item['btn_text'] ) && $link ) : ?>
-                            <a class="rawadd-ia-btn" href="<?php echo esc_url( $link ); ?>"<?php echo $link_atts; ?>>
+                            <a class="rawadd-ia-btn" href="<?php echo esc_url( $link ); ?>"<?php echo ! empty( $item['link']['is_external'] ) ? ' target="_blank"' : ''; ?><?php echo ! empty( $item['link']['nofollow'] ) ? ' rel="nofollow"' : ''; ?>>
 								<?php echo esc_html( $item['btn_text'] ); ?>
                             </a>
 						<?php endif; ?>

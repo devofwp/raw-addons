@@ -276,6 +276,7 @@ class Breadcrumbs extends ElementorBase {
 		} elseif ( is_archive() ) {
 			$crumbs[] = [ 'label' => get_the_archive_title(), 'url' => '', 'current' => true ];
 		} elseif ( is_search() ) {
+			/* translators: %s: search query. */
 			$crumbs[] = [ 'label' => sprintf( __( 'Search: %s', 'raw-addons' ), get_search_query() ), 'url' => '', 'current' => true ];
 		} elseif ( is_404() ) {
 			$crumbs[] = [ 'label' => __( '404 Not Found', 'raw-addons' ), 'url' => '', 'current' => true ];

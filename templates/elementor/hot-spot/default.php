@@ -7,6 +7,8 @@
  * @var string $pulse_animation
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Group_Control_Image_Size;
 use Elementor\Icons_Manager;
 ?>
@@ -25,12 +27,11 @@ use Elementor\Icons_Manager;
 				$y      = isset( $spot['spot_y']['size'] ) ? floatval( $spot['spot_y']['size'] ) : 50;
 				$dir    = ! empty( $spot['tooltip_position'] ) ? $spot['tooltip_position'] : 'top';
 				$pulse  = 'yes' === $pulse_animation ? ' has-pulse' : '';
-				$custom = ! empty( $spot['marker_color'] ) ? ' style="background-color:' . esc_attr( $spot['marker_color'] ) . ';"' : '';
 				?>
 				<div class="hotspot-marker tooltip-<?php echo esc_attr( $dir ); ?><?php echo esc_attr( $pulse ); ?>"
 					style="left:<?php echo esc_attr( $x ); ?>%;top:<?php echo esc_attr( $y ); ?>%;">
 
-					<button class="hotspot-dot"<?php echo $custom; ?> aria-label="<?php echo esc_attr( $spot['spot_title'] ); ?>">
+					<button class="hotspot-dot"<?php echo ! empty( $spot['marker_color'] ) ? ' style="background-color:' . esc_attr( $spot['marker_color'] ) . ';"' : ''; ?> aria-label="<?php echo esc_attr( $spot['spot_title'] ); ?>">
 						<?php if ( ! empty( $spot['spot_icon']['value'] ) ) : ?>
 							<?php Icons_Manager::render_icon( $spot['spot_icon'], [ 'aria-hidden' => 'true' ] ); ?>
 						<?php endif; ?>

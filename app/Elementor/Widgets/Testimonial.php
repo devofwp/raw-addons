@@ -126,7 +126,7 @@ class Testimonial extends ElementorBase {
 		$rep->add_control( 'avatar', [
 			'label'   => __( 'Avatar', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
-			'default' => [ 'url' => 'https://i.pravatar.cc/300?img=8' ],
+			'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 		] );
 		$rep->add_control( 'name', [
 			'label'   => __( 'Name', 'raw-addons' ),
@@ -161,21 +161,21 @@ class Testimonial extends ElementorBase {
 				[
 					'name'   => 'Devon Lane',
 					'role'   => 'CEO, Studio Co.',
-					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=8' ],
+					'avatar' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'review' => 'A genuinely outstanding experience from start to finish. Their attention to detail elevated the entire project.',
 					'rating' => 5
 				],
 				[
 					'name'   => 'Cody Fisher',
 					'role'   => 'Founder, Loop Labs',
-					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=15' ],
+					'avatar' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'review' => 'Sharp thinking, beautiful execution. We shipped a product we are proud of and customers immediately noticed.',
 					'rating' => 5
 				],
 				[
 					'name'   => 'Eleanor Pena',
 					'role'   => 'Director, Northwind',
-					'avatar' => [ 'url' => 'https://i.pravatar.cc/300?img=23' ],
+					'avatar' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'review' => 'They listened deeply and translated rough ideas into a polished system that just works for our customers.',
 					'rating' => 5
 				],
@@ -567,7 +567,7 @@ class Testimonial extends ElementorBase {
 	}
 
 	private function render_item_card( $it, $s = [] ) {
-		$avatar     = ! empty( $it['avatar']['url'] ) ? $it['avatar']['url'] : 'https://i.pravatar.cc/300?img=5';
+		$avatar     = ! empty( $it['avatar']['url'] ) ? $it['avatar']['url'] : \Elementor\Utils::get_placeholder_image_src();
 		$item_style = sprintf( '--rawadd-bg-img: url(%s);', esc_url( $avatar ) );
 		$quote_icon = $s['quote_icon'] ?? [];
 		?>
@@ -584,7 +584,15 @@ class Testimonial extends ElementorBase {
                 </span>
             </div>
             <p class="rawadd-tm-text"><?php echo esc_html( $it['review'] ); ?></p>
-			<?php echo $this->stars( $it['rating'] ); ?>
+			<?php
+			echo wp_kses(
+				$this->stars( $it['rating'] ),
+				[
+					'div'  => [ 'class' => [], 'aria-label' => [] ],
+					'span' => [ 'class' => [] ],
+				]
+			);
+			?>
             <div class="rawadd-tm-person">
                 <div class="rawadd-tm-avatar">
                     <img src="<?php echo esc_url( $avatar ); ?>" alt="<?php echo esc_attr( $it['name'] ); ?>"

@@ -378,10 +378,11 @@ class LightBox extends ElementorBase {
 		$max_width  = isset( $data['lightbox_width']['size'] ) ? absint( $data['lightbox_width']['size'] ) : 900;
 		$lb_data    = wp_json_encode( [
 			'type'          => $data['content_type'],
-			'imageUrl'      => $data['lightbox_image']['url'] ?? '',
+			'imageUrl'      => esc_url_raw( $data['lightbox_image']['url'] ?? '' ),
 			'videoEmbed'    => $video_embed,
-			'iframeUrl'     => $data['iframe_url']['url'] ?? '',
-			'customHtml'    => $data['custom_html'] ?? '',
+			'iframeUrl'     => esc_url_raw( $data['iframe_url']['url'] ?? '' ),
+			// Rendered with innerHTML: allow post HTML only, never scripts or event handlers.
+			'customHtml'    => wp_kses_post( $data['custom_html'] ?? '' ),
 			'maxWidth'      => $max_width,
 			'closeOverlay'  => 'yes' === ( $data['close_on_overlay'] ?? 'yes' ),
 		] );

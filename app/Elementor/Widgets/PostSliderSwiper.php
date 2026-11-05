@@ -36,6 +36,7 @@ class PostSliderSwiper extends ElementorBase {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Post Slider', 'raw-addons' );
+		$this->raw_addons_icon = 'lucide-gallery-horizontal';
 		$this->raw_addons_base = 'raw-addons-post-slider';
 		parent::__construct( $data, $args );
 	}

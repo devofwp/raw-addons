@@ -10,6 +10,8 @@
 
 namespace RawAddons\Blocks\Renderer;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\Thumbnail;
 use RawAddons\Traits\SingletonTraits;
@@ -53,15 +55,20 @@ class PostRenderer {
 	 */
 	private function setup_query() {
 		$attributes     = $this->attributes;
-		$post_type      = sanitize_text_field( $attributes['postType'] ?? 'post' );
-		$posts_per_page = intval( $attributes['postsPerPage'] ?? 4 );
+		$post_type      = sanitize_key( $attributes['postType'] ?? 'post' );
+		$public_types   = get_post_types( [ 'public' => true ] );
+		if ( ! isset( $public_types[ $post_type ] ) || 'attachment' === $post_type ) {
+			$post_type = 'post';
+		}
+		$posts_per_page = min( 100, max( 1, intval( $attributes['postsPerPage'] ?? 4 ) ) );
 		$orderby        = sanitize_text_field( $attributes['orderBy'] ?? 'date' );
 		$order          = sanitize_text_field( $attributes['order'] ?? 'DESC' );
-		$post_id        = ! empty( $attributes['postId'] ) ? explode( ',', $attributes['postId'] ) : [];
+		$post_id        = ! empty( $attributes['postId'] ) && is_scalar( $attributes['postId'] ) ? (string) $attributes['postId'] : '';
 		$quick_query    = sanitize_text_field( $attributes['quickQuery'] ?? '' );
 
 		$args = [
 			'post_type'           => $post_type,
+			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
 			'ignore_sticky_posts' => 1,
 		];
@@ -218,7 +225,7 @@ class PostRenderer {
 			}
 			echo '</div>';
 		} else {
-			echo '<p>' . esc_html__( 'No posts found.', 'raw-addons-core' ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found.', 'raw-addons' ) . '</p>';
 		}
 
 		wp_reset_postdata();

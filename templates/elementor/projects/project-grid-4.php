@@ -7,6 +7,8 @@
  * @package raw_addons
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Modules\PostMeta;
 use RawAddons\Modules\Thumbnail;
 

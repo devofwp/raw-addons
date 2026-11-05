@@ -34,7 +34,7 @@ class ListsItem extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'List Item', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-list-item';
-		$this->raw_addons_icon = 'icon-list';
+		$this->raw_addons_icon = 'lucide-list';
 		parent::__construct( $data, $args );
 	}
 

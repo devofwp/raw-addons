@@ -2,6 +2,8 @@
 
 namespace RawAddons\Utils;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\SingletonTraits;
 
@@ -79,8 +81,8 @@ class DynamicStyles {
 	 */
 	protected function topbar_css() {
 		$_topbar_active_color = rawadd_option( 'rawadd_topbar_active_color' );
-		echo self::css( 'body .site-header .rawadd-topbar .topbar-container *:not(.dropdown-menu *)', 'color', 'rawadd_topbar_color' );
-		echo self::css( 'body .site-header .rawadd-topbar .topbar-container svg:not(.dropdown-menu svg)', 'fill', 'rawadd_topbar_color' );
+		echo wp_strip_all_tags( self::css( 'body .site-header .rawadd-topbar .topbar-container *:not(.dropdown-menu *)', 'color', 'rawadd_topbar_color' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS rule for wp_add_inline_style(); tags stripped, esc_html() would mangle CSS.
+		echo wp_strip_all_tags( self::css( 'body .site-header .rawadd-topbar .topbar-container svg:not(.dropdown-menu svg)', 'fill', 'rawadd_topbar_color' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS rule for wp_add_inline_style(); tags stripped, esc_html() would mangle CSS.
 
 		if ( ! empty( $_topbar_active_color ) ) : ?>
             body .site-header .rawadd-topbar .topbar-container a:hover:not(.dropdown-menu a:hover),
@@ -100,7 +102,7 @@ class DynamicStyles {
 		<?php endif; ?>
 
 		<?php
-		echo self::css( 'body .rawadd-topbar', 'background-color', 'rawadd_topbar_bg_color' );
+		echo wp_strip_all_tags( self::css( 'body .rawadd-topbar', 'background-color', 'rawadd_topbar_bg_color' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS rule for wp_add_inline_style(); tags stripped, esc_html() would mangle CSS.
 
 	}
 

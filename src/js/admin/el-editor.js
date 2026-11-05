@@ -21,7 +21,6 @@ const rawEditorHelpers = {
     rawSelect2Init: (event, obj, $) => {
         const rawSelect = '#elementor-control-default-' + obj.data._cid;
 
-        console.log(rawaddonsSelect2Obj.ajaxurl)
 
         setTimeout(function () {
             const IDSelect2 = $(rawSelect).select2({
@@ -36,6 +35,7 @@ const rawEditorHelpers = {
                     data(params) {
                         return {
                             action: 'raw_addons_select2_object_search',
+                            nonce: rawaddonsSelect2Obj.nonce,
                             post_type: obj.data.source_type,
                             source_name: obj.data.source_name,
                             search: params.term,
@@ -73,6 +73,7 @@ const rawEditorHelpers = {
                                 rawaddonsSelect2Obj.ajaxurl +
                                 '?action=raw_addons_select2_get_title',
                             data: {
+                                nonce: rawaddonsSelect2Obj.nonce,
                                 post_type: obj.data.source_type,
                                 source_name: obj.data.source_name,
                                 id: ids,

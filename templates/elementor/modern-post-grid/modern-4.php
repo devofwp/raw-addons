@@ -10,6 +10,8 @@
  * @var array $entry_footer
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 ?>
 <div class="article-inner-wrapper rawmod-minimal">

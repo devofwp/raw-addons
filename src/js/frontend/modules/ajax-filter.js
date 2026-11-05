@@ -3,7 +3,7 @@ import $ from '../core/jq.js';
 /**
  * Fire one filter / pagination request against `admin-ajax.php`.
  *
- * @param {Object}  data           Payload (query, settings, catId, catTax).
+ * @param {Object}  data           Payload (signed queryRaw/settingsRaw, paged, catId, catTax).
  * @param {jQuery}  articleWrapper jQuery handle to the `.raw-addons-article-wrap` element.
  * @param {string}  mode           Empty for replace, `'append'` for load-more.
  */
@@ -126,12 +126,16 @@ export function init() {
         const next = container.find('.filter-next');
         const articleWrapper = container.find('.raw-addons-article-wrap');
         const query = container.data('query');
-        const settings = container.data('settings');
         const postPerPage = (query && query.posts_per_page) || 10;
 
         let page = 1;
 
-        const data = { query, settings };
+        // Send the exact signed strings the widget printed; the server refuses edited ones.
+        const data = {
+            queryRaw: container.attr('data-query'),
+            settingsRaw: container.attr('data-settings'),
+            signature: container.attr('data-signature'),
+        };
 
         previous.on('click', function (e) {
             e.preventDefault();
@@ -146,7 +150,7 @@ export function init() {
             }
 
             applyActiveToData(data, getActiveTerm(container));
-            query.paged = page;
+            data.paged = page;
             currentItem.next().removeClass('finish');
             ajaxFunc(data, articleWrapper, mode);
         });
@@ -167,7 +171,7 @@ export function init() {
                 return false;
             }
 
-            query.paged = page;
+            data.paged = page;
             ajaxFunc(data, articleWrapper, mode);
         });
 
@@ -176,7 +180,7 @@ export function init() {
             e.preventDefault();
             const currentItem = $(this);
             page = 1;
-            query.paged = page;
+            data.paged = page;
             previous.addClass('finish');
             next.removeClass('finish');
             $tabItems.removeClass('active');
@@ -188,7 +192,7 @@ export function init() {
         // Single-dropdown UI ---------------------------------------------
         $dropdown.on('change', function () {
             page = 1;
-            query.paged = page;
+            data.paged = page;
             previous.addClass('finish');
             next.removeClass('finish');
             applyActiveToData(data, getActiveTerm(container));
@@ -201,7 +205,7 @@ export function init() {
         // multiple taxonomies together.
         $multiSelects.on('change', function () {
             page = 1;
-            query.paged = page;
+            data.paged = page;
             previous.addClass('finish');
             next.removeClass('finish');
             applyActiveToData(data, getActiveTerm(container));
@@ -214,7 +218,7 @@ export function init() {
                 this.selectedIndex = 0;
             });
             page = 1;
-            query.paged = page;
+            data.paged = page;
             previous.addClass('finish');
             next.removeClass('finish');
             applyActiveToData(data, getActiveTerm(container));

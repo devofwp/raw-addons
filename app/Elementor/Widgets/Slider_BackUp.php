@@ -1570,11 +1570,11 @@ class Slider_BackUp extends ElementorBase {
 					<?php if ( $show_arrows ) : ?>
                         <div class="elementor-swiper-button elementor-swiper-button-prev rt-prev">
                             <i class="eicon-chevron-left" aria-hidden="true"></i>
-                            <span class="elementor-screen-only"><?php _e( 'Previous', 'elementor' ); ?></span>
+                            <span class="elementor-screen-only"><?php _e( 'Previous', 'raw-addons' ); ?></span>
                         </div>
                         <div class="elementor-swiper-button elementor-swiper-button-next rt-next">
                             <i class="eicon-chevron-right" aria-hidden="true"></i>
-                            <span class="elementor-screen-only"><?php _e( 'Next', 'elementor' ); ?></span>
+                            <span class="elementor-screen-only"><?php _e( 'Next', 'raw-addons' ); ?></span>
                         </div>
 					<?php endif; ?>
 				<?php endif; ?>

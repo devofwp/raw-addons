@@ -36,7 +36,7 @@ class SectionTitle extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Section Title', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-title';
-		$this->raw_addons_icon = 'icon-type';
+		$this->raw_addons_icon = 'lucide-type';
 		parent::__construct( $data, $args );
 	}
 
@@ -62,7 +62,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'sec_general',
 			[
-				'label' => esc_html__( 'General', 'raw-addons-core' ),
+				'label' => esc_html__( 'General', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -88,7 +88,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'sub_title',
 			[
-				'label'       => esc_html__( 'Top Sub Title', 'raw-addons-core' ),
+				'label'       => esc_html__( 'Top Sub Title', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default'     => 'Welcome to Raw Addons',
@@ -98,18 +98,18 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'       => esc_html__( 'Main Title', 'raw-addons-core' ),
+				'label'       => esc_html__( 'Main Title', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
 				'default'     => "We're going to became <br><span>partners for the long run</span>",
-				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'raw-addons-core' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons-core' ),
+				'label'   => esc_html__( 'Description', 'raw-addons' ),
 				'type'    => Controls_Manager::WYSIWYG,
 				'default' => 'Lorem Ipsum has been standard daand scrambled. Rimply dummy text of the printing and typesetting industry',
 			]
@@ -118,7 +118,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title',
 			[
-				'label' => esc_html__( 'Background Title', 'raw-addons-core' ),
+				'label' => esc_html__( 'Background Title', 'raw-addons' ),
 				'type'  => Controls_Manager::TEXT,
 			]
 		);
@@ -134,7 +134,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'Common Settings',
 			[
-				'label' => esc_html__( 'Common Settings', 'raw-addons-core' ),
+				'label' => esc_html__( 'Common Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -142,19 +142,19 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'alignment',
 			[
-				'label'        => __( 'Alignment', 'raw-addons-core' ),
+				'label'        => __( 'Alignment', 'raw-addons' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'left'   => [
-						'title' => __( 'Left', 'raw-addons-core' ),
+						'title' => __( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'raw-addons-core' ),
+						'title' => __( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => __( 'Right', 'raw-addons-core' ),
+						'title' => __( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -174,8 +174,8 @@ class SectionTitle extends ElementorBase {
 			'section_primary',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Primary Color', 'raw-addons-core' ),
-				'description' => esc_html__( 'You may change primary color for the section title.', 'raw-addons-core' ),
+				'label'       => esc_html__( 'Primary Color', 'raw-addons' ),
+				'description' => esc_html__( 'You may change primary color for the section title.', 'raw-addons' ),
 				'selectors'   => [
 					'{{WRAPPER}} .section-title-wrapper' => '--rawadd-primary-color: {{VALUE}}',
 				],
@@ -185,7 +185,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'section_title_wrap_margin',
 			[
-				'label'              => __( 'Wrapper Margin', 'raw-addons-core' ),
+				'label'              => __( 'Wrapper Margin', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -213,7 +213,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'title_settings',
 			[
-				'label' => esc_html__( 'Main Title Settings', 'raw-addons-core' ),
+				'label' => esc_html__( 'Main Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -221,16 +221,16 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'main_title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'rawaddons' ),
+				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
 				'options' => [
-					'h1' => esc_html__( 'H1', 'rawaddons' ),
-					'h2' => esc_html__( 'H2', 'rawaddons' ),
-					'h3' => esc_html__( 'H3', 'rawaddons' ),
-					'h4' => esc_html__( 'H4', 'rawaddons' ),
-					'h5' => esc_html__( 'H5', 'rawaddons' ),
-					'h6' => esc_html__( 'H6', 'rawaddons' ),
+					'h1' => esc_html__( 'H1', 'raw-addons' ),
+					'h2' => esc_html__( 'H2', 'raw-addons' ),
+					'h3' => esc_html__( 'H3', 'raw-addons' ),
+					'h4' => esc_html__( 'H4', 'raw-addons' ),
+					'h5' => esc_html__( 'H5', 'raw-addons' ),
+					'h6' => esc_html__( 'H6', 'raw-addons' ),
 				],
 			]
 		);
@@ -239,7 +239,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons-core' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .main-title',
 			]
 		);
@@ -247,7 +247,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'heading_margin',
 			[
-				'label'              => __( 'Margin', 'raw-addons-core' ),
+				'label'              => __( 'Margin', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -268,7 +268,7 @@ class SectionTitle extends ElementorBase {
 			'title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .main-title' => 'color: {{VALUE}}',
 				],
@@ -279,8 +279,8 @@ class SectionTitle extends ElementorBase {
 			'title_color_two',
 			[
 				'type'        => Controls_Manager::COLOR,
-				'label'       => esc_html__( 'Color 2', 'raw-addons-core' ),
-				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'raw-addons-core' ),
+				'label'       => esc_html__( 'Color 2', 'raw-addons' ),
+				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'raw-addons' ),
 				'selectors'   => [
 					'body {{WRAPPER}} .section-title-wrapper .main-title span' => 'color: {{VALUE}}',
 				],
@@ -300,7 +300,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'subtitle_settings',
 			[
-				'label' => esc_html__( 'Sub Title Settings', 'raw-addons-core' ),
+				'label' => esc_html__( 'Sub Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -309,7 +309,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'subtitle_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons-core' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .top-sub-title',
 			]
 		);
@@ -317,7 +317,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'subtitle_margin',
 			[
-				'label'              => __( 'Margin', 'raw-addons-core' ),
+				'label'              => __( 'Margin', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -338,7 +338,7 @@ class SectionTitle extends ElementorBase {
 			'subtitle_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title' => 'color: {{VALUE}}',
 				],
@@ -358,14 +358,14 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_position',
 			[
-				'label'   => __( 'Icon Visibility', 'raw-addons-core' ),
+				'label'   => __( 'Icon Visibility', 'raw-addons' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'none',
 				'options' => [
-					'left'  => __( 'Left', 'raw-addons-core' ),
-					'right' => __( 'Right', 'raw-addons-core' ),
-					'both'  => __( 'Both', 'raw-addons-core' ),
-					'none'  => __( 'None', 'raw-addons-core' ),
+					'left'  => __( 'Left', 'raw-addons' ),
+					'right' => __( 'Right', 'raw-addons' ),
+					'both'  => __( 'Both', 'raw-addons' ),
+					'none'  => __( 'None', 'raw-addons' ),
 				],
 			]
 		);
@@ -373,7 +373,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon',
 			[
-				'label'       => esc_html__( 'Choose Icon', 'textdomain' ),
+				'label'       => esc_html__( 'Choose Icon', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::ICONS,
 				'default'     => [
 					'value'   => 'fas fa-circle',
@@ -437,7 +437,7 @@ class SectionTitle extends ElementorBase {
 			'subtitle_icon_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Icon Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Icon Color', 'raw-addons' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title i'        => 'color: {{VALUE}}',
 					'body {{WRAPPER}} .section-title-wrapper .top-sub-title svg path' => 'fill: {{VALUE}}',
@@ -461,7 +461,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'description_settings',
 			[
-				'label' => esc_html__( 'Description Settings', 'raw-addons-core' ),
+				'label' => esc_html__( 'Description Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -470,7 +470,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons-core' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .description',
 			]
 		);
@@ -478,7 +478,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'description_margin',
 			[
-				'label'              => __( 'Margin', 'raw-addons-core' ),
+				'label'              => __( 'Margin', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'allowed_dimensions' => 'vertical',
@@ -499,7 +499,7 @@ class SectionTitle extends ElementorBase {
 			'description_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .description' => 'color: {{VALUE}}',
 				],
@@ -519,7 +519,7 @@ class SectionTitle extends ElementorBase {
 		$this->start_controls_section(
 			'background_title_settings',
 			[
-				'label' => esc_html__( 'Background Title Settings', 'raw-addons-core' ),
+				'label' => esc_html__( 'Background Title Settings', 'raw-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -528,7 +528,7 @@ class SectionTitle extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'background_title_typo',
-				'label'    => esc_html__( 'Typography', 'raw-addons-core' ),
+				'label'    => esc_html__( 'Typography', 'raw-addons' ),
 				'selector' => '{{WRAPPER}} .section-title-wrapper .background-title',
 			]
 		);
@@ -536,12 +536,12 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title_style',
 			[
-				'label'   => __( 'Title Style', 'raw-addons-core' ),
+				'label'   => __( 'Title Style', 'raw-addons' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'solid',
 				'options' => [
-					'solid'   => __( 'Solid', 'raw-addons-core' ),
-					'outline' => __( 'Outline', 'raw-addons-core' ),
+					'solid'   => __( 'Solid', 'raw-addons' ),
+					'outline' => __( 'Outline', 'raw-addons' ),
 				],
 			]
 		);
@@ -549,7 +549,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_border_width',
 			[
-				'label'      => __( 'Outline Width', 'raw-addons-core' ),
+				'label'      => __( 'Outline Width', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -571,7 +571,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_opacity',
 			[
-				'label'      => __( 'Opacity', 'raw-addons-core' ),
+				'label'      => __( 'Opacity', 'raw-addons' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -590,7 +590,7 @@ class SectionTitle extends ElementorBase {
 		$this->add_responsive_control(
 			'background_title_position',
 			[
-				'label'              => __( 'Position', 'raw-addons-core' ),
+				'label'              => __( 'Position', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'default'            => [
@@ -611,7 +611,7 @@ class SectionTitle extends ElementorBase {
 			'background_title_color',
 			[
 				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Color', 'raw-addons-core' ),
+				'label'     => esc_html__( 'Color', 'raw-addons' ),
 				'selectors' => [
 					'body {{WRAPPER}} .section-title-wrapper .background-title' => 'color: {{VALUE}}; -webkit-text-stroke-color:{{VALUE}};',
 				],
@@ -739,16 +739,16 @@ class SectionTitle extends ElementorBase {
 
 		$enable_animation = $data['main_title_enable_animation'] === 'yes';
 		$split_title      = $data['main_title_split'] === 'yes';
-		$tag              = esc_attr( $title_tag );
-		$el_invisible     = esc_attr( $data['el_invisible'] );
-		$settings         = esc_attr( $animation_settings );
+		$tag              = esc_attr( \Elementor\Utils::validate_html_tag( $title_tag ) );
+		$el_invisible     = $data['el_invisible'];
+		$settings         = $animation_settings;
 		$title_plain      = wp_strip_all_tags( $data['title'] );
 		?>
 
         <<?php echo esc_attr( $tag ); ?>
-        class="main-title<?php echo $enable_animation && ! $split_title ? ' elementor-element ' . $el_invisible : ''; ?>"
+        class="main-title<?php echo $enable_animation && ! $split_title ? ' elementor-element ' . esc_attr( $el_invisible ) : ''; ?>"
 		<?php if ( $enable_animation && ! $split_title ) : ?>
-            data-settings="<?php echo $settings; ?>" data-element_type="widget"
+            data-settings="<?php echo esc_attr( $settings ); ?>" data-element_type="widget"
 		<?php endif; ?>
         >
 		<?php if ( $enable_animation && $split_title ) :
@@ -760,10 +760,10 @@ class SectionTitle extends ElementorBase {
 			foreach ( $split_chars as $i => $char ) {
 				printf(
 					'<div class="elementor-element %s" data-element_type="widget" data-settings="%s" style="display:inline-block; animation-delay:%dms;">%s</div>',
-					$el_invisible,
-					$settings,
-					( $i + 1 ) * $delay_per_char,
-					str_replace( ' ', '&nbsp;', esc_html( $char ) )
+					esc_attr( $el_invisible ),
+					esc_attr( $settings ),
+					(int) ( ( $i + 1 ) * $delay_per_char ),
+					esc_html( str_replace( ' ', '&nbsp;', $char ) )
 				);
 			}
 		else :
@@ -820,7 +820,7 @@ class SectionTitle extends ElementorBase {
 			                    esc_attr( $invisible ),
 			                    esc_attr( $splitAttribute ),
 			                    esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
-			                    str_replace( ' ', '&nbsp;', esc_html( $char ) )
+			                    esc_html( str_replace( ' ', '&nbsp;', $char ) )
 		                    );
 	                    }
 
@@ -887,7 +887,7 @@ class SectionTitle extends ElementorBase {
 						esc_attr( $invisible ),
 						esc_attr( $splitAttribute ),
 						esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
-						str_replace( ' ', '&nbsp;', esc_html( $char ) )
+						esc_html( str_replace( ' ', '&nbsp;', $char ) )
 					);
 				}
 			} else {
@@ -932,7 +932,7 @@ class SectionTitle extends ElementorBase {
 						esc_attr( $data['el_invisible'] ),
 						esc_attr( $splitAttribute ),
 						esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ),
-						str_replace( ' ', '&nbsp;', esc_html( $char ) )
+						esc_html( str_replace( ' ', '&nbsp;', $char ) )
 					);
 				}
 			} else {

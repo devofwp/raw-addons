@@ -218,7 +218,7 @@ class AdvancedHeading extends ElementorBase {
 			<?php if ( ! empty( $s['sub_heading'] ) ) : ?>
                 <span class="rawadd-ah-sub"><?php echo esc_html( $s['sub_heading'] ); ?></span>
 			<?php endif; ?>
-            <<?php echo esc_html( $tag ); ?> class="rawadd-ah-title"><?php echo $heading_html; ?></<?php echo esc_html( $tag ); ?>>
+            <<?php echo esc_html( $tag ); ?> class="rawadd-ah-title"><?php echo wp_kses( $heading_html, [ 'span' => [ 'class' => [] ], 'br' => [] ] ); ?></<?php echo esc_html( $tag ); ?>>
 			<?php if ( ! empty( $s['description'] ) ) : ?>
                 <p class="rawadd-ah-desc"><?php echo nl2br( esc_html( $s['description'] ) ); ?></p>
 			<?php endif; ?>

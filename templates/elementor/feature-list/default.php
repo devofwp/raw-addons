@@ -6,6 +6,8 @@
  * @var array  $items
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 ?>
 <div class="raw-addons-feature-list <?php echo esc_attr( $layout ); ?>">

@@ -15,6 +15,8 @@
  * @var  $entry_footer
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Modules\Thumbnail;
 use RawAddons\Helper\Fns;
 ?>

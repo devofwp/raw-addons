@@ -17,6 +17,8 @@
  * @var string $_widget_data
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $show_d = 'yes' === ( $show_days    ?? 'yes' );
 $show_h = 'yes' === ( $show_hours   ?? 'yes' );
 $show_m = 'yes' === ( $show_minutes ?? 'yes' );

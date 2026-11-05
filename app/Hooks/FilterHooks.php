@@ -7,6 +7,8 @@
 
 namespace RawAddons\Hooks;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\WooFns;
 use RawAddons\Modules\Svg;
 use RawAddons\Traits\SingletonTraits;

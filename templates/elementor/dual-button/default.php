@@ -13,6 +13,8 @@
  * @var string $btn_b_icon_pos
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 ?>

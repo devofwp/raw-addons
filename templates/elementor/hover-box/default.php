@@ -17,6 +17,8 @@
  * @var array  $hover_link
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 ?>

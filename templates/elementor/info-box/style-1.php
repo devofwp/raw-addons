@@ -28,6 +28,8 @@
  * @var $read_more_btn_text
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 $thumbnail_size = 'full';

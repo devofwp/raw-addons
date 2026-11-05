@@ -10,6 +10,9 @@
  * @var $popular_text                     string
  * @var $word_repeat                      string
  */
+
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\Svg;
 $terms             = get_terms( array( 'taxonomy' => 'category' ) );

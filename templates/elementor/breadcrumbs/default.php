@@ -7,6 +7,8 @@
  * @var string $separator
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 
 $sep = ! empty( $separator ) ? $separator : '/';

@@ -11,6 +11,8 @@
  * @var int $count
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use RawAddons\Modules\Thumbnail;
 

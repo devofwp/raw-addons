@@ -2,6 +2,8 @@
 
 namespace RawAddons\Controllers;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Traits\SingletonTraits;
 
 class PostMetaController {
@@ -136,7 +138,7 @@ class PostMetaController {
 						}
 						?>
 						<li data-id="<?php echo esc_attr( $id ); ?>">
-							<?php echo $thumb; ?>
+							<?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core wp_get_attachment_image() returns escaped markup; wp_kses_post() would strip srcset/sizes/decoding. ?>
 							<button type="button" class="raw-addons-gallery-remove" aria-label="<?php esc_attr_e( 'Remove', 'raw-addons' ); ?>">&times;</button>
 						</li>
 					<?php endforeach; ?>
@@ -254,6 +256,10 @@ class PostMetaController {
 			return;
 		}
 
+		if ( wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
@@ -261,6 +267,9 @@ class PostMetaController {
 		$format = isset( $_POST[ self::META_FORMAT ] )
 			? sanitize_key( wp_unslash( $_POST[ self::META_FORMAT ] ) )
 			: 'standard';
+		if ( ! array_key_exists( $format, get_post_format_strings() ) ) {
+			$format = 'standard';
+		}
 		update_post_meta( $post_id, self::META_FORMAT, $format );
 
 		$video = isset( $_POST[ self::META_VIDEO ] )
@@ -273,7 +282,7 @@ class PostMetaController {
 			: '';
 		update_post_meta( $post_id, self::META_AUDIO, $audio );
 
-		$gallery_raw = isset( $_POST[ self::META_GALLERY ] ) ? wp_unslash( $_POST[ self::META_GALLERY ] ) : '';
+		$gallery_raw = isset( $_POST[ self::META_GALLERY ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::META_GALLERY ] ) ) : '';
 		$gallery_ids = array_values( array_filter( array_map( 'absint', explode( ',', (string) $gallery_raw ) ) ) );
 		update_post_meta( $post_id, self::META_GALLERY, $gallery_ids );
 

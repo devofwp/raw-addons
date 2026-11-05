@@ -38,7 +38,7 @@ class Team extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Team', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-team';
-		$this->raw_addons_icon = 'icon-users';
+		$this->raw_addons_icon = 'lucide-users';
 		parent::__construct( $data, $args );
 	}
 
@@ -103,7 +103,7 @@ class Team extends ElementorBase {
 		$rep->add_control( 'image', [
 			'label'   => __( 'Photo', 'raw-addons' ),
 			'type'    => Controls_Manager::MEDIA,
-			'default' => [ 'url' => 'https://i.pravatar.cc/600?img=12' ],
+			'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 		] );
 		$rep->add_control( 'name', [
 			'label'   => __( 'Name', 'raw-addons' ),
@@ -134,19 +134,19 @@ class Team extends ElementorBase {
 				[
 					'name'  => 'Jane Cooper',
 					'role'  => 'Product Designer',
-					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=47' ],
+					'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'bio'   => 'Designs that make sense — clean, useful, delightful.'
 				],
 				[
 					'name'  => 'Alex Morgan',
 					'role'  => 'Lead Developer',
-					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=12' ],
+					'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'bio'   => 'Code that scales. Coffee that fuels.'
 				],
 				[
 					'name'  => 'Sara Lin',
 					'role'  => 'Marketing Head',
-					'image' => [ 'url' => 'https://i.pravatar.cc/600?img=32' ],
+					'image' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 					'bio'   => 'Storytelling for brands that mean something.'
 				],
 			],
@@ -528,7 +528,7 @@ class Team extends ElementorBase {
 	}
 
 	private function render_member_card( $m ) {
-		$img    = ! empty( $m['image']['url'] ) ? $m['image']['url'] : 'https://i.pravatar.cc/600?img=5';
+		$img    = ! empty( $m['image']['url'] ) ? $m['image']['url'] : \Elementor\Utils::get_placeholder_image_src();
 		$name   = $m['name'];
 		$role   = $m['role'];
 		$bio    = $m['bio'];
@@ -538,13 +538,13 @@ class Team extends ElementorBase {
             <div class="rawadd-team-photo">
                 <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
                 <div class="rawadd-team-photo-overlay"></div>
-                <div class="rawadd-team-social"><?php echo $social; ?></div>
+                <div class="rawadd-team-social"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div>
             </div>
             <div class="rawadd-team-info">
                 <h3 class="rawadd-team-name"><?php echo esc_html( $name ); ?></h3>
                 <span class="rawadd-team-role"><?php echo esc_html( $role ); ?></span>
 				<?php if ( $bio ) : ?><p class="rawadd-team-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>
-                <div class="rawadd-team-social-inline"><?php echo $social; ?></div>
+                <div class="rawadd-team-social-inline"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div>
             </div>
         </div>
 		<?php

@@ -114,6 +114,7 @@ class ComparisonTable extends ElementorBase {
 		// Values for up to 5 columns (col 0 is the feature label)
 		foreach ( range( 1, 4 ) as $i ) {
 			$row_rep->add_control( "col_{$i}_value", [
+				/* translators: %d: column number. */
 				'label'       => sprintf( esc_html__( 'Column %d Value', 'raw-addons' ), $i ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => '✓ or text',

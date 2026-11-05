@@ -33,6 +33,7 @@ $raf_user = wp_get_current_user();
 			str_replace(
 				'%s',
 				$raf_user->display_name,
+				/* translators: %s: the user's display name. */
 				(string) ( $logged_in_text ?? __( 'You are signed in as %s.', 'raw-addons' ) )
 			)
 		);

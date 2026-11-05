@@ -14,6 +14,8 @@
  * @var array  $button_icon
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Group_Control_Image_Size;
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
@@ -26,7 +28,7 @@ $tag          = in_array( strtolower( $title_tag ), $allowed_tags, true ) ? $tit
 	<?php if ( ! empty( $image['id'] ) ) : ?>
 		<div class="card-image">
 			<?php
-			echo Group_Control_Image_Size::get_attachment_image_html( $settings ?? [], 'thumbnail', 'image' );
+			echo Group_Control_Image_Size::get_attachment_image_html( $settings ?? [], 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builds the <img> with escaped attributes; wp_kses_post() would strip decoding/srcset.
 			?>
 		</div>
 	<?php endif; ?>

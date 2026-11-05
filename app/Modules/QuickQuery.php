@@ -2,6 +2,8 @@
 
 namespace RawAddons\Modules;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Handles predefined "quick" WP_Query argument modifications.
  */
@@ -126,7 +128,7 @@ class QuickQuery {
 	protected static function apply_related_tax_query( $args, $taxonomies, $params ) {
 		global $post;
 
-		$post_id = $post->ID ?? $params['current_post'] ?? sanitize_text_field( wp_unslash( $_POST['postId'] ) ?? '' );
+		$post_id = $post->ID ?? $params['current_post'] ?? absint( $_POST['postId'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read during the AJAX filter, which verifies its nonce.
 
 		if ( ! $post_id ) {
 			return $args;

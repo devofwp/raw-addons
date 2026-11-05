@@ -13,6 +13,9 @@
  * @var $col_sm                 string
  * @var $col_xs                 string
  */
+
+defined( 'ABSPATH' ) || exit;
+
 $col_class = "col-xl-{$col_xl} col-lg-{$col_lg} col-md-{$col_md} col-sm-{$col_sm} col-xs-{$col_xs}";
 ?>
 <div class="raw-addons-logo-slider">

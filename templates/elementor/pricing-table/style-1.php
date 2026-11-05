@@ -24,6 +24,8 @@
  * @var $info ;
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
 

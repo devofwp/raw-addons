@@ -12,6 +12,8 @@
  * @version 1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 use RawAddons\Helper\Fns;
 
@@ -35,12 +37,12 @@ use RawAddons\Helper\Fns;
 					}
 					?>
 
-                    <<?php echo esc_attr( $heading_tag ); ?> class="post-title">
+                    <<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $heading_tag ) ); ?> class="post-title">
                         <span class="icon-holder">
                         <?php Icons_Manager::render_icon( $marquee_icon ); ?>
                     </span>
-                        <span class="title"><?php echo Fns::html( $title ); ?></span>
-                    </<?php echo esc_attr( $heading_tag ); ?>>
+                        <span class="title"><?php Fns::html( $title ); ?></span>
+                    </<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $heading_tag ) ); ?>>
 
 				<?php endforeach; ?>
 			</div>

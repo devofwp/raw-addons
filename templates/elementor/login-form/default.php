@@ -157,6 +157,7 @@ $raf_filter_args = [
 			// so the message has a place to appear without the layout jumping.
 			?>
 			<div class="raf-message" role="alert" aria-live="polite"></div>
+		<?php echo \RawAddons\Helper\AuthFns::flags_fields( [ 'errors' => 'yes' === ( $show_wp_errors ?? '' ) ] ); // phpcs:ignore WordPress.Security.EscapeOutput -- built with esc_attr. ?>
 		</form>
 
 		<?php

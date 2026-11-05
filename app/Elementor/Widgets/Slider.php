@@ -37,7 +37,7 @@ class Slider extends ElementorBase {
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name = esc_html__( 'Slider', 'raw-addons' );
 		$this->raw_addons_base = 'raw-addons-slider';
-		$this->raw_addons_icon = 'icon-gallery-horizontal-end';
+		$this->raw_addons_icon = 'lucide-gallery-horizontal-end';
 		new Button();
 		parent::__construct( $data, $args );
 	}
@@ -245,7 +245,7 @@ class Slider extends ElementorBase {
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'left'   => [
-						'title' => esc_html__( 'Left', 'elementor' ),
+						'title' => esc_html__( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
@@ -253,7 +253,7 @@ class Slider extends ElementorBase {
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [
-						'title' => esc_html__( 'Right', 'elementor' ),
+						'title' => esc_html__( 'Right', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -269,15 +269,15 @@ class Slider extends ElementorBase {
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => 'eicon-align-start-h',
 					],
 					'center'     => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-align-center-h',
 					],
 					'flex-end'   => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => 'eicon-align-end-h',
 					],
 				],
@@ -293,15 +293,15 @@ class Slider extends ElementorBase {
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [
 					'flex-start' => [
-						'title' => esc_html__( 'Start', 'elementor' ),
+						'title' => esc_html__( 'Start', 'raw-addons' ),
 						'icon'  => 'eicon-align-start-v',
 					],
 					'center'     => [
-						'title' => esc_html__( 'Center', 'elementor' ),
+						'title' => esc_html__( 'Center', 'raw-addons' ),
 						'icon'  => 'eicon-align-center-v',
 					],
 					'flex-end'   => [
-						'title' => esc_html__( 'End', 'elementor' ),
+						'title' => esc_html__( 'End', 'raw-addons' ),
 						'icon'  => 'eicon-align-end-v',
 					],
 				],
@@ -612,19 +612,19 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallery_position',
 			[
-				'label'        => esc_html__( 'Gallery Position', 'neeon-core' ),
+				'label'        => esc_html__( 'Gallery Position', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
-					'left-bottom'    => esc_html__( 'Left Bottom', 'neeon-core' ),
-					'center-bottom'  => esc_html__( 'Center Bottom', 'neeon-core' ),
-					'right-bottom'   => esc_html__( 'Right Bottom', 'neeon-core' ),
-					'left-top'       => esc_html__( 'Left Top', 'neeon-core' ),
-					'center-top'     => esc_html__( 'Center Top', 'neeon-core' ),
-					'right-top'      => esc_html__( 'Right Top', 'neeon-core' ),
-					'left-center'    => esc_html__( 'Left Center', 'neeon-core' ),
-					'right-center'   => esc_html__( 'Right Center', 'neeon-core' ),
-					'left-center-h'  => esc_html__( 'Left Center (horizontal)', 'neeon-core' ),
-					'right-center-h' => esc_html__( 'Right Center (horizontal)', 'neeon-core' ),
+					'left-bottom'    => esc_html__( 'Left Bottom', 'raw-addons' ),
+					'center-bottom'  => esc_html__( 'Center Bottom', 'raw-addons' ),
+					'right-bottom'   => esc_html__( 'Right Bottom', 'raw-addons' ),
+					'left-top'       => esc_html__( 'Left Top', 'raw-addons' ),
+					'center-top'     => esc_html__( 'Center Top', 'raw-addons' ),
+					'right-top'      => esc_html__( 'Right Top', 'raw-addons' ),
+					'left-center'    => esc_html__( 'Left Center', 'raw-addons' ),
+					'right-center'   => esc_html__( 'Right Center', 'raw-addons' ),
+					'left-center-h'  => esc_html__( 'Left Center (horizontal)', 'raw-addons' ),
+					'right-center-h' => esc_html__( 'Right Center (horizontal)', 'raw-addons' ),
 				],
 				'condition'    => [
 					'enable_gallery' => 'yes',
@@ -1471,7 +1471,7 @@ class Slider extends ElementorBase {
 				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
 					<div class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ); ?>"
 						 data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
-						<?php echo $slide['slider_subtitle']; ?></div>
+						<?php echo wp_kses_post( $slide['slider_subtitle'] ); ?></div>
 				<?php else : ?>
 					<div class="slider_sub_title">
 						<?php
@@ -1481,7 +1481,7 @@ class Slider extends ElementorBase {
 						$total_split    = $animi_duration / count( $split_subtitle );
 
 						foreach ( $split_subtitle as $i => $char ) {
-							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $sub_title_animation ), esc_attr( $slide['animi_sub_title'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), str_replace( ' ', '&nbsp;', esc_html( $char ) ) );
+							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $sub_title_animation ), esc_attr( $slide['animi_sub_title'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), esc_html( str_replace( ' ', '&nbsp;', $char ) ) );
 						}
 						?>
 					</div>
@@ -1499,7 +1499,7 @@ class Slider extends ElementorBase {
 				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
 					<h2 class="slider_title slider-content-item <?php echo esc_attr( $title_animation ); ?>"
 						data-animation="<?php echo esc_attr( $slide['animi_title'] ); ?>">
-						<?php echo $slide['slider_title']; ?>
+						<?php echo wp_kses_post( $slide['slider_title'] ); ?>
 					</h2>
 				<?php else : ?>
 					<h2 class="slider_title">
@@ -1510,7 +1510,7 @@ class Slider extends ElementorBase {
 						$total_split    = $animi_duration / count( $split_title );
 
 						foreach ( $split_title as $i => $char ) {
-							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $title_animation ), esc_attr( $slide['animi_title'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), str_replace( ' ', '&nbsp;', esc_html( $char ) ) );
+							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $title_animation ), esc_attr( $slide['animi_title'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), esc_html( str_replace( ' ', '&nbsp;', $char ) ) );
 						}
 						?>
 					</h2>
@@ -1530,7 +1530,7 @@ class Slider extends ElementorBase {
 				<?php if ( $slide['split_words_description'] !== 'yes' ) : ?>
 					<div class="slider_description slider-content-item <?php echo esc_attr( $description_animation ); ?>"
 						 data-animation="<?php echo esc_attr( $slide['animi_description'] ); ?>">
-						<?php echo $slide['slider_description']; ?></div>
+						<?php echo wp_kses_post( $slide['slider_description'] ); ?></div>
 
 				<?php else : ?>
 					<div class="slider_description">
@@ -1541,7 +1541,7 @@ class Slider extends ElementorBase {
 						$total_split       = $animi_duration / count( $split_description );
 
 						foreach ( $split_description as $i => $char ) {
-							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $description_animation ), esc_attr( $slide['animi_description'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), str_replace( ' ', '&nbsp;', esc_html( $char ) ) );
+							printf( "<div class='slider-content-item %s' data-animation='%s' style='display:inline-block; %s'>%s</div>", esc_attr( $description_animation ), esc_attr( $slide['animi_description'] ), esc_attr( 'animation-delay:' . ( $i + 1 ) * $total_split . 'ms' ), esc_html( str_replace( ' ', '&nbsp;', $char ) ) );
 						}
 						?>
 					</div>
@@ -1552,8 +1552,6 @@ class Slider extends ElementorBase {
 	}
 
 	protected function slider_button( $slide, $data ) {
-		$target   = $slide['slider_link']['is_external'] ? ' target="_blank"' : '';
-		$nofollow = $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : '';
 		$btn_link = $slide['slider_link']['url'] ?: '#';
 
 		$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
@@ -1562,7 +1560,7 @@ class Slider extends ElementorBase {
 			<div class="slider_button_wrap raw-addons-animate-wrap">
 				<div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ); ?>"
 					 data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
-					 href="<?php echo esc_url( $btn_link ); ?>" <?php echo $target . $nofollow; ?>>
+					 href="<?php echo esc_url( $btn_link ); ?>" <?php echo $slide['slider_link']['is_external'] ? ' target="_blank"' : ''; ?><?php echo $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : ''; ?>>
 					<?php $this->traits_btn_render( $data ); ?>
 				</div>
 			</div>
@@ -1613,7 +1611,7 @@ class Slider extends ElementorBase {
 		$show_arrows = ( in_array( $data['navigation'], [ 'arrows', 'both' ] ) );
 
 		$slides_count   = count( $data['sliders'] );
-		$slider_option  = json_encode( $swiper_data );
+		$slider_option  = wp_json_encode( $swiper_data );
 		$slider_classes = Fns::class_list(
 			[
 				$data['arrow_visibility'],
@@ -1679,11 +1677,11 @@ class Slider extends ElementorBase {
 				<?php if ( $show_arrows ) : ?>
 					<div class="elementor-swiper-button elementor-swiper-button-prev rt-prev">
 						<i class="eicon-chevron-left" aria-hidden="true"></i>
-						<span class="elementor-screen-only"><?php _e( 'Previous', 'elementor' ); ?></span>
+						<span class="elementor-screen-only"><?php esc_html_e( 'Previous', 'raw-addons' ); ?></span>
 					</div>
 					<div class="elementor-swiper-button elementor-swiper-button-next rt-next">
 						<i class="eicon-chevron-right" aria-hidden="true"></i>
-						<span class="elementor-screen-only"><?php _e( 'Next', 'elementor' ); ?></span>
+						<span class="elementor-screen-only"><?php esc_html_e( 'Next', 'raw-addons' ); ?></span>
 					</div>
 				<?php endif; ?>
 			<?php endif; ?>

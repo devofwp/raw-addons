@@ -31,6 +31,7 @@ class ProjectIsotope extends ElementorBase {
 	 */
 	public function __construct( $data = [], $args = null ) {
 		$this->raw_addons_name      = esc_html__( 'Project Isotope', 'raw-addons' );
+		$this->raw_addons_icon = 'lucide-layout-grid';
 		$this->raw_addons_base      = 'raw-addons-project-isotope';
 		$this->raw_addons_translate = array(
 			'cols' => array(

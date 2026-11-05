@@ -2,6 +2,8 @@
 
 namespace RawAddons\Modules;
 
+defined( 'ABSPATH' ) || exit;
+
 use RawAddons\Helper\Fns;
 
 /**
@@ -69,7 +71,13 @@ class Thumbnail {
 	 * @return void
 	 */
 	public static function gallery_thumbnail() {
-		extract( self::$args );
+		[
+			'size'        => $size,
+			'single'      => $single,
+			'post_format' => $post_format,
+			'post_meta'   => $post_meta,
+			'classes'     => $classes,
+		] = self::$args;
 		$gallery_meta = get_post_meta( get_the_ID(), 'raw_addons_gallery', 'true' );
 		$gallery_ids  = explode( ',', $gallery_meta );
 		$thumb_id     = get_post_thumbnail_id( get_the_ID() );
@@ -155,7 +163,13 @@ class Thumbnail {
 	 */
 	public static function video_audio_thumbnail() {
 
-		extract( self::$args );
+		[
+			'size'        => $size,
+			'single'      => $single,
+			'post_format' => $post_format,
+			'post_meta'   => $post_meta,
+			'classes'     => $classes,
+		] = self::$args;
 
 		if ( 'video' === $post_format ) {
 			$media_url  = get_post_meta( get_the_ID(), 'raw_addons_video_url', 'true' );
@@ -238,7 +252,13 @@ class Thumbnail {
 		if ( ! self::can_show_post_thumbnail() ) {
 			return;
 		}
-		extract( self::$args );
+		[
+			'size'        => $size,
+			'single'      => $single,
+			'post_format' => $post_format,
+			'post_meta'   => $post_meta,
+			'classes'     => $classes,
+		] = self::$args;
 		?>
 		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
 			<?php

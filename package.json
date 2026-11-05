@@ -13,7 +13,7 @@
     "build:widgets:dev": "node scripts/build-widget-css.js --dev && node scripts/build-widget-js.js --dev",
     "build:widgets-js": "node scripts/build-widget-js.js",
     "build:widgets-js:dev": "node scripts/build-widget-js.js --dev",
-    "build:blocks": "wp-scripts build --config node_modules/@wordpress/scripts/config/webpack.config.js --entry ./src/blocks/index.js --output-path=assets/blocks",
+    "build:blocks": "wp-scripts build ./src/blocks/index.js --output-path=assets/blocks --config node_modules/@wordpress/scripts/config/webpack.config.js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
     "zip": "node devTools/build.js",

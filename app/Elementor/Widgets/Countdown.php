@@ -445,7 +445,7 @@ class Countdown extends ElementorBase {
 			'dueTs'         => $due_ts * 1000,
 			'timezone'      => $timezone,
 			'expiryAction'  => $data['expiry_action'] ?? 'message',
-			'expiryRedirect'=> $data['expiry_redirect']['url'] ?? '',
+			'expiryRedirect'=> esc_url_raw( $data['expiry_redirect']['url'] ?? '' ), // drops javascript: URLs
 			'show'          => [
 				'days'    => 'yes' === ( $data['show_days'] ?? 'yes' ),
 				'hours'   => 'yes' === ( $data['show_hours'] ?? 'yes' ),

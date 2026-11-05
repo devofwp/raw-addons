@@ -253,7 +253,7 @@ class GradientHeading extends ElementorBase {
 		}
 
 		echo '<div class="raw-addons-gradient-heading">';
-		echo $link_open;
+		echo wp_kses( $link_open, [ 'a' => [ 'href' => [], 'target' => [], 'rel' => [] ] ] );
 		echo '<' . esc_attr( $tag ) . ' class="gh-wrap">';
 		if ( ! empty( $data['before_text'] ) ) {
 			echo '<span class="gh-plain">' . esc_html( $data['before_text'] ) . '</span>';
@@ -265,7 +265,7 @@ class GradientHeading extends ElementorBase {
 			echo '<span class="gh-plain">' . esc_html( $data['after_text'] ) . '</span>';
 		}
 		echo '</' . esc_attr( $tag ) . '>';
-		echo $link_close;
+		echo wp_kses( $link_close, [ 'a' => [] ] );
 		echo '</div>';
 	}
 }

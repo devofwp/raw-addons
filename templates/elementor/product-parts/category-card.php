@@ -64,13 +64,13 @@ if ( $image ) {
 	<div class="rcg-content">
 		<?php if ( 'yes' === ( $show_title ?? 'yes' ) ) : ?>
 			<?php $tag = ! empty( $title_tag ) ? $title_tag : 'h3'; ?>
-			<<?php echo esc_attr( $tag ); ?> class="rcg-title">
+			<<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $tag ) ); ?> class="rcg-title">
 				<?php if ( $link ) : ?>
 					<a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $_term->name ); ?></a>
 				<?php else : ?>
 					<?php echo esc_html( $_term->name ); ?>
 				<?php endif; ?>
-			</<?php echo esc_attr( $tag ); ?>>
+			</<?php echo esc_attr( \Elementor\Utils::validate_html_tag( $tag ) ); ?>>
 		<?php endif; ?>
 
 		<?php if ( 'yes' === ( $show_count ?? 'yes' ) ) : ?>

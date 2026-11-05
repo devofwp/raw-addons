@@ -130,7 +130,7 @@ $ratc_price_html = $ratc_price
 			<?php endif; ?>
 
 			<?php
-			echo WooFns::add_to_cart_link( // phpcs:ignore WordPress.Security.EscapeOutput
+			$ratc_link = WooFns::add_to_cart_link(
 				$_product,
 				$button_text ?? '',
 				[
@@ -140,6 +140,7 @@ $ratc_price_html = $ratc_price
 					'quantity'      => $ratc_start,
 				]
 			);
+			echo $ratc_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Anchor built from esc_*() parts plus icon markup, filtered by WooCommerce's woocommerce_loop_add_to_cart_link.
 			?>
 
 		<?php endif; ?>

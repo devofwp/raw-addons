@@ -8,6 +8,8 @@
  * @var string $icon_position
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use Elementor\Icons_Manager;
 
 $active_idx  = max( 1, (int) ( $default_active ?? 1 ) ) - 1;
@@ -73,7 +75,7 @@ $icon_pos    = $icon_position ?? 'before';
 				elseif ( 'shortcode' === $type && ! empty( $tab['tab_shortcode'] ) ) :
 					echo do_shortcode( $tab['tab_shortcode'] );
 				elseif ( 'template' === $type && ! empty( $tab['tab_template_id'] ) ) :
-					echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( (int) $tab['tab_template_id'] );
+					echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( (int) $tab['tab_template_id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered Elementor template; its widgets escape their own output, and kses would strip scripts/forms/SVG.
 				endif;
 				?>
 			</div>

@@ -79,14 +79,14 @@ class LoginAjax {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification -- checked above.
-		$user_login = isset( $_POST['log'] ) ? trim( wp_unslash( $_POST['log'] ) ) : '';
+		$user_login = isset( $_POST['log'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['log'] ) ) ) : '';
 		// The password is deliberately not sanitised or trimmed: every byte the
 		// visitor typed is part of it, and wp_check_password() compares against
 		// a hash of exactly those bytes.
-		$password   = isset( $_POST['pwd'] ) ? (string) wp_unslash( $_POST['pwd'] ) : '';
+		$password   = isset( $_POST['pwd'] ) ? (string) wp_unslash( $_POST['pwd'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- password: every byte counts, compared as a hash.
 		$remember   = ! empty( $_POST['rememberme'] );
 		$redirect   = isset( $_POST['redirect_to'] ) ? esc_url_raw( wp_unslash( $_POST['redirect_to'] ) ) : '';
-		$generic    = empty( $_POST['show_wp_errors'] );
+		$generic    = empty( AuthFns::flags()['errors'] ); // signed by the widget, never taken from the visitor
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		if ( '' === $user_login || '' === $password ) {
@@ -117,8 +117,8 @@ class LoginAjax {
 		// `wp_login` that asks who is logged in.
 		wp_set_current_user( $user->ID );
 
-		/** This action is documented in wp-includes/user.php */
-		do_action( 'wp_login', $user->user_login, $user );
+		// No do_action( 'wp_login' ) here: wp_signon() already fires it, and firing it
+		// twice makes login-audit and limit-login plugins count every login double.
 
 		wp_send_json_success(
 			[
