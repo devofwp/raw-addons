@@ -2,6 +2,10 @@
 
 = 4.1.1.1 ( UNRELEASE ) =
 Fix: Missing widget icons in the Elementor panel; restored the Lucide icon font.
+Fix: Category colors set in Raw Addons Pro now show on post category badges.
+Fix: Post widgets now respect the selected categories, tags and other taxonomy filters.
+Fix: News Ticker and Search Form icons are now vertically centred in their buttons.
+Fix: News Ticker headlines vanished when its controls or label were hidden on small screens.
 New: Header & Footer Builder settings box with display rules and page search.
 Fix: Header & Footer Builder now picks the most specific matching template.
 Fix: "All Pages", latest-posts front page and all archive rules now match correctly.

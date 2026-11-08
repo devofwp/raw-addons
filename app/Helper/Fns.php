@@ -6,6 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 use Elementor\Icons_Manager;
 use RawAddons\Modules\PostMeta;
+use RawAddons\Modules\PostQuery;
 use RawAddons\Modules\QuickQuery;
 use RawAddons\Modules\Svg;
 
@@ -687,24 +688,10 @@ class Fns {
 			}
 		}
 
-		if ( ! empty( $data['category'] ) || ! empty( $data['post_tag'] ) ) {
-			$args['tax_query']['relation'] = $data['tax_relation'];
-
-			if ( ! empty( $data['category'] ) ) {
-				$args['tax_query'][] = [
-					'taxonomy' => 'category',
-					'field'    => 'id',
-					'terms'    => $data['category'],
-				];
-			}
-
-			if ( ! empty( $data['post_tag'] ) ) {
-				$args['tax_query'][] = [
-					'taxonomy' => 'post_tag',
-					'field'    => 'id',
-					'terms'    => $data['post_tag'],
-				];
-			}
+		$tax_clauses = PostQuery::tax_query_clauses( $data );
+		if ( $tax_clauses ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+			$args['tax_query'] = array_merge( [ 'relation' => $data['tax_relation'] ?? 'OR' ], $tax_clauses );
 		}
 
 		if ( ! empty( $data['tags'] ) ) {

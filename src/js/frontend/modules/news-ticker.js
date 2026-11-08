@@ -33,9 +33,12 @@ function initTicker( el ) {
     const label    = el.querySelector( '.ticker-label' );
     const controls = el.querySelector( '.ticker-controls' );
     const rtl      = direction === 'rtl';
+    // A label or control bar hidden with CSS (display:none, e.g. on phones) has
+    // offsetLeft 0; measuring it anyway pushed the news box off the bar.
+    const shown = ( node ) => node && node.offsetParent !== null;
     function layout() {
-        const start = label ? ( rtl ? el.clientWidth - label.offsetLeft : label.offsetLeft + label.offsetWidth ) : 0;
-        const end   = controls ? ( rtl ? controls.offsetLeft + controls.offsetWidth : el.clientWidth - controls.offsetLeft ) : 0;
+        const start = shown( label ) ? ( rtl ? el.clientWidth - label.offsetLeft : label.offsetLeft + label.offsetWidth ) : 0;
+        const end   = shown( controls ) ? ( rtl ? controls.offsetLeft + controls.offsetWidth : el.clientWidth - controls.offsetLeft ) : 0;
         newsWrap.style[ rtl ? 'right' : 'left' ] = `${ start }px`;
         newsWrap.style[ rtl ? 'left' : 'right' ] = `${ end + 6 }px`;
     }

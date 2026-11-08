@@ -181,7 +181,8 @@ class PostMeta {
 		$links = [];
 
 		foreach ( $terms as $term ) {
-			$meta_color      = get_term_meta( $term->term_id, 'raw_addons_tax_color', true );
+			// The pro plugin's term fields save under `rawadd_tax_color`; `raw_addons_tax_color` is the older key.
+			$meta_color      = get_term_meta( $term->term_id, 'rawadd_tax_color', true ) ?: get_term_meta( $term->term_id, 'raw_addons_tax_color', true );
 			$color_pref      = Fns::isColorDark( $meta_color ) ? 'dark-bg' : 'bright-bg';
 			$meta_color_code = $meta_color ? '--raw-addons-cat-color:#' . ltrim( $meta_color, '#' ) : '';
 			$has_bg          = $meta_color ? "has-bg $color_pref" : '';

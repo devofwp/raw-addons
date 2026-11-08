@@ -151,8 +151,18 @@ body.raw-addons-search-locked {
 		cursor: pointer;
 		line-height: 1;
 		font-size: var(--rsf-toggle-size);
+		// An inline SVG sits on the text baseline and leaves descender space
+		// below it, which pushed the icon above centre.
+		line-height: 0;
+
+		// Only the open icon: the close icon's display is owned by the
+		// .is-open swap below, which must keep winning.
+		.rsf-icon-open {
+			display: inline-flex;
+		}
 
 		svg {
+			display: block;
 			width: 1em;
 			height: 1em;
 			fill: currentColor;
@@ -171,6 +181,11 @@ body.raw-addons-search-locked {
 
 	&.is-open .rsf-icon-close {
 		display: inline-flex;
+	}
+
+	.rsf-close svg,
+	.rsf-submit-icon svg {
+		display: block;
 	}
 
 	// -----------------------------------------------------------------------
@@ -296,6 +311,7 @@ body.raw-addons-search-locked {
 		}
 
 		.rsf-close {
+			line-height: 0;
 			position: absolute;
 			top: -48px;
 			right: 0;

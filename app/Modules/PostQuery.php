@@ -76,6 +76,54 @@ class PostQuery {
 	}
 
 	/**
+	 * Taxonomy clauses from widget settings, without the relation.
+	 *
+	 * The Elementor controls save one `{taxonomy}_ids` key per taxonomy
+	 * (category_ids, post_tag_ids, product_cat_ids…), or `{taxonomy}_ids2` when
+	 * several post types are selected. Older settings used the bare taxonomy name.
+	 * Only public taxonomies are honoured.
+	 *
+	 * @param array $data Widget settings.
+	 *
+	 * @return array
+	 */
+	public static function tax_query_clauses( array $data ): array {
+		$multi = ! empty( $data['multi_post_type'] ) && 'on' === $data['multi_post_type'];
+		$terms = [];
+
+		foreach ( $data as $key => $value ) {
+			if ( empty( $value ) || ! is_string( $key ) ) {
+				continue;
+			}
+			if ( str_ends_with( $key, $multi ? '_ids2' : '_ids' ) ) {
+				$taxonomy = substr( $key, 0, $multi ? -5 : -4 );
+			} else {
+				continue;
+			}
+			if ( taxonomy_exists( $taxonomy ) && is_taxonomy_viewable( $taxonomy ) ) {
+				$terms[ $taxonomy ] = $value;
+			}
+		}
+
+		foreach ( [ 'category', 'post_tag' ] as $taxonomy ) {
+			if ( empty( $terms[ $taxonomy ] ) && ! empty( $data[ $taxonomy ] ) ) {
+				$terms[ $taxonomy ] = $data[ $taxonomy ];
+			}
+		}
+
+		$clauses = [];
+		foreach ( $terms as $taxonomy => $ids ) {
+			$clauses[] = [
+				'taxonomy' => $taxonomy,
+				'field'    => 'term_id',
+				'terms'    => array_map( 'absint', (array) $ids ),
+			];
+		}
+
+		return $clauses;
+	}
+
+	/**
 	 * Add taxonomy Query
 	 *
 	 * @param array $args main query args.
@@ -83,23 +131,7 @@ class PostQuery {
 	 * @return void
 	 */
 	protected static function add_tax_query( array &$args ): void {
-		$tax_query = [];
-
-		if ( ! empty( self::$data['category'] ) ) {
-			$tax_query[] = [
-				'taxonomy' => 'category',
-				'field'    => 'id',
-				'terms'    => self::$data['category'],
-			];
-		}
-
-		if ( ! empty( self::$data['post_tag'] ) ) {
-			$tax_query[] = [
-				'taxonomy' => 'post_tag',
-				'field'    => 'id',
-				'terms'    => self::$data['post_tag'],
-			];
-		}
+		$tax_query = self::tax_query_clauses( self::$data );
 
 		if ( $tax_query ) {
 			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query

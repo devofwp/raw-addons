@@ -169,15 +169,21 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
             justify-content: center;
             align-items: center;
             font-size: 12px;
+            // Icon wrappers inherit the text line-height; without this the
+            // pause icon sat ~1.5px high inside a taller line box.
+            line-height: 0;
 
             svg {
+                display: block;
                 width: 1em;
                 height: 1em;
             }
 
-            > span,
+            span,
             [class^="raw-addons-icon-"] {
                 display: inline-flex;
+                align-items: center;
+                justify-content: center;
             }
 
             &:hover {
@@ -208,17 +214,17 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
         }
 
         .play-icon {
-            display: none;
+            display: none !important;
         }
     }
 
     .ticker-pause.is-paused {
         .pause-icon {
-            display: none;
+            display: none !important;
         }
 
         .play-icon {
-            display: inline-flex;
+            display: inline-flex !important;
         }
     }
 
