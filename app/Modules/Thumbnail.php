@@ -29,6 +29,13 @@ class Thumbnail {
 		$size                = $thumbnail['thumbnail_size'];
 		$post_id             = get_the_ID();
 		$post_format         = get_post_meta( $post_id, 'raw_addons_post_format', true );
+
+		// Theme compatibility: a post with no Raw Addons format set uses the
+		// core post format (video/audio/gallery) a classic theme assigns.
+		if ( ! $post_format ) {
+			$core_format = get_post_format( $post_id );
+			$post_format = in_array( $core_format, [ 'video', 'audio', 'gallery' ], true ) ? $core_format : '';
+		}
 		$raw_addons_img_position = get_post_meta( $post_id, 'raw_addons_img_position', true );
 
 		$classes = Fns::class_list(
@@ -50,6 +57,15 @@ class Thumbnail {
 		switch ( $post_format ) {
 			case 'video':
 			case 'audio':
+				// Pro renders a playable card (popup / inline / hover). Without
+				// Pro, or with nothing playable, keep the free behaviour.
+				if ( class_exists( '\\RawAddonsPro\\Modules\\MediaThumbnail' ) && method_exists( '\\RawAddonsPro\\Modules\\MediaThumbnail', 'render' ) ) {
+					if ( self::media_thumbnail( $thumbnail ) ) {
+						break;
+					}
+					self::default_thumbnail();
+					break;
+				}
 				self::video_audio_thumbnail();
 				break;
 			case 'gallery':
@@ -237,6 +253,60 @@ class Thumbnail {
 			?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Playable video / audio card from Raw Addons Pro.
+	 *
+	 * @param array $thumbnail Thumbnail settings from the widget.
+	 *
+	 * @return bool False when the post has nothing playable.
+	 */
+	public static function media_thumbnail( $thumbnail ) {
+		[
+			'size'      => $size,
+			'single'    => $single,
+			'post_meta' => $post_meta,
+			'classes'   => $classes,
+		] = self::$args;
+
+		$html = \RawAddonsPro\Modules\MediaThumbnail::render(
+			get_the_ID(),
+			[
+				'size'       => $size,
+				'single'     => $single,
+				'play_mode'  => $thumbnail['video_play_mode'] ?? 'popup',
+				'hover'      => 'yes' === ( $thumbnail['video_hover_play'] ?? '' ),
+				'controls'   => 'yes' === ( $thumbnail['video_controls'] ?? 'yes' ),
+				'show_thumb' => 'yes' === ( $thumbnail['video_show_thumb'] ?? 'yes' ),
+				'poster'     => $thumbnail['video_hover_poster']['url'] ?? '',
+				'link'       => $single ? '' : get_permalink(),
+			]
+		);
+
+		if ( ! $html ) {
+			return false;
+		}
+		?>
+		<div class="post-thumbnail-wrap <?php echo esc_attr( $classes ); ?> ">
+			<?php
+			if ( ! $single && $post_meta ) {
+				Fns::thumb_separate_meta( $post_meta );
+			}
+			?>
+			<figure class="post-thumbnail image-wrapper">
+				<?php echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built; wp_kses_post would strip the SVG icon and the player's hidden attribute. ?>
+				<?php self::edit_post_link(); ?>
+			</figure><!-- .post-thumbnail -->
+			<?php
+			if ( $single ) {
+				self::thumb_description();
+			}
+			?>
+		</div>
+		<?php
+
+		return true;
 	}
 
 	/**

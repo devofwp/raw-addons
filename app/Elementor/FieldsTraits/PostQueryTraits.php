@@ -223,6 +223,33 @@ trait PostQueryTraits {
 		);
 
 		$this->add_control(
+			'sticky_posts',
+			[
+				'label'       => __( 'Sticky posts', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => [
+					''        => __( 'Normal order', 'raw-addons' ),
+					'first'   => __( 'Show first', 'raw-addons' ),
+					'only'    => __( 'Only sticky posts', 'raw-addons' ),
+					'exclude' => __( 'Leave out', 'raw-addons' ),
+				],
+				'description' => __( 'Sticky posts are the ones marked "Stick to the top". "Show first" keeps them in front of newer posts, e.g. for a homepage lead.', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
+			'avoid_duplicates',
+			[
+				'label'        => __( 'Avoid duplicates', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'on',
+				'default'      => '',
+				'description'  => __( 'Leave out posts already shown by post widgets placed earlier on this page.', 'raw-addons' ),
+			]
+		);
+
+		$this->add_control(
 			'ignore_sticky_posts',
 			[
 				'label'        => __( 'Ignore sticky post', 'raw-addons' ),

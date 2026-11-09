@@ -33,7 +33,40 @@ class PostQuery {
 			return $GLOBALS['wp_query'];
 		}
 
-		return new WP_Query( self::prepare_query_args() );
+		if ( ! has_filter( 'posts_orderby', [ __CLASS__, 'sticky_first_orderby' ] ) ) {
+			add_filter( 'posts_orderby', [ __CLASS__, 'sticky_first_orderby' ], 10, 2 );
+		}
+		$query = new WP_Query( self::prepare_query_args() );
+		// Remember what this widget shows, for later widgets with "Avoid duplicates".
+		self::$shown = array_values( array_unique( array_merge( self::$shown, array_map( 'intval', wp_list_pluck( $query->posts, 'ID' ) ) ) ) );
+
+		return $query;
+	}
+
+	/**
+	 * Post IDs shown so far on this page by post widgets (render order).
+	 *
+	 * @var int[]
+	 */
+	private static $shown = [];
+
+	/**
+	 * "Sticky posts: Show first": sticky posts sort before the rest; each group keeps the widget's order.
+	 * Done in SQL so category filters, the post limit and pagination still apply.
+	 *
+	 * @param string    $orderby ORDER BY clause.
+	 * @param \WP_Query $query   Query.
+	 *
+	 * @return string
+	 */
+	public static function sticky_first_orderby( $orderby, $query ) {
+		$ids = $query->get( 'raw_addons_sticky_first' );
+		if ( empty( $ids ) || ! is_array( $ids ) ) {
+			return $orderby;
+		}
+		global $wpdb;
+		$list = implode( ',', array_map( 'intval', $ids ) );
+		return "FIELD({$wpdb->posts}.ID, {$list}) > 0 DESC" . ( $orderby ? ', ' . $orderby : '' );
 	}
 
 	/**
@@ -168,8 +201,30 @@ class PostQuery {
 			}
 		}
 
-		if ( 'on' === self::$data['ignore_sticky_posts'] ) {
+		if ( 'on' === ( self::$data['ignore_sticky_posts'] ?? '' ) ) {
 			$args['ignore_sticky_posts'] = 1;
+		}
+
+		$sticky = array_values( array_filter( array_map( 'intval', (array) get_option( 'sticky_posts', [] ) ) ) );
+		switch ( self::$data['sticky_posts'] ?? '' ) {
+			case 'first':
+				$args['ignore_sticky_posts'] = 1; // Ours, not WordPress's blog-home behaviour.
+				if ( $sticky ) {
+					$args['raw_addons_sticky_first'] = $sticky;
+				}
+				break;
+			case 'only':
+				$args['ignore_sticky_posts'] = 1;
+				$args['post__in']            = $sticky ? ( empty( $args['post__in'] ) ? $sticky : array_values( array_intersect( array_map( 'intval', (array) $args['post__in'] ), $sticky ) ) ) : [ 0 ];
+				$args['post__in']            = $args['post__in'] ?: [ 0 ];
+				break;
+			case 'exclude':
+				$args['post__not_in'] = array_merge( array_map( 'intval', (array) ( $args['post__not_in'] ?? [] ) ), $sticky );
+				break;
+		}
+
+		if ( 'on' === ( self::$data['avoid_duplicates'] ?? '' ) && self::$shown ) {
+			$args['post__not_in'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $args['post__not_in'] ?? [] ) ), self::$shown ) ) );
 		}
 
 		if ( ! empty( self::$data['author'] ) ) {

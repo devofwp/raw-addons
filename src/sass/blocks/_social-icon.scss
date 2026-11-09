@@ -75,7 +75,8 @@
 	// Layout 6 — Icon Only Minimal (item colour tints the icon, no background)
 	&.layout-6 .si-link {
 		background-color: transparent;
-		color: var(--si-bg, #64748b);
+		// No background here, so a set icon colour wins over the item's brand colour.
+		color: var(--si-color, var(--si-bg, #64748b));
 		border-radius: 0;
 		width: auto;
 		height: auto;

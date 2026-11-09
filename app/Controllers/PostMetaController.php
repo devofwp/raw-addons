@@ -170,6 +170,8 @@ class PostMetaController {
 
 		<style>
 			.raw-addons-meta .raw-addons-conditional { display: none; margin-top: 10px; }
+			/* Fit the editor sidebar: selects there are content-box, so width:100% plus padding overflowed. */
+			.raw-addons-meta select, .raw-addons-meta input[type="url"], .raw-addons-meta input[type="text"] { box-sizing: border-box; max-width: 100%; }
 			.raw-addons-gallery-preview { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
 			.raw-addons-gallery-preview li { position: relative; width: 60px; height: 60px; }
 			.raw-addons-gallery-preview img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }

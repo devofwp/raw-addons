@@ -1581,6 +1581,12 @@ class Fns {
 			'thumbnail'     => [
 				'thumbnail_visibility' => $data['thumbnail_visibility'],
 				'thumbnail_size'       => $data['thumbnail_size'] ?? 'large',
+				// Video / audio posts (played by Raw Addons Pro).
+				'video_show_thumb'     => $data['video_show_thumb'] ?? 'yes',
+				'video_play_mode'      => $data['video_play_mode'] ?? 'popup',
+				'video_hover_play'     => $data['video_hover_play'] ?? '',
+				'video_hover_poster'   => $data['video_hover_poster'] ?? [],
+				'video_controls'       => $data['video_controls'] ?? 'yes',
 			],
 			'post_meta'     => [
 				'general_meta'             => $data['general_meta'],

@@ -90,6 +90,89 @@ trait PostThumbnailTraits {
 			]
 		);
 
+		// Video / audio posts: Raw Addons Pro plays them from the thumbnail.
+		// Same settings as The Post Grid's "Video Settings".
+		if ( RawAddons()->has_pro() ) {
+			$this->add_control(
+				'video_settings_heading',
+				[
+					'label'     => __( 'Video / Audio Settings', 'raw-addons' ),
+					'type'      => Controls_Manager::HEADING,
+					'separator' => 'before',
+				]
+			);
+
+			$this->add_control(
+				'video_show_thumb',
+				[
+					'label'        => __( 'Show Thumbnail', 'raw-addons' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Yes', 'raw-addons' ),
+					'label_off'    => __( 'No', 'raw-addons' ),
+					'return_value' => 'yes',
+					'default'      => 'yes',
+					'description'  => __( 'Turn this off to embed the player straight away, with no poster image and no play button.', 'raw-addons' ),
+				]
+			);
+
+			$this->add_control(
+				'video_play_mode',
+				[
+					'label'       => __( 'Play Mode', 'raw-addons' ),
+					'type'        => Controls_Manager::SELECT,
+					'default'     => 'popup',
+					'options'     => [
+						'popup'  => __( 'Open in popup', 'raw-addons' ),
+						'inline' => __( 'Play in place', 'raw-addons' ),
+					],
+					'description' => __( 'What happens when the play button is clicked.', 'raw-addons' ),
+					'condition'   => [ 'video_show_thumb' => 'yes' ],
+				]
+			);
+
+			$this->add_control(
+				'video_hover_play',
+				[
+					'label'        => __( 'Play on Hover', 'raw-addons' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Yes', 'raw-addons' ),
+					'label_off'    => __( 'No', 'raw-addons' ),
+					'return_value' => 'yes',
+					'default'      => '',
+					'description'  => __( 'Preview the video muted while the card is hovered.', 'raw-addons' ),
+					// Not offered with the popup: the hover preview sits above the
+					// play button, so the popup could never be opened again.
+					'condition'    => [
+						'video_show_thumb' => 'yes',
+						'video_play_mode'  => 'inline',
+					],
+				]
+			);
+
+			$this->add_control(
+				'video_hover_poster',
+				[
+					'label'       => __( 'Fallback Image', 'raw-addons' ),
+					'type'        => Controls_Manager::MEDIA,
+					'description' => __( 'Last resort for the card image. The featured image is used first, then the thumbnail YouTube or Vimeo provides, then this.', 'raw-addons' ),
+					'condition'   => [ 'video_show_thumb' => 'yes' ],
+				]
+			);
+
+			$this->add_control(
+				'video_controls',
+				[
+					'label'        => __( 'Show Controls', 'raw-addons' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Yes', 'raw-addons' ),
+					'label_off'    => __( 'No', 'raw-addons' ),
+					'return_value' => 'yes',
+					'default'      => 'yes',
+					'description'  => __( 'Player controls. The hover preview never shows them.', 'raw-addons' ),
+				]
+			);
+		}
+
 		$this->add_responsive_control(
 			'image_gap_list',
 			[
@@ -205,6 +288,7 @@ trait PostThumbnailTraits {
 				'label'     => esc_html__( 'Video/Gallery Icon Color', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video, .slick-arrow)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-media-thumb' => '--rawadd-media-color: {{VALUE}}',
 				],
 			]
 		);
@@ -215,6 +299,7 @@ trait PostThumbnailTraits {
 				'label'     => esc_html__( 'Video/Gallery Icon Background', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video, .slick-arrow, .slick-dots button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-media-thumb' => '--rawadd-media-bg: {{VALUE}}',
 				],
 			]
 		);
@@ -251,6 +336,7 @@ trait PostThumbnailTraits {
 				'label'     => esc_html__( 'Video/Gallery Icon Color:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video:hover, .slick-arrow:hover)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-media-thumb' => '--rawadd-media-color-hover: {{VALUE}}',
 				],
 			]
 		);
@@ -261,6 +347,7 @@ trait PostThumbnailTraits {
 				'label'     => esc_html__( 'Video/Gallery Icon BG:hover', 'raw-addons' ),
 				'selectors' => [
 					'{{WRAPPER}} .post-thumbnail-wrap .post-thumbnail :is(.raw-addons-popup-video:hover, .slick-arrow:hover, .slick-dots button:hover, .slick-active button)' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .rawadd-media-thumb' => '--rawadd-media-bg-hover: {{VALUE}}',
 				],
 			]
 		);

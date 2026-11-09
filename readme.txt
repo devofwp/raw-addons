@@ -65,12 +65,22 @@ Some widgets embed content from third-party services. Nothing is sent to these s
 * **Vimeo** — the Video and Light Box widgets embed Vimeo videos you link to. The visitor's browser loads the player from player.vimeo.com. [Terms of Service](https://vimeo.com/terms), [Privacy Policy](https://vimeo.com/privacy).
 * **Google Docs Viewer** — the PDF Viewer widget, when its viewer is set to Google Docs Viewer, sends the document URL you enter to docs.google.com so it can be displayed. [Terms of Service](https://policies.google.com/terms), [Privacy Policy](https://policies.google.com/privacy).
 * **Microsoft Office Online Viewer** — the PDF Viewer widget, when its viewer is set to Microsoft Office Online, sends the document URL you enter to view.officeapps.live.com so it can be displayed. [Services Agreement](https://www.microsoft.com/servicesagreement), [Privacy Statement](https://privacy.microsoft.com/privacystatement).
+* **Social networks** — the Social Share widget shows share links for Facebook, X (Twitter), LinkedIn, Pinterest, Reddit, Telegram and WhatsApp. Nothing is sent until a visitor clicks a link; the network then receives the page URL and title. Each network's own terms and privacy policy apply.
 
 == Source code ==
 
-The compiled JavaScript and CSS in `assets/` are built from the sources in `src/` and `scripts/` (`npm install && npm run build`). The development repository is at https://github.com/habibjh88/raw-addons.
+The compiled JavaScript and CSS in `assets/` are built from the uncompressed sources shipped with the plugin in `src/` and `scripts/`. To rebuild them, run `npm install && npm run build` in the plugin folder.
 
 == Changelog ==
+
+= 4.1.1.1 ( UNRELEASE ) =
+* Fixed: Social Icon "Default Icon Color" had no effect on the Icon Only Minimal layout.
+* New: Post widgets have Video / Audio Settings when Raw Addons Pro is active.
+* Fixed: Posts using the WordPress video, audio or gallery format now show that format.
+* Tweak: News Ticker colours follow the theme, so it works in dark mode.
+* Fixed: Post Format Settings dropdowns overflowed the post editor sidebar.
+* New: Post widgets "Sticky posts" option: show first, only sticky, or leave them out.
+* New: Post widgets "Avoid duplicates" option skips posts shown by earlier widgets on the page.
 
 = 4.1.1 =
 * First release on WordPress.org.
