@@ -12,6 +12,7 @@ Fix: "All Pages", latest-posts front page and all archive rules now match correc
 Fix: Builder templates load their CSS early and are hidden from visitors and sitemaps.
 Tweak: Header & Footer Builder moved under the Raw Addons menu; supports theme-integrated rendering.
 Fix: Security - settings save uses its own nonce; reset emails only link to the widget's page.
+Fix: Sticky header templates now stay pinned while scrolling, below the admin bar.
 Fix: Security - escaped widget and template output to pass WordPress.org Plugin Check.
 Tweak: Bar Chart, Pie/Doughnut Chart, Calendly and Twitter/X Feed moved to Raw Addons Pro.
 Fix: Post Grid block script was requested on every page and returned 404.

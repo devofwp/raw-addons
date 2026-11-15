@@ -17,6 +17,12 @@ export function initSticky( scope = document ) {
 		const offset = parseInt( el.getAttribute( 'data-rawadd-sticky-offset' ) || '0', 10 );
 		if ( ! Number.isNaN( offset ) ) {
 			el.style.top = `${ offset }px`;
+
+			// Header Builder: the <header> wrapper is what sticks (see style.scss).
+			const wrap = el.parentElement && el.parentElement.parentElement;
+			if ( wrap && wrap.classList.contains( 'raw-addons-header-builder' ) ) {
+				wrap.style.setProperty( '--rawadd-sticky-top', `${ offset }px` );
+			}
 		}
 
 		const breakpoint = el.getAttribute( 'data-rawadd-sticky-breakpoint' );

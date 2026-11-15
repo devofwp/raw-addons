@@ -49,14 +49,37 @@
 	z-index: 100;
 }
 
+/*
+ * A sticky root container in a Header Builder template cannot stick on its own:
+ * the <header> wrapper is exactly as tall as the template. Move the stickiness
+ * up to the wrapper (offset comes from sticky.js, admin bar is cleared).
+ */
+.raw-addons-header-builder:has(> .elementor > .rawadd-sticky) {
+	position: sticky;
+	top: var(--rawadd-sticky-top, 0px);
+	z-index: 100;
+}
+
+.admin-bar .raw-addons-header-builder:has(> .elementor > .rawadd-sticky) {
+	top: calc(var(--rawadd-sticky-top, 0px) + var(--wp-admin--admin-bar--height, 32px));
+}
+
+@media (max-width: 600px) {
+	.admin-bar .raw-addons-header-builder:has(> .elementor > .rawadd-sticky) {
+		top: var(--rawadd-sticky-top, 0px);
+	}
+}
+
 @media (max-width: 1023px) {
-	.rawadd-sticky-disable-1024 {
+	.rawadd-sticky-disable-1024,
+	.raw-addons-header-builder:has(> .elementor > .rawadd-sticky-disable-1024) {
 		position: static !important;
 	}
 }
 
 @media (max-width: 767px) {
-	.rawadd-sticky-disable-768 {
+	.rawadd-sticky-disable-768,
+	.raw-addons-header-builder:has(> .elementor > .rawadd-sticky-disable-768) {
 		position: static !important;
 	}
 }
