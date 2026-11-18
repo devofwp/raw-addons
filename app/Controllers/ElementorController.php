@@ -59,6 +59,22 @@ class ElementorController {
 		// Feature bundle: frontend + editor preview iframe.
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
 		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
+
+		// Pro layouts fall back to a free one without Raw Addons Pro — before anything reads the settings.
+		add_action( 'elementor/frontend/before_render', [ $this, 'enforce_free_layout' ], -1000 );
+	}
+
+	/**
+	 * Swap a Pro-only layout for a free one when Raw Addons Pro is not active.
+	 *
+	 * @param \Elementor\Element_Base $element Element being rendered.
+	 *
+	 * @return void
+	 */
+	public function enforce_free_layout( $element ) {
+		if ( $element instanceof \RawAddons\Abstracts\ElementorBase ) {
+			$element->enforce_free_layout();
+		}
 	}
 
 	/**
