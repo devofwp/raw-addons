@@ -109,12 +109,13 @@ class Review extends ElementorBase {
 		$repeater->add_control(
 			'rating',
 			[
-				'label'   => esc_html__( 'Rating (1-5)', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 5,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 0.5,
+				'label'       => esc_html__( 'Rating (1-5)', 'raw-addons' ),
+				'description' => esc_html__( 'Half values such as 4.5 show a half star.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 5,
+				'min'         => 1,
+				'max'         => 5,
+				'step'        => 0.5,
 			]
 		);
 
@@ -130,9 +131,10 @@ class Review extends ElementorBase {
 		$repeater->add_control(
 			'review_date',
 			[
-				'label'   => esc_html__( 'Date', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => '',
+				'label'       => esc_html__( 'Date', 'raw-addons' ),
+				'description' => esc_html__( 'Free text, such as “March 2025”. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
 			]
 		);
 
@@ -140,6 +142,7 @@ class Review extends ElementorBase {
 			'verified',
 			[
 				'label'        => esc_html__( 'Verified', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a verified badge using the Verified Label text.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -193,11 +196,12 @@ class Review extends ElementorBase {
 		$this->add_responsive_control(
 			'columns',
 			[
-				'label'     => esc_html__( 'Columns', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Columns', 'raw-addons' ),
+				'description' => esc_html__( 'Reviews per row. Default keeps the chosen style’s own layout.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
 				// no default: '1' was printed on every widget and kept L9 "Grid Card" a single column
-				'options'   => [ '' => esc_html__( 'Default', 'raw-addons' ), '1' => '1', '2' => '2', '3' => '3' ],
-				'selectors' => [ '{{WRAPPER}} .raw-addons-review' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
+				'options'     => [ '' => esc_html__( 'Default', 'raw-addons' ), '1' => '1', '2' => '2', '3' => '3' ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-review' => 'grid-template-columns: repeat({{VALUE}}, 1fr);' ],
 			]
 		);
 
@@ -225,9 +229,10 @@ class Review extends ElementorBase {
 		$this->add_control(
 			'verified_text',
 			[
-				'label'   => esc_html__( 'Verified Label', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Verified', 'raw-addons' ),
+				'label'       => esc_html__( 'Verified Label', 'raw-addons' ),
+				'description' => esc_html__( 'Text of the badge on reviews marked as Verified.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Verified', 'raw-addons' ),
 			]
 		);
 

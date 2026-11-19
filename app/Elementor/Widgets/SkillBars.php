@@ -65,10 +65,11 @@ class SkillBars extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'   => __( 'Columns', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => '1',
-			'options' => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+			'label'       => __( 'Columns', 'raw-addons' ),
+			'description' => esc_html__( 'Number of skills shown side by side in each row.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => '1',
+			'options'     => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
 		] );
 
 		$rep = new Repeater();
@@ -78,16 +79,18 @@ class SkillBars extends ElementorBase {
 			'default' => 'Photoshop',
 		] );
 		$rep->add_control( 'percent', [
-			'label'   => __( 'Percentage', 'raw-addons' ),
-			'type'    => Controls_Manager::NUMBER,
-			'min'     => 0,
-			'max'     => 100,
-			'step'    => 1,
-			'default' => 85,
+			'label'       => __( 'Percentage', 'raw-addons' ),
+			'description' => esc_html__( 'How full the bar is, 0–100. Fills when scrolled into view on the live page.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 0,
+			'max'         => 100,
+			'step'        => 1,
+			'default'     => 85,
 		] );
 		$rep->add_control( 'icon', [
-			'label' => __( 'Icon', 'raw-addons' ),
-			'type'  => Controls_Manager::ICONS,
+			'label'       => __( 'Icon', 'raw-addons' ),
+			'description' => esc_html__( 'Shown before the skill name. Leave empty for no icon.', 'raw-addons' ),
+			'type'        => Controls_Manager::ICONS,
 		] );
 
 		$this->add_control( 'skills', [
@@ -114,15 +117,17 @@ class SkillBars extends ElementorBase {
 		] );
 
 		$this->add_control( 'track_color', [
-			'label'     => __( 'Track Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-track: {{VALUE}};' ],
+			'label'       => __( 'Track Color', 'raw-addons' ),
+			'description' => esc_html__( 'Color of the unfilled part of each bar.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'selectors'   => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-track: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-accent: {{VALUE}};' ],
+			'label'       => __( 'Accent Color', 'raw-addons' ),
+			'description' => esc_html__( 'Color of the filled part of each bar, also used for highlights.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'selectors'   => [ '{{WRAPPER}} .rawadd-sk' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->add_responsive_control( 'item_gap', [

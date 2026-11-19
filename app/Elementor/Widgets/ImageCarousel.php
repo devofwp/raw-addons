@@ -55,10 +55,11 @@ class ImageCarousel extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Card Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset slide designs.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Clean Slide', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Overlay Caption', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Caption Below', 'raw-addons' ),
@@ -78,26 +79,29 @@ class ImageCarousel extends ElementorBase {
 		$repeater->add_control(
 			'image',
 			[
-				'label'   => esc_html__( 'Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Slides without an image are skipped.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 			]
 		);
 
 		$repeater->add_control(
 			'title',
 			[
-				'label' => esc_html__( 'Title', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Title', 'raw-addons' ),
+				'description' => esc_html__( 'Shown on the slide in every style except Styles 1 and 4.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
 		$repeater->add_control(
 			'caption',
 			[
-				'label' => esc_html__( 'Caption', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXTAREA,
-				'rows'  => 2,
+				'label'       => esc_html__( 'Caption', 'raw-addons' ),
+				'description' => esc_html__( 'Shown in every style except Styles 1, 4 and 6.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 2,
 			]
 		);
 
@@ -105,6 +109,7 @@ class ImageCarousel extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Leave empty to make the slide not clickable.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'show_external' => true,
 			]
@@ -135,6 +140,7 @@ class ImageCarousel extends ElementorBase {
 			'slides_per_view',
 			[
 				'label'   => esc_html__( 'Slides Per View', 'raw-addons' ),
+				'description' => esc_html__( 'Number of slides visible at once on this screen size.', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '3',
 				'tablet_default' => '2',
@@ -171,6 +177,7 @@ class ImageCarousel extends ElementorBase {
 			'loop',
 			[
 				'label'        => esc_html__( 'Loop', 'raw-addons' ),
+				'description'  => esc_html__( 'Starts again from the first slide after the last one.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -181,6 +188,7 @@ class ImageCarousel extends ElementorBase {
 			'autoplay',
 			[
 				'label'        => esc_html__( 'Autoplay', 'raw-addons' ),
+				'description'  => esc_html__( 'Moves to the next slide on its own.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -190,12 +198,13 @@ class ImageCarousel extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'     => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 3500,
-				'min'       => 1000,
-				'max'       => 10000,
-				'condition' => [ 'autoplay' => 'yes' ],
+				'label'       => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'Milliseconds each slide stays before the next one, from 1000 to 10000.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 3500,
+				'min'         => 1000,
+				'max'         => 10000,
+				'condition'   => [ 'autoplay' => 'yes' ],
 			]
 		);
 
@@ -242,9 +251,10 @@ class ImageCarousel extends ElementorBase {
 		$this->add_control(
 			'overlay_color',
 			[
-				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} .ic-overlay' => 'background: {{VALUE}};' ],
+				'label'       => esc_html__( 'Overlay Color', 'raw-addons' ),
+				'description' => esc_html__( 'Applies only to the overlay styles 2, 6, 7 and 9.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'selectors'   => [ '{{WRAPPER}} .ic-overlay' => 'background: {{VALUE}};' ],
 			]
 		);
 

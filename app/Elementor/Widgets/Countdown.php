@@ -57,10 +57,11 @@ class Countdown extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the look of the countdown boxes; Style 2 adds progress rings.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Classic Dark', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Circle Rings', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Minimal Dots', 'raw-addons' ),
@@ -79,6 +80,7 @@ class Countdown extends ElementorBase {
 			'due_date',
 			[
 				'label'          => esc_html__( 'Due Date', 'raw-addons' ),
+				'description'    => esc_html__( 'Date and time the countdown reaches zero.', 'raw-addons' ),
 				'type'           => Controls_Manager::DATE_TIME,
 				'default'        => gmdate( 'Y-m-d H:i', strtotime( '+30 days' ) ),
 				'picker_options' => [ 'enableTime' => true ],
@@ -89,6 +91,7 @@ class Countdown extends ElementorBase {
 			'timezone',
 			[
 				'label'       => esc_html__( 'Timezone', 'raw-addons' ),
+				'description' => esc_html__( 'Timezone the due date is read in.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'wp',
 				'options'     => [
@@ -102,9 +105,10 @@ class Countdown extends ElementorBase {
 		$this->add_control(
 			'separator',
 			[
-				'label'   => esc_html__( 'Separator', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => ':',
+				'label'       => esc_html__( 'Separator', 'raw-addons' ),
+				'description' => esc_html__( 'Character shown between the time units. Leave empty to use a colon.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => ':',
 			]
 		);
 
@@ -112,6 +116,7 @@ class Countdown extends ElementorBase {
 			'show_days',
 			[
 				'label'        => esc_html__( 'Show Days', 'raw-addons' ),
+				'description'  => esc_html__( 'When hidden, days are not rolled into the hours count.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -211,10 +216,11 @@ class Countdown extends ElementorBase {
 		$this->add_control(
 			'expiry_action',
 			[
-				'label'   => esc_html__( 'Action', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'message',
-				'options' => [
+				'label'       => esc_html__( 'Action', 'raw-addons' ),
+				'description' => esc_html__( 'What happens on the live page when the countdown reaches zero.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'message',
+				'options'     => [
 					'message'  => esc_html__( 'Show Message', 'raw-addons' ),
 					'hide'     => esc_html__( 'Hide Widget', 'raw-addons' ),
 					'redirect' => esc_html__( 'Redirect', 'raw-addons' ),
@@ -225,19 +231,21 @@ class Countdown extends ElementorBase {
 		$this->add_control(
 			'expiry_message',
 			[
-				'label'     => esc_html__( 'Expiry Message', 'raw-addons' ),
-				'type'      => Controls_Manager::WYSIWYG,
-				'default'   => esc_html__( 'The countdown has ended!', 'raw-addons' ),
-				'condition' => [ 'expiry_action' => 'message' ],
+				'label'       => esc_html__( 'Expiry Message', 'raw-addons' ),
+				'description' => esc_html__( 'Replaces the countdown numbers once time runs out.', 'raw-addons' ),
+				'type'        => Controls_Manager::WYSIWYG,
+				'default'     => esc_html__( 'The countdown has ended!', 'raw-addons' ),
+				'condition'   => [ 'expiry_action' => 'message' ],
 			]
 		);
 
 		$this->add_control(
 			'expiry_redirect',
 			[
-				'label'     => esc_html__( 'Redirect URL', 'raw-addons' ),
-				'type'      => Controls_Manager::URL,
-				'condition' => [ 'expiry_action' => 'redirect' ],
+				'label'       => esc_html__( 'Redirect URL', 'raw-addons' ),
+				'description' => esc_html__( 'Visitors are sent to this address when the countdown ends.', 'raw-addons' ),
+				'type'        => Controls_Manager::URL,
+				'condition'   => [ 'expiry_action' => 'redirect' ],
 			]
 		);
 

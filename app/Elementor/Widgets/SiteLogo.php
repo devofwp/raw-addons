@@ -77,10 +77,11 @@ class SiteLogo extends ElementorBase {
 		$this->add_control(
 			'logo_source',
 			[
-				'label'   => esc_html__( 'Logo Source', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'site',
-				'options' => [
+				'label'       => esc_html__( 'Logo Source', 'raw-addons' ),
+				'description' => esc_html__( 'Use the site’s own logo, or pick a different image for this widget.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'site',
+				'options'     => [
 					'site'   => esc_html__( 'The site logo', 'raw-addons' ),
 					'custom' => esc_html__( 'An image chosen here', 'raw-addons' ),
 				],
@@ -138,15 +139,16 @@ class SiteLogo extends ElementorBase {
 		$this->add_control(
 			'link_to',
 			[
-				'label'     => esc_html__( 'Link', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'home',
-				'options'   => [
+				'label'       => esc_html__( 'Link', 'raw-addons' ),
+				'description' => esc_html__( 'Where visitors go when they click the logo.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'home',
+				'options'     => [
 					'home'   => esc_html__( 'The home page', 'raw-addons' ),
 					'custom' => esc_html__( 'A custom URL', 'raw-addons' ),
 					'none'   => esc_html__( 'Nothing', 'raw-addons' ),
 				],
-				'separator' => 'before',
+				'separator'   => 'before',
 			]
 		);
 
@@ -204,6 +206,7 @@ class SiteLogo extends ElementorBase {
 			'show_tagline',
 			[
 				'label'        => esc_html__( 'Show Tagline', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the site tagline from Settings → General.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'return_value' => 'yes',
@@ -235,14 +238,15 @@ class SiteLogo extends ElementorBase {
 		$this->add_control(
 			'text_position',
 			[
-				'label'      => esc_html__( 'Position', 'raw-addons' ),
-				'type'       => Controls_Manager::SELECT,
-				'default'    => 'beside',
-				'options'    => [
+				'label'       => esc_html__( 'Position', 'raw-addons' ),
+				'description' => esc_html__( 'Places the site title and tagline beside or below the logo.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'beside',
+				'options'     => [
 					'beside' => esc_html__( 'Beside the logo', 'raw-addons' ),
 					'below'  => esc_html__( 'Below the logo', 'raw-addons' ),
 				],
-				'conditions' => [
+				'conditions'  => [
 					'relation' => 'or',
 					'terms'    => [
 						[
@@ -447,11 +451,12 @@ class SiteLogo extends ElementorBase {
 		$this->add_control(
 			'logo_speed',
 			[
-				'label'      => esc_html__( 'Transition Speed', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'ms' ],
-				'range'      => [ 'ms' => [ 'min' => 0, 'max' => 1000, 'step' => 50 ] ],
-				'selectors'  => [
+				'label'       => esc_html__( 'Transition Speed', 'raw-addons' ),
+				'description' => esc_html__( 'How long the hover opacity and filter changes take to animate.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'ms' ],
+				'range'       => [ 'ms' => [ 'min' => 0, 'max' => 1000, 'step' => 50 ] ],
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-site-logo' => '--rsl-speed: {{SIZE}}ms;',
 				],
 			]

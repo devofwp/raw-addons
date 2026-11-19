@@ -259,6 +259,8 @@ The compiled JavaScript and CSS in `assets/` are built from the uncompressed sou
 * New: Post widgets "Sticky posts" option: show first, only sticky, or leave them out.
 * New: Post widgets "Avoid duplicates" option skips posts shown by earlier widgets on the page.
 * Tweak: Widget layouts 4 and above now require Raw Addons Pro; layouts 1–3 stay free.
+* Fixed: Fun Factor ring size printed a PHP warning and distorted the progress ring.
+* New: "Raw Addons Live Paste" in the editor right-click menu pastes blocks copied from the demo.
 
 = 4.1.1 =
 * First release on WordPress.org.

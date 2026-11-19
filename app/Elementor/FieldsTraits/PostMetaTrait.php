@@ -67,16 +67,18 @@ trait PostMetaTrait {
 		$this->add_control(
 			'author_avatar',
 			[
-				'label'   => esc_html__( 'Author Avatar', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => false,
+				'label'       => esc_html__( 'Author Avatar', 'raw-addons' ),
+				'description' => esc_html__( 'Shows the author’s profile picture next to their name.', 'raw-addons' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => false,
 			]
 		);
 		$this->add_control(
 			'author_prefix',
 			[
-				'label' => esc_html__( 'Author Prefix', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Author Prefix', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown before the author name, such as By.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
@@ -208,13 +210,14 @@ trait PostMetaTrait {
 		$this->add_control(
 			'separate_meta_position',
 			[
-				'label'   => __( 'Separate Meta Position', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
+				'label'       => __( 'Separate Meta Position', 'raw-addons' ),
+				'description' => esc_html__( 'Places the separate meta above the title or over the thumbnail.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
 					'above-title' => __( 'Above Title', 'raw-addons' ),
 					'in-thumb'    => __( 'In Thumbnail', 'raw-addons' ),
 				],
-				'default' => 'above-title',
+				'default'     => 'above-title',
 			]
 		);
 
@@ -274,9 +277,10 @@ trait PostMetaTrait {
 		$this->add_control(
 			'different_cat_color',
 			[
-				'label'   => esc_html__( 'Apply taxonomy meta color', 'raw-addons' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
+				'label'       => esc_html__( 'Apply taxonomy meta color', 'raw-addons' ),
+				'description' => esc_html__( 'Gives each term badge the colour set on that term.', 'raw-addons' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => 'yes',
 			]
 		);
 		$this->add_group_control(

@@ -60,15 +60,16 @@ trait ProductCardTrait {
 		$this->add_control(
 			'image_hover',
 			[
-				'label'     => esc_html__( 'Image Hover', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'zoom',
-				'options'   => [
+				'label'       => esc_html__( 'Image Hover', 'raw-addons' ),
+				'description' => esc_html__( 'Swap shows the first gallery image on hover, when the product has one.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'zoom',
+				'options'     => [
 					''     => esc_html__( 'None', 'raw-addons' ),
 					'zoom' => esc_html__( 'Zoom', 'raw-addons' ),
 					'swap' => esc_html__( 'Swap Gallery Image', 'raw-addons' ),
 				],
-				'condition' => [ 'show_image' => 'yes' ],
+				'condition'   => [ 'show_image' => 'yes' ],
 			]
 		);
 
@@ -86,14 +87,15 @@ trait ProductCardTrait {
 		$this->add_control(
 			'badge_type',
 			[
-				'label'     => esc_html__( 'Badge Content', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'text',
-				'options'   => [
+				'label'       => esc_html__( 'Badge Content', 'raw-addons' ),
+				'description' => esc_html__( 'Discount Percentage shows the saving, such as -20%. Variable products show the text instead.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'text',
+				'options'     => [
 					'text'    => esc_html__( 'Text', 'raw-addons' ),
 					'percent' => esc_html__( 'Discount Percentage', 'raw-addons' ),
 				],
-				'condition' => [ 'show_sale_badge' => 'yes' ],
+				'condition'   => [ 'show_sale_badge' => 'yes' ],
 			]
 		);
 
@@ -131,6 +133,7 @@ trait ProductCardTrait {
 			'show_category',
 			[
 				'label'        => esc_html__( 'Category', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the product’s categories above the title.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'separator'    => 'before',
@@ -192,6 +195,7 @@ trait ProductCardTrait {
 			'show_excerpt',
 			[
 				'label'        => esc_html__( 'Short Description', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the product’s short description as plain text.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			]
@@ -200,12 +204,13 @@ trait ProductCardTrait {
 		$this->add_control(
 			'excerpt_length',
 			[
-				'label'     => esc_html__( 'Description Words', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 1,
-				'max'       => 100,
-				'default'   => 12,
-				'condition' => [ 'show_excerpt' => 'yes' ],
+				'label'       => esc_html__( 'Description Words', 'raw-addons' ),
+				'description' => esc_html__( 'Maximum number of words from the short description.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'max'         => 100,
+				'default'     => 12,
+				'condition'   => [ 'show_excerpt' => 'yes' ],
 			]
 		);
 
@@ -224,6 +229,7 @@ trait ProductCardTrait {
 			'cart_text',
 			[
 				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to use WooCommerce’s own text, such as Add to cart.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( 'Leave empty for the WooCommerce default', 'raw-addons' ),
 				'condition'   => [ 'show_cart' => 'yes' ],
@@ -233,14 +239,15 @@ trait ProductCardTrait {
 		$this->add_control(
 			'cart_position',
 			[
-				'label'     => esc_html__( 'Button Position', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'content',
-				'options'   => [
+				'label'       => esc_html__( 'Button Position', 'raw-addons' ),
+				'description' => esc_html__( 'Over Image on Hover falls back to In Content when the image is hidden.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'content',
+				'options'     => [
 					'content' => esc_html__( 'In Content', 'raw-addons' ),
 					'hover'   => esc_html__( 'Over Image on Hover', 'raw-addons' ),
 				],
-				'condition' => [ 'show_cart' => 'yes' ],
+				'condition'   => [ 'show_cart' => 'yes' ],
 			]
 		);
 

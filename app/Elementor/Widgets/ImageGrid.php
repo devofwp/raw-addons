@@ -42,10 +42,11 @@ class ImageGrid extends ElementorBase {
 		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'raw-addons' ) ] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'l1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes the grid arrangement and the hover overlay style.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'l1',
+			'options'     => [
 				'l1'  => 'Layout 01 — Equal Grid',
 				'l2'  => 'Layout 02 — Masonry',
 				'l3'  => 'Layout 03 — Mixed Sizes',
@@ -72,6 +73,7 @@ class ImageGrid extends ElementorBase {
 
 		$this->add_control( 'enable_popup', [
 			'label'        => __( 'Enable Popup', 'raw-addons' ),
+			'description'  => esc_html__( 'Opens the full image in a lightbox when an item is clicked.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'label_on'     => __( 'Yes', 'raw-addons' ),
 			'label_off'    => __( 'No', 'raw-addons' ),
@@ -81,6 +83,7 @@ class ImageGrid extends ElementorBase {
 
 		$this->add_control( 'enable_filter', [
 			'label'        => __( 'Enable Filter', 'raw-addons' ),
+			'description'  => esc_html__( 'Adds buttons above the grid to filter items by category.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
@@ -101,12 +104,13 @@ class ImageGrid extends ElementorBase {
 			'label'       => __( 'Category', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'design',
-			'description' => __( 'Used by the filter (lowercase, no spaces).', 'raw-addons' ),
+			'description' => __( 'Used by the filter buttons and shown on the image overlay.', 'raw-addons' ),
 		] );
 		$rep->add_control( 'link', [
-			'label'   => __( 'Custom Link (overrides popup)', 'raw-addons' ),
-			'type'    => Controls_Manager::URL,
-			'default' => [ 'url' => '' ],
+			'label'       => __( 'Custom Link (overrides popup)', 'raw-addons' ),
+			'description' => esc_html__( 'Sends visitors to this address instead of opening the popup.', 'raw-addons' ),
+			'type'        => Controls_Manager::URL,
+			'default'     => [ 'url' => '' ],
 		] );
 
 		$this->add_control( 'items', [

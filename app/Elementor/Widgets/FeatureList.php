@@ -56,10 +56,11 @@ class FeatureList extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset feature list designs.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Icon Left Classic', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Checkmark List', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Icon Top Card Grid', 'raw-addons' ),
@@ -97,9 +98,10 @@ class FeatureList extends ElementorBase {
 		$repeater->add_control(
 			'icon',
 			[
-				'label'   => esc_html__( 'Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => 'fas fa-check', 'library' => 'fa-solid' ],
+				'label'       => esc_html__( 'Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show this item without an icon.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-check', 'library' => 'fa-solid' ],
 			]
 		);
 
@@ -126,6 +128,7 @@ class FeatureList extends ElementorBase {
 			'highlighted',
 			[
 				'label'        => esc_html__( 'Highlight', 'raw-addons' ),
+				'description'  => esc_html__( 'Gives this item a tinted background so it stands out.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -136,6 +139,7 @@ class FeatureList extends ElementorBase {
 			'icon_color',
 			[
 				'label'       => esc_html__( 'Icon Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the icon color for this item only.', 'raw-addons' ),
 				'type'        => Controls_Manager::COLOR,
 				'selectors'   => [ '{{WRAPPER}} {{CURRENT_ITEM}} .fl-icon' => 'color: {{VALUE}};' ],
 			]

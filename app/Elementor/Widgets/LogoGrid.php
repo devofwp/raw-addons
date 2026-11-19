@@ -52,10 +52,11 @@ class LogoGrid extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Style 9 scrolls the logos in an endless row instead of a grid.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Simple Grid', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Bordered Cells', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Card Hover', 'raw-addons' ),
@@ -84,17 +85,19 @@ class LogoGrid extends ElementorBase {
 		$repeater->add_control(
 			'alt',
 			[
-				'label'   => esc_html__( 'Alt Text', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Brand', 'raw-addons' ),
+				'label'       => esc_html__( 'Alt Text', 'raw-addons' ),
+				'description' => esc_html__( 'Describes the logo for screen readers; shown as text when no image is set.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Brand', 'raw-addons' ),
 			]
 		);
 
 		$repeater->add_control(
 			'link',
 			[
-				'label' => esc_html__( 'Link', 'raw-addons' ),
-				'type'  => Controls_Manager::URL,
+				'label'       => esc_html__( 'Link', 'raw-addons' ),
+				'description' => esc_html__( 'Makes this logo clickable. Leave empty for no link.', 'raw-addons' ),
+				'type'        => Controls_Manager::URL,
 			]
 		);
 
@@ -113,6 +116,7 @@ class LogoGrid extends ElementorBase {
 			'columns',
 			[
 				'label'          => esc_html__( 'Columns', 'raw-addons' ),
+				'description'    => esc_html__( 'Logos per row. Not used by the Ticker Scroll style.', 'raw-addons' ),
 				'type'           => Controls_Manager::NUMBER,
 				'default'        => 4,
 				'tablet_default' => 3,
@@ -151,10 +155,11 @@ class LogoGrid extends ElementorBase {
 		$this->add_responsive_control(
 			'gap',
 			[
-				'label'      => esc_html__( 'Gap', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'selectors'  => [ '{{WRAPPER}} .raw-addons-logo-grid .lg-grid' => 'gap: {{SIZE}}{{UNIT}};' ],
+				'label'       => esc_html__( 'Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space between logos. Not used by the Ticker Scroll style.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-logo-grid .lg-grid' => 'gap: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 

@@ -42,10 +42,11 @@ class SocialIcon extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => esc_html__( 'Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'layout-1',
-			'options' => [
+			'label'       => esc_html__( 'Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes the icon shape and colours; Styles 5, 7 and 8 show labels.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'layout-1',
+			'options'     => [
 				'layout-1'  => esc_html__( 'Style 1 — Circle Row', 'raw-addons' ),
 				'layout-2'  => esc_html__( 'Style 2 — Rounded Square', 'raw-addons' ),
 				'layout-3'  => esc_html__( 'Style 3 — Outlined Circle', 'raw-addons' ),
@@ -72,10 +73,11 @@ class SocialIcon extends ElementorBase {
 		] );
 
 		$this->add_control( 'icon_size', [
-			'label'     => esc_html__( 'Icon Size', 'raw-addons' ),
-			'type'      => Controls_Manager::SELECT,
-			'default'   => 'md',
-			'options'   => [
+			'label'       => esc_html__( 'Icon Size', 'raw-addons' ),
+			'description' => esc_html__( 'Preset size for every icon in the list.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'md',
+			'options'     => [
 				'sm' => esc_html__( 'Small', 'raw-addons' ),
 				'md' => esc_html__( 'Medium', 'raw-addons' ),
 				'lg' => esc_html__( 'Large', 'raw-addons' ),
@@ -100,8 +102,9 @@ class SocialIcon extends ElementorBase {
 		] );
 
 		$rep->add_control( 'label', [
-			'label' => esc_html__( 'Label', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Label', 'raw-addons' ),
+			'description' => esc_html__( 'Network name shown beside the icon in Styles 5, 7 and 8.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 
 		$rep->add_control( 'url', [
@@ -112,18 +115,21 @@ class SocialIcon extends ElementorBase {
 		] );
 
 		$rep->add_control( 'icon_color', [
-			'label' => esc_html__( 'Icon Color', 'raw-addons' ),
-			'type'  => Controls_Manager::COLOR,
+			'label'       => esc_html__( 'Icon Color', 'raw-addons' ),
+			'description' => esc_html__( 'Overrides the default icon colour for this item only.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
 		] );
 
 		$rep->add_control( 'bg_color', [
-			'label' => esc_html__( 'Background Color', 'raw-addons' ),
-			'type'  => Controls_Manager::COLOR,
+			'label'       => esc_html__( 'Background Color', 'raw-addons' ),
+			'description' => esc_html__( 'Background for this item only. Left empty, Style 4 uses the brand colour.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
 		] );
 
 		$rep->add_control( 'tooltip', [
-			'label' => esc_html__( 'Tooltip', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Tooltip', 'raw-addons' ),
+			'description' => esc_html__( 'Text shown when the visitor hovers over the icon.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 
 		$this->add_control( 'icons', [

@@ -54,6 +54,7 @@ trait PostTitleTrait {
 			'title_line_number',
 			[
 				'label'        => esc_html__( 'Title line number', 'raw-addons' ),
+				'description'  => esc_html__( 'Cuts long titles off after this many lines.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'full',
 				'options'      => [

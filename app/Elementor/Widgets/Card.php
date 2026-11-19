@@ -59,10 +59,11 @@ class Card extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'style-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Image on top, text laid over the image, or image beside the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'style-1',
+				'options'     => [
 					'style-1' => esc_html__( 'Style 1 — Image Top', 'raw-addons' ),
 					'style-2' => esc_html__( 'Style 2 — Image Overlay', 'raw-addons' ),
 					'style-3' => esc_html__( 'Style 3 — Horizontal', 'raw-addons' ),
@@ -73,9 +74,10 @@ class Card extends ElementorBase {
 		$this->add_control(
 			'image',
 			[
-				'label'   => esc_html__( 'Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => Utils::get_placeholder_image_src() ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Only an image picked from the Media Library is shown; the placeholder is not.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
 			]
 		);
 
@@ -91,6 +93,7 @@ class Card extends ElementorBase {
 			'badge_text',
 			[
 				'label'       => esc_html__( 'Badge Text', 'raw-addons' ),
+				'description' => esc_html__( 'Small label shown above the title. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'label_block' => true,
@@ -110,10 +113,11 @@ class Card extends ElementorBase {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h3',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag that wraps the title, for the page’s heading structure.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h3',
+				'options'     => [
 					'h1'  => 'H1',
 					'h2'  => 'H2',
 					'h3'  => 'H3',
@@ -129,10 +133,11 @@ class Card extends ElementorBase {
 		$this->add_control(
 			'content',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'rows'    => 4,
-				'default' => esc_html__( 'Add a short description for this card item.', 'raw-addons' ),
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown below the title. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 4,
+				'default'     => esc_html__( 'Add a short description for this card item.', 'raw-addons' ),
 			]
 		);
 
@@ -140,6 +145,7 @@ class Card extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Links the title and shows the button. Leave empty for no link.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => 'https://your-link.com',
 				'show_external' => true,
@@ -152,6 +158,7 @@ class Card extends ElementorBase {
 			'button_text',
 			[
 				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to hide the button.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Read More', 'raw-addons' ),
 				'label_block' => true,
@@ -162,10 +169,11 @@ class Card extends ElementorBase {
 		$this->add_control(
 			'button_icon',
 			[
-				'label'     => esc_html__( 'Button Icon', 'raw-addons' ),
-				'type'      => Controls_Manager::ICONS,
-				'default'   => [ 'value' => 'fas fa-arrow-right', 'library' => 'fa-solid' ],
-				'condition' => [ 'link[url]!' => '' ],
+				'label'       => esc_html__( 'Button Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Shown after the button text.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-arrow-right', 'library' => 'fa-solid' ],
+				'condition'   => [ 'link[url]!' => '' ],
 			]
 		);
 
@@ -277,11 +285,12 @@ class Card extends ElementorBase {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'label'      => esc_html__( 'Image Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'vh' ],
-				'range'      => [ 'px' => [ 'min' => 50, 'max' => 600 ] ],
-				'selectors'  => [ '{{WRAPPER}} .raw-addons-card .card-image img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover; width: 100%;' ],
+				'label'       => esc_html__( 'Image Height', 'raw-addons' ),
+				'description' => esc_html__( 'Crops the image to this height without stretching it.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px', 'vh' ],
+				'range'       => [ 'px' => [ 'min' => 50, 'max' => 600 ] ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-card .card-image img' => 'height: {{SIZE}}{{UNIT}}; object-fit: cover; width: 100%;' ],
 			]
 		);
 

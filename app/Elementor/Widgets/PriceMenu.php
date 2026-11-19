@@ -43,10 +43,11 @@ class PriceMenu extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => esc_html__( 'Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'layout-1',
-			'options' => [
+			'label'       => esc_html__( 'Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes how menu items, prices and images are arranged.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'layout-1',
+			'options'     => [
 				'layout-1'  => esc_html__( 'Style 1 — Classic List', 'raw-addons' ),
 				'layout-2'  => esc_html__( 'Style 2 — Card Grid', 'raw-addons' ),
 				'layout-3'  => esc_html__( 'Style 3 — Image Card', 'raw-addons' ),
@@ -61,9 +62,10 @@ class PriceMenu extends ElementorBase {
 		] );
 
 		$this->add_control( 'currency', [
-			'label'   => esc_html__( 'Currency Symbol', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => '$',
+			'label'       => esc_html__( 'Currency Symbol', 'raw-addons' ),
+			'description' => esc_html__( 'Shown right before every price and old price.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => '$',
 		] );
 
 		$repeater = new Repeater();
@@ -87,34 +89,40 @@ class PriceMenu extends ElementorBase {
 		] );
 
 		$repeater->add_control( 'old_price', [
-			'label' => esc_html__( 'Old Price (strikethrough)', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Old Price (strikethrough)', 'raw-addons' ),
+			'description' => esc_html__( 'Shown crossed out next to the price. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 
 		$repeater->add_control( 'image', [
-			'label' => esc_html__( 'Image', 'raw-addons' ),
-			'type'  => Controls_Manager::MEDIA,
+			'label'       => esc_html__( 'Image', 'raw-addons' ),
+			'description' => esc_html__( 'Optional photo shown with the item.', 'raw-addons' ),
+			'type'        => Controls_Manager::MEDIA,
 		] );
 
 		$repeater->add_control( 'badge', [
-			'label' => esc_html__( 'Badge', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Badge', 'raw-addons' ),
+			'description' => esc_html__( 'Small tag shown next to the item name, such as New or Spicy.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 
 		$repeater->add_control( 'badge_color', [
-			'label'   => esc_html__( 'Badge Color', 'raw-addons' ),
-			'type'    => Controls_Manager::COLOR,
-			'default' => '#ef4444',
+			'label'       => esc_html__( 'Badge Color', 'raw-addons' ),
+			'description' => esc_html__( 'Background colour of this item’s badge.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'default'     => '#ef4444',
 		] );
 
 		$repeater->add_control( 'is_popular', [
 			'label'        => esc_html__( 'Mark as Popular', 'raw-addons' ),
+			'description'  => esc_html__( 'Adds a “Popular” flag next to the item name.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 		] );
 
 		$repeater->add_control( 'is_section_title', [
 			'label'        => esc_html__( 'Section Title Row', 'raw-addons' ),
+			'description'  => esc_html__( 'Turns this row into a category heading; only the item name is shown.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 		] );

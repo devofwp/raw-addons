@@ -71,6 +71,7 @@ class SectionTitle extends ElementorBase {
 			'layout',
 			[
 				'label'        => esc_html__( 'Style', 'raw-addons' ),
+				'description'  => esc_html__( 'Switches between five preset section title designs.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => '1',
 				'options'      => [
@@ -89,6 +90,7 @@ class SectionTitle extends ElementorBase {
 			'sub_title',
 			[
 				'label'       => esc_html__( 'Top Sub Title', 'raw-addons' ),
+				'description' => esc_html__( 'Small line shown above the main title; leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default'     => 'Welcome to Raw Addons',
@@ -102,24 +104,26 @@ class SectionTitle extends ElementorBase {
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
 				'default'     => "We're going to became <br><span>partners for the long run</span>",
-				'description' => esc_html__( "If you would like to use different color then separate word by <span>.", 'raw-addons' ),
+				'description' => esc_html__( 'Wrap words in a span tag to color them with Color 2.', 'raw-addons' ),
 			]
 		);
 
 		$this->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::WYSIWYG,
-				'default' => 'Lorem Ipsum has been standard daand scrambled. Rimply dummy text of the printing and typesetting industry',
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown below the main title; leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::WYSIWYG,
+				'default'     => 'Lorem Ipsum has been standard daand scrambled. Rimply dummy text of the printing and typesetting industry',
 			]
 		);
 
 		$this->add_control(
 			'bg_title',
 			[
-				'label' => esc_html__( 'Background Title', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Background Title', 'raw-addons' ),
+				'description' => esc_html__( 'Large decorative text shown behind the titles; leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
@@ -221,10 +225,11 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'main_title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h2',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag used for the main title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h2',
+				'options'     => [
 					'h1' => esc_html__( 'H1', 'raw-addons' ),
 					'h2' => esc_html__( 'H2', 'raw-addons' ),
 					'h3' => esc_html__( 'H3', 'raw-addons' ),
@@ -280,7 +285,7 @@ class SectionTitle extends ElementorBase {
 			[
 				'type'        => Controls_Manager::COLOR,
 				'label'       => esc_html__( 'Color 2', 'raw-addons' ),
-				'description' => esc_html__( "If you would like to use different color then separate word by <span> from main title.", 'raw-addons' ),
+				'description' => esc_html__( 'Color for words wrapped in a span tag in the Main Title.', 'raw-addons' ),
 				'selectors'   => [
 					'body {{WRAPPER}} .section-title-wrapper .main-title span' => 'color: {{VALUE}}',
 				],
@@ -358,10 +363,11 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'subtitle_icon_position',
 			[
-				'label'   => __( 'Icon Visibility', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'none',
-				'options' => [
+				'label'       => __( 'Icon Visibility', 'raw-addons' ),
+				'description' => esc_html__( 'Side of the sub title where the icon appears; None hides it.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'none',
+				'options'     => [
 					'left'  => __( 'Left', 'raw-addons' ),
 					'right' => __( 'Right', 'raw-addons' ),
 					'both'  => __( 'Both', 'raw-addons' ),
@@ -536,10 +542,11 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'bg_title_style',
 			[
-				'label'   => __( 'Title Style', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'solid',
-				'options' => [
+				'label'       => __( 'Title Style', 'raw-addons' ),
+				'description' => esc_html__( 'Outline draws only the letter edges instead of filled text.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'solid',
+				'options'     => [
 					'solid'   => __( 'Solid', 'raw-addons' ),
 					'outline' => __( 'Outline', 'raw-addons' ),
 				],
@@ -571,17 +578,18 @@ class SectionTitle extends ElementorBase {
 		$this->add_control(
 			'background_title_opacity',
 			[
-				'label'      => __( 'Opacity', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Opacity', 'raw-addons' ),
+				'description' => esc_html__( 'From 0 (invisible) to 1 (fully visible).', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 1,
 						'step' => 0.1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .section-title-wrapper .background-title' => 'opacity:{{SIZE}};',
 				],
 			]
@@ -591,6 +599,7 @@ class SectionTitle extends ElementorBase {
 			'background_title_position',
 			[
 				'label'              => __( 'Position', 'raw-addons' ),
+				'description'        => esc_html__( 'Offset of the background title from the top and left edges.', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'default'            => [
@@ -637,6 +646,7 @@ class SectionTitle extends ElementorBase {
 			$id . '_enable_animation',
 			[
 				'label'        => esc_html__( 'Enable Animation', 'raw-addons' ),
+				'description'  => esc_html__( 'Plays an entrance animation on this text when it comes into view.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -658,7 +668,7 @@ class SectionTitle extends ElementorBase {
 				'condition'    => [
 					$id . '_enable_animation' => 'yes',
 				],
-				'description'  => esc_html__( 'Animation apply for each character. Any HTML markup wont work if you enable this feature.', 'raw-addons' ),
+				'description'  => esc_html__( 'Animates each letter in turn; HTML formatting in the text is removed.', 'raw-addons' ),
 			]
 		);
 
@@ -682,6 +692,7 @@ class SectionTitle extends ElementorBase {
 			$id . '_duration',
 			[
 				'label'       => esc_html__( 'Speed', 'raw-addons' ),
+				'description' => esc_html__( 'Animation length; with Split words it is spread across the letters.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
 					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
@@ -708,6 +719,7 @@ class SectionTitle extends ElementorBase {
 			$id . '_delay',
 			[
 				'label'       => esc_html__( 'Delay', 'raw-addons' ) . ' (ms)',
+				'description' => esc_html__( 'Wait before the animation starts.', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => $delay,
 				'min'         => 0,

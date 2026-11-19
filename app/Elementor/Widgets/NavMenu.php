@@ -87,10 +87,11 @@ class NavMenu extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'horizontal',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Horizontal puts menu items in a row; vertical stacks them.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'horizontal',
+				'options'     => [
 					'horizontal' => esc_html__( 'Horizontal', 'raw-addons' ),
 					'vertical'   => esc_html__( 'Vertical', 'raw-addons' ),
 				],
@@ -101,6 +102,7 @@ class NavMenu extends ElementorBase {
 			'align',
 			[
 				'label'                => esc_html__( 'Alignment', 'raw-addons' ),
+				'description'          => esc_html__( 'Stretch makes every top-level item grow to fill the row.', 'raw-addons' ),
 				'type'                 => Controls_Manager::CHOOSE,
 				'options'              => [
 					'flex-start' => [
@@ -208,6 +210,7 @@ class NavMenu extends ElementorBase {
 			'collapse',
 			[
 				'label'                => esc_html__( 'Collapse Into A Toggle', 'raw-addons' ),
+				'description'          => esc_html__( 'Hides the menu behind a toggle button on the chosen device.', 'raw-addons' ),
 				'type'                 => Controls_Manager::SELECT,
 				'default'              => 'no',
 				'tablet_default'       => 'yes',

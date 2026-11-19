@@ -38,10 +38,11 @@ trait ProductQueryTrait {
 		$this->add_control(
 			'source',
 			[
-				'label'   => esc_html__( 'Source', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'latest',
-				'options' => [
+				'label'       => esc_html__( 'Source', 'raw-addons' ),
+				'description' => esc_html__( 'Which products to list. Manual Selection shows only the products you pick.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'latest',
+				'options'     => [
 					'latest'       => esc_html__( 'Latest Products', 'raw-addons' ),
 					'featured'     => esc_html__( 'Featured Products', 'raw-addons' ),
 					'on_sale'      => esc_html__( 'On Sale', 'raw-addons' ),
@@ -57,6 +58,7 @@ trait ProductQueryTrait {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Products', 'raw-addons' ),
+				'description'          => esc_html__( 'Shown in the order picked. Shows nothing while empty.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'product',
 				'multiple'             => true,
@@ -70,6 +72,7 @@ trait ProductQueryTrait {
 			'category_ids',
 			[
 				'label'       => esc_html__( 'Categories', 'raw-addons' ),
+				'description' => esc_html__( 'Shows only products in these categories. Leave empty for all.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -82,6 +85,7 @@ trait ProductQueryTrait {
 			'tag_ids',
 			[
 				'label'       => esc_html__( 'Tags', 'raw-addons' ),
+				'description' => esc_html__( 'Shows only products with these tags. Leave empty for all.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -163,6 +167,7 @@ trait ProductQueryTrait {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Exclude Products', 'raw-addons' ),
+				'description'          => esc_html__( 'Products to leave out of the results.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'product',
 				'multiple'             => true,

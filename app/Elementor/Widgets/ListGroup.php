@@ -53,10 +53,11 @@ class ListGroup extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset list designs.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Simple Lines', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Bordered Card', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Flush Minimal', 'raw-addons' ),
@@ -86,9 +87,10 @@ class ListGroup extends ElementorBase {
 		$repeater->add_control(
 			'description',
 			[
-				'label'   => esc_html__( 'Sub Text', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => '',
+				'label'       => esc_html__( 'Sub Text', 'raw-addons' ),
+				'description' => esc_html__( 'Optional smaller line of text shown after the label.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
 			]
 		);
 
@@ -104,17 +106,19 @@ class ListGroup extends ElementorBase {
 		$repeater->add_control(
 			'badge',
 			[
-				'label'   => esc_html__( 'Badge', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => '',
+				'label'       => esc_html__( 'Badge', 'raw-addons' ),
+				'description' => esc_html__( 'Short tag shown at the end of the item, such as New.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
 			]
 		);
 
 		$repeater->add_control(
 			'link',
 			[
-				'label' => esc_html__( 'Link', 'raw-addons' ),
-				'type'  => Controls_Manager::URL,
+				'label'       => esc_html__( 'Link', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show the item without a link.', 'raw-addons' ),
+				'type'        => Controls_Manager::URL,
 			]
 		);
 
@@ -122,6 +126,7 @@ class ListGroup extends ElementorBase {
 			'active',
 			[
 				'label'        => esc_html__( 'Active', 'raw-addons' ),
+				'description'  => esc_html__( 'Marks this item as current, using the Active style colors.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',

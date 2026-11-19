@@ -110,7 +110,7 @@ class ProjectIsotope extends ElementorBase {
 				'label'       => esc_html__( 'Project Limit', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::NUMBER,
 				'placeholder' => esc_html__( 'Enter Project Limit', 'raw-addons' ),
-				'description' => esc_html__( 'Enter number of project to show.', 'raw-addons' ),
+				'description' => esc_html__( 'Enter the number of projects to show.', 'raw-addons' ),
 				'default'     => '6',
 			]
 		);
@@ -118,9 +118,10 @@ class ProjectIsotope extends ElementorBase {
 		$this->add_control(
 			'item_space',
 			[
-				'type'    => Controls_Manager::SELECT,
-				'label'   => esc_html__( 'Item Gutter', 'raw-addons' ),
-				'options' => [
+				'type'        => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Item Gutter', 'raw-addons' ),
+				'description' => esc_html__( 'Space between project items, from 0 for none to 5 for the widest.', 'raw-addons' ),
+				'options'     => [
 					'g-0' => __( 'Gutters 0', 'raw-addons' ),
 					'g-1' => __( 'Gutters 1', 'raw-addons' ),
 					'g-2' => __( 'Gutters 2', 'raw-addons' ),
@@ -128,17 +129,18 @@ class ProjectIsotope extends ElementorBase {
 					'g-4' => __( 'Gutters 4', 'raw-addons' ),
 					'g-5' => __( 'Gutters 5', 'raw-addons' ),
 				],
-				'default' => 'g-4',
+				'default'     => 'g-4',
 			]
 		);
 
 		$this->add_control(
 			'query_type',
 			[
-				'label'   => esc_html__( 'Query type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'category',
-				'options' => array(
+				'label'       => esc_html__( 'Query type', 'raw-addons' ),
+				'description' => esc_html__( 'Show projects from chosen categories or pick individual projects.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'category',
+				'options'     => array(
 					'category' => esc_html__( 'Category', 'raw-addons' ),
 					'posts'    => esc_html__( 'Posts', 'raw-addons' ),
 				),
@@ -163,6 +165,7 @@ class ProjectIsotope extends ElementorBase {
 			'cat_id',
 			[
 				'label'       => esc_html__( 'Selects Category', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty for all categories. The filter tabs follow this choice.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => Fns::taxonomies_list( 'raw-addons-project-category' ),
 				'label_block' => true,
@@ -176,13 +179,14 @@ class ProjectIsotope extends ElementorBase {
 		$this->add_control(
 			'all_button',
 			[
-				'type'    => Controls_Manager::SELECT,
-				'label'   => esc_html__( 'Show All Button', 'raw-addons' ),
-				'options' => [
+				'type'        => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Show All Button', 'raw-addons' ),
+				'description' => esc_html__( 'Adds a See All tab that shows every project.', 'raw-addons' ),
+				'options'     => [
 					'show' => esc_html__( 'Show', 'raw-addons' ),
 					'hide' => esc_html__( 'Hide', 'raw-addons' ),
 				],
-				'default' => 'show',
+				'default'     => 'show',
 			]
 		);
 
@@ -258,7 +262,7 @@ class ProjectIsotope extends ElementorBase {
 					'excerpt' => esc_html__( 'Excerpts', 'raw-addons' ),
 				),
 				'default'     => 'content',
-				'description' => esc_html__( 'Display contents from Editor or Excerpt field', 'raw-addons' ),
+				'description' => esc_html__( 'Display text from the post editor or the Excerpt field.', 'raw-addons' ),
 				'condition'   => [
 					'content_display' => [ 'yes' ],
 				],
@@ -270,7 +274,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'        => Controls_Manager::NUMBER,
 				'label'       => esc_html__( 'Word count', 'raw-addons' ),
-				'description' => esc_html__( 'Maximum number of words', 'raw-addons' ),
+				'description' => esc_html__( 'Maximum number of words.', 'raw-addons' ),
 				'default'     => 17,
 				'condition'   => [
 					'content_display' => [ 'yes' ],
@@ -315,9 +319,10 @@ class ProjectIsotope extends ElementorBase {
 		$this->add_control(
 			'project_thumbnail_size',
 			[
-				'label'   => esc_html__( 'Image Size', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => Fns::image_size_lists(),
+				'label'       => esc_html__( 'Image Size', 'raw-addons' ),
+				'description' => esc_html__( 'Leave unset to use the plugin’s default project image size.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => Fns::image_size_lists(),
 			]
 		);
 
@@ -338,7 +343,7 @@ class ProjectIsotope extends ElementorBase {
 			[
 				'type'        => Controls_Manager::SELECT,
 				'label'       => esc_html__( 'Link Button Option', 'raw-addons' ),
-				'description' => esc_html__( 'Display contents details and image popup', 'raw-addons' ),
+				'description' => esc_html__( 'Default opens the project page; Image Popup opens the image in a lightbox.', 'raw-addons' ),
 				'options'     => array(
 					'default' => esc_html__( 'Default', 'raw-addons' ),
 					'popup'   => esc_html__( 'Image Popup', 'raw-addons' ),
@@ -752,6 +757,7 @@ class ProjectIsotope extends ElementorBase {
 			'button_icon',
 			[
 				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Icon shown on the link button over the project image.', 'raw-addons' ),
 				'type'             => \Elementor\Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [

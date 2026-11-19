@@ -51,10 +51,11 @@ class Breadcrumbs extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the trail’s look; some styles bring their own separator symbol.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Classic Slash', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Arrow Separated', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Chevron Path', 'raw-addons' ),
@@ -73,6 +74,7 @@ class Breadcrumbs extends ElementorBase {
 			'show_home',
 			[
 				'label'        => esc_html__( 'Show Home', 'raw-addons' ),
+				'description'  => esc_html__( 'Starts the trail with a link to the site’s home page.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -92,19 +94,21 @@ class Breadcrumbs extends ElementorBase {
 		$this->add_control(
 			'home_icon',
 			[
-				'label'     => esc_html__( 'Home Icon', 'raw-addons' ),
-				'type'      => Controls_Manager::ICONS,
-				'default'   => [ 'value' => 'fas fa-home', 'library' => 'fa-solid' ],
-				'condition' => [ 'show_home' => 'yes' ],
+				'label'       => esc_html__( 'Home Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Icon shown before the home link text. Leave empty for text only.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-home', 'library' => 'fa-solid' ],
+				'condition'   => [ 'show_home' => 'yes' ],
 			]
 		);
 
 		$this->add_control(
 			'separator',
 			[
-				'label'   => esc_html__( 'Separator', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => '/',
+				'label'       => esc_html__( 'Separator', 'raw-addons' ),
+				'description' => esc_html__( 'Character between items. Keep “/” to use the style’s own separator.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '/',
 			]
 		);
 
@@ -161,9 +165,10 @@ class Breadcrumbs extends ElementorBase {
 		$this->add_control(
 			'active_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Active / Current Color', 'raw-addons' ),
-				'selectors' => [ '{{WRAPPER}} .raw-addons-breadcrumbs .bc-item.is-current span' => 'color: {{VALUE}};' ],
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Active / Current Color', 'raw-addons' ),
+				'description' => esc_html__( 'Colour of the last item, the page being viewed.', 'raw-addons' ),
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-breadcrumbs .bc-item.is-current span' => 'color: {{VALUE}};' ],
 			]
 		);
 

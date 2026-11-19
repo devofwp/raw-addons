@@ -73,6 +73,7 @@ class VideoIcon extends ElementorBase {
 			'style',
 			[
 				'label'        => __( 'Style', 'raw-addons' ),
+				'description'  => esc_html__( 'Look of the pulsing ripple around the play button.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'backgrounded',
 				'options'      => [
@@ -88,6 +89,7 @@ class VideoIcon extends ElementorBase {
 			'video_url',
 			[
 				'label'       => __( 'Video URL', 'raw-addons' ),
+				'description' => esc_html__( 'YouTube or Vimeo link. Plays in a popup; small screens open it directly.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter your URL', 'raw-addons' ),
 				'default'     => 'https://www.youtube.com/watch?v=1iIZeIy7TqM',
@@ -99,6 +101,7 @@ class VideoIcon extends ElementorBase {
 			'button_text',
 			[
 				'label'       => __( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown next to the play button. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter button text', 'raw-addons' ),
 				'label_block' => true,
@@ -169,10 +172,11 @@ class VideoIcon extends ElementorBase {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Image Height', 'raw-addons' ),
-				'size_units' => [ 'px', 'vh' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'label'       => esc_html__( 'Image Height', 'raw-addons' ),
+				'description' => esc_html__( 'Height of the box when a background image is set.', 'raw-addons' ),
+				'size_units'  => [ 'px', 'vh' ],
+				'range'       => [
 					'px' => [
 						'min' => 100,
 						'max' => 2000,
@@ -182,13 +186,13 @@ class VideoIcon extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'condition'  => [
+				'condition'   => [
 					'video_image[url]!' => ''
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-video-icon-wrapper.has-image' => 'height: {{SIZE}}{{UNIT}};',
 				],
-				'separator'  => 'before',
+				'separator'   => 'before',
 			]
 		);
 
@@ -280,6 +284,7 @@ class VideoIcon extends ElementorBase {
 			'button_icon',
 			[
 				'label' => esc_html__( 'Choose Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to use the default play icon.', 'raw-addons' ),
 				'type' => \Elementor\Controls_Manager::ICONS,
 			]
 		);

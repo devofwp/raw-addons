@@ -37,10 +37,11 @@ class AdvancedHeading extends ElementorBase {
 		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'raw-addons' ) ] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'l1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes the heading’s decoration style; Layout 09 adds a number prefix.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'l1',
+			'options'     => [
 				'l1'  => 'Layout 01 — Underline Accent',
 				'l2'  => 'Layout 02 — Side Bar Left',
 				'l3'  => 'Layout 03 — Gradient Text',
@@ -58,6 +59,7 @@ class AdvancedHeading extends ElementorBase {
 
 		$this->add_control( 'sub_heading', [
 			'label'       => __( 'Subheading', 'raw-addons' ),
+			'description' => esc_html__( 'Short line shown before the heading. Leave empty to hide it.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'OUR EXPERTISE',
 			'label_block' => true,
@@ -65,6 +67,7 @@ class AdvancedHeading extends ElementorBase {
 
 		$this->add_control( 'heading', [
 			'label'       => __( 'Heading', 'raw-addons' ),
+			'description' => esc_html__( 'Line breaks you type are kept on the page.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => 'Crafting beautiful experiences that work',
 			'label_block' => true,
@@ -80,23 +83,26 @@ class AdvancedHeading extends ElementorBase {
 
 		$this->add_control( 'description', [
 			'label'       => __( 'Description', 'raw-addons' ),
+			'description' => esc_html__( 'Paragraph shown below the heading. Leave empty to hide it.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXTAREA,
 			'default'     => '',
 			'label_block' => true,
 		] );
 
 		$this->add_control( 'number_text', [
-			'label'     => __( 'Number Text', 'raw-addons' ),
-			'type'      => Controls_Manager::TEXT,
-			'default'   => '01',
-			'condition' => [ 'layout' => 'l9' ],
+			'label'       => __( 'Number Text', 'raw-addons' ),
+			'description' => esc_html__( 'Number shown before the heading in Layout 09. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => '01',
+			'condition'   => [ 'layout' => 'l9' ],
 		] );
 
 		$this->add_control( 'heading_tag', [
-			'label'   => __( 'Heading Tag', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'h2',
-			'options' => [
+			'label'       => __( 'Heading Tag', 'raw-addons' ),
+			'description' => esc_html__( 'HTML tag for the heading; matters for SEO, not visual size.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'h2',
+			'options'     => [
 				'h1'  => 'H1', 'h2' => 'H2', 'h3' => 'H3',
 				'h4'  => 'H4', 'h5' => 'H5', 'h6' => 'H6',
 				'div' => 'div', 'p' => 'p',
@@ -162,9 +168,10 @@ class AdvancedHeading extends ElementorBase {
 		] );
 
 		$this->add_control( 'accent_color', [
-			'label'     => __( 'Accent Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .rawadd-ah' => '--rawadd-accent: {{VALUE}};' ],
+			'label'       => __( 'Accent Color', 'raw-addons' ),
+			'description' => esc_html__( 'Colours the highlighted word and the layout’s decorative accents.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'selectors'   => [ '{{WRAPPER}} .rawadd-ah' => '--rawadd-accent: {{VALUE}};' ],
 		] );
 
 		$this->end_controls_section();

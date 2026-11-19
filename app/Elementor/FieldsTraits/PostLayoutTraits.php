@@ -115,9 +115,10 @@ trait PostLayoutTraits {
 			$this->add_control(
 				'grid_gap',
 				[
-					'label'     => __( 'Grid Gap', 'raw-addons' ),
-					'type'      => Controls_Manager::NUMBER,
-					'selectors' => [
+					'label'       => __( 'Grid Gap', 'raw-addons' ),
+					'description' => esc_html__( 'Space between posts, in pixels.', 'raw-addons' ),
+					'type'        => Controls_Manager::NUMBER,
+					'selectors'   => [
 						'{{WRAPPER}} .row-grid' => 'gap: {{VALUE}}px;--flex-gap: {{VALUE}}px;',
 					],
 				]
@@ -129,6 +130,7 @@ trait PostLayoutTraits {
 				'grid_column',
 				[
 					'label'          => esc_html__( 'Grid Column', 'raw-addons' ),
+					'description'    => esc_html__( 'Posts per row. Unset uses 3 on desktop, 2 on tablet, 1 on mobile.', 'raw-addons' ),
 					'type'           => Controls_Manager::SELECT,
 					'default'        => '',
 					'tablet_default' => '',
@@ -247,7 +249,7 @@ trait PostLayoutTraits {
 			'separate_meta_visibility',
 			[
 				'label'        => esc_html__( 'Separate Meta Visibility', 'raw-addons' ),
-				'description'  => esc_html__( 'Displays the metadata separately above the title and within the thumbnail area', 'raw-addons' ),
+				'description'  => esc_html__( 'Displays the metadata separately above the title and within the thumbnail area.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'on',
 				'default'      => 'on',
@@ -279,6 +281,7 @@ trait PostLayoutTraits {
 			'ajax_filter',
 			[
 				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds term filters above the posts that switch results without reloading the page.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -289,6 +292,7 @@ trait PostLayoutTraits {
 			'section_title_visibility',
 			[
 				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows a title beside the filter. Set its text in Style > Section Title.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -302,6 +306,7 @@ trait PostLayoutTraits {
 			'load_more',
 			[
 				'label'        => esc_html__( 'Load More', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a button below the posts. Set it up in Style > Load More.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
@@ -315,7 +320,7 @@ trait PostLayoutTraits {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => false,
-				'description'  => esc_html__( 'Masonry works only for front-end', 'raw-addons' ),
+				'description'  => esc_html__( 'Masonry applies only on the live page, not in the editor.', 'raw-addons' ),
 				'condition'    => [
 					'layout' => [ 'grid-1', 'grid-2', 'grid-3' ],
 				],

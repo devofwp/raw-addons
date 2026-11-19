@@ -52,6 +52,7 @@ trait PostSourceTrait {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Select Post', 'raw-addons' ),
+				'description'          => esc_html__( 'Search by title; type at least two characters to see matches.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'any',
 				'multiple'             => false,

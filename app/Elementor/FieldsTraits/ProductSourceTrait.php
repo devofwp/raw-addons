@@ -101,6 +101,7 @@ trait ProductSourceTrait {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Select Product', 'raw-addons' ),
+				'description'          => esc_html__( 'Search by name; type at least two characters to see matches.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'product',
 				'multiple'             => false,

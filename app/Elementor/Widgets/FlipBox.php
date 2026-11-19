@@ -57,10 +57,11 @@ class FlipBox extends ElementorBase {
 		$this->add_control(
 			'front_icon_type',
 			[
-				'label'   => esc_html__( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'icon',
-				'options' => [
+				'label'       => esc_html__( 'Icon Type', 'raw-addons' ),
+				'description' => esc_html__( 'Shows an icon, an image or nothing above the front title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'icon',
+				'options'     => [
 					'none'  => esc_html__( 'None', 'raw-addons' ),
 					'icon'  => esc_html__( 'Icon', 'raw-addons' ),
 					'image' => esc_html__( 'Image', 'raw-addons' ),
@@ -101,10 +102,11 @@ class FlipBox extends ElementorBase {
 		$this->add_control(
 			'front_description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Add some description for the front face.', 'raw-addons' ),
-				'rows'    => 4,
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text below the front title. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Add some description for the front face.', 'raw-addons' ),
+				'rows'        => 4,
 			]
 		);
 
@@ -133,10 +135,11 @@ class FlipBox extends ElementorBase {
 		$this->add_control(
 			'back_icon_type',
 			[
-				'label'   => esc_html__( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'icon',
-				'options' => [
+				'label'       => esc_html__( 'Icon Type', 'raw-addons' ),
+				'description' => esc_html__( 'Shows an icon, an image or nothing above the back title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'icon',
+				'options'     => [
 					'none'  => esc_html__( 'None', 'raw-addons' ),
 					'icon'  => esc_html__( 'Icon', 'raw-addons' ),
 					'image' => esc_html__( 'Image', 'raw-addons' ),
@@ -177,10 +180,11 @@ class FlipBox extends ElementorBase {
 		$this->add_control(
 			'back_description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Add some description for the back face.', 'raw-addons' ),
-				'rows'    => 4,
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text below the back title. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Add some description for the back face.', 'raw-addons' ),
+				'rows'        => 4,
 			]
 		);
 
@@ -188,6 +192,7 @@ class FlipBox extends ElementorBase {
 			'back_button_text',
 			[
 				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'The button shows only when both this and Button Link are set.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Get Started', 'raw-addons' ),
 				'label_block' => true,
@@ -198,6 +203,7 @@ class FlipBox extends ElementorBase {
 			'back_link',
 			[
 				'label'         => esc_html__( 'Button Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Leave empty to hide the button.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => 'https://your-link.com',
 				'show_external' => true,
@@ -231,6 +237,7 @@ class FlipBox extends ElementorBase {
 			'flip_direction',
 			[
 				'label'        => esc_html__( 'Flip Direction', 'raw-addons' ),
+				'description'  => esc_html__( 'The axis the box turns on when it flips.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'horizontal',
 				'options'      => [
@@ -245,6 +252,7 @@ class FlipBox extends ElementorBase {
 			'flip_trigger',
 			[
 				'label'        => esc_html__( 'Flip Trigger', 'raw-addons' ),
+				'description'  => esc_html__( 'Hover flips while the pointer is over it; Click toggles on each click.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'hover',
 				'options'      => [

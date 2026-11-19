@@ -50,10 +50,11 @@ class PDFViewer extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the frame around the viewer; Style 5 adds a title bar.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Clean Embed', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Bordered Frame', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Shadow Card', 'raw-addons' ),
@@ -83,10 +84,11 @@ class PDFViewer extends ElementorBase {
 		$this->add_control(
 			'viewer_engine',
 			[
-				'label'   => esc_html__( 'Viewer Engine', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'browser',
-				'options' => [
+				'label'       => esc_html__( 'Viewer Engine', 'raw-addons' ),
+				'description' => esc_html__( 'Google and Microsoft viewers need a PDF address they can reach publicly.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'browser',
+				'options'     => [
 					'browser' => esc_html__( 'Browser Built-in', 'raw-addons' ),
 					'google'  => esc_html__( 'Google Docs Viewer', 'raw-addons' ),
 					'office'  => esc_html__( 'Microsoft Office Online', 'raw-addons' ),
@@ -97,10 +99,11 @@ class PDFViewer extends ElementorBase {
 		$this->add_control(
 			'title',
 			[
-				'label'     => esc_html__( 'Title', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Document Preview', 'raw-addons' ),
-				'condition' => [ 'layout' => 'layout-5' ],
+				'label'       => esc_html__( 'Title', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown in the title bar above the document.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Document Preview', 'raw-addons' ),
+				'condition'   => [ 'layout' => 'layout-5' ],
 			]
 		);
 
@@ -119,6 +122,7 @@ class PDFViewer extends ElementorBase {
 			'show_download',
 			[
 				'label'        => esc_html__( 'Show Download Button', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a button below the viewer that downloads the PDF.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',

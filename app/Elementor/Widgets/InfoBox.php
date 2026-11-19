@@ -100,10 +100,11 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'icon_type',
 			[
-				'label'   => __( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'icon',
-				'options' => [
+				'label'       => __( 'Icon Type', 'raw-addons' ),
+				'description' => esc_html__( 'Show a font icon or an uploaded image with the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'icon',
+				'options'     => [
 					'icon'  => __( 'Icon', 'raw-addons' ),
 					'image' => __( 'Image', 'raw-addons' ),
 				],
@@ -114,6 +115,7 @@ class InfoBox extends ElementorBase {
 			'icon_shape',
 			[
 				'label'        => __( 'Icon Shape', 'raw-addons' ),
+				'description'  => esc_html__( 'Default uses the layout’s own icon look; Circle and Square add a shaped background.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'default',
 				'options'      => [
@@ -128,12 +130,13 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'image',
 			[
-				'label'     => __( 'Choose Image', 'raw-addons' ),
-				'type'      => Controls_Manager::MEDIA,
-				'default'   => [
+				'label'       => __( 'Choose Image', 'raw-addons' ),
+				'description' => esc_html__( 'Only an image picked from the Media Library is shown; the placeholder is not.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [
 					'url' => Utils::get_placeholder_image_src(),
 				],
-				'condition' => [
+				'condition'   => [
 					'icon_type' => [ 'image' ],
 				],
 			]
@@ -182,6 +185,7 @@ class InfoBox extends ElementorBase {
 			'subtitle',
 			[
 				'label'       => esc_html__( 'Subtitle', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown below the title. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 2,
 				'default'     => 'Delivering Excellence, Every Step of the Way',
@@ -193,6 +197,7 @@ class InfoBox extends ElementorBase {
 			'content',
 			[
 				'label'       => esc_html__( 'Content', 'raw-addons' ),
+				'description' => esc_html__( 'Main text below the subtitle. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => 'Delight your customers with personalized experiences tailored to their unique needs. Build trust, loyalty, and long-lasting relationships through innovative engagement',
 				'label_block' => true,
@@ -203,6 +208,7 @@ class InfoBox extends ElementorBase {
 			'link',
 			[
 				'label'         => __( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Links the title and shows the button. Leave empty for no link or button.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,
@@ -221,6 +227,7 @@ class InfoBox extends ElementorBase {
 			'btn_visibility',
 			[
 				'label'        => __( 'Button Visibility', 'raw-addons' ),
+				'description'  => esc_html__( 'Show on Hover reveals the button only while the box is hovered.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'always-show',
 				'render_type'  => 'template',
@@ -272,6 +279,7 @@ class InfoBox extends ElementorBase {
 			'icon_position',
 			[
 				'label'        => __( 'Icon Position', 'raw-addons' ),
+				'description'  => esc_html__( 'Where the icon or image sits relative to the text.', 'raw-addons' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'default'      => 'center',
 				'options'      => [
@@ -301,6 +309,7 @@ class InfoBox extends ElementorBase {
 			'icon_h_align',
 			[
 				'label'        => __( 'Horizontal Align', 'raw-addons' ),
+				'description'  => esc_html__( 'Lines up the icon and text vertically when the icon is beside the text.', 'raw-addons' ),
 				'type'         => Controls_Manager::CHOOSE,
 				'options'      => [
 					'flex-start' => [
@@ -354,17 +363,18 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'social_icon_gap',
 			[
-				'label'      => __( 'Gap', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the icon area and the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 100,
 						'step' => 1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .service-box' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -373,12 +383,13 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'content_border_top_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Middle Border Color', 'raw-addons' ),
-				'selectors' => [
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Middle Border Color', 'raw-addons' ),
+				'description' => esc_html__( 'Color of the box’s bottom border line in Style 2.', 'raw-addons' ),
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper.style-2 .service-box' => 'border-bottom-color: {{VALUE}}',
 				],
-				'condition' => [
+				'condition'   => [
 					'layout' => 'style-2'
 				],
 			]
@@ -603,20 +614,21 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_holder_width',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Icon holder width', 'raw-addons' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'label'       => esc_html__( 'Icon holder width', 'raw-addons' ),
+				'description' => esc_html__( 'Width of the icon area when the icon is beside the text.', 'raw-addons' ),
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 20,
 						'max'  => 500,
 						'step' => 1,
 					],
 				],
-				'condition'  => [
+				'condition'   => [
 					'icon_position' => [ 'left', 'right' ]
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder .elementor-icon' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -637,17 +649,18 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'icon_radius',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'label'      => esc_html__( 'Border Radius (If needed)', 'raw-addons' ),
-				'size_units' => [ '%' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'label'       => esc_html__( 'Border Radius (If needed)', 'raw-addons' ),
+				'description' => esc_html__( 'Rounds the icon’s background corners; 50% makes a circle.', 'raw-addons' ),
+				'size_units'  => [ '%' ],
+				'range'       => [
 					'%' => [
 						'min'  => 0,
 						'max'  => 100,
 						'step' => 1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .elementor-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 			]
@@ -656,17 +669,18 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_margin',
 			[
-				'label'      => __( 'Icon Spacing', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'default'    => [
+				'label'       => __( 'Icon Spacing', 'raw-addons' ),
+				'description' => esc_html__( 'Margin around the icon area, separating it from the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::DIMENSIONS,
+				'size_units'  => [ 'px' ],
+				'default'     => [
 					'top'      => '',
 					'right'    => '',
 					'bottom'   => '',
 					'left'     => '',
 					'isLinked' => false,
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
@@ -788,15 +802,16 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'image_space',
 			[
-				'label'      => esc_html__( 'Spacing', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'custom' ],
-				'range'      => [
+				'label'       => esc_html__( 'Spacing', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the image and the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px', 'custom' ],
+				'range'       => [
 					'px' => [
 						'max' => 100,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}}.icon-position-right .icon-holder'              => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-left .icon-holder'               => 'margin-right: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-top .icon-holder'                => 'margin-bottom: {{SIZE}}{{UNIT}};',
@@ -808,16 +823,17 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'image_size',
 			[
-				'label'      => esc_html__( 'Width', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', '%', 'custom' ],
-				'range'      => [
+				'label'       => esc_html__( 'Width', 'raw-addons' ),
+				'description' => esc_html__( 'Width of the image area; the image scales to fit it.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px', '%', 'custom' ],
+				'range'       => [
 					'%' => [
 						'min' => 5,
 						'max' => 100,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder'               => 'width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder .img-wrap img' => 'width: 100%;height:auto;',
 				],
@@ -893,19 +909,20 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'background_hover_transition',
 			[
-				'label'     => esc_html__( 'Transition Duration', 'raw-addons' ) . ' (s)',
-				'type'      => Controls_Manager::SLIDER,
-				'default'   => [
+				'label'       => esc_html__( 'Transition Duration', 'raw-addons' ) . ' (s)',
+				'description' => esc_html__( 'How long the image takes to change on hover, in seconds.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => [
 					'size' => 0.3,
 				],
-				'range'     => [
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 3,
 						'step' => 0.1,
 					],
 				],
-				'selectors' => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder img' => 'transition-duration: {{SIZE}}s',
 				],
 			]
@@ -974,10 +991,11 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'button_style',
 			[
-				'label'   => esc_html__( 'Button Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'btn',
-				'options' => [
+				'label'       => esc_html__( 'Button Style', 'raw-addons' ),
+				'description' => esc_html__( 'Button Style gives the link a button look; Link Style keeps it as text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'btn',
+				'options'     => [
 					'link' => esc_html__( 'Link Style', 'raw-addons' ),
 					'btn'  => esc_html__( 'Button Style', 'raw-addons' ),
 				],
@@ -996,13 +1014,14 @@ class InfoBox extends ElementorBase {
 		$this->add_responsive_control(
 			'readmore_border_radius',
 			[
-				'label'      => __( 'Read More Padding', 'raw-addons' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'condition'  => [
+				'label'       => __( 'Read More Padding', 'raw-addons' ),
+				'description' => esc_html__( 'Rounds the button’s corners.', 'raw-addons' ),
+				'type'        => Controls_Manager::DIMENSIONS,
+				'size_units'  => [ 'px' ],
+				'condition'   => [
 					'button_style' => 'btn',
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
 			]
@@ -1037,6 +1056,7 @@ class InfoBox extends ElementorBase {
 			'show_btn_icon',
 			[
 				'label'        => __( 'Show Button Icon', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds an icon next to the button text.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'raw-addons' ),
 				'label_off'    => __( 'Hide', 'raw-addons' ),
@@ -1064,17 +1084,18 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_position',
 			[
-				'label'     => __( 'Icon Positioin', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'row',
-				'options'   => [
+				'label'       => __( 'Icon Positioin', 'raw-addons' ),
+				'description' => esc_html__( 'Which side of the button text the icon sits on.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'row',
+				'options'     => [
 					'row-reverse' => Fns::label_rtl( 'Right', 'Left' ),
 					'row'         => Fns::label_rtl( 'Left', 'Right' ),
 				],
-				'condition' => [
+				'condition'   => [
 					'show_btn_icon' => 'yes',
 				],
-				'selectors' => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore' => 'flex-direction: {{VALUE}}',
 				],
 			]
@@ -1083,20 +1104,21 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_gap',
 			[
-				'label'      => __( 'Icon Gap', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Icon Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the button text and its icon.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 50,
 						'step' => 0,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore' => 'gap: {{SIZE}}{{UNIT}};',
 				],
-				'condition'  => [
+				'condition'   => [
 					'show_btn_icon' => 'yes',
 				],
 			]
@@ -1131,24 +1153,25 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'btn_icon_y_postion',
 			[
-				'label'      => __( 'Icon Y Position', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Icon Y Position', 'raw-addons' ),
+				'description' => esc_html__( 'Nudges the icon up or down to line it up with the text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 20,
 						'max'  => 20,
 						'step' => 0.1,
 					],
 				],
-				'default'    => [
+				'default'     => [
 					'unit' => 'px',
 					'size' => 0,
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-info-box-wrapper .readmore :is(i, svg)' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
-				'condition'  => [
+				'condition'   => [
 					'show_btn_icon' => 'yes',
 				],
 			]

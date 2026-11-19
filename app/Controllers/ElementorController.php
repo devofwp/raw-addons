@@ -254,6 +254,22 @@ class ElementorController {
 			$this->version,
 			true
 		);
+
+		wp_localize_script(
+			'raw-addons-editor-script',
+			'rawAddonsLivePaste',
+			[
+				'i18n' => [
+					'title'        => esc_html__( 'Raw Addons Live Paste', 'raw-addons' ),
+					'empty'        => esc_html__( 'Your clipboard has no Elementor block. Press Copy on a Raw Addons demo block first.', 'raw-addons' ),
+					'missingTitle' => esc_html__( 'Some widgets are not available', 'raw-addons' ),
+					'missing'      => esc_html__( 'This block uses widgets that are not active on this site:', 'raw-addons' ),
+					'missingHint'  => esc_html__( 'Activate Raw Addons Pro, or switch these widgets on in Raw Addons → Widgets, then paste again.', 'raw-addons' ),
+					'importing'    => esc_html__( 'Pasting the block and importing its images…', 'raw-addons' ),
+					'pasted'       => esc_html__( 'Block pasted. Its images are in your media library.', 'raw-addons' ),
+				],
+			]
+		);
 	}
 
 	/**

@@ -53,10 +53,11 @@ class DualButton extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset designs for the button pair.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Side by Side', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Outline + Solid', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Gradient + Ghost', 'raw-addons' ),
@@ -112,6 +113,7 @@ class DualButton extends ElementorBase {
 				"btn_{$side}_link",
 				[
 					'label'       => esc_html__( 'Link', 'raw-addons' ),
+					'description' => esc_html__( 'Leave empty to show the button without a link.', 'raw-addons' ),
 					'type'        => Controls_Manager::URL,
 					'placeholder' => 'https://example.com',
 				]
@@ -129,10 +131,11 @@ class DualButton extends ElementorBase {
 			$this->add_control(
 				"btn_{$side}_icon_pos",
 				[
-					'label'   => esc_html__( 'Icon Position', 'raw-addons' ),
-					'type'    => Controls_Manager::SELECT,
-					'default' => 'before',
-					'options' => [
+					'label'       => esc_html__( 'Icon Position', 'raw-addons' ),
+					'description' => esc_html__( 'Applies only when an icon is chosen.', 'raw-addons' ),
+					'type'        => Controls_Manager::SELECT,
+					'default'     => 'before',
+					'options'     => [
 						'before' => esc_html__( 'Before Text', 'raw-addons' ),
 						'after'  => esc_html__( 'After Text', 'raw-addons' ),
 					],

@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  Abstract art for the demo galleries, sliders and cards. No text, no logos.
+  Rendered by render.sh:  art.html#<motif>,<bg>,<a>,<b>,<c>,<seed>
+  Motifs: blobs | waves | orbit | blocks | dunes | glass
+-->
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+#s{position:absolute;inset:0;overflow:hidden}
+.g{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 64px}
+.n{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+</style></head><body><div id="s"></div>
+<script>
+const [motif,bg,a,b,c,seedS]=decodeURIComponent(location.hash.slice(1)).split(',');
+let seed=+seedS||7;const r=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const s=document.getElementById('s');const W=innerWidth,H=innerHeight;
+s.style.background='#'+bg;
+const el=(css)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+css;s.appendChild(d);return d};
+const col=['#'+a,'#'+b,'#'+c];
+if(motif==='blobs'){
+  for(let i=0;i<7;i++){const z=(.35+r()*.55)*Math.max(W,H);el(`left:${r()*W-z/2}px;top:${r()*H-z/2}px;width:${z}px;height:${z}px;border-radius:50%;background:${col[i%3]};filter:blur(${60+r()*60}px);opacity:${.55+r()*.4}`)}
+}
+if(motif==='waves'){
+  for(let i=0;i<9;i++){const y=H*(.25+i*.09);el(`left:-10%;width:120%;top:${y}px;height:${H}px;border-radius:50% 50% 0 0/${18+r()*20}% ${18+r()*20}% 0 0;background:${col[i%3]};opacity:${.35+i*.07};transform:rotate(${(r()-.5)*8}deg)`)}
+}
+if(motif==='orbit'){
+  const cx=W*(.55+r()*.2),cy=H*(.5);
+  for(let i=1;i<9;i++){const z=i*H*.16;el(`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;border-radius:50%;border:2px solid ${col[i%3]};opacity:${1-i*.08}`)}
+  for(let i=0;i<5;i++){const z=24+r()*90,ang=r()*6.28,rad=(1+Math.floor(r()*7))*H*.08;el(`left:${cx+Math.cos(ang)*rad-z/2}px;top:${cy+Math.sin(ang)*rad-z/2}px;width:${z}px;height:${z}px;border-radius:50%;background:${col[i%3]};box-shadow:0 0 80px ${col[i%3]}`)}
+  el(`left:${cx-H*.11}px;top:${cy-H*.11}px;width:${H*.22}px;height:${H*.22}px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,${col[0]} 60%)`)
+}
+if(motif==='blocks'){
+  const n=6,m=4,gw=W/n,gh=H/m;
+  for(let x=0;x<n;x++)for(let y=0;y<m;y++){const k=r();if(k<.45)continue;const sh=k<.6?'50%':k<.75?`${gw}px 0 0 0`:k<.9?`0 0 ${gw}px 0`:'0';el(`left:${x*gw}px;top:${y*gh}px;width:${gw}px;height:${gh}px;background:${col[Math.floor(r()*3)]};border-radius:${sh}`)}
+}
+if(motif==='dunes'){
+  el(`left:${W*.62}px;top:${H*.14}px;width:${H*.26}px;height:${H*.26}px;border-radius:50%;background:${col[2]}`);
+  for(let i=0;i<5;i++){const y=H*(.45+i*.11);el(`left:${-W*.2+r()*W*.2}px;width:${W*1.6}px;top:${y}px;height:${H}px;border-radius:50%;background:${col[i%2]};filter:brightness(${1-i*.12})`)}
+}
+if(motif==='glass'){
+  for(let i=0;i<4;i++){const z=(.3+r()*.4)*H;el(`left:${r()*W*.8}px;top:${r()*H*.7}px;width:${z}px;height:${z}px;border-radius:50%;background:${col[i%3]};filter:blur(20px)`)}
+  for(let i=0;i<3;i++){const w=W*(.22+r()*.12),h=H*(.35+r()*.2);el(`left:${W*(.12+i*.27)}px;top:${H*(.18+r()*.25)}px;width:${w}px;height:${h}px;border-radius:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.18);transform:rotate(${(r()-.5)*14}deg)`)}
+}
+s.insertAdjacentHTML('beforeend','<div class="g"></div><div class="n"></div>');
+</script></body></html>

@@ -74,10 +74,11 @@ class SourceCode extends ElementorBase {
 		$this->add_control(
 			'language',
 			[
-				'label'   => esc_html__( 'Language', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'javascript',
-				'options' => [
+				'label'       => esc_html__( 'Language', 'raw-addons' ),
+				'description' => esc_html__( 'Shown as the header bar label unless Header Label is set.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'javascript',
+				'options'     => [
 					'javascript' => 'JavaScript',
 					'php'        => 'PHP',
 					'html'       => 'HTML',
@@ -96,6 +97,7 @@ class SourceCode extends ElementorBase {
 			'code',
 			[
 				'label'       => esc_html__( 'Code', 'raw-addons' ),
+				'description' => esc_html__( 'Shown exactly as typed; HTML is displayed as text, not run.', 'raw-addons' ),
 				'type'        => Controls_Manager::CODE,
 				'language'    => 'javascript',
 				'rows'        => 12,
@@ -107,6 +109,7 @@ class SourceCode extends ElementorBase {
 			'show_header',
 			[
 				'label'        => esc_html__( 'Show Header Bar', 'raw-addons' ),
+				'description'  => esc_html__( 'Bar above the code with window dots, a label and the copy button.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -116,10 +119,11 @@ class SourceCode extends ElementorBase {
 		$this->add_control(
 			'header_label',
 			[
-				'label'     => esc_html__( 'Header Label', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => '',
-				'condition' => [ 'show_header' => 'yes' ],
+				'label'       => esc_html__( 'Header Label', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show the language name.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
+				'condition'   => [ 'show_header' => 'yes' ],
 			]
 		);
 
@@ -137,6 +141,7 @@ class SourceCode extends ElementorBase {
 			'show_copy_button',
 			[
 				'label'        => esc_html__( 'Copy Button', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a button that copies the code to the visitor’s clipboard.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -156,10 +161,11 @@ class SourceCode extends ElementorBase {
 		$this->add_control(
 			'copied_text',
 			[
-				'label'     => esc_html__( 'Copied Label', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Copied!', 'raw-addons' ),
-				'condition' => [ 'show_copy_button' => 'yes' ],
+				'label'       => esc_html__( 'Copied Label', 'raw-addons' ),
+				'description' => esc_html__( 'Shown on the button for two seconds after the code is copied.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Copied!', 'raw-addons' ),
+				'condition'   => [ 'show_copy_button' => 'yes' ],
 			]
 		);
 

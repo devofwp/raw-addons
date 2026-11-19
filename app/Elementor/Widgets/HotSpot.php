@@ -56,9 +56,10 @@ class HotSpot extends ElementorBase {
 		$this->add_control(
 			'image',
 			[
-				'label'   => esc_html__( 'Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => Utils::get_placeholder_image_src() ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Background image the hot spot markers are placed on.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
 			]
 		);
 
@@ -73,6 +74,7 @@ class HotSpot extends ElementorBase {
 			'spot_title',
 			[
 				'label'       => esc_html__( 'Title', 'raw-addons' ),
+				'description' => esc_html__( 'Tooltip heading, also read out by screen readers for the marker.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Hot Spot', 'raw-addons' ),
 				'label_block' => true,
@@ -82,10 +84,11 @@ class HotSpot extends ElementorBase {
 		$repeater->add_control(
 			'spot_content',
 			[
-				'label'   => esc_html__( 'Tooltip Content', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Describe this hot spot item here.', 'raw-addons' ),
-				'rows'    => 3,
+				'label'       => esc_html__( 'Tooltip Content', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown in the tooltip when the marker is hovered or focused.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Describe this hot spot item here.', 'raw-addons' ),
+				'rows'        => 3,
 			]
 		);
 
@@ -101,30 +104,33 @@ class HotSpot extends ElementorBase {
 		$repeater->add_control(
 			'spot_x',
 			[
-				'label'   => esc_html__( 'Position X (%)', 'raw-addons' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => [ 'size' => 50 ],
-				'range'   => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
+				'label'       => esc_html__( 'Position X (%)', 'raw-addons' ),
+				'description' => esc_html__( 'Distance from the image’s left edge, as a percentage of its width.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => [ 'size' => 50 ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
 			]
 		);
 
 		$repeater->add_control(
 			'spot_y',
 			[
-				'label'   => esc_html__( 'Position Y (%)', 'raw-addons' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => [ 'size' => 50 ],
-				'range'   => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
+				'label'       => esc_html__( 'Position Y (%)', 'raw-addons' ),
+				'description' => esc_html__( 'Distance from the image’s top edge, as a percentage of its height.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => [ 'size' => 50 ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
 			]
 		);
 
 		$repeater->add_control(
 			'tooltip_position',
 			[
-				'label'   => esc_html__( 'Tooltip Direction', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'top',
-				'options' => [
+				'label'       => esc_html__( 'Tooltip Direction', 'raw-addons' ),
+				'description' => esc_html__( 'Side of the marker where the tooltip appears.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'top',
+				'options'     => [
 					'top'    => esc_html__( 'Top', 'raw-addons' ),
 					'bottom' => esc_html__( 'Bottom', 'raw-addons' ),
 					'left'   => esc_html__( 'Left', 'raw-addons' ),
@@ -136,8 +142,9 @@ class HotSpot extends ElementorBase {
 		$repeater->add_control(
 			'marker_color',
 			[
-				'type'  => Controls_Manager::COLOR,
-				'label' => esc_html__( 'Marker Color', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Marker Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the marker background for this spot only.', 'raw-addons' ),
 			]
 		);
 
@@ -169,6 +176,7 @@ class HotSpot extends ElementorBase {
 			'pulse_animation',
 			[
 				'label'        => esc_html__( 'Pulse Animation', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds an animated pulsing ring around every marker.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'On', 'raw-addons' ),
 				'label_off'    => esc_html__( 'Off', 'raw-addons' ),

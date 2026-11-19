@@ -46,10 +46,11 @@ class ImageHoverEffect extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Effect Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Effect Style', 'raw-addons' ),
+				'description' => esc_html__( 'The animation played when the pointer moves over the image.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Zoom In', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Zoom Out', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Slide Up Overlay', 'raw-addons' ),
@@ -95,6 +96,7 @@ class ImageHoverEffect extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Makes the whole image clickable. Leave empty for no link.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'show_external' => true,
 			]
@@ -103,8 +105,9 @@ class ImageHoverEffect extends ElementorBase {
 		$this->add_control(
 			'icon',
 			[
-				'label' => esc_html__( 'Overlay Icon', 'raw-addons' ),
-				'type'  => Controls_Manager::ICONS,
+				'label'       => esc_html__( 'Overlay Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Shown in the overlay above the title. Leave empty for no icon.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
 			]
 		);
 
@@ -133,10 +136,11 @@ class ImageHoverEffect extends ElementorBase {
 		$this->add_control(
 			'overlay_color',
 			[
-				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(15,23,42,0.7)',
-				'selectors' => [ '{{WRAPPER}} .ihe-overlay' => 'background-color: {{VALUE}};' ],
+				'label'       => esc_html__( 'Overlay Color', 'raw-addons' ),
+				'description' => esc_html__( 'Color of the layer that holds the title, subtitle and icon.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'default'     => 'rgba(15,23,42,0.7)',
+				'selectors'   => [ '{{WRAPPER}} .ihe-overlay' => 'background-color: {{VALUE}};' ],
 			]
 		);
 

@@ -55,10 +55,11 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Trigger Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Trigger Style', 'raw-addons' ),
+				'description' => esc_html__( 'Sets what visitors click to open the lightbox: image, button, icon or link.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Image with Zoom Icon', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Image with Play Button', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Button', 'raw-addons' ),
@@ -76,10 +77,11 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'trigger_image',
 			[
-				'label'     => esc_html__( 'Trigger Image', 'raw-addons' ),
-				'type'      => Controls_Manager::MEDIA,
-				'default'   => [ 'url' => Utils::get_placeholder_image_src() ],
-				'condition' => [ 'layout' => [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ] ],
+				'label'       => esc_html__( 'Trigger Image', 'raw-addons' ),
+				'description' => esc_html__( 'Image visitors click to open the lightbox. Pick one from the media library.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
+				'condition'   => [ 'layout' => [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ] ],
 			]
 		);
 
@@ -124,8 +126,9 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'caption',
 			[
-				'label' => esc_html__( 'Caption', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Caption', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown below the trigger image in image styles.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
@@ -159,10 +162,11 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'content_type',
 			[
-				'label'   => esc_html__( 'Content Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'image',
-				'options' => [
+				'label'       => esc_html__( 'Content Type', 'raw-addons' ),
+				'description' => esc_html__( 'What opens inside the lightbox.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'image',
+				'options'     => [
 					'image'   => esc_html__( 'Image', 'raw-addons' ),
 					'youtube' => esc_html__( 'YouTube', 'raw-addons' ),
 					'vimeo'   => esc_html__( 'Vimeo', 'raw-addons' ),
@@ -175,10 +179,11 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'lightbox_image',
 			[
-				'label'     => esc_html__( 'Image', 'raw-addons' ),
-				'type'      => Controls_Manager::MEDIA,
-				'default'   => [ 'url' => Utils::get_placeholder_image_src() ],
-				'condition' => [ 'content_type' => 'image' ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Full image shown inside the lightbox.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
+				'condition'   => [ 'content_type' => 'image' ],
 			]
 		);
 
@@ -186,6 +191,7 @@ class LightBox extends ElementorBase {
 			'video_url',
 			[
 				'label'       => esc_html__( 'Video URL', 'raw-addons' ),
+				'description' => esc_html__( 'Paste a normal YouTube or Vimeo page link; it autoplays when opened.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => 'https://www.youtube.com/watch?v=...',
 				'condition'   => [ 'content_type' => [ 'youtube', 'vimeo' ] ],
@@ -196,6 +202,7 @@ class LightBox extends ElementorBase {
 			'iframe_url',
 			[
 				'label'       => esc_html__( 'URL', 'raw-addons' ),
+				'description' => esc_html__( 'Page loaded inside the lightbox in a frame. Some sites block framing.', 'raw-addons' ),
 				'type'        => Controls_Manager::URL,
 				'condition'   => [ 'content_type' => 'iframe' ],
 			]
@@ -204,21 +211,23 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'custom_html',
 			[
-				'label'     => esc_html__( 'Custom HTML', 'raw-addons' ),
-				'type'      => Controls_Manager::CODE,
-				'language'  => 'html',
-				'default'   => '<p>Your custom HTML here.</p>',
-				'condition' => [ 'content_type' => 'html' ],
+				'label'       => esc_html__( 'Custom HTML', 'raw-addons' ),
+				'description' => esc_html__( 'Scripts and event attributes are stripped for safety.', 'raw-addons' ),
+				'type'        => Controls_Manager::CODE,
+				'language'    => 'html',
+				'default'     => '<p>Your custom HTML here.</p>',
+				'condition'   => [ 'content_type' => 'html' ],
 			]
 		);
 
 		$this->add_control(
 			'lightbox_width',
 			[
-				'label'   => esc_html__( 'Lightbox Max Width', 'raw-addons' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => [ 'size' => 900 ],
-				'range'   => [ 'px' => [ 'min' => 200, 'max' => 1600 ] ],
+				'label'       => esc_html__( 'Lightbox Max Width', 'raw-addons' ),
+				'description' => esc_html__( 'Widest the lightbox box can grow, in pixels.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => [ 'size' => 900 ],
+				'range'       => [ 'px' => [ 'min' => 200, 'max' => 1600 ] ],
 			]
 		);
 
@@ -226,6 +235,7 @@ class LightBox extends ElementorBase {
 			'close_on_overlay',
 			[
 				'label'        => esc_html__( 'Close on Overlay Click', 'raw-addons' ),
+				'description'  => esc_html__( 'Closes the lightbox when the dark area around it is clicked.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -332,10 +342,11 @@ class LightBox extends ElementorBase {
 		$this->add_control(
 			'overlay_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Overlay Color', 'raw-addons' ),
-				'default'   => 'rgba(0,0,0,0.85)',
-				'selectors' => [ '#raw-addons-lb-overlay' => 'background-color: {{VALUE}};' ],
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Overlay Color', 'raw-addons' ),
+				'description' => esc_html__( 'Colour of the backdrop behind the open lightbox.', 'raw-addons' ),
+				'default'     => 'rgba(0,0,0,0.85)',
+				'selectors'   => [ '#raw-addons-lb-overlay' => 'background-color: {{VALUE}};' ],
 			]
 		);
 

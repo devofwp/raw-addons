@@ -31,6 +31,7 @@ trait ScrollTriggerTraits {
 			$id . '_enable_st',
 			[
 				'label'        => esc_html__( 'Enable ScrollTrigger', 'raw-addons' ),
+				'description'  => esc_html__( 'Animates the widget when it scrolls into view.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -71,13 +72,14 @@ trait ScrollTriggerTraits {
 		$this->add_control(
 			$id . '_duration',
 			[
-				'label'     => esc_html__( 'Duration (s)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 1,
-				'min'       => 0.1,
-				'max'       => 5,
-				'step'      => 0.1,
-				'condition' => [
+				'label'       => esc_html__( 'Duration (s)', 'raw-addons' ),
+				'description' => esc_html__( 'Length of the animation, from 0.1 to 5 seconds.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 1,
+				'min'         => 0.1,
+				'max'         => 5,
+				'step'        => 0.1,
+				'condition'   => [
 					$id . '_enable_st' => 'yes',
 				],
 			]
@@ -86,13 +88,14 @@ trait ScrollTriggerTraits {
 		$this->add_control(
 			$id . '_delay',
 			[
-				'label'     => esc_html__( 'Delay (s)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 0,
-				'min'       => 0,
-				'max'       => 3,
-				'step'      => 0.1,
-				'condition' => [
+				'label'       => esc_html__( 'Delay (s)', 'raw-addons' ),
+				'description' => esc_html__( 'Wait before the animation starts, up to 3 seconds.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0,
+				'min'         => 0,
+				'max'         => 3,
+				'step'        => 0.1,
+				'condition'   => [
 					$id . '_enable_st' => 'yes',
 				],
 			]
@@ -101,10 +104,11 @@ trait ScrollTriggerTraits {
 		$this->add_control(
 			$id . '_easing',
 			[
-				'label'     => esc_html__( 'Easing', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'power2.out',
-				'options'   => [
+				'label'       => esc_html__( 'Easing', 'raw-addons' ),
+				'description' => esc_html__( 'How the animation speeds up and slows down.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'power2.out',
+				'options'     => [
 					'none'          => esc_html__( 'Linear', 'raw-addons' ),
 					'power1.out'    => esc_html__( 'Ease Out (Soft)', 'raw-addons' ),
 					'power2.out'    => esc_html__( 'Ease Out (Medium)', 'raw-addons' ),
@@ -116,7 +120,7 @@ trait ScrollTriggerTraits {
 					'expo.out'      => esc_html__( 'Expo Out', 'raw-addons' ),
 					'circ.out'      => esc_html__( 'Circ Out', 'raw-addons' ),
 				],
-				'condition' => [
+				'condition'   => [
 					$id . '_enable_st' => 'yes',
 				],
 			]
@@ -152,6 +156,7 @@ trait ScrollTriggerTraits {
 			$id . '_scrub',
 			[
 				'label'        => esc_html__( 'Scrub (Sync with scroll)', 'raw-addons' ),
+				'description'  => esc_html__( 'Ties the animation to the scroll position instead of playing once.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -167,6 +172,7 @@ trait ScrollTriggerTraits {
 			$id . '_markers',
 			[
 				'label'        => esc_html__( 'Show Markers (Debug)', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows start and end marker lines on the page. Turn off before publishing.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),

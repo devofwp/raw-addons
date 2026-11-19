@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Flat studio-style product shots for the demo shop. No text.
+  product.html#<kind>,<bg>,<main>,<accent>[,<angle>]
+  Kinds: mug | bottle | candle | tote | plant | lamp | notebook | speaker
+-->
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+#s{position:absolute;inset:0;display:grid;place-items:center}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:rgba(0,0,0,.05)}
+.shadow{position:absolute;left:50%;bottom:27%;width:46%;height:6%;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.22);filter:blur(18px)}
+.p{position:absolute;left:50%;bottom:30%;transform:translateX(-50%)}
+.p *{position:absolute;box-sizing:border-box}
+</style></head><body><div id="s"><div class="floor"></div><div class="shadow"></div><div class="p" id="p"></div></div>
+<script>
+const [kind,bg,m,a,ang]=decodeURIComponent(location.hash.slice(1)).split(',');
+const M='#'+m,A='#'+a;document.getElementById('s').style.background=`radial-gradient(120% 90% at 30% 20%,#fff8 0,#0000 60%),#${bg}`;
+const p=document.getElementById('p');const U=innerHeight/100;
+const shade=`linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.18) 35%,rgba(255,255,255,0) 55%,rgba(0,0,0,.2))`;
+const K={
+mug:()=>{p.style.cssText+=`width:${34*U}px;height:${38*U}px`;p.innerHTML=`<i style="right:-${12*U}px;top:${8*U}px;width:${20*U}px;height:${20*U}px;border:${4.5*U}px solid ${M};border-radius:50%"></i><i style="inset:0;border-radius:0 0 ${6*U}px ${6*U}px;background:${shade},${M}"></i><i style="left:0;right:0;top:${15*U}px;height:${7*U}px;background:${A}"></i><i style="left:0;right:0;top:-${2*U}px;height:${4*U}px;border-radius:50%;background:#0003"></i>`},
+bottle:()=>{p.style.cssText+=`width:${20*U}px;height:${56*U}px`;p.innerHTML=`<i style="left:${5*U}px;right:${5*U}px;top:-${6*U}px;height:${9*U}px;border-radius:${2*U}px;background:${A}"></i><i style="inset:0;border-radius:${8*U}px ${8*U}px ${4*U}px ${4*U}px;background:${shade},${M}"></i><i style="left:0;right:0;top:${22*U}px;height:${14*U}px;background:#fff;opacity:.85"></i><i style="left:${6*U}px;right:${6*U}px;top:${26*U}px;height:${6*U}px;border-radius:50%;background:${A}"></i>`},
+candle:()=>{p.style.cssText+=`width:${36*U}px;height:${30*U}px`;p.innerHTML=`<i style="left:${17*U}px;top:-${11*U}px;width:${2*U}px;height:${8*U}px;background:#333"></i><i style="left:${15*U}px;top:-${20*U}px;width:${6*U}px;height:${11*U}px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff,#ffc44d 45%,#ff7a1a);box-shadow:0 0 ${10*U}px #ffb347"></i><i style="inset:0;border-radius:${3*U}px;background:${shade},${M}"></i><i style="left:${6*U}px;right:${6*U}px;top:${9*U}px;height:${12*U}px;border-radius:${1.5*U}px;background:${A}"></i><i style="left:0;right:0;top:-${1.5*U}px;height:${3*U}px;border-radius:50%;background:#fff6"></i>`},
+tote:()=>{p.style.cssText+=`width:${42*U}px;height:${44*U}px`;p.innerHTML=`<i style="left:${9*U}px;top:-${20*U}px;width:${24*U}px;height:${30*U}px;border:${2.6*U}px solid ${A};border-radius:${12*U}px ${12*U}px 0 0;border-bottom:0"></i><i style="inset:0;border-radius:${1.5*U}px;background:${shade},${M}"></i><i style="left:${12*U}px;top:${14*U}px;width:${18*U}px;height:${18*U}px;border-radius:50%;background:${A}"></i><i style="left:${18*U}px;top:${20*U}px;width:${6*U}px;height:${6*U}px;border-radius:50%;background:${M}"></i>`},
+plant:()=>{p.style.cssText+=`width:${30*U}px;height:${26*U}px`;let l='';for(let i=0;i<7;i++){const r=-60+i*20;l+=`<i style="left:${13*U}px;bottom:${22*U}px;width:${6*U}px;height:${30*U}px;border-radius:50%;background:${A};transform-origin:50% 100%;transform:rotate(${r}deg);filter:brightness(${.8+(i%3)*.15})"></i>`}p.innerHTML=l+`<i style="inset:0;border-radius:0 0 ${8*U}px ${8*U}px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:${shade},${M}"></i><i style="left:-${1*U}px;right:-${1*U}px;top:0;height:${5*U}px;border-radius:${1*U}px;background:${M};filter:brightness(.9)"></i>`},
+lamp:()=>{p.style.cssText+=`width:${40*U}px;height:${56*U}px`;p.innerHTML=`<i style="left:${8*U}px;right:${8*U}px;bottom:0;height:${4*U}px;border-radius:50%;background:${A}"></i><i style="left:${19*U}px;bottom:${2*U}px;width:${2*U}px;height:${36*U}px;background:${A}"></i><i style="left:0;right:0;top:0;height:${22*U}px;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);background:${shade},${M}"></i><i style="left:${8*U}px;right:${8*U}px;top:${21*U}px;height:${3*U}px;border-radius:50%;background:#fff;box-shadow:0 ${6*U}px ${14*U}px #fff9"></i>`},
+notebook:()=>{p.style.cssText+=`width:${34*U}px;height:${46*U}px;transform:translateX(-50%) rotate(-6deg)`;p.innerHTML=`<i style="left:${2*U}px;top:${1*U}px;width:100%;height:100%;border-radius:${2*U}px;background:#f4efe6"></i><i style="inset:0;border-radius:${2*U}px;background:linear-gradient(90deg,rgba(0,0,0,.25) 0 ${2.5*U}px,transparent ${2.5*U}px),${M}"></i><i style="right:${6*U}px;top:-${1*U}px;width:${3*U}px;height:${20*U}px;background:${A};clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%)"></i><i style="left:${9*U}px;right:${6*U}px;top:${12*U}px;height:${10*U}px;border-radius:${1*U}px;border:${.6*U}px solid ${A}"></i>`},
+speaker:()=>{p.style.cssText+=`width:${32*U}px;height:${48*U}px`;p.innerHTML=`<i style="inset:0;border-radius:${5*U}px;background:${shade},${M}"></i><i style="left:${6*U}px;top:${21*U}px;width:${20*U}px;height:${20*U}px;border-radius:50%;background:radial-gradient(circle,${A} 0 22%,#0005 23% 30%,${A} 31% 60%,#0004 61%)"></i><i style="left:${11*U}px;top:${6*U}px;width:${10*U}px;height:${10*U}px;border-radius:50%;background:radial-gradient(circle,${A} 0 30%,#0005 31%)"></i>`},
+};
+(K[kind]||K.mug)();
+</script></body></html>

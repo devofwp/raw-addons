@@ -1,0 +1,25 @@
+#!/bin/zsh
+# wp-cli against the demo's Local site (default: test-hpy). Finds Local's per-site MySQL socket.
+#   features/demo-site/wpt eval-file features/demo-site/build.php
+# RD_SITE  Local site name (default: test-hpy)
+# RD_USER  admin login the builds run as (default: contents of .wp-user, else admin). Builds need an
+#          admin: without unfiltered_html, Elementor strips the demo's <input>/<button> markup.
+site="${RD_SITE:-test-hpy}"
+php="${RD_PHP:-/opt/homebrew/opt/php@8.4/bin/php}"
+wp="${RD_WP:-/opt/homebrew/bin/wp}"
+local_dir="$HOME/Library/Application Support/Local"
+read -r site_id site_path < <(python3 - "$site" "$local_dir/sites.json" <<'PY'
+import json, os, sys
+name, path = sys.argv[1], sys.argv[2]
+for sid, s in json.load(open(path)).items():
+    if s.get('name') == name or s.get('domain') == name + '.local':
+        print(sid, os.path.expanduser(s['path'])); break
+PY
+)
+[[ -z "$site_id" ]] && { echo "wpt: no Local site named '$site'" >&2; exit 1; }
+sock="$local_dir/run/$site_id/mysql/mysqld.sock"
+[[ -S "$sock" ]] || { echo "wpt: '$site' is not running in Local" >&2; exit 1; }
+setopt pipefail
+"$php" -d "mysqli.default_socket=$sock" -d "pdo_mysql.default_socket=$sock" -d xdebug.mode=off -d memory_limit=1024M \
+	"$wp" --path="$site_path/app/public" --user="${RD_USER:-$(cat "${0:A:h}/.wp-user" 2>/dev/null || echo admin)}" "$@" 2>&1 | grep -v -E "^(PHP: |  'trace' => '|#[0-9]+: |',$|\)\]$)"
+exit ${pipestatus[1]}

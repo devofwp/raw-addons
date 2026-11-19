@@ -150,6 +150,7 @@ trait PostGlobalSettings {
 			'meta_ordering',
 			[
 				'label'       => esc_html__( 'Meta Ordering (Drag and Drop)', 'raw-addons' ),
+				'description' => esc_html__( 'Drag items to set the order post meta appears in.', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default'     => [
@@ -234,6 +235,7 @@ trait PostGlobalSettings {
 			'filter_ui',
 			[
 				'label'        => __( 'Filter UI Style', 'raw-addons' ),
+				'description'  => esc_html__( 'Tabs, one dropdown for all terms, or one dropdown per taxonomy.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
 					'tabs'           => __( 'Tabs (Default)', 'raw-addons' ),
@@ -248,10 +250,11 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'filter_dropdown_placeholder',
 			[
-				'label'     => __( 'Dropdown Placeholder', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => __( 'Filter by taxonomy', 'raw-addons' ),
-				'condition' => [
+				'label'       => __( 'Dropdown Placeholder', 'raw-addons' ),
+				'description' => esc_html__( 'Label text shown with the dropdown on the page.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Filter by taxonomy', 'raw-addons' ),
+				'condition'   => [
 					'filter_ui' => 'dropdown',
 				],
 			]
@@ -362,9 +365,10 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'total_item',
 			[
-				'label'   => __( 'Total Items', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => '6',
+				'label'       => __( 'Total Items', 'raw-addons' ),
+				'description' => esc_html__( 'Maximum terms listed per taxonomy. Leave empty to list all.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => '6',
 			]
 		);
 
@@ -372,6 +376,7 @@ trait PostGlobalSettings {
 			'show_post_count',
 			[
 				'label'        => __( 'Show Post Count', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows each term’s post count in brackets after its name.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'raw-addons' ),
 				'label_off'    => __( 'Hide', 'raw-addons' ),
@@ -433,14 +438,15 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'load_btn_style',
 			[
-				'label'   => esc_html__( 'Button Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
+				'label'       => esc_html__( 'Button Style', 'raw-addons' ),
+				'description' => esc_html__( 'Load More adds posts below; Next Prev swaps pages; External Link opens a URL.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
 					'load-more' => esc_html__( 'Load More Button', 'raw-addons' ),
 					'next-prev' => esc_html__( 'Next Prev Button', 'raw-addons' ),
 					'link'      => esc_html__( 'External Link', 'raw-addons' ),
 				],
-				'default' => 'load-more',
+				'default'     => 'load-more',
 			]
 		);
 
@@ -471,10 +477,11 @@ trait PostGlobalSettings {
 		$this->add_control(
 			'btn_loadmore_label',
 			[
-				'label'     => esc_html__( 'Load More Label', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => 'Load More',
-				'condition' => [
+				'label'       => esc_html__( 'Load More Label', 'raw-addons' ),
+				'description' => esc_html__( 'Button text. Also used for the External Link button.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => 'Load More',
+				'condition'   => [
 					'load_btn_style' => [ 'load-more', 'link' ],
 				],
 			]
@@ -484,6 +491,7 @@ trait PostGlobalSettings {
 			'readmore_link',
 			[
 				'label'         => __( 'Button Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Used only when Button Style is External Link.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,

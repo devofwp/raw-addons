@@ -47,10 +47,11 @@ class ScrollingImage extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset designs; Style 9 shows two rows moving opposite ways.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Standard Strip', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Card Style', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Overlap Stack', 'raw-addons' ),
@@ -70,9 +71,10 @@ class ScrollingImage extends ElementorBase {
 		$repeater->add_control(
 			'image',
 			[
-				'label'   => esc_html__( 'Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Items without an image are skipped.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 			]
 		);
 
@@ -80,6 +82,7 @@ class ScrollingImage extends ElementorBase {
 			'alt',
 			[
 				'label'       => esc_html__( 'Alt Text', 'raw-addons' ),
+				'description' => esc_html__( 'Describes the image for screen readers and search engines.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( 'Image description', 'raw-addons' ),
 			]
@@ -88,8 +91,9 @@ class ScrollingImage extends ElementorBase {
 		$repeater->add_control(
 			'caption',
 			[
-				'label' => esc_html__( 'Caption', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Caption', 'raw-addons' ),
+				'description' => esc_html__( 'Optional text shown with the image.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
@@ -97,6 +101,7 @@ class ScrollingImage extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Leave empty to keep the image unlinked.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'show_external' => true,
 			]
@@ -117,6 +122,7 @@ class ScrollingImage extends ElementorBase {
 			'direction',
 			[
 				'label'   => esc_html__( 'Direction', 'raw-addons' ),
+				'description' => esc_html__( 'Way the strip moves. Style 10 always scrolls vertically.', 'raw-addons' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'left',
 				'options' => [
@@ -131,10 +137,11 @@ class ScrollingImage extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'label'   => esc_html__( 'Speed (seconds)', 'raw-addons' ),
-				'type'    => Controls_Manager::SLIDER,
-				'range'   => [ 'px' => [ 'min' => 5, 'max' => 120 ] ],
-				'default' => [ 'size' => 25 ],
+				'label'       => esc_html__( 'Speed (seconds)', 'raw-addons' ),
+				'description' => esc_html__( 'Seconds for one full loop; higher values scroll slower.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'range'       => [ 'px' => [ 'min' => 5, 'max' => 120 ] ],
+				'default'     => [ 'size' => 25 ],
 			]
 		);
 
@@ -142,6 +149,7 @@ class ScrollingImage extends ElementorBase {
 			'pause_on_hover',
 			[
 				'label'        => esc_html__( 'Pause on Hover', 'raw-addons' ),
+				'description'  => esc_html__( 'Stops the scrolling while the pointer is over it.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Yes', 'raw-addons' ),
 				'label_off'    => esc_html__( 'No', 'raw-addons' ),

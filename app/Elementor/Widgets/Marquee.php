@@ -64,6 +64,7 @@ class Marquee extends ElementorBase {
 			'source',
 			[
 				'label'        => __( 'Source', 'raw-addons' ),
+				'description'  => esc_html__( 'Scroll a row of text items or a row of images.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SELECT,
 				'default'      => 'text',
 				'options'      => [
@@ -79,6 +80,7 @@ class Marquee extends ElementorBase {
 			'enable_dark_bg',
 			[
 				'label'        => __( 'Dark ?', 'raw-addons' ),
+				'description'  => esc_html__( 'Switches the bar to a dark background with white text and icons.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -104,6 +106,7 @@ class Marquee extends ElementorBase {
 					[
 						'name'        => 'link',
 						'label'       => __( 'Title Link', 'raw-addons' ),
+						'description' => esc_html__( 'Makes this item clickable. Leave empty for plain text.', 'raw-addons' ),
 						'type'        => Controls_Manager::URL,
 						'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
 						'show_label'  => false,
@@ -137,16 +140,18 @@ class Marquee extends ElementorBase {
 						'label_block' => true,
 					],
 					[
-						'name'    => 'image',
-						'label'   => __( 'Choose Image', 'raw-addons' ),
-						'type'    => Controls_Manager::MEDIA,
-						'default' => [
+						'name'        => 'image',
+						'label'       => __( 'Choose Image', 'raw-addons' ),
+						'description' => esc_html__( 'Image shown in the scrolling row for this item.', 'raw-addons' ),
+						'type'        => Controls_Manager::MEDIA,
+						'default'     => [
 							'url' => Utils::get_placeholder_image_src(),
 						],
 					],
 					[
 						'name'        => 'link',
 						'label'       => __( 'Title Link', 'raw-addons' ),
+						'description' => esc_html__( 'Makes this item clickable. Leave empty for no link.', 'raw-addons' ),
 						'type'        => Controls_Manager::URL,
 						'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
 						'show_label'  => false,
@@ -191,11 +196,12 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_margin',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Item Gap', 'raw-addons' ),
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'mode'        => 'responsive',
+				'label'       => esc_html__( 'Item Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space on each side of the separator icon between text items.', 'raw-addons' ),
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'%'  => [
 						'min' => 1,
 						'max' => 100,
@@ -205,10 +211,10 @@ class Marquee extends ElementorBase {
 						'max' => 500,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-marquee-item .icon-holder' => 'margin: 0 {{SIZE}}{{UNIT}};',
 				],
-				'condition'  => [
+				'condition'   => [
 					'source' => 'text',
 				],
 			]
@@ -217,10 +223,11 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'marquee_direction',
 			[
-				'label'   => __( 'Marquee', 'raw-addons' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'marquee-left',
-				'options' => [
+				'label'       => __( 'Marquee', 'raw-addons' ),
+				'description' => esc_html__( 'Direction the items scroll in.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'marquee-left',
+				'options'     => [
 					'marquee-left'  => __( 'Left Direction', 'raw-addons' ),
 					'marquee-right' => __( 'Right Direction', 'raw-addons' ),
 				],
@@ -230,10 +237,11 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'animation_speed',
 			[
-				'type'      => Controls_Manager::NUMBER,
-				'label'     => esc_html__( 'Animation Speed (s)', 'raw-addons' ),
-				'default'   => 40,
-				'selectors' => [
+				'type'        => Controls_Manager::NUMBER,
+				'label'       => esc_html__( 'Animation Speed (s)', 'raw-addons' ),
+				'description' => esc_html__( 'Seconds for one full loop; higher numbers scroll more slowly.', 'raw-addons' ),
+				'default'     => 40,
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-marquee-inner' => '--animationSpeed: {{VALUE}}s',
 				],
 			]
@@ -242,10 +250,11 @@ class Marquee extends ElementorBase {
 		$this->add_control(
 			'heading_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h3',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag used for each item’s title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h3',
+				'options'     => [
 					'h1' => esc_html__( 'H1', 'raw-addons' ),
 					'h2' => esc_html__( 'H2', 'raw-addons' ),
 					'h3' => esc_html__( 'H3', 'raw-addons' ),
@@ -350,12 +359,13 @@ class Marquee extends ElementorBase {
 		$this->add_responsive_control(
 			'box_rotation',
 			[
-				'type'      => Controls_Manager::NUMBER,
-				'label'     => esc_html__( 'Rotation', 'raw-addons' ),
-				'selectors' => [
+				'type'        => Controls_Manager::NUMBER,
+				'label'       => esc_html__( 'Rotation', 'raw-addons' ),
+				'description' => esc_html__( 'Tilts the whole marquee bar, in degrees. Negative values tilt the other way.', 'raw-addons' ),
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-marquee-slider' => 'transform: rotate({{VALUE}}deg)',
 				],
-				'separator' => 'before',
+				'separator'   => 'before',
 			]
 		);
 
@@ -414,6 +424,7 @@ class Marquee extends ElementorBase {
 			'title_stroke',
 			[
 				'label'        => __( 'Enable Stroke', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows titles as outlined text instead of solid text.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -449,6 +460,7 @@ class Marquee extends ElementorBase {
 			'title_gradient',
 			[
 				'label'        => __( 'Enable Gradient', 'raw-addons' ),
+				'description'  => esc_html__( 'Fills the title text with the gradient set below.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -476,7 +488,7 @@ class Marquee extends ElementorBase {
 			[
 				'type'        => Controls_Manager::COLOR,
 				'label'       => esc_html__( 'Title Color', 'raw-addons' ),
-				'description' => esc_html__( 'This color can be applied as either the title’s outline or fill also, depending on the settings above.”', 'raw-addons' ),
+				'description' => esc_html__( 'Used as the title’s outline or fill colour, depending on the settings above.', 'raw-addons' ),
 				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-marquee-item ' => '--titleColor: {{VALUE}}',
 				],
@@ -650,6 +662,7 @@ class Marquee extends ElementorBase {
 			'marquee_icon',
 			[
 				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Icon shown between text items as a separator.', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [

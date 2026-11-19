@@ -38,10 +38,11 @@ class ImageAccordion extends ElementorBase {
 		$this->start_controls_section( 'sec_content', [ 'label' => __( 'Content', 'raw-addons' ) ] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'l1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes how the panels are arranged and how the active one looks.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'l1',
+			'options'     => [
 				'l1'  => 'Layout 01 — Horizontal Classic',
 				'l2'  => 'Layout 02 — Vertical Stack',
 				'l3'  => 'Layout 03 — Skewed Slats',
@@ -58,10 +59,11 @@ class ImageAccordion extends ElementorBase {
 		] );
 
 		$this->add_control( 'trigger', [
-			'label'   => __( 'Trigger', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'hover',
-			'options' => [ 'hover' => 'Hover', 'click' => 'Click' ],
+			'label'       => __( 'Trigger', 'raw-addons' ),
+			'description' => esc_html__( 'Opens a panel when the visitor hovers over it or clicks it.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'hover',
+			'options'     => [ 'hover' => 'Hover', 'click' => 'Click' ],
 		] );
 
 		$this->add_responsive_control( 'height', [
@@ -88,19 +90,22 @@ class ImageAccordion extends ElementorBase {
 			'default' => 'Modern Design',
 		] );
 		$rep->add_control( 'desc', [
-			'label'   => __( 'Description', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXTAREA,
-			'default' => 'A thoughtful approach to layout and detail.',
+			'label'       => __( 'Description', 'raw-addons' ),
+			'description' => esc_html__( 'Text shown on the open panel. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'default'     => 'A thoughtful approach to layout and detail.',
 		] );
 		$rep->add_control( 'btn_text', [
-			'label'   => __( 'Button Text', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => 'Read More',
+			'label'       => __( 'Button Text', 'raw-addons' ),
+			'description' => esc_html__( 'Button on the open panel; it appears only when a link is set.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => 'Read More',
 		] );
 		$rep->add_control( 'link', [
-			'label'   => __( 'Link', 'raw-addons' ),
-			'type'    => Controls_Manager::URL,
-			'default' => [ 'url' => '#' ],
+			'label'       => __( 'Link', 'raw-addons' ),
+			'description' => esc_html__( 'Where the panel’s button points. Leave empty to hide the button.', 'raw-addons' ),
+			'type'        => Controls_Manager::URL,
+			'default'     => [ 'url' => '#' ],
 		] );
 
 		$this->add_control( 'items', [

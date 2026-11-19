@@ -80,9 +80,10 @@ class Timeline extends ElementorBase {
 		$repeater->add_control(
 			'date',
 			[
-				'label'   => esc_html__( 'Date / Label', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'January 2024', 'raw-addons' ),
+				'label'       => esc_html__( 'Date / Label', 'raw-addons' ),
+				'description' => esc_html__( 'Free text shown above the title, such as a year or month.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'January 2024', 'raw-addons' ),
 			]
 		);
 
@@ -108,27 +109,30 @@ class Timeline extends ElementorBase {
 		$repeater->add_control(
 			'icon',
 			[
-				'label'   => esc_html__( 'Dot Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => '', 'library' => '' ],
+				'label'       => esc_html__( 'Dot Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Shown inside this item’s dot. Leave empty for a plain dot.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => '', 'library' => '' ],
 			]
 		);
 
 		$repeater->add_control(
 			'dot_color',
 			[
-				'label'     => esc_html__( 'Dot Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [ '{{WRAPPER}} {{CURRENT_ITEM}} .tl-dot' => 'background-color: {{VALUE}};' ],
+				'label'       => esc_html__( 'Dot Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the dot color for this item only.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'selectors'   => [ '{{WRAPPER}} {{CURRENT_ITEM}} .tl-dot' => 'background-color: {{VALUE}};' ],
 			]
 		);
 
 		$repeater->add_control(
 			'image',
 			[
-				'label'   => esc_html__( 'Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => '' ],
+				'label'       => esc_html__( 'Image', 'raw-addons' ),
+				'description' => esc_html__( 'Shown between the title and the content. Leave empty for none.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => '' ],
 			]
 		);
 
@@ -163,10 +167,11 @@ class Timeline extends ElementorBase {
 		$this->add_control(
 			'line_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Line Color', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Line Color', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to keep the layout’s own line color.', 'raw-addons' ),
 				// no default: restated the SCSS colour and overrode L6/L9's own colours
-				'selectors' => [ '{{WRAPPER}} .raw-addons-timeline::before' => 'background-color: {{VALUE}};' ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-timeline::before' => 'background-color: {{VALUE}};' ],
 			]
 		);
 
@@ -184,10 +189,11 @@ class Timeline extends ElementorBase {
 		$this->add_control(
 			'dot_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Dot Color', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Dot Color', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to keep the layout’s own dot color.', 'raw-addons' ),
 				// no default: restated the SCSS colour and overrode L6/L9's own colours
-				'selectors' => [ '{{WRAPPER}} .raw-addons-timeline .tl-dot' => 'background-color: {{VALUE}};' ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-timeline .tl-dot' => 'background-color: {{VALUE}};' ],
 			]
 		);
 

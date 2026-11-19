@@ -73,6 +73,7 @@ trait CartToggleTrait {
 			'show_count',
 			[
 				'label'        => esc_html__( 'Item Count', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows how many items are in the cart, counting each quantity.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -134,6 +135,7 @@ trait CartToggleTrait {
 			'show_subtotal',
 			[
 				'label'        => esc_html__( 'Subtotal', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the cart subtotal, before shipping and discounts.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'separator'    => 'before',

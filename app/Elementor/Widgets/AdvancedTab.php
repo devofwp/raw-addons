@@ -56,10 +56,11 @@ class AdvancedTab extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Changes how the tab buttons are arranged and styled.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Horizontal Top', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Vertical Left', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Pill / Rounded', 'raw-addons' ),
@@ -89,19 +90,21 @@ class AdvancedTab extends ElementorBase {
 		$repeater->add_control(
 			'tab_icon',
 			[
-				'label'   => esc_html__( 'Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => '', 'library' => '' ],
+				'label'       => esc_html__( 'Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Optional icon shown with the tab label.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => '', 'library' => '' ],
 			]
 		);
 
 		$repeater->add_control(
 			'content_type',
 			[
-				'label'   => esc_html__( 'Content Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'editor',
-				'options' => [
+				'label'       => esc_html__( 'Content Type', 'raw-addons' ),
+				'description' => esc_html__( 'Choose what fills this tab’s panel: text, a shortcode or a template.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'editor',
+				'options'     => [
 					'editor'    => esc_html__( 'Editor', 'raw-addons' ),
 					'shortcode' => esc_html__( 'Shortcode', 'raw-addons' ),
 					'template'  => esc_html__( 'Elementor Template ID', 'raw-addons' ),
@@ -122,18 +125,20 @@ class AdvancedTab extends ElementorBase {
 		$repeater->add_control(
 			'tab_shortcode',
 			[
-				'label'     => esc_html__( 'Shortcode', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'condition' => [ 'content_type' => 'shortcode' ],
+				'label'       => esc_html__( 'Shortcode', 'raw-addons' ),
+				'description' => esc_html__( 'Any WordPress shortcode; its output is shown inside the panel.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'condition'   => [ 'content_type' => 'shortcode' ],
 			]
 		);
 
 		$repeater->add_control(
 			'tab_template_id',
 			[
-				'label'     => esc_html__( 'Template ID', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'condition' => [ 'content_type' => 'template' ],
+				'label'       => esc_html__( 'Template ID', 'raw-addons' ),
+				'description' => esc_html__( 'ID of a saved Elementor template to show inside the panel.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'condition'   => [ 'content_type' => 'template' ],
 			]
 		);
 
@@ -167,10 +172,11 @@ class AdvancedTab extends ElementorBase {
 		$this->add_control(
 			'default_active',
 			[
-				'label'   => esc_html__( 'Default Active Tab', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 1,
-				'min'     => 1,
+				'label'       => esc_html__( 'Default Active Tab', 'raw-addons' ),
+				'description' => esc_html__( 'Number of the tab open on page load, counting from 1.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 1,
+				'min'         => 1,
 			]
 		);
 
@@ -178,6 +184,7 @@ class AdvancedTab extends ElementorBase {
 			'icon_position',
 			[
 				'label'        => esc_html__( 'Icon Position', 'raw-addons' ),
+				'description'  => esc_html__( 'Places each tab’s icon before, after or above its label.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'before',
 				'options'      => [

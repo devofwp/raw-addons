@@ -130,6 +130,7 @@ class CategoryBlock extends ElementorBase {
             'cat_custom_bottom',
             [
                 'label'      => __( 'Title Bottom', 'raw-addons' ),
+                'description' => esc_html__( 'Distance between the category name and the image’s bottom edge.', 'raw-addons' ),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range'      => [
@@ -182,6 +183,7 @@ class CategoryBlock extends ElementorBase {
 			'category',
 			[
 				'label'       => esc_html__( 'Choose Category', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show the categories with the most posts.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'label_block' => true,
 				'multiple'    => true,
@@ -192,11 +194,12 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'category_number',
 			[
-				'label' => esc_html__( 'Category Number', 'raw-addons' ),
-				'type'  => \Elementor\Controls_Manager::NUMBER,
-				'min'   => 0,
-				'max'   => 50,
-				'step'  => 1,
+				'label'       => esc_html__( 'Category Number', 'raw-addons' ),
+				'description' => esc_html__( 'Maximum categories shown; defaults to 5 when no category is chosen.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::NUMBER,
+				'min'         => 0,
+				'max'         => 50,
+				'step'        => 1,
 			]
 		);
 
@@ -259,6 +262,7 @@ class CategoryBlock extends ElementorBase {
 			'img_visibility',
 			[
 				'label'        => esc_html__( 'Image Visibility', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows each category’s image, set on the category edit screen.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
 				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
@@ -271,6 +275,7 @@ class CategoryBlock extends ElementorBase {
 			'count_visibility',
 			[
 				'label'        => esc_html__( 'Count Label Visibility', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows how many posts each category has.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
 				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
@@ -297,10 +302,11 @@ class CategoryBlock extends ElementorBase {
 		$this->add_control(
 			'cat_tag',
 			[
-				'label'   => esc_html__( 'Choose Category Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h3',
-				'options' => [
+				'label'       => esc_html__( 'Choose Category Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag used for each category name.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h3',
+				'options'     => [
 					'h1' => esc_html__( 'H1', 'raw-addons' ),
 					'h2' => esc_html__( 'H2', 'raw-addons' ),
 					'h3' => esc_html__( 'H3', 'raw-addons' ),
@@ -624,6 +630,7 @@ class CategoryBlock extends ElementorBase {
 			'show_bracket',
 			[
 				'label'        => esc_html__( 'Show Bracket', 'raw-addons' ),
+				'description'  => esc_html__( 'Wraps the post count in brackets, like (5).', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Show', 'raw-addons' ),
 				'label_off'    => esc_html__( 'Hide', 'raw-addons' ),
@@ -636,7 +643,7 @@ class CategoryBlock extends ElementorBase {
 			'count_prefix',
 			[
 				'label'       => esc_html__( 'Show Prefix', 'raw-addons' ),
-				'description' => esc_html__( 'Enter post-type name. ex. 5 Posts', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown after each count, e.g. Posts shows 5 Posts.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 			]
 		);

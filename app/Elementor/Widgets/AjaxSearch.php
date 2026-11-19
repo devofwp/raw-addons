@@ -70,6 +70,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'        => Controls_Manager::TEXT,
 				'label'       => esc_html__( 'Placeholder Text', 'raw-addons' ),
+				'description' => esc_html__( 'Hint text shown inside the empty search field.', 'raw-addons' ),
 				'default'     => __( 'Describe what you want or hit a  tag below . . ', 'raw-addons' ),
 			]
 		);
@@ -78,6 +79,7 @@ class AjaxSearch extends ElementorBase {
 			'category_display',
 			[
 				'label'        => __( 'Category Display', 'raw-addons' ),
+				'description' => esc_html__( 'Shows a post category dropdown beside the search field.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'label_off'    => __( 'Off', 'raw-addons' ),
@@ -89,6 +91,7 @@ class AjaxSearch extends ElementorBase {
 			'btn_display',
 			[
 				'label'        => __( 'Button Text Display', 'raw-addons' ),
+				'description' => esc_html__( 'Shows text on the search button; when off, a search icon appears instead.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'label_off'    => __( 'Off', 'raw-addons' ),
@@ -113,6 +116,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'        => Controls_Manager::TEXT,
 				'label'       => esc_html__( 'Popular Search', 'raw-addons' ),
+				'description' => esc_html__( 'Label shown before the list of suggested search words.', 'raw-addons' ),
 				'default'     => __( 'Popular Search:', 'raw-addons' ),
 			]
 		);
@@ -121,6 +125,7 @@ class AjaxSearch extends ElementorBase {
 			'word_repeat',
 			[
 				'label'   => esc_html__( 'Words Repeater', 'raw-addons' ),
+				'description' => esc_html__( 'Suggested search words listed below the search box.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ searches_word }}}',

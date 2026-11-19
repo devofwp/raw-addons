@@ -88,11 +88,12 @@ class DataTable extends ElementorBase {
 		$header_repeater->add_control(
 			'col_width',
 			[
-				'label'   => esc_html__( 'Width (%)', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => '',
-				'min'     => 5,
-				'max'     => 100,
+				'label'       => esc_html__( 'Width (%)', 'raw-addons' ),
+				'description' => esc_html__( 'Column width as a percentage of the table. Leave empty for automatic width.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => '',
+				'min'         => 5,
+				'max'         => 100,
 			]
 		);
 
@@ -100,6 +101,7 @@ class DataTable extends ElementorBase {
 			'headers',
 			[
 				'label'       => esc_html__( 'Column Headers', 'raw-addons' ),
+				'description' => esc_html__( 'Sets the table’s columns; row cells beyond the last column are not shown.', 'raw-addons' ),
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $header_repeater->get_controls(),
 				'default'     => [
@@ -121,7 +123,7 @@ class DataTable extends ElementorBase {
 				'label'       => esc_html__( 'Row Cells (pipe-separated)', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => esc_html__( 'Cell 1 | Cell 2 | Cell 3 | Cell 4', 'raw-addons' ),
-				'description' => esc_html__( 'Separate cell values with |', 'raw-addons' ),
+				'description' => esc_html__( 'Separate cell values with |, in the same order as the columns.', 'raw-addons' ),
 			]
 		);
 
@@ -129,6 +131,7 @@ class DataTable extends ElementorBase {
 			'highlight_row',
 			[
 				'label'        => esc_html__( 'Highlight Row', 'raw-addons' ),
+				'description'  => esc_html__( 'Picks out this row with the Highlighted Row Color.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -155,6 +158,7 @@ class DataTable extends ElementorBase {
 			'show_footer',
 			[
 				'label'        => esc_html__( 'Show Footer Row', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a final row below the body, for example for totals.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -164,10 +168,11 @@ class DataTable extends ElementorBase {
 		$this->add_control(
 			'footer_data',
 			[
-				'label'     => esc_html__( 'Footer Cells (pipe-separated)', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXTAREA,
-				'default'   => esc_html__( 'Total | — | $9/mo | $29/mo', 'raw-addons' ),
-				'condition' => [ 'show_footer' => 'yes' ],
+				'label'       => esc_html__( 'Footer Cells (pipe-separated)', 'raw-addons' ),
+				'description' => esc_html__( 'Separate cell values with |, in the same order as the columns.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Total | — | $9/mo | $29/mo', 'raw-addons' ),
+				'condition'   => [ 'show_footer' => 'yes' ],
 			]
 		);
 
@@ -296,10 +301,11 @@ class DataTable extends ElementorBase {
 		$this->add_control(
 			'highlight_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Highlighted Row Color', 'raw-addons' ),
-				'default'   => '#fef9c3',
-				'selectors' => [ '{{WRAPPER}} .raw-addons-data-table tbody tr.is-highlighted td' => 'background-color: {{VALUE}};' ],
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Highlighted Row Color', 'raw-addons' ),
+				'description' => esc_html__( 'Background of rows that have Highlight Row turned on.', 'raw-addons' ),
+				'default'     => '#fef9c3',
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-data-table tbody tr.is-highlighted td' => 'background-color: {{VALUE}};' ],
 			]
 		);
 

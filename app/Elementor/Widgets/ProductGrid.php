@@ -89,10 +89,11 @@ class ProductGrid extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Card Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between four preset product card designs.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1' => esc_html__( 'Style 1 — Classic Card', 'raw-addons' ),
 					'layout-2' => esc_html__( 'Style 2 — Hover Actions', 'raw-addons' ),
 					'layout-3' => esc_html__( 'Style 3 — Minimal Centered', 'raw-addons' ),
@@ -105,6 +106,7 @@ class ProductGrid extends ElementorBase {
 			'columns',
 			[
 				'label'          => esc_html__( 'Columns', 'raw-addons' ),
+				'description'    => esc_html__( 'Products per row on this screen size.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '4',
 				'tablet_default' => '2',
@@ -156,6 +158,7 @@ class ProductGrid extends ElementorBase {
 			'equal_height',
 			[
 				'label'        => esc_html__( 'Equal Card Height', 'raw-addons' ),
+				'description'  => esc_html__( 'Stretches cards in a row to the same height, aligning the cart buttons.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -188,20 +191,22 @@ class ProductGrid extends ElementorBase {
 		$this->add_control(
 			'prev_text',
 			[
-				'label'     => esc_html__( 'Previous Text', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Prev', 'raw-addons' ),
-				'condition' => [ 'show_pagination' => 'yes' ],
+				'label'       => esc_html__( 'Previous Text', 'raw-addons' ),
+				'description' => esc_html__( 'Label of the link to the previous page of products.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Prev', 'raw-addons' ),
+				'condition'   => [ 'show_pagination' => 'yes' ],
 			]
 		);
 
 		$this->add_control(
 			'next_text',
 			[
-				'label'     => esc_html__( 'Next Text', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Next', 'raw-addons' ),
-				'condition' => [ 'show_pagination' => 'yes' ],
+				'label'       => esc_html__( 'Next Text', 'raw-addons' ),
+				'description' => esc_html__( 'Label of the link to the next page of products.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Next', 'raw-addons' ),
+				'condition'   => [ 'show_pagination' => 'yes' ],
 			]
 		);
 

@@ -56,9 +56,10 @@ class Download extends ElementorBase {
 		$repeater->add_control(
 			'title',
 			[
-				'label'   => __( 'Title', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Download File', 'raw-addons' ),
+				'label'       => __( 'Title', 'raw-addons' ),
+				'description' => esc_html__( 'Items with an empty title are not shown.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Download File', 'raw-addons' ),
 			]
 		);
 
@@ -66,6 +67,7 @@ class Download extends ElementorBase {
 			'link',
 			[
 				'label'         => __( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'File to download. Files from other sites may open instead of downloading.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => __( 'https://your-link.com', 'raw-addons' ),
 				'show_external' => true,
@@ -84,6 +86,7 @@ class Download extends ElementorBase {
 			'list_icon',
 			[
 				'label'            => __( 'Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Shown before the title.', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',
@@ -154,17 +157,18 @@ class Download extends ElementorBase {
 		$this->add_responsive_control(
 			'title_spacing',
 			[
-				'label'      => __( 'Title Spacing', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Title Spacing', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the item’s icon and its title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 50,
 						'step' => 1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .download-list .download-link .text' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 			]

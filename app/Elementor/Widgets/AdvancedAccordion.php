@@ -57,10 +57,11 @@ class AdvancedAccordion extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset accordion designs.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Classic Chevron', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Plus / Minus', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Left Border Accent', 'raw-addons' ),
@@ -99,9 +100,10 @@ class AdvancedAccordion extends ElementorBase {
 		$repeater->add_control(
 			'icon',
 			[
-				'label'   => esc_html__( 'Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => '', 'library' => '' ],
+				'label'       => esc_html__( 'Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Optional icon shown before this item’s title.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => '', 'library' => '' ],
 			]
 		);
 
@@ -109,6 +111,7 @@ class AdvancedAccordion extends ElementorBase {
 			'default_open',
 			[
 				'label'        => esc_html__( 'Open by Default', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows this item expanded when the page loads.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -146,6 +149,7 @@ class AdvancedAccordion extends ElementorBase {
 			'collapse_others',
 			[
 				'label'        => esc_html__( 'Collapse Others on Open', 'raw-addons' ),
+				'description'  => esc_html__( 'Closes the open item when another item is opened.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Yes', 'raw-addons' ),
 				'label_off'    => esc_html__( 'No', 'raw-addons' ),
@@ -157,28 +161,31 @@ class AdvancedAccordion extends ElementorBase {
 		$this->add_control(
 			'icon_open',
 			[
-				'label'   => esc_html__( 'Open Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => 'fas fa-chevron-up', 'library' => 'fa-solid' ],
+				'label'       => esc_html__( 'Open Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Toggle icon shown on the header while an item is expanded.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-chevron-up', 'library' => 'fa-solid' ],
 			]
 		);
 
 		$this->add_control(
 			'icon_close',
 			[
-				'label'   => esc_html__( 'Close Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => 'fas fa-chevron-down', 'library' => 'fa-solid' ],
+				'label'       => esc_html__( 'Close Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Toggle icon shown on the header while an item is collapsed.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => 'fas fa-chevron-down', 'library' => 'fa-solid' ],
 			]
 		);
 
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'div',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag used to wrap each item title.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'div',
+				'options'     => [
 					'h2'  => 'H2',
 					'h3'  => 'H3',
 					'h4'  => 'H4',

@@ -7,6 +7,11 @@
 'use strict';
 
 import '../../sass/admin/el-editor.scss';
+import { initLivePaste } from './live-paste';
+
+// Register before the preview's element views are built; runs once either way.
+window.addEventListener('elementor/init', initLivePaste);
+initLivePaste();
 
 
 (function ($, elementor) {

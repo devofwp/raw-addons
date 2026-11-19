@@ -57,10 +57,11 @@ class HoverBox extends ElementorBase {
 		$this->add_control(
 			'normal_icon_type',
 			[
-				'label'   => esc_html__( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'icon',
-				'options' => [
+				'label'       => esc_html__( 'Icon Type', 'raw-addons' ),
+				'description' => esc_html__( 'Shows an icon, an image or nothing above the title before hover.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'icon',
+				'options'     => [
 					'none'  => esc_html__( 'None', 'raw-addons' ),
 					'icon'  => esc_html__( 'Icon', 'raw-addons' ),
 					'image' => esc_html__( 'Image', 'raw-addons' ),
@@ -101,10 +102,11 @@ class HoverBox extends ElementorBase {
 		$this->add_control(
 			'normal_description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Short description for the normal state.', 'raw-addons' ),
-				'rows'    => 4,
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown before hover. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Short description for the normal state.', 'raw-addons' ),
+				'rows'        => 4,
 			]
 		);
 
@@ -133,10 +135,11 @@ class HoverBox extends ElementorBase {
 		$this->add_control(
 			'hover_icon_type',
 			[
-				'label'   => esc_html__( 'Icon Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'icon',
-				'options' => [
+				'label'       => esc_html__( 'Icon Type', 'raw-addons' ),
+				'description' => esc_html__( 'Shows an icon, an image or nothing in the content revealed on hover.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'icon',
+				'options'     => [
 					'none'  => esc_html__( 'None', 'raw-addons' ),
 					'icon'  => esc_html__( 'Icon', 'raw-addons' ),
 					'image' => esc_html__( 'Image', 'raw-addons' ),
@@ -177,10 +180,11 @@ class HoverBox extends ElementorBase {
 		$this->add_control(
 			'hover_description',
 			[
-				'label'   => esc_html__( 'Description', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Description revealed on hover. Make it compelling!', 'raw-addons' ),
-				'rows'    => 4,
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Text revealed when the visitor hovers over the box.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Description revealed on hover. Make it compelling!', 'raw-addons' ),
+				'rows'        => 4,
 			]
 		);
 
@@ -188,6 +192,7 @@ class HoverBox extends ElementorBase {
 			'hover_button_text',
 			[
 				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Button shown on hover. Leave empty to hide the button.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Learn More', 'raw-addons' ),
 				'label_block' => true,
@@ -198,6 +203,7 @@ class HoverBox extends ElementorBase {
 			'hover_link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Where the hover button points. Without a link the button is not clickable.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => 'https://your-link.com',
 				'show_external' => true,
@@ -231,6 +237,7 @@ class HoverBox extends ElementorBase {
 			'hover_effect',
 			[
 				'label'        => esc_html__( 'Hover Effect', 'raw-addons' ),
+				'description'  => esc_html__( 'How the hover content replaces the normal content.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'fade',
 				'options'      => [
@@ -245,12 +252,13 @@ class HoverBox extends ElementorBase {
 		$this->add_responsive_control(
 			'box_height',
 			[
-				'label'      => esc_html__( 'Box Height', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'vh' ],
-				'default'    => [ 'unit' => 'px', 'size' => 280 ],
-				'range'      => [ 'px' => [ 'min' => 100, 'max' => 800 ] ],
-				'selectors'  => [ '{{WRAPPER}} .raw-addons-hover-box' => 'height: {{SIZE}}{{UNIT}};' ],
+				'label'       => esc_html__( 'Box Height', 'raw-addons' ),
+				'description' => esc_html__( 'Fixed height of the box; both states share this height.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px', 'vh' ],
+				'default'     => [ 'unit' => 'px', 'size' => 280 ],
+				'range'       => [ 'px' => [ 'min' => 100, 'max' => 800 ] ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-hover-box' => 'height: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 

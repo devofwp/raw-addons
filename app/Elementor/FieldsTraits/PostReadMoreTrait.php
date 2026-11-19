@@ -56,6 +56,7 @@ trait PostReadMoreTrait {
 			'readmore_text',
 			[
 				'label'       => __( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show only the icon.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'Read More', 'raw-addons' ),
 				'placeholder' => __( 'Type your title here', 'raw-addons' ),
@@ -129,8 +130,9 @@ trait PostReadMoreTrait {
 		$this->add_control(
 			'btn_icon',
 			[
-				'label' => esc_html__( 'Button Icon', 'raw-addons' ),
-				'type'  => \Elementor\Controls_Manager::ICONS,
+				'label'       => esc_html__( 'Button Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to use the default arrow icon. Needs Show Button Icon on.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::ICONS,
 			]
 		);
 

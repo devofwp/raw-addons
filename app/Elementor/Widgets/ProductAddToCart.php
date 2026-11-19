@@ -130,6 +130,7 @@ class ProductAddToCart extends ElementorBase {
 			'show_quantity',
 			[
 				'label'        => esc_html__( 'Quantity Input', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a quantity box beside the button for products that add in one click.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'condition'    => [ 'mode' => 'button' ],
@@ -140,6 +141,7 @@ class ProductAddToCart extends ElementorBase {
 			'qty_steppers',
 			[
 				'label'        => esc_html__( 'Plus / Minus Buttons', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds minus and plus buttons on each side of the quantity box.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -150,11 +152,12 @@ class ProductAddToCart extends ElementorBase {
 		$this->add_control(
 			'qty_default',
 			[
-				'label'     => esc_html__( 'Default Quantity', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 1,
-				'default'   => 1,
-				'condition' => [ 'mode' => 'button', 'show_quantity' => 'yes' ],
+				'label'       => esc_html__( 'Default Quantity', 'raw-addons' ),
+				'description' => esc_html__( 'Starting quantity, kept within the product’s stock and purchase limits.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'default'     => 1,
+				'condition'   => [ 'mode' => 'button', 'show_quantity' => 'yes' ],
 			]
 		);
 
@@ -185,6 +188,7 @@ class ProductAddToCart extends ElementorBase {
 			'show_price',
 			[
 				'label'        => esc_html__( 'Show Price', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the product’s current price with the button.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'separator'    => 'before',
@@ -194,24 +198,26 @@ class ProductAddToCart extends ElementorBase {
 		$this->add_control(
 			'price_position',
 			[
-				'label'     => esc_html__( 'Price Position', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'above',
-				'options'   => [
+				'label'       => esc_html__( 'Price Position', 'raw-addons' ),
+				'description' => esc_html__( 'Puts the price above the button, below it or on the same row.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'above',
+				'options'     => [
 					'above'  => esc_html__( 'Above', 'raw-addons' ),
 					'inline' => esc_html__( 'Same Row', 'raw-addons' ),
 					'below'  => esc_html__( 'Below', 'raw-addons' ),
 				],
-				'condition' => [ 'show_price' => 'yes' ],
+				'condition'   => [ 'show_price' => 'yes' ],
 			]
 		);
 
 		$this->add_responsive_control(
 			'align',
 			[
-				'label'     => esc_html__( 'Alignment', 'raw-addons' ),
-				'type'      => Controls_Manager::CHOOSE,
-				'options'   => [
+				'label'                => esc_html__( 'Alignment', 'raw-addons' ),
+				'description'          => esc_html__( 'Full Width stretches the button across the available space.', 'raw-addons' ),
+				'type'                 => Controls_Manager::CHOOSE,
+				'options'              => [
 					'flex-start' => [
 						'title' => esc_html__( 'Left', 'raw-addons' ),
 						'icon'  => 'eicon-text-align-left',
@@ -250,12 +256,13 @@ class ProductAddToCart extends ElementorBase {
 		$this->add_responsive_control(
 			'element_gap',
 			[
-				'label'      => esc_html__( 'Gap', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'em' ],
-				'range'      => [ 'px' => [ 'min' => 0, 'max' => 60 ] ],
-				'default'    => [ 'unit' => 'px', 'size' => 12 ],
-				'selectors'  => [
+				'label'       => esc_html__( 'Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the price, quantity box and button.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px', 'em' ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 60 ] ],
+				'default'     => [ 'unit' => 'px', 'size' => 12 ],
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-product-add-to-cart' => '--ratc-gap: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -566,9 +573,10 @@ class ProductAddToCart extends ElementorBase {
 		$this->add_control(
 			'price_old_color',
 			[
-				'label'     => esc_html__( 'Original Price Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'label'       => esc_html__( 'Original Price Color', 'raw-addons' ),
+				'description' => esc_html__( 'Color of the crossed-out regular price on sale products.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-product-add-to-cart .ratc-price del' => 'color: {{VALUE}};',
 				],
 			]

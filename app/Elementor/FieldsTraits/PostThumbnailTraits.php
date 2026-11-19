@@ -53,9 +53,10 @@ trait PostThumbnailTraits {
 			$this->add_control(
 				'hide_images',
 				[
-					'label'   => __( 'Hide Images', 'raw-addons' ),
-					'type'    => Controls_Manager::SELECT,
-					'options' => [
+					'label'       => __( 'Hide Images', 'raw-addons' ),
+					'description' => esc_html__( 'Shows images only on the first posts; the rest appear without one.', 'raw-addons' ),
+					'type'        => Controls_Manager::SELECT,
+					'options'     => [
 						'0'  => __( 'Select', 'raw-addons' ),
 						'1'  => __( 'All except first one', 'raw-addons' ),
 						'2'  => __( 'All except first two', 'raw-addons' ),
@@ -69,7 +70,7 @@ trait PostThumbnailTraits {
 						'10' => __( 'All except first ten', 'raw-addons' ),
 
 					],
-					'default' => '0',
+					'default'     => '0',
 				]
 			);
 		}
@@ -198,17 +199,18 @@ trait PostThumbnailTraits {
 		$this->add_responsive_control(
 			'image_height',
 			[
-				'label'      => __( 'Image Height Ratio', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Image Height Ratio', 'raw-addons' ),
+				'description' => esc_html__( 'Height relative to width: 10 is square, lower values give wider images.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 1,
 						'max'  => 20,
 						'step' => .5,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
 			]
@@ -218,17 +220,18 @@ trait PostThumbnailTraits {
 			$this->add_responsive_control(
 				'big_image_height',
 				[
-					'label'      => __( 'Big Image Height Ratio', 'raw-addons' ),
-					'type'       => Controls_Manager::SLIDER,
-					'size_units' => [ 'px' ],
-					'range'      => [
+					'label'       => __( 'Big Image Height Ratio', 'raw-addons' ),
+					'description' => esc_html__( 'Height relative to width for the large lead image: 10 is square.', 'raw-addons' ),
+					'type'        => Controls_Manager::SLIDER,
+					'size_units'  => [ 'px' ],
+					'range'       => [
 						'px' => [
 							'min'  => 1,
 							'max'  => 20,
 							'step' => .01,
 						],
 					],
-					'selectors'  => [
+					'selectors'   => [
 						'{{WRAPPER}} .has-big-image .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 					],
 				]

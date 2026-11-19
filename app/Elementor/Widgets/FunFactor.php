@@ -46,10 +46,11 @@ class FunFactor extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the counter’s look; Style 5 adds an animated progress ring.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Simple Center', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Icon + Number Card', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Inline Horizontal', 'raw-addons' ),
@@ -67,18 +68,20 @@ class FunFactor extends ElementorBase {
 		$this->add_control(
 			'number_end',
 			[
-				'label'   => esc_html__( 'Target Number', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 250,
+				'label'       => esc_html__( 'Target Number', 'raw-addons' ),
+				'description' => esc_html__( 'Number the counter counts up to. Decimals are rounded.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 250,
 			]
 		);
 
 		$this->add_control(
 			'number_start',
 			[
-				'label'   => esc_html__( 'Start From', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 0,
+				'label'       => esc_html__( 'Start From', 'raw-addons' ),
+				'description' => esc_html__( 'Number the count begins from when it comes into view.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0,
 			]
 		);
 
@@ -86,6 +89,7 @@ class FunFactor extends ElementorBase {
 			'number_prefix',
 			[
 				'label'       => esc_html__( 'Prefix', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown right before the number, such as a currency sign.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( '$', 'raw-addons' ),
 			]
@@ -95,6 +99,7 @@ class FunFactor extends ElementorBase {
 			'number_suffix',
 			[
 				'label'       => esc_html__( 'Suffix', 'raw-addons' ),
+				'description' => esc_html__( 'Text shown right after the number, such as + or %.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( '+', 'raw-addons' ),
 				'default'     => '+',
@@ -113,9 +118,10 @@ class FunFactor extends ElementorBase {
 		$this->add_control(
 			'description',
 			[
-				'label'     => esc_html__( 'Description', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXTAREA,
-				'condition' => [ 'layout' => [ 'layout-9', 'layout-10' ] ],
+				'label'       => esc_html__( 'Description', 'raw-addons' ),
+				'description' => esc_html__( 'Extra text below the label, shown in Styles 9 and 10.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'condition'   => [ 'layout' => [ 'layout-9', 'layout-10' ] ],
 			]
 		);
 
@@ -131,12 +137,13 @@ class FunFactor extends ElementorBase {
 		$this->add_control(
 			'duration',
 			[
-				'label'   => esc_html__( 'Count Duration (ms)', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 2000,
-				'min'     => 500,
-				'max'     => 10000,
-				'step'    => 100,
+				'label'       => esc_html__( 'Count Duration (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'How long the count-up animation lasts, in milliseconds.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 2000,
+				'min'         => 500,
+				'max'         => 10000,
+				'step'        => 100,
 			]
 		);
 
@@ -144,6 +151,7 @@ class FunFactor extends ElementorBase {
 			'separator',
 			[
 				'label'        => esc_html__( 'Thousand Separator', 'raw-addons' ),
+				'description'  => esc_html__( 'Groups digits with the visitor’s thousands separator, like 1,000.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Yes', 'raw-addons' ),
 				'label_off'    => esc_html__( 'No', 'raw-addons' ),
@@ -160,8 +168,8 @@ class FunFactor extends ElementorBase {
 				'range'     => [ 'px' => [ 'min' => 80, 'max' => 300 ] ],
 				'default'   => [ 'size' => 160 ],
 				'selectors' => [
+					// The SVG has a fixed viewBox, so scaling the box scales the ring; its circles keep their own attributes.
 					'{{WRAPPER}} .ff-ring-svg' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
-					'{{WRAPPER}} .ff-ring-svg circle' => 'cx: {{SIZE/2}}; cy: {{SIZE/2}}; r: calc({{SIZE}}px / 2 - 10px);',
 				],
 				'condition' => [ 'layout' => 'layout-5' ],
 			]

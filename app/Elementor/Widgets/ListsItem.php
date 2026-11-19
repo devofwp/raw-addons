@@ -95,10 +95,11 @@ class ListsItem extends ElementorBase {
 		$repeater->add_control(
 			'list_icon_color',
 			[
-				'label'     => __( 'Icon Color', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
+				'label'       => __( 'Icon Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the icon color for this item only.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::COLOR,
+				'default'     => '',
+				'selectors'   => [
 					// Was Pricing Table's selector (copy-paste) — matched nothing here.
 					'{{WRAPPER}} {{CURRENT_ITEM}} .title-link .elementor-icon' => 'color: {{VALUE}}',
 				],
@@ -108,10 +109,11 @@ class ListsItem extends ElementorBase {
 		$repeater->add_control(
 			'list_title_color',
 			[
-				'label'     => __( 'Title Color', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
+				'label'       => __( 'Title Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the title color for this item only.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::COLOR,
+				'default'     => '',
+				'selectors'   => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .title-link' => 'color: {{VALUE}}',
 				],
 			]
@@ -254,11 +256,12 @@ class ListsItem extends ElementorBase {
 		$this->add_control(
 			'icon_display',
 			[
-				'label'     => __( 'Icon Display', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'  => __( 'Show', 'raw-addons' ),
-				'label_off' => __( 'Hide', 'raw-addons' ),
-				'default'   => 'yes',
+				'label'       => __( 'Icon Display', 'raw-addons' ),
+				'description' => esc_html__( 'Shows or hides the icons of every list item.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'    => __( 'Show', 'raw-addons' ),
+				'label_off'   => __( 'Hide', 'raw-addons' ),
+				'default'     => 'yes',
 			]
 		);
 
@@ -273,11 +276,12 @@ class ListsItem extends ElementorBase {
 		$this->add_responsive_control(
 			'icon_gap',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Icon Gap', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'mode'        => 'responsive',
+				'label'       => esc_html__( 'Icon Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space between each icon and its title.', 'raw-addons' ),
+				'size_units'  => [ '%', 'px' ],
+				'range'       => [
 					'%'  => [
 						'min' => 0,
 						'max' => 100,
@@ -287,7 +291,7 @@ class ListsItem extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-icon-list .title-link' => 'gap: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -328,11 +332,12 @@ class ListsItem extends ElementorBase {
 		$this->add_responsive_control(
 			'box_gap',
 			[
-				'type'       => Controls_Manager::SLIDER,
-				'mode'       => 'responsive',
-				'label'      => esc_html__( 'Gap', 'raw-addons' ),
-				'size_units' => [ '%', 'px' ],
-				'range'      => [
+				'type'        => Controls_Manager::SLIDER,
+				'mode'        => 'responsive',
+				'label'       => esc_html__( 'Gap', 'raw-addons' ),
+				'description' => esc_html__( 'Space below each list item.', 'raw-addons' ),
+				'size_units'  => [ '%', 'px' ],
+				'range'       => [
 					'%'  => [
 						'min' => 0,
 						'max' => 100,
@@ -342,7 +347,7 @@ class ListsItem extends ElementorBase {
 						'max' => 100,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-icon-list ul li' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]

@@ -61,16 +61,18 @@ class PromoBox extends ElementorBase {
 		] );
 
 		$this->add_control( 'badge_text', [
-			'label'   => esc_html__( 'Badge / Tag', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => esc_html__( '🔥 Limited Offer', 'raw-addons' ),
+			'label'       => esc_html__( 'Badge / Tag', 'raw-addons' ),
+			'description' => esc_html__( 'Small tag shown above the title. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => esc_html__( '🔥 Limited Offer', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'title', [
-			'label'   => esc_html__( 'Title', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXTAREA,
-			'rows'    => 2,
-			'default' => esc_html__( 'Get 50% Off Today', 'raw-addons' ),
+			'label'       => esc_html__( 'Title', 'raw-addons' ),
+			'description' => esc_html__( 'Line breaks you type are kept on the page.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'rows'        => 2,
+			'default'     => esc_html__( 'Get 50% Off Today', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'subtitle', [
@@ -80,20 +82,23 @@ class PromoBox extends ElementorBase {
 		] );
 
 		$this->add_control( 'description', [
-			'label' => esc_html__( 'Description', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXTAREA,
-			'rows'  => 2,
+			'label'       => esc_html__( 'Description', 'raw-addons' ),
+			'description' => esc_html__( 'Text shown below the subtitle. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'rows'        => 2,
 		] );
 
 		$this->add_control( 'image', [
-			'label' => esc_html__( 'Image', 'raw-addons' ),
-			'type'  => Controls_Manager::MEDIA,
+			'label'       => esc_html__( 'Image', 'raw-addons' ),
+			'description' => esc_html__( 'Used as the background in Style 3; not shown in Styles 1 and 6.', 'raw-addons' ),
+			'type'        => Controls_Manager::MEDIA,
 		] );
 
 		$this->add_control( 'btn1_text', [
-			'label'   => esc_html__( 'Button 1 Text', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => esc_html__( 'Grab the Deal', 'raw-addons' ),
+			'label'       => esc_html__( 'Button 1 Text', 'raw-addons' ),
+			'description' => esc_html__( 'Leave empty to hide this button.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => esc_html__( 'Grab the Deal', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'btn1_url', [
@@ -103,8 +108,9 @@ class PromoBox extends ElementorBase {
 		] );
 
 		$this->add_control( 'btn2_text', [
-			'label' => esc_html__( 'Button 2 Text', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Button 2 Text', 'raw-addons' ),
+			'description' => esc_html__( 'Leave empty to hide this button.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 
 		$this->add_control( 'btn2_url', [
@@ -114,10 +120,11 @@ class PromoBox extends ElementorBase {
 		] );
 
 		$this->add_control( 'coupon_code', [
-			'label'     => esc_html__( 'Coupon Code', 'raw-addons' ),
-			'type'      => Controls_Manager::TEXT,
-			'default'   => 'SAVE50',
-			'condition' => [ 'layout' => 'layout-10' ],
+			'label'       => esc_html__( 'Coupon Code', 'raw-addons' ),
+			'description' => esc_html__( 'Visitors can click the code to copy it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => 'SAVE50',
+			'condition'   => [ 'layout' => 'layout-10' ],
 		] );
 
 		$this->add_control( 'countdown_date', [
@@ -179,9 +186,10 @@ class PromoBox extends ElementorBase {
 		] );
 
 		$this->add_control( 'subtitle_color', [
-			'label'     => esc_html__( 'Subtitle Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .pb-subtitle, {{WRAPPER}} .pb-desc' => 'color: {{VALUE}};' ],
+			'label'       => esc_html__( 'Subtitle Color', 'raw-addons' ),
+			'description' => esc_html__( 'Also colors the description text.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'selectors'   => [ '{{WRAPPER}} .pb-subtitle, {{WRAPPER}} .pb-desc' => 'color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'badge_bg', [

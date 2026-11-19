@@ -57,7 +57,7 @@ trait PostQueryTraits {
 				'label'       => __( 'Post Per Page', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter Post Limit', 'raw-addons' ),
-				'description' => __( 'Enter number of post to show.', 'raw-addons' ),
+				'description' => __( 'How many posts to show. Use -1 to show all.', 'raw-addons' ),
 				'default'     => '12',
 			]
 		);
@@ -83,7 +83,7 @@ trait PostQueryTraits {
 					'related_cat_tag'             => esc_html__( 'Related Posts (Tag and Category)', 'raw-addons' ),
 				],
 				'default'     => '',
-				'description' => esc_html__( 'If you choose any value from here the orderby worn\'t work.', 'raw-addons' ),
+				'description' => esc_html__( 'Popular, most-commented and random choices replace the Order by setting.', 'raw-addons' ),
 			]
 		);
 
@@ -92,6 +92,7 @@ trait PostQueryTraits {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => __( 'By Posts', 'raw-addons' ),
+				'description'          => esc_html__( 'Shows only these posts. Leave empty to use the other filters.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'post',
 				'multiple'             => true,
@@ -113,6 +114,7 @@ trait PostQueryTraits {
 				$taxonomy . '_ids',
 				[
 					'label'       => esc_html__( 'By ', 'raw-addons' ) . $tax_obj->label,
+					'description' => esc_html__( 'Shows only posts in the selected terms. Leave empty for all.', 'raw-addons' ),
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => true,
@@ -127,13 +129,14 @@ trait PostQueryTraits {
 		$this->add_control(
 			'tax_relation',
 			[
-				'label'   => __( 'Taxonomy Relation', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
+				'label'       => __( 'Taxonomy Relation', 'raw-addons' ),
+				'description' => esc_html__( 'OR shows posts matching any taxonomy filter; AND requires all of them.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => [
 					'OR'  => __( 'OR', 'raw-addons' ),
 					'AND' => __( 'AND', 'raw-addons' ),
 				],
-				'default' => 'OR',
+				'default'     => 'OR',
 			]
 		);
 
@@ -141,6 +144,7 @@ trait PostQueryTraits {
 			'author',
 			[
 				'label'       => esc_html__( 'By Author', 'raw-addons' ),
+				'description' => esc_html__( 'Shows only posts written by the selected authors.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -154,7 +158,7 @@ trait PostQueryTraits {
 				'label'       => __( 'Post offset', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter Post offset', 'raw-addons' ),
-				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'raw-addons' ),
+				'description' => __( 'Number of posts to skip. Ignored when Post Per Page is -1.', 'raw-addons' ),
 			]
 		);
 
@@ -163,7 +167,7 @@ trait PostQueryTraits {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => __( 'Exclude posts', 'raw-addons' ),
-				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
+				'description'          => __( 'Posts to leave out of the results.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'post',
 				'multiple'             => true,
@@ -253,6 +257,7 @@ trait PostQueryTraits {
 			'ignore_sticky_posts',
 			[
 				'label'        => __( 'Ignore sticky post', 'raw-addons' ),
+				'description'  => esc_html__( 'Stops WordPress from pulling sticky posts to the top of the list.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'label_off'    => __( 'Off', 'raw-addons' ),

@@ -67,21 +67,25 @@ class ComparisonTable extends ElementorBase {
 			'default' => esc_html__( 'Option A', 'raw-addons' ),
 		] );
 		$col_rep->add_control( 'col_sub', [
-			'label' => esc_html__( 'Sub-label', 'raw-addons' ),
-			'type'  => Controls_Manager::TEXT,
+			'label'       => esc_html__( 'Sub-label', 'raw-addons' ),
+			'description' => esc_html__( 'Smaller text shown under the column label.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
 		] );
 		$col_rep->add_control( 'is_highlight', [
 			'label'        => esc_html__( 'Highlight Column', 'raw-addons' ),
+			'description'  => esc_html__( 'Picks out this column with the Highlight Column Color.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 		] );
 		$col_rep->add_control( 'col_icon', [
-			'label' => esc_html__( 'Icon', 'raw-addons' ),
-			'type'  => Controls_Manager::ICONS,
+			'label'       => esc_html__( 'Icon', 'raw-addons' ),
+			'description' => esc_html__( 'Shown before the column label.', 'raw-addons' ),
+			'type'        => Controls_Manager::ICONS,
 		] );
 
 		$this->add_control( 'columns', [
 			'label'       => esc_html__( 'Columns', 'raw-addons' ),
+			'description' => esc_html__( 'The first column lists feature names; the others hold each row’s values.', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $col_rep->get_controls(),
 			'default'     => [
@@ -108,6 +112,7 @@ class ComparisonTable extends ElementorBase {
 		] );
 		$row_rep->add_control( 'is_section', [
 			'label'        => esc_html__( 'Section Divider', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows this row as a full-width heading with only the feature name.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 		] );
@@ -116,7 +121,8 @@ class ComparisonTable extends ElementorBase {
 			$row_rep->add_control( "col_{$i}_value", [
 				/* translators: %d: column number. */
 				'label'       => sprintf( esc_html__( 'Column %d Value', 'raw-addons' ), $i ),
-				'type'        => Controls_Manager::TEXT,
+				'description' => esc_html__( '✓ or yes get “yes” styling; —, ✗ or no get “no” styling.', 'raw-addons' ),
+				'type'      => Controls_Manager::TEXT,
 				'placeholder' => '✓ or text',
 				'default'     => $i === 2 ? '✓' : ( $i === 1 ? '✓' : '—' ),
 			] );
@@ -124,6 +130,7 @@ class ComparisonTable extends ElementorBase {
 
 		$this->add_control( 'rows', [
 			'label'       => esc_html__( 'Rows', 'raw-addons' ),
+			'description' => esc_html__( 'One row per feature, with a value for each column.', 'raw-addons' ),
 			'type'        => Controls_Manager::REPEATER,
 			'fields'      => $row_rep->get_controls(),
 			'default'     => [
@@ -144,21 +151,23 @@ class ComparisonTable extends ElementorBase {
 		] );
 
 		$this->add_control( 'highlight_color', [
-			'label'     => esc_html__( 'Highlight Column Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'default'   => '#3b82f6',
+			'label'       => esc_html__( 'Highlight Column Color', 'raw-addons' ),
+			'description' => esc_html__( 'Solid on the header cell; body cells get a light tint of it.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'default'     => '#3b82f6',
 			// Body cells get a tint of it, not the solid colour (solid blue under
 			// dark cell text was unreadable); the header cell takes it solid.
-			'selectors' => [ '{{WRAPPER}} .ct-col-highlight' => 'background-color: color-mix(in srgb, {{VALUE}} 9%, transparent);', '{{WRAPPER}} .ct-head-highlight' => 'background-color: {{VALUE}};' ],
+			'selectors'   => [ '{{WRAPPER}} .ct-col-highlight' => 'background-color: color-mix(in srgb, {{VALUE}} 9%, transparent);', '{{WRAPPER}} .ct-head-highlight' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'header_bg', [
-			'label'     => esc_html__( 'Header Background', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
+			'label'       => esc_html__( 'Header Background', 'raw-addons' ),
+			'description' => esc_html__( 'Leave empty to keep the style’s own color. Skips the highlighted column.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
 			// On the cells (the row's colour was hidden behind them, except in
 			// L5, whose transparent header it turned dark). No default: the
 			// layouts set their own.
-			'selectors' => [ '{{WRAPPER}} .ct-head-row th:not(.ct-head-highlight)' => 'background-color: {{VALUE}};' ],
+			'selectors'   => [ '{{WRAPPER}} .ct-head-row th:not(.ct-head-highlight)' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_control( 'header_color', [
@@ -168,9 +177,10 @@ class ComparisonTable extends ElementorBase {
 		] );
 
 		$this->add_control( 'stripe_color', [
-			'label'     => esc_html__( 'Stripe Color', 'raw-addons' ),
-			'type'      => Controls_Manager::COLOR,
-			'selectors' => [ '{{WRAPPER}} .ct-row:nth-child(even)' => 'background-color: {{VALUE}};' ],
+			'label'       => esc_html__( 'Stripe Color', 'raw-addons' ),
+			'description' => esc_html__( 'Background of every second row.', 'raw-addons' ),
+			'type'        => Controls_Manager::COLOR,
+			'selectors'   => [ '{{WRAPPER}} .ct-row:nth-child(even)' => 'background-color: {{VALUE}};' ],
 		] );
 
 		$this->add_group_control( Group_Control_Typography::get_type(), [

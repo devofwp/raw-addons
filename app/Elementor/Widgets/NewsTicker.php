@@ -71,7 +71,7 @@ class NewsTicker extends ElementorBase {
 			[
 				'type'         => 'raw-addons-image-select',
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
-				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Choose a layout for the ticker bar.', 'raw-addons' ),
 				'options'      => [
 					'1' => [
 						'title' => esc_html__( 'Layout 1', 'raw-addons' ),
@@ -116,9 +116,10 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'breaking_title',
 			[
-				'label'   => esc_html__( 'Breaking Title', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => esc_html__( 'Breaking News', 'raw-addons' ),
+				'label'       => esc_html__( 'Breaking Title', 'raw-addons' ),
+				'description' => esc_html__( 'Label at the start of the bar. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Breaking News', 'raw-addons' ),
 			]
 		);
 
@@ -260,6 +261,7 @@ class NewsTicker extends ElementorBase {
 			[
 				'type'        => Controls_Manager::NUMBER,
 				'label'       => esc_html__( 'Height', 'raw-addons' ),
+				'description' => esc_html__( 'Bar height in pixels. 20 or less uses the layout’s own height.', 'raw-addons' ),
 				'placeholder' => 20,
 				'min'         => 16,
 				'render_type' => 'template',
@@ -272,23 +274,25 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'controls_visibility',
 			[
-				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label'     => esc_html__( 'Controls Button Visibility', 'raw-addons' ),
-				'label_on'  => esc_html__( 'On', 'raw-addons' ),
-				'label_off' => esc_html__( 'Off', 'raw-addons' ),
-				'default'   => 'yes',
+				'type'        => \Elementor\Controls_Manager::SWITCHER,
+				'label'       => esc_html__( 'Controls Button Visibility', 'raw-addons' ),
+				'description' => esc_html__( 'Shows the previous, next and pause buttons on the bar.', 'raw-addons' ),
+				'label_on'    => esc_html__( 'On', 'raw-addons' ),
+				'label_off'   => esc_html__( 'Off', 'raw-addons' ),
+				'default'     => 'yes',
 			]
 		);
 
 		$this->add_control(
 			'pause_visibility',
 			[
-				'type'      => \Elementor\Controls_Manager::SWITCHER,
-				'label'     => esc_html__( 'Pause Button Visibility', 'raw-addons' ),
-				'label_on'  => esc_html__( 'On', 'raw-addons' ),
-				'label_off' => esc_html__( 'Off', 'raw-addons' ),
-				'default'   => 'yes',
-				'condition' => [
+				'type'        => \Elementor\Controls_Manager::SWITCHER,
+				'label'       => esc_html__( 'Pause Button Visibility', 'raw-addons' ),
+				'description' => esc_html__( 'Shows a button that pauses and resumes the ticker.', 'raw-addons' ),
+				'label_on'    => esc_html__( 'On', 'raw-addons' ),
+				'label_off'   => esc_html__( 'Off', 'raw-addons' ),
+				'default'     => 'yes',
+				'condition'   => [
 					'controls_visibility' => 'yes',
 				]
 			]
@@ -386,17 +390,18 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'breaking_title_tune',
 			[
-				'label'      => __( 'Title Offset Y', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Title Offset Y', 'raw-addons' ),
+				'description' => esc_html__( 'Nudges the label up or down to line it up with the bar.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 10,
 						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-label' => 'transform: translateY({{SIZE}}px);',
 				],
 			]
@@ -414,6 +419,7 @@ class NewsTicker extends ElementorBase {
 			'breaking_icon',
 			[
 				'label'            => __( 'Breaking Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Shown beside the breaking title. Leave empty for no icon.', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'skin'             => 'inline',
@@ -428,15 +434,16 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'breaking_icon_post',
 			[
-				'label'     => __( 'Icon Position', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::SELECT,
-				'default'   => 'left',
-				'options'   => [
+				'label'       => __( 'Icon Position', 'raw-addons' ),
+				'description' => esc_html__( 'Show the icon before, after or on both sides of the title.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'left',
+				'options'     => [
 					'left'  => esc_html__( 'Left', 'raw-addons' ),
 					'right' => esc_html__( 'Right', 'raw-addons' ),
 					'both'  => esc_html__( 'Both', 'raw-addons' ),
 				],
-				'condition' => [
+				'condition'   => [
 					'breaking_icon[value]!' => '',
 				]
 			]
@@ -481,20 +488,21 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'breaking_icon_tune',
 			[
-				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Icon Offset Y', 'raw-addons' ),
+				'description' => esc_html__( 'Nudges the label icon up or down.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 10,
 						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-label .elementor-icon' => 'transform: translateY({{SIZE}}px);',
 				],
-				'condition'  => [
+				'condition'   => [
 					'breaking_icon[value]!' => '',
 				]
 			]
@@ -547,17 +555,18 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'post_title_tune',
 			[
-				'label'      => __( 'Title Offset Y', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Title Offset Y', 'raw-addons' ),
+				'description' => esc_html__( 'Nudges the post titles up or down.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 10,
 						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-news a' => 'transform: translateY({{SIZE}}px);',
 				],
 			]
@@ -574,6 +583,7 @@ class NewsTicker extends ElementorBase {
 			'post_title_icon',
 			[
 				'label'            => __( 'Post Title Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Shown before every post title. Leave empty for no icon.', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'skin'             => 'inline',
 				'label_block'      => false,
@@ -624,20 +634,21 @@ class NewsTicker extends ElementorBase {
 		$this->add_responsive_control(
 			'title_icon_tune',
 			[
-				'label'      => __( 'Icon Offset Y', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Icon Offset Y', 'raw-addons' ),
+				'description' => esc_html__( 'Nudges the post title icon up or down.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 10,
 						'max'  => 10,
 						'step' => 0.1,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-breaking-news-ticker .ticker-news .elementor-icon' => 'transform: translateY({{SIZE}}px);',
 				],
-				'condition'  => [
+				'condition'   => [
 					'post_title_icon[value]!' => '',
 				]
 			]
@@ -648,6 +659,7 @@ class NewsTicker extends ElementorBase {
 			'title_spacing',
 			[
 				'label'              => __( 'Icon Spacing', 'raw-addons' ),
+				'description'        => esc_html__( 'Space on the left and right of each post title icon.', 'raw-addons' ),
 				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px' ],
 				'selectors'          => [

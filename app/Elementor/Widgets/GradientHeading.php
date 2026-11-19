@@ -51,6 +51,7 @@ class GradientHeading extends ElementorBase {
 			'before_text',
 			[
 				'label'       => esc_html__( 'Before Text', 'raw-addons' ),
+				'description' => esc_html__( 'Plain text shown before the gradient part. Include a trailing space if needed.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'We Build ', 'raw-addons' ),
 				'label_block' => true,
@@ -61,6 +62,7 @@ class GradientHeading extends ElementorBase {
 			'gradient_text',
 			[
 				'label'       => esc_html__( 'Gradient Text', 'raw-addons' ),
+				'description' => esc_html__( 'The part of the heading painted with the gradient.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Amazing Things', 'raw-addons' ),
 				'label_block' => true,
@@ -71,6 +73,7 @@ class GradientHeading extends ElementorBase {
 			'after_text',
 			[
 				'label'       => esc_html__( 'After Text', 'raw-addons' ),
+				'description' => esc_html__( 'Plain text shown after the gradient part. Leave empty to skip it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'label_block' => true,
@@ -80,10 +83,11 @@ class GradientHeading extends ElementorBase {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'HTML Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h2',
-				'options' => [
+				'label'       => esc_html__( 'HTML Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag for the heading; matters for SEO, not visual size.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h2',
+				'options'     => [
 					'h1'   => 'H1',
 					'h2'   => 'H2',
 					'h3'   => 'H3',
@@ -101,6 +105,7 @@ class GradientHeading extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Makes the whole heading clickable. Leave empty for no link.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'placeholder'   => 'https://your-link.com',
 				'show_external' => true,
@@ -143,9 +148,10 @@ class GradientHeading extends ElementorBase {
 		$this->add_control(
 			'text_color',
 			[
-				'type'      => Controls_Manager::COLOR,
-				'label'     => esc_html__( 'Text Color', 'raw-addons' ),
-				'selectors' => [ '{{WRAPPER}} .raw-addons-gradient-heading .gh-wrap' => 'color: {{VALUE}};' ],
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Text Color', 'raw-addons' ),
+				'description' => esc_html__( 'Colour of the plain before and after text.', 'raw-addons' ),
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-gradient-heading .gh-wrap' => 'color: {{VALUE}};' ],
 			]
 		);
 
@@ -159,10 +165,11 @@ class GradientHeading extends ElementorBase {
 		$this->add_control(
 			'gradient_type',
 			[
-				'label'   => esc_html__( 'Gradient Type', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'linear',
-				'options' => [
+				'label'       => esc_html__( 'Gradient Type', 'raw-addons' ),
+				'description' => esc_html__( 'Linear blends along an angle; radial blends outward from the centre.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'linear',
+				'options'     => [
 					'linear' => esc_html__( 'Linear', 'raw-addons' ),
 					'radial' => esc_html__( 'Radial', 'raw-addons' ),
 				],
@@ -190,20 +197,22 @@ class GradientHeading extends ElementorBase {
 		$this->add_control(
 			'gradient_color_3',
 			[
-				'type'    => Controls_Manager::COLOR,
-				'label'   => esc_html__( 'Color 3 (optional)', 'raw-addons' ),
-				'default' => '#fcb045',
+				'type'        => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Color 3 (optional)', 'raw-addons' ),
+				'description' => esc_html__( 'Clear this colour to use a two-colour gradient.', 'raw-addons' ),
+				'default'     => '#fcb045',
 			]
 		);
 
 		$this->add_control(
 			'gradient_angle',
 			[
-				'label'     => esc_html__( 'Angle (deg)', 'raw-addons' ),
-				'type'      => Controls_Manager::SLIDER,
-				'default'   => [ 'size' => 135 ],
-				'range'     => [ 'px' => [ 'min' => 0, 'max' => 360 ] ],
-				'condition' => [ 'gradient_type' => 'linear' ],
+				'label'       => esc_html__( 'Angle (deg)', 'raw-addons' ),
+				'description' => esc_html__( 'Direction of the linear gradient, from 0 to 360 degrees.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => [ 'size' => 135 ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 360 ] ],
+				'condition'   => [ 'gradient_type' => 'linear' ],
 			]
 		);
 

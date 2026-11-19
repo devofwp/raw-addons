@@ -116,6 +116,7 @@ class ProductCarousel extends ElementorBase {
 			'slides_per_view',
 			[
 				'label'          => esc_html__( 'Slides Per View', 'raw-addons' ),
+				'description'    => esc_html__( 'Number of products visible at once.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '4',
 				'tablet_default' => '2',
@@ -145,6 +146,7 @@ class ProductCarousel extends ElementorBase {
 			'equal_height',
 			[
 				'label'        => esc_html__( 'Equal Card Height', 'raw-addons' ),
+				'description'  => esc_html__( 'Makes every card as tall as the tallest one in the slider.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -167,6 +169,7 @@ class ProductCarousel extends ElementorBase {
 			'loop',
 			[
 				'label'        => esc_html__( 'Infinite Loop', 'raw-addons' ),
+				'description'  => esc_html__( 'After the last product the slider starts again from the first.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -177,6 +180,7 @@ class ProductCarousel extends ElementorBase {
 			'autoplay',
 			[
 				'label'        => esc_html__( 'Autoplay', 'raw-addons' ),
+				'description'  => esc_html__( 'Moves to the next slide on its own.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			]
@@ -185,13 +189,14 @@ class ProductCarousel extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'     => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 500,
-				'max'       => 20000,
-				'step'      => 100,
-				'default'   => 3500,
-				'condition' => [ 'autoplay' => 'yes' ],
+				'label'       => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'Milliseconds between slides. Applies only when Autoplay is on.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 500,
+				'max'         => 20000,
+				'step'        => 100,
+				'default'     => 3500,
+				'condition'   => [ 'autoplay' => 'yes' ],
 			]
 		);
 
@@ -199,6 +204,7 @@ class ProductCarousel extends ElementorBase {
 			'pause_on_hover',
 			[
 				'label'        => esc_html__( 'Pause on Hover', 'raw-addons' ),
+				'description'  => esc_html__( 'Stops autoplay while the pointer is over the slider.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -209,12 +215,13 @@ class ProductCarousel extends ElementorBase {
 		$this->add_control(
 			'speed',
 			[
-				'label'   => esc_html__( 'Transition Speed (ms)', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'min'     => 100,
-				'max'     => 5000,
-				'step'    => 50,
-				'default' => 600,
+				'label'       => esc_html__( 'Transition Speed (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'How long one slide change takes, in milliseconds.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 100,
+				'max'         => 5000,
+				'step'        => 50,
+				'default'     => 600,
 			]
 		);
 
@@ -222,6 +229,7 @@ class ProductCarousel extends ElementorBase {
 			'arrows',
 			[
 				'label'        => esc_html__( 'Arrows', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows previous and next buttons beside the slides.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -233,6 +241,7 @@ class ProductCarousel extends ElementorBase {
 			'pagination',
 			[
 				'label'        => esc_html__( 'Dots', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows a row of dots below the slides for jumping between them.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			]
@@ -436,12 +445,13 @@ class ProductCarousel extends ElementorBase {
 		$this->add_responsive_control(
 			'dot_spacing',
 			[
-				'label'      => esc_html__( 'Spacing Above', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
-				'default'    => [ 'unit' => 'px', 'size' => 24 ],
-				'selectors'  => [
+				'label'       => esc_html__( 'Spacing Above', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the slides and the dots.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 80 ] ],
+				'default'     => [ 'unit' => 'px', 'size' => 24 ],
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-product-carousel' => '--rpc-dots-gap: {{SIZE}}{{UNIT}};',
 				],
 			]

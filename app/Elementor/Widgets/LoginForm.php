@@ -79,10 +79,11 @@ class LoginForm extends ElementorBase {
 		$this->add_control(
 			'form_layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'stacked',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Stacked puts fields under each other; inline puts them in one row.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'stacked',
+				'options'     => [
 					'stacked' => esc_html__( 'Stacked', 'raw-addons' ),
 					'inline'  => esc_html__( 'Inline — one row', 'raw-addons' ),
 				],
@@ -104,6 +105,7 @@ class LoginForm extends ElementorBase {
 			'show_placeholders',
 			[
 				'label'        => esc_html__( 'Placeholders', 'raw-addons' ),
+				'description'  => esc_html__( 'Repeats each field’s label as hint text inside the field.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'return_value' => 'yes',
@@ -114,6 +116,7 @@ class LoginForm extends ElementorBase {
 			'show_remember',
 			[
 				'label'        => esc_html__( '"Remember me"', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a checkbox that keeps the visitor signed in longer.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -124,6 +127,7 @@ class LoginForm extends ElementorBase {
 			'show_lost_password',
 			[
 				'label'        => esc_html__( '"Lost your password?" Link', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a link to the WordPress password reset page.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -156,10 +160,11 @@ class LoginForm extends ElementorBase {
 		$this->add_control(
 			'redirect_type',
 			[
-				'label'   => esc_html__( 'After Signing In', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'same',
-				'options' => [
+				'label'       => esc_html__( 'After Signing In', 'raw-addons' ),
+				'description' => esc_html__( 'Where visitors land after a successful sign-in.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'same',
+				'options'     => [
 					'same'    => esc_html__( 'Reload this page', 'raw-addons' ),
 					'home'    => esc_html__( 'Go to the home page', 'raw-addons' ),
 					'account' => esc_html__( 'Go to the profile page', 'raw-addons' ),

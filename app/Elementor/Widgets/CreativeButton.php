@@ -45,10 +45,11 @@ class CreativeButton extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the button’s look and its hover animation.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Liquid Fill', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Shimmer Sweep', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Border Draw', 'raw-addons' ),
@@ -93,24 +94,26 @@ class CreativeButton extends ElementorBase {
 		$this->add_control(
 			'icon_position',
 			[
-				'label'     => esc_html__( 'Icon Position', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'right',
-				'options'   => [
+				'label'       => esc_html__( 'Icon Position', 'raw-addons' ),
+				'description' => esc_html__( 'Places the icon before or after the button text.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'right',
+				'options'     => [
 					'left'  => esc_html__( 'Left', 'raw-addons' ),
 					'right' => esc_html__( 'Right', 'raw-addons' ),
 				],
-				'condition' => [ 'icon[value]!' => '' ],
+				'condition'   => [ 'icon[value]!' => '' ],
 			]
 		);
 
 		$this->add_control(
 			'button_size',
 			[
-				'label'   => esc_html__( 'Size', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'md',
-				'options' => [
+				'label'       => esc_html__( 'Size', 'raw-addons' ),
+				'description' => esc_html__( 'Preset padding and font size for the button.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'md',
+				'options'     => [
 					'sm' => esc_html__( 'Small', 'raw-addons' ),
 					'md' => esc_html__( 'Medium', 'raw-addons' ),
 					'lg' => esc_html__( 'Large', 'raw-addons' ),
@@ -173,9 +176,10 @@ class CreativeButton extends ElementorBase {
 		$this->add_control(
 			'btn_accent',
 			[
-				'label'     => esc_html__( 'Accent / Effect Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'label'       => esc_html__( 'Accent / Effect Color', 'raw-addons' ),
+				'description' => esc_html__( 'Colour used by the style’s effect, such as the fill, border or glow.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'selectors'   => [
 					'{{WRAPPER}} .cb-btn' => '--cb-accent: {{VALUE}};',
 				],
 			]

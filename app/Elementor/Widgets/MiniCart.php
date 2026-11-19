@@ -160,14 +160,15 @@ class MiniCart extends ElementorBase {
 		$this->add_control(
 			'open_on',
 			[
-				'label'     => esc_html__( 'Also Open On', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => '',
-				'options'   => [
+				'label'       => esc_html__( 'Also Open On', 'raw-addons' ),
+				'description' => esc_html__( 'Hover also opens the panel when the pointer enters and closes it on leave.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => [
 					''      => esc_html__( 'Click Only', 'raw-addons' ),
 					'hover' => esc_html__( 'Hover', 'raw-addons' ),
 				],
-				'condition' => [ 'click_action' => 'dropdown' ],
+				'condition'   => [ 'click_action' => 'dropdown' ],
 			]
 		);
 
@@ -175,6 +176,7 @@ class MiniCart extends ElementorBase {
 			'open_on_add',
 			[
 				'label'        => esc_html__( 'Open When a Product Is Added', 'raw-addons' ),
+				'description'  => esc_html__( 'Opens the panel after a product is added with WooCommerce’s AJAX button.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'condition'    => [ 'click_action' => 'dropdown' ],

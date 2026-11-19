@@ -91,6 +91,7 @@ class ModernPostGrid extends ElementorBase {
 			'grid_column',
 			[
 				'label'          => esc_html__( 'Grid Column', 'raw-addons' ),
+				'description'    => esc_html__( 'Posts per row. Unset uses 3 on desktop, 2 on tablet, 1 on mobile.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '',
 				'tablet_default' => '',
@@ -172,10 +173,11 @@ class ModernPostGrid extends ElementorBase {
 		$this->add_control(
 			'accent_color',
 			[
-				'label'     => esc_html__( 'Accent Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
+				'label'       => esc_html__( 'Accent Color', 'raw-addons' ),
+				'description' => esc_html__( 'Highlight color used across the cards. Leave empty for the default blue.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'default'     => '',
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-modern-grid' => '--rawmod-accent: {{VALUE}};',
 				],
 			]
@@ -256,6 +258,7 @@ class ModernPostGrid extends ElementorBase {
 			'ajax_filter',
 			[
 				'label'        => esc_html__( 'Ajax Filter', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a taxonomy filter above the grid that swaps posts without reloading.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -266,6 +269,7 @@ class ModernPostGrid extends ElementorBase {
 			'section_title_visibility',
 			[
 				'label'        => esc_html__( 'Section Title Visibility', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the section title inside the filter bar.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -279,6 +283,7 @@ class ModernPostGrid extends ElementorBase {
 			'load_more',
 			[
 				'label'        => esc_html__( 'Load More', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a load more, next/previous or link button below the grid.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
