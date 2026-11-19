@@ -74,16 +74,17 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'default',
-				'options' => [
-					'default' => __( 'Grid 1', 'raw_addons' ),
-					'grid-2'  => __( 'Grid 2', 'raw_addons' ),
-					'grid-3'  => __( 'Grid 3', 'raw_addons' ),
-					'grid-4'  => __( 'Grid 4', 'raw_addons' ),
-					'list'    => __( 'List 1', 'raw_addons' ),
-					'list-2'  => __( 'List 2', 'raw_addons' ),
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the card design used for each project.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'default',
+				'options'     => [
+					'default' => __( 'Grid 1', 'raw-addons' ),
+					'grid-2'  => __( 'Grid 2', 'raw-addons' ),
+					'grid-3'  => __( 'Grid 3', 'raw-addons' ),
+					'grid-4'  => __( 'Grid 4', 'raw-addons' ),
+					'list'    => __( 'List 1', 'raw-addons' ),
+					'list-2'  => __( 'List 2', 'raw-addons' ),
 				],
 
 			]
@@ -92,6 +93,7 @@ class Projects extends ElementorBase {
 			'grid_column',
 			[
 				'label'          => esc_html__( 'Grid Column', 'raw-addons' ),
+				'description'    => esc_html__( 'How many project cards sit in one row on this device.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '4',
 				'tablet_default' => '6',
@@ -104,10 +106,11 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h3',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag for each project title; matters for SEO, not visual size.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h3',
+				'options'     => [
 					'h1' => esc_html__( 'H1', 'raw-addons' ),
 					'h2' => esc_html__( 'H2', 'raw-addons' ),
 					'h3' => esc_html__( 'H3', 'raw-addons' ),
@@ -211,7 +214,7 @@ class Projects extends ElementorBase {
 				'label'       => __( 'Post Per Page', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter Post Limit', 'raw-addons' ),
-				'description' => __( 'Enter number of post to show.', 'raw-addons' ),
+				'description' => __( 'Number of projects to show. Use -1 to show all.', 'raw-addons' ),
 				'default'     => '6',
 			]
 		);
@@ -227,7 +230,7 @@ class Projects extends ElementorBase {
 					'by_id'       => __( 'By Post ID', 'raw-addons' ),
 				],
 				'default'     => [ 'most_recent' ],
-				'description' => __( 'Select posts source that you like to show.', 'raw-addons' ),
+				'description' => __( 'Choose which projects to show.', 'raw-addons' ),
 			]
 		);
 
@@ -236,6 +239,7 @@ class Projects extends ElementorBase {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => esc_html__( 'Choose Categories', 'raw-addons' ),
+				'description'          => esc_html__( 'Shows only projects from these project categories.', 'raw-addons' ),
 				'source_name'          => 'taxonomy',
 				'source_type'          => 'raw-addons-project-category',
 				'multiple'             => true,
@@ -252,7 +256,7 @@ class Projects extends ElementorBase {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => __( 'Enter post IDs', 'raw-addons' ),
-				'description'          => __( 'Enter the post IDs separated by comma', 'raw-addons' ),
+				'description'          => __( 'Type at least three letters to find and pick projects.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'raw-addons-project',
 				'multiple'             => true,
@@ -270,7 +274,7 @@ class Projects extends ElementorBase {
 				'label'       => __( 'Post offset', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => __( 'Enter Post offset', 'raw-addons' ),
-				'description' => __( 'Number of post to displace or pass over. The offset parameter is ignored when post limit => -1 (show all posts) is used.', 'raw-addons' ),
+				'description' => __( 'Number of projects to skip. Ignored when Post Per Page is -1.', 'raw-addons' ),
 			]
 		);
 
@@ -279,7 +283,7 @@ class Projects extends ElementorBase {
 			[
 				'type'                 => 'raw-select2',
 				'label'                => __( 'Exclude posts', 'raw-addons' ),
-				'description'          => __( 'Choose posts for exclude', 'raw-addons' ),
+				'description'          => __( 'Projects to leave out of the grid.', 'raw-addons' ),
 				'source_name'          => 'post',
 				'source_type'          => 'raw-addons-project',
 				'multiple'             => true,
@@ -306,6 +310,19 @@ class Projects extends ElementorBase {
 					'meta_value'     => __( 'Meta value', 'raw-addons' ),
 					'meta_value_num' => __( 'Meta value number', 'raw-addons' ),
 					'rand'           => __( 'Random order', 'raw-addons' ),
+				],
+			]
+		);
+
+		$object->add_control(
+			'orderby_meta_key',
+			[
+				'label'       => __( 'Meta key', 'raw-addons' ),
+				'description' => __( 'Custom field name to sort by, e.g. _price. Projects without this field are left out.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
+				'condition'   => [
+					'orderby' => [ 'meta_value', 'meta_value_num' ],
 				],
 			]
 		);
@@ -361,17 +378,18 @@ class Projects extends ElementorBase {
 		$object->add_responsive_control(
 			'image_height',
 			[
-				'label'      => __( 'Image Aspect (Out of 10)', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Image Aspect (Out of 10)', 'raw-addons' ),
+				'description' => esc_html__( 'Image height against a width of 10; 5 gives a wide 2:1 image.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 1,
 						'max'  => 20,
 						'step' => .5,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .post-thumbnail-wrap.post-grid .post-thumbnail' => 'aspect-ratio: 10 / {{SIZE}};',
 				],
 			]
@@ -571,9 +589,10 @@ class Projects extends ElementorBase {
 		$object->add_control(
 			'content_limit',
 			[
-				'label'   => __( 'Excerpt Limit', 'raw-addons' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => '15',
+				'label'       => __( 'Excerpt Limit', 'raw-addons' ),
+				'description' => __( 'Number of words in the excerpt. Empty uses 55.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '15',
 			]
 		);
 
@@ -648,7 +667,7 @@ class Projects extends ElementorBase {
 				'multiple'    => true,
 				'options'     => Fns::post_general_meta(),
 				'label_block' => true,
-				'description' => __( 'Select post meta.', 'raw-addons' ),
+				'description' => __( 'Meta shown on each project, in this order: author, date, comments, views, reading time. Leave empty to show none.', 'raw-addons' ),
 			]
 		);
 
@@ -781,7 +800,7 @@ class Projects extends ElementorBase {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more',
 			]
 		);
 
@@ -812,7 +831,7 @@ class Projects extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -825,7 +844,7 @@ class Projects extends ElementorBase {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -890,7 +909,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Text Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -901,7 +920,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -912,7 +931,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -932,7 +951,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Text Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -943,7 +962,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -954,7 +973,7 @@ class Projects extends ElementorBase {
 				'label'     => __( 'Background Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -1057,6 +1076,12 @@ class Projects extends ElementorBase {
 
 		if ( ! empty( $data['order'] ) ) {
 			$args['order'] = $data['order'];
+		}
+
+		$meta_key = Fns::orderby_meta_key( $data );
+		if ( $meta_key ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			$args['meta_key'] = $meta_key;
 		}
 
 		if ( $data['post_source'] == 'by_category' && ! empty( $data['categories'] ) ) {

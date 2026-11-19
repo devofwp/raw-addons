@@ -3,6 +3,8 @@
  * Template: Hot Spot Widget
  *
  * @var array  $image
+ * @var string $thumbnail_size
+ * @var array  $thumbnail_custom_dimension
  * @var array  $spots
  * @var string $pulse_animation
  */
@@ -14,9 +16,27 @@ use Elementor\Icons_Manager;
 ?>
 <div class="raw-addons-hot-spot">
 	<div class="hotspot-image-wrap">
-		<?php if ( ! empty( $image['url'] ) ) : ?>
-			<img src="<?php echo esc_url( $image['url'] ); ?>"
-				alt="<?php echo esc_attr( get_post_meta( $image['id'], '_wp_attachment_image_alt', true ) ); ?>"
+		<?php
+		// Honour the Image Size control; the placeholder (no attachment id) keeps its own URL.
+		$hotspot_img_id  = ! empty( $image['id'] ) ? absint( $image['id'] ) : 0;
+		$hotspot_img_src = ! empty( $image['url'] ) ? $image['url'] : '';
+		if ( $hotspot_img_id ) {
+			$hotspot_sized = Group_Control_Image_Size::get_attachment_image_src(
+				$hotspot_img_id,
+				'thumbnail',
+				[
+					'thumbnail_size'             => ! empty( $thumbnail_size ) ? $thumbnail_size : 'full',
+					'thumbnail_custom_dimension' => isset( $thumbnail_custom_dimension ) ? $thumbnail_custom_dimension : [],
+				]
+			);
+			if ( $hotspot_sized ) {
+				$hotspot_img_src = $hotspot_sized;
+			}
+		}
+		?>
+		<?php if ( $hotspot_img_src ) : ?>
+			<img src="<?php echo esc_url( $hotspot_img_src ); ?>"
+				alt="<?php echo esc_attr( $hotspot_img_id ? get_post_meta( $hotspot_img_id, '_wp_attachment_image_alt', true ) : '' ); ?>"
 				class="hotspot-bg-image">
 		<?php endif; ?>
 

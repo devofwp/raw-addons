@@ -729,3 +729,39 @@ $sliderSecondary: var(--slider-secondary-color, $secondary_color);
         opacity: 1;
     }
 }
+
+/*
+## Per-slide Background Animation (rawadd-bg-zoom-in / rawadd-bg-zoom-out)
+Slow zoom of the slide image while the slide is active. Gallery thumbnails
+share the class but live outside `.raw-addons-slider-wrapper`, so stay still.
+*/
+@keyframes rawadd-bg-zoom-in {
+    from { transform: scale(1); }
+    to   { transform: scale(1.15); }
+}
+
+@keyframes rawadd-bg-zoom-out {
+    from { transform: scale(1.15); }
+    to   { transform: scale(1); }
+}
+
+.raw-addons-slider-wrapper .swiper-slide-active {
+    .image-wrapper.rawadd-bg-zoom-in,
+    .slider-split-image.rawadd-bg-zoom-in img {
+        animation: rawadd-bg-zoom-in 8s ease-out forwards;
+    }
+
+    .image-wrapper.rawadd-bg-zoom-out,
+    .slider-split-image.rawadd-bg-zoom-out img {
+        animation: rawadd-bg-zoom-out 8s ease-out forwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .raw-addons-slider-wrapper .swiper-slide-active {
+        .image-wrapper[class*="rawadd-bg-zoom"],
+        [class*="rawadd-bg-zoom"] img {
+            animation: none;
+        }
+    }
+}

@@ -87,10 +87,11 @@ class SearchForm extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'classic',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Expand and overlay start as an icon that visitors click to open the search.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'classic',
+				'options'     => [
 					'classic' => esc_html__( 'Field and button', 'raw-addons' ),
 					'expand'  => esc_html__( 'Icon that expands into a field', 'raw-addons' ),
 					'overlay' => esc_html__( 'Icon that opens a full-screen overlay', 'raw-addons' ),
@@ -167,13 +168,14 @@ class SearchForm extends ElementorBase {
 		$this->add_control(
 			'toggle_icon',
 			[
-				'label'     => esc_html__( 'Icon', 'raw-addons' ),
-				'type'      => Controls_Manager::ICONS,
-				'default'   => [
+				'label'       => esc_html__( 'Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Icon visitors click to open the search field.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [
 					'value'   => 'fas fa-search',
 					'library' => 'fa-solid',
 				],
-				'condition' => [ 'layout' => [ 'expand', 'overlay' ] ],
+				'condition'   => [ 'layout' => [ 'expand', 'overlay' ] ],
 			]
 		);
 
@@ -210,6 +212,7 @@ class SearchForm extends ElementorBase {
 			'overlay_lock',
 			[
 				'label'        => esc_html__( 'Stop The Page Scrolling', 'raw-addons' ),
+				'description'  => esc_html__( 'Stops the page behind the open overlay from scrolling.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -261,10 +264,11 @@ class SearchForm extends ElementorBase {
 		$this->add_control(
 			'overlay_title',
 			[
-				'label'     => esc_html__( 'Overlay Heading', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'What are you looking for?', 'raw-addons' ),
-				'condition' => [ 'layout' => 'overlay' ],
+				'label'       => esc_html__( 'Overlay Heading', 'raw-addons' ),
+				'description' => esc_html__( 'Heading shown above the field in the overlay. Leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'What are you looking for?', 'raw-addons' ),
+				'condition'   => [ 'layout' => 'overlay' ],
 			]
 		);
 
@@ -293,6 +297,7 @@ class SearchForm extends ElementorBase {
 			'post_types',
 			[
 				'label'       => esc_html__( 'Limit To Post Types', 'raw-addons' ),
+				'description' => esc_html__( 'Results include only these types. Leave empty to search everything.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => $this->post_type_options(),

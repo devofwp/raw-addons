@@ -17,15 +17,17 @@ use RawAddons\Helper\Fns;
 use RawAddons\Modules\Svg;
 $terms             = get_terms( array( 'taxonomy' => 'category' ) );
 $category_dropdown = array( 0 => __( 'All Category', 'raw-addons' ) );
-foreach ( $terms as $category ) {
-	$category_dropdown[ $category->term_id ] = $category->name;
+if ( ! is_wp_error( $terms ) ) {
+	foreach ( $terms as $category ) {
+		$category_dropdown[ $category->term_id ] = $category->name;
+	}
 }
 
 ?>
 
 <div class="raw-addons-hero-section-search">
 	<div class="raw-addons-search-box-container">
-		<form class="raw-addons-search-box-form d-flex justify-content-between align-items-center" role="search" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>">
+		<form class="raw-addons-search-box-form d-flex justify-content-between align-items-center" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<div class="search-box-text-field">
 				<div class="input-area d-flex align-items-center">
 					<div class="input-group-addon raw-addons-input-wrap flex-grow-1">
@@ -36,9 +38,10 @@ foreach ( $terms as $category ) {
 			</div>
 			<?php if ( $category_display == 'yes' ) { ?>
 				<div class="category-selector">
-					<select name="categories" id="categories">
+					<?php // `cat` is the query var WordPress search understands; 0 (All Category) means no filter. ?>
+					<select name="cat" id="categories" aria-label="<?php esc_attr_e( 'Category', 'raw-addons' ); ?>">
 						<?php foreach ( $category_dropdown as $key => $value ): ?>
-							<option value="<?php echo esc_attr( get_category_link( $key ) ); ?>"><?php echo esc_html( $value ); ?></option>
+							<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $value ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
@@ -58,8 +61,14 @@ foreach ( $terms as $category ) {
 	<div class="raw-addons-search-text d-md-flex">
 		<span class="popular-label"><?php echo wp_kses_post( $popular_text ); ?></span>
 		<ul class="raw-addons-search-key raw-addons-addon-search">
-			<?php foreach ( $word_repeat as $raw_addons_word ) { ?>
-				<li class="keyword"><a href="#"><?php echo wp_kses_post( $raw_addons_word['searches_word'] ); ?></a></li>
+			<?php
+			foreach ( (array) $word_repeat as $raw_addons_word ) {
+				$raw_addons_term = isset( $raw_addons_word['searches_word'] ) ? trim( wp_strip_all_tags( $raw_addons_word['searches_word'] ) ) : '';
+				if ( '' === $raw_addons_term ) {
+					continue;
+				}
+				?>
+				<li class="keyword"><a href="<?php echo esc_url( add_query_arg( 's', rawurlencode( $raw_addons_term ), home_url( '/' ) ) ); ?>"><?php echo wp_kses_post( $raw_addons_word['searches_word'] ); ?></a></li>
 			<?php } ?>
 		</ul>
 	</div>

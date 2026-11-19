@@ -157,6 +157,12 @@
     }
 
     .feature-lists {
+        .feature-list-title {
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-align: left;
+        }
+
         ul {
             display: flex;
             list-style: none;

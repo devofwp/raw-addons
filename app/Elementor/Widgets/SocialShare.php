@@ -41,10 +41,11 @@ class SocialShare extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => esc_html__( 'Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'layout-1',
-			'options' => [
+			'label'       => esc_html__( 'Style', 'raw-addons' ),
+			'description' => esc_html__( 'Switches between ten preset share button designs; some show platform names.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'layout-1',
+			'options'     => [
 				'layout-1'  => esc_html__( 'Style 1 — Icon Buttons Row', 'raw-addons' ),
 				'layout-2'  => esc_html__( 'Style 2 — Icon + Label Buttons', 'raw-addons' ),
 				'layout-3'  => esc_html__( 'Style 3 — Vertical Sidebar', 'raw-addons' ),
@@ -59,16 +60,18 @@ class SocialShare extends ElementorBase {
 		] );
 
 		$this->add_control( 'share_label', [
-			'label'   => esc_html__( 'Label', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => esc_html__( 'Share this:', 'raw-addons' ),
+			'label'       => esc_html__( 'Label', 'raw-addons' ),
+			'description' => esc_html__( 'Text shown before the buttons; leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => esc_html__( 'Share this:', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'url_source', [
-			'label'   => esc_html__( 'URL to Share', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'current',
-			'options' => [
+			'label'       => esc_html__( 'URL to Share', 'raw-addons' ),
+			'description' => esc_html__( 'Share the page being viewed, or a fixed link you enter.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'current',
+			'options'     => [
 				'current' => esc_html__( 'Current Page URL', 'raw-addons' ),
 				'custom'  => esc_html__( 'Custom URL', 'raw-addons' ),
 			],
@@ -82,6 +85,7 @@ class SocialShare extends ElementorBase {
 
 		$this->add_control( 'custom_title', [
 			'label'       => esc_html__( 'Share Title / Message', 'raw-addons' ),
+			'description' => esc_html__( 'Text sent with the shared link; leave empty to use the page title.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'placeholder' => esc_html__( 'Defaults to page title', 'raw-addons' ),
 		] );
@@ -107,6 +111,7 @@ class SocialShare extends ElementorBase {
 
 		$rep->add_control( 'custom_label', [
 			'label'       => esc_html__( 'Custom Label (optional)', 'raw-addons' ),
+			'description' => esc_html__( 'Replaces the platform name; visible only in styles that show text labels.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'placeholder' => esc_html__( 'Auto-filled from platform', 'raw-addons' ),
 		] );

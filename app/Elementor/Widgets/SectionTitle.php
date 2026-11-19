@@ -413,8 +413,8 @@ class SectionTitle extends ElementorBase {
 				'step'      => 1,
 				'default'   => 7,
 				'selectors' => [
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title i'   => 'font-size: {{SIZE}}px;',
-					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title i'   => 'font-size: {{VALUE}}px;',
+					'{{WRAPPER}} .section-title-wrapper .top-sub-title svg' => 'width: {{VALUE}}px; height: {{VALUE}}px;',
 				],
 				'condition' => [
 					'subtitle_icon_position!' => 'none',
@@ -695,13 +695,13 @@ class SectionTitle extends ElementorBase {
 				'description' => esc_html__( 'Animation length; with Split words it is spread across the letters.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
-					'500'  => esc_html__( 'Faster (500ms)', 'raw-addons' ),
+					'1250' => esc_html__( 'Normal (1250ms)', 'raw-addons' ),
+					'500'  => esc_html__( 'Faster (500ms, default)', 'raw-addons' ),
 					'750'  => esc_html__( 'Fast (750ms)', 'raw-addons' ),
 					'1500' => esc_html__( 'Slow (1500ms)', 'raw-addons' ),
 					'2000' => esc_html__( 'Slower (2000ms)', 'raw-addons' ),
 					'3000' => esc_html__( 'Very Slow (3000ms)', 'raw-addons' ),
-					'4000' => esc_html__( '3000ms', 'raw-addons' ),
+					'4000' => esc_html__( '4000ms', 'raw-addons' ),
 					'5000' => esc_html__( '5000ms', 'raw-addons' ),
 				],
 				'render_type' => 'template',

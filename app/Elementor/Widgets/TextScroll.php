@@ -45,10 +45,11 @@ class TextScroll extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset designs, including vertical and two-row tickers.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Ticker Left', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Ticker Right', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Vertical Up', 'raw-addons' ),
@@ -77,16 +78,18 @@ class TextScroll extends ElementorBase {
 		$repeater->add_control(
 			'icon',
 			[
-				'label' => esc_html__( 'Icon / Divider', 'raw-addons' ),
-				'type'  => Controls_Manager::ICONS,
+				'label'       => esc_html__( 'Icon / Divider', 'raw-addons' ),
+				'description' => esc_html__( 'Optional icon shown before this item’s text.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
 			]
 		);
 
 		$repeater->add_control(
 			'item_color',
 			[
-				'label' => esc_html__( 'Custom Color', 'raw-addons' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Custom Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the text color for this item only.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
 			]
 		);
 
@@ -110,20 +113,22 @@ class TextScroll extends ElementorBase {
 		$this->add_control(
 			'ticker_label',
 			[
-				'label'     => esc_html__( 'Label', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Breaking', 'raw-addons' ),
-				'condition' => [ 'layout' => 'layout-10' ],
+				'label'       => esc_html__( 'Label', 'raw-addons' ),
+				'description' => esc_html__( 'Badge text shown before the scrolling items; leave empty to hide it.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Breaking', 'raw-addons' ),
+				'condition'   => [ 'layout' => 'layout-10' ],
 			]
 		);
 
 		$this->add_control(
 			'speed',
 			[
-				'label'   => esc_html__( 'Speed (seconds for full loop)', 'raw-addons' ),
-				'type'    => Controls_Manager::SLIDER,
-				'range'   => [ 'px' => [ 'min' => 5, 'max' => 120 ] ],
-				'default' => [ 'size' => 20 ],
+				'label'       => esc_html__( 'Speed (seconds for full loop)', 'raw-addons' ),
+				'description' => esc_html__( 'Higher values scroll slower.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'range'       => [ 'px' => [ 'min' => 5, 'max' => 120 ] ],
+				'default'     => [ 'size' => 20 ],
 			]
 		);
 
@@ -131,6 +136,7 @@ class TextScroll extends ElementorBase {
 			'pause_on_hover',
 			[
 				'label'        => esc_html__( 'Pause on Hover', 'raw-addons' ),
+				'description'  => esc_html__( 'Stops the scrolling while the pointer is over it.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Yes', 'raw-addons' ),
 				'label_off'    => esc_html__( 'No', 'raw-addons' ),

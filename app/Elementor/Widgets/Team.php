@@ -72,10 +72,11 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'l1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Changes the member card design and where the social icons appear.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'l1',
+			'options'     => [
 				'l1'  => 'Layout 01 — Hover Overlay',
 				'l2'  => 'Layout 02 — Circular Minimal',
 				'l3'  => 'Layout 03 — Diagonal Split',
@@ -92,11 +93,12 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'     => __( 'Columns', 'raw-addons' ),
-			'type'      => Controls_Manager::SELECT,
-			'default'   => '3',
-			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
-			'condition' => [ 'enable_slider!' => 'yes' ],
+			'label'       => __( 'Columns', 'raw-addons' ),
+			'description' => esc_html__( 'Cards per row when the slider is off.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => '3',
+			'options'     => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+			'condition'   => [ 'enable_slider!' => 'yes' ],
 		] );
 
 		$rep = new Repeater();
@@ -116,14 +118,15 @@ class Team extends ElementorBase {
 			'default' => 'Product Designer',
 		] );
 		$rep->add_control( 'bio', [
-			'label'   => __( 'Short Bio', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXTAREA,
-			'default' => 'Crafting human-centered experiences with a passion for clarity.',
+			'label'       => __( 'Short Bio', 'raw-addons' ),
+			'description' => esc_html__( 'Short text below the role. Leave empty to hide it.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'default'     => 'Crafting human-centered experiences with a passion for clarity.',
 		] );
-		$rep->add_control( 'facebook', [ 'label' => 'Facebook URL', 'type' => Controls_Manager::URL ] );
-		$rep->add_control( 'twitter', [ 'label' => 'Twitter URL', 'type' => Controls_Manager::URL ] );
-		$rep->add_control( 'linkedin', [ 'label' => 'LinkedIn URL', 'type' => Controls_Manager::URL ] );
-		$rep->add_control( 'instagram', [ 'label' => 'Instagram URL', 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'facebook', [ 'label' => 'Facebook URL', 'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ), 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'twitter', [ 'label' => 'Twitter URL', 'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ), 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'linkedin', [ 'label' => 'LinkedIn URL', 'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ), 'type' => Controls_Manager::URL ] );
+		$rep->add_control( 'instagram', [ 'label' => 'Instagram URL', 'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ), 'type' => Controls_Manager::URL ] );
 
 		$this->add_control( 'members', [
 			'label'       => __( 'Team Members', 'raw-addons' ),
@@ -163,6 +166,7 @@ class Team extends ElementorBase {
 
 		$this->add_control( 'enable_slider', [
 			'label'        => __( 'Enable Slider', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows the members in a swipeable carousel instead of a grid.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'label_on'     => __( 'Yes', 'raw-addons' ),
 			'label_off'    => __( 'No', 'raw-addons' ),
@@ -171,33 +175,36 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view', [
-			'label'     => __( 'Slides Per View (Desktop)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 6,
-			'step'      => 1,
-			'default'   => 3,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Desktop)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens 1025px and wider.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 6,
+			'step'        => 1,
+			'default'     => 3,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'slides_per_view_tablet', [
-			'label'     => __( 'Slides Per View (Tablet)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 6,
-			'step'      => 1,
-			'default'   => 2,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Tablet)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens from 768px to 1024px.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 6,
+			'step'        => 1,
+			'default'     => 2,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'slides_per_view_mobile', [
-			'label'     => __( 'Slides Per View (Mobile)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 4,
-			'step'      => 1,
-			'default'   => 1,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Mobile)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens narrower than 768px.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 4,
+			'step'        => 1,
+			'default'     => 1,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'space_between', [
@@ -211,17 +218,19 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'slider_speed', [
-			'label'     => __( 'Transition Speed (ms)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 100,
-			'max'       => 5000,
-			'step'      => 100,
-			'default'   => 600,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Transition Speed (ms)', 'raw-addons' ),
+			'description' => esc_html__( 'How long the slide animation takes, in milliseconds.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 100,
+			'max'         => 5000,
+			'step'        => 100,
+			'default'     => 600,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'slider_loop', [
 			'label'        => __( 'Infinite Loop', 'raw-addons' ),
+			'description'  => esc_html__( 'After the last slide, the carousel continues from the first.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -230,6 +239,7 @@ class Team extends ElementorBase {
 
 		$this->add_control( 'slider_autoplay', [
 			'label'        => __( 'Autoplay', 'raw-addons' ),
+			'description'  => esc_html__( 'Moves to the next slide on its own.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -237,17 +247,19 @@ class Team extends ElementorBase {
 		] );
 
 		$this->add_control( 'autoplay_delay', [
-			'label'     => __( 'Autoplay Delay (ms)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 500,
-			'max'       => 15000,
-			'step'      => 100,
-			'default'   => 4000,
-			'condition' => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+			'label'       => __( 'Autoplay Delay (ms)', 'raw-addons' ),
+			'description' => esc_html__( 'Milliseconds between slides. Applies only when Autoplay is on.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 500,
+			'max'         => 15000,
+			'step'        => 100,
+			'default'     => 4000,
+			'condition'   => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
 		] );
 
 		$this->add_control( 'pause_on_hover', [
 			'label'        => __( 'Pause On Hover', 'raw-addons' ),
+			'description'  => esc_html__( 'Autoplay pauses while the pointer is over the carousel.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -256,6 +268,7 @@ class Team extends ElementorBase {
 
 		$this->add_control( 'show_pagination', [
 			'label'        => __( 'Show Pagination', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows dots below the carousel for jumping between slides.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -264,6 +277,7 @@ class Team extends ElementorBase {
 
 		$this->add_control( 'show_navigation', [
 			'label'        => __( 'Show Navigation Arrows', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows previous and next arrows on the carousel.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -510,14 +524,16 @@ class Team extends ElementorBase {
 		$out      = '';
 		$networks = [ 'facebook' => 'f', 'twitter' => 't', 'linkedin' => 'in', 'instagram' => 'ig' ];
 		foreach ( $networks as $key => $label ) {
-			if ( ! empty( $m[ $key ]['url'] ) ) {
+			$url = isset( $m[ $key ]['url'] ) ? trim( $m[ $key ]['url'] ) : '';
+			if ( '' !== $url && '#' !== $url ) {
 				$out .= sprintf(
 					'<a href="%s" class="rawadd-soc rawadd-soc-%s" target="_blank" rel="noopener" aria-label="%s">%s</a>',
-					esc_url( $m[ $key ]['url'] ), esc_attr( $key ), esc_attr( $key ), esc_html( strtoupper( $label ) )
+					esc_url( $url ), esc_attr( $key ), esc_attr( $key ), esc_html( strtoupper( $label ) )
 				);
 			}
 		}
-		if ( ! $out ) {
+		// Sample icons only in the editor preview, so live pages never show dead `#` links.
+		if ( ! $out && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$out = '<a href="#" class="rawadd-soc rawadd-soc-facebook"  aria-label="Facebook">F</a>';
 			$out .= '<a href="#" class="rawadd-soc rawadd-soc-twitter"   aria-label="Twitter">T</a>';
 			$out .= '<a href="#" class="rawadd-soc rawadd-soc-linkedin"  aria-label="LinkedIn">IN</a>';
@@ -538,13 +554,13 @@ class Team extends ElementorBase {
             <div class="rawadd-team-photo">
                 <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
                 <div class="rawadd-team-photo-overlay"></div>
-                <div class="rawadd-team-social"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div>
+                <?php if ( $social ) : ?><div class="rawadd-team-social"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div><?php endif; ?>
             </div>
             <div class="rawadd-team-info">
                 <h3 class="rawadd-team-name"><?php echo esc_html( $name ); ?></h3>
                 <span class="rawadd-team-role"><?php echo esc_html( $role ); ?></span>
 				<?php if ( $bio ) : ?><p class="rawadd-team-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>
-                <div class="rawadd-team-social-inline"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div>
+                <?php if ( $social ) : ?><div class="rawadd-team-social-inline"><?php echo $social; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built in social_icons() from esc_url()/esc_attr()/esc_html() parts and static markup. ?></div><?php endif; ?>
             </div>
         </div>
 		<?php
@@ -553,7 +569,7 @@ class Team extends ElementorBase {
 	private function swiper_options( $s ) {
 		$opts = [
 			'slidesPerView' => (int) ( $s['slides_per_view_mobile'] ?: 1 ),
-			'spaceBetween'  => (int) ( $s['space_between'] ?: 30 ),
+			'spaceBetween'  => ( isset( $s['space_between'] ) && '' !== $s['space_between'] ) ? (int) $s['space_between'] : 30, // 0 is a valid gap
 			'speed'         => (int) ( $s['slider_speed'] ?: 600 ),
 			'loop'          => ( 'yes' === $s['slider_loop'] ),
 			'breakpoints'   => [

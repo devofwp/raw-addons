@@ -55,10 +55,11 @@ class TeamCarousel extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Card Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset card designs; Style 9 shows one card at a time.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Classic Card', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Circle Avatar', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Horizontal Card', 'raw-addons' ),
@@ -105,9 +106,10 @@ class TeamCarousel extends ElementorBase {
 		$repeater->add_control(
 			'bio',
 			[
-				'label' => esc_html__( 'Short Bio', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXTAREA,
-				'rows'  => 2,
+				'label'       => esc_html__( 'Short Bio', 'raw-addons' ),
+				'description' => esc_html__( 'Shown only in Styles 3, 4, 5, 7 and 8.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 2,
 			]
 		);
 
@@ -115,6 +117,7 @@ class TeamCarousel extends ElementorBase {
 			'link',
 			[
 				'label'         => esc_html__( 'Profile Link', 'raw-addons' ),
+				'description'   => esc_html__( 'Makes the member’s name a link; not used in Style 3.', 'raw-addons' ),
 				'type'          => Controls_Manager::URL,
 				'show_external' => true,
 			]
@@ -124,6 +127,7 @@ class TeamCarousel extends ElementorBase {
 			'facebook',
 			[
 				'label' => esc_html__( 'Facebook URL', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ),
 				'type'  => Controls_Manager::URL,
 				'show_external' => false,
 			]
@@ -133,6 +137,7 @@ class TeamCarousel extends ElementorBase {
 			'twitter',
 			[
 				'label' => esc_html__( 'Twitter / X URL', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ),
 				'type'  => Controls_Manager::URL,
 				'show_external' => false,
 			]
@@ -142,6 +147,7 @@ class TeamCarousel extends ElementorBase {
 			'linkedin',
 			[
 				'label' => esc_html__( 'LinkedIn URL', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ),
 				'type'  => Controls_Manager::URL,
 				'show_external' => false,
 			]
@@ -151,6 +157,7 @@ class TeamCarousel extends ElementorBase {
 			'instagram',
 			[
 				'label' => esc_html__( 'Instagram URL', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to hide this icon.', 'raw-addons' ),
 				'type'  => Controls_Manager::URL,
 				'show_external' => false,
 			]
@@ -185,6 +192,7 @@ class TeamCarousel extends ElementorBase {
 			'slides_per_view',
 			[
 				'label'          => esc_html__( 'Slides Per View', 'raw-addons' ),
+				'description'    => esc_html__( 'Number of cards visible at once on this screen size.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '3',
 				'tablet_default' => '2',
@@ -208,6 +216,7 @@ class TeamCarousel extends ElementorBase {
 			'loop',
 			[
 				'label'        => esc_html__( 'Loop', 'raw-addons' ),
+				'description'  => esc_html__( 'Starts again from the first card after the last one.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -218,6 +227,7 @@ class TeamCarousel extends ElementorBase {
 			'autoplay',
 			[
 				'label'        => esc_html__( 'Autoplay', 'raw-addons' ),
+				'description'  => esc_html__( 'Moves to the next card on its own.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
@@ -227,12 +237,13 @@ class TeamCarousel extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'     => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 4000,
-				'min'       => 1000,
-				'max'       => 10000,
-				'condition' => [ 'autoplay' => 'yes' ],
+				'label'       => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'Milliseconds each card stays before the next one, from 1000 to 10000.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 4000,
+				'min'         => 1000,
+				'max'         => 10000,
+				'condition'   => [ 'autoplay' => 'yes' ],
 			]
 		);
 

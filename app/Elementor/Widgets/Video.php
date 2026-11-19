@@ -68,10 +68,11 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'v1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Switches between twelve preset video card designs.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'v1',
+			'options'     => [
 				'v1'  => 'Layout 01 — Hero Banner',
 				'v2'  => 'Layout 02 — Centered Pulse',
 				'v3'  => 'Layout 03 — Split Showcase',
@@ -100,6 +101,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'youtube_url', [
 			'label'       => __( 'YouTube URL', 'raw-addons' ),
+			'description' => esc_html__( 'Full YouTube link, short youtu.be link, or just the video ID.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
 			'placeholder' => 'https://www.youtube.com/watch?v=XXXXXXXX',
@@ -109,6 +111,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'vimeo_url', [
 			'label'       => __( 'Vimeo URL', 'raw-addons' ),
+			'description' => esc_html__( 'Full Vimeo link or just the numeric video ID.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'https://vimeo.com/253989945',
 			'placeholder' => 'https://vimeo.com/XXXXXXXX',
@@ -125,19 +128,21 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'self_poster', [
-			'label'     => __( 'Custom Poster Image', 'raw-addons' ),
-			'type'      => Controls_Manager::MEDIA,
-			'condition' => [ 'source_type' => 'self' ],
+			'label'       => __( 'Custom Poster Image', 'raw-addons' ),
+			'description' => esc_html__( 'Shown before play when no cover image is set.', 'raw-addons' ),
+			'type'        => Controls_Manager::MEDIA,
+			'condition'   => [ 'source_type' => 'self' ],
 		] );
 
 		$this->add_control( 'cover_image', [
 			'label'       => __( 'Cover / Thumbnail Image', 'raw-addons' ),
 			'type'        => Controls_Manager::MEDIA,
-			'description' => __( 'Used as the preview before play. Leave empty to auto-pull from YouTube/Vimeo or the self-hosted poster.', 'raw-addons' ),
+			'description' => __( 'Used as the preview before play. Leave empty to use the YouTube thumbnail or the self-hosted poster.', 'raw-addons' ),
 		] );
 
 		$this->add_control( 'title', [
 			'label'       => __( 'Video Title', 'raw-addons' ),
+			'description' => esc_html__( 'Shown in the title bar and used as the cover image alt text.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
 			'default'     => 'Watch our story',
 			'label_block' => true,
@@ -150,15 +155,17 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'duration_text', [
-			'label'   => __( 'Duration Badge', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => '02:45',
+			'label'       => __( 'Duration Badge', 'raw-addons' ),
+			'description' => esc_html__( 'Typed by hand, for example 02:45; it is not read from the video.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => '02:45',
 		] );
 
 		$this->add_control( 'category_text', [
-			'label'   => __( 'Category / Tag', 'raw-addons' ),
-			'type'    => Controls_Manager::TEXT,
-			'default' => 'Showreel 2026',
+			'label'       => __( 'Category / Tag', 'raw-addons' ),
+			'description' => esc_html__( 'Small tag shown on the video cover.', 'raw-addons' ),
+			'type'        => Controls_Manager::TEXT,
+			'default'     => 'Showreel 2026',
 		] );
 
 		$this->end_controls_section();
@@ -171,10 +178,11 @@ class Video extends ElementorBase {
 		] );
 
 		$this->add_control( 'play_mode', [
-			'label'   => __( 'Play Mode', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 'inline',
-			'options' => [
+			'label'       => __( 'Play Mode', 'raw-addons' ),
+			'description' => esc_html__( 'Inline plays in place of the cover; Popup opens the video in a lightbox.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 'inline',
+			'options'     => [
 				'inline' => __( 'Inline (replace cover)', 'raw-addons' ),
 				'popup'  => __( 'Popup / Lightbox', 'raw-addons' ),
 			],
@@ -190,6 +198,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'muted', [
 			'label'        => __( 'Muted', 'raw-addons' ),
+			'description'  => esc_html__( 'Starts the video with no sound.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
@@ -197,6 +206,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'loop', [
 			'label'        => __( 'Loop', 'raw-addons' ),
+			'description'  => esc_html__( 'Restarts the video when it ends.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => '',
@@ -212,6 +222,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'show_title_bar', [
 			'label'        => __( 'Show Title / Subtitle', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows the title and subtitle over the video cover.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -242,6 +253,7 @@ class Video extends ElementorBase {
 
 		$this->add_control( 'enable_overlay', [
 			'label'        => __( 'Enable Overlay', 'raw-addons' ),
+			'description'  => esc_html__( 'Adds a color layer over the cover image.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',

@@ -23,7 +23,8 @@ $uid = uniqid( 'lb-' );
 	<div class="lb-trigger" data-lb="<?php echo esc_attr( $_lb_data ); ?>"
 		role="button" tabindex="0" aria-haspopup="dialog">
 
-		<?php if ( in_array( $layout, [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ], true ) && ! empty( $trigger_image['id'] ) ) : ?>
+		<?php // An image from the library (id) or just a URL, like the default placeholder: Elementor's helper falls back to the URL. ?>
+		<?php if ( in_array( $layout, [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ], true ) && ( ! empty( $trigger_image['id'] ) || ! empty( $trigger_image['url'] ) ) ) : ?>
 			<div class="lb-trigger-img">
 				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings ?? [], 'thumbnail', 'trigger_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builds the <img> with escaped attributes; wp_kses_post() would strip decoding/srcset. ?>
 

@@ -91,7 +91,7 @@ class Countdown extends ElementorBase {
 			'timezone',
 			[
 				'label'       => esc_html__( 'Timezone', 'raw-addons' ),
-				'description' => esc_html__( 'Timezone the due date is read in.', 'raw-addons' ),
+				'description' => esc_html__( 'Timezone the due date is read in. Visitor Local ends at that clock time in each visitor\'s own timezone.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'wp',
 				'options'     => [
@@ -449,9 +449,27 @@ class Countdown extends ElementorBase {
 			$due_ts = strtotime( $due_raw );
 		}
 
+		// Visitor Local Timezone: the browser rebuilds the target from these
+		// wall-clock parts in its own timezone (dueTs above is only a UTC fallback).
+		$due_local = null;
+		if ( 'user' === $timezone ) {
+			$parsed = date_parse( $due_raw );
+			if ( empty( $parsed['error_count'] ) && false !== $parsed['year'] ) {
+				$due_local = [
+					(int) $parsed['year'],
+					(int) $parsed['month'] - 1, // JS months are 0-based.
+					(int) $parsed['day'],
+					(int) $parsed['hour'],
+					(int) $parsed['minute'],
+					(int) $parsed['second'],
+				];
+			}
+		}
+
 		$widget_data = wp_json_encode( [
 			'dueTs'         => $due_ts * 1000,
 			'timezone'      => $timezone,
+			'dueLocal'      => $due_local,
 			'expiryAction'  => $data['expiry_action'] ?? 'message',
 			'expiryRedirect'=> esc_url_raw( $data['expiry_redirect']['url'] ?? '' ), // drops javascript: URLs
 			'show'          => [

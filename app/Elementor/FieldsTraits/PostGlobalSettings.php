@@ -213,7 +213,7 @@ trait PostGlobalSettings {
 					'filter-border'     => __( 'Border Style', 'raw-addons' ),
 					'filter-background' => __( 'Backgrounded Style', 'raw-addons' ),
 				],
-				'default'      => 'default',
+				'default'      => 'filter-default',
 				'prefix_class' => 'raw-addons-',
 			]
 		);

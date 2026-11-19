@@ -79,7 +79,7 @@ class AjaxSearch extends ElementorBase {
 			'category_display',
 			[
 				'label'        => __( 'Category Display', 'raw-addons' ),
-				'description' => esc_html__( 'Shows a post category dropdown beside the search field.', 'raw-addons' ),
+				'description' => esc_html__( 'Shows a post category dropdown beside the search field; the search then only returns posts in the chosen category.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'On', 'raw-addons' ),
 				'label_off'    => __( 'Off', 'raw-addons' ),
@@ -125,7 +125,7 @@ class AjaxSearch extends ElementorBase {
 			'word_repeat',
 			[
 				'label'   => esc_html__( 'Words Repeater', 'raw-addons' ),
-				'description' => esc_html__( 'Suggested search words listed below the search box.', 'raw-addons' ),
+				'description' => esc_html__( 'Suggested search words listed below the search box; each links to the search results for that word.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ searches_word }}}',

@@ -83,10 +83,11 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Card Style', 'raw-addons' ),
+				'description' => esc_html__( 'Changes the card design; Style 4 lists categories in rows instead of a grid.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1' => esc_html__( 'Style 1 — Classic Card', 'raw-addons' ),
 					'layout-2' => esc_html__( 'Style 2 — Image Overlay', 'raw-addons' ),
 					'layout-3' => esc_html__( 'Style 3 — Circle Centered', 'raw-addons' ),
@@ -150,6 +151,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'equal_height',
 			[
 				'label'        => esc_html__( 'Equal Card Height', 'raw-addons' ),
+				'description'  => esc_html__( 'Makes every card in a row as tall as the tallest one.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -172,10 +174,11 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'source',
 			[
-				'label'   => esc_html__( 'Source', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'all',
-				'options' => [
+				'label'       => esc_html__( 'Source', 'raw-addons' ),
+				'description' => esc_html__( 'Which product categories the grid pulls in.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'all',
+				'options'     => [
 					'all'       => esc_html__( 'All Categories', 'raw-addons' ),
 					'top_level' => esc_html__( 'Top Level Only', 'raw-addons' ),
 					'child_of'  => esc_html__( 'Subcategories Of…', 'raw-addons' ),
@@ -188,6 +191,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'term_ids',
 			[
 				'label'       => esc_html__( 'Categories', 'raw-addons' ),
+				'description' => esc_html__( 'Categories to show, in the order you pick them. Empty shows nothing.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -200,6 +204,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'parent_id',
 			[
 				'label'       => esc_html__( 'Parent Category', 'raw-addons' ),
+				'description' => esc_html__( 'Shows only the direct subcategories of this category.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'label_block' => true,
 				'options'     => WooFns::is_active() ? Fns::tpg_get_categories_by_id( 'product_cat' ) : [],
@@ -222,10 +227,11 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'orderby',
 			[
-				'label'   => esc_html__( 'Order By', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'name',
-				'options' => [
+				'label'       => esc_html__( 'Order By', 'raw-addons' ),
+				'description' => esc_html__( 'Category Order uses the drag-and-drop order from Products → Categories.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'name',
+				'options'     => [
 					'name'       => esc_html__( 'Name', 'raw-addons' ),
 					'slug'       => esc_html__( 'Slug', 'raw-addons' ),
 					'count'      => esc_html__( 'Product Count', 'raw-addons' ),
@@ -254,6 +260,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'hide_empty',
 			[
 				'label'        => esc_html__( 'Hide Empty Categories', 'raw-addons' ),
+				'description'  => esc_html__( 'Skips categories that have no products.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -264,6 +271,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'exclude_term_ids',
 			[
 				'label'       => esc_html__( 'Exclude Categories', 'raw-addons' ),
+				'description' => esc_html__( 'Categories left out of the grid.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -275,10 +283,11 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'not_found_text',
 			[
-				'label'     => esc_html__( 'Nothing Found Text', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'No product categories found.', 'raw-addons' ),
-				'separator' => 'before',
+				'label'       => esc_html__( 'Nothing Found Text', 'raw-addons' ),
+				'description' => esc_html__( 'Shown when no category matches the query.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'No product categories found.', 'raw-addons' ),
+				'separator'   => 'before',
 			]
 		);
 
@@ -330,14 +339,15 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'image_hover',
 			[
-				'label'     => esc_html__( 'Image Hover', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'zoom',
-				'options'   => [
+				'label'       => esc_html__( 'Image Hover', 'raw-addons' ),
+				'description' => esc_html__( 'Zoom enlarges the image when the card is hovered.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'zoom',
+				'options'     => [
 					''     => esc_html__( 'None', 'raw-addons' ),
 					'zoom' => esc_html__( 'Zoom', 'raw-addons' ),
 				],
-				'condition' => [ 'show_image' => 'yes' ],
+				'condition'   => [ 'show_image' => 'yes' ],
 			]
 		);
 
@@ -387,6 +397,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'count_single',
 			[
 				'label'       => esc_html__( 'Count Label (Singular)', 'raw-addons' ),
+				'description' => esc_html__( 'Shown after a count of 1. Leave empty for the number alone.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Product', 'raw-addons' ),
 				'placeholder' => esc_html__( 'Leave empty for the number alone', 'raw-addons' ),
@@ -398,6 +409,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'count_plural',
 			[
 				'label'       => esc_html__( 'Count Label (Plural)', 'raw-addons' ),
+				'description' => esc_html__( 'Shown after any other count. Leave empty for the number alone.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Products', 'raw-addons' ),
 				'placeholder' => esc_html__( 'Leave empty for the number alone', 'raw-addons' ),
@@ -409,6 +421,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'show_description',
 			[
 				'label'        => esc_html__( 'Description', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows the category’s own description from WooCommerce, when it has one.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			]
@@ -417,12 +430,13 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'description_length',
 			[
-				'label'     => esc_html__( 'Description Words', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'min'       => 1,
-				'max'       => 100,
-				'default'   => 12,
-				'condition' => [ 'show_description' => 'yes' ],
+				'label'       => esc_html__( 'Description Words', 'raw-addons' ),
+				'description' => esc_html__( 'Number of words kept from the description before it is cut.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'max'         => 100,
+				'default'     => 12,
+				'condition'   => [ 'show_description' => 'yes' ],
 			]
 		);
 
@@ -430,6 +444,7 @@ class ProductCategoryGrid extends ElementorBase {
 			'show_button',
 			[
 				'label'        => esc_html__( 'Button', 'raw-addons' ),
+				'description'  => esc_html__( 'Adds a button linking to the category page.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'separator'    => 'before',
@@ -439,10 +454,11 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'button_text',
 			[
-				'label'     => esc_html__( 'Button Text', 'raw-addons' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => esc_html__( 'Shop Now', 'raw-addons' ),
-				'condition' => [ 'show_button' => 'yes' ],
+				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to use “Shop Now”.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Shop Now', 'raw-addons' ),
+				'condition'   => [ 'show_button' => 'yes' ],
 			]
 		);
 
@@ -538,11 +554,12 @@ class ProductCategoryGrid extends ElementorBase {
 		$this->add_control(
 			'card_lift',
 			[
-				'label'      => esc_html__( 'Lift on Hover', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
-				'selectors'  => [
+				'label'       => esc_html__( 'Lift on Hover', 'raw-addons' ),
+				'description' => esc_html__( 'Moves the card up by this amount when hovered.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
+				'selectors'   => [
 					'{{WRAPPER}} .rcg-item:hover' => 'transform: translateY(-{{SIZE}}{{UNIT}});',
 				],
 			]

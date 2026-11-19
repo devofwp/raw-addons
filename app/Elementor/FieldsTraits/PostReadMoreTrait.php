@@ -67,7 +67,7 @@ trait PostReadMoreTrait {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'readmore_typography',
-				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .btn',
+				'selector' => '{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more',
 			]
 		);
 
@@ -98,7 +98,7 @@ trait PostReadMoreTrait {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -110,7 +110,7 @@ trait PostReadMoreTrait {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -154,7 +154,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Text Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -165,7 +165,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Icon Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -176,7 +176,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Background Color', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more' => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -196,7 +196,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Text Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -207,7 +207,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Icon Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover :is(i, svg)' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover :is(i, svg)' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -218,7 +218,7 @@ trait PostReadMoreTrait {
 				'label'     => __( 'Background Color:hover', 'raw-addons' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .raw-addons-post-card .entry-footer .btn:hover' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .raw-addons-post-card .entry-footer .post-read-more:hover' => 'background-color: {{VALUE}}',
 				],
 			]
 		);

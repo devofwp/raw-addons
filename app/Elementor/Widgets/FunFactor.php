@@ -69,7 +69,7 @@ class FunFactor extends ElementorBase {
 			'number_end',
 			[
 				'label'       => esc_html__( 'Target Number', 'raw-addons' ),
-				'description' => esc_html__( 'Number the counter counts up to. Decimals are rounded.', 'raw-addons' ),
+				'description' => esc_html__( 'Number the counter counts up to. Decimals you type (like 4.5) are kept.', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 250,
 			]

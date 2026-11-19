@@ -71,10 +71,11 @@ class Testimonial extends ElementorBase {
 		] );
 
 		$this->add_control( 'layout', [
-			'label'   => __( 'Layout Style', 'raw-addons' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => 't1',
-			'options' => [
+			'label'       => __( 'Layout Style', 'raw-addons' ),
+			'description' => esc_html__( 'Switches between twelve preset testimonial card designs.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => 't1',
+			'options'     => [
 				't1'  => 'Layout 01 — Classic Quote',
 				't2'  => 'Layout 02 — Speech Bubble',
 				't3'  => 'Layout 03 — Centered Minimal',
@@ -91,17 +92,19 @@ class Testimonial extends ElementorBase {
 		] );
 
 		$this->add_control( 'columns', [
-			'label'     => __( 'Columns', 'raw-addons' ),
-			'type'      => Controls_Manager::SELECT,
-			'default'   => '3',
-			'options'   => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
-			'condition' => [ 'enable_slider!' => 'yes' ],
+			'label'       => __( 'Columns', 'raw-addons' ),
+			'description' => esc_html__( 'Cards per row when the slider is off.', 'raw-addons' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => '3',
+			'options'     => [ '1' => '1', '2' => '2', '3' => '3', '4' => '4' ],
+			'condition'   => [ 'enable_slider!' => 'yes' ],
 		] );
 
 		$this->add_control(
 			'quote_icon',
 			[
 				'label'       => esc_html__( 'Quote Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to show a plain quotation mark instead.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::ICONS,
 				'default'     => [
 					'value'   => 'fas fa-quote-left',
@@ -124,9 +127,10 @@ class Testimonial extends ElementorBase {
 
 		$rep = new Repeater();
 		$rep->add_control( 'avatar', [
-			'label'   => __( 'Avatar', 'raw-addons' ),
-			'type'    => Controls_Manager::MEDIA,
-			'default' => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
+			'label'       => __( 'Avatar', 'raw-addons' ),
+			'description' => esc_html__( 'Leave empty to use a placeholder image.', 'raw-addons' ),
+			'type'        => Controls_Manager::MEDIA,
+			'default'     => [ 'url' => \Elementor\Utils::get_placeholder_image_src() ],
 		] );
 		$rep->add_control( 'name', [
 			'label'   => __( 'Name', 'raw-addons' ),
@@ -144,12 +148,13 @@ class Testimonial extends ElementorBase {
 			'default' => 'Working with this team felt effortless. They delivered above expectations and the result was beautifully crafted.',
 		] );
 		$rep->add_control( 'rating', [
-			'label'   => __( 'Rating (0–5)', 'raw-addons' ),
-			'type'    => Controls_Manager::NUMBER,
-			'min'     => 0,
-			'max'     => 5,
-			'step'    => 1,
-			'default' => 5,
+			'label'       => __( 'Rating (0–5)', 'raw-addons' ),
+			'description' => esc_html__( 'Number of filled stars out of five; 0 leaves all stars empty.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 0,
+			'max'         => 5,
+			'step'        => 1,
+			'default'     => 5,
 		] );
 
 		$this->add_control( 'items', [
@@ -193,6 +198,7 @@ class Testimonial extends ElementorBase {
 
 		$this->add_control( 'enable_slider', [
 			'label'        => __( 'Enable Slider', 'raw-addons' ),
+			'description'  => esc_html__( 'Shows the cards as a swipeable carousel instead of a grid.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'label_on'     => __( 'Yes', 'raw-addons' ),
 			'label_off'    => __( 'No', 'raw-addons' ),
@@ -201,33 +207,36 @@ class Testimonial extends ElementorBase {
 		] );
 
 		$this->add_control( 'slides_per_view', [
-			'label'     => __( 'Slides Per View (Desktop)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 6,
-			'step'      => 1,
-			'default'   => 3,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Desktop)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens 1025px and wider.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 6,
+			'step'        => 1,
+			'default'     => 3,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'slides_per_view_tablet', [
-			'label'     => __( 'Slides Per View (Tablet)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 6,
-			'step'      => 1,
-			'default'   => 2,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Tablet)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens 768px to 1024px wide.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 6,
+			'step'        => 1,
+			'default'     => 2,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'slides_per_view_mobile', [
-			'label'     => __( 'Slides Per View (Mobile)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 1,
-			'max'       => 4,
-			'step'      => 1,
-			'default'   => 1,
-			'condition' => [ 'enable_slider' => 'yes' ],
+			'label'       => __( 'Slides Per View (Mobile)', 'raw-addons' ),
+			'description' => esc_html__( 'Cards visible at once on screens narrower than 768px.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 1,
+			'max'         => 4,
+			'step'        => 1,
+			'default'     => 1,
+			'condition'   => [ 'enable_slider' => 'yes' ],
 		] );
 
 		$this->add_control( 'space_between', [
@@ -252,6 +261,7 @@ class Testimonial extends ElementorBase {
 
 		$this->add_control( 'slider_loop', [
 			'label'        => __( 'Infinite Loop', 'raw-addons' ),
+			'description'  => esc_html__( 'Starts again from the first card after the last one.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -260,6 +270,7 @@ class Testimonial extends ElementorBase {
 
 		$this->add_control( 'slider_autoplay', [
 			'label'        => __( 'Autoplay', 'raw-addons' ),
+			'description'  => esc_html__( 'Moves to the next card on its own.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',
@@ -267,17 +278,19 @@ class Testimonial extends ElementorBase {
 		] );
 
 		$this->add_control( 'autoplay_delay', [
-			'label'     => __( 'Autoplay Delay (ms)', 'raw-addons' ),
-			'type'      => Controls_Manager::NUMBER,
-			'min'       => 500,
-			'max'       => 15000,
-			'step'      => 100,
-			'default'   => 4000,
-			'condition' => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
+			'label'       => __( 'Autoplay Delay (ms)', 'raw-addons' ),
+			'description' => esc_html__( 'Time each card stays before the slider moves on.', 'raw-addons' ),
+			'type'        => Controls_Manager::NUMBER,
+			'min'         => 500,
+			'max'         => 15000,
+			'step'        => 100,
+			'default'     => 4000,
+			'condition'   => [ 'enable_slider' => 'yes', 'slider_autoplay' => 'yes' ],
 		] );
 
 		$this->add_control( 'pause_on_hover', [
 			'label'        => __( 'Pause On Hover', 'raw-addons' ),
+			'description'  => esc_html__( 'Pauses autoplay while the pointer is over the slider.', 'raw-addons' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'return_value' => 'yes',
 			'default'      => 'yes',

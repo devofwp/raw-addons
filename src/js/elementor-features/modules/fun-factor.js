@@ -14,10 +14,14 @@ export function initFunFactor( root ) {
 		const end   = cfg.end    || 0;
 		const dur   = cfg.duration || 2000;
 		const sep   = cfg.separator || false;
+		// Decimals the user typed (from PHP); 0 keeps the old whole-number count.
+		const dec   = Math.min( Math.max( parseInt( cfg.decimals, 10 ) || 0, 0 ), 6 );
 
 		const format = n => {
-			const rounded = Math.round( n );
-			return sep ? rounded.toLocaleString() : rounded.toString();
+			const fixed = Number( n.toFixed( dec ) );
+			return sep
+				? fixed.toLocaleString( undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec } )
+				: fixed.toFixed( dec );
 		};
 
 		const animate = () => {

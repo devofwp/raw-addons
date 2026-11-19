@@ -305,7 +305,9 @@
                 counters.forEach(function (counter) {
                     var endValue = parseFloat(counter.getAttribute('data-count') || '0');
                     var decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
-                    var separator = counter.getAttribute('data-separator') || ',';
+                    // An empty attribute is the "None" option; only a missing one means ','.
+                    var separator = counter.getAttribute('data-separator');
+                    if (separator === null) separator = ',';
 
                     var obj = { val: 0 };
 

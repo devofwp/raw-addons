@@ -251,6 +251,7 @@ The compiled JavaScript and CSS in `assets/` are built from the uncompressed sou
 == Changelog ==
 
 = 4.1.1.1 ( UNRELEASE ) =
+* Tweak: Added help text to widget settings in the Elementor panel, explaining what each one does.
 * Fixed: Social Icon "Default Icon Color" had no effect on the Icon Only Minimal layout.
 * New: Post widgets have Video / Audio Settings when Raw Addons Pro is active.
 * Fixed: Posts using the WordPress video, audio or gallery format now show that format.
@@ -261,6 +262,26 @@ The compiled JavaScript and CSS in `assets/` are built from the uncompressed sou
 * Tweak: Widget layouts 4 and above now require Raw Addons Pro; layouts 1–3 stay free.
 * Fixed: Fun Factor ring size printed a PHP warning and distorted the progress ring.
 * New: "Raw Addons Live Paste" in the editor right-click menu pastes blocks copied from the demo.
+* Fixed: News Ticker effects now slide in their chosen direction; Typography and Scroll effects work.
+* Fixed: News Ticker Fixed Top/Bottom position and Custom Position now work on the live page.
+* Fixed: Slider Direction, Pause on Interaction, per-slide widths and per-slide Button Link now work.
+* Fixed: Slider Sub Title split-words follows its own switch; background Zoom In/Out now plays.
+* Tweak: Removed the unused Posts source option from the Slider; speed labels match real values.
+* Fixed: Section Title subtitle icon size now applies.
+* Fixed: Countdown "Visitor Local Timezone" now counts down to the visitor's local time.
+* Fixed: Info Box image spacing, alignment, image size and hover animation settings now work.
+* Fixed: Ajax Search suggested words and category dropdown now filter search results.
+* Fixed: Hot Spot now uses the selected image size.
+* Fixed: Pricing Table shows the feature list title and hides empty footer text.
+* Fixed: Team slider accepts zero spacing; empty social links are hidden on live pages.
+* Fixed: Fun Factor keeps decimals and respects the thousands separator setting.
+* Fixed: Light Box image trigger now shows the default image instead of a button.
+* Fixed: Read More button style settings now apply in all post widgets.
+* Fixed: Author Avatar option now shows the author's picture in post meta.
+* New: Meta key option for sorting posts by a custom field value.
+* Fixed: Post widgets fall back to 6 posts when no post limit is set.
+* Fixed: Ajax filter style now defaults to a valid option.
+* Fixed: Project Grid list layouts, Excerpt Limit and Choose Meta settings now work.
 
 = 4.1.1 =
 * First release on WordPress.org.

@@ -3,7 +3,16 @@ export function initCountdown( root ) {
 		let cfg;
 		try { cfg = JSON.parse( el.dataset.cd ); } catch ( e ) { return; }
 
-		const { dueTs, timezone, expiryAction, expiryRedirect } = cfg;
+		const { timezone, dueLocal, expiryAction, expiryRedirect } = cfg;
+		let { dueTs } = cfg;
+
+		// Visitor Local Timezone: read the due date's clock time in the
+		// browser's own timezone instead of the server's UTC timestamp.
+		if ( 'user' === timezone && Array.isArray( dueLocal ) && dueLocal.length >= 5 ) {
+			const [ y, mo, d, h, mi, s = 0 ] = dueLocal.map( Number );
+			const local = new Date( y, mo, d, h, mi, s ).getTime();
+			if ( ! Number.isNaN( local ) ) dueTs = local;
+		}
 		const units = { days: null, hours: null, minutes: null, seconds: null };
 
 		[ 'days', 'hours', 'minutes', 'seconds' ].forEach( ( k ) => {

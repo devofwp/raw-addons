@@ -214,6 +214,19 @@ trait PostQueryTraits {
 		);
 
 		$this->add_control(
+			'orderby_meta_key',
+			[
+				'label'       => __( 'Meta key', 'raw-addons' ),
+				'description' => __( 'Custom field name to sort by, e.g. _price. Posts without this field are left out.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => '',
+				'condition'   => [
+					'orderby' => [ 'meta_value', 'meta_value_num' ],
+				],
+			]
+		);
+
+		$this->add_control(
 			'order',
 			[
 				'label'   => __( 'Sort order', 'raw-addons' ),

@@ -524,3 +524,48 @@
         color: $primary_color;
     }
 }
+// Hover Animation: the plugin's own slide effects (the other options use Elementor's elementor-animation-* classes).
+.raw-addons-info-box-wrapper .img-wrap {
+    &.raw-addons-hover-toptobottom,
+    &.raw-addons-hover-bottomtotop,
+    &.raw-addons-hover-lefttoright,
+    &.raw-addons-hover-righttoleft {
+        overflow: hidden;
+    }
+
+    &.raw-addons-hover-toptobottom:hover img {
+        animation: raw-addons-ib-toptobottom 0.5s forwards;
+    }
+
+    &.raw-addons-hover-bottomtotop:hover img {
+        animation: raw-addons-ib-bottomtotop 0.5s forwards;
+    }
+
+    &.raw-addons-hover-lefttoright:hover img {
+        animation: raw-addons-ib-lefttoright 0.5s forwards;
+    }
+
+    &.raw-addons-hover-righttoleft:hover img {
+        animation: raw-addons-ib-righttoleft 0.5s forwards;
+    }
+}
+
+@keyframes raw-addons-ib-toptobottom {
+    49% { transform: translateY(100%); }
+    50% { transform: translateY(-100%); }
+}
+
+@keyframes raw-addons-ib-bottomtotop {
+    49% { transform: translateY(-100%); }
+    50% { transform: translateY(100%); }
+}
+
+@keyframes raw-addons-ib-lefttoright {
+    49% { transform: translateX(100%); }
+    50% { transform: translateX(-100%); }
+}
+
+@keyframes raw-addons-ib-righttoleft {
+    49% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}

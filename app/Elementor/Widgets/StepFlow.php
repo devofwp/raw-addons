@@ -54,10 +54,11 @@ class StepFlow extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Layout', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Layout', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset step designs; Styles 2, 5 and 6 run vertically.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Horizontal Arrow', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Vertical Left', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Numbered Circle', 'raw-addons' ),
@@ -96,18 +97,20 @@ class StepFlow extends ElementorBase {
 		$repeater->add_control(
 			'icon',
 			[
-				'label'   => esc_html__( 'Icon', 'raw-addons' ),
-				'type'    => Controls_Manager::ICONS,
-				'default' => [ 'value' => '', 'library' => '' ],
+				'label'       => esc_html__( 'Icon', 'raw-addons' ),
+				'description' => esc_html__( 'Shown in the step marker instead of the step number.', 'raw-addons' ),
+				'type'        => Controls_Manager::ICONS,
+				'default'     => [ 'value' => '', 'library' => '' ],
 			]
 		);
 
 		$repeater->add_control(
 			'step_color',
 			[
-				'label'     => esc_html__( 'Step Color', 'raw-addons' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
+				'label'       => esc_html__( 'Step Color', 'raw-addons' ),
+				'description' => esc_html__( 'Overrides the marker and connector color for this step only.', 'raw-addons' ),
+				'type'        => Controls_Manager::COLOR,
+				'selectors'   => [
 					'{{WRAPPER}} {{CURRENT_ITEM}} .sf-step-num' => 'background-color: {{VALUE}};',
 					'{{WRAPPER}} {{CURRENT_ITEM}}' => '--sf-line: {{VALUE}};',
 				],

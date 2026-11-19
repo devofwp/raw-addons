@@ -78,15 +78,13 @@ class Slider extends ElementorBase {
 			]
 		);
 
+		// Slides always come from the list below. A "Posts" source was offered
+		// here but never implemented (it rendered these slides anyway), so the
+		// control is kept hidden only to preserve already-saved values.
 		$this->add_control(
 			'slider_source',
 			[
-				'label'   => esc_html__( 'Slider Source', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					'custom' => esc_html__( 'Custom Slider', 'raw-addons' ),
-					'posts'  => esc_html__( 'Posts', 'raw-addons' ),
-				],
+				'type'    => Controls_Manager::HIDDEN,
 				'default' => 'custom',
 			]
 		);
@@ -96,17 +94,19 @@ class Slider extends ElementorBase {
 		$repeater->add_control(
 			'slider_image',
 			[
-				'label'   => __( 'Upload Image', 'raw-addons' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [ 'url' => Utils::get_placeholder_image_src() ],
+				'label'       => __( 'Upload Image', 'raw-addons' ),
+				'description' => esc_html__( 'Slide background; in the Split layout it shows beside the content.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
 			]
 		);
 		$repeater->add_control(
 			'slider_video',
 			[
-				'label'      => __( 'Upload Video (if needed)', 'raw-addons' ),
-				'type'       => Controls_Manager::MEDIA,
-				'media_type' => [ 'video' ],
+				'label'       => __( 'Upload Video (if needed)', 'raw-addons' ),
+				'description' => esc_html__( 'Plays muted and looping over the background; not used in the Split layout.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
+				'media_type'  => [ 'video' ],
 			]
 		);
 
@@ -125,6 +125,7 @@ class Slider extends ElementorBase {
 			'slider_title',
 			[
 				'label'       => __( 'Title', 'raw-addons' ),
+				'description' => esc_html__( 'Wrap words in a span tag to color them with Title Color - 2.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'default'     => 'Discover the latest <br><span>fashion trends</span>',
 				'label_block' => true,
@@ -147,6 +148,7 @@ class Slider extends ElementorBase {
 			'slider_link',
 			[
 				'label'       => __( 'Button Link', 'raw-addons' ),
+				'description' => esc_html__( 'Where this slide\'s button goes. Leave empty to use the Button Link from Button Settings.', 'raw-addons' ),
 				'type'        => Controls_Manager::URL,
 				'placeholder' => __( 'https://your-link.com', 'raw-addons' ),
 				'show_label'  => false,
@@ -178,7 +180,7 @@ class Slider extends ElementorBase {
 						'max' => 3400,
 					],
 				],
-				'selectors'  => [ '{{WRAPPER}} .slider-inner-wrapper .container' => 'max-width: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .container' => 'max-width: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 
@@ -198,7 +200,7 @@ class Slider extends ElementorBase {
 						'max' => 3400,
 					],
 				],
-				'selectors'  => [ '{{WRAPPER}} .slider-inner-wrapper .slider-content-wrap' => 'max-width: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} {{CURRENT_ITEM}} .slider-inner-wrapper .slider-content-wrap' => 'max-width: {{SIZE}}{{UNIT}};' ],
 			]
 		);
 
@@ -351,14 +353,15 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'animation_overflow',
 			[
-				'label'     => __( 'Animation Overflow', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'inherit',
-				'options'   => [
+				'label'       => __( 'Animation Overflow', 'raw-addons' ),
+				'description' => esc_html__( 'Hidden clips each text animation to its own box.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'inherit',
+				'options'     => [
 					'hidden'  => __( 'Hidden', 'raw-addons' ),
 					'inherit' => __( 'None', 'raw-addons' ),
 				],
-				'selectors' => [ '{{WRAPPER}} .raw-addons-animate-wrap' => 'overflow: {{VALUE}}' ],
+				'selectors'   => [ '{{WRAPPER}} .raw-addons-animate-wrap' => 'overflow: {{VALUE}}' ],
 			]
 		);
 
@@ -404,6 +407,7 @@ class Slider extends ElementorBase {
 			'layout',
 			[
 				'label'        => __( 'Layout', 'raw-addons' ),
+				'description'  => esc_html__( 'Split shows the content beside the slide image instead of over it.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => '1',
 				'options'      => [
@@ -419,10 +423,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'navigation',
 			[
-				'label'   => __( 'Navigation', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'arrows',
-				'options' => [
+				'label'       => __( 'Navigation', 'raw-addons' ),
+				'description' => esc_html__( 'Arrows and dots appear only when there is more than one slide.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'arrows',
+				'options'     => [
 					'both'   => __( 'Arrows and Dots', 'raw-addons' ),
 					'arrows' => __( 'Arrows', 'raw-addons' ),
 					'dots'   => __( 'Dots', 'raw-addons' ),
@@ -452,7 +457,11 @@ class Slider extends ElementorBase {
 					'unit' => 'px',
 					'size' => 600,
 				],
-				'selectors'  => [ '{{WRAPPER}} .raw-addons-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};' ],
+				'selectors'  => [
+					'{{WRAPPER}} .raw-addons-swiper-slider .swiper-slide' => 'height: {{SIZE}}{{UNIT}};',
+					// Vertical Swiper sizes slides from the container's own height.
+					'{{WRAPPER}} .raw-addons-swiper-slider.slider-direction-vertical' => 'height: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -482,26 +491,29 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'slidesPerView',
 			[
-				'label'   => __( 'slidesPerView', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 1,
+				'label'       => __( 'slidesPerView', 'raw-addons' ),
+				'description' => esc_html__( 'Number of slides visible at once.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 1,
 			]
 		);
 
 		$this->add_control(
 			'spaceBetween',
 			[
-				'label'   => __( 'spaceBetween', 'raw-addons' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 0,
+				'label'       => __( 'spaceBetween', 'raw-addons' ),
+				'description' => esc_html__( 'Gap between visible slides, in pixels.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 0,
 			]
 		);
 
 		$this->add_control(
 			'direction',
 			[
-				'label'     => __( 'Direction', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
+				'label'       => __( 'Direction', 'raw-addons' ),
+				'description' => esc_html__( 'Vertical moves slides up and down; the slider keeps the Slider Height.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
 				'default'   => 'horizontal',
 				'options'   => [
 					'horizontal' => __( 'Horizontal', 'raw-addons' ),
@@ -517,10 +529,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'   => __( 'Autoplay', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'yes',
-				'options' => [
+				'label'       => __( 'Autoplay', 'raw-addons' ),
+				'description' => esc_html__( 'Moves to the next slide on its own.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'yes',
+				'options'     => [
 					'yes' => __( 'Yes', 'raw-addons' ),
 					'no'  => __( 'No', 'raw-addons' ),
 				],
@@ -531,6 +544,7 @@ class Slider extends ElementorBase {
 			'pause_on_hover',
 			[
 				'label'       => __( 'Pause on Hover', 'raw-addons' ),
+				'description' => esc_html__( 'Pauses autoplay while the pointer is over the slider.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'yes',
 				'options'     => [
@@ -545,8 +559,9 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'pause_on_interaction',
 			[
-				'label'     => __( 'Pause on Interaction', 'raw-addons' ),
-				'type'      => Controls_Manager::SELECT,
+				'label'       => __( 'Pause on Interaction', 'raw-addons' ),
+				'description' => esc_html__( 'Stops autoplay for good once a visitor swipes or uses the arrows or dots.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
 				'default'   => 'yes',
 				'options'   => [
 					'yes' => __( 'Yes', 'raw-addons' ),
@@ -560,6 +575,7 @@ class Slider extends ElementorBase {
 			'autoplay_speed',
 			[
 				'label'       => __( 'Autoplay Speed', 'raw-addons' ),
+				'description' => esc_html__( 'Milliseconds each slide stays before moving to the next.', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 5000,
 				'condition'   => [ 'autoplay' => 'yes' ],
@@ -571,10 +587,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'infinite',
 			[
-				'label'   => __( 'Infinite Loop', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'yes',
-				'options' => [
+				'label'       => __( 'Infinite Loop', 'raw-addons' ),
+				'description' => esc_html__( 'Starts again from the first slide after the last one.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'yes',
+				'options'     => [
 					'yes' => __( 'Yes', 'raw-addons' ),
 					'no'  => __( 'No', 'raw-addons' ),
 				],
@@ -585,6 +602,7 @@ class Slider extends ElementorBase {
 			'speed',
 			[
 				'label'       => __( 'Animation Speed', 'raw-addons' ),
+				'description' => esc_html__( 'Length of the slide transition, in milliseconds.', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 500,
 				'render_type' => 'none',
@@ -603,6 +621,7 @@ class Slider extends ElementorBase {
 			'enable_gallery',
 			[
 				'label'        => esc_html__( 'Enable Gallery?', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows a strip of slide thumbnails; clicking one switches to that slide.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -613,6 +632,7 @@ class Slider extends ElementorBase {
 			'gallery_position',
 			[
 				'label'        => esc_html__( 'Gallery Position', 'raw-addons' ),
+				'description'  => esc_html__( 'Where the thumbnail strip sits; (horizontal) options stack thumbnails vertically.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'options'      => [
 					'left-bottom'    => esc_html__( 'Left Bottom', 'raw-addons' ),
@@ -638,10 +658,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallerySlidesPerView',
 			[
-				'label'     => __( 'Slider per view', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 3,
-				'condition' => [
+				'label'       => __( 'Slider per view', 'raw-addons' ),
+				'description' => esc_html__( 'Number of thumbnails visible at once.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 3,
+				'condition'   => [
 					'enable_gallery' => 'yes',
 				],
 			]
@@ -650,10 +671,11 @@ class Slider extends ElementorBase {
 		$this->add_control(
 			'gallerySpaceBetween',
 			[
-				'label'     => __( 'Space between', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 10,
-				'condition' => [
+				'label'       => __( 'Space between', 'raw-addons' ),
+				'description' => esc_html__( 'Gap between thumbnails, in pixels.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 10,
+				'condition'   => [
 					'enable_gallery' => 'yes',
 				],
 			]
@@ -662,6 +684,7 @@ class Slider extends ElementorBase {
 			'centeredSlides',
 			[
 				'label'        => esc_html__( 'Centered Slides?', 'raw-addons' ),
+				'description'  => esc_html__( 'Keeps the active thumbnail in the middle of the strip.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -674,20 +697,21 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'gallery_offset',
 			[
-				'label'      => esc_html__( 'Offset', 'raw-addons' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => esc_html__( 'Offset', 'raw-addons' ),
+				'description' => esc_html__( 'Space between the thumbnail strip and the slider edges.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => 0,
 						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-swiper-gallery-wrapper' => 'padding: {{SIZE}}{{UNIT}};',
 				],
-				'condition'  => [
+				'condition'   => [
 					'enable_gallery' => 'yes',
 				],
 			]
@@ -718,21 +742,22 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'gallery_img_width',
 			[
-				'label'      => __( 'Slide Width', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'default'    => [
+				'label'       => __( 'Slide Width', 'raw-addons' ),
+				'description' => esc_html__( 'Width of each thumbnail; also sets the strip’s total length.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'default'     => [
 					'unit' => 'px',
 					'size' => 80,
 				],
-				'range'      => [
+				'range'       => [
 					'px' => [
 						'min'  => 30,
 						'max'  => 300,
 						'step' => 1,
 					],
 				],
-				'condition'  => [
+				'condition'   => [
 					'enable_gallery' => 'yes',
 				],
 			]
@@ -1138,21 +1163,22 @@ class Slider extends ElementorBase {
 		$this->add_responsive_control(
 			'arrow_position',
 			[
-				'label'      => __( 'Arrow Position', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Arrow Position', 'raw-addons' ),
+				'description' => esc_html__( 'Distance of the arrows from the slider sides; negative values move them outward.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 300,
 						'max'  => 300,
 						'step' => 5,
 					],
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .elementor-swiper-button-prev' => 'left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .elementor-swiper-button-next' => 'right: {{SIZE}}{{UNIT}};',
 				],
-				'condition'  => [ 'navigation' => [ 'arrows', 'both' ] ],
+				'condition'   => [ 'navigation' => [ 'arrows', 'both' ] ],
 			]
 		);
 
@@ -1352,6 +1378,7 @@ class Slider extends ElementorBase {
 				'split_words_' . $id,
 				[
 					'label'        => esc_html__( 'Split words', 'raw-addons' ),
+					'description'  => esc_html__( 'Animates each letter in turn; HTML formatting in the text is removed.', 'raw-addons' ),
 					'type'         => Controls_Manager::SWITCHER,
 					'label_on'     => __( 'On', 'raw-addons' ),
 					'label_off'    => __( 'Off', 'raw-addons' ),
@@ -1365,6 +1392,7 @@ class Slider extends ElementorBase {
 			'animi_' . $id,
 			[
 				'label'              => sprintf( esc_html__( 'Animation', 'raw-addons' ), $title ),
+				'description'        => esc_html__( 'Entrance animation played each time this slide becomes active.', 'raw-addons' ),
 				'type'               => Controls_Manager::ANIMATION,
 				'frontend_available' => true,
 				'render_type'        => 'template',
@@ -1377,15 +1405,16 @@ class Slider extends ElementorBase {
 			'duration_' . $id,
 			[
 				'label'       => esc_html__( 'Speed', 'raw-addons' ),
+				'description' => esc_html__( 'Animation length; with Split words it is spread across the letters.', 'raw-addons' ),
 				'type'        => Controls_Manager::SELECT,
 				'options'     => [
-					'1250' => esc_html__( 'Default (1250ms)', 'raw-addons' ),
-					'500'  => esc_html__( 'Faster (500ms)', 'raw-addons' ),
+					'1250' => esc_html__( 'Normal (1250ms)', 'raw-addons' ),
+					'500'  => esc_html__( 'Faster (500ms, default)', 'raw-addons' ),
 					'750'  => esc_html__( 'Fast (750ms)', 'raw-addons' ),
 					'1500' => esc_html__( 'Slow (1500ms)', 'raw-addons' ),
 					'2000' => esc_html__( 'Slower (2000ms)', 'raw-addons' ),
 					'3000' => esc_html__( 'Very Slow (3000ms)', 'raw-addons' ),
-					'4000' => esc_html__( '3000ms', 'raw-addons' ),
+					'4000' => esc_html__( '4000ms', 'raw-addons' ),
 					'5000' => esc_html__( '5000ms', 'raw-addons' ),
 				],
 				'render_type' => 'template',
@@ -1398,6 +1427,7 @@ class Slider extends ElementorBase {
 			'delay' . $id,
 			[
 				'label'       => esc_html__( 'Delay', 'raw-addons' ) . ' (ms)',
+				'description' => esc_html__( 'Wait before the animation starts once the slide is active.', 'raw-addons' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => $delay,
 				'min'         => 0,
@@ -1468,7 +1498,7 @@ class Slider extends ElementorBase {
 		if ( $slide['slider_subtitle'] ) :
 			?>
 			<div class="slider_sub_title_wrap raw-addons-animate-wrap">
-				<?php if ( $slide['split_words_title'] !== 'yes' ) : ?>
+				<?php if ( ( $slide['split_words_sub_title'] ?? '' ) !== 'yes' ) : ?>
 					<div class="slider_sub_title slider-content-item <?php echo esc_attr( $sub_title_animation ); ?>"
 						 data-animation="<?php echo esc_attr( $slide['animi_sub_title'] ); ?>">
 						<?php echo wp_kses_post( $slide['slider_subtitle'] ); ?></div>
@@ -1552,15 +1582,17 @@ class Slider extends ElementorBase {
 	}
 
 	protected function slider_button( $slide, $data ) {
-		$btn_link = $slide['slider_link']['url'] ?: '#';
-
 		$btn_animation = ! empty( $slide['animi_button'] ) ? 'has-animation' : '';
 		if ( $data['button_text'] ) :
+			// The slide's own Button Link drives the button's <a>; without one the
+			// button keeps the widget-wide link from Button Settings.
+			if ( ! empty( $slide['slider_link']['url'] ) ) {
+				$data['link'] = $slide['slider_link'];
+			}
 			?>
 			<div class="slider_button_wrap raw-addons-animate-wrap">
 				<div class="slider_button slider-content-item <?php echo esc_attr( $btn_animation ); ?>"
-					 data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>"
-					 href="<?php echo esc_url( $btn_link ); ?>" <?php echo $slide['slider_link']['is_external'] ? ' target="_blank"' : ''; ?><?php echo $slide['slider_link']['nofollow'] ? ' rel="nofollow"' : ''; ?>>
+					 data-animation="<?php echo esc_attr( $slide['animi_button'] ); ?>">
 					<?php $this->traits_btn_render( $data ); ?>
 				</div>
 			</div>
@@ -1590,6 +1622,12 @@ class Slider extends ElementorBase {
 			'direction'         => 'horizontal',
 		];
 
+		// Direction is offered for the Slide effect only, and not for Parallax.
+		$vertical = 'parallax' !== $style && 'slide' === $data['effect'] && 'vertical' === ( $data['direction'] ?? '' );
+		if ( $vertical ) {
+			$swiper_data['direction'] = 'vertical';
+		}
+
 		if ( 'parallax' === $style ) {
 			$swiper_data['parallax']   = true;
 			$swiper_data['touchRatio'] = 0.2;
@@ -1603,7 +1641,8 @@ class Slider extends ElementorBase {
 		if ( 'yes' == $data['autoplay'] ) {
 			$swiper_data['autoplay'] = [
 				'delay'             => $data['autoplay_speed'],
-				'pauseOnMouseEnter' => $data['pause_on_hover'] == 'yes', // 'disableOnInteraction' => $data['pause_on_interaction'] == 'yes' ? true : false,
+				'pauseOnMouseEnter'    => $data['pause_on_hover'] == 'yes',
+				'disableOnInteraction' => 'no' !== ( $data['pause_on_interaction'] ?? 'yes' ),
 			];
 		}
 
@@ -1616,6 +1655,7 @@ class Slider extends ElementorBase {
 			[
 				$data['arrow_visibility'],
 				'slider-style-' . $style,
+				$vertical ? 'slider-direction-vertical' : '',
 			]
 		);
 

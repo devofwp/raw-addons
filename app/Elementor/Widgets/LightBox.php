@@ -78,7 +78,7 @@ class LightBox extends ElementorBase {
 			'trigger_image',
 			[
 				'label'       => esc_html__( 'Trigger Image', 'raw-addons' ),
-				'description' => esc_html__( 'Image visitors click to open the lightbox. Pick one from the media library.', 'raw-addons' ),
+				'description' => esc_html__( 'Image visitors click to open the lightbox. Pick one from the media library; the image size applies to library images only.', 'raw-addons' ),
 				'type'        => Controls_Manager::MEDIA,
 				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
 				'condition'   => [ 'layout' => [ 'layout-1', 'layout-2', 'layout-5', 'layout-8' ] ],

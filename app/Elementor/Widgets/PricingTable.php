@@ -122,6 +122,7 @@ class PricingTable extends ElementorBase {
 			'pricing_icon',
 			[
 				'label'            => __( 'Choose Icon', 'raw-addons' ),
+				'description'      => esc_html__( 'Icon shown at the top of the pricing header.', 'raw-addons' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'icon',
 				'default'          => [
@@ -144,6 +145,7 @@ class PricingTable extends ElementorBase {
 			'enable_badge',
 			[
 				'label'        => __( 'Enable Badge?', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows a ribbon with the Featured Text on the table.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Yes', 'raw-addons' ),
 				'label_off'    => __( 'No', 'raw-addons' ),
@@ -156,6 +158,7 @@ class PricingTable extends ElementorBase {
 			'badge_style',
 			[
 				'label'        => esc_html__( 'Badge Style', 'raw-addons' ),
+				'description'  => esc_html__( 'Where the badge sits and how it is shaped. Applies when the badge is on.', 'raw-addons' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => '4',
 				'options'      => [
@@ -168,6 +171,9 @@ class PricingTable extends ElementorBase {
 				],
 				'prefix_class' => 'badge-style-',
 				'render_type'  => 'template',
+				'condition'    => [
+					'enable_badge' => 'yes',
+				],
 			]
 		);
 
@@ -198,6 +204,7 @@ class PricingTable extends ElementorBase {
 			'currency_symbol',
 			[
 				'label'       => esc_html__( 'Currency Symbol', 'raw-addons' ),
+				'description' => esc_html__( 'Shown before the price. Leave empty to show the price alone.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '$',
 				'label_block' => false,
@@ -218,6 +225,7 @@ class PricingTable extends ElementorBase {
 			'period',
 			[
 				'label'       => esc_html__( 'Period', 'raw-addons' ),
+				'description' => esc_html__( 'Billing period shown after the price. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '/ billed per month',
 				'label_block' => false,
@@ -241,6 +249,7 @@ class PricingTable extends ElementorBase {
 			'feature_info',
 			[
 				'label'       => __( 'Infor Tooltip', 'raw-addons' ),
+				'description' => esc_html__( 'Extra details shown in a tooltip when the feature is hovered.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
 			]
@@ -263,10 +272,11 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'list_icon_color',
 			[
-				'label'     => __( 'Icon Color', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
+				'label'       => __( 'Icon Color', 'raw-addons' ),
+				'description' => esc_html__( 'Icon colour for this feature only; overrides the list’s icon colour.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::COLOR,
+				'default'     => '',
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists {{CURRENT_ITEM}} i'        => 'color: {{VALUE}}',
 					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists {{CURRENT_ITEM}} svg path' => 'fill: {{VALUE}}',
 				],
@@ -276,10 +286,11 @@ class PricingTable extends ElementorBase {
 		$repeater->add_control(
 			'list_title_color',
 			[
-				'label'     => __( 'Title Color', 'raw-addons' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
+				'label'       => __( 'Title Color', 'raw-addons' ),
+				'description' => esc_html__( 'Text colour for this feature only; overrides the list’s text colour.', 'raw-addons' ),
+				'type'        => \Elementor\Controls_Manager::COLOR,
+				'default'     => '',
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists {{CURRENT_ITEM}} .list-item' => 'color: {{VALUE}}',
 				],
 			]
@@ -289,6 +300,7 @@ class PricingTable extends ElementorBase {
 			'faature_list_title',
 			[
 				'label'       => __( 'Feature List Title', 'raw-addons' ),
+				'description' => esc_html__( 'Heading shown above the feature list. Leave empty to hide it.', 'raw-addons' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => __( 'Features', 'raw-addons' ),
 				'label_block' => true,
@@ -341,6 +353,7 @@ class PricingTable extends ElementorBase {
 			'info',
 			[
 				'label'       => esc_html__( 'Bottom Information', 'raw-addons' ),
+				'description' => esc_html__( 'Small note shown below the button.', 'raw-addons' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '*It is a long established fact that a reader will be distracted by the readable',
 				'label_block' => false,
@@ -391,10 +404,11 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__( 'Title Tag', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h3',
-				'options' => [
+				'label'       => esc_html__( 'Title Tag', 'raw-addons' ),
+				'description' => esc_html__( 'HTML tag for the plan title; matters for SEO, not visual size.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'h3',
+				'options'     => [
 					'h1' => esc_html__( 'H1', 'raw-addons' ),
 					'h2' => esc_html__( 'H2', 'raw-addons' ),
 					'h3' => esc_html__( 'H3', 'raw-addons' ),
@@ -715,6 +729,7 @@ class PricingTable extends ElementorBase {
 			'border_enable',
 			[
 				'label'        => esc_html__( 'Enable Border', 'raw-addons' ),
+				'description'  => esc_html__( 'Draws a line between feature list items.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
@@ -762,7 +777,7 @@ class PricingTable extends ElementorBase {
 				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-pricing-box .list-item' => 'color: {{VALUE}}',
 				],
-				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
+				'description' => esc_html__( 'Used for items that have no colour of their own set in the list.', 'raw-addons' ),
 			]
 		);
 		$this->add_control(
@@ -786,7 +801,7 @@ class PricingTable extends ElementorBase {
 					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists i'        => 'color: {{VALUE}}',
 					'{{WRAPPER}} .raw-addons-pricing-box .feature-lists svg path' => 'fill: {{VALUE}}',
 				],
-				'description' => esc_html__( 'This color will work if you don\'t set color from the list', 'raw-addons' ),
+				'description' => esc_html__( 'Used for items that have no colour of their own set in the list.', 'raw-addons' ),
 			]
 		);
 
@@ -903,6 +918,7 @@ class PricingTable extends ElementorBase {
 			'enable_icon_move',
 			[
 				'label'        => esc_html__( 'Move Icon?', 'raw-addons' ),
+				'description'  => esc_html__( 'Takes the icon out of the header flow so X and Y Position can place it.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => false,
 				'return_value' => 'yes',
@@ -1396,21 +1412,22 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'box_up',
 			[
-				'label'      => __( 'Translate Y', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Translate Y', 'raw-addons' ),
+				'description' => esc_html__( 'Shifts the whole box up or down. Negative values move it up.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 50,
 						'max'  => 50,
 						'step' => 1,
 					],
 				],
-				'default'    => [
+				'default'     => [
 					'unit' => 'px',
 					'size' => '',
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-pricing-box' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]
@@ -1461,21 +1478,22 @@ class PricingTable extends ElementorBase {
 		$this->add_control(
 			'box_up_hover',
 			[
-				'label'      => __( 'Translate Y on Hover', 'raw-addons' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range'      => [
+				'label'       => __( 'Translate Y on Hover', 'raw-addons' ),
+				'description' => esc_html__( 'Shifts the box up or down on hover. Negative values lift it.', 'raw-addons' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
 					'px' => [
 						'min'  => - 50,
 						'max'  => 50,
 						'step' => 1,
 					],
 				],
-				'default'    => [
+				'default'     => [
 					'unit' => 'px',
 					'size' => '',
 				],
-				'selectors'  => [
+				'selectors'   => [
 					'{{WRAPPER}} .raw-addons-pricing-box:hover' => 'transform: translateY( {{SIZE}}{{UNIT}} );',
 				],
 			]

@@ -23,6 +23,7 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
     &.bn-fixed-top {
         position: fixed;
+        z-index: 999;
         left: 0;
         right: 0;
         top: 0;
@@ -30,9 +31,16 @@ $tickerSecondary: var(--ticker-secondary-color, $secondary_color);
 
     &.bn-fixed-bottom {
         position: fixed;
+        z-index: 999;
         left: 0;
         right: 0;
         bottom: 0;
+    }
+
+    // Never pin the bar inside the Elementor editor canvas.
+    .elementor-editor-active &.bn-fixed-top,
+    .elementor-editor-active &.bn-fixed-bottom {
+        position: relative;
     }
 
     .ticker-label {

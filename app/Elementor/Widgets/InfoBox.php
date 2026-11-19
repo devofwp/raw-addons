@@ -325,7 +325,7 @@ class InfoBox extends ElementorBase {
 						'icon'  => 'eicon-align-end-v',
 					],
 				],
-				'prefix_class' => 'icon-position-',
+				'prefix_class' => 'icon-h-align-',
 				'toggle'       => true,
 				'condition'    => [
 					'icon_position' => [ 'left', 'right' ],
@@ -814,7 +814,8 @@ class InfoBox extends ElementorBase {
 				'selectors'   => [
 					'{{WRAPPER}}.icon-position-right .icon-holder'              => 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.icon-position-left .icon-holder'               => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.icon-position-top .icon-holder'                => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.icon-position-center .icon-holder'             => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.icon-position-bottom .icon-holder'             => 'margin-top: {{SIZE}}{{UNIT}};',
 					'(mobile){{WRAPPER}} .raw-addons-info-box-wrapper .icon-holder' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -865,10 +866,11 @@ class InfoBox extends ElementorBase {
 		$this->add_control(
 			'hover_animation',
 			[
-				'label'        => esc_html__( 'Hover Animation', 'raw-addons' ),
-				'type'         => Controls_Manager::SELECT2,
-				'options'      => Fns::el_animation(),
-				'prefix_class' => 'raw-addons-animation-',
+				'label'       => esc_html__( 'Hover Animation', 'raw-addons' ),
+				'description' => esc_html__( 'Animates the image when the mouse moves over it.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT2,
+				'options'     => Fns::el_animation(),
+				'render_type' => 'template',
 			]
 		);
 
@@ -1335,6 +1337,21 @@ class InfoBox extends ElementorBase {
 	 */
 	protected function render() {
 		$data = $this->get_settings();
+
+		// Hover Animation: Elementor's own hover classes (and their stylesheet), or this plugin's slide effects.
+		$data['image_hover_class'] = '';
+		$animation                 = ! empty( $data['hover_animation'] ) ? sanitize_key( $data['hover_animation'] ) : '';
+		if ( $animation ) {
+			if ( in_array( $animation, [ 'toptobottom', 'bottomtotop', 'lefttoright', 'righttoleft' ], true ) ) {
+				$data['image_hover_class'] = 'raw-addons-hover-' . $animation;
+			} else {
+				$data['image_hover_class'] = 'elementor-animation-' . $animation;
+				if ( isset( \Elementor\Plugin::$instance->assets_loader ) && method_exists( \Elementor\Plugin::$instance->assets_loader, 'enable_assets' ) ) {
+					\Elementor\Plugin::$instance->assets_loader->enable_assets( [ 'styles' => [ 'e-animation-' . $animation ] ] );
+				}
+			}
+		}
+
 		Fns::get_template( "elementor/info-box/{$data['layout']}", $data );
 	}
 }

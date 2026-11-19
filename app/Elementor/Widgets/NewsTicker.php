@@ -134,8 +134,9 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'effect',
 			[
-				'label'   => esc_html__( 'Effect', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Effect', 'raw-addons' ),
+				'description' => esc_html__( 'How headlines change. Slide effects move in the named direction; Typography types each title; Scroll runs all headlines across the bar.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
 				'options' => [
 					'slide-left'  => esc_html__( 'Slide Left', 'raw-addons' ),
 					'slide-down'  => esc_html__( 'Slide Down', 'raw-addons' ),
@@ -152,8 +153,9 @@ class NewsTicker extends ElementorBase {
 		$this->add_control(
 			'position',
 			[
-				'label'   => esc_html__( 'Position', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Position', 'raw-addons' ),
+				'description' => esc_html__( 'Fixed Top/Bottom pins the bar to the browser window on the live page. The editor keeps it in place so you can still edit it.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
 				'options' => [
 					''             => esc_html__( 'Default', 'raw-addons' ),
 					'fixed-top'    => esc_html__( 'Fixed Top', 'raw-addons' ),
@@ -168,6 +170,7 @@ class NewsTicker extends ElementorBase {
 			'custom_pos_popover',
 			[
 				'label'        => esc_html__( 'Custom Position', 'raw-addons' ),
+				'description'  => esc_html__( 'Offsets of the fixed bar from the window edges, in %. Applied on the live page only.', 'raw-addons' ),
 				'type'         => \Elementor\Controls_Manager::POPOVER_TOGGLE,
 				'label_off'    => esc_html__( 'Default', 'raw-addons' ),
 				'label_on'     => esc_html__( 'Custom', 'raw-addons' ),
@@ -195,7 +198,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-breaking-news-ticker' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-top, {{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-bottom' => 'left: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -213,7 +216,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-breaking-news-ticker' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-top, {{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-bottom' => 'top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -231,7 +234,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-breaking-news-ticker' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-top, {{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-bottom' => 'right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -248,7 +251,7 @@ class NewsTicker extends ElementorBase {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .raw-addons-breaking-news-ticker' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-top, {{WRAPPER}} .raw-addons-breaking-news-ticker.bn-fixed-bottom' => 'bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -946,6 +949,14 @@ class NewsTicker extends ElementorBase {
 		];
 
 		$sendData['ticker_obj'] = $ticker_obj;
+		// Fixed Top/Bottom pin the bar to the window — only on the live page,
+		// never inside the editor canvas where it would cover the page.
+		$sendData['fixed_class'] = '';
+		if ( in_array( $ticker_obj['position'], [ 'fixed-top', 'fixed-bottom' ], true )
+			&& ! \Elementor\Plugin::$instance->editor->is_edit_mode()
+			&& ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			$sendData['fixed_class'] = 'bn-' . $ticker_obj['position'];
+		}
 		$sendData['query']      = $query;
 
 		Fns::get_template( "elementor/news-ticker/style-1", $sendData );

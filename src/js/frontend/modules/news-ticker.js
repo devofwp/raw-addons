@@ -3,7 +3,9 @@
  * Replaces the old breakingNews jQuery plugin dependency.
  *
  * Data schema (from data-newsticker attribute):
- *   { direction: 'ltr'|'rtl', effect: ''|'fade'|'slide', height: 30 }
+ *   { direction: 'ltr'|'rtl', height: 30,
+ *     effect: 'slide-left'|'slide-right'|'slide-up'|'slide-down'|'fade'|'typography'|'scroll'
+ *             (legacy ''|'slide' = the old vertical slide) }
  */
 
 const TICKER_BOUND = '__rawTickerBound';
@@ -46,52 +48,131 @@ function initTicker( el ) {
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver( layout ) : null;
     if ( resizeObserver ) resizeObserver.observe( el );
 
-    // Position all items absolutely inside the container.
-    items.forEach( ( item, i ) => {
-        item.style.position = 'absolute';
-        item.style.width    = '100%';
-        item.style.top      = '0';
-        item.style.opacity  = i === 0 ? '1' : '0';
-        if ( effect === 'slide' ) {
-            item.style.transform = i === 0 ? 'translateY(0)' : ( direction === 'rtl' ? 'translateY(-100%)' : 'translateY(100%)' );
-        }
-        item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-    } );
+    // Off-screen positions per slide effect: [ incoming-from, outgoing-to ].
+    // `slide` / empty are the values saved before the directional options
+    // existed — keep their old vertical behaviour.
+    const SLIDES = {
+        'slide-left':  [ 'translateX(100%)', 'translateX(-100%)' ],
+        'slide-right': [ 'translateX(-100%)', 'translateX(100%)' ],
+        'slide-up':    [ 'translateY(100%)', 'translateY(-100%)' ],
+        'slide-down':  [ 'translateY(-100%)', 'translateY(100%)' ],
+        'slide':       rtl ? [ 'translateY(100%)', 'translateY(-100%)' ] : [ 'translateY(-100%)', 'translateY(100%)' ],
+    };
+    const slide  = SLIDES[ effect ] || null;
+    const scroll = effect === 'scroll';
+    const typing = effect === 'typography';
+    const ul     = newsWrap.querySelector( 'ul' );
+
+    let paused  = false;
+    let hovered = false;
+
+    if ( scroll ) {
+        // Continuous marquee: every item in one row moving across the bar.
+        ul.style.display    = 'flex';
+        ul.style.width      = 'max-content';
+        ul.style.whiteSpace = 'nowrap';
+        ul.style[ rtl ? 'right' : 'left' ] = '0';
+        if ( rtl ) ul.style.left = 'auto';
+        items.forEach( ( item ) => {
+            item.style.position = 'relative';
+            item.style.width    = 'auto';
+            item.style.opacity  = '1';
+            item.style.flex     = '0 0 auto';
+            item.style.paddingInlineEnd = '30px';
+        } );
+    } else {
+        // Position all items absolutely inside the container.
+        items.forEach( ( item, i ) => {
+            item.style.position = 'absolute';
+            item.style.width    = '100%';
+            item.style.top      = '0';
+            item.style.opacity  = i === 0 ? '1' : '0';
+            if ( slide ) {
+                item.style.transform = i === 0 ? 'none' : slide[ 0 ];
+            }
+            item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        } );
+    }
 
     // The stylesheet hides the ticker until it has been laid out.
     el.classList.add( 'is-ready' );
 
-    let current = 0;
-    let paused  = false;
+    // Typography effect: type the incoming title one character at a time.
+    let typeTimer = null;
+    function typeTitle( item ) {
+        clearInterval( typeTimer );
+        const title = item.querySelector( '.title' );
+        if ( ! title ) return;
+        if ( title.dataset.fullText === undefined ) title.dataset.fullText = title.textContent;
+        const full = title.dataset.fullText;
+        let n = 0;
+        title.textContent = '';
+        typeTimer = setInterval( () => {
+            n++;
+            title.textContent = full.slice( 0, n );
+            if ( n >= full.length ) clearInterval( typeTimer );
+        }, 40 );
+    }
 
-    function showNext( delta ) {
+    let current = 0;
+
+    let showNext = function ( delta ) {
         const prev = current;
         current = ( current + delta + items.length ) % items.length;
+        if ( prev === current ) return;
 
         // Hide previous.
-        items[ prev ].style.opacity   = '0';
-        if ( effect === 'slide' ) {
-            items[ prev ].style.transform = direction === 'rtl' ? 'translateY(-100%)' : 'translateY(100%)';
-        }
-
-        // Prepare incoming from opposite side.
-        if ( effect === 'slide' ) {
+        items[ prev ].style.opacity = '0';
+        if ( slide ) {
+            items[ prev ].style.transform = delta < 0 ? slide[ 0 ] : slide[ 1 ];
+            // Prepare incoming on the side it enters from (reversed for "previous").
             items[ current ].style.transition = 'none';
-            items[ current ].style.transform  = direction === 'rtl' ? 'translateY(100%)' : 'translateY(-100%)';
+            items[ current ].style.transform  = delta < 0 ? slide[ 1 ] : slide[ 0 ];
             // Trigger reflow so the transition fires.
             items[ current ].getBoundingClientRect(); // eslint-disable-line
             items[ current ].style.transition = 'opacity 0.4s ease, transform 0.4s ease';
         }
 
-        items[ current ].style.opacity   = '1';
-        if ( effect === 'slide' ) {
-            items[ current ].style.transform = 'translateY(0)';
+        items[ current ].style.opacity = '1';
+        if ( slide ) {
+            items[ current ].style.transform = 'none';
         }
-    }
+        if ( typing ) typeTitle( items[ current ] );
+    };
 
-    const interval = setInterval( () => {
-        if ( ! paused ) showNext( 1 );
-    }, 4000 );
+    let interval = null;
+    let frame    = null;
+    let offset   = 0;
+
+    if ( scroll ) {
+        // px per second; RTL moves the other way.
+        const speed = 60;
+        let last    = null;
+        offset      = newsWrap.clientWidth;
+        const tick  = ( now ) => {
+            if ( last !== null && ! paused && ! hovered ) {
+                offset -= ( speed * ( now - last ) ) / 1000;
+                if ( offset < -ul.scrollWidth ) offset = newsWrap.clientWidth;
+            }
+            last = now;
+            ul.style.transform = `translateX(${ rtl ? -offset : offset }px)`;
+            frame = requestAnimationFrame( tick );
+        };
+        frame = requestAnimationFrame( tick );
+        newsWrap.addEventListener( 'mouseenter', () => { hovered = true; } );
+        newsWrap.addEventListener( 'mouseleave', () => { hovered = false; } );
+        // Buttons nudge the row instead of switching items.
+        showNext = ( delta ) => {
+            offset -= delta * 150;
+            if ( offset < -ul.scrollWidth ) offset = newsWrap.clientWidth;
+            if ( offset > newsWrap.clientWidth ) offset = -ul.scrollWidth;
+        };
+    } else {
+        if ( typing ) typeTitle( items[ 0 ] );
+        interval = setInterval( () => {
+            if ( ! paused ) showNext( 1 );
+        }, 4000 );
+    }
 
     // Controls.
     const prevBtn  = el.querySelector( '.bn-prev' )?.closest( 'button' );
@@ -115,6 +196,8 @@ function initTicker( el ) {
     const observer = new MutationObserver( () => {
         if ( ! document.contains( el ) ) {
             clearInterval( interval );
+            clearInterval( typeTimer );
+            if ( frame ) cancelAnimationFrame( frame );
             observer.disconnect();
             if ( resizeObserver ) resizeObserver.disconnect();
         }

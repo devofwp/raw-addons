@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 
 use RawAddons\Helper\Fns;
 use Elementor\Icons_Manager;
-$thumbnail_size = 'full';
+$thumbnail_size = ! empty( $thumbnail_size ) ? $thumbnail_size : 'full';
 ?>
 
 <div class="raw-addons-info-box-wrapper <?php echo esc_attr( $layout )?>">
@@ -40,7 +40,7 @@ $thumbnail_size = 'full';
 		<header class="icon-holder">
 				<?php
 				if ( 'image' == $icon_type ) {
-					echo "<div class='img-wrap animate-trigger'>";
+					echo '<div class="' . esc_attr( trim( 'img-wrap animate-trigger ' . ( $image_hover_class ?? '' ) ) ) . '">';
 					echo wp_get_attachment_image( $image['id'], $thumbnail_size );
 					echo '</div>';
 				} else {

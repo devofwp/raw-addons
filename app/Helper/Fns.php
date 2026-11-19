@@ -487,7 +487,8 @@ class Fns {
 	public static function grid_column( $data ) {
 		$default = [ '4', '6', '12' ];
 
-		if ( in_array( $data['layout'], [ 'list-1', 'list-2', 'list-3' ] ) ) {
+		// list-1/2/3: post grid layouts; list/list-2: Projects layouts.
+		if ( in_array( $data['layout'] ?? '', [ 'list', 'list-1', 'list-2', 'list-3' ], true ) ) {
 			$default = [ '12', '12', '12' ];
 		}
 
@@ -706,6 +707,12 @@ class Fns {
 			$args['order'] = $data['order'];
 		}
 
+		$meta_key = self::orderby_meta_key( $data );
+		if ( $meta_key ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			$args['meta_key'] = $meta_key;
+		}
+
 		if ( ! empty( $data['post_id'] ) ) {
 			$args['post__in'] = $data['post_id'];
 		}
@@ -742,6 +749,23 @@ class Fns {
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Meta key for "Order by: Meta value / Meta value number".
+	 *
+	 * WP_Query needs a meta_key to sort by a meta value; without one it ignores the order.
+	 *
+	 * @param array $data Widget settings.
+	 *
+	 * @return string Sanitized meta key, or '' when the order does not use one.
+	 */
+	public static function orderby_meta_key( $data ) {
+		if ( ! in_array( $data['orderby'] ?? '', [ 'meta_value', 'meta_value_num' ], true ) || empty( $data['orderby_meta_key'] ) || ! is_string( $data['orderby_meta_key'] ) ) {
+			return '';
+		}
+
+		return sanitize_text_field( wp_unslash( $data['orderby_meta_key'] ) );
 	}
 
 	public static function raw_addons_get_users() {
@@ -1290,7 +1314,8 @@ class Fns {
 
 		$meta_order = ! empty( $post_meta['meta_ordering'] ) ? wp_list_pluck( $post_meta['meta_ordering'], 'meta_name' ) : [];
 		PostMeta::get_meta( $post_type, [
-			'author_avatar' => $post_meta['author_avatar'] === 'on',
+			// The switcher saves 'yes'; 'on' kept for settings saved by older versions.
+			'author_avatar' => in_array( $post_meta['author_avatar'] ?? '', [ 'yes', 'on' ], true ),
 			'meta_ordering' => $meta_order,
 			'general_meta'  => $post_meta['general_meta'],
 			'taxonomy_meta' => $post_meta['taxonomy_meta'],

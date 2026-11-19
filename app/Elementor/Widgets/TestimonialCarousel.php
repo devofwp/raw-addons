@@ -55,10 +55,11 @@ class TestimonialCarousel extends ElementorBase {
 		$this->add_control(
 			'layout',
 			[
-				'label'   => esc_html__( 'Card Style', 'raw-addons' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'layout-1',
-				'options' => [
+				'label'       => esc_html__( 'Card Style', 'raw-addons' ),
+				'description' => esc_html__( 'Switches between ten preset card designs; Style 10 also shows company logos.', 'raw-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'layout-1',
+				'options'     => [
 					'layout-1'  => esc_html__( 'Style 1 — Classic Quote Card', 'raw-addons' ),
 					'layout-2'  => esc_html__( 'Style 2 — Avatar Left', 'raw-addons' ),
 					'layout-3'  => esc_html__( 'Style 3 — Large Quote Mark', 'raw-addons' ),
@@ -105,16 +106,18 @@ class TestimonialCarousel extends ElementorBase {
 		$repeater->add_control(
 			'company',
 			[
-				'label' => esc_html__( 'Company', 'raw-addons' ),
-				'type'  => Controls_Manager::TEXT,
+				'label'       => esc_html__( 'Company', 'raw-addons' ),
+				'description' => esc_html__( 'Shown after the role, separated by a comma.', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
 			]
 		);
 
 		$repeater->add_control(
 			'company_logo',
 			[
-				'label' => esc_html__( 'Company Logo', 'raw-addons' ),
-				'type'  => Controls_Manager::MEDIA,
+				'label'       => esc_html__( 'Company Logo', 'raw-addons' ),
+				'description' => esc_html__( 'Shown only in Style 10 — Company Logo.', 'raw-addons' ),
+				'type'        => Controls_Manager::MEDIA,
 			]
 		);
 
@@ -172,6 +175,7 @@ class TestimonialCarousel extends ElementorBase {
 			'show_rating',
 			[
 				'label'        => esc_html__( 'Show Rating Stars', 'raw-addons' ),
+				'description'  => esc_html__( 'Shows each testimonial’s star rating above the quote.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -192,6 +196,7 @@ class TestimonialCarousel extends ElementorBase {
 			'slides_per_view',
 			[
 				'label'          => esc_html__( 'Slides Per View', 'raw-addons' ),
+				'description'    => esc_html__( 'Number of cards visible at once on this screen size.', 'raw-addons' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => '2',
 				'tablet_default' => '1',
@@ -215,6 +220,7 @@ class TestimonialCarousel extends ElementorBase {
 			'loop',
 			[
 				'label'        => esc_html__( 'Loop', 'raw-addons' ),
+				'description'  => esc_html__( 'Starts again from the first card after the last one.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -225,6 +231,7 @@ class TestimonialCarousel extends ElementorBase {
 			'autoplay',
 			[
 				'label'        => esc_html__( 'Autoplay', 'raw-addons' ),
+				'description'  => esc_html__( 'Moves to the next card on its own.', 'raw-addons' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -234,12 +241,13 @@ class TestimonialCarousel extends ElementorBase {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label'     => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 4000,
-				'min'       => 1000,
-				'max'       => 10000,
-				'condition' => [ 'autoplay' => 'yes' ],
+				'label'       => esc_html__( 'Autoplay Delay (ms)', 'raw-addons' ),
+				'description' => esc_html__( 'Milliseconds each card stays before the next one, from 1000 to 10000.', 'raw-addons' ),
+				'type'        => Controls_Manager::NUMBER,
+				'default'     => 4000,
+				'min'         => 1000,
+				'max'         => 10000,
+				'condition'   => [ 'autoplay' => 'yes' ],
 			]
 		);
 

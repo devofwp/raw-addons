@@ -19,6 +19,14 @@ defined( 'ABSPATH' ) || exit;
 
 $end        = (float) ( $number_end ?? 0 );
 $start      = (float) ( $number_start ?? 0 );
+
+// Keep as many decimals as the user typed (start or target), e.g. 4.5 → 1 decimal.
+$decimals = 0;
+foreach ( [ $number_end ?? '', $number_start ?? '' ] as $ff_raw ) {
+	if ( is_numeric( $ff_raw ) && preg_match( '/\.(\d+)$/', (string) $ff_raw, $ff_m ) ) {
+		$decimals = max( $decimals, min( 6, strlen( $ff_m[1] ) ) );
+	}
+}
 $prefix     = $number_prefix ?? '';
 $suffix     = $number_suffix ?? '';
 $sep        = 'yes' === ( $separator ?? '' );
@@ -31,7 +39,11 @@ $cfg = wp_json_encode( [
 	'end'       => $end,
 	'duration'  => $dur,
 	'separator' => $sep,
+	'decimals'  => $decimals,
 ] );
+
+// First paint before the JS runs: same decimals, thousands separator only when it is on.
+$start_text = number_format( $start, $decimals, '.', $sep ? ',' : '' );
 
 $has_icon = ! empty( $icon['value'] );
 ?>
@@ -53,7 +65,7 @@ $has_icon = ! empty( $icon['value'] );
 				<div class="ff-ring-inner">
 					<div class="ff-number-row">
 						<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
-						<span class="ff-number" aria-live="polite"><?php echo esc_html( number_format( $start ) ); ?></span>
+						<span class="ff-number" aria-live="polite"><?php echo esc_html( $start_text ); ?></span>
 						<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 					</div>
 				</div>
@@ -71,7 +83,7 @@ $has_icon = ! empty( $icon['value'] );
 				<span class="ff-terminal-prompt" aria-hidden="true">$ count</span>
 				<div class="ff-number-row">
 					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
-					<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+					<span class="ff-number"><?php echo esc_html( $start_text ); ?></span>
 					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 				</div>
 				<?php if ( ! empty( $label ) ) : ?>
@@ -87,7 +99,7 @@ $has_icon = ! empty( $icon['value'] );
 			<div class="ff-inline-body">
 				<div class="ff-number-row">
 					<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
-					<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+					<span class="ff-number"><?php echo esc_html( $start_text ); ?></span>
 					<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 				</div>
 				<?php if ( ! empty( $label ) ) : ?>
@@ -102,7 +114,7 @@ $has_icon = ! empty( $icon['value'] );
 			<?php endif; ?>
 			<div class="ff-number-row">
 				<?php if ( $prefix ) : ?><span class="ff-prefix"><?php echo esc_html( $prefix ); ?></span><?php endif; ?>
-				<span class="ff-number"><?php echo esc_html( number_format( $start ) ); ?></span>
+				<span class="ff-number"><?php echo esc_html( $start_text ); ?></span>
 				<?php if ( $suffix ) : ?><span class="ff-suffix"><?php echo esc_html( $suffix ); ?></span><?php endif; ?>
 			</div>
 			<?php if ( ! empty( $label ) ) : ?>

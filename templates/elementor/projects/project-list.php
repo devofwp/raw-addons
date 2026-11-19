@@ -37,7 +37,7 @@ use Elementor\Icons_Manager;
 	<div class="content-wrapper">
 		<header class="content-header">
 			<?php
-			if ( $separate_meta_visibility ) {
+			if ( ! empty( $separate_meta_visibility ) ) {
 				Fns::separate_meta();
 				$force_exclude = true;
 			}
@@ -49,19 +49,25 @@ use Elementor\Icons_Manager;
 
 		if ( $meta_visibility ) {
 			$args = [
-				'force_exclude' => $force_exclude,
+				'force_exclude' => $force_exclude ?? false,
 				'author_avatar'   => $meta_author,
 			];
 			if ( ! empty( $meta_list ) ) {
-				$args['include'] = $meta_list;
+				$args['general_meta'] = $meta_list;
 			}
 			PostMeta::get_meta( 'raw-addons-project', $args );
 		}
 
 		if ( $excerpt_visibility ) : ?>
-			<div class="post-content">
-				<?php Fns::entry_content( $content_limit ) ?>
-			</div>
+			<?php
+			// entry_content() prints its own .post-content wrapper.
+			Fns::entry_content( [
+				'excerpt_visibility' => 'on',
+				'content_limit'      => absint( $content_limit ) ?: 55,
+				'excerpt_more'       => '...',
+				'excerpt_type'       => 'plain',
+			] );
+			?>
 		<?php endif; ?>
 
 		<?php

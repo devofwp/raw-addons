@@ -79,7 +79,7 @@ class PostQuery {
 		$args      = [
 			'post_type'      => $post_type,
 			'post_status'    => 'publish',
-			'posts_per_page' => (int) self::$data['post_limit'] ?? 6,
+			'posts_per_page' => (int) ( self::$data['post_limit'] ?? 6 ),
 		];
 
 		self::add_tax_query( $args );
@@ -199,6 +199,12 @@ class PostQuery {
 			if ( ! empty( self::$data[ $key ] ) ) {
 				$args[ $arg_key ] = self::$data[ $key ];
 			}
+		}
+
+		$meta_key = Fns::orderby_meta_key( self::$data );
+		if ( $meta_key ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			$args['meta_key'] = $meta_key;
 		}
 
 		if ( 'on' === ( self::$data['ignore_sticky_posts'] ?? '' ) ) {

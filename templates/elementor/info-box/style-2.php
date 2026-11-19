@@ -40,7 +40,7 @@ use Elementor\Icons_Manager;
         <header class="icon-holder">
 			<?php
 			if ( 'image' == $icon_type ) {
-				echo "<div class='img-wrap animate-trigger'>";
+				echo '<div class="' . esc_attr( trim( 'img-wrap animate-trigger ' . ( $image_hover_class ?? '' ) ) ) . '">';
 				echo wp_get_attachment_image( $image['id'], $thumbnail_size );
 				echo '</div>';
 			} else {

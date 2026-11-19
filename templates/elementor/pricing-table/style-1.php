@@ -22,6 +22,7 @@
  * @var $currency_symbol ;
  * @var $item ;
  * @var $info ;
+ * @var $faature_list_title ;
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -55,6 +56,9 @@ use Elementor\Icons_Manager;
 </div>
 
 <div class="feature-lists">
+	<?php if ( ! empty( $faature_list_title ) ) : // the setting id is misspelled on purpose: saved pages use it ?>
+		<div class="feature-list-title"><?php echo esc_html( $faature_list_title ); ?></div>
+	<?php endif; ?>
 	<ul>
 		<?php
 		foreach ( $list as $item ) {
@@ -86,6 +90,8 @@ use Elementor\Icons_Manager;
 		?>
 	</a>
 
-	<div class="footer-text"><?php echo esc_html( $info ); ?></div>
+	<?php if ( ! empty( $info ) ) : ?>
+		<div class="footer-text"><?php echo esc_html( $info ); ?></div>
+	<?php endif; ?>
 </footer>
 
