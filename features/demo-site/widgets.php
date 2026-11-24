@@ -57,7 +57,7 @@ foreach ( $catalog as $short => $w ) {
 		$elements[] = rd_variant_block( $w, $n, $labels[ $n ], array_merge( $base, $settings ), ! empty( $o['dark'] ), rd_variant_needs_pro( $widget, $w, $settings ) );
 	}
 	if ( ! empty( $o['note'] ) ) {
-		array_splice( $elements, 2, 0, [ rd_section( 'rd-note-band', [ rd_html( '<div class="rd-note"><i class="lucide-info" aria-hidden="true"></i><p>' . $o['note'] . '</p></div>' ) ] ) ] );
+		array_splice( $elements, 2, 0, [ rd_note_band( $o['note'] ) ] );
 	}
 	$elements[] = rd_howto();
 	$elements[] = rd_related( $w, $catalog );
@@ -77,40 +77,67 @@ update_option( 'rd_catalog', $catalog );
  * /widgets/ index
  * ------------------------------------------------------------------------- */
 
-$total = count( $catalog );
-$pro   = count( array_filter( $catalog, static fn( $x ) => $x['pro'] ) );
-$hero  = '<div class="rd-ihero"><div class="rd-kicker is-light">The widget library</div><h1 class="rd-h1">' . $total . ' widgets. Every style ready to copy.</h1>'
-	. '<p class="rd-lead">' . ( $total - $pro ) . ' free and ' . $pro . ' Pro widgets for Elementor, in ' . count( rd_categories() ) . ' groups. Open one to see all its styles, then copy the one you like straight into your site.</p>'
-	. '<label class="rd-search"><i class="lucide-search" aria-hidden="true"></i><input type="search" placeholder="Search widgets, e.g. pricing, slider, cart" data-rd-search aria-label="Search widgets"><kbd>/</kbd></label></div>';
-$chips = '<button type="button" class="is-active" data-rd-filter="all">All <span>' . $total . '</span></button>';
+$total  = count( $catalog );
+$pro    = count( array_filter( $catalog, static fn( $x ) => $x['pro'] ) );
+$groups = [];
 foreach ( rd_categories() as $slug => $c ) {
-	$n = count( array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug ) );
-	if ( $n ) {
-		$chips .= '<button type="button" data-rd-filter="' . esc_attr( $slug ) . '">' . esc_html( $c[0] ) . ' <span>' . $n . '</span></button>';
+	if ( array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug ) ) {
+		$groups[] = rd_row( [ 'slug' => $slug, 'title' => $c[0], 'description' => $c[3], 'icon' => rd_ico( $c[1] ), 'color' => $c[2] ] );
 	}
 }
-$tiers   = '<div class="rd-tiers" role="group" aria-label="Plan"><button type="button" class="is-active" data-rd-tier="all">All</button><button type="button" data-rd-tier="free">Free</button><button type="button" data-rd-tier="pro">Pro</button></div>';
-$groups  = '';
-foreach ( rd_categories() as $slug => $c ) {
-	$list = array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug );
-	if ( ! $list ) {
-		continue;
-	}
-	$groups .= '<section class="rd-group" id="' . esc_attr( $slug ) . '" data-group="' . esc_attr( $slug ) . '" style="--rd-cat:' . esc_attr( $c[2] ) . '"><header class="rd-group-head"><span class="rd-group-icon"><i class="lucide-' . esc_attr( $c[1] ) . '" aria-hidden="true"></i></span><div><h2>' . esc_html( $c[0] ) . '</h2><p>' . esc_html( $c[3] ) . '</p></div><span class="rd-group-count">' . count( $list ) . '</span></header><div class="rd-wgrid">';
-	foreach ( $list as $x ) {
-		$groups .= rd_widget_card( $x );
-	}
-	$groups .= '</div></section>';
-}
-$groups .= '<p class="rd-empty" hidden>No widget matches that search. Try a shorter word.</p>';
+// Cards in category order (the catalog is already sorted by category, then title).
+$cards = array_map( 'rd_card_item', array_values( $catalog ) );
 
 rd_save_page(
 	'widgets',
 	'Widgets',
 	[
-		rd_section( 'rd-band is-ink rd-ihero-band', [ rd_html( $hero ) ] ),
-		rd_section( 'rd-filterbar-band', [ rd_html( '<div class="rd-filterbar"><div class="rd-chips">' . $chips . '</div>' . $tiers . '</div>' ) ] ),
-		rd_section( 'rd-band rd-index-band', [ rd_html( '<div class="rd-index">' . $groups . '</div>' ) ] ),
+		rd_band(
+			'glow',
+			[
+				rd_kit(
+					'hero-banner',
+					[
+						'pill_text'   => '',
+						'kicker'      => 'The widget library',
+						'title'       => $total . ' widgets. Every style ready to copy.',
+						'highlight'   => '',
+						'size'        => 'lg',
+						'description' => ( $total - $pro ) . ' free and ' . $pro . ' Pro widgets for Elementor, in ' . count( rd_categories() ) . ' groups. Open one to see all its styles, then copy the one you like straight into your site.',
+						'buttons'     => [],
+						'scheme'      => 'dark',
+					]
+				),
+			],
+			[ 'padding' => rd_pad( 88, 24, 72, 24 ), 'padding_mobile' => rd_pad( 56, 16, 48, 16 ) ]
+		),
+		rd_band(
+			'white',
+			[
+				rd_kit(
+					'icon-card-grid',
+					array_merge(
+						[
+							'look'               => 'row',
+							'items'              => $cards,
+							'show_search'        => 'yes',
+							'search_placeholder' => 'Search widgets, e.g. pricing, slider, cart',
+							'show_chips'         => 'yes',
+							'all_label'          => 'All',
+							'show_tiers'         => 'yes',
+							'grouped'            => 'yes',
+							'sync_hash'          => 'yes',
+							'groups'             => $groups,
+							'empty_text'         => 'No widget matches that search. Try a shorter word.',
+							'toolbar_sticky'     => 'yes',
+							'toolbar_offset'     => 115,
+						],
+						rd_card_cols()
+					)
+				),
+			],
+			[ 'padding' => rd_pad( 32, 24, 40, 24 ), 'padding_mobile' => rd_pad( 24, 16, 24, 16 ) ]
+		),
 		rd_howto(),
 		rd_cta_band(),
 	]

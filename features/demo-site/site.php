@@ -87,165 +87,449 @@ if ( $kit_id ) {
 }
 
 /* =========================================================================
- * Header and footer
+ * Menus (real WP menus: the header and footer Nav Menu widgets read them)
  * ========================================================================= */
-$logo = '<a class="rd-logo" href="' . esc_url( rd_url() ) . '" aria-label="Raw Addons home"><span class="rd-logo-mark">R</span><span class="rd-logo-text">raw<span>/</span>addons</span></a>';
-$nav  = [
-	[ 'Widgets', 'widgets/', '<span class="rd-count">' . $total . '</span>' ],
-	[ 'Live Copy', '#live-copy', '' ],
-	[ 'Shop demo', 'widgets/product-grid/', '' ],
-	[ 'Pricing', 'pricing/', '' ],
-	[ 'Docs', 'docs/', '' ],
-	[ 'Blog', 'blog/', '' ],
-];
-$links = '';
-foreach ( $nav as [ $label, $href, $extra ] ) {
-	$url    = '#' === $href[0] ? rd_url( '/' ) . $href : rd_url( $href );
-	$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . ' ' . $extra . '</a></li>';
+
+/** Create or refill a WP menu; returns its slug. */
+function rd_menu( $name, array $items ) {
+	$menu = wp_get_nav_menu_object( $name );
+	$mid  = $menu ? $menu->term_id : wp_create_nav_menu( $name );
+	foreach ( (array) wp_get_nav_menu_items( $mid ) as $item ) {
+		wp_delete_post( $item->ID, true );
+	}
+	foreach ( $items as $i => [ $title, $href ] ) {
+		$url = '#' === $href ? '#' : ( '#' === $href[0] ? rd_url( '/' ) . $href : rd_url( $href ) );
+		wp_update_nav_menu_item( $mid, 0, [ 'menu-item-title' => $title, 'menu-item-url' => $url, 'menu-item-status' => 'publish', 'menu-item-position' => $i + 1 ] );
+	}
+	return wp_get_nav_menu_object( $mid )->slug;
 }
-$header_html = '<div class="rd-announce">New: <b>Live Copy</b>. Copy any block on this site and paste it into your editor. <a href="' . esc_url( rd_url( 'widgets/' ) ) . '">Try it &rarr;</a></div>'
-	. '<div class="rd-head-in">' . $logo
-	. '<nav class="rd-nav-wrap" aria-label="Main"><ul class="rd-nav">' . $links . '</ul></nav>'
-	. '<div class="rd-head-actions"><a class="rd-btn is-line is-sm" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Browse widgets</a><a class="rd-btn is-accent is-sm" href="' . esc_url( rd_url( 'pricing/' ) ) . '">Get <span class="rd-hide-sm">Raw Addons</span> Pro</a>'
-	. '<button type="button" class="rd-burger" aria-label="Open menu" aria-expanded="false" data-rd-burger><i class="lucide-menu" aria-hidden="true"></i></button></div></div>';
 
-$header = [
-	rd_c(
-		[ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 0, 0, 0, 0 ), 'css_classes' => 'rd-header' ],
-		[ rd_html( $header_html ) ]
-	),
-];
+$main_menu = rd_menu( 'Main', [ [ 'Widgets', 'widgets/' ], [ 'Live Copy', '#live-copy' ], [ 'Shop demo', 'widgets/product-grid/' ], [ 'Pricing', 'pricing/' ], [ 'Docs', 'docs/' ], [ 'Blog', 'blog/' ] ] );
+$locs      = get_theme_mod( 'nav_menu_locations', [] );
+foreach ( array_keys( get_registered_nav_menus() ) as $loc ) {
+	$locs[ $loc ] = wp_get_nav_menu_object( $main_menu )->term_id;
+}
+set_theme_mod( 'nav_menu_locations', $locs );
 
-$cols = [
+$foot_cols = [
 	'Widgets'   => [],
 	'Product'   => [ [ 'Pricing', 'pricing/' ], [ 'Live Copy', '#live-copy' ], [ 'Changelog', 'blog/' ], [ 'Roadmap', 'blog/' ] ],
 	'Resources' => [ [ 'Docs', 'docs/' ], [ 'Widget reference', 'docs/widgets/' ], [ 'Blog', 'blog/' ], [ 'Copy a block', 'copy-a-section-from-the-demo/' ], [ 'Header in 10 minutes', 'a-header-and-footer-in-ten-minutes/' ], [ 'Accessibility', 'our-accessibility-checklist/' ] ],
 	'Company'   => [ [ 'About', '#' ], [ 'Support', '#' ], [ 'Terms', '#' ], [ 'Privacy', '#' ] ],
 ];
 foreach ( array_slice( rd_categories(), 0, 6, true ) as $slug => $c ) {
-	$cols['Widgets'][] = [ $c[0], 'widgets/#' . $slug ];
+	$foot_cols['Widgets'][] = [ $c[0], 'widgets/#' . $slug ];
 }
-$footer_cols = '';
-foreach ( $cols as $title => $items ) {
-	$footer_cols .= '<div class="rd-foot-col"><h4>' . esc_html( $title ) . '</h4><ul>';
-	foreach ( $items as [ $label, $href ] ) {
-		$url          = '#' === $href ? '#' : ( '#' === $href[0] ? rd_url( '/' ) . $href : rd_url( $href ) );
-		$footer_cols .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
-	}
-	$footer_cols .= '</ul></div>';
+$foot_menus = [];
+foreach ( $foot_cols as $title => $items ) {
+	$foot_menus[ $title ] = rd_menu( 'Footer — ' . $title, $items );
 }
-$footer_html = '<div class="rd-foot-top"><div class="rd-foot-brand">' . $logo . '<p>' . $total . ' Elementor widgets with ' . $styles . ' ready-made styles. Copy a block from this site, paste it into yours, and keep building.</p>'
-	. '<div class="rd-foot-social">'
-	// Lucide has no brand icons, so the three brand marks are small inline SVGs.
-	. '<a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.3l-4.9-6.3L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>'
-	. '<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#13111f"/></svg></a>'
-	. '<a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>'
-	. '<a href="' . esc_url( get_feed_link() ) . '" aria-label="RSS feed"><i class="lucide-rss" aria-hidden="true"></i></a></div></div>'
-	. $footer_cols . '</div>'
-	. '<div class="rd-foot-big" aria-hidden="true">raw/addons</div>'
-	. '<div class="rd-foot-bottom"><span>&copy; ' . gmdate( 'Y' ) . ' Raw Addons by DevofWP. Demo content is fictional.</span><span>Made with Elementor, Orbiq and ' . $total . ' widgets.</span></div>';
-$footer = [ rd_section( 'rd-footer', [ rd_html( $footer_html ) ], [ 'padding' => rd_pad( 0, 24, 0, 24 ) ] ) ];
+
+/* =========================================================================
+ * Header and footer (Raw Addons Pro builder templates)
+ * ========================================================================= */
+$logo_dark  = rd_media( 'visuals/logo-dark.png', 'Raw Addons' );
+$logo_light = rd_media( 'visuals/logo-light.png', 'Raw Addons' );
+$logo       = static fn( $id ) => rd_w( 'raw-addons-site-logo', [ 'logo_source' => 'custom', 'custom_logo_image' => rd_img( $id ), 'alt_text' => 'Raw Addons home', 'link_to' => 'home', 'logo_width' => rd_px( 164 ), 'logo_width_mobile' => rd_px( 140 ) ] );
+
+$header = [
+	rd_c(
+		array_merge(
+			[ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 0, 0, 0, 0 ), 'background_background' => 'classic', 'background_color' => 'rgba(255,255,255,0.92)' ],
+			rd_border( 0, 0, 1, 0 )
+		),
+		[
+			rd_kit( 'notice-box', [ 'look' => 'bar', 'icon' => [ 'value' => '', 'library' => '' ], 'text' => 'New: <b>Live Copy</b>. Copy any block on this site and paste it into your editor.', 'link_text' => 'Try it', 'link' => rd_link( rd_url( 'widgets/' ) ) ] ),
+			rd_c(
+				[
+					'content_width'         => 'boxed',
+					'boxed_width'           => rd_px( 1288 ),
+					'flex_direction'        => 'row',
+					'flex_justify_content'  => 'space-between',
+					'flex_align_items'      => 'center',
+					'flex_wrap'             => 'nowrap',
+					'flex_gap'              => rd_gap( 24 ),
+					'min_height'            => rd_px( 72 ),
+					'padding'               => rd_pad( 0, 24, 0, 24 ),
+					'padding_mobile'        => rd_pad( 0, 16, 0, 16 ),
+				],
+				[
+					$logo( $logo_dark ),
+					rd_w(
+						'raw-addons-nav-menu',
+						[
+							'menu'             => $main_menu,
+							'layout'           => 'horizontal',
+							'align'            => 'center',
+							'aria_label'       => 'Main',
+							'collapse'         => 'no',
+							'collapse_tablet'  => 'yes',
+							'collapse_mobile'  => 'yes',
+							'item_gap'         => rd_px( 4 ),
+							'item_padding'     => rd_pad( 11, 14, 11, 14 ),
+							'item_color'       => '#4A4760',
+							'item_color_hover' => '#13111F',
+							'item_bg_hover'    => '#F0EDF7',
+							'item_radius'      => rd_px( 10 ),
+							'_flex_grow'       => 1,
+							'_flex_size'       => 'grow',
+						]
+					),
+					rd_kit( 'button-group', [ 'buttons' => [ rd_btn( 'Browse widgets', rd_url( 'widgets/' ), 'line', 'sm' ), rd_btn( 'Get Pro', rd_url( 'pricing/' ), 'accent', 'sm' ) ], 'hide_on_tablet' => 'yes', 'align' => 'flex-end' ] ),
+				]
+			),
+		]
+	),
+];
+
+$col_head = static fn( $t ) => rd_kit( 'section-intro', [ 'kicker' => $t, 'title' => '', 'description' => '', 'scheme' => 'dark', 'size' => 'sm' ] );
+$foot_nav = static fn( $slug ) => rd_w(
+	'raw-addons-nav-menu',
+	[
+		'menu'             => $slug,
+		'layout'           => 'vertical',
+		'collapse'         => 'no',
+		'collapse_tablet'  => 'no',
+		'collapse_mobile'  => 'no',
+		'item_gap'         => rd_px( 4 ),
+		'item_padding'     => rd_pad( 4, 0, 4, 0 ),
+		'item_color'       => '#CFCBE0',
+		'item_color_hover' => '#FFFFFF',
+		'item_bg_hover'    => 'rgba(0,0,0,0)',
+	]
+);
+$foot_cols_el = [
+	rd_colw(
+		[
+			$logo( $logo_light ),
+			rd_kit( 'section-intro', [ 'kicker' => '', 'title' => '', 'description' => $total . ' Elementor widgets with ' . $styles . ' ready-made styles. Copy a block from this site, paste it into yours, and keep building.', 'scheme' => 'dark', 'size' => 'sm', 'text_width' => rd_px( 340 ) ] ),
+			rd_w(
+				'raw-addons-social-icon',
+				[
+					'layout'            => 'layout-2',
+					'alignment'         => 'left',
+					'icon_color_global' => '#CFCBE0',
+					'bg_color_global'   => 'rgba(255,255,255,0.06)',
+					'icons'             => [
+						rd_row( [ 'icon' => [ 'value' => 'fab fa-x-twitter', 'library' => 'fa-brands' ], 'label' => 'X', 'url' => rd_link( '#' ) ] ),
+						rd_row( [ 'icon' => [ 'value' => 'fab fa-youtube', 'library' => 'fa-brands' ], 'label' => 'YouTube', 'url' => rd_link( '#' ) ] ),
+						rd_row( [ 'icon' => [ 'value' => 'fab fa-facebook-f', 'library' => 'fa-brands' ], 'label' => 'Facebook', 'url' => rd_link( '#' ) ] ),
+						rd_row( [ 'icon' => rd_ico( 'rss' ), 'label' => 'RSS feed', 'url' => rd_link( get_feed_link() ) ] ),
+					],
+				]
+			),
+		],
+		30,
+		[ 'flex_gap' => rd_gap( 18 ), 'width_tablet' => rd_px( 100, '%' ) ]
+	),
+];
+foreach ( $foot_menus as $title => $slug ) {
+	$foot_cols_el[] = rd_colw( [ $col_head( $title ), $foot_nav( $slug ) ], 15, [ 'width_tablet' => rd_px( 46, '%' ), 'width_mobile' => rd_px( 46, '%' ) ] );
+}
+$small = static fn( $text ) => rd_w( 'text-editor', [ 'editor' => '<p>' . esc_html( $text ) . '</p>', 'text_color' => '#A9A5BD', 'typography_typography' => 'custom', 'typography_font_size' => rd_px( 14 ) ] );
+
+$footer = [
+	rd_band(
+		'ink',
+		[
+			rd_cols( $foot_cols_el, 40, [ 'flex_align_items' => 'flex-start', 'flex_wrap' => 'nowrap', 'flex_wrap_tablet' => 'wrap', 'flex_direction_tablet' => 'row' ] ),
+			rd_w(
+				'heading',
+				[
+					'title'                        => 'raw/addons',
+					'header_size'                  => 'div',
+					'align'                        => 'center',
+					'title_color'                  => 'rgba(0,0,0,0)',
+					'typography_typography'        => 'custom',
+					'typography_font_family'       => 'Sora',
+					'typography_font_weight'       => '800',
+					'typography_font_size'         => rd_px( 11, 'vw' ),
+					'typography_line_height'       => rd_px( 0.8, 'em' ),
+					'typography_letter_spacing'    => rd_px( -0.06, 'em' ),
+					'text_stroke_text_stroke_type' => 'yes',
+					'text_stroke_text_stroke'      => rd_px( 1 ),
+					'text_stroke_stroke_color'     => 'rgba(255,255,255,0.14)',
+				]
+			),
+			rd_cols(
+				[ $small( '© ' . gmdate( 'Y' ) . ' Raw Addons by DevofWP. Demo content is fictional.' ), $small( 'Made with Elementor, Orbiq and ' . $total . ' widgets.' ) ],
+				16,
+				array_merge( [ 'flex_justify_content' => 'space-between', 'flex_wrap' => 'wrap', 'padding' => rd_pad( 24, 0, 0, 0 ) ], rd_border( 1, 0, 0, 0, 'rgba(255,255,255,0.08)' ) )
+			),
+		],
+		[ 'padding' => rd_pad( 80, 24, 32, 24 ), 'padding_mobile' => rd_pad( 56, 16, 24, 16 ), 'flex_gap' => rd_gap( 40 ) ]
+	),
+];
 
 $h = rd_template( 'rd-header', 'Header — Raw Addons demo', 'header', $header );
 $f = rd_template( 'rd-footer', 'Footer — Raw Addons demo', 'footer', $footer );
 echo "header $h, footer $f\n";
 
 /* =========================================================================
+ * Shared sections (Home and Pricing)
+ * ========================================================================= */
+
+function rd_plans( $free_n, $total ) {
+	$plans = [
+		[ 'Free', 'For your first site', '0', 'forever', false, [ $free_n . ' widgets', 'Layouts 1–3 of every widget', 'Live Paste from this site', 'Unlimited sites', 'Community support' ], 'Download free' ],
+		[ 'Pro', 'For freelancers', '49', 'per year, 1 site', true, [ 'All ' . $total . ' widgets', 'Every style of every widget', 'Header and footer builder', 'WooCommerce page widgets', 'Priority email support' ], 'Get Pro' ],
+		[ 'Agency', 'For studios and teams', '149', 'per year, unlimited sites', false, [ 'Everything in Pro', 'Unlimited client sites', 'White-label settings page', 'Early access to new widgets', 'Support within one working day' ], 'Get Agency' ],
+	];
+	$cols = [];
+	foreach ( $plans as [ $name, $sub, $price, $per, $hot, $items, $cta ] ) {
+		$cols[] = rd_colw(
+			[
+				rd_w(
+					'raw-addons-pricing-table',
+					[
+						'layout'             => 'style-1',
+						'pricing_icon'       => [ 'value' => '', 'library' => '' ],
+						'title'              => $name,
+						'enable_badge'       => $hot ? 'yes' : '',
+						'featured_text'      => 'Most popular',
+						'subtitle'           => $sub,
+						'currency_symbol'    => '$',
+						'price'              => $price,
+						'period'             => $per,
+						'faature_list_title' => '',
+						'list_icon'          => rd_ico( 'check' ),
+						'list'               => array_map( static fn( $t ) => rd_row( [ 'faature_title' => $t ] ), $items ),
+						'btn_text'           => $cta,
+						'link'               => rd_link( '#' ),
+						'info'               => '',
+						// Demo palette: ink price, accent buttons and ticks.
+						'price_color'              => '#13111F',
+						'price_symbol_color'       => '#13111F',
+						'feature_icon_color'       => '#FF6B3D',
+						'button_color'             => '#FFFFFF',
+						'button_hover_color'       => '#FFFFFF',
+						'button_bg_background'     => 'classic',
+						'button_bg_color'          => $hot ? '#FF6B3D' : '#13111F',
+						'button_border_radius'     => [ 'unit' => 'px', 'top' => '999', 'right' => '999', 'bottom' => '999', 'left' => '999', 'isLinked' => true ],
+						'is_featured_bg_color'     => '#FF6B3D',
+					]
+				),
+			],
+			33
+		);
+	}
+	return rd_cols( $cols, 20, [ 'flex_align_items' => 'stretch' ] );
+}
+
+function rd_faq_band() {
+	$faq   = [
+		[ 'Does Live Paste work with the free plugin?', 'Yes. Install Raw Addons on your site, open the Elementor editor, right-click and choose Raw Addons Live Paste. Blocks that use Pro widgets need Raw Addons Pro, and the editor tells you before it pastes.' ],
+		[ 'Do the images come with a pasted block?', 'Yes. Elementor imports them into your media library when you paste, so the block does not depend on this site afterwards.' ],
+		[ 'Will it slow my site down?', 'Each widget ships its own small stylesheet and script, and a page only loads the ones it uses. Widgets you switch off in the settings do not load at all.' ],
+		[ 'Does it work with my theme?', 'Raw Addons works with any theme that supports Elementor. This demo runs on Orbiq.' ],
+		[ 'Can I use Pro on client sites?', 'The Pro plan covers one site. The Agency plan covers unlimited sites, including client work.' ],
+	];
+	$items = [];
+	foreach ( $faq as $i => [ $q, $a ] ) {
+		$items[] = rd_row( [ 'title' => $q, 'content' => '<p>' . esc_html( $a ) . '</p>', 'default_open' => 0 === $i ? 'yes' : '' ] );
+	}
+	return rd_band(
+		'white',
+		[
+			rd_cols(
+				[
+					rd_colw( [ rd_kit( 'section-intro', [ 'kicker' => 'Questions', 'title' => 'Asked and answered', 'description' => 'Still unsure? Write to support and a developer will answer, usually the same day.' ] ) ], 40 ),
+					rd_colw( [ rd_widget( 'advanced-accordion', [ 'items' => $items ] ) ], 60 ),
+				],
+				64,
+				[ 'flex_align_items' => 'flex-start' ]
+			),
+		]
+	);
+}
+
+/* =========================================================================
  * Home
  * ========================================================================= */
 
-/** Card with a live widget: title bar + link to its page + the widget. */
+/** Card with a live widget: Panel Header (title + link to its page) over the widget. */
 function rd_live_card( $short, $title, $icon, array $extra = [], $grow = 1 ) {
-	$url = rd_url( 'widgets/' . $short . '/' );
 	return rd_c(
+		array_merge(
+			[
+				'content_width'  => 'full',
+				'flex_direction' => 'column',
+				'flex_gap'       => rd_gap( 0 ),
+				'padding'        => rd_pad( 0, 0, 0, 0 ),
+				'width'          => rd_px( $grow, '%' ),
+				'_flex_size'     => 'custom',
+				'_flex_grow'     => $grow,
+				'_flex_shrink'   => 1,
+				'width_mobile'   => rd_px( 100, '%' ),
+				'overflow'       => 'hidden',
+				'background_background' => 'classic',
+				'background_color'      => '#FFFFFF',
+			],
+			rd_border( 1, 1, 1, 1 ),
+			rd_radius( 24 ),
+			rd_shadow()
+		),
 		[
-			'content_width'  => 'full',
-			'flex_direction' => 'column',
-			'flex_gap'       => rd_gap( 0 ),
-			'padding'        => rd_pad( 0, 0, 0, 0 ),
-			'css_classes'    => 'rd-live-card',
-			'width'          => rd_px( $grow, '%' ),
-			'_flex_size'     => 'custom',
-			'_flex_grow'     => $grow,
-			'_flex_shrink'   => 1,
-			'width_mobile'   => rd_px( 100, '%' ),
-		],
-		[
-			rd_html( '<div class="rd-live-head"><h3><i class="lucide-' . esc_attr( $icon ) . '" aria-hidden="true"></i>' . esc_html( $title ) . '</h3><a href="' . esc_url( $url ) . '">All styles &rarr;</a></div>' ),
-			rd_c( [ 'content_width' => 'full', 'flex_direction' => 'column', 'padding' => rd_pad( 32, 28, 32, 28 ), 'css_classes' => 'rd-live-body' ], [ rd_widget( $short, $extra ) ] ),
+			rd_kit( 'panel-header', [ 'look' => 'title', 'icon' => rd_ico( $icon ), 'title' => $title, 'action' => 'link', 'action_text' => 'All styles', 'action_link' => rd_link( rd_url( 'widgets/' . $short . '/' ) ) ] ),
+			rd_box( [ rd_widget( $short, $extra ) ], [ 'padding' => rd_pad( 32, 28, 32, 28 ), 'padding_mobile' => rd_pad( 24, 16, 24, 16 ), 'flex_justify_content' => 'center', '_flex_grow' => 1, '_flex_size' => 'grow' ] ),
 		]
 	);
 }
 function rd_live_row( array $cards ) {
-	return rd_section(
-		'rd-live',
-		[ rd_c( [ 'content_width' => 'full', 'flex_direction' => 'row', 'flex_direction_mobile' => 'column', 'flex_gap' => rd_gap( 28 ), 'flex_wrap' => 'nowrap', 'padding' => rd_pad( 0, 0, 0, 0 ), 'css_classes' => 'rd-live-row' ], $cards ) ]
-	);
+	return rd_cols( $cards, 28, [ 'flex_align_items' => 'stretch' ] );
 }
 
-$hero_html = '<div class="rd-hero">'
-	. '<a class="rd-pill" href="#live-copy"><b>New</b>Live Copy: paste any block from this site into yours <span aria-hidden="true">&rarr;</span></a>'
-	. '<h1>Elementor widgets that ship <em>finished pages</em></h1>'
-	. '<p class="rd-lead">' . $total . ' widgets and ' . $styles . ' ready-made styles for content, shops, blogs and scroll-driven motion. Pick a style, press Copy, paste it into your editor.</p>'
-	. '<div class="rd-hero-actions"><a class="rd-btn is-accent" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Browse ' . $total . ' widgets <i class="lucide-arrow-right" aria-hidden="true"></i></a><a class="rd-btn is-ghost" href="' . esc_url( rd_url( 'pricing/' ) ) . '">Compare Free and Pro</a></div>'
-	. '<div class="rd-hero-proof"><span><i class="lucide-check"></i>' . $free_n . ' widgets free forever</span><span><i class="lucide-check"></i>Loads only the CSS a page uses</span><span><i class="lucide-check"></i>Works with any theme</span></div>'
-	. '</div>';
-
-// Three framed live widgets rising out of the hero.
-$shot = static function ( $label, $el, $class = '' ) {
+// Three framed live widgets rising out of the hero (browser-window frames).
+$shot = static function ( $label, $el, $main ) {
 	return rd_c(
-		[ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 14, 14, 0, 14 ), 'css_classes' => 'rd-shot ' . $class, 'overflow' => 'hidden' ],
+		array_merge(
+			[
+				'content_width'         => 'full',
+				'flex_direction'        => 'column',
+				'flex_gap'              => rd_gap( 0 ),
+				'padding'               => rd_pad( 14, 14, 0, 14 ),
+				'width'                 => rd_px( $main ? 40 : 30, '%' ),
+				'width_tablet'          => rd_px( 100, '%' ),
+				'min_height'            => rd_px( $main ? 470 : 400 ),
+				'overflow'              => 'hidden',
+				'background_background' => 'classic',
+				'background_color'      => 'rgba(255,255,255,0.07)',
+				'border_radius'         => [ 'unit' => 'px', 'top' => '22', 'right' => '22', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+			],
+			rd_border( 1, 1, 0, 1, 'rgba(255,255,255,0.12)' ),
+			$main ? [] : [ 'hide_tablet' => 'hidden-tablet', 'hide_mobile' => 'hidden-mobile' ]
+		),
 		[
 			rd_c(
-				[ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 0, 0, 0, 0 ), 'css_classes' => 'rd-shot-in', 'overflow' => 'hidden' ],
 				[
-					rd_html( '<div class="rd-shot-bar"><i></i><i></i><i></i><span>' . esc_html( $label ) . '</span></div>' ),
-					rd_c( [ 'content_width' => 'full', 'flex_direction' => 'column', 'padding' => rd_pad( 22, 22, 22, 22 ), 'css_classes' => 'rd-shot-body' ], [ $el ] ),
+					'content_width'         => 'full',
+					'flex_direction'        => 'column',
+					'flex_gap'              => rd_gap( 0 ),
+					'padding'               => rd_pad( 0, 0, 0, 0 ),
+					'overflow'              => 'hidden',
+					'_flex_grow'            => 1,
+					'_flex_size'            => 'grow',
+					'background_background' => 'classic',
+					'background_color'      => '#FFFFFF',
+					'border_radius'         => [ 'unit' => 'px', 'top' => '12', 'right' => '12', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+				],
+				[
+					rd_kit( 'panel-header', [ 'look' => 'window', 'title' => $label ] ),
+					rd_box( [ $el ], [ 'padding' => rd_pad( 22, 22, 22, 22 ), 'overflow' => 'hidden' ] ),
 				]
 			),
 		]
 	);
 };
-$showcase = rd_c(
-	[ 'content_width' => 'full', 'flex_direction' => 'row', 'flex_gap' => rd_gap( 20 ), 'flex_align_items' => 'flex-end', 'padding' => rd_pad( 0, 0, 0, 0 ), 'css_classes' => 'rd-showcase-row' ],
+
+$hero = rd_band(
+	'glow',
 	[
-		$shot( 'testimonial', rd_widget( 'testimonial', [ 'columns' => '1', 'columns_tablet' => '1', 'columns_mobile' => '1' ] ), 'is-side' ),
-		$shot( 'pricing-table', rd_widget( 'pricing-table' ), 'is-main' ),
-		$shot( 'skill-bars', rd_widget( 'skill-bars' ), 'is-side' ),
+		rd_kit(
+			'hero-banner',
+			[
+				'pill_badge'      => 'New',
+				'pill_text'       => 'Live Copy: paste any block from this site into yours',
+				'pill_link'       => rd_link( '#live-copy' ),
+				'title'           => 'Elementor widgets that ship finished pages',
+				'highlight'       => 'finished pages',
+				'highlight_style' => 'gradient',
+				'size'            => 'xl',
+				'align'           => 'center',
+				'description'     => $total . ' widgets and ' . $styles . ' ready-made styles for content, shops, blogs and scroll-driven motion. Pick a style, press Copy, paste it into your editor.',
+				'buttons'         => [ rd_btn( 'Browse ' . $total . ' widgets', rd_url( 'widgets/' ), 'accent', 'lg', 'arrow-right' ), rd_btn( 'Compare Free and Pro', rd_url( 'pricing/' ), 'ghost', 'lg' ) ],
+				'proof'           => [ rd_row( [ 'text' => $free_n . ' widgets free forever' ] ), rd_row( [ 'text' => 'Loads only the CSS a page uses' ] ), rd_row( [ 'text' => 'Works with any theme' ] ) ],
+				'scheme'          => 'dark',
+			]
+		),
+		rd_cols(
+			[
+				$shot( 'testimonial', rd_widget( 'testimonial', [ 'columns' => '1', 'columns_tablet' => '1', 'columns_mobile' => '1', 'items' => [ rd_row( [ 'avatar' => rd_img( rd_portraits()[2] ?? 0, 'thumbnail' ), 'name' => 'Devon Lane', 'role' => 'CEO, Studio Co.', 'review' => 'A genuinely outstanding experience from start to finish. Their attention to detail elevated the entire project.', 'rating' => 5 ] ) ] ] ), false ),
+				$shot( 'pricing-table', rd_widget( 'pricing-table' ), true ),
+				$shot( 'skill-bars', rd_widget( 'skill-bars' ), false ),
+			],
+			20,
+			[ 'flex_align_items' => 'flex-end', 'flex_direction_tablet' => 'column', 'flex_align_items_tablet' => 'center' ]
+		),
+	],
+	[ 'padding' => rd_pad( 96, 24, 0, 24 ), 'padding_mobile' => rd_pad( 64, 16, 0, 16 ), 'flex_gap' => rd_gap( 64 ) ]
+);
+
+$stat = static fn( $n, $suffix, $text ) => rd_row( [ 'count' => (string) $n, 'suffix' => $suffix, 'title' => '', 'description' => $text, 'icon' => [ 'value' => '', 'library' => '' ] ] );
+$stats = rd_band(
+	'white',
+	[
+		rd_kit(
+			'icon-card-grid',
+			[
+				'look'           => 'stat',
+				'columns'        => '4',
+				'columns_tablet' => '2',
+				'columns_mobile' => '2',
+				'gap'            => rd_px( 24 ),
+				'items'          => [ $stat( $total, '+', 'Widgets for Elementor' ), $stat( $styles, '', 'Ready-made styles to copy' ), $stat( $ncats, '', 'Widget groups, from content to checkout' ), $stat( 1, '-click', 'Copy from this site to yours' ) ],
+			]
+		),
+	],
+	array_merge( [ 'padding' => rd_pad( 56, 24, 56, 24 ), 'padding_mobile' => rd_pad( 40, 16, 40, 16 ) ], rd_border( 0, 0, 1, 0 ) )
+);
+
+$tiles = [];
+foreach ( rd_categories() as $slug => $c ) {
+	$n = count( array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug ) );
+	if ( $n ) {
+		$tiles[] = rd_row( [ 'icon' => rd_ico( $c[1] ), 'title' => $c[0], 'description' => $c[3], 'count' => (string) $n, 'link' => rd_link( rd_url( 'widgets/#' . $slug ) ), 'accent' => $c[2] ] );
+	}
+}
+$tiles[] = rd_row( [ 'icon' => rd_ico( 'layout-grid' ), 'title' => 'All widgets', 'description' => 'Search the whole library by name or job.', 'count' => (string) $total, 'link' => rd_link( rd_url( 'widgets/' ) ), 'accent' => '#FF6B3D', 'featured' => 'yes' ] );
+$cats = rd_band(
+	'white',
+	[
+		rd_kit( 'section-intro', [ 'kicker' => $ncats . ' groups', 'title' => 'A widget for every part of the page', 'description' => 'From the first heading to the last checkout field. Each group opens on the widget library, filtered.', 'layout' => 'split', 'buttons' => [ rd_btn( 'See all ' . $total . ' widgets', rd_url( 'widgets/' ), 'ink' ) ] ] ),
+		rd_kit( 'icon-card-grid', [ 'look' => 'tile', 'items' => $tiles, 'columns' => '4', 'columns_tablet' => '3', 'columns_mobile' => '1', 'gap' => rd_px( 16 ) ] ),
 	]
 );
 
-$stats_html = '<div class="rd-stats">'
-	. '<div class="rd-stat"><b>' . $total . '<span>+</span></b><p>Widgets for Elementor</p></div>'
-	. '<div class="rd-stat"><b>' . $styles . '</b><p>Ready-made styles to copy</p></div>'
-	. '<div class="rd-stat"><b>' . $ncats . '</b><p>Widget groups, from content to checkout</p></div>'
-	. '<div class="rd-stat"><b>1<span>-click</span></b><p>Copy from this site to yours</p></div>'
-	. '</div>';
+$live = rd_band(
+	'soft',
+	[
+		rd_kit( 'section-intro', [ 'kicker' => 'Live, not screenshots', 'title' => 'These are the real widgets, running on this page', 'description' => 'Every block below is the widget itself with its demo settings. Open any of them to see the rest of its styles.' ] ),
+		rd_live_row( [ rd_live_card( 'post-grid', 'Post Grid', 'grid-3x3', [ 'post_limit' => '3' ] ) ] ),
+		rd_live_row( [ rd_live_card( 'countdown', 'Countdown', 'timer' ), rd_live_card( 'advanced-accordion', 'Advanced Accordion', 'rows-4' ) ] ),
+		rd_live_row( [ rd_live_card( 'product-grid', 'Product Grid', 'shopping-bag', [ 'limit' => 4, 'columns' => '4' ] ) ] ),
+		rd_live_row( [ rd_live_card( 'testimonial-carousel', 'Testimonial Carousel', 'message-square-quote', [], 2 ), rd_live_card( 'fun-factor', 'Fun Factor', 'zap' ) ] ),
+	],
+	[ 'flex_gap' => rd_gap( 28 ) ]
+);
 
-$cat_tiles = '';
-foreach ( rd_categories() as $slug => $c ) {
-	$n = count( array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug ) );
-	if ( ! $n ) {
-		continue;
-	}
-	$cat_tiles .= '<a class="rd-cat" href="' . esc_url( rd_url( 'widgets/#' . $slug ) ) . '" style="--rd-cat:' . esc_attr( $c[2] ) . '"><span class="rd-cat-icon"><i class="lucide-' . esc_attr( $c[1] ) . '" aria-hidden="true"></i></span><span class="rd-cat-count">' . $n . '</span><span class="rd-cat-title">' . esc_html( $c[0] ) . '</span><span class="rd-cat-desc">' . esc_html( $c[3] ) . '</span></a>';
-}
-$cat_tiles .= '<a class="rd-cat is-all" href="' . esc_url( rd_url( 'widgets/' ) ) . '" style="--rd-cat:#FF6B3D"><span class="rd-cat-icon"><i class="lucide-layout-grid" aria-hidden="true"></i></span><span class="rd-cat-count">' . $total . '</span><span class="rd-cat-title">All widgets</span><span class="rd-cat-desc">Search the whole library by name or job.</span></a>';
-$cats_intro = '<div class="rd-intro"><div><div class="rd-kicker">' . $ncats . ' groups</div><h2 class="rd-h2">A widget for every part of the page</h2><p>From the first heading to the last checkout field. Each group opens on the widget library, filtered.</p></div><a class="rd-btn is-ink" href="' . esc_url( rd_url( 'widgets/' ) ) . '">See all ' . $total . ' widgets</a></div>';
-
-$live_intro = '<div class="rd-intro"><div><div class="rd-kicker">Live, not screenshots</div><h2 class="rd-h2">These are the real widgets, running on this page</h2><p>Every block below is the widget itself with its demo settings. Open any of them to see the rest of its styles.</p></div></div>';
-
-$copy_html = '<div class="rd-split" id="live-copy"><div>'
-	. '<div class="rd-kicker is-light">Live Copy</div><h2 class="rd-h2">See a style you like? Copy it.</h2>'
-	. '<p class="rd-lead" style="color:#c9c6d9">Every block on this site has a Copy button. Right-click in your own Elementor editor, choose Raw Addons Live Paste, and the block lands with its settings and images.</p>'
-	. '<ul class="rd-checks"><li><i class="lucide-check"></i>Images are imported into your media library</li><li><i class="lucide-check"></i>Warns you before pasting a Pro widget on a free site</li><li><i class="lucide-check"></i>Falls back to Elementor’s own “Paste from other site”</li></ul>'
-	. '<a class="rd-btn is-accent" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Find a block to copy</a></div>'
-	. '<div class="rd-visual"><div class="rd-flow">'
-	. '<div class="rd-flow-card is-demo"><div><b>Pricing Table · Style 02</b><small>rawaddons demo</small></div><span class="rd-flow-copy"><i class="lucide-copy"></i> Copy</span></div>'
-	. '<div class="rd-flow-arrow"><i class="lucide-arrow-down"></i></div>'
-	. '<div class="rd-flow-editor"><div class="rd-flow-panel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rd-flow-canvas"><div class="rd-flow-block"></div><div class="rd-flow-block"></div><div class="rd-flow-block"></div>'
-	. '<div class="rd-flow-menu"><div><i class="eicon-edit"></i>Edit Container</div><div><i class="eicon-copy"></i>Duplicate</div><hr><div>Copy</div><div>Paste</div><hr><div class="is-on"><i class="lucide-clipboard-paste"></i>Raw Addons Live Paste</div></div></div></div>'
-	. '</div></div></div>';
+$copy = rd_band(
+	'ink',
+	[
+		rd_cols(
+			[
+				rd_colw(
+					[
+						rd_kit(
+							'section-intro',
+							[
+								'kicker'      => 'Live Copy',
+								'title'       => 'See a style you like? Copy it.',
+								'description' => 'Every block on this site has a Copy button. Right-click in your own Elementor editor, choose Raw Addons Live Paste, and the block lands with its settings and images.',
+								'checks'      => [ rd_row( [ 'text' => 'Images are imported into your media library' ] ), rd_row( [ 'text' => 'Warns you before pasting a Pro widget on a free site' ] ), rd_row( [ 'text' => 'Falls back to Elementor’s own “Paste from other site”' ] ) ],
+								'buttons'     => [ rd_btn( 'Find a block to copy', rd_url( 'widgets/' ) ) ],
+								'scheme'      => 'dark',
+							]
+						),
+					],
+					46
+				),
+				rd_colw( [ rd_w( 'image', [ 'image' => rd_img( rd_media( 'visuals/live-copy-flow.png', 'Copy on the demo, then Raw Addons Live Paste in the Elementor editor' ) ), 'image_size' => 'full', 'image_border_radius' => [ 'unit' => 'px', 'top' => '28', 'right' => '28', 'bottom' => '28', 'left' => '28', 'isLinked' => true ] ] ) ], 54 ),
+			],
+			64
+		),
+	],
+	[ '_element_id' => 'live-copy' ]
+);
 
 $feats = [
 	[ 'gauge', 'Loads only what a page uses', 'Each widget has its own stylesheet and script, and a page only loads the ones it contains.' ],
@@ -255,68 +539,57 @@ $feats = [
 	[ 'toggle-right', 'Switch off what you do not use', 'Turn widgets on and off in one screen. Disabled widgets do not load at all.' ],
 	[ 'layout-panel-top', 'Header and footer builder', 'Pro replaces your theme’s header and footer with templates you build in Elementor.' ],
 ];
-$feat_html = '<div class="rd-intro is-center"><div><div class="rd-kicker is-light">Under the hood</div><h2 class="rd-h2">Fast pages, not just pretty ones</h2></div></div><div class="rd-feats">';
-foreach ( $feats as [ $i, $t, $d ] ) {
-	$feat_html .= '<div class="rd-feat"><i class="lucide-' . $i . '" aria-hidden="true"></i><h3>' . esc_html( $t ) . '</h3><p>' . esc_html( $d ) . '</p></div>';
-}
-$feat_html .= '</div>';
+$features = rd_band(
+	'ink',
+	[
+		rd_kit( 'section-intro', [ 'kicker' => 'Under the hood', 'title' => 'Fast pages, not just pretty ones', 'description' => '', 'layout' => 'center', 'scheme' => 'dark' ] ),
+		rd_kit( 'icon-card-grid', [ 'look' => 'feature', 'scheme' => 'dark', 'columns' => '3', 'columns_tablet' => '2', 'columns_mobile' => '1', 'items' => array_map( static fn( $f ) => rd_row( [ 'icon' => rd_ico( $f[0] ), 'title' => $f[1], 'description' => $f[2] ] ), $feats ) ] ),
+	],
+	[ 'padding' => rd_pad( 0, 24, 104, 24 ), 'padding_mobile' => rd_pad( 0, 16, 64, 16 ) ]
+);
 
-function rd_plans_html( $free_n, $pro_n, $total ) {
-	$plans = [
-		[ 'Free', 'For your first site', '$0', 'forever', false, [ $free_n . ' widgets', 'Layouts 1–3 of every widget', 'Live Paste from this site', 'Unlimited sites', 'Community support' ], 'Download free', 'is-line' ],
-		[ 'Pro', 'For freelancers', '$49', 'per year, 1 site', true, [ 'All ' . $total . ' widgets', 'Every style of every widget', 'Header and footer builder', 'WooCommerce page widgets', 'Priority email support' ], 'Get Pro', 'is-accent' ],
-		[ 'Agency', 'For studios and teams', '$149', 'per year, unlimited sites', false, [ 'Everything in Pro', 'Unlimited client sites', 'White-label settings page', 'Early access to new widgets', 'Support within one working day' ], 'Get Agency', 'is-ink' ],
-	];
-	$html = '<div class="rd-plans">';
-	foreach ( $plans as [ $name, $sub, $price, $per, $hot, $items, $cta, $btn ] ) {
-		$html .= '<div class="rd-plan' . ( $hot ? ' is-hot' : '' ) . '">' . ( $hot ? '<span class="rd-plan-flag">Most popular</span>' : '' )
-			. '<h3>' . $name . '</h3><p class="rd-plan-sub">' . $sub . '</p><div class="rd-plan-price"><b>' . $price . '</b><span>' . $per . '</span></div><ul class="rd-checks">';
-		foreach ( $items as $it ) {
-			$html .= '<li><i class="lucide-check"></i>' . esc_html( $it ) . '</li>';
-		}
-		$html .= '</ul><a class="rd-btn ' . $btn . '" href="#">' . $cta . '</a></div>';
-	}
-	return $html . '</div>';
-}
+$pricing_band = rd_band(
+	'white',
+	[
+		rd_kit( 'section-intro', [ 'kicker' => 'Pricing', 'title' => 'Start free. Upgrade when a page needs more.', 'description' => '', 'layout' => 'center' ] ),
+		rd_plans( $free_n, $total ),
+	]
+);
 
 $faces  = rd_portraits();
-$q_img  = static fn( $i ) => wp_get_attachment_image_url( $faces[ $i ] ?? 0, 'thumbnail' );
-$quotes = '<div class="rd-quotes">'
-	. '<div class="rd-quote is-big"><div class="rd-stars">★★★★★</div><blockquote>“We rebuilt our agency site in two days by copying blocks from the demo and changing the words. The pricing table alone saved a morning.”</blockquote><div class="rd-who"><img src="' . esc_url( $q_img( 4 ) ) . '" alt=""><div><b>Leila Haddad</b><span>Founder, Northlight Studio</span></div></div></div>'
-	. '<div class="rd-quote"><div class="rd-stars">★★★★★</div><blockquote>“The product widgets finally let me lay out a Woo page the way the client drew it.”</blockquote><div class="rd-who"><img src="' . esc_url( $q_img( 7 ) ) . '" alt=""><div><b>Arjun Mehta</b><span>Freelance developer</span></div></div></div>'
-	. '<div class="rd-quote"><div class="rd-stars">★★★★★</div><blockquote>“Page speed went up after we switched, because only the widgets in use load.”</blockquote><div class="rd-who"><img src="' . esc_url( $q_img( 10 ) ) . '" alt=""><div><b>Clara Jensen</b><span>Marketing lead, Fjord Coffee</span></div></div></div>'
-	. '</div>';
-
-function rd_faq_html( $intro = true ) {
-	$faq = [
-		[ 'Does Live Paste work with the free plugin?', 'Yes. Install Raw Addons on your site, open the Elementor editor, right-click and choose Raw Addons Live Paste. Blocks that use Pro widgets need Raw Addons Pro, and the editor tells you before it pastes.' ],
-		[ 'Do the images come with a pasted block?', 'Yes. Elementor imports them into your media library when you paste, so the block does not depend on this site afterwards.' ],
-		[ 'Will it slow my site down?', 'Each widget ships its own small stylesheet and script, and a page only loads the ones it uses. Widgets you switch off in the settings do not load at all.' ],
-		[ 'Does it work with my theme?', 'Raw Addons works with any theme that supports Elementor. This demo runs on Orbiq.' ],
-		[ 'Can I use Pro on client sites?', 'The Pro plan covers one site. The Agency plan covers unlimited sites, including client work.' ],
-	];
-	$html = '<div class="rd-faq"><div>' . ( $intro ? '<div class="rd-kicker">Questions</div><h2 class="rd-h2">Asked and answered</h2><p>Still unsure? Write to support and a developer will answer, usually the same day.</p>' : '' ) . '</div><div>';
-	foreach ( $faq as $i => [ $q, $a ] ) {
-		$html .= '<details' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $q ) . '</summary><p>' . esc_html( $a ) . '</p></details>';
-	}
-	return $html . '</div></div>';
-}
+$quote  = static fn( $i, $name, $role, $text ) => rd_row( [ 'avatar' => rd_img( $faces[ $i ] ?? 0, 'thumbnail' ), 'name' => $name, 'role' => $role, 'review' => $text, 'rating' => 5 ] );
+$quotes = rd_band(
+	'soft',
+	[
+		rd_kit( 'section-intro', [ 'kicker' => 'Loved by builders', 'title' => 'What people make with it', 'description' => '' ] ),
+		rd_w(
+			'raw-addons-testimonial',
+			[
+				'layout'         => 't1',
+				'columns'        => '3',
+				'columns_tablet' => '1',
+				'columns_mobile' => '1',
+				'items'          => [
+					$quote( 4, 'Leila Haddad', 'Founder, Northlight Studio', 'We rebuilt our agency site in two days by copying blocks from the demo and changing the words. The pricing table alone saved a morning.' ),
+					$quote( 7, 'Arjun Mehta', 'Freelance developer', 'The product widgets finally let me lay out a Woo page the way the client drew it.' ),
+					$quote( 10, 'Clara Jensen', 'Marketing lead, Fjord Coffee', 'Page speed went up after we switched, because only the widgets in use load.' ),
+				],
+			]
+		),
+	]
+);
 
 $home = [
-	rd_section( 'rd-band is-ink rd-hero-band', [ rd_html( $hero_html ), $showcase ] ),
-	rd_section( 'rd-stats-band', [ rd_html( $stats_html ) ] ),
-	rd_section( 'rd-band', [ rd_html( $cats_intro . '<div class="rd-cats">' . $cat_tiles . '</div>' ) ] ),
-	rd_section( 'rd-band is-soft rd-live-intro', [ rd_html( $live_intro ) ], [ 'padding' => rd_pad( 0, 24, 0, 24 ) ] ),
-	rd_live_row( [ rd_live_card( 'post-grid', 'Post Grid', 'grid-3x3', [ 'post_limit' => '3' ] ) ] ),
-	rd_live_row( [ rd_live_card( 'countdown', 'Countdown', 'timer' ), rd_live_card( 'advanced-accordion', 'Advanced Accordion', 'rows-4' ) ] ),
-	rd_live_row( [ rd_live_card( 'product-grid', 'Product Grid', 'shopping-bag', [ 'limit' => 4, 'columns' => '4' ] ) ] ),
-	rd_live_row( [ rd_live_card( 'testimonial-carousel', 'Testimonial Carousel', 'message-square-quote', [], 2 ), rd_live_card( 'fun-factor', 'Fun Factor', 'zap' ) ] ),
-	rd_section( 'rd-band is-ink', [ rd_html( $copy_html ) ] ),
-	rd_section( 'rd-band is-ink rd-feats-band', [ rd_html( $feat_html ) ], [ 'padding' => rd_pad( 0, 24, 0, 24 ) ] ),
-	rd_section( 'rd-band', [ rd_html( '<div class="rd-intro is-center"><div><div class="rd-kicker">Pricing</div><h2 class="rd-h2">Start free. Upgrade when a page needs more.</h2></div></div>' . rd_plans_html( $free_n, $pro_n, $total ) ) ] ),
-	rd_section( 'rd-band is-soft', [ rd_html( '<div class="rd-intro"><div><div class="rd-kicker">Loved by builders</div><h2 class="rd-h2">What people make with it</h2></div></div>' . $quotes ) ] ),
-	rd_section( 'rd-band', [ rd_html( rd_faq_html() ) ] ),
-	rd_section( 'rd-band rd-cta-band', [ rd_html( '<div class="rd-cta"><div><h2>Your next page is already half built.</h2><p>Open the widget library, copy the blocks you like, and spend the afternoon on the words instead.</p></div><div class="rd-cta-actions"><a class="rd-btn is-light" href="' . esc_url( rd_url( 'pricing/' ) ) . '">See pricing</a><a class="rd-btn is-accent" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Browse widgets</a></div></div>' ) ] ),
+	$hero,
+	$stats,
+	$cats,
+	$live,
+	$copy,
+	$features,
+	$pricing_band,
+	$quotes,
+	rd_faq_band(),
+	rd_cta( 'Your next page is already half built.', 'Open the widget library, copy the blocks you like, and spend the afternoon on the words instead.', [ rd_btn( 'See pricing', rd_url( 'pricing/' ), 'light' ), rd_btn( 'Browse widgets', rd_url( 'widgets/' ) ) ] ),
 ];
 $home_id = rd_save_page( 'home', 'Home', $home );
 update_option( 'show_on_front', 'page' );
@@ -337,46 +610,46 @@ $rows = [
 	[ 'Sites', 'Unlimited', '1', 'Unlimited' ],
 	[ 'Support', 'Community', 'Priority email', 'One working day' ],
 ];
-$table = '<div class="rd-compare-wrap"><table class="rd-compare"><thead><tr><th>Compare plans</th><th>Free</th><th>Pro</th><th>Agency</th></tr></thead><tbody>';
+$cell = static fn( $v ) => 1 === $v ? '✓' : ( 0 === $v ? '—' : (string) $v );
+$compare_rows = [];
 foreach ( $rows as $r ) {
-	$table .= '<tr><td>' . esc_html( $r[0] ) . '</td>';
-	foreach ( array_slice( $r, 1 ) as $v ) {
-		$table .= '<td>' . ( 1 === $v ? '<i class="lucide-check" aria-label="Included"></i>' : ( 0 === $v ? '<i class="lucide-minus" aria-label="Not included"></i>' : esc_html( (string) $v ) ) ) . '</td>';
-	}
-	$table .= '</tr>';
+	$compare_rows[] = rd_row( [ 'row_label' => $r[0], 'col_1_value' => $cell( $r[1] ), 'col_2_value' => $cell( $r[2] ), 'col_3_value' => $cell( $r[3] ), 'col_4_value' => '' ] );
 }
-$table .= '</tbody></table></div>';
 
 $pricing = [
-	rd_section( 'rd-band is-ink rd-phero-band', [ rd_html( '<div class="rd-phero"><div class="rd-kicker is-light">Pricing</div><h1 class="rd-h1">One plugin. Pay only when you need more.</h1><p class="rd-lead">' . $free_n . ' widgets are free for any number of sites. Pro unlocks all ' . $total . ', every style and the theme builder.</p></div>' ) ] ),
-	rd_section( 'rd-band', [ rd_html( rd_plans_html( $free_n, $pro_n, $total ) ) ] ),
-	rd_section( 'rd-band is-soft', [ rd_html( '<div class="rd-intro"><div><div class="rd-kicker">Side by side</div><h2 class="rd-h2">What each plan includes</h2></div></div>' . $table ) ] ),
-	rd_section( 'rd-band', [ rd_html( rd_faq_html() ) ] ),
-	rd_section( 'rd-band rd-cta-band', [ rd_html( '<div class="rd-cta"><div><h2>Not sure yet? Copy a few blocks first.</h2><p>Everything on this site works with the free plugin, apart from the widgets marked Pro.</p></div><div class="rd-cta-actions"><a class="rd-btn is-accent" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Browse widgets</a></div></div>' ) ] ),
+	rd_band(
+		'glow',
+		[ rd_kit( 'hero-banner', [ 'pill_text' => '', 'kicker' => 'Pricing', 'title' => 'One plugin. Pay only when you need more.', 'highlight' => '', 'size' => 'lg', 'align' => 'center', 'description' => $free_n . ' widgets are free for any number of sites. Pro unlocks all ' . $total . ', every style and the theme builder.', 'buttons' => [], 'scheme' => 'dark' ] ) ],
+		[ 'padding' => rd_pad( 88, 24, 88, 24 ), 'padding_mobile' => rd_pad( 56, 16, 56, 16 ) ]
+	),
+	rd_band( 'white', [ rd_plans( $free_n, $total ) ] ),
+	rd_band(
+		'soft',
+		[
+			rd_kit( 'section-intro', [ 'kicker' => 'Side by side', 'title' => 'What each plan includes', 'description' => '' ] ),
+			rd_w(
+				'raw-addons-comparison-table',
+				[
+					'layout'          => 'layout-1',
+					'highlight_color' => '#FF6B3D',
+					'header_bg'       => '#13111F',
+					'columns' => [ rd_row( [ 'col_label' => 'Compare plans' ] ), rd_row( [ 'col_label' => 'Free' ] ), rd_row( [ 'col_label' => 'Pro', 'is_highlight' => 'yes' ] ), rd_row( [ 'col_label' => 'Agency' ] ) ],
+					'rows'    => $compare_rows,
+				]
+			),
+		]
+	),
+	rd_faq_band(),
+	rd_cta( 'Not sure yet? Copy a few blocks first.', 'Everything on this site works with the free plugin, apart from the widgets marked Pro.', [ rd_btn( 'Browse widgets', rd_url( 'widgets/' ) ) ] ),
 ];
 rd_save_page( 'pricing', 'Pricing', $pricing );
 
 /* =========================================================================
- * Blog page + menu
+ * Blog page
  * ========================================================================= */
 $blog = get_page_by_path( 'blog' );
 $blog = $blog ? $blog->ID : wp_insert_post( [ 'post_title' => 'Blog', 'post_name' => 'blog', 'post_type' => 'page', 'post_status' => 'publish' ] );
 update_option( 'page_for_posts', $blog );
-
-// A real WP menu for theme screens and the Nav Menu widget demo.
-$menu = wp_get_nav_menu_object( 'Main' );
-$mid  = $menu ? $menu->term_id : wp_create_nav_menu( 'Main' );
-foreach ( (array) wp_get_nav_menu_items( $mid ) as $item ) {
-	wp_delete_post( $item->ID, true );
-}
-foreach ( [ [ 'Home', rd_url() ], [ 'Widgets', rd_url( 'widgets/' ) ], [ 'Pricing', rd_url( 'pricing/' ) ], [ 'Docs', rd_url( 'docs/' ) ], [ 'Blog', rd_url( 'blog/' ) ] ] as $i => [ $t, $u ] ) {
-	wp_update_nav_menu_item( $mid, 0, [ 'menu-item-title' => $t, 'menu-item-url' => $u, 'menu-item-status' => 'publish', 'menu-item-position' => $i + 1 ] );
-}
-$locs = get_theme_mod( 'nav_menu_locations', [] );
-foreach ( array_keys( get_registered_nav_menus() ) as $loc ) {
-	$locs[ $loc ] = $mid;
-}
-set_theme_mod( 'nav_menu_locations', $locs );
 
 \Elementor\Plugin::$instance->files_manager->clear_cache();
 WP_CLI::success( "home $home_id · $total widgets · $styles styles · $ncats groups" );

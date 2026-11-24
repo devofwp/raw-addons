@@ -1,0 +1,94 @@
+// Changelog
+@use '../components/ui-kit';
+
+.rcl {
+  --rcl-bg: var(--rui-kit-card, #fff);
+  --rcl-text: var(--rui-text);
+  --rcl-muted: var(--rui-muted);
+  --rcl-line: var(--rui-line);
+  --rcl-title: var(--rui-ink);
+  --rcl-new: #1d7a52;
+  --rcl-fix: #b5361c;
+  --rcl-tweak: #3756c8;
+  --rcl-security: #c0261a;
+  --rcl-improved: #1d6f7a;
+  --rcl-removed: #6c727c;
+  --rcl-custom: var(--rui-accent);
+  overflow: hidden;
+  border: 1px solid var(--rcl-line);
+  border-radius: var(--rui-kit-radius, 10px);
+  background: var(--rcl-bg);
+  color: var(--rcl-text);
+  font: 13.5px/1.55 var(--rui-mono);
+
+  &.is-dark {
+    --rcl-bg: var(--rui-ink);
+    --rcl-text: #e9e6df;
+    --rcl-muted: #9aa0a8;
+    --rcl-line: rgba(255, 255, 255, .12);
+    --rcl-title: #fff;
+    --rcl-new: #7fd6a6;
+    --rcl-fix: #ffb38f;
+    --rcl-tweak: #9db8ff;
+    --rcl-security: #ff8a6e;
+    --rcl-improved: #8fe0e8;
+    --rcl-removed: #b9bec6;
+    border-color: transparent;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 24px 48px -24px rgba(22, 24, 29, .45);
+  }
+
+  a { color: var(--rcl-title); }
+  code { font: inherit; color: var(--rcl-title); }
+}
+
+.rcl-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rcl-line);
+  color: var(--rcl-muted);
+  font-size: .925em;
+
+  .rcl-title { color: var(--rcl-title); }
+}
+
+.rcl-list {
+  margin: 0;
+  padding: 12px 18px 16px;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--rcl-line);
+
+    &:last-child { border-bottom: 0; }
+  }
+}
+
+.rcl-tag {
+  font-weight: 500;
+  font-size: .89em;
+
+  &.is-new { color: var(--rcl-new); }
+  &.is-fix { color: var(--rcl-fix); }
+  &.is-tweak { color: var(--rcl-tweak); }
+  &.is-security { color: var(--rcl-security); }
+  &.is-improved { color: var(--rcl-improved); }
+  &.is-removed { color: var(--rcl-removed); }
+  &.is-custom { color: var(--rcl-custom); }
+}
+
+.rcl-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--rcl-line);
+  color: var(--rcl-muted);
+  font-size: .925em;
+}
+
+@media (max-width: 480px) {
+  .rcl-list li { grid-template-columns: 1fr; gap: 2px; }
+}

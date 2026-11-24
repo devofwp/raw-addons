@@ -1,0 +1,10 @@
+// Button Group
+@use '../components/ui-kit';
+
+.rbg .rui-btns { align-items: center; }
+
+@media (max-width: 1024px) {
+  .rbg.hide-line-sm .rui-btn.is-line,
+  .rbg.hide-line-sm .rui-btn.is-ghost,
+  .rbg.hide-line-sm .rui-btn.is-link { display: none; }
+}

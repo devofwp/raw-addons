@@ -251,6 +251,23 @@ The compiled JavaScript and CSS in `assets/` are built from the uncompressed sou
 == Changelog ==
 
 = 4.1.1.1 ( UNRELEASE ) =
+* New: Hero Banner widget: page hero with breadcrumbs, pill link, highlighted title, buttons and proof points.
+* New: Section Intro widget: kicker, title, text, ticks and buttons to open any section.
+* New: Icon Card Grid widget: feature, step, tile, stat and picture cards with search and filters.
+* New: CTA Banner widget: a glowing call-to-action box with title, text and buttons.
+* New: Notice Box widget: announcement bars, info, warning and tip boxes with a link.
+* New: Panel Header widget: window, title or numbered bar with a link or Copy button.
+* New: Anchor Nav widget: pill row or "On this page" list highlighting the section in view.
+* New: Button Group widget: a row of buttons from one repeater.
+* New: Sidebar Nav widget: docs sidebar with grouped links, a filter box and current-page highlight.
+* New: Spec Table widget: reference table of settings or specs, with conditions, notes and tag cards.
+* New: Panel Header Copy button copies a section for Live Paste, without API keys or tokens.
+* New: Changelog widget: release-notes panel with New, Fix, Tweak and Security tags.
+* New: Site Settings "Raw Addons UI Kit" tab: kit colours, corners, button shape, mono font.
+* New: Icon Card Grid "Ruled rows" look: numbered rows with title, text and tags.
+* New: Spec Table "Name and value" look for two-column detail tables.
+* New: Section Intro tags above the title, and text with links and several paragraphs.
+* Tweak: Button Group can also hide text-link buttons on tablet and phone.
 * Tweak: Added help text to widget settings in the Elementor panel, explaining what each one does.
 * Fixed: Social Icon "Default Icon Color" had no effect on the Icon Only Minimal layout.
 * New: Post widgets have Video / Audio Settings when Raw Addons Pro is active.

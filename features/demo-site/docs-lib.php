@@ -107,7 +107,7 @@ function rd_docs_extensions( array $controls ) {
 			$label = rd_docs_text( $c['label'] ?? $id );
 			$pro   = (bool) preg_match( '/Raw Addons Pro\s*$/iu', $label );
 			$label = trim( preg_replace( '/\s*[—–-]\s*Raw Addons( Pro)?\s*$/iu', '', $label ) );
-			$out[] = esc_html( $label ) . ( $pro ? '<span class="rd-dpro">Pro</span>' : '' );
+			$out[] = $label . ( $pro ? ' (Pro)' : '' );
 		}
 	}
 	return array_values( array_unique( array_filter( $out ) ) );
@@ -147,7 +147,7 @@ function rd_docs_options( array $c ) {
 			if ( ! $opts ) {
 				return 'Choice';
 			}
-			$more = count( $opts ) > 8 ? ' <span class="rd-dmore">+' . ( count( $opts ) - 8 ) . ' more</span>' : '';
+			$more = count( $opts ) > 8 ? ' <em>+' . ( count( $opts ) - 8 ) . ' more</em>' : '';
 			return implode( ', ', array_map( 'esc_html', array_slice( $opts, 0, 8 ) ) ) . $more;
 		case 'select2':
 		case 'raw-select2':
@@ -157,7 +157,7 @@ function rd_docs_options( array $c ) {
 			$u     = reset( $units ) ?: 'px';
 			$r     = $c['range'][ $u ] ?? null;
 			$range = $r ? ( $r['min'] ?? 0 ) . '–' . ( $r['max'] ?? '' ) . ' ' . $u : '';
-			return trim( 'Slider ' . $range ) . ( count( $units ) > 1 ? ' <span class="rd-dmore">' . esc_html( implode( ' · ', $units ) ) . '</span>' : '' );
+			return trim( 'Slider ' . $range ) . ( count( $units ) > 1 ? ' <em>' . esc_html( implode( ' · ', $units ) ) . '</em>' : '' );
 		case 'number':
 			$r = isset( $c['min'] ) || isset( $c['max'] ) ? ' ' . ( $c['min'] ?? '' ) . '–' . ( $c['max'] ?? '' ) : '';
 			return 'Number' . $r;
@@ -201,7 +201,7 @@ function rd_docs_options( array $c ) {
 	}
 }
 
-/** The default value, readable. Empty string when there is nothing worth saying. */
+/** The default value as plain text (the Spec Table escapes it). Empty when there is nothing worth saying. */
 function rd_docs_default( array $c ) {
 	if ( ! array_key_exists( 'default', $c ) ) {
 		return '';
@@ -218,11 +218,11 @@ function rd_docs_default( array $c ) {
 		return isset( $d['size'] ) && '' !== $d['size'] ? $d['size'] . ( $d['unit'] ?? '' ) : '';
 	}
 	if ( 'color' === $type && is_string( $d ) && '' !== $d ) {
-		return '<span class="rd-dswatch" style="--c:' . esc_attr( $d ) . '"></span>' . esc_html( $d );
+		return $d;
 	}
 	if ( in_array( $type, [ 'text', 'textarea', 'number' ], true ) && is_scalar( $d ) && '' !== (string) $d ) {
 		$t = rd_docs_text( $d );
-		return '“' . esc_html( mb_strlen( $t ) > 40 ? mb_substr( $t, 0, 38 ) . '…' : $t ) . '”';
+		return '“' . ( mb_strlen( $t ) > 40 ? mb_substr( $t, 0, 38 ) . '…' : $t ) . '”';
 	}
 	return '';
 }
@@ -258,8 +258,9 @@ function rd_docs_condition( $cond, array $controls ) {
 	return $parts ? implode( ' and ', $parts ) : '';
 }
 
+
 /* ---------------------------------------------------------------------------
- * Rendering the reference
+ * Rendering the reference: every part is a widget (Spec Table, Section Intro…)
  * ------------------------------------------------------------------------- */
 
 function rd_docs_anchor( $s ) {
@@ -276,18 +277,18 @@ function rd_docs_primary( $id = null, $count = 0 ) {
 }
 
 /**
- * One table row per setting of a Content-tab section. A run of settings with the same
- * condition gets one "When …" row above it instead of repeating it on every row.
+ * Spec Table rows for the settings of one Content-tab section. A run of settings with
+ * the same condition gets one "condition line" above it instead of repeating it.
  */
 function rd_docs_rows( array $rows, array $controls, $section_cond = '' ) {
-	$out   = '';
+	$out   = [];
 	$conds = array_map( static fn( $r ) => rd_docs_condition( $r['c']['condition'] ?? null, $controls ), $rows );
 	$conds = array_map( static fn( $c ) => $c === $section_cond ? '' : $c, $conds );
 	foreach ( $rows as $i => $r ) {
 		$cond_i = $conds[ $i ];
 		$in_run = '' !== $cond_i && ( ( $conds[ $i - 1 ] ?? null ) === $cond_i || ( $conds[ $i + 1 ] ?? null ) === $cond_i );
 		if ( $in_run && ( $conds[ $i - 1 ] ?? null ) !== $cond_i ) {
-			$out .= '<tr class="is-when"><td colspan="3"><i class="lucide-eye" aria-hidden="true"></i> These appear when ' . $cond_i . ':</td></tr>';
+			$out[] = rd_row( [ 'type' => 'when', 'label' => 'These appear when ' . $cond_i . ':' ] );
 		}
 		$c     = $r['c'];
 		$type  = $c['type'] ?? '';
@@ -295,64 +296,74 @@ function rd_docs_rows( array $rows, array $controls, $section_cond = '' ) {
 		if ( in_array( $type, [ 'raw_html', 'alert', 'notice' ], true ) ) {
 			$note = rd_docs_text( $c['raw'] ?? $c['content'] ?? '' );
 			if ( $note ) {
-				$out .= '<tr class="is-note"><td colspan="3"><i class="lucide-info" aria-hidden="true"></i> ' . esc_html( $note ) . '</td></tr>';
+				$out[] = rd_row( [ 'type' => 'note', 'label' => esc_html( $note ) ] );
 			}
 			continue;
 		}
 		if ( 'heading' === $type ) {
 			if ( $label ) {
-				$out .= '<tr class="is-sub"><th colspan="3">' . esc_html( $label ) . '</th></tr>';
+				$out[] = rd_row( [ 'type' => 'heading', 'label' => esc_html( $label ) ] );
 			}
 			continue;
 		}
 		if ( '' === $label ) {
 			continue;
 		}
-		$desc  = rd_docs_text( $c['description'] ?? '' );
-		$cond  = $in_run ? '' : $cond_i;
-		$def   = rd_docs_default( $c );
-		[ $primary, $count ] = rd_docs_primary();
-		$opts = $r['id'] === $primary && $count > 1 ? $count . ' styles, pictured under <a href="#styles">Styles</a>' : rd_docs_options( $c );
-		$resp  = array_key_exists( 'responsive', $c ) ? '<span class="rd-dtag" title="Can differ on desktop, tablet and mobile"><i class="lucide-monitor-smartphone" aria-hidden="true"></i></span>' : '';
-		$inner = $r['inner'] ? '<span class="rd-dtag">' . esc_html( $r['inner'] ) . '</span>' : '';
-		$what  = '';
-		if ( $desc ) {
-			$what .= '<p>' . esc_html( $desc ) . '</p>';
+		$desc = [];
+		if ( $d = rd_docs_text( $c['description'] ?? '' ) ) {
+			$desc[] = esc_html( $d );
 		}
 		if ( 'repeater' === $type && ! empty( $c['fields'] ) ) {
 			$f = [];
-			foreach ( $c['fields'] as $fid => $field ) {
+			foreach ( $c['fields'] as $field ) {
 				$fl = rd_docs_text( $field['label'] ?? '' );
 				if ( $fl && ! in_array( $field['type'] ?? '', RD_DOCS_SKIP, true ) && ! in_array( $field['type'] ?? '', [ 'heading', 'raw_html', 'alert' ], true ) ) {
 					$f[] = $fl;
 				}
 			}
 			if ( $f ) {
-				$what .= '<p class="rd-dfields">Each item has: ' . esc_html( implode( ', ', array_unique( $f ) ) ) . '.</p>';
+				$desc[] = 'Each item has: ' . esc_html( implode( ', ', array_unique( $f ) ) ) . '.';
 			}
 		}
-		if ( $cond ) {
-			$what .= '<p class="rd-dcond"><i class="lucide-eye" aria-hidden="true"></i> Shown when ' . $cond . '.</p>';
+		if ( ! $in_run && $cond_i ) {
+			$desc[] = '<em>Shown when ' . $cond_i . '.</em>';
 		}
-		$out .= '<tr' . ( $in_run ? ' class="in-when"' : '' ) . '><th scope="row"><span>' . esc_html( $label ) . '</span>' . $inner . $resp . '</th>'
-			. '<td>' . $opts . ( $def ? '<div class="rd-ddef">Default: ' . $def . '</div>' : '' ) . '</td>'
-			. '<td>' . ( $what ?: '<span class="rd-dnone">—</span>' ) . '</td></tr>';
+		[ $primary, $count ] = rd_docs_primary();
+		$out[] = rd_row(
+			[
+				'type'        => 'row',
+				'label'       => esc_html( $label ),
+				'tags'        => $r['inner'] ? str_replace( ',', ' ', $r['inner'] ) : '',
+				'responsive'  => array_key_exists( 'responsive', $c ) ? 'yes' : '',
+				'options'     => $r['id'] === $primary && $count > 1 ? $count . ' styles, pictured under <a href="#styles">Styles</a>' : rd_docs_options( $c ),
+				'default'     => rd_docs_default( $c ),
+				'description' => implode( "\n\n", $desc ),
+				'in_run'      => $in_run ? 'yes' : '',
+			]
+		);
 	}
 	return $out;
 }
 
+/** One Spec Table per section; each carries the CSS ID the "On this page" list links to. */
 function rd_docs_content_tab( array $sections, array $controls, $prefix = 'content-' ) {
-	$out = '';
-	foreach ( $sections as $id => $s ) {
+	$out = [];
+	foreach ( $sections as $s ) {
 		$cond = rd_docs_condition( $s['cond'], $controls );
 		$rows = rd_docs_rows( $s['rows'], $controls, $cond );
 		if ( ! $rows ) {
 			continue;
 		}
-		$out .= '<section class="rd-dsec" id="' . $prefix . esc_attr( rd_docs_anchor( $s['label'] ) ) . '">'
-			. '<h3>' . esc_html( $s['label'] ) . '</h3>'
-			. ( $cond ? '<p class="rd-dcond"><i class="lucide-eye" aria-hidden="true"></i> This section appears when ' . $cond . '.</p>' : '' )
-			. '<div class="rd-dtable-wrap"><table class="rd-dtable"><thead><tr><th>Setting</th><th>Options</th><th>What it does</th></tr></thead><tbody>' . $rows . '</tbody></table></div></section>';
+		$out[] = rd_kit(
+			'spec-table',
+			[
+				'title'       => $s['label'],
+				'note'        => $cond ? 'This section appears when ' . $cond . '.' : '',
+				'rows'        => $rows,
+				'_element_id' => $prefix . rd_docs_anchor( $s['label'] ),
+				'_margin'     => [ 'unit' => 'px', 'top' => '28', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+			]
+		);
 	}
 	return $out;
 }
@@ -371,19 +382,19 @@ function rd_docs_is_behaviour_section( array $s ) {
 }
 
 /**
- * Style tab: one card per section listing what can be styled. Sections that hold
- * behaviour settings come first, as full tables.
+ * Style tab: behaviour sections as full Spec Tables, then one Spec Table in its
+ * "cards of tags" look listing what each remaining section can style.
  */
 function rd_docs_style_tab( array $sections, array $controls ) {
-	$tables = '';
+	$out = [];
 	foreach ( $sections as $id => $s ) {
 		if ( rd_docs_is_behaviour_section( $s ) ) {
-			$tables .= rd_docs_content_tab( [ $id => $s ], $controls, 'style-' );
+			$out = array_merge( $out, rd_docs_content_tab( [ $id => $s ], $controls, 'style-' ) );
 			unset( $sections[ $id ] );
 		}
 	}
-	$out = '';
-	foreach ( $sections as $id => $s ) {
+	$rows = [];
+	foreach ( $sections as $s ) {
 		$items = [];
 		foreach ( $s['rows'] as $r ) {
 			$c = $r['c'];
@@ -391,71 +402,155 @@ function rd_docs_style_tab( array $sections, array $controls ) {
 				continue;
 			}
 			$l = rd_docs_text( $c['label'] ?? '' );
-			if ( '' === $l ) {
-				continue;
+			if ( '' !== $l ) {
+				$items[ $l . '|' . $r['inner'] ] = rd_row( [ 'type' => 'row', 'label' => esc_html( $l ), 'tags' => $r['inner'] ? str_replace( ',', ' ', $r['inner'] ) : '' ] );
 			}
-			$key           = $l . ( $r['inner'] ? ' (' . $r['inner'] . ')' : '' );
-			$items[ $key ] = '<li>' . esc_html( $l ) . ( $r['inner'] ? ' <span>' . esc_html( $r['inner'] ) . '</span>' : '' ) . '</li>';
 		}
-		if ( ! $items ) {
-			continue;
+		if ( $items ) {
+			$cond   = rd_docs_condition( $s['cond'], $controls );
+			$rows[] = rd_row( [ 'type' => 'heading', 'label' => esc_html( $s['label'] ), 'description' => $cond ? 'When ' . $cond : '' ] );
+			$rows   = array_merge( $rows, array_values( $items ) );
 		}
-		$cond = rd_docs_condition( $s['cond'], $controls );
-		$out .= '<div class="rd-dstyle"><h4>' . esc_html( $s['label'] ) . '</h4>'
-			. ( $cond ? '<p class="rd-dcond"><i class="lucide-eye" aria-hidden="true"></i> When ' . $cond . '</p>' : '' )
-			. '<ul>' . implode( '', $items ) . '</ul></div>';
 	}
-	return $tables . ( $out ? '<div class="rd-dstyles">' . $out . '</div>' : '' );
+	if ( $rows ) {
+		$out[] = rd_kit( 'spec-table', [ 'title' => '', 'look' => 'cards', 'rows' => $rows, '_margin' => [ 'unit' => 'px', 'top' => '18', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ] ] );
+	}
+	return $out;
+}
+
+/** An H2 of the article: Section Intro with the CSS ID the "On this page" list links to. */
+function rd_docs_h2( $id, $title, $text = '', array $extra = [] ) {
+	return rd_kit(
+		'section-intro',
+		array_merge(
+			[
+				'kicker'      => '',
+				'title'       => $title,
+				'title_tag'   => 'h2',
+				'description' => $text,
+				'size'        => 'sm',
+				'text_width'  => [ 'unit' => '%', 'size' => 100 ],
+				'_element_id' => $id,
+				'_margin'     => [ 'unit' => 'px', 'top' => '48', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+				'_padding'    => [ 'unit' => 'px', 'top' => '28', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+				'_border_border' => 'solid',
+				'_border_width'  => [ 'unit' => 'px', 'top' => '1', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => false ],
+				'_border_color'  => RD_LINE,
+			],
+			$extra
+		)
+	);
 }
 
 /* ---------------------------------------------------------------------------
- * Shell
+ * Shell: Sidebar Nav | article | Anchor Nav ("On this page")
  * ------------------------------------------------------------------------- */
 
 function rd_docs_url( $path = '' ) {
 	return rd_url( 'docs/' . $path );
 }
 
-/** Left sidebar: search, then every category with its widgets. */
-function rd_docs_sidebar( array $catalog, $current = '', $current_page = '' ) {
-	$guides = '<div class="rd-dnav-top">'
-		. '<a href="' . esc_url( rd_docs_url() ) . '"' . ( 'home' === $current_page ? ' class="is-current"' : '' ) . '><i class="lucide-book-open" aria-hidden="true"></i>Docs home</a>'
-		. '<a href="' . esc_url( rd_docs_url( 'widgets/' ) ) . '"' . ( 'widgets' === $current_page ? ' class="is-current"' : '' ) . '><i class="lucide-layout-grid" aria-hidden="true"></i>Widget reference</a>'
-		. '</div>';
-	$groups = '';
+/** Left sidebar: Sidebar Nav with every category and its widgets (current page detected by the widget). */
+function rd_docs_sidebar( array $catalog ) {
+	$groups = [];
+	$links  = [];
 	foreach ( rd_categories() as $slug => $c ) {
 		$list = array_filter( $catalog, static fn( $x ) => $x['cat'] === $slug );
 		if ( ! $list ) {
 			continue;
 		}
-		$open  = $current && isset( $catalog[ $current ] ) && $catalog[ $current ]['cat'] === $slug;
-		$links = '';
+		$groups[] = rd_row( [ 'slug' => $slug, 'title' => $c[0], 'icon' => rd_ico( $c[1] ), 'color' => $c[2] ] );
 		foreach ( $list as $x ) {
-			$links .= '<li><a href="' . esc_url( rd_docs_url( 'widgets/' . $x['short'] . '/' ) ) . '"' . ( $x['short'] === $current ? ' class="is-current" aria-current="page"' : '' ) . ' data-rd-dname="' . esc_attr( strtolower( $x['title'] ) ) . '">' . esc_html( $x['title'] ) . ( $x['pro'] ? '<span class="rd-dpro">Pro</span>' : '' ) . '</a></li>';
+			$links[] = rd_row( [ 'label' => $x['title'], 'link' => rd_link( rd_docs_url( 'widgets/' . $x['short'] . '/' ) ), 'group' => $slug, 'badge' => $x['pro'] ? 'pro' : 'none' ] );
 		}
-		$groups .= '<details class="rd-dnav-group"' . ( $open ? ' open' : '' ) . ' style="--rd-cat:' . esc_attr( $c[2] ) . '"><summary><i class="lucide-' . esc_attr( $c[1] ) . '" aria-hidden="true"></i>' . esc_html( $c[0] ) . '<span>' . count( $list ) . '</span></summary><ul>' . $links . '</ul></details>';
 	}
-	return '<aside class="rd-dnav" aria-label="Documentation"><button type="button" class="rd-dnav-toggle" aria-expanded="false"><i class="lucide-menu" aria-hidden="true"></i>Browse the docs</button>'
-		. '<div class="rd-dnav-inner"><label class="rd-dnav-search"><i class="lucide-search" aria-hidden="true"></i><input type="search" placeholder="Filter widgets" data-rd-dfilter aria-label="Filter widgets"></label>'
-		. $guides . '<div class="rd-dnav-label">Widgets</div>' . $groups . '<p class="rd-dnav-empty" hidden>No widget matches.</p></div></aside>';
+	return rd_kit(
+		'sidebar-nav',
+		[
+			'top_links'          => [
+				rd_row( [ 'label' => 'Docs home', 'link' => rd_link( rd_docs_url() ), 'icon' => rd_ico( 'book-open' ) ] ),
+				rd_row( [ 'label' => 'Widget reference', 'link' => rd_link( rd_docs_url( 'widgets/' ) ), 'icon' => rd_ico( 'layout-grid' ) ] ),
+			],
+			'groups_label'       => 'Widgets',
+			'groups'             => $groups,
+			'links'              => $links,
+			'search_placeholder' => 'Filter widgets',
+			'empty_text'         => 'No widget matches.',
+			'toggle_text'        => 'Browse the docs',
+			'collapse'           => 'tablet',
+			'max_height'         => [ 'unit' => 'vh', 'size' => 80 ],
+		]
+	);
 }
 
-/** The right-hand "On this page" list. */
+/** The right-hand "On this page" list: Anchor Nav in its List look. */
 function rd_docs_toc( array $items ) {
 	if ( ! $items ) {
-		return '';
+		return null;
 	}
-	$li = '';
+	$rows = [];
 	foreach ( $items as [ $anchor, $label, $level ] ) {
-		$li .= '<li class="is-l' . (int) $level . '"><a href="#' . esc_attr( $anchor ) . '">' . esc_html( $label ) . '</a></li>';
+		$rows[] = rd_row( [ 'label' => $label, 'anchor' => $anchor, 'level' => 3 <= (int) $level ? '2' : '1' ] );
 	}
-	return '<nav class="rd-dtoc" aria-label="On this page"><div class="rd-dtoc-label">On this page</div><ul>' . $li . '</ul></nav>';
+	return rd_kit( 'anchor-nav', [ 'look' => 'list', 'title' => 'On this page', 'items' => $rows, 'numbered' => '', 'spy' => 'yes', 'aria_label' => 'On this page' ] );
 }
 
-/** Saves a docs page: sidebar + article + "On this page". */
-function rd_docs_save( $slug, $title, $parent, $sidebar, $article, array $toc, $excerpt = '', $order = 0 ) {
-	$html = '<div class="rd-docs' . ( $toc ? '' : ' is-home' ) . '">' . $sidebar . '<article class="rd-dmain">' . $article . '</article>' . rd_docs_toc( $toc ) . '</div>';
-	return rd_save_page( $slug, $title, [ rd_section( 'rd-docs-band', [ rd_html( $html ) ] ) ], [ 'parent' => $parent, 'excerpt' => $excerpt, 'menu_order' => $order ] );
+/** A sticky docs column (Sticky Element extension on the container). */
+function rd_docs_col( array $elements, array $extra ) {
+	return rd_c(
+		array_merge(
+			[
+				'content_width'            => 'full',
+				'flex_direction'           => 'column',
+				'flex_gap'                 => rd_gap( 0 ),
+				'padding'                  => rd_pad( 32, 0, 40, 0 ),
+				'_flex_shrink'             => 0,
+				'rawadd_sticky_enable'     => 'yes',
+				'rawadd_sticky_offset'     => 140,
+				'rawadd_sticky_breakpoint' => '1024',
+			],
+			$extra
+		),
+		$elements
+	);
+}
+
+/** Saves a docs page: sidebar | article | "On this page". */
+function rd_docs_save( $slug, $title, $parent, array $article, array $toc, $excerpt = '', $order = 0 ) {
+	global $rd_docs_catalog;
+	$toc_el = rd_docs_toc( $toc );
+	$cols   = [
+		rd_docs_col( [ rd_docs_sidebar( $rd_docs_catalog ) ], [ 'width' => rd_px( 264 ), 'width_tablet' => rd_px( 100, '%' ), 'padding_tablet' => rd_pad( 20, 0, 0, 0 ), 'rawadd_sticky_enable' => 'yes' ] ),
+		rd_c(
+			[ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 36, 0, 96, 0 ), '_flex_grow' => 1, '_flex_shrink' => 1, '_flex_size' => 'custom', 'width' => rd_px( 10, '%' ), 'width_tablet' => rd_px( 100, '%' ) ],
+			$article
+		),
+	];
+	if ( $toc_el ) {
+		$cols[] = rd_docs_col( [ $toc_el ], [ 'width' => rd_px( 210 ), 'hide_tablet' => 'hidden-tablet', 'hide_mobile' => 'hidden-mobile' ] );
+	}
+	$band = rd_c(
+		array_merge(
+			[
+				'content_width'         => 'boxed',
+				'boxed_width'           => rd_px( 1480 ),
+				'flex_direction'        => 'row',
+				'flex_direction_tablet' => 'column',
+				'flex_align_items'      => 'flex-start',
+				'flex_align_items_tablet' => 'stretch',
+				'flex_wrap'             => 'nowrap',
+				'flex_gap'              => rd_gap( 52 ),
+				'flex_gap_tablet'       => rd_gap( 0 ),
+				'padding'               => rd_pad( 0, 32, 0, 32 ),
+				'padding_mobile'        => rd_pad( 0, 16, 0, 16 ),
+				'background_background' => 'classic',
+				'background_color'      => '#FFFFFF',
+			],
+			rd_border( 1, 0, 0, 0 )
+		),
+		$cols
+	);
+	return rd_save_page( $slug, $title, [ $band ], [ 'parent' => $parent, 'excerpt' => $excerpt, 'menu_order' => $order ] );
 }
 
 /** Screenshot URL of one demo style, or '' when it has not been shot (see docs-shots.mjs). */

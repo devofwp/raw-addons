@@ -1,0 +1,53 @@
+// Section Intro
+@use '../components/ui-kit';
+
+.rsi {
+  --rsi-width: 640px;
+
+  .rsi-text { max-width: var(--rsi-width); }
+
+  .rsi-title {
+    margin: 0 0 16px;
+    font: 700 clamp(30px, 3.6vw, 46px)/1.08 var(--rui-head);
+    letter-spacing: -.03em;
+    color: var(--rui-title);
+
+    em { font-style: normal; color: var(--rui-accent); }
+  }
+
+  &.is-sm .rsi-title { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.15; letter-spacing: -.025em; margin-bottom: 8px; }
+  &.is-lg .rsi-title { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; }
+
+  .rsi-desc {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--rui-body);
+  }
+
+  &.is-sm .rsi-desc { font-size: 15px; }
+  .rsi-desc + .rsi-desc { margin-top: 14px; }
+  .rsi-desc a { color: var(--rui-title); text-decoration: underline; text-underline-offset: 3px; }
+  .rsi-desc code { padding: 1px 5px; border-radius: 4px; background: var(--rui-soft-2); font: .88em var(--rui-mono); }
+
+  .rsi-checks { margin: 28px 0 0; }
+  .rsi-btns { margin-top: 32px; }
+
+  &.is-center {
+    text-align: center;
+
+    .rsi-text { margin-inline: auto; }
+    .rsi-btns { justify-content: center; }
+    .rsi-checks { justify-items: center; }
+  }
+
+  &.is-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+
+    .rsi-btns { margin-top: 0; }
+  }
+}

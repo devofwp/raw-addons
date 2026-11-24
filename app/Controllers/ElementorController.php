@@ -50,6 +50,7 @@ class ElementorController {
 		ExtensionLoader::instance();
 
 		add_action( 'elementor/widgets/register', [ $this, 'register_widget' ] );
+		add_action( 'elementor/kit/register_tabs', [ $this, 'register_kit_tab' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'widget_category' ] );
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'editor_scripts' ] );
 		add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'editor_style' ] );
@@ -120,6 +121,19 @@ class ElementorController {
 	}
 
 	/**
+	 * Add the Raw Addons UI Kit tab to Site Settings.
+	 *
+	 * @param \Elementor\Core\Kits\Documents\Kit $kit Kit document.
+	 *
+	 * @return void
+	 */
+	public function register_kit_tab( $kit ) {
+		if ( method_exists( $kit, 'register_tab' ) && class_exists( '\Elementor\Core\Kits\Documents\Tabs\Tab_Base' ) ) {
+			$kit->register_tab( 'raw-addons-ui-kit', \RawAddons\Elementor\Kit\UiKitTab::class );
+		}
+	}
+
+	/**
 	 * Register custom Elementor widgets.
 	 *
 	 * Uses a filter to allow third-party modification of the widget list.
@@ -170,6 +184,17 @@ class ElementorController {
 				'Breadcrumbs',
 				'Review',
 				'StepFlow',
+				'HeroBanner',
+				'SectionIntro',
+				'IconCardGrid',
+				'CtaBanner',
+				'NoticeBox',
+				'PanelHeader',
+				'AnchorNav',
+				'ButtonGroup',
+				'SpecTable',
+				'Changelog',
+				'SidebarNav',
 				'LogoGrid',
 				'DataTable',
 				'SourceCode',

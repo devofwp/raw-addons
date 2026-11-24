@@ -60,12 +60,6 @@ function rd_catalog( $types ) {
 	return $out;
 }
 
-/** Lucide icon markup from a widget icon class (eicon-* falls back to a box). */
-function rd_icon( $icon ) {
-	$cls = 0 === strpos( (string) $icon, 'lucide-' ) ? $icon : 'lucide-box';
-	return '<i class="' . esc_attr( $cls ) . '" aria-hidden="true"></i>';
-}
-
 /* ---------------------------------------------------------------------------
  * Settings: images and content sources
  * ------------------------------------------------------------------------- */
@@ -206,36 +200,69 @@ function rd_style_list( $widget, array $o ) {
 	return [ $blocks, $labels ];
 }
 
-function rd_badge( $pro ) {
-	return $pro ? '<span class="rd-badge is-pro">Pro</span>' : '<span class="rd-badge is-free">Free</span>';
-}
-
+/** Page hero of one widget: crumbs, icon tile, tags, title, text, buttons and the copy tip. */
 function rd_widget_hero( $w, $cat, $count, $desc ) {
-	$c   = rd_categories()[ $cat ];
-	$cta = $w['pro']
-		? '<a class="rd-btn is-accent" href="' . esc_url( rd_url( 'pricing/' ) ) . '">Get Raw Addons Pro</a>'
-		: '<a class="rd-btn is-accent" href="' . esc_url( rd_url( 'pricing/' ) ) . '">Download free</a>';
-	$html = '<div class="rd-whero" style="--rd-cat:' . esc_attr( $c[2] ) . '">'
-		. '<nav class="rd-crumbs"><a href="' . esc_url( rd_url() ) . '">Home</a><span>/</span><a href="' . esc_url( rd_url( 'widgets/' ) ) . '">Widgets</a><span>/</span><a href="' . esc_url( rd_url( 'widgets/#' . $cat ) ) . '">' . esc_html( $c[0] ) . '</a></nav>'
-		. '<div class="rd-whero-main"><div class="rd-whero-icon">' . rd_icon( $w['icon'] ) . '</div>'
-		. '<div><div class="rd-whero-tags">' . rd_badge( $w['pro'] ) . '<span class="rd-chip">' . esc_html( $c[0] ) . '</span><span class="rd-chip">' . (int) $count . ( 1 === $count ? ' style' : ' styles' ) . '</span></div>'
-		. '<h1 class="rd-whero-title">' . esc_html( $w['title'] ) . '</h1>'
-		. '<p class="rd-whero-lead">' . esc_html( $desc ) . '</p>'
-		. '<div class="rd-whero-actions">' . $cta . '<a class="rd-btn is-ghost" href="#rd-how">How to copy a block</a></div></div></div>'
-		. '<div class="rd-whero-tip"><i class="lucide-clipboard-copy" aria-hidden="true"></i><span>Press <b>Copy</b> on any style below, then right-click in your Elementor editor and choose <b>Raw Addons Live Paste</b>.</span></div>'
-		. '</div>';
-	return rd_section( 'rd-band is-ink rd-whero-band', [ rd_html( $html ) ] );
+	$c = rd_categories()[ $cat ];
+	return rd_band(
+		'glow',
+		[
+			rd_kit(
+				'hero-banner',
+				[
+					'breadcrumbs'   => [ rd_row( [ 'label' => 'Home', 'link' => rd_link( rd_url() ) ] ), rd_row( [ 'label' => 'Widgets', 'link' => rd_link( rd_url( 'widgets/' ) ) ] ), rd_row( [ 'label' => $c[0], 'link' => rd_link( rd_url( 'widgets/#' . $cat ) ) ] ) ],
+					'pill_text'     => '',
+					'icon'          => rd_ico( $w['icon'] ),
+					'icon_position' => 'left',
+					'icon_bg'       => $c[2],
+					'tags'          => [
+						rd_row( [ 'text' => $w['pro'] ? 'Pro' : 'Free', 'type' => $w['pro'] ? 'pro' : 'free' ] ),
+						rd_row( [ 'text' => $c[0], 'type' => 'chip' ] ),
+						rd_row( [ 'text' => $count . ( 1 === $count ? ' style' : ' styles' ), 'type' => 'chip' ] ),
+					],
+					'title'         => $w['title'],
+					'highlight'     => '',
+					'size'          => 'md',
+					'description'   => $desc,
+					'buttons'       => [
+						rd_btn( $w['pro'] ? 'Get Raw Addons Pro' : 'Download free', rd_url( 'pricing/' ) ),
+						rd_btn( 'How to copy a block', '#rd-how', 'ghost' ),
+					],
+					'proof'         => [],
+					'tip_icon'      => rd_ico( 'clipboard-copy' ),
+					'tip_text'      => 'Press <b>Copy</b> on any style below, then right-click in your Elementor editor and choose <b>Raw Addons Live Paste</b>.',
+					'scheme'        => 'dark',
+				]
+			),
+		],
+		[ 'padding' => rd_pad( 56, 24, 64, 24 ), 'padding_mobile' => rd_pad( 40, 16, 48, 16 ) ]
+	);
 }
 
+/** Sticky row of links to each style (Anchor Nav in a sticky band). */
 function rd_style_nav( array $labels ) {
 	if ( count( $labels ) < 2 ) {
 		return null;
 	}
-	$links = '';
+	$items = [];
 	foreach ( $labels as $n => $label ) {
-		$links .= '<a href="#style-' . ( $n + 1 ) . '"><b>' . sprintf( '%02d', $n + 1 ) . '</b> ' . esc_html( $label ) . '</a>';
+		$items[] = rd_row( [ 'label' => $label, 'anchor' => 'style-' . ( $n + 1 ) ] );
 	}
-	return rd_section( 'rd-stylenav-band', [ rd_html( '<nav class="rd-stylenav" aria-label="Styles">' . $links . '</nav>' ) ] );
+	return rd_band(
+		'white',
+		[ rd_kit( 'anchor-nav', [ 'items' => $items, 'numbered' => 'yes', 'spy' => 'yes', 'aria_label' => 'Styles' ] ) ],
+		array_merge(
+			[
+				'padding'               => rd_pad( 0, 24, 0, 24 ),
+				'padding_mobile'        => rd_pad( 0, 16, 0, 16 ),
+				'background_background' => 'classic',
+				'background_color'      => 'rgba(255,255,255,0.94)',
+				'z_index'               => 50,
+				'rawadd_sticky_enable'  => 'yes',
+				'rawadd_sticky_offset'  => 115,
+			],
+			rd_border( 0, 0, 1, 0 )
+		)
+	);
 }
 
 /**
@@ -252,42 +279,118 @@ function rd_variant_needs_pro( $widget, $w, array $settings ) {
 	return (bool) preg_match( '/^(?:(?:layout|style|grid)-|[ltv])?(\d+)$/', (string) $settings['layout'], $m ) && (int) $m[1] > $widget->free_layout_limit();
 }
 
-/** One variant: header with the Copy button, then the stage that gets copied. */
+/** The dotted background of a style stage. */
+function rd_stage_bg( $dark ) {
+	static $ids = [];
+	$key = $dark ? 'dark' : 'light';
+	if ( ! isset( $ids[ $key ] ) ) {
+		$ids[ $key ] = rd_media( 'visuals/dots-' . $key . '.png', 'Dot pattern' );
+	}
+	return [
+		'background_background' => 'classic',
+		'background_color'      => $dark ? RD_INK : '#FFFFFF',
+		'background_image'      => rd_img( $ids[ $key ] ),
+		'background_repeat'     => 'repeat',
+		'background_size'       => 'auto',
+		'background_position'   => 'top left',
+	];
+}
+
+/**
+ * One variant: Panel Header (number, name, badge, Copy) over the stage. The Copy button
+ * copies the inner container (CSS ID rd-copy-N), so the stage's frame stays behind.
+ */
 function rd_variant_block( $w, $n, $label, $settings, $dark = false, $needs_pro = false ) {
-	$stage_id = rd_id( $w['name'] . ':stage:' . $n );
-	$head     = '<div class="rd-vhead"><div class="rd-vname"><span class="rd-vnum">' . sprintf( '%02d', $n + 1 ) . '</span><h2>' . esc_html( $label ) . '</h2>' . ( $needs_pro || $w['pro'] ? rd_badge( true ) : rd_badge( false ) ) . '</div>'
-		. '<div class="rd-vactions"><button type="button" class="rd-copy-btn" data-rd-copy="' . esc_attr( $stage_id ) . '"><i class="lucide-copy" aria-hidden="true"></i><span>Copy</span></button></div></div>';
-	$stage    = rd_c(
-		[
-			'content_width'  => 'full',
-			'flex_direction' => 'column',
-			'flex_gap'       => rd_gap( 0 ),
-			'padding'        => rd_pad( 48, 40, 48, 40 ),
-			'padding_mobile' => rd_pad( 28, 16, 28, 16 ),
-			'css_classes'    => 'rd-stage' . ( $dark ? ' is-dark' : '' ),
-		],
-		[ rd_w( $w['name'], $settings, rd_id( $w['name'] . ':w:' . $n ) ) ],
-		$stage_id
+	$copy_id = 'rd-copy-' . ( $n + 1 );
+	$stage   = rd_c(
+		array_merge(
+			[
+				'content_width'  => 'full',
+				'flex_direction' => 'column',
+				'flex_gap'       => rd_gap( 0 ),
+				'padding'        => rd_pad( 48, 40, 48, 40 ),
+				'padding_mobile' => rd_pad( 28, 16, 28, 16 ),
+				'css_classes'    => 'rd-stage', // Hook for docs-shots.mjs only, no styles.
+			],
+			rd_stage_bg( $dark ),
+			rd_border( 1, 1, 1, 1, $dark ? RD_INK : RD_LINE ),
+			rd_radius( 22 ),
+			rd_shadow()
+		),
+		[ rd_box( [ rd_w( $w['name'], $settings, rd_id( $w['name'] . ':w:' . $n ) ) ], [ '_element_id' => $copy_id ] ) ],
+		rd_id( $w['name'] . ':stage:' . $n )
 	);
-	return rd_section(
-		'rd-variant',
-		[ rd_html( $head ), $stage ],
-		[ '_element_id' => 'style-' . ( $n + 1 ), 'padding' => rd_pad( 0, 24, 40, 24 ) ]
+	$head = rd_kit(
+		'panel-header',
+		[
+			'look'        => 'numbered',
+			'number'      => sprintf( '%02d', $n + 1 ),
+			'title'       => $label,
+			'title_tag'   => 'h2',
+			'badge'       => $needs_pro || $w['pro'] ? 'pro' : 'free',
+			'action'      => 'copy',
+			'action_text' => 'Copy',
+			'copy_target' => $copy_id,
+			'copied_text' => 'Copied',
+		]
+	);
+	return rd_c(
+		[
+			'content_width'  => 'boxed',
+			'boxed_width'    => rd_px( 1240 ),
+			'flex_direction' => 'column',
+			'flex_gap'       => rd_gap( 14 ),
+			'padding'        => rd_pad( 0 === $n ? 56 : 0, 24, 40, 24 ),
+			'padding_mobile' => rd_pad( 0 === $n ? 40 : 0, 16, 32, 16 ),
+			'_element_id'    => 'style-' . ( $n + 1 ),
+			'css_classes'    => 'rd-variant',
+		],
+		[ $head, $stage ]
 	);
 }
 
+/** "How to copy a block": intro, three steps and a note. */
 function rd_howto() {
 	$steps = [
 		[ 'mouse-pointer-click', 'Press Copy', 'Every style on this site has a Copy button. It puts the whole block, settings and all, on your clipboard.' ],
 		[ 'square-mouse-pointer', 'Right-click in Elementor', 'Open any page in the Elementor editor on your own site and right-click a container or the empty area.' ],
 		[ 'clipboard-paste', 'Raw Addons Live Paste', 'Choose Live Paste. The block lands where you clicked and its images are imported into your media library.' ],
 	];
-	$html = '<div class="rd-howto" id="rd-how"><div class="rd-kicker">Live copy</div><h2 class="rd-h2">From this page to your page in three clicks</h2><div class="rd-howto-grid">';
-	foreach ( $steps as $i => [ $icon, $t, $d ] ) {
-		$html .= '<div class="rd-howto-step"><span class="rd-howto-n">' . ( $i + 1 ) . '</span><i class="lucide-' . $icon . '" aria-hidden="true"></i><h3>' . esc_html( $t ) . '</h3><p>' . esc_html( $d ) . '</p></div>';
+	$items = [];
+	foreach ( $steps as [ $icon, $t, $d ] ) {
+		$items[] = rd_row( [ 'icon' => rd_ico( $icon ), 'title' => $t, 'description' => $d ] );
 	}
-	$html .= '</div><p class="rd-howto-note">Live Paste needs the latest Raw Addons on your site, plus Pro for Pro widgets. Elementor’s own “Paste from other site” works too.</p></div>';
-	return rd_section( 'rd-band is-soft', [ rd_html( $html ) ] );
+	return rd_band(
+		'soft',
+		[
+			rd_kit( 'section-intro', [ 'kicker' => 'Live copy', 'title' => 'From this page to your page in three clicks', 'description' => '', 'layout' => 'center', 'text_width' => rd_px( 680 ) ] ),
+			rd_kit( 'icon-card-grid', [ 'look' => 'step', 'items' => $items, 'columns' => '3', 'columns_tablet' => '1', 'columns_mobile' => '1', 'gap' => rd_px( 20 ) ] ),
+			rd_kit( 'notice-box', [ 'look' => 'plain', 'icon' => [ 'value' => '', 'library' => '' ], 'text' => 'Live Paste needs the latest Raw Addons on your site, plus Pro for Pro widgets. Elementor’s own “Paste from other site” works too.' ] ),
+		],
+		[ '_element_id' => 'rd-how', 'flex_gap' => rd_gap( 40 ) ]
+	);
+}
+
+/** One widget as a card row of the Icon Card Grid. */
+function rd_card_item( $x ) {
+	$c = rd_categories()[ $x['cat'] ];
+	return rd_row(
+		[
+			'icon'        => rd_ico( $x['icon'] ),
+			'title'       => $x['title'],
+			'description' => rd_descriptions()[ $x['short'] ] ?? '',
+			'link'        => rd_link( rd_url( 'widgets/' . $x['short'] . '/' ) ),
+			'badge'       => $x['pro'] ? 'pro' : 'free',
+			'accent'      => $c[2],
+			'group'       => $x['cat'],
+			'keywords'    => $c[0],
+		]
+	);
+}
+
+/** Columns of the widget-card grids. */
+function rd_card_cols() {
+	return [ 'columns' => '4', 'columns_tablet' => '3', 'columns_mobile' => '1' ];
 }
 
 function rd_related( $w, $catalog ) {
@@ -296,32 +399,48 @@ function rd_related( $w, $catalog ) {
 	if ( ! $list ) {
 		return null;
 	}
-	$list  = array_slice( $list, 0, 8 );
-	$cards = '';
-	foreach ( $list as $x ) {
-		$cards .= rd_widget_card( $x );
-	}
-	$html = '<div class="rd-related"><div class="rd-related-head"><div><div class="rd-kicker">More ' . esc_html( $c[0] ) . '</div><h2 class="rd-h2">Keep exploring</h2></div><a class="rd-link" href="' . esc_url( rd_url( 'widgets/#' . $w['cat'] ) ) . '">All ' . esc_html( $c[0] ) . ' widgets <span aria-hidden="true">&rarr;</span></a></div><div class="rd-wgrid">' . $cards . '</div></div>';
-	return rd_section( 'rd-band', [ rd_html( $html ) ] );
-}
-
-function rd_widget_card( $x ) {
-	$c = rd_categories()[ $x['cat'] ];
-	$d = rd_descriptions()[ $x['short'] ] ?? '';
-	return '<a class="rd-wcard" href="' . esc_url( rd_url( 'widgets/' . $x['short'] . '/' ) ) . '" data-cat="' . esc_attr( $x['cat'] ) . '" data-tier="' . ( $x['pro'] ? 'pro' : 'free' ) . '" data-name="' . esc_attr( strtolower( $x['title'] . ' ' . $d . ' ' . $c[0] ) ) . '" style="--rd-cat:' . esc_attr( $c[2] ) . '">'
-		. '<span class="rd-wcard-icon">' . rd_icon( $x['icon'] ) . '</span>'
-		. '<span class="rd-wcard-body"><span class="rd-wcard-title">' . esc_html( $x['title'] ) . '</span><span class="rd-wcard-desc">' . esc_html( $d ) . '</span></span>'
-		. rd_badge( $x['pro'] ) . '</a>';
+	return rd_band(
+		'white',
+		[
+			rd_kit(
+				'section-intro',
+				[
+					'kicker'      => 'More ' . $c[0],
+					'title'       => 'Keep exploring',
+					'description' => '',
+					'layout'      => 'split',
+					'buttons'     => [ rd_btn( 'All ' . $c[0] . ' widgets', rd_url( 'widgets/#' . $w['cat'] ), 'link', 'md', 'arrow-right' ) ],
+				]
+			),
+			rd_kit( 'icon-card-grid', array_merge( [ 'look' => 'row', 'items' => array_map( 'rd_card_item', array_values( array_slice( $list, 0, 8 ) ) ), 'title_tag' => 'h3' ], rd_card_cols() ) ),
+		],
+		[ 'flex_gap' => rd_gap( 32 ) ]
+	);
 }
 
 function rd_cta_band() {
-	$cat  = (array) get_option( 'rd_catalog', [] );
-	$pro  = count( array_filter( $cat, static fn( $x ) => $x['pro'] ) );
-	$html = '<div class="rd-cta"><div><h2>Start with the free plugin. Add Pro when a page needs more.</h2><p>Free has ' . ( count( $cat ) - $pro ) . ' widgets and no limits on sites or pages. Pro adds ' . $pro . ' more, the header and footer builder and priority support.</p></div>'
-		. '<div class="rd-cta-actions"><a class="rd-btn is-light" href="' . esc_url( rd_url( 'pricing/' ) ) . '">Compare plans</a><a class="rd-btn is-accent" href="' . esc_url( rd_url( 'widgets/' ) ) . '">Browse all widgets</a></div></div>';
-	return rd_section( 'rd-band rd-cta-band', [ rd_html( $html ) ] );
+	$cat = (array) get_option( 'rd_catalog', [] );
+	$pro = count( array_filter( $cat, static fn( $x ) => $x['pro'] ) );
+	return rd_cta(
+		'Start with the free plugin. Add Pro when a page needs more.',
+		'Free has ' . ( count( $cat ) - $pro ) . ' widgets and no limits on sites or pages. Pro adds ' . $pro . ' more, the header and footer builder and priority support.',
+		[ rd_btn( 'Compare plans', rd_url( 'pricing/' ), 'light' ), rd_btn( 'Browse all widgets', rd_url( 'widgets/' ) ) ]
+	);
 }
 
+/** The CTA band: a CTA Banner at the end of a page. */
+function rd_cta( $title, $text, array $buttons ) {
+	return rd_band(
+		'white',
+		[ rd_kit( 'cta-banner', [ 'title' => $title, 'description' => $text, 'buttons' => $buttons, 'layout' => 'row', 'glow' => 'yes', 'scheme' => 'dark' ] ) ],
+		[ 'padding' => rd_pad( 0, 24, 104, 24 ), 'padding_mobile' => rd_pad( 0, 16, 64, 16 ) ]
+	);
+}
+
+/** A warning note above the styles. */
+function rd_note_band( $html ) {
+	return rd_band( 'white', [ rd_kit( 'notice-box', [ 'look' => 'warning', 'icon' => rd_ico( 'info' ), 'text' => $html ] ) ], [ 'padding' => rd_pad( 32, 24, 0, 24 ), 'padding_mobile' => rd_pad( 24, 16, 0, 16 ) ] );
+}
 
 /**
  * Demo-ready settings for one widget: defaults + demo images + content

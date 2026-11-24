@@ -1,0 +1,91 @@
+// Notice Box
+@use '../components/ui-kit';
+
+.rnb {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--rui-line);
+  border-radius: var(--rui-kit-radius, 14px);
+  font-size: 15px;
+  line-height: 1.55;
+  background: var(--rui-soft);
+  color: var(--rui-text);
+
+  .rnb-text { margin: 0; }
+  b, strong { font-weight: 600; color: var(--rui-ink); }
+  a { color: var(--rui-ink); font-weight: 600; }
+  a:hover { color: var(--rui-accent); }
+
+  .rnb-icon {
+    flex: none;
+    margin-top: 1px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--rui-accent);
+
+    svg { width: 1em; height: 1em; fill: currentColor; }
+  }
+
+  &.is-warning {
+    border-color: #f6e3ad;
+    background: #fff8e6;
+    color: #6b5517;
+
+    .rnb-icon { color: #c48a00; }
+    b, strong, a { color: #4d3c0d; }
+  }
+
+  &.is-tip {
+    align-items: center;
+    border: 1px dashed rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    color: #c9c6d9;
+
+    .rnb-icon { font-size: 22px; color: var(--rui-sun); }
+    b, strong, a { color: #fff; }
+  }
+
+  &.is-accent {
+    border-color: color-mix(in srgb, var(--rui-accent) 22%, #fff);
+    background: color-mix(in srgb, var(--rui-accent) 9%, #fff);
+    color: color-mix(in srgb, var(--rui-accent) 45%, #3a1a10);
+
+    b, strong, a { color: color-mix(in srgb, var(--rui-accent) 60%, #2a120a); }
+  }
+
+  &.is-bar {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 0;
+    font-size: 14px;
+    text-align: center;
+    background: var(--rui-ink);
+    color: #cfcbe0;
+
+    .rnb-icon { font-size: 16px; color: var(--rui-sun); }
+    b, strong { color: var(--rui-sun); }
+    a { color: #fff; text-decoration: none; }
+    a:hover { color: var(--rui-sun); }
+
+    @media (max-width: 600px) { font-size: 13px; }
+  }
+
+  &.is-plain {
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 14px;
+    text-align: center;
+    background: none;
+    color: var(--rui-muted);
+
+    .rnb-icon { font-size: 16px; }
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Live Copy illustration for the home page, rendered to visuals/live-copy-flow.png by render.sh. -->
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;background:#13111f;font-family:Inter,system-ui,-apple-system,sans-serif;color:#4a4760}
+.flow{width:640px;height:540px;padding:40px;display:grid;gap:20px;align-content:center;border-radius:28px;background:#13111f;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+.card{border-radius:16px;background:#fff;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card b{font:700 17px/1.2 Sora,Inter,sans-serif;color:#13111f}.card small{display:block;font-size:13px;color:#7a7790;margin-top:4px}
+.copy{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#13111f;color:#fff;font-weight:600;font-size:14px}
+.copy svg{width:16px;height:16px;fill:#fff}
+.cursor{position:absolute;right:-10px;bottom:-14px;width:24px;height:24px}
+.arrow{justify-self:center;width:30px;height:30px}
+.editor{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.25);display:grid;grid-template-columns:120px 1fr;min-height:250px}
+.panel{background:#f3f2f7;border-right:1px solid #e9e6f1;padding:14px 12px;display:grid;gap:8px;align-content:start}
+.panel i{display:block;height:10px;border-radius:4px;background:#e2dfea}.panel i:nth-child(3n){width:70%}
+.canvas{position:relative;padding:18px}.block{height:54px;border-radius:10px;border:2px dashed #d9d5e6;margin-bottom:10px}
+.menu{position:absolute;left:30%;top:24px;width:220px;border-radius:12px;background:#fff;box-shadow:0 18px 40px rgba(19,17,31,.2);padding:6px;font-size:13px;border:1px solid #e9e6f1}
+.menu div{padding:8px 10px;border-radius:8px}.menu hr{border:0;border-top:1px solid #e9e6f1;margin:4px 0}
+.menu .on{background:#ff6b3d;color:#fff;font-weight:600}
+</style></head><body><div class="flow">
+<div class="card"><div><b>Pricing Table · Style 02</b><small>rawaddons demo</small></div>
+<span class="copy"><svg viewBox="0 0 24 24"><path d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h9v14z"/></svg>Copy
+<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z" fill="#fff" stroke="#13111f" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
+<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#ffc93d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+<div class="editor"><div class="panel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="canvas"><div class="block"></div><div class="block"></div><div class="block"></div>
+<div class="menu"><div>Edit Container</div><div>Duplicate</div><hr><div>Copy</div><div>Paste</div><hr><div class="on">Raw Addons Live Paste</div></div></div></div>
+</div></body></html>

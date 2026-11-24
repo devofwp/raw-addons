@@ -1,0 +1,102 @@
+// Panel Header
+@use '../components/ui-kit';
+
+.rph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  // ---- browser window bar ----
+  &.is-window {
+    gap: 6px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rui-line);
+    background: #fff;
+  }
+
+  .rph-dots { display: flex; gap: 6px; }
+  .rph-dots i { width: 10px; height: 10px; border-radius: 50%; background: #e6e2ef; }
+  .rph-label { margin-left: auto; font: 500 11px/1 var(--rui-mono); color: var(--rui-muted); }
+
+  // ---- icon + title + link ----
+  &.is-title {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--rui-line);
+    background: var(--rui-soft);
+  }
+
+  .rph-name { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+  .rph-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 700 17px/1.2 var(--rui-head);
+    letter-spacing: -.02em;
+    color: var(--rui-ink);
+  }
+
+  .rph-icon { color: var(--rui-accent); line-height: 1; }
+  .rph-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
+  .rph-link {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--rui-ink);
+    &:hover { color: var(--rui-accent); }
+  }
+
+  // ---- number + title + action ----
+  &.is-numbered { gap: 16px; }
+
+  &.is-numbered .rph-title {
+    overflow: hidden;
+    font-size: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .rph-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font: 600 14px/1 var(--rui-mono);
+    color: var(--rui-ink);
+    background: var(--rui-soft-2);
+  }
+
+  .rph-copy {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--rui-line);
+    border-radius: 999px;
+    font: 600 14px/1 var(--rui-sans);
+    color: var(--rui-ink);
+    background: #fff;
+    box-shadow: var(--rui-shadow);
+    cursor: pointer;
+    transition: all .2s;
+
+    svg { width: 16px; height: 16px; fill: currentColor; }
+    &:hover { border-color: var(--rui-ink); color: #fff; background: var(--rui-ink); transform: translateY(-1px); }
+    &:focus-visible { outline: 2px solid var(--rui-accent); outline-offset: 3px; }
+    &.is-copied { border-color: var(--rui-teal); color: #fff; background: var(--rui-teal); }
+    &.is-failed { border-color: #d64545; color: #fff; background: #d64545; }
+  }
+
+  @media (max-width: 600px) {
+    .rph-copy { padding: 0 14px; }
+    &.is-numbered .rph-title { font-size: 17px; white-space: normal; }
+  }
+}

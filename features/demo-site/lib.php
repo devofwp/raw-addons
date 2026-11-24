@@ -34,23 +34,6 @@ function rd_gap( $col, $row = null ) {
 	return [ 'column' => (string) $col, 'row' => (string) $row, 'isLinked' => $col === $row, 'unit' => 'px', 'size' => $col ];
 }
 
-/** Boxed section: outer full-width band with a 1240px inner column. */
-function rd_section( $class, $elements, $extra = [] ) {
-	return rd_c(
-		array_merge(
-			[
-				'content_width'  => 'boxed',
-				'boxed_width'    => rd_px( 1240 ),
-				'flex_direction' => 'column',
-				'flex_gap'       => rd_gap( 0 ),
-				'padding'        => rd_pad( 0, 24, 0, 24 ),
-				'css_classes'    => $class,
-			],
-			$extra
-		),
-		$elements
-	);
-}
 /** Full-width child container. */
 function rd_col( $class, $elements, $extra = [] ) {
 	return rd_c(
@@ -67,9 +50,93 @@ function rd_col( $class, $elements, $extra = [] ) {
 		$elements
 	);
 }
-/** Raw HTML block (the demo's own markup; styled by site.css). */
-function rd_html( $html, $class = '' ) {
-	return rd_w( 'html', [ 'html' => $html, '_css_classes' => $class ] );
+/* ---------- widget-built sections (see WIDGETIZE.md) ---------- */
+
+define( 'RD_INK', '#13111F' );
+define( 'RD_SOFT', '#F7F5FB' );
+define( 'RD_LINE', '#E9E6F1' );
+
+/** A Raw Addons widget element. */
+function rd_kit( $name, array $settings = [], $id = null ) {
+	return rd_w( 'raw-addons-' . $name, $settings, $id );
+}
+/** Elementor icon value from a Lucide name ("check" or "lucide-check"); eicon-* falls back to a box. */
+function rd_ico( $name ) {
+	$name = (string) $name;
+	$name = 0 === strpos( $name, 'lucide-' ) ? substr( $name, 7 ) : ( 0 === strpos( $name, 'eicon-' ) || '' === $name ? 'box' : $name );
+	return [ 'value' => 'lucide lucide-' . $name, 'library' => 'lucide-icons' ];
+}
+/** Elementor URL control value. */
+function rd_link( $url ) {
+	return [ 'url' => (string) $url, 'is_external' => '', 'nofollow' => '' ];
+}
+/** A repeater row with its own _id. */
+function rd_row( array $row ) {
+	return array_merge( [ '_id' => rd_id() ], $row );
+}
+/** A row of the UI kit buttons repeater. */
+function rd_btn( $text, $url, $style = 'accent', $size = 'md', $icon = '' ) {
+	return rd_row( [ 'text' => $text, 'link' => rd_link( $url ), 'style' => $style, 'size' => $size, 'icon' => $icon ? rd_ico( $icon ) : [ 'value' => '', 'library' => '' ], 'icon_position' => 'after' ] );
+}
+function rd_border( $t, $r, $b, $l, $color = RD_LINE ) {
+	return [ 'border_border' => 'solid', 'border_width' => rd_pad( $t, $r, $b, $l ), 'border_color' => $color ];
+}
+function rd_radius( $px ) {
+	return [ 'border_radius' => [ 'unit' => 'px', 'top' => (string) $px, 'right' => (string) $px, 'bottom' => (string) $px, 'left' => (string) $px, 'isLinked' => true ] ];
+}
+function rd_shadow( $v = 8, $blur = 24, $alpha = .06 ) {
+	return [ 'box_shadow_box_shadow_type' => 'yes', 'box_shadow_box_shadow' => [ 'horizontal' => 0, 'vertical' => $v, 'blur' => $blur, 'spread' => 0, 'color' => 'rgba(19,17,31,' . $alpha . ')' ] ];
+}
+
+/**
+ * Full-width band with a 1240px inner column. Background and padding are container
+ * settings (no CSS classes): white, soft, ink, or glow (ink with a violet radial light).
+ */
+function rd_band( $look, array $elements, array $extra = [] ) {
+	$bg = [
+		'white' => [],
+		'soft'  => [ 'background_background' => 'classic', 'background_color' => RD_SOFT ],
+		'ink'   => [ 'background_background' => 'classic', 'background_color' => RD_INK ],
+		'glow'  => [
+			'background_background'        => 'gradient',
+			'background_color'             => '#2E2363',
+			'background_color_stop'        => rd_px( 0, '%' ),
+			'background_color_b'           => RD_INK,
+			'background_color_b_stop'      => rd_px( 62, '%' ),
+			'background_gradient_type'     => 'radial',
+			'background_gradient_position' => 'top center',
+		],
+	];
+	return rd_c(
+		array_merge(
+			[
+				'content_width'  => 'boxed',
+				'boxed_width'    => rd_px( 1240 ),
+				'flex_direction' => 'column',
+				'flex_gap'       => rd_gap( 48 ),
+				'padding'        => rd_pad( 104, 24, 104, 24 ),
+				'padding_mobile' => rd_pad( 64, 16, 64, 16 ),
+			],
+			$bg[ $look ] ?? [],
+			$extra
+		),
+		$elements
+	);
+}
+/** Plain full-width inner container (row or column). */
+function rd_box( array $elements, array $extra = [] ) {
+	return rd_c( array_merge( [ 'content_width' => 'full', 'flex_direction' => 'column', 'flex_gap' => rd_gap( 0 ), 'padding' => rd_pad( 0, 0, 0, 0 ) ], $extra ), $elements );
+}
+/** Two or more columns that stack on phones. */
+function rd_cols( array $elements, $gap = 64, array $extra = [] ) {
+	return rd_box(
+		$elements,
+		array_merge( [ 'flex_direction' => 'row', 'flex_direction_mobile' => 'column', 'flex_gap' => rd_gap( $gap ), 'flex_wrap' => 'nowrap', 'flex_align_items' => 'center' ], $extra )
+	);
+}
+/** A column of rd_cols() taking a share of the row. */
+function rd_colw( array $elements, $percent, array $extra = [] ) {
+	return rd_box( $elements, array_merge( [ 'width' => rd_px( $percent, '%' ), 'width_mobile' => rd_px( 100, '%' ) ], $extra ) );
 }
 
 /**
@@ -214,3 +281,4 @@ function rd_esc( $s ) {
 function rd_url( $path = '' ) {
 	return home_url( '/' . ltrim( $path, '/' ) );
 }
+

@@ -50,6 +50,8 @@ import {
 	Eye, Image, ImageOff, PanelLeftOpen, Hash, PenTool,
 	// UI
 	Blocks,
+	// UI kit
+	PanelTop, AppWindow, ListOrdered, RectangleEllipsis, TableProperties, FileClock,
 } from 'lucide-react';
 
 const MODULE_GROUPS = [
@@ -367,6 +369,18 @@ const MODULE_GROUPS = [
 				icon: Info,
 			},
 			{
+				key: 'rawadd_module_hero_banner',
+				label: 'Hero Banner',
+				description: 'Page hero with breadcrumbs, tags, highlighted title and buttons.',
+				icon: PanelTop,
+			},
+			{
+				key: 'rawadd_module_notice_box',
+				label: 'Notice Box',
+				description: 'Announcement bar, warning, tip or info message with a link.',
+				icon: BadgeInfo,
+			},
+			{
 				key: 'rawadd_module_list_item',
 				label: 'List Item',
 				description: 'Styled list items with icons.',
@@ -422,6 +436,12 @@ const MODULE_GROUPS = [
 				label: 'Advanced Heading',
 				description: 'Heading with highlight and icon support.',
 				icon: Heading,
+			},
+			{
+				key: 'rawadd_module_section_intro',
+				label: 'Section Intro',
+				description: 'Kicker, title, text, check list and buttons for a section.',
+				icon: TextQuote,
 			},
 			{
 				key: 'rawadd_module_gradient_heading',
@@ -504,6 +524,18 @@ const MODULE_GROUPS = [
 				icon: GitFork,
 			},
 			{
+				key: 'rawadd_module_icon_card_grid',
+				label: 'Icon Card Grid',
+				description: 'Feature, step, tile, stat or compact cards with search and filters.',
+				icon: LayoutGrid,
+			},
+			{
+				key: 'rawadd_module_panel_header',
+				label: 'Panel Header',
+				description: 'Card head: window bar, icon title with link, or Copy button.',
+				icon: AppWindow,
+			},
+			{
 				key: 'rawadd_module_promo_box',
 				label: 'Promo Box',
 				description: 'Promotional highlight box with CTA.',
@@ -528,6 +560,18 @@ const MODULE_GROUPS = [
 				description: 'Sticky one-page scroll navigation dots.',
 				icon: Navigation,
 				pro: true,
+			},
+			{
+				key: 'rawadd_module_anchor_nav',
+				label: 'Anchor Nav',
+				description: 'Numbered pill links to page sections, highlights the one in view.',
+				icon: ListOrdered,
+			},
+			{
+				key: 'rawadd_module_sidebar_nav',
+				label: 'Sidebar Nav',
+				description: 'Docs sidebar: grouped links with a filter box and current-page highlight.',
+				icon: PanelLeft,
 			},
 			{
 				key: 'rawadd_module_countdown',
@@ -619,6 +663,18 @@ const MODULE_GROUPS = [
 				label: 'Dual Button',
 				description: 'Two side-by-side buttons with divider.',
 				icon: Columns2,
+			},
+			{
+				key: 'rawadd_module_cta_banner',
+				label: 'CTA Banner',
+				description: 'Call-to-action card with a title, text and buttons.',
+				icon: Megaphone,
+			},
+			{
+				key: 'rawadd_module_button_group',
+				label: 'Button Group',
+				description: 'A row of buttons: accent, dark, white, outline, ghost or link.',
+				icon: RectangleEllipsis,
 			},
 			{
 				key: 'rawadd_module_creative_button',
@@ -996,6 +1052,18 @@ const MODULE_GROUPS = [
 				label: 'Data Table',
 				description: 'Responsive data table from custom content.',
 				icon: Table,
+			},
+			{
+				key: 'rawadd_module_spec_table',
+				label: 'Spec Table',
+				description: 'Reference table of settings or specs, with conditions, notes and tag cards.',
+				icon: TableProperties,
+			},
+			{
+				key: 'rawadd_module_changelog',
+				label: 'Changelog',
+				description: 'Release notes panel with New, Fix, Tweak and Security tags.',
+				icon: FileClock,
 			},
 			{
 				key: 'rawadd_module_source_code',

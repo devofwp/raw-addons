@@ -1,0 +1,198 @@
+// Shared look for the "UI kit" widgets: Hero Banner, Section Intro, Icon Card Grid,
+// CTA Banner, Notice Box, Panel Header, Anchor Nav and the rest of the kit.
+// Tokens are custom properties on `.rui` so a widget's Style controls (or a page) can
+// retune them; colours fall back to the Elementor kit's globals where one fits.
+
+.rui {
+  --rui-accent: var(--e-global-color-primary, #ff6b3d);
+  --rui-accent-2: #e8532a;
+  --rui-accent-soft: #fff0ea;
+  --rui-ink: var(--e-global-color-accent, #13111f);
+  --rui-ink-3: #2a2640;
+  --rui-text: var(--e-global-color-text, #4a4760);
+  --rui-muted: var(--rui-kit-muted, #7a7790);
+  --rui-line: var(--rui-kit-line, #e9e6f1);
+  --rui-soft: var(--rui-kit-soft, #f7f5fb);
+  --rui-soft-2: var(--rui-kit-soft-2, #f0edf7);
+  --rui-sun: #ffc93d;
+  --rui-teal: #19a99a;
+  --rui-head: var(--e-global-typography-primary-font-family, 'Sora'), 'Inter', system-ui, sans-serif;
+  --rui-sans: var(--e-global-typography-text-font-family, 'Inter'), system-ui, -apple-system, sans-serif;
+  --rui-mono: var(--rui-kit-mono, 'JetBrains Mono', ui-monospace, monospace);
+  --rui-radius: var(--rui-kit-radius, 18px);
+  --rui-card: var(--rui-kit-card, #fff);
+  --rui-shadow: 0 1px 2px rgba(19, 17, 31, .04), 0 8px 24px rgba(19, 17, 31, .06);
+  --rui-shadow-lg: 0 2px 6px rgba(19, 17, 31, .05), 0 24px 60px rgba(19, 17, 31, .12);
+  // Text colours; the dark scheme swaps them.
+  --rui-title: var(--rui-ink);
+  --rui-body: var(--rui-text);
+  --rui-kicker: var(--rui-kit-kicker, var(--rui-accent));
+  font-family: var(--rui-sans);
+  color: var(--rui-body);
+
+  &.is-dark {
+    --rui-title: #fff;
+    --rui-body: #c9c6d9;
+    --rui-kicker: var(--rui-kit-kicker-dark, var(--rui-sun));
+  }
+
+  // Theme resets: themes colour headings and links directly.
+  h1, h2, h3, h4, h5, h6 { color: var(--rui-title); }
+  p { margin: 0; }
+}
+
+// Kicker: small mono label with a leading dash.
+.rui-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font: 600 12px/1 var(--rui-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rui-kicker);
+
+  &::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+}
+
+// Buttons
+.rui-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rui a.rui-btn,
+.rui .rui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--rui-kit-btn-height, 50px);
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--rui-kit-btn-radius, 999px);
+  font: 600 15px/1 var(--rui-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .2s, background .2s, color .2s, box-shadow .2s, border-color .2s;
+
+  &:hover { transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid var(--rui-accent); outline-offset: 3px; }
+  i, svg { font-size: 1.1em; width: 1em; height: 1em; fill: currentColor; }
+
+  &.is-accent { background: var(--rui-accent); color: #fff; box-shadow: 0 10px 30px color-mix(in srgb, var(--rui-accent) 35%, transparent); }
+  &.is-accent:hover { background: var(--rui-accent-2); color: #fff; }
+  &.is-ink { background: var(--rui-ink); color: #fff; }
+  &.is-ink:hover { background: var(--rui-ink-3); color: #fff; }
+  &.is-ghost { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .22); color: #fff; }
+  &.is-ghost:hover { border-color: rgba(255, 255, 255, .5); color: #fff; }
+  &.is-line { background: #fff; border-color: var(--rui-line); color: var(--rui-ink); }
+  &.is-line:hover { border-color: var(--rui-ink); color: var(--rui-ink); }
+  &.is-light { background: #fff; color: var(--rui-ink); }
+  &.is-light:hover { background: #f3f1f9; color: var(--rui-ink); }
+  &.is-link { height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--rui-title); }
+  &.is-link:hover { color: var(--rui-accent); transform: none; }
+
+  &.is-sm { height: 40px; padding: 0 18px; font-size: 14px; }
+  &.is-lg { height: 56px; padding: 0 28px; font-size: 16px; }
+  &.is-link.is-sm, &.is-link.is-lg { height: auto; padding: 0; }
+}
+
+// Check list
+.rui-checks {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .rui-check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--rui-accent-soft);
+    color: var(--rui-accent-2);
+
+    svg { width: 14px; height: 14px; fill: currentColor; }
+  }
+
+  .is-dark & .rui-check {
+    background: rgba(255, 255, 255, .08);
+    color: var(--rui-sun);
+  }
+}
+
+// Badges: Free / Pro / neutral.
+.rui-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font: 700 11px/1 var(--rui-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--rui-soft-2);
+  color: var(--rui-ink);
+
+  &.is-free { background: #e3f7f4; color: #0d7c70; }
+  &.is-pro { background: linear-gradient(135deg, #ff6b3d, #ff3d7f); color: #fff; }
+}
+
+.rui-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  font: 500 13px/1 var(--rui-sans);
+  background: rgba(255, 255, 255, .08);
+  color: #d8d5e6;
+
+  .rui:not(.is-dark) & {
+    border-color: var(--rui-line);
+    background: var(--rui-soft);
+    color: var(--rui-text);
+  }
+}
+
+.rui-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Tags: a row of chips and Free / Pro badges.
+.rui-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+}

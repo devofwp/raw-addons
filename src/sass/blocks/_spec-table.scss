@@ -1,0 +1,143 @@
+// Spec Table
+@use '../components/ui-kit';
+
+.rst {
+  --rst-name: var(--rui-title);
+  --rst-head: var(--rui-soft);
+  --rst-when: #5b4bc4;
+  --rst-note: #fffaf2;
+  --rst-radius: var(--rui-kit-radius, 14px);
+  color: var(--rui-body);
+  font: 14.5px/1.5 var(--rui-sans);
+
+  .rst-title { margin: 0 0 10px; font: 700 18px/1.3 var(--rui-head); color: var(--rui-title); }
+
+  .rst-note {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    margin: -2px 0 12px;
+    font-size: 13.5px;
+    color: var(--rst-when);
+
+    .rst-note-icon { flex: none; width: 13px; height: 13px; font-size: 13px; }
+    b, strong { font-weight: 600; }
+  }
+
+  code { padding: 1px 5px; border-radius: 4px; background: var(--rui-soft-2); font: 12.5px var(--rui-mono); }
+  a { color: var(--rui-accent); }
+}
+
+.rst-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--rui-soft-2);
+  color: var(--rui-muted);
+  font: 500 11.5px var(--rui-sans);
+  vertical-align: 1px;
+
+  svg { width: 13px; height: 13px; fill: currentColor; }
+}
+
+// Table
+.rst-wrap { overflow-x: auto; border: 1px solid var(--rui-line); border-radius: var(--rst-radius); background: var(--rui-kit-card, #fff); }
+
+.rst-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--rui-line);
+    background: none;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--rst-head);
+    font: 600 11.5px var(--rui-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--rui-muted);
+  }
+
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { width: 30%; font-weight: 600; color: var(--rst-name); }
+  tbody td:nth-child(2) { width: 30%; }
+  td p { margin: 0 0 6px; }
+  td p:last-child { margin: 0; }
+
+  .rst-sub th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background: color-mix(in srgb, var(--rst-when) 4%, #fff);
+    font: 600 12px var(--rui-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--rst-when);
+  }
+
+  .rst-when td {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: color-mix(in srgb, var(--rst-when) 7%, #fff);
+    color: var(--rst-when);
+    font-size: 13.5px;
+
+    b, strong { font-weight: 600; }
+  }
+
+  .rst-note td { background: var(--rst-note); color: #7a5a1a; font-size: 13.5px; }
+  .rst-in-run > th { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--rst-when) 25%, #fff); }
+}
+
+.rst-default { margin-top: 4px; font-size: 13px; color: var(--rui-muted); }
+.rst-none { color: #c5c2d3; }
+
+// Name and value: the name column is narrower and muted, values read as text.
+.rst.is-pairs {
+  .rst-table tbody th { width: 34%; font-weight: 500; color: var(--rui-muted); }
+  .rst-table tbody td:nth-child(2) { width: auto; color: var(--rst-name); }
+}
+
+// Cards of tags
+.rst-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+
+.rst-card {
+  padding: 16px 18px;
+  border: 1px solid var(--rui-line);
+  border-radius: var(--rst-radius);
+  background: var(--rui-kit-card, #fff);
+
+  .rst-card-title { margin: 0 0 8px; font: 700 15px var(--rui-head); color: var(--rst-name); }
+  .rst-card-note { margin: -2px 0 8px; font-size: 12.5px; color: var(--rst-when); }
+
+  ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+  li {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--rui-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--rui-body);
+  }
+
+  .rst-name { font-weight: 400; }
+  .rst-tag { height: auto; margin-left: 4px; padding: 0; background: none; font-size: 12px; }
+}
+
+.rst.is-dark {
+  .rst-wrap, .rst-card { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .1); }
+  .rst-table th, .rst-table td { border-color: rgba(255, 255, 255, .08); }
+  .rst-card li { background: rgba(255, 255, 255, .06); }
+}

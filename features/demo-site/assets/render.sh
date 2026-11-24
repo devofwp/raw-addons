@@ -31,3 +31,7 @@ prod=(
   speaker-graphite "speaker,E7E7EA,34343C,FF6B3D"
 )
 for (( i=1; i<=${#prod}; i+=2 )); do shot "products/${prod[i]}.png" "product.html#${prod[i+1]}" 1000,1000; done
+# Live Copy illustration (home page), 2x.
+"$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 --window-size=640,540 --screenshot="$dir/visuals/live-copy-flow.png" "file://$dir/flow.html" >/dev/null 2>&1; echo visuals/live-copy-flow.png
+# Logo: dark text for light backgrounds, light text for the footer (3x).
+for v in dark light; do "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=3 --default-background-color=00000000 --virtual-time-budget=3000 --window-size=164,40 --screenshot="$dir/visuals/logo-$v.png" "file://$dir/logo.html#$v" >/dev/null 2>&1; echo "visuals/logo-$v.png"; done

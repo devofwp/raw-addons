@@ -1,0 +1,56 @@
+// CTA Banner
+@use '../components/ui-kit';
+
+.rcb {
+  --rcb-glow-1: rgba(255, 107, 61, .35);
+  --rcb-glow-2: rgba(124, 92, 255, .3);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 56px;
+  border-radius: 28px;
+  background-color: var(--rui-soft);
+
+  &.is-dark { background-color: var(--rui-ink); }
+
+  &.has-glow {
+    background-image:
+      radial-gradient(500px 260px at 100% 0%, var(--rcb-glow-1), transparent 70%),
+      radial-gradient(420px 260px at 0% 100%, var(--rcb-glow-2), transparent 70%);
+  }
+
+  .rcb-text { position: relative; }
+
+  .rcb-title {
+    max-width: 22ch;
+    margin: 0 0 12px;
+    font: 700 clamp(26px, 3vw, 38px)/1.12 var(--rui-head);
+    letter-spacing: -.03em;
+    color: var(--rui-title);
+  }
+
+  .rcb-desc {
+    max-width: 52ch;
+    margin: 0;
+    line-height: 1.6;
+    color: var(--rui-body);
+  }
+
+  .rcb-btns { position: relative; }
+
+  &.is-center {
+    flex-direction: column;
+    text-align: center;
+
+    .rcb-title, .rcb-desc { margin-inline: auto; }
+    .rcb-btns { justify-content: center; }
+  }
+
+  @media (max-width: 600px) {
+    padding: 36px 24px;
+  }
+}
