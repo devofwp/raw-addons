@@ -80,7 +80,7 @@ class ModernPostGrid extends ElementorBase {
 			LayoutChoice::args(
 				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
-				'description'  => esc_html__( 'Pick one of the twelve modern card styles.', 'raw-addons' ),
+				'description'  => esc_html__( 'Pick a modern card style.', 'raw-addons' ),
 				'options'      => self::modern_layouts(),
 				'default'      => 'modern-1',
 				'prefix_class' => 'blog-',
@@ -310,7 +310,8 @@ class ModernPostGrid extends ElementorBase {
 	}
 
 	/**
-	 * Twelve curated modern layouts.
+	 * Twelve curated modern layouts: 1–3 here, 4–12 ship with Raw Addons Pro.
+	 * `is_pro` is only set while Pro is inactive (see LayoutChoice).
 	 *
 	 * @return array
 	 */
@@ -321,7 +322,7 @@ class ModernPostGrid extends ElementorBase {
 				/* translators: %d: layout number. */
 				'title'  => sprintf( esc_html__( 'Modern %d', 'raw-addons' ), $i ),
 				'url'    => esc_url( Fns::get_assets_url( "images/layout/modern-{$i}.svg" ) ),
-				'is_pro' => false,
+				'is_pro' => ! in_array( "modern-{$i}", ModernPostGridRenderer::FREE_LAYOUTS, true ) && ! RawAddons()->has_pro(),
 			];
 		}
 

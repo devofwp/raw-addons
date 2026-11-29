@@ -12,12 +12,17 @@ use RawAddons\Modules\PostQuery;
 /**
  * ModernPostGridRenderer
  *
- * Renders the twelve modern post-grid layouts. Mirrors PostGridRenderer
+ * Renders the modern post-grid layouts (4–12 come from Raw Addons Pro). Mirrors PostGridRenderer
  * but uses its own template path, wrapper classes and post-class set
  * so the CSS in `_modern-post-grid.scss` never conflicts with the
  * legacy grid styles.
  */
 class ModernPostGridRenderer {
+
+	/**
+	 * Layouts whose templates ship with this plugin. The rest live in Raw Addons Pro.
+	 */
+	const FREE_LAYOUTS = [ 'modern-1', 'modern-2', 'modern-3' ];
 
 	/** @var array */
 	protected $settings;
@@ -38,7 +43,7 @@ class ModernPostGridRenderer {
 	protected $ajax_filter;
 
 	public function __construct( $settings ) {
-		$this->settings           = $settings;
+		$this->settings           = self::fallback_layout( $settings );
 		$this->query              = PostQuery::query( $this->settings );
 		// One per widget, not the singleton: instance() kept the *first* post
 		// widget's settings, so a second grid on the page lost its filter and
@@ -50,6 +55,41 @@ class ModernPostGridRenderer {
 		// Override the template subfolder so this renderer pulls from
 		// templates/elementor/modern-post-grid/{layout}.php
 		$this->layout_settings['template'] = 'modern-post-grid';
+	}
+
+	/**
+	 * A Pro layout saved on a page keeps rendering, as Modern 1, when Raw Addons Pro
+	 * is inactive or too old to have the template.
+	 *
+	 * @param array $settings Widget settings.
+	 *
+	 * @return array
+	 */
+	public static function fallback_layout( array $settings ) {
+		$layout = isset( $settings['layout'] ) ? (string) $settings['layout'] : 'modern-1';
+
+		if ( ! self::is_pro_layout( $layout ) ) {
+			return $settings;
+		}
+
+		$valid = (bool) preg_match( '/^modern-\d{1,2}$/', $layout );
+
+		if ( ! $valid || ! file_exists( Fns::locate_template( 'elementor/modern-post-grid/' . $layout, '', '', true ) ) ) {
+			$settings['layout'] = 'modern-1';
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * True for a layout whose template comes from Raw Addons Pro.
+	 *
+	 * @param string $layout Layout key.
+	 *
+	 * @return bool
+	 */
+	public static function is_pro_layout( $layout ) {
+		return ! in_array( (string) $layout, self::FREE_LAYOUTS, true );
 	}
 
 	protected function main_wrapper_class() {
@@ -83,7 +123,11 @@ class ModernPostGridRenderer {
 			$this->layout_settings['thumbnail_visibility'] = Fns::thumbnail_visibility( $this->settings, $count );
 
 			echo '<article data-post-id="' . esc_attr( get_the_ID() ) . '" class="' . esc_attr( implode( ' ', get_post_class( $this->post_classes ) ) ) . '">';
-			Fns::get_template( "elementor/modern-post-grid/{$this->layout_settings['layout']}", $this->layout_settings );
+			Fns::get_template(
+				"elementor/modern-post-grid/{$this->layout_settings['layout']}",
+				$this->layout_settings,
+				self::is_pro_layout( $this->layout_settings['layout'] )
+			);
 			echo '</article>';
 			$count++;
 		}

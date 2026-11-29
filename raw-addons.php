@@ -23,6 +23,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/*
+ * Pro teasers: when true and Raw Addons Pro is not active, Pro-only layouts are listed
+ * in the widget layout pickers, locked Pro widgets and extensions on the settings
+ * screens, and the License page in the settings menu. Off by default; can also be
+ * defined in wp-config.php.
+ */
+if ( ! defined( 'RAW_ADDONS_PRO_TEASERS' ) ) {
+	define( 'RAW_ADDONS_PRO_TEASERS', false ); // pro-teasers-switch
+}
+
 if ( ! defined( 'RAW_ADDONS_VERSION' ) ) {
 	define( 'RAW_ADDONS_VERSION', '1.0.0' );
 	define( 'RAW_ADDONS_CODE', 'rawaddons4924' );

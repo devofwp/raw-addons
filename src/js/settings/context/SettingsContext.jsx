@@ -16,6 +16,7 @@ export const SettingsProvider = ({ children }) => {
 	const {
 		settings: initialSettings,
 		hasPro,
+		proTeasers,
 		ajaxUrl,
 		nonceId,
 		nonce,
@@ -108,6 +109,8 @@ export const SettingsProvider = ({ children }) => {
 				saving,
 				refreshing,
 				hasPro: hasPro || false,
+				// Locked Pro items and the License page are listed without Pro only when true.
+				proTeasers: !!proTeasers,
 				isDirty,
 				discardChanges,
 				version: version || '',

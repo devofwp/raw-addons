@@ -42,6 +42,17 @@ class LayoutChoice {
 	public static function args( array $args ) {
 		$options = isset( $args['options'] ) && is_array( $args['options'] ) ? $args['options'] : [];
 
+		// `is_pro` is only set while Pro is inactive (PostLayoutTraits::make_layout()).
+		// With Pro teasers off, those layouts are not offered at all.
+		if ( ! RAW_ADDONS_PRO_TEASERS ) {
+			$options = array_filter(
+				$options,
+				static function ( $option ) {
+					return ! ( is_array( $option ) && ! empty( $option['is_pro'] ) );
+				}
+			);
+		}
+
 		// Elementor older than 3.28 has no Visual Choice: fall back to a plain select.
 		if ( ! defined( Controls_Manager::class . '::VISUAL_CHOICE' ) ) {
 			$args['type']    = Controls_Manager::SELECT;

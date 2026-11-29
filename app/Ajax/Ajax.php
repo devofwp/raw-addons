@@ -106,8 +106,15 @@ class Ajax {
 			}
 		}
 
-		// Post Flex templates ship with Raw Addons Pro.
-		$pro_template = 'post-flex' === ( $settings['template'] ?? '' ) && defined( 'RAW_ADDONS_PRO_BASE_DIR' );
+		// Post Flex templates, and Modern Post Grid layouts 4–12, ship with Raw Addons Pro.
+		$template = $settings['template'] ?? '';
+		if ( 'modern-post-grid' === $template ) {
+			$settings = \RawAddons\Elementor\Renderers\ModernPostGridRenderer::fallback_layout( $settings );
+		}
+		$pro_template = defined( 'RAW_ADDONS_PRO_BASE_DIR' ) && (
+			'post-flex' === $template
+			|| ( 'modern-post-grid' === $template && \RawAddons\Elementor\Renderers\ModernPostGridRenderer::is_pro_layout( $settings['layout'] ?? '' ) )
+		);
 
 		$query = new \WP_Query( $args );
 		do_action( 'raw_addons_before_post_grid', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.

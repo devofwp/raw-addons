@@ -179,6 +179,8 @@ class ScriptController {
 				[
 					'isAdmin'    => is_admin(),
 					'hasPro'     => RawAddons()->has_pro(),
+					// Show locked Pro widgets/extensions and the License page without Pro.
+					'proTeasers' => (bool) RAW_ADDONS_PRO_TEASERS,
 					'settings'   => (object) $saved_settings,
 					'ajaxUrl'    => esc_url( admin_url( 'admin-ajax.php' ) ),
 					'nonceId'    => RawAddons()->nonceId,

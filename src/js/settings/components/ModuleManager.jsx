@@ -16,12 +16,24 @@ const UPGRADE_URL = 'https://www.devofwp.com/downloads/raw-addons-pro-wordpress/
  * initialPlan: the plan filter to start on ('all', 'free' or 'pro').
  */
 const ModuleManager = ({
-	groups,
+	groups: allGroups,
 	noun = 'widget',
 	nounPlural = 'widgets',
 	initialPlan = 'all',
 }) => {
-	const { v, hasPro, settings, setSettings } = useSettings();
+	const { v, hasPro, proTeasers, settings, setSettings } = useSettings();
+
+	// Without Pro, locked Pro items are listed only while Pro teasers are on.
+	const showLocked = hasPro || proTeasers;
+	const groups = useMemo(
+		() =>
+			showLocked
+				? allGroups
+				: allGroups
+						.map((g) => ({ ...g, items: g.items.filter((i) => !i.pro) }))
+						.filter((g) => g.items.length > 0),
+		[allGroups, showLocked]
+	);
 	const [plan, setPlan] = useState(initialPlan);
 	const [status, setStatus] = useState('any');
 	const [query, setQuery] = useState('');
@@ -89,8 +101,12 @@ const ModuleManager = ({
 					</div>
 					<div className="ra-summary-meta">
 						<span>{freeCount} free</span>
-						<span className="ra-dot" />
-						<span>{proCount} pro</span>
+						{proCount > 0 && (
+							<>
+								<span className="ra-dot" />
+								<span>{proCount} pro</span>
+							</>
+						)}
 						{!hasPro && proCount > 0 && (
 							<>
 								<span className="ra-dot" />
@@ -145,16 +161,18 @@ const ModuleManager = ({
 						</button>
 					)}
 				</div>
-				<SegmentedControl
-					label="Plan"
-					value={plan}
-					onChange={setPlan}
-					options={[
-						{ key: 'all', label: 'All', count: allItems.length },
-						{ key: 'free', label: 'Free', count: freeCount },
-						{ key: 'pro', label: 'Pro', count: proCount },
-					]}
-				/>
+				{proCount > 0 && (
+					<SegmentedControl
+						label="Plan"
+						value={plan}
+						onChange={setPlan}
+						options={[
+							{ key: 'all', label: 'All', count: allItems.length },
+							{ key: 'free', label: 'Free', count: freeCount },
+							{ key: 'pro', label: 'Pro', count: proCount },
+						]}
+					/>
+				)}
 				<SegmentedControl
 					label="Status"
 					value={status}

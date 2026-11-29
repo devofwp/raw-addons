@@ -59,11 +59,16 @@ const App = () => {
 		saving,
 		refreshing,
 		hasPro,
+		proTeasers,
 		userName,
 		version,
 		isDirty,
 		discardChanges,
 	} = useSettings();
+
+	// The License page only means something with Pro (or while Pro teasers are on).
+	const showLicense = hasPro || proTeasers;
+	const isShown = (tab) => tab !== 'license' || showLicense;
 
 	const [sidebarCollapsed, setSidebarCollapsed] = useState(
 		typeof window !== 'undefined' && window.innerWidth < 778
@@ -168,8 +173,10 @@ const App = () => {
 	}, [v, hasPro]);
 
 	const searchResults = searchQuery.trim()
-		? SEARCH_INDEX.filter((item) =>
-				item.label.toLowerCase().includes(searchQuery.toLowerCase())
+		? SEARCH_INDEX.filter(
+				(item) =>
+					isShown(item.tab) &&
+					item.label.toLowerCase().includes(searchQuery.toLowerCase())
 		  ).slice(0, 10)
 		: [];
 
@@ -304,7 +311,9 @@ const App = () => {
 
 				<nav className="ra-nav">
 					{NAV_GROUPS.map((group) => {
-						const groupItems = NAV_ITEMS.filter((item) => item.group === group);
+						const groupItems = NAV_ITEMS.filter(
+							(item) => item.group === group && isShown(item.key)
+						);
 						if (groupItems.length === 0) return null;
 
 						return (
@@ -447,7 +456,16 @@ const App = () => {
 								<Route path="/extensions" element={<ExtensionsSettings />} />
 								<Route path="/plugin-settings" element={<PluginSettings />} />
 								<Route path="/setup-wizard" element={<SetupWizard />} />
-								<Route path="/license" element={<LicenseSettings />} />
+								<Route
+									path="/license"
+									element={
+										showLicense ? (
+											<LicenseSettings />
+										) : (
+											<Navigate to="/general" replace />
+										)
+									}
+								/>
 								<Route path="*" element={<Navigate to="/general" replace />} />
 							</Routes>
 						</main>
