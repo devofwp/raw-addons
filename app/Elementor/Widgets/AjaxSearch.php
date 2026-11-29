@@ -71,7 +71,7 @@ class AjaxSearch extends ElementorBase {
 				'type'        => Controls_Manager::TEXT,
 				'label'       => esc_html__( 'Placeholder Text', 'raw-addons' ),
 				'description' => esc_html__( 'Hint text shown inside the empty search field.', 'raw-addons' ),
-				'default'     => __( 'Describe what you want or hit a  tag below . . ', 'raw-addons' ),
+				'default'     => __( 'Search or pick a tag below…', 'raw-addons' ),
 			]
 		);
 
@@ -104,7 +104,7 @@ class AjaxSearch extends ElementorBase {
 			[
 				'type'        => Controls_Manager::TEXT,
 				'label'       => esc_html__( 'Button Text', 'raw-addons' ),
-				'default'     => __( 'Generate', 'raw-addons' ),
+				'default'     => __( 'Search', 'raw-addons' ),
 				'condition' => [
 					'btn_display' => ['yes'],
 				],

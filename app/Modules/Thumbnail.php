@@ -389,7 +389,7 @@ class Thumbnail {
 	 */
 	public static function can_show_post_thumbnail() {
 		return apply_filters(
-			'raw_addons_can_show_post_thumbnail',
+			'raw_addons_can_show_post_thumbnail', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			! post_password_required() && ! is_attachment() && has_post_thumbnail()
 		);
 	}

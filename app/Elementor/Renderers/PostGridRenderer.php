@@ -72,7 +72,7 @@ class PostGridRenderer {
 	 * @param array $settings Settings for the grid rendering.
 	 */
 	public function __construct( $settings ) {
-		$this->settings           = $settings;
+		$this->settings           = $this->fallback_layout( $settings );
 		$this->query              = PostQuery::query( $this->settings );
 		// One per widget, not the singleton: instance() kept the *first* post
 		// widget's settings, so a second grid on the page lost its filter and
@@ -82,6 +82,30 @@ class PostGridRenderer {
 		$this->post_classes       = $this->build_post_classes();
 		$this->layout_settings    = Fns::post_layout_settings( $this->settings, $this->post_classes );
 		$this->is_pro_layout      = ! in_array( $this->settings['layout'], [ 'grid-1', 'hover-1', 'list-1' ] );
+	}
+
+	/**
+	 * Swap a Pro layout whose template is not available (Pro inactive or out of date)
+	 * for the free layout of the same family, so the grid never renders empty cards.
+	 *
+	 * @param array $settings Widget settings.
+	 *
+	 * @return array
+	 */
+	private function fallback_layout( array $settings ) {
+		$layout = isset( $settings['layout'] ) ? (string) $settings['layout'] : 'grid-1';
+		$free   = [ 'grid-1', 'hover-1', 'list-1' ];
+
+		if ( in_array( $layout, $free, true ) ) {
+			return $settings;
+		}
+
+		if ( ! file_exists( Fns::locate_template( 'elementor/post-grid/' . $layout, '', '', true ) ) ) {
+			$family             = strtok( $layout, '-' );
+			$settings['layout'] = in_array( $family . '-1', $free, true ) ? $family . '-1' : 'grid-1';
+		}
+
+		return $settings;
 	}
 
 
@@ -142,7 +166,7 @@ class PostGridRenderer {
 	 * @return void
 	 */
 	public function render() {
-		do_action( 'raw_addons_before_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_before_post_grid', $this->layout_settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 
 		$query_json    = wp_json_encode( (array) Fns::query_args( $this->settings ) );
 		$settings_json = wp_json_encode( (array) $this->layout_settings );
@@ -169,13 +193,13 @@ class PostGridRenderer {
 			$this->render_posts();
 			echo '</div></div>';
 		} else {
-			echo '<p>' . esc_html__( 'No posts found', 'raw_addons' ) . '</p>';
+			echo '<p>' . esc_html__( 'No posts found', 'raw-addons' ) . '</p>';
 		}
 
 		wp_reset_postdata();
 		$this->ajax_filter->load_more_group();
 		echo '</div>';
 
-		do_action( 'raw_addons_after_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_after_post_grid', $this->layout_settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 	}
 }

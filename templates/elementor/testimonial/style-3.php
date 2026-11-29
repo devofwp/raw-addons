@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file: variables are local to Fns::get_template(), not globals.
 /**
  * @author  devofwp
  * @since   1.0
@@ -7,7 +8,7 @@
  * @var $args;
  */
 
-namespace devofwp\HomListi_Core;
+namespace RawAddons\Templates;
 
 defined( 'ABSPATH' ) || exit;
 

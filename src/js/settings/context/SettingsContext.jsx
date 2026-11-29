@@ -35,8 +35,10 @@ export const SettingsProvider = ({ children }) => {
 		setSettings((prev) => ({ ...prev, [key]: value }));
 	}, []);
 
+	// Resolves true when the settings were saved, false otherwise.
 	const handleSave = async () => {
 		setSaving(true);
+		let ok = false;
 
 		try {
 			const formData = buildFormData(settings, nonceId, nonce);
@@ -50,6 +52,7 @@ export const SettingsProvider = ({ children }) => {
 			if (result.error) {
 				toast.error(result.msg || 'Failed to save settings');
 			} else {
+				ok = true;
 				toast.success(result.msg || 'Settings saved successfully');
 
 				if (result.should_refresh === 'YES') {
@@ -64,6 +67,8 @@ export const SettingsProvider = ({ children }) => {
 		} finally {
 			setSaving(false);
 		}
+
+		return ok;
 	};
 
 	// Any value that differs from the last saved snapshot. Defaults are not

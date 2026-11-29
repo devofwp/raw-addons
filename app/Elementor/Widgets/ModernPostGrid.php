@@ -7,6 +7,7 @@ use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Elementor\Renderers\ModernPostGridRenderer;
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\PostTraits;
+use RawAddons\Elementor\LayoutChoice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -76,8 +77,8 @@ class ModernPostGrid extends ElementorBase {
 
 		$this->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Pick one of the twelve modern card styles.', 'raw-addons' ),
 				'options'      => self::modern_layouts(),
@@ -85,6 +86,7 @@ class ModernPostGrid extends ElementorBase {
 				'prefix_class' => 'blog-',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 		$this->add_responsive_control(

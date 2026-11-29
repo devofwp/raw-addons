@@ -261,12 +261,14 @@
 
 	// ── Style 10 — Large Minimal ────────────────────────────────────────────────
 	&.layout-10 {
-		.cd-items  { gap: 2.5rem; }
+		// Sized so four units fit one row in a normal content column; the
+		// larger vw sizes pushed "Seconds" onto a second row.
+		.cd-items  { gap: clamp(.75rem, 1.5vw, 2.5rem); }
 
 		.cd-item   { padding: .5rem; }
 
 		.cd-number {
-			font-size: clamp(3rem, 8vw, 6rem);
+			font-size: clamp(2.25rem, 4.5vw, 6rem);
 			font-weight: 800;
 			letter-spacing: -.03em;
 		}
@@ -278,7 +280,7 @@
 		}
 
 		.cd-sep {
-			font-size: clamp(2.5rem, 6vw, 5rem);
+			font-size: clamp(1.75rem, 3.5vw, 5rem);
 			opacity: .2;
 			padding-top: .25rem;
 		}

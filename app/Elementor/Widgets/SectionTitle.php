@@ -737,7 +737,7 @@ class SectionTitle extends ElementorBase {
 
 	protected function main_title_render( $data ) {
 		$animation_settings = wp_json_encode( [ '_animation' => $data['main_title_animation'] ] );
-		$allowed_tags       = apply_filters( 'raw_addons_allowed_html_headings_tag', [
+		$allowed_tags       = apply_filters( 'raw_addons_allowed_html_headings_tag', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			'h1',
 			'h2',
 			'h3',

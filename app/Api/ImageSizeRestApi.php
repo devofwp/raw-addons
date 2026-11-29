@@ -86,6 +86,6 @@ class ImageSizeRestApi {
 			}
 		}
 
-		return rest_ensure_response( apply_filters( 'tpg_image_size_guten', $image_sizes ) );
+		return rest_ensure_response( apply_filters( 'raw_addons_image_sizes', $image_sizes ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 	}
 }

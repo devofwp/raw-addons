@@ -2,11 +2,11 @@
 
 /**
  * Plugin Name: Raw Addons
- * Plugin URI: https://github.com/habibjh88/raw-addons
+ * Plugin URI: https://devofwp.com/raw-addons/
  * Description: 60+ free Elementor widgets: post grids, sliders, pricing tables, WooCommerce product grids, login form and more.
  * Author: devofwp
  * Author URI: https://devofwp.com/
- * Version: 4.1.1
+ * Version: 1.0.0
  * Requires at least: 6.5
  * Requires PHP: 8.0
  * Requires Plugins: elementor
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'RAW_ADDONS_VERSION' ) ) {
-	define( 'RAW_ADDONS_VERSION', '4.1.1' );
+	define( 'RAW_ADDONS_VERSION', '1.0.0' );
 	define( 'RAW_ADDONS_CODE', 'rawaddons4924' );
 	define( 'RAW_ADDONS_PREFIX', 'raw_addons' );
 	define( 'RAW_ADDONS_BASE_URL', plugin_dir_url( __FILE__ ) );

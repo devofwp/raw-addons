@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file: variables are local to Fns::get_template(), not globals.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 $layout      = ! empty( $layout ) ? $layout : 'layout-1';

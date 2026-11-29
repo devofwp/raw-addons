@@ -63,7 +63,12 @@ class ActionHooks {
 		try {
 			global $wpdb;
 			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$expired = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout%' AND option_value < UNIX_TIMESTAMP()" );
+			$expired = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value < UNIX_TIMESTAMP()",
+					$wpdb->esc_like( '_transient_timeout_raw_addons_cache_' ) . '%'
+				)
+			);
 
 			foreach ( $expired as $transient ) {
 				$key = str_replace( '_transient_timeout_raw_addons_cache_', 'raw_addons_cache_', $transient );

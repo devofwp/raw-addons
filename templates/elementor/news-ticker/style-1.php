@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file: variables are local to Fns::get_template(), not globals.
 /**
  * @author  devofwp
  * @since   1.0
@@ -74,6 +75,6 @@ use RawAddons\Modules\Svg;
 		<?php endif; ?>
     </div>
 <?php else: ?>
-    <p><?php echo esc_html__( "No posts found", "raw_addonsg" ) ?></p>
+    <p><?php echo esc_html__( "No posts found", "raw-addons" ) ?></p>
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>

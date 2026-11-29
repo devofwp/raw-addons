@@ -17,6 +17,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
+use RawAddons\Elementor\LayoutChoice;
 
 trait ButtonTraits {
 	protected $dual_layout = [ 'slide' ];
@@ -30,8 +31,8 @@ trait ButtonTraits {
 
 		$object->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => [
@@ -41,70 +42,58 @@ trait ButtonTraits {
 					],
 					'ripple'       => [
 						'title'  => esc_html__( 'Ripple Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/ripple.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/ripple.svg' ) )
 					],
 					'gradient'     => [
 						'title'  => esc_html__( 'Gradient Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/gradient.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/gradient.svg' ) )
 					],
 					'liquid'       => [
 						'title'  => esc_html__( 'Liquid Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/liquid.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/liquid.svg' ) )
 					],
 					'snake-border' => [
 						'title'  => esc_html__( 'Snake Border Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/border.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/border.svg' ) )
 					],
 					'open-close'   => [
 						'title'  => esc_html__( 'Open Close Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/open-close.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/open-close.svg' ) )
 					],
 
 					'outline' => [
 						'title'  => esc_html__( 'Outline Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/outline.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/outline.svg' ) )
 					],
 
 					'creative' => [
 						'title'  => esc_html__( 'Creative Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/creative.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/creative.svg' ) )
 					],
 
 					'slide-border' => [
 						'title'  => esc_html__( 'Slide Border', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-border.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-border.svg' ) )
 					],
 
 					'fill-border' => [
 						'title'  => esc_html__( 'Fill Border', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/fill-border.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/fill-border.svg' ) )
 					],
 
 					'slide-bg' => [
 						'title'  => esc_html__( 'Slide Background', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-bg.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-bg.svg' ) )
 					],
 
 					'slide-cricle' => [
 						'title'  => esc_html__( 'Slide Circle', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-cricle.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide-cricle.svg' ) )
 					],
 
 					'slide' => [
 						'title'  => esc_html__( 'Slide Text Button', 'raw-addons' ),
-						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide.svg' ) ),
-						'is_pro' => ! RawAddons()->has_pro()
+						'url'    => esc_url( Fns::get_assets_url( 'images/layout/button/slide.svg' ) )
 					],
 
 				],
@@ -113,6 +102,7 @@ trait ButtonTraits {
 				'prefix_class' => 'raw-addons-btn-',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 		$object->add_control(

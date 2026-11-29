@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 
 <div id="page" class="site">
 
-	<?php do_action( 'raw_addons_hf_header_markup' ); ?>
+	<?php do_action( 'raw_addons_hf_header_markup' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons. ?>
 
     <div id="content" class="site-content">
-		<?php do_action( 'raw_addons_hf_after_header' ); ?>
+		<?php do_action( 'raw_addons_hf_after_header' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons. ?>

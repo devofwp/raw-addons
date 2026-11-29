@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 </div><!-- #content -->
 
-<?php do_action( 'raw_addons_hf_footer_markup' ); ?>
+<?php do_action( 'raw_addons_hf_footer_markup' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons. ?>
 
 </div><!-- #page -->
 

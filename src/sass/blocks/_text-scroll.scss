@@ -40,7 +40,8 @@
 		white-space: nowrap;
 	}
 
-	.ts-item-text { font-size: 1rem; font-weight: 500; }
+	// Relative line-height: an inherited px value from the theme clipped larger text in the overflow-hidden track.
+	.ts-item-text { font-size: 1rem; font-weight: 500; line-height: 1.4; }
 	.ts-item-icon-wrap { display: inline-flex; }
 
 	// Pause on hover
@@ -75,7 +76,8 @@
 	&.layout-4 {
 		.ts-inner { animation-duration: var(--ts-speed, 20s); }
 		.ts-item { padding-inline-end: 80px; }
-		.ts-item-text { font-size: 4rem; font-weight: 900; color: #f1f5f9; letter-spacing: .02em; }
+		// Own line-height: a theme's fixed px line-height (26px on ListPress) clipped the 4rem text in the overflow-hidden track.
+		.ts-item-text { font-size: 4rem; font-weight: 900; color: #f1f5f9; letter-spacing: .02em; line-height: 1.15; }
 	}
 
 	// Layout 5 — Dual Opposite rows

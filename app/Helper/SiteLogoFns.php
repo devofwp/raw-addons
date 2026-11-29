@@ -159,7 +159,7 @@ class SiteLogoFns {
 		}
 
 		/** This filter is documented in wp-includes/general-template.php */
-		$attr  = apply_filters( 'get_custom_logo_image_attributes', $attr, $id, 0 );
+		$attr  = apply_filters( 'get_custom_logo_image_attributes', $attr, $id, 0 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 		$image = wp_get_attachment_image( $id, 'full', false, $attr );
 
 		if ( ! $image ) {
@@ -171,7 +171,7 @@ class SiteLogoFns {
 			: sprintf( '<span class="custom-logo-link">%s</span>', $image );
 
 		/** This filter is documented in wp-includes/general-template.php */
-		return (string) apply_filters( 'get_custom_logo', $html, 0 );
+		return (string) apply_filters( 'get_custom_logo', $html, 0 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 	}
 
 	/**

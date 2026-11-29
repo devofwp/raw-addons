@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file: variables are local to Fns::get_template(), not globals.
 /**
  * Template: Login Form.
  *
@@ -86,7 +87,7 @@ $raf_filter_args = [
 		>
 			<?php
 			// Where captcha plugins put their "before the fields" markup.
-			echo apply_filters( 'login_form_top', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo apply_filters( 'login_form_top', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 			?>
 
 			<p class="raf-row raf-row-username">
@@ -128,7 +129,7 @@ $raf_filter_args = [
 
 			<?php
 			// Where two-factor plugins put a code field.
-			echo apply_filters( 'login_form_middle', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo apply_filters( 'login_form_middle', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 			?>
 
 			<?php if ( 'yes' === ( $show_remember ?? 'yes' ) ) : ?>
@@ -149,7 +150,7 @@ $raf_filter_args = [
 
 			<?php
 			// Where reCAPTCHA usually lands.
-			echo apply_filters( 'login_form_bottom', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo apply_filters( 'login_form_bottom', '', $raf_filter_args ); // phpcs:ignore WordPress.Security.EscapeOutput, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 			?>
 
 			<?php

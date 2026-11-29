@@ -99,14 +99,18 @@
 			}
 		}
 
-		.card-body {
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			right: 0;
-		}
+		// Text sits on the image only when there is one; with no image picked
+		// the white, absolutely placed body collapsed the card to nothing.
+		&:has(.card-image) {
+			.card-body {
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				right: 0;
+			}
 
-		.card-title, .card-text, .card-btn { color: #fff; }
+			.card-title, .card-text, .card-btn { color: #fff; }
+		}
 	}
 
 	// Style 3 — Horizontal

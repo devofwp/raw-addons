@@ -112,6 +112,6 @@ class PostExcerptFns {
 	 */
 	protected static function formatted( string $text ): string {
 		/** This filter is documented in wp-includes/post-template.php */
-		return (string) apply_filters( 'the_excerpt', $text );
+		return (string) apply_filters( 'the_excerpt', $text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 	}
 }

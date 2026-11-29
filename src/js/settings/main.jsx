@@ -2,6 +2,7 @@ import { createRoot, render } from '@wordpress/element';
 import { HashRouter } from 'react-router-dom';
 import { SettingsProvider } from './context/SettingsContext';
 import App from './components/App';
+import SetupScreen from './components/SetupScreen';
 import './styles.css';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,7 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	const app = (
 		<HashRouter>
 			<SettingsProvider>
-				<App />
+				{/* The first-run wizard page renders the wizard alone, full screen. */}
+				{container.dataset.mode === 'setup' ? <SetupScreen /> : <App />}
 			</SettingsProvider>
 		</HashRouter>
 	);

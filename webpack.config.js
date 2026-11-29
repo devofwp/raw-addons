@@ -263,6 +263,7 @@ module.exports = {
 				'**/*',
 				'!fonts', '!fonts/**',
 				'!images', '!images/**',
+				'!blocks', '!blocks/**',
 				'!css', '!css/widgets', '!css/widgets/**',
 				'!js',  '!js/widgets',  '!js/widgets/**',
 			],

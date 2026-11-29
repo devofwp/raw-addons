@@ -15,6 +15,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
+use RawAddons\Elementor\LayoutChoice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -75,8 +76,8 @@ class PricingTable extends ElementorBase {
 
 		$this->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Layout', 'raw-addons' ),
 				'options'      => [
 					'style-1' => [
@@ -96,6 +97,7 @@ class PricingTable extends ElementorBase {
 				'prefix_class' => '',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 		$this->add_control(

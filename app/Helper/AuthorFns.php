@@ -253,7 +253,7 @@ class AuthorFns {
 		$bio = (string) get_the_author_meta( 'description', $user->ID );
 
 		/** This filter is documented in wp-includes/author-template.php */
-		$bio = (string) apply_filters( 'the_author_description', $bio, $user->ID );
+		$bio = (string) apply_filters( 'the_author_description', $bio, $user->ID ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 
 		$bio = trim( wp_kses_post( $bio ) );
 

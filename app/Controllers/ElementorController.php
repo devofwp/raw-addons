@@ -59,23 +59,26 @@ class ElementorController {
 
 		// Feature bundle: frontend + editor preview iframe.
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
-		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
 
-		// Pro layouts fall back to a free one without Raw Addons Pro — before anything reads the settings.
-		add_action( 'elementor/frontend/before_render', [ $this, 'enforce_free_layout' ], -1000 );
+		// One copy of lucide.css: Elementor's icon-library handle becomes an alias of ours.
+		add_action( 'elementor/frontend/after_register_styles', [ $this, 'alias_lucide_icon_style' ], 20 );
+		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'enqueue_feature_assets' ] );
 	}
 
 	/**
-	 * Swap a Pro-only layout for a free one when Raw Addons Pro is not active.
+	 * Stop lucide.css loading twice on the frontend.
 	 *
-	 * @param \Elementor\Element_Base $element Element being rendered.
+	 * The plugin loads it as `lucide-icons`; Elementor registers the same file
+	 * as `elementor-icons-lucide-icons` for the icon library and enqueues it
+	 * when a Lucide icon is used. Re-registering Elementor's handle as an
+	 * empty alias that depends on ours keeps both paths working with one file.
 	 *
 	 * @return void
 	 */
-	public function enforce_free_layout( $element ) {
-		if ( $element instanceof \RawAddons\Abstracts\ElementorBase ) {
-			$element->enforce_free_layout();
-		}
+	public function alias_lucide_icon_style() {
+		wp_register_style( 'lucide-icons', RAW_ADDONS_BASE_URL . 'assets/fonts/lucid/lucide.css', [], RAW_ADDONS_VERSION );
+		wp_deregister_style( 'elementor-icons-lucide-icons' );
+		wp_register_style( 'elementor-icons-lucide-icons', false, [ 'lucide-icons' ], RAW_ADDONS_VERSION );
 	}
 
 	/**
@@ -145,7 +148,7 @@ class ElementorController {
 
 
 		$widgets = apply_filters(
-			'raw_addons_elemetor_widgets',
+			'raw_addons_elemetor_widgets', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			value: [
 				'SectionTitle',
 				'Button',

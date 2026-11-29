@@ -36,6 +36,7 @@ import LicenseSettings from './sections/LicenseSettings';
 import Button from './ui/Button';
 import Badge from './ui/Badge';
 import Logo from './ui/Logo';
+import usePrimaryColor from '../lib/usePrimaryColor';
 
 const UPGRADE_URL = 'https://www.devofwp.com/downloads/raw-addons-pro-wordpress/';
 const DOCS_URL = 'https://www.devofwp.com/docs/raw-addons/';
@@ -44,33 +45,6 @@ const SUPPORT_URL = 'https://www.devofwp.com/contact/';
 const isMac =
 	typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
-/** Converts `#rrggbb` to the `h, s%, l%` triple the CSS variables use. */
-const hexToHsl = (hex) => {
-	const r = parseInt(hex.slice(1, 3), 16) / 255;
-	const g = parseInt(hex.slice(3, 5), 16) / 255;
-	const b = parseInt(hex.slice(5, 7), 16) / 255;
-	const max = Math.max(r, g, b);
-	const min = Math.min(r, g, b);
-	const delta = max - min;
-	let h = 0;
-	let s = 0;
-	const l = (max + min) / 2;
-
-	if (delta !== 0) {
-		s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min);
-		if (max === r) h = ((g - b) / delta) % 6;
-		else if (max === g) h = (b - r) / delta + 2;
-		else h = (r - g) / delta + 4;
-		h *= 60;
-		if (h < 0) h += 360;
-	}
-
-	return [
-		Math.round(h * 10) / 10,
-		Math.round(s * 1000) / 10,
-		Math.round(l * 1000) / 10,
-	];
-};
 
 const App = () => {
 	const navigate = useNavigate();
@@ -116,25 +90,7 @@ const App = () => {
 	}, [location.pathname]);
 
 	// Live-update CSS variables when the primary color changes.
-	useEffect(() => {
-		const hex = settings.rawadd_primary_color;
-		const root = document.documentElement;
-		const vars = ['--primary', '--primary-dark', '--primary-light', '--primary-soft', '--ring'];
-
-		// No valid color (cleared, or discarded back to never-saved): drop the
-		// overrides so the stylesheet defaults apply again.
-		if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) {
-			vars.forEach((name) => root.style.removeProperty(name));
-			return;
-		}
-
-		const [h, s, l] = hexToHsl(hex);
-		root.style.setProperty('--primary', `${h}, ${s}%, ${l}%`);
-		root.style.setProperty('--primary-dark', `${h}, ${s}%, ${Math.max(0, l - 6)}%`);
-		root.style.setProperty('--primary-light', `${h}, ${s}%, ${Math.min(100, l + 10)}%`);
-		root.style.setProperty('--primary-soft', `${h}, ${s}%, 96%`);
-		root.style.setProperty('--ring', `${h}, ${s}%, ${l}%`);
-	}, [settings.rawadd_primary_color]);
+	usePrimaryColor(settings.rawadd_primary_color);
 
 	// Close search on outside click.
 	useEffect(() => {

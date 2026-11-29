@@ -128,7 +128,7 @@ class WooFns {
 		$prev_product = $GLOBALS['product'] ?? null;
 		$prev_post    = $GLOBALS['post'] ?? null;
 
-		$GLOBALS['product'] = $product;
+		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Sets and restores WooCommerce's own global product.
 
 		$product_post = get_post( $product->get_id() );
 
@@ -140,7 +140,7 @@ class WooFns {
 		try {
 			$callback( $product );
 		} finally {
-			$GLOBALS['product'] = $prev_product;
+			$GLOBALS['product'] = $prev_product; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Sets and restores WooCommerce's own global product.
 			$GLOBALS['post']    = $prev_post;
 
 			// wp_reset_postdata() restores from the main query, which is the
@@ -1065,7 +1065,7 @@ class WooFns {
 		}
 
 		return apply_filters(
-			'woocommerce_loop_add_to_cart_link',
+			'woocommerce_loop_add_to_cart_link', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook, applied on purpose.
 			sprintf(
 				'<a href="%s" data-quantity="%s" class="%s" %s>%s</a>',
 				esc_url( $product->add_to_cart_url() ),

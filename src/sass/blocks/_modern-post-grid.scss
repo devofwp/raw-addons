@@ -280,7 +280,9 @@
 		.rawmod-overlay__veil {
 			position: absolute;
 			inset: 0;
-			background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78) 100%);
+			// The title often sits in the upper half (excerpt + meta fill the card),
+			// so the veil has to darken from the top, not just behind the button.
+			background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.85) 100%);
 			pointer-events: none;
 		}
 

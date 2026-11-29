@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, page builder, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 4.1.1
+Stable tag: 1.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,7 +76,7 @@ Every widget comes with several ready-made layouts, so you get a polished result
 * **Modern Post Grid** – AJAX category filter, pagination and Load More.
 * **Category Block** – feature posts from a category.
 * **News Ticker** – scrolling headlines for news and magazine sites.
-* **AJAX Search** – instant search results as visitors type.
+* **AJAX Search** – a styled search form with a category filter and popular-search tags.
 * Query options for sticky posts and avoiding duplicate posts across widgets on the same page.
 
 **Team & Testimonials**
@@ -95,7 +95,7 @@ Every widget comes with several ready-made layouts, so you get a polished result
 * **Skill Bars** – animated progress bars.
 * **Download** – download buttons with file details.
 * **PDF Viewer** – embed PDF documents in a page.
-* **Source Code** – syntax-highlighted code snippets with a copy button.
+* **Source Code** – code snippets in ten editor-style themes, with a copy button.
 
 **Navigation & Interactive**
 
@@ -104,6 +104,20 @@ Every widget comes with several ready-made layouts, so you get a polished result
 * **Navigation Menu** – responsive menu with a mobile toggle.
 * **Breadcrumbs** – breadcrumb trail for any page.
 * **Search Form** – styled search box.
+
+**Page Sections & Docs**
+
+* **Hero Banner** – page hero with breadcrumbs, highlighted title, buttons and proof points.
+* **Section Intro** – kicker, title, text, ticks and buttons to open any section.
+* **Icon Card Grid** – feature, step, stat and picture cards with search and filters.
+* **CTA Banner** – a call-to-action box with title, text and buttons.
+* **Notice Box** – announcement bars and info, warning or tip boxes.
+* **Panel Header** – window, title or numbered bar with a link or copy button.
+* **Button Group** – a row of buttons from one list.
+* **Anchor Nav** – "On this page" links that highlight the section in view.
+* **Sidebar Nav** – docs sidebar with grouped links and a filter box.
+* **Spec Table** – reference table of settings or specs with notes.
+* **Changelog** – release-notes panel with New, Fix, Tweak and Security tags.
 
 **Site & Account**
 
@@ -117,7 +131,7 @@ Every widget comes with several ready-made layouts, so you get a polished result
 
 **WooCommerce** (requires WooCommerce)
 
-* **Product Grid** – products in a grid with quick view and AJAX filters.
+* **Product Grid** – products in a grid with quick view and AJAX add to cart.
 * **Product Carousel** – products in a slider.
 * **Product Category Grid** – show off your shop categories.
 * **Add to Cart** – a standalone add to cart button for any product.
@@ -155,7 +169,7 @@ Need more? Raw Addons Pro adds extra widgets (charts, Calendly, X/Twitter feed a
 = Get Help =
 
 * Questions or problems? Post in the [support forum](https://wordpress.org/support/plugin/raw-addons/) – we read every thread.
-* Found a bug or want to contribute? Visit the [GitHub repository](https://github.com/habibjh88/raw-addons).
+* Found a bug? Report it in the [support forum](https://wordpress.org/support/plugin/raw-addons/) or contact us at [devofwp.com](https://devofwp.com/contact/).
 * Have an idea for a new widget? Let us know in the forum – many widgets started as user requests.
 
 If Raw Addons saves you time, please consider leaving a [review on WordPress.org](https://wordpress.org/support/plugin/raw-addons/reviews/#new-post). It really helps the project grow.
@@ -232,7 +246,7 @@ We test every release before shipping it and keep changes backward compatible. A
 
 = Where can I report a bug or a security issue? =
 
-Use the [support forum](https://wordpress.org/support/plugin/raw-addons/) for bugs. Please report security issues privately through the [GitHub repository](https://github.com/habibjh88/raw-addons/security) rather than in a public thread.
+Use the [support forum](https://wordpress.org/support/plugin/raw-addons/) for bugs. Please report security issues privately through our [contact page](https://devofwp.com/contact/) rather than in a public thread.
 
 == External services ==
 
@@ -250,55 +264,5 @@ The compiled JavaScript and CSS in `assets/` are built from the uncompressed sou
 
 == Changelog ==
 
-= 4.1.1.1 ( UNRELEASE ) =
-* New: Hero Banner widget: page hero with breadcrumbs, pill link, highlighted title, buttons and proof points.
-* New: Section Intro widget: kicker, title, text, ticks and buttons to open any section.
-* New: Icon Card Grid widget: feature, step, tile, stat and picture cards with search and filters.
-* New: CTA Banner widget: a glowing call-to-action box with title, text and buttons.
-* New: Notice Box widget: announcement bars, info, warning and tip boxes with a link.
-* New: Panel Header widget: window, title or numbered bar with a link or Copy button.
-* New: Anchor Nav widget: pill row or "On this page" list highlighting the section in view.
-* New: Button Group widget: a row of buttons from one repeater.
-* New: Sidebar Nav widget: docs sidebar with grouped links, a filter box and current-page highlight.
-* New: Spec Table widget: reference table of settings or specs, with conditions, notes and tag cards.
-* New: Panel Header Copy button copies a section for Live Paste, without API keys or tokens.
-* New: Changelog widget: release-notes panel with New, Fix, Tweak and Security tags.
-* New: Site Settings "Raw Addons UI Kit" tab: kit colours, corners, button shape, mono font.
-* New: Icon Card Grid "Ruled rows" look: numbered rows with title, text and tags.
-* New: Spec Table "Name and value" look for two-column detail tables.
-* New: Section Intro tags above the title, and text with links and several paragraphs.
-* Tweak: Button Group can also hide text-link buttons on tablet and phone.
-* Tweak: Added help text to widget settings in the Elementor panel, explaining what each one does.
-* Fixed: Social Icon "Default Icon Color" had no effect on the Icon Only Minimal layout.
-* New: Post widgets have Video / Audio Settings when Raw Addons Pro is active.
-* Fixed: Posts using the WordPress video, audio or gallery format now show that format.
-* Tweak: News Ticker colours follow the theme, so it works in dark mode.
-* Fixed: Post Format Settings dropdowns overflowed the post editor sidebar.
-* New: Post widgets "Sticky posts" option: show first, only sticky, or leave them out.
-* New: Post widgets "Avoid duplicates" option skips posts shown by earlier widgets on the page.
-* Tweak: Widget layouts 4 and above now require Raw Addons Pro; layouts 1–3 stay free.
-* Fixed: Fun Factor ring size printed a PHP warning and distorted the progress ring.
-* New: "Raw Addons Live Paste" in the editor right-click menu pastes blocks copied from the demo.
-* Fixed: News Ticker effects now slide in their chosen direction; Typography and Scroll effects work.
-* Fixed: News Ticker Fixed Top/Bottom position and Custom Position now work on the live page.
-* Fixed: Slider Direction, Pause on Interaction, per-slide widths and per-slide Button Link now work.
-* Fixed: Slider Sub Title split-words follows its own switch; background Zoom In/Out now plays.
-* Tweak: Removed the unused Posts source option from the Slider; speed labels match real values.
-* Fixed: Section Title subtitle icon size now applies.
-* Fixed: Countdown "Visitor Local Timezone" now counts down to the visitor's local time.
-* Fixed: Info Box image spacing, alignment, image size and hover animation settings now work.
-* Fixed: Ajax Search suggested words and category dropdown now filter search results.
-* Fixed: Hot Spot now uses the selected image size.
-* Fixed: Pricing Table shows the feature list title and hides empty footer text.
-* Fixed: Team slider accepts zero spacing; empty social links are hidden on live pages.
-* Fixed: Fun Factor keeps decimals and respects the thousands separator setting.
-* Fixed: Light Box image trigger now shows the default image instead of a button.
-* Fixed: Read More button style settings now apply in all post widgets.
-* Fixed: Author Avatar option now shows the author's picture in post meta.
-* New: Meta key option for sorting posts by a custom field value.
-* Fixed: Post widgets fall back to 6 posts when no post limit is set.
-* Fixed: Ajax filter style now defaults to a valid option.
-* Fixed: Project Grid list layouts, Excerpt Limit and Choose Meta settings now work.
-
-= 4.1.1 =
-* First release on WordPress.org.
+= 1.0.0 =
+* Initial release.

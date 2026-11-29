@@ -103,7 +103,7 @@ class Video extends ElementorBase {
 			'label'       => __( 'YouTube URL', 'raw-addons' ),
 			'description' => esc_html__( 'Full YouTube link, short youtu.be link, or just the video ID.', 'raw-addons' ),
 			'type'        => Controls_Manager::TEXT,
-			'default'     => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+			'default'     => 'https://www.youtube.com/watch?v=XHOmBV4js_E',
 			'placeholder' => 'https://www.youtube.com/watch?v=XXXXXXXX',
 			'condition'   => [ 'source_type' => 'youtube' ],
 			'label_block' => true,

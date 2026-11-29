@@ -45,10 +45,6 @@ trait PostQueryTraits {
 			'description' => esc_html__( 'Select one or more post types to display together.', 'raw-addons' ),
 		];
 
-		if ( ! RawAddons()->has_pro() ) {
-			$post_type_args['classes'] = 'raw-addons-pro-field';
-		}
-
 		$this->add_control( 'post_type', $post_type_args );
 
 		$this->add_control(

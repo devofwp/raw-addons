@@ -91,69 +91,52 @@
 
 
 /* ================================
-	Image Selector Control CSS.
+	Layout picker (Elementor Visual Choice).
+	A Pro option carries a `#raw-addons-pro` marker on its image URL
+	(see RawAddons\Elementor\LayoutChoice); the badge is drawn from it.
 ===================================*/
-.elementor-label-block .elementor-control-image-selector-wrapper {
-    background: #ffffff;
-    border: none;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    width: 100%;
-    margin-top: 5px;
-    display: grid;
-}
-
-.raw-addons-col-2.elementor-label-block .elementor-control-image-selector-wrapper {
-    grid-template-columns: repeat(2, 1fr);
-    margin-right: 1px;
-}
-
-.elementor-label-block .elementor-control-image-selector-wrapper .image-selector-inner {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 0;
-    overflow: hidden;
-}
-
-.elementor-control-image-selector-wrapper input[type=radio] {
-    display: none;
-}
-
-.elementor-control-image-selector-wrapper .elementor-image-selector-label {
-    display: flex;
-    border: 2px solid transparent;
-    outline: 0.5px solid transparent;
-    outline-offset: -2px;
-    cursor: pointer;
+.raw-addons-layout-choice .elementor-visual-choice-label {
     position: relative;
     background: #fff;
-    will-change: transform;
-    -webkit-transition: -webkit-transform 0.3s;
-    transition: -webkit-transform 0.3s;
-    transition: 0.3s;
-    overflow: hidden;
-    min-height: 40px;
-    border-radius: 4px;
 }
 
-.elementor-control-image-selector-wrapper .elementor-image-selector-label img {
-    display: inline-block;
-    vertical-align: middle;
+.raw-addons-layout-choice .elementor-visual-choice-label img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.elementor-control-image-selector-wrapper .elementor-image-selector-label:hover,
-.elementor-control-image-selector-wrapper input:checked + .elementor-image-selector-label {
-    border-color: var(--e-a-btn-bg-accent, #93003f);
-    outline-color: #FFF;
-}
-
-.elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro {
-    pointer-events: none;
+.raw-addons-layout-choice .elementor-visual-choice-element:has(img[src$="#raw-addons-pro"]) {
     cursor: not-allowed;
 }
 
-.elementor-control.raw-addons-pro-field::before, .elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::before {
+.raw-addons-layout-choice .elementor-visual-choice-label:has(img[src$="#raw-addons-pro"]) {
+    pointer-events: none;
+}
+
+.raw-addons-layout-choice .elementor-visual-choice-label:has(img[src$="#raw-addons-pro"]) img {
+    opacity: 0.6;
+}
+
+.raw-addons-layout-choice .elementor-visual-choice-label:has(img[src$="#raw-addons-pro"])::after {
+    content: "PRO";
+    font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
+    position: absolute;
+    color: #fff;
+    z-index: 100;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    background: #93003c;
+    font-weight: 500;
+    font-size: 9px;
+    padding: 0 5px;
+    border-radius: 3px;
+    right: 2px;
+    top: 2px;
+}
+
+.elementor-control.raw-addons-pro-field::before {
     content: "";
     position: absolute;
     left: -4px;
@@ -221,24 +204,6 @@
 .elementor-control .elementor-repeater-fields .raw-addons-pro-field > .elementor-control-content::after {
     top: 5px;
     left: -45px;
-}
-
-.elementor-control-image-selector-wrapper .elementor-image-selector-label.is-pro::after {
-    content: "PRO";
-    font-family: Roboto, Arial, Helvetica, Verdana, sans-serif;
-    position: absolute;
-    color: #fff;
-    z-index: 100;
-    height: 15px;
-    line-height: 15px;
-    text-align: center;
-    background: #93003c;
-    font-weight: 500;
-    font-size: 9px;
-    padding: 0 5px;
-    border-radius: 3px;
-    right: 0;
-    top: 0;
 }
 
 .raw-addons-pro-field.is-pro::after, .raw-addons-pro.is-pro {

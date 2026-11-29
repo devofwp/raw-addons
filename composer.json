@@ -1,6 +1,6 @@
 {
 	"name": "devofwp/raw-addons",
-	"description": "devofwp WordPress core plugin",
+	"description": "Elementor widgets, a Header & Footer Builder and extensions.",
 	"keywords": [
 		"WordPress",
 		"Plugin",
@@ -8,7 +8,7 @@
 	],
 	"homepage": "https://github.com/devofwp",
 	"license": "GPL-3.0",
-	"version": "4.1.1",
+	"version": "1.0.0",
 	"authors": [
 		{
 			"name": "devofwp",

@@ -51,7 +51,7 @@ class WidgetRegistry {
 			return self::$setting_map;
 		}
 
-		self::$setting_map = (array) apply_filters( 'raw_addons_widget_setting_map', [
+		self::$setting_map = (array) apply_filters( 'raw_addons_widget_setting_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			// Free widgets.
 			'SectionTitle'            => 'rawadd_module_section_title',
 			'Button'                  => 'rawadd_module_button',
@@ -232,7 +232,7 @@ class WidgetRegistry {
 			return self::$css_map;
 		}
 
-		self::$css_map = (array) apply_filters( 'raw_addons_widget_css_map', [
+		self::$css_map = (array) apply_filters( 'raw_addons_widget_css_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			'SectionTitle'            => 'section-title',
 			'Button'                  => 'button',
 			'Slider'                  => 'slider',
@@ -320,7 +320,7 @@ class WidgetRegistry {
 			return self::$js_map;
 		}
 
-		self::$js_map = (array) apply_filters( 'raw_addons_widget_js_map', [
+		self::$js_map = (array) apply_filters( 'raw_addons_widget_js_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			'AdvancedAccordion' => 'advanced-accordion',
 			'AdvancedTab'       => 'advanced-tab',
 			'BarChart'          => 'chart-widgets',
@@ -391,7 +391,7 @@ class WidgetRegistry {
 			return self::$categories;
 		}
 
-		self::$categories = (array) apply_filters( 'raw_addons_widget_categories', [
+		self::$categories = (array) apply_filters( 'raw_addons_widget_categories', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			'post-blog'     => [
 				'title' => __( 'Raw Addons — Post & Blog', 'raw-addons' ),
 				'icon'  => 'eicon-post-list',
@@ -481,7 +481,7 @@ class WidgetRegistry {
 			return self::$category_map;
 		}
 
-		self::$category_map = (array) apply_filters( 'raw_addons_widget_category_map', [
+		self::$category_map = (array) apply_filters( 'raw_addons_widget_category_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			// Post & Blog.
 			'PostGrid'                => 'post-blog',
 			'ModernPostGrid'          => 'post-blog',

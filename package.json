@@ -1,6 +1,6 @@
 {
   "name": "raw-addons",
-  "version": "4.1.1",
+  "version": "1.0.0",
   "description": "Raw Elementor Addons - for the Elementor",
   "main": "index.js",
   "prettier": "@wordpress/prettier-config",
@@ -16,8 +16,8 @@
     "build:blocks": "wp-scripts build ./src/blocks/index.js --output-path=assets/blocks --config node_modules/@wordpress/scripts/config/webpack.config.js",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "wp-scripts plugin-zip",
-    "zip": "node devTools/build.js",
-    "package": "wp-scripts build && node scripts/build-widget-css.js && node scripts/build-widget-js.js && node devTools/build.js"
+    "zip": "NODE_ENV=package node devTools/build.js && NODE_ENV=zip node devTools/build.js",
+    "package": "wp-scripts build && npm run build:blocks && node scripts/build-widget-css.js && node scripts/build-widget-js.js && NODE_ENV=package node devTools/build.js && NODE_ENV=zip node devTools/build.js"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",

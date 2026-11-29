@@ -152,7 +152,7 @@ class PostContentFns {
 				}
 
 				/** This filter is documented in wp-includes/post-template.php */
-				$content = apply_filters( 'the_content', $content );
+				$content = apply_filters( 'the_content', $content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 
 				return str_replace( ']]>', ']]&gt;', $content );
 			}

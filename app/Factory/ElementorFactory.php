@@ -8,7 +8,6 @@ namespace RawAddons\Factory;
 
 use Elementor\Plugin;
 use RawAddons\Ajax\ElementorAjax;
-use RawAddons\Elementor\Controls\ImageSelectorControl;
 use RawAddons\Elementor\Controls\Select2AjaxControl;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -53,7 +52,6 @@ class ElementorFactory {
 	 * @return void
 	 */
 	public static function register_new_control( $controls_manager ) {
-		$controls_manager->register( new ImageSelectorControl() );
 		$controls_manager->register( new Select2AjaxControl() );
 	}
 }

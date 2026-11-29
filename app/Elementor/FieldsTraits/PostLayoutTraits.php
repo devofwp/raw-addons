@@ -7,6 +7,7 @@ namespace RawAddons\Elementor\FieldsTraits;
 
 use Elementor\Controls_Manager;
 use RawAddons\Helper\Fns;
+use RawAddons\Elementor\LayoutChoice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 'This script cannot be accessed directly.' );
@@ -41,8 +42,8 @@ trait PostLayoutTraits {
 
 		$this->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => $layouts,
@@ -50,6 +51,7 @@ trait PostLayoutTraits {
 				'prefix_class' => 'blog-',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 
@@ -386,9 +388,9 @@ trait PostLayoutTraits {
 			'hover-1' => self::make_layout( 4, 'hover-1.svg' ),
 			'hover-2' => self::make_layout( 5, 'hover-2.svg', true ),
 			'hover-3' => self::make_layout( 6, 'hover-3.svg', true ),
-			'list-1'  => self::make_layout( 3, 'list-1.svg' ),
-			'list-2'  => self::make_layout( 3, 'list-2.svg', true ),
-			'list-3'  => self::make_layout( 3, 'list-3.svg', true ),
+			'list-1'  => self::make_layout( 7, 'list-1.svg' ),
+			'list-2'  => self::make_layout( 8, 'list-2.svg', true ),
+			'list-3'  => self::make_layout( 9, 'list-3.svg', true ),
 		];
 	}
 }

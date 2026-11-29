@@ -17,6 +17,7 @@ use Elementor\Icons_Manager;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Helper\Fns;
 use RawAddons\Traits\ButtonTraits;
+use RawAddons\Elementor\LayoutChoice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -71,8 +72,8 @@ class CategoryBlock extends ElementorBase {
 
 		$this->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose layout', 'raw-addons' ),
 				'options'      => [
@@ -105,6 +106,7 @@ class CategoryBlock extends ElementorBase {
 				'prefix_class' => 'blog-',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 		$this->add_control(
@@ -915,11 +917,18 @@ class CategoryBlock extends ElementorBase {
 					// The pro plugin's term fields save under `rawadd_tax_*`; `raw_addons_tax_*` is the older key.
 					$cat_bg    = get_term_meta( $cat, 'rawadd_tax_color', true ) ?: get_term_meta( $cat, 'raw_addons_tax_color', true );
 					$cat_thumb = get_term_meta( $cat, 'rawadd_tax_image', true ) ?: get_term_meta( $cat, 'raw_addons_tax_image', true );
+					$term      = get_term( $cat );
+
+					// No image set on the category (the term image field comes with Pro):
+					// use the newest featured image from a post in it.
+					if ( ! $cat_thumb && 'yes' === $data['img_visibility'] ) {
+						$cat_thumb = $this->latest_post_thumbnail( $term );
+					}
 
 					$sendData['cat']            = $cat;
 					$sendData['cat_background'] = $cat_bg ? '--cat-bg:#' . $cat_bg : '';
 					$sendData['cat_image']      = $cat_thumb;
-					$sendData['term']           = get_term( $cat );
+					$sendData['term']           = $term;
 
 					Fns::get_template( "elementor/category-block/{$sendData['layout']}", $sendData );
 					$count ++;
@@ -936,6 +945,41 @@ class CategoryBlock extends ElementorBase {
 		?>
 
 		<?php
+	}
+
+	/**
+	 * Featured image ID of the newest published post in a term, or 0.
+	 *
+	 * @param \WP_Term|mixed $term Term.
+	 *
+	 * @return int
+	 */
+	protected function latest_post_thumbnail( $term ) {
+		if ( ! $term instanceof \WP_Term ) {
+			return 0;
+		}
+
+		$posts = get_posts(
+			[
+				'post_type'           => 'any',
+				'post_status'         => 'publish',
+				'has_password'        => false,
+				'posts_per_page'      => 1,
+				'fields'              => 'ids',
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
+				'meta_key'            => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'tax_query'           => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					[
+						'taxonomy' => $term->taxonomy,
+						'field'    => 'term_id',
+						'terms'    => $term->term_id,
+					],
+				],
+			]
+		);
+
+		return $posts ? (int) get_post_thumbnail_id( $posts[0] ) : 0;
 	}
 
 }

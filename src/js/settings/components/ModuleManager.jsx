@@ -13,10 +13,16 @@ const UPGRADE_URL = 'https://www.devofwp.com/downloads/raw-addons-pro-wordpress/
  *
  * groups: [{ label, description, items: [{ key, label, description, icon, pro? }] }]
  * Items default to enabled when their key has never been saved.
+ * initialPlan: the plan filter to start on ('all', 'free' or 'pro').
  */
-const ModuleManager = ({ groups, noun = 'widget', nounPlural = 'widgets' }) => {
+const ModuleManager = ({
+	groups,
+	noun = 'widget',
+	nounPlural = 'widgets',
+	initialPlan = 'all',
+}) => {
 	const { v, hasPro, settings, setSettings } = useSettings();
-	const [plan, setPlan] = useState('all');
+	const [plan, setPlan] = useState(initialPlan);
 	const [status, setStatus] = useState('any');
 	const [query, setQuery] = useState('');
 

@@ -24,6 +24,8 @@ const includes = [
     "src",
     "scripts",
     "package.json",
+    // vendor/ ships, so its composer.json must too (Plugin Check: missing_composer_json_file).
+    "composer.json",
     "webpack.config.js",
     "postcss.config.js",
 ];

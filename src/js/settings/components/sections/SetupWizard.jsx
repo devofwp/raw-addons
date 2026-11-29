@@ -4,6 +4,8 @@ import Toggle from '../ui/Toggle';
 import ColorPicker from '../ui/ColorPicker';
 import SettingsField from '../ui/SettingsField';
 import Button from '../ui/Button';
+import ModuleManager from '../ModuleManager';
+import { WIDGET_GROUPS } from './WidgetsSettings';
 import {
 	Check,
 	ChevronRight,
@@ -12,19 +14,27 @@ import {
 	Settings,
 	Palette,
 	Rocket,
+	LayoutGrid,
 } from 'lucide-react';
 
 const STEPS = [
 	{ key: 'welcome', label: 'Welcome', icon: Sparkles },
 	{ key: 'basics', label: 'Basics', icon: Settings },
+	{ key: 'widgets', label: 'Widgets', icon: LayoutGrid },
 	{ key: 'appearance', label: 'Appearance', icon: Palette },
 	{ key: 'finish', label: 'Finish', icon: Rocket },
 ];
 
-const SetupWizard = () => {
-	const { onChange, handleSave, saving, v } = useSettings();
+/**
+ * @param {Object}   props
+ * @param {Function} [props.onDone] Called after a successful "Save & finish" (the
+ *                                 full-screen first-run wizard leaves for the settings page).
+ */
+const SetupWizard = ({ onDone } = {}) => {
+	const { onChange, handleSave, saving, v, hasPro } = useSettings();
 	const [step, setStep] = useState(0);
 	const last = STEPS.length - 1;
+	const current = STEPS[step].key;
 
 	return (
 		<div className="ra-card ra-wizard">
@@ -75,7 +85,7 @@ const SetupWizard = () => {
 					</div>
 				)}
 
-				{step === 1 && (
+				{current === 'basics' && (
 					<>
 						<div className="ra-wizard-heading">
 							<h3>Basic settings</h3>
@@ -129,7 +139,27 @@ const SetupWizard = () => {
 					</>
 				)}
 
-				{step === 2 && (
+				{current === 'widgets' && (
+					<>
+						<div className="ra-wizard-heading">
+							<h3>Choose your widgets</h3>
+							<p>
+								Turn off the widgets you will not use: they stay out
+								of the Elementor panel and load no CSS or JS. You can
+								change this any time under Widgets.
+							</p>
+						</div>
+						<ModuleManager
+							groups={WIDGET_GROUPS}
+							noun="widget"
+							nounPlural="widgets"
+							// First run without Pro: start on the widgets they can use.
+							initialPlan={hasPro ? 'all' : 'free'}
+						/>
+					</>
+				)}
+
+				{current === 'appearance' && (
 					<>
 						<div className="ra-wizard-heading">
 							<h3>Appearance</h3>
@@ -186,7 +216,10 @@ const SetupWizard = () => {
 							size="lg"
 							icon={Check}
 							loading={saving}
-							onClick={handleSave}
+							onClick={async () => {
+								const saved = await handleSave();
+								if (saved && onDone) onDone();
+							}}
 						>
 							{saving ? 'Saving…' : 'Save & finish'}
 						</Button>

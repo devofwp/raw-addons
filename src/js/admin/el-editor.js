@@ -8,10 +8,13 @@
 
 import '../../sass/admin/el-editor.scss';
 import { initLivePaste } from './live-paste';
+import { initCustomCss } from './custom-css';
 
 // Register before the preview's element views are built; runs once either way.
 window.addEventListener('elementor/init', initLivePaste);
 initLivePaste();
+window.addEventListener('elementor/init', initCustomCss);
+initCustomCss();
 
 
 (function ($, elementor) {

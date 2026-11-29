@@ -1475,15 +1475,16 @@ class Slider extends ElementorBase {
 	}
 
 	protected function slider_split_image( $slide, $data ) {
-		$media = $slide['slider_image'];
+		$media = $slide['slider_image'] ?? [];
 
-		if ( ! empty( $media['id'] ) ) {
-			$thumb_size = $data['thumbnail_size'];
-			$image_url  = wp_get_attachment_image_url( $media['id'], $thumb_size );
+		// The default placeholder (and any image set by URL) has no attachment ID, so fall back to its URL.
+		$image_url = ! empty( $media['id'] ) ? wp_get_attachment_image_url( $media['id'], $data['thumbnail_size'] ) : '';
 
-			if ( ! $image_url ) {
-				$image_url = $media['url'];
-			}
+		if ( ! $image_url ) {
+			$image_url = $media['url'] ?? '';
+		}
+
+		if ( $image_url ) {
 			?>
 			<div class="slider-split-image <?php echo esc_attr( $this->bg_animation_class( $slide ) ); ?>">
 				<img src="<?php echo esc_url( $image_url ); ?>" alt="" />

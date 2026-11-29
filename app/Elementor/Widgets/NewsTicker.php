@@ -12,6 +12,7 @@ use RawAddons\Helper\Fns;
 use RawAddons\Abstracts\ElementorBase;
 use RawAddons\Traits\QueryTraits;
 use Elementor\Group_Control_Typography;
+use RawAddons\Elementor\LayoutChoice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -68,8 +69,8 @@ class NewsTicker extends ElementorBase {
 
 		$this->add_control(
 			'layout',
-			[
-				'type'         => 'raw-addons-image-select',
+			LayoutChoice::args(
+				[
 				'label'        => esc_html__( 'Choose Layout', 'raw-addons' ),
 				'description'  => esc_html__( 'Choose a layout for the ticker bar.', 'raw-addons' ),
 				'options'      => [
@@ -111,6 +112,7 @@ class NewsTicker extends ElementorBase {
 				'prefix_class' => 'ticker-style-',
 				'render_type'  => 'template',
 			]
+			)
 		);
 
 		$this->add_control(

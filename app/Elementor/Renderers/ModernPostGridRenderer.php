@@ -90,7 +90,7 @@ class ModernPostGridRenderer {
 	}
 
 	public function render() {
-		do_action( 'raw_addons_before_modern_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_before_modern_post_grid', $this->layout_settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 
 		$query_json    = wp_json_encode( (array) Fns::query_args( $this->settings ) );
 		$settings_json = wp_json_encode( (array) $this->layout_settings );
@@ -125,6 +125,6 @@ class ModernPostGridRenderer {
 		$this->ajax_filter->load_more_group();
 		echo '</div>';
 
-		do_action( 'raw_addons_after_modern_post_grid', $this->layout_settings );
+		do_action( 'raw_addons_after_modern_post_grid', $this->layout_settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 	}
 }

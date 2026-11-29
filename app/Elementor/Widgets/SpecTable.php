@@ -102,7 +102,8 @@ class SpecTable extends ElementorBase {
 				'default'     => [
 					[ 'type' => 'row', 'label' => esc_html__( 'Layout', 'raw-addons' ), 'options' => esc_html__( 'Grid, List, Carousel', 'raw-addons' ), 'default' => esc_html__( 'Grid', 'raw-addons' ), 'description' => esc_html__( 'How the items are arranged.', 'raw-addons' ) ],
 					[ 'type' => 'row', 'label' => esc_html__( 'Columns', 'raw-addons' ), 'responsive' => 'yes', 'options' => esc_html__( 'Number 1–6', 'raw-addons' ), 'default' => '3', 'description' => esc_html__( 'Items per row.', 'raw-addons' ) ],
-					[ 'type' => 'when', 'label' => esc_html__( 'These appear when <b>Layout</b> is Carousel:', 'raw-addons' ) ],
+					// __() not esc_html__(): the label is printed through wp_kses, which keeps the <b>.
+					[ 'type' => 'when', 'label' => __( 'These appear when <b>Layout</b> is Carousel:', 'raw-addons' ) ],
 					[ 'type' => 'row', 'label' => esc_html__( 'Autoplay', 'raw-addons' ), 'options' => esc_html__( 'On / Off', 'raw-addons' ), 'default' => esc_html__( 'Off', 'raw-addons' ), 'in_run' => 'yes' ],
 				],
 			]

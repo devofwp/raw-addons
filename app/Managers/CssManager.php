@@ -81,7 +81,7 @@ class CssManager extends AssetManager {
 	 */
 	protected function file_path( string $slug ): string {
 		if ( null === $this->path_overrides ) {
-			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		}
 
 		if ( isset( $this->path_overrides[ $slug ] ) ) {
@@ -93,12 +93,12 @@ class CssManager extends AssetManager {
 
 	protected function file_url( string $slug ): string {
 		if ( null === $this->path_overrides ) {
-			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] );
+			$this->path_overrides = (array) apply_filters( 'raw_addons_widget_css_paths', [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		}
 
 		if ( isset( $this->path_overrides[ $slug ] ) ) {
 			if ( null === $this->url_overrides ) {
-				$this->url_overrides = (array) apply_filters( 'raw_addons_widget_css_urls', [] );
+				$this->url_overrides = (array) apply_filters( 'raw_addons_widget_css_urls', [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			}
 			return $this->url_overrides[ $slug ] ?? '';
 		}

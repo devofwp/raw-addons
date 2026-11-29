@@ -18,7 +18,6 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
-use RawAddons\Elementor\Controls\ImageSelectorControl;
 use RawAddons\Elementor\Controls\Select2AjaxControl;
 use RawAddons\Managers\WidgetRegistry;
 
@@ -266,7 +265,7 @@ abstract class ElementorWidgetBase extends Widget_Base {
 			}
 		}
 
-		do_action( 'raw_addons/after/register/controls' );
+		do_action( 'raw_addons/after/register/controls' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 	}
 
 	/**
@@ -309,10 +308,6 @@ abstract class ElementorWidgetBase extends Widget_Base {
 
 			case 'popover':
 				$type = $controls::POPOVER_TOGGLE;
-				break;
-
-			case 'raw-addons-image-select':
-				$type = ImageSelectorControl::$controlName;
 				break;
 
 			case 'raw-select2':

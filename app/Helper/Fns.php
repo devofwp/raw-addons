@@ -770,7 +770,7 @@ class Fns {
 
 	public static function raw_addons_get_users() {
 		$users = [];
-		$u     = get_users( apply_filters( 'tpg_author_arg', [] ) );
+		$u     = get_users( apply_filters( 'raw_addons_author_query_args', [] ) );
 
 		if ( ! empty( $u ) ) {
 			foreach ( $u as $user ) {

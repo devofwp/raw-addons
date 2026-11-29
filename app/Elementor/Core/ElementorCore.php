@@ -144,7 +144,6 @@ class ElementorCore {
 		$is_paralax_enable = $settings['raw_addons_section_parallax'] ?? '';
 
 		if ( 'yes' === $is_paralax_enable ) {
-			wp_enqueue_script( 'enllax' );
 			$raw_addons_parallax_direction = $settings['raw_addons_parallax_direction']['size'] ?? '';
 
 			if ( $raw_addons_parallax_direction ) {

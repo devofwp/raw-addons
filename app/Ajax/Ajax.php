@@ -110,7 +110,7 @@ class Ajax {
 		$pro_template = 'post-flex' === ( $settings['template'] ?? '' ) && defined( 'RAW_ADDONS_PRO_BASE_DIR' );
 
 		$query = new \WP_Query( $args );
-		do_action( 'raw_addons_before_post_grid', $settings );
+		do_action( 'raw_addons_before_post_grid', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		if ( $query->have_posts() ) :
 			$count = 1;
 			while ( $query->have_posts() ) : $query->the_post();
@@ -130,7 +130,7 @@ class Ajax {
 			<p><?php echo esc_html__( 'No posts found', 'raw-addons' ); ?></p>
 		<?php endif; ?>
 		<?php wp_reset_postdata();
-		do_action( 'raw_addons_after_post_grid', $settings );
+		do_action( 'raw_addons_after_post_grid', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 
 		die();
 	}

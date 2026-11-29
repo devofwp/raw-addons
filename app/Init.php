@@ -49,7 +49,6 @@ final class Init {
 	public function __construct() {
 //		add_action( 'setup_theme', [ $this, 'after_theme_loaded' ] );
 		$this->_init();
-		add_action( 'init', [ $this, 'load_textdomain' ], 20 );
 
 		register_activation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'activate' ] );
 		register_deactivation_hook( RAW_ADDONS_BASE_FILE_NAME, [ Install::class, 'deactivate' ] );
@@ -83,10 +82,6 @@ final class Init {
 			Controllers\ElementorController::instance();
 			Controllers\ElmentorBuilderController::instance();
 		}
-	}
-
-	public function load_textdomain() {
-		load_plugin_textdomain( 'raw-addons', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 
 	/**

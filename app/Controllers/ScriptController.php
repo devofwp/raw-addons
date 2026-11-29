@@ -26,8 +26,6 @@ class ScriptController {
 		add_action( 'elementor/frontend/after_register_scripts', [ $this, 'register_scripts' ] );
 		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'load_styles_and_scripts' ] );
-//      add_action( 'admin_enqueue_scripts', [ $this, 'load_meta_scripts' ] ); //TODO should move to core plugins
-		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_gutenberg_style' ] ); //Gutenberg compatibility
 		add_filter( 'wp_script_attributes', [ $this, 'as_module' ] );
 		$this->min_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	}
@@ -111,7 +109,7 @@ class ScriptController {
 		// Base stylesheets first (this plugin's and, through the action, the
 		// pro plugin's), then the per-widget CSS — widget rules have to be
 		// able to override the shared base, not the other way round.
-		do_action( 'raw_addons_enqueue_styles' );
+		do_action( 'raw_addons_enqueue_styles' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		CssManager::instance()->enqueue();
 	}
 
@@ -147,7 +145,8 @@ class ScriptController {
 	public function load_styles_and_scripts( $hook_suffix ) {
 
 		//Load Settings assets
-		if ( 'toplevel_page_raw-addons' === $hook_suffix ) {
+		// The settings app, and the full-screen first-run wizard that reuses it.
+		if ( in_array( $hook_suffix, [ 'toplevel_page_raw-addons', \RawAddons\Controllers\Admin\AdminController::$setup_hook ], true ) ) {
 			add_action( 'admin_print_styles', function () {
 				global $wp_styles;
 				if ( isset( $wp_styles->registered['wp-admin'] ) ) {
@@ -176,7 +175,7 @@ class ScriptController {
 			$saved_settings = get_option( 'raw_addons_settings', [] );
 
 			$rawParams = apply_filters(
-				'raw_localize_settings_params',
+				'raw_addons_localize_settings_params', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 				[
 					'isAdmin'    => is_admin(),
 					'hasPro'     => RawAddons()->has_pro(),
@@ -188,6 +187,8 @@ class ScriptController {
 					'assetsUrl'  => RAW_ADDONS_BASE_URL . 'assets',
 					'userName'   => wp_get_current_user()->display_name,
 					'version'    => RAW_ADDONS_VERSION,
+					// Where the setup wizard goes when it is finished or skipped.
+					'settingsUrl' => esc_url_raw( admin_url( 'admin.php?page=raw-addons#/general' ) ),
 					'all_blocks' => self::get_all_raw_addons_blocks(),
 				]
 			);
@@ -202,47 +203,6 @@ class ScriptController {
 			);
 			wp_add_inline_style( 'raw-settings', $this->get_primary_color_css() );
 		}
-	}
-
-	public function load_meta_scripts() {
-		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_style( 'raw-meta-style', RAW_ADDONS_BASE_URL . 'dist/css/meta-style.css', [], self::get_version() ); // only datepicker
-
-		wp_enqueue_script( 'wp-color-picker' );
-		wp_enqueue_media();
-
-		wp_enqueue_style(
-			'raw-settings',
-			RAW_ADDONS_BASE_URL . 'assets/css/settings.css',
-			[],
-			self::get_version()
-		);
-		wp_add_inline_style( 'raw-settings', $this->get_primary_color_css() );
-
-
-		//  wp_enqueue_script( 'jquery-ui-datepicker' );
-		//  wp_enqueue_script( 'jquery-timepicker', RAW_ADDONS_BASE_URL . 'assets/js/lib/jquery.timepicker.js', [ 'jquery' ], self::get_version() );
-		wp_enqueue_script( 'select2', RAW_ADDONS_BASE_URL . 'assets/lib/select2/select2.min.js', [ 'jquery' ], self::get_version() );
-
-		wp_enqueue_script(
-			'raw-admin-script',
-			RAW_ADDONS_BASE_URL . 'assets/js/admin/admin.js',
-			[ 'jquery', 'jquery-ui-core', 'wp-color-picker', 'jquery-ui-datepicker' ],
-			self::get_version()
-		);
-		wp_localize_script(
-			'raw-admin-script',
-			'rawFramwork',
-			[
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
-				'ajaxurl'  => admin_url( 'admin-ajax.php' ),
-				'rest_url' => esc_url_raw( rest_url() ),
-			]
-		);
-	}
-
-	public function enqueue_gutenberg_style() {
-		wp_enqueue_style( 'raw-addons-guten', RAW_ADDONS_BASE_URL . 'assets/css/gutenberg.css', [], RAW_ADDONS_VERSION );
 	}
 
 	public static function get_all_raw_addons_blocks() {
@@ -382,7 +342,7 @@ class ScriptController {
 			],
 		];
 
-		$pro_blocks    = apply_filters( 'raw_addons_blocks_pro', [] );
+		$pro_blocks    = apply_filters( 'raw_addons_blocks_pro', [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		$merged_blocks = array_merge( $default_blocks, $pro_blocks );
 
 		return $merged_blocks;

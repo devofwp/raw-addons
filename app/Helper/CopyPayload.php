@@ -80,7 +80,7 @@ class CopyPayload {
 			 * @param array  $el     Elementor element data.
 			 * @param string $css_id The container's CSS ID.
 			 */
-			$el = apply_filters( 'raw_addons_copy_element', self::scrub( $el ), $css_id );
+			$el = apply_filters( 'raw_addons_copy_element', self::scrub( $el ), $css_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			// Exactly these three keys: Elementor's paste rejects clipboard data with extra ones.
 			$out[ $css_id ] = [
 				'type'     => 'elementor',

@@ -31,6 +31,7 @@
 	border-radius: inherit;
 }
 
+.rawadd-ia[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active,
 .rawadd-ia[data-trigger="hover"] .rawadd-ia-item:hover,
 .rawadd-ia[data-trigger="click"] .rawadd-ia-item.is-active {
 	flex: 4 1 0;
@@ -58,6 +59,7 @@
 	z-index: 3;
 }
 
+.rawadd-ia[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-content,
 .rawadd-ia[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-content,
 .rawadd-ia[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-content {
 	opacity: 1;
@@ -160,7 +162,9 @@
 	transform: translateY(8px);
 	transition: opacity .35s ease, transform .35s ease;
 }
+.rawadd-ia-l6[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-desc,
 .rawadd-ia-l6[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-desc,
+.rawadd-ia-l6[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-btn,
 .rawadd-ia-l6[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-btn,
 .rawadd-ia-l6[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-desc,
 .rawadd-ia-l6[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-btn {
@@ -190,13 +194,16 @@
 }
 .rawadd-ia-l7 .rawadd-ia-desc,
 .rawadd-ia-l7 .rawadd-ia-btn { display: none; }
+.rawadd-ia-l7[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-title,
 .rawadd-ia-l7[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-title,
 .rawadd-ia-l7[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-title {
 	writing-mode: horizontal-tb;
 	transform: rotate(0);
 	left: 24px; bottom: 24px;
 }
+.rawadd-ia-l7[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-desc,
 .rawadd-ia-l7[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-desc,
+.rawadd-ia-l7[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-btn,
 .rawadd-ia-l7[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-btn,
 .rawadd-ia-l7[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-desc,
 .rawadd-ia-l7[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-btn {
@@ -204,6 +211,7 @@
 	position: absolute;
 	left: 24px; right: 24px;
 }
+.rawadd-ia-l7[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-desc,
 .rawadd-ia-l7[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-desc,
 .rawadd-ia-l7[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-desc {
 	bottom: 60px;
@@ -216,6 +224,7 @@
    L8 — Dim Overlay (everything dim, hovered is clear)
    ========================================================= */
 .rawadd-ia-l8 .rawadd-ia-img { filter: brightness(.55); transition: filter .4s ease; }
+.rawadd-ia-l8[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-img,
 .rawadd-ia-l8[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-img,
 .rawadd-ia-l8[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-img {
 	filter: brightness(1);
@@ -232,6 +241,7 @@
 	z-index: 1;
 	transition: opacity .45s ease;
 }
+.rawadd-ia-l9[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active::before,
 .rawadd-ia-l9[data-trigger="hover"] .rawadd-ia-item:hover::before,
 .rawadd-ia-l9[data-trigger="click"] .rawadd-ia-item.is-active::before {
 	opacity: 0;
@@ -257,10 +267,12 @@
    L11 — Hover Zoom (no expand, only image scales)
    ========================================================= */
 .rawadd-ia-l11 .rawadd-ia-item,
+.rawadd-ia-l11[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active,
 .rawadd-ia-l11[data-trigger="hover"] .rawadd-ia-item:hover,
 .rawadd-ia-l11[data-trigger="click"] .rawadd-ia-item.is-active {
 	flex: 1 1 0;
 }
+.rawadd-ia-l11[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active .rawadd-ia-img,
 .rawadd-ia-l11[data-trigger="hover"] .rawadd-ia-item:hover .rawadd-ia-img,
 .rawadd-ia-l11[data-trigger="click"] .rawadd-ia-item.is-active .rawadd-ia-img {
 	transform: scale(1.08);
@@ -276,6 +288,7 @@
 	gap: 4px;
 }
 .rawadd-ia-l12 .rawadd-ia-item { min-height: 60px; }
+.rawadd-ia-l12[data-trigger="hover"]:not(:hover) .rawadd-ia-item.is-active,
 .rawadd-ia-l12[data-trigger="hover"] .rawadd-ia-item:hover,
 .rawadd-ia-l12[data-trigger="click"] .rawadd-ia-item.is-active {
 	flex: 5 1 0;

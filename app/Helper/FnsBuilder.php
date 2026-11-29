@@ -82,7 +82,7 @@ class FnsBuilder {
 			];
 		}
 
-		return apply_filters( 'raw_addons_builder_type', $options );
+		return apply_filters( 'raw_addons_builder_type', $options ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 	}
 
 	/**

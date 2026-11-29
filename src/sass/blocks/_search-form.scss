@@ -234,9 +234,26 @@ body.raw-addons-search-locked {
 			margin-left: var(--rsf-gap);
 		}
 
+		// No room on the chosen side (search-form.js measures it): open the other way.
+		&.expand-left.is-flipped .rsf-panel {
+			right: auto;
+			left: 100%;
+			margin-right: 0;
+			margin-left: var(--rsf-gap);
+		}
+
+		&.expand-right.is-flipped .rsf-panel {
+			left: auto;
+			right: 100%;
+			margin-left: 0;
+			margin-right: var(--rsf-gap);
+		}
+
 		&.is-open .rsf-panel {
 			width: var(--rsf-expand-width);
 			visibility: visible;
+			// Visible at once on open (hidden only after the close animation), so the JS can focus the field.
+			transition: width var(--rsf-speed) ease, visibility 0s;
 		}
 
 		.rsf-panel-inner {
@@ -272,6 +289,7 @@ body.raw-addons-search-locked {
 		&.is-open .rsf-panel {
 			opacity: 1;
 			visibility: visible;
+			transition: opacity var(--rsf-speed) ease, visibility 0s;
 		}
 
 		.rsf-backdrop {

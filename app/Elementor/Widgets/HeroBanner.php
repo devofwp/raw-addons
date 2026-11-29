@@ -188,7 +188,7 @@ class HeroBanner extends ElementorBase {
 				'selectors' => [ '{{WRAPPER}} .rhb' => '{{VALUE}}' ],
 			]
 		);
-		$this->rui_scheme_control( 'dark' );
+		$this->rui_scheme_control(); // light: the banner draws no background of its own, so dark text suits most pages
 		$this->end_controls_section();
 
 		$this->rui_colors_section();

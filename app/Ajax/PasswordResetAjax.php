@@ -306,7 +306,7 @@ class PasswordResetAjax {
 		$errors = new \WP_Error();
 
 		/** This action is documented in wp-login.php */
-		do_action( 'validate_password_reset', $errors, $user );
+		do_action( 'validate_password_reset', $errors, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook, applied on purpose.
 
 		if ( $errors->has_errors() ) {
 			wp_send_json_error(

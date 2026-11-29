@@ -43,7 +43,37 @@ function setToggleLabel( widget, open ) {
 	if ( label ) toggle.setAttribute( 'aria-label', label );
 }
 
+/**
+ * An expand field that would open past the viewport edge opens the other way.
+ *
+ * "Expand left" suits an icon at the right of a header; at the left edge of a
+ * layout the field slid off-screen. Measured while closed: the panel is 0 wide
+ * then, so its anchored edge is the icon's edge, and the inner box carries the
+ * full open width.
+ */
+function fitExpand( widget ) {
+	if ( ! widget.classList.contains( 'layout-expand' ) ) return;
+
+	widget.classList.remove( 'is-flipped' );
+
+	const panel = widget.querySelector( '.rsf-panel' );
+	const inner = widget.querySelector( '.rsf-panel-inner' );
+
+	if ( ! panel || ! inner ) return;
+
+	const edge  = panel.getBoundingClientRect();
+	const box   = widget.getBoundingClientRect();
+	const width = inner.offsetWidth;
+	// From where the closed panel sits, not the class name: the RTL stylesheet mirrors the sides.
+	const left  = edge.left < box.left + box.width / 2;
+
+	if ( left ? edge.right - width < 0 : edge.left + width > document.documentElement.clientWidth ) {
+		widget.classList.add( 'is-flipped' );
+	}
+}
+
 function openSearch( widget ) {
+	fitExpand( widget );
 	widget.classList.add( OPEN_CLASS );
 
 	const panel = widget.querySelector( '.rsf-panel' );
@@ -55,10 +85,21 @@ function openSearch( widget ) {
 	syncScrollLock();
 
 	// Focusing immediately would be focusing an element that is still
-	// `visibility: hidden` for this frame, which browsers decline to do.
-	window.requestAnimationFrame( () => {
-		if ( input ) input.focus();
-	} );
+	// `visibility: hidden`, which browsers decline to do. A theme rule such as
+	// `input { transition: all }` keeps the inherited visibility hidden for the
+	// length of its own transition, so keep trying for up to ~half a second.
+	if ( ! input ) return;
+
+	let tries = 30;
+	const tryFocus = () => {
+		if ( ! widget.classList.contains( OPEN_CLASS ) ) return;
+		input.focus();
+		if ( document.activeElement !== input && --tries > 0 ) {
+			window.requestAnimationFrame( tryFocus );
+		}
+	};
+
+	window.requestAnimationFrame( tryFocus );
 }
 
 function closeSearch( widget, restoreFocus ) {

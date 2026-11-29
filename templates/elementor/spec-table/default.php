@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template file: variables are local to Fns::get_template(), not globals.
 /**
  * Spec Table.
  *
@@ -92,7 +93,12 @@ if ( 'dark' === ( $scheme ?? 'light' ) ) {
 					<?php if ( $card['items'] ) : ?>
 						<ul>
 							<?php foreach ( $card['items'] as $r ) : ?>
-								<li><?php $name( $r ); ?></li>
+								<?php $item_type = $r['type'] ?? 'row'; ?>
+								<?php if ( 'when' === $item_type || 'note' === $item_type ) : // Rich text, as in the table look. ?>
+									<li class="rst-<?php echo esc_attr( $item_type ); ?>"><?php UiKit::rich( $r['label'] ?? '' ); ?></li>
+								<?php else : ?>
+									<li><?php $name( $r ); ?></li>
+								<?php endif; ?>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>

@@ -1894,7 +1894,9 @@ body.toplevel_page_raw-addons #wpfooter {
 
 .rawadd-settings .ra-stepper {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	/* One column per step, however many the wizard has. */
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -2279,4 +2281,100 @@ body.toplevel_page_raw-addons #wpfooter {
 
 .rawadd-settings ::-webkit-scrollbar-thumb:hover {
 	background: var(--ra-text-4) padding-box;
+}
+
+/* ============================================
+   First-run Setup Wizard — full screen
+   Only on the hidden raw-addons-setup page (body.rawadd-setup-page): the
+   wizard covers the whole viewport, WordPress admin chrome included.
+   ============================================ */
+body.rawadd-setup-page {
+	overflow: hidden;
+}
+
+body.rawadd-setup-page #wpadminbar,
+body.rawadd-setup-page #adminmenumain,
+body.rawadd-setup-page #wpfooter,
+body.rawadd-setup-page #screen-meta,
+body.rawadd-setup-page #screen-meta-links,
+body.rawadd-setup-page #wpbody-content > .notice,
+body.rawadd-setup-page #wpbody-content > .update-nag,
+body.rawadd-setup-page #wpbody-content > .updated,
+body.rawadd-setup-page #wpbody-content > .error {
+	display: none !important;
+}
+
+body.rawadd-setup-page #rawadd-settings-root {
+	position: fixed;
+	inset: 0;
+	z-index: 100000; /* above the admin bar (99999) */
+	width: auto;
+	margin: 0;
+	overflow-y: auto;
+	background: var(--ra-bg);
+}
+
+.ra-setup-screen {
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.ra-setup-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: 64px;
+	padding: 0 24px;
+	background: var(--ra-surface, #fff);
+	border-bottom: 1px solid var(--ra-border);
+	flex-shrink: 0;
+
+	.ra-brand {
+		height: auto;
+		padding: 0;
+		border-bottom: 0;
+	}
+}
+
+.ra-setup-skip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	color: var(--ra-text-2);
+	font-weight: 500;
+	text-decoration: none;
+
+	&:hover {
+		color: var(--ra-text);
+		background: var(--ra-bg);
+	}
+}
+
+.ra-setup-main {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 48px 20px;
+
+	.ra-wizard {
+		width: 100%;
+		max-width: 960px;
+		/* clip, not hidden: keeps the rounded corners without breaking the sticky footer */
+		overflow: clip;
+	}
+
+	/* Back / Continue stay in reach below the long Widgets step. */
+	.ra-wizard-footer {
+		position: sticky;
+		bottom: 0;
+		z-index: 2;
+	}
+
+	@media (max-width: 600px) {
+		padding: 20px 12px;
+	}
 }

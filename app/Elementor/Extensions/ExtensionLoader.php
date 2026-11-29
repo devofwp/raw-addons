@@ -36,7 +36,7 @@ class ExtensionLoader {
 	private $active = [];
 
 	public function __construct() {
-		$extensions = apply_filters( 'raw_addons_elementor_extensions', $this->free_extensions );
+		$extensions = apply_filters( 'raw_addons_elementor_extensions', $this->free_extensions ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 		$settings   = get_option( 'raw_addons_settings', [] );
 
 		foreach ( $extensions as $setting_key => $class ) {

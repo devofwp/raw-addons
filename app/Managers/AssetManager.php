@@ -110,12 +110,12 @@ abstract class AssetManager {
 		if ( self::MODE_MERGED === $mode ) {
 			$debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
 
-			if ( $debug || ! apply_filters( 'raw_addons_merge_assets', true ) ) {
+			if ( $debug || ! apply_filters( 'raw_addons_merge_assets', true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 				$mode = self::MODE_SEPARATE;
 			}
 		}
 
-		$mode = (string) apply_filters( 'raw_addons_asset_mode', $mode );
+		$mode = (string) apply_filters( 'raw_addons_asset_mode', $mode ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 
 		return in_array( $mode, [ self::MODE_MERGED, self::MODE_SEPARATE, self::MODE_FULL ], true )
 			? $mode

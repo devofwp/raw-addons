@@ -49,7 +49,7 @@ class Builder {
 			}
 		}
 
-		self::$chosen[ $type ] = (int) apply_filters( 'raw_addons_builder_template_id', $best_id, $type );
+		self::$chosen[ $type ] = (int) apply_filters( 'raw_addons_builder_template_id', $best_id, $type ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 
 		return self::$chosen[ $type ];
 	}
@@ -84,7 +84,7 @@ class Builder {
 		if ( ! in_array( $type, [ 'header', 'footer' ], true ) || ! self::check_builder_visibility( $type ) ) {
 			return false;
 		}
-		if ( false === apply_filters( "raw_addons_{$type}_builder_enable", true ) ) {
+		if ( false === apply_filters( "raw_addons_{$type}_builder_enable", true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			return false;
 		}
 

@@ -15,18 +15,39 @@ export function initSourceCode(root) {
 
     if (!btn || !codeEl) return;
 
+    const done = () => {
+      if (label) label.textContent = copiedText;
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        if (label) label.textContent = copyText;
+        btn.classList.remove('is-copied');
+      }, 2000);
+    };
+
+    // navigator.clipboard exists only on HTTPS (and localhost); plain-HTTP
+    // sites fall back to the older selection-based copy.
+    const legacyCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      return ok;
+    };
+
     btn.addEventListener('click', () => {
       const text = codeEl.textContent || '';
-      if (!navigator.clipboard) return;
 
-      navigator.clipboard.writeText(text).then(() => {
-        if (label) label.textContent = copiedText;
-        btn.classList.add('is-copied');
-        setTimeout(() => {
-          if (label) label.textContent = copyText;
-          btn.classList.remove('is-copied');
-        }, 2000);
-      });
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => { if (legacyCopy(text)) done(); });
+      } else if (legacyCopy(text)) {
+        done();
+      }
     });
   });
 }
