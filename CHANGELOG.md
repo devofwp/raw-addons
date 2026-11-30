@@ -1,6 +1,7 @@
 # Changelog
 
 = 4.1.1.1 ( UNRELEASE ) =
+New: Nav Menu "Fit items on one line" moves items that do not fit into "More".
 New: Current Date widget shows today's date, refreshed on cached pages.
 New: Site Logo "Text wordmark" mode with styled accent, marker and badge options.
 New: Section Heading widget: title, rule, marker, number, kicker and a "view all" link.

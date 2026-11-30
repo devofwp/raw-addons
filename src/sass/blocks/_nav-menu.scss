@@ -106,3 +106,30 @@
 		display: block;
 	}
 }
+
+// ---------------------------------------------------------------------------
+// "Fit items on one line" (menu.js moves what does not fit into "More")
+// ---------------------------------------------------------------------------
+// The Elementor wrapper may shrink below its content; otherwise a one-line
+// list widens the whole row instead of overflowing, and nothing moves.
+.elementor-widget.rnm-fit-host {
+	min-width: 0;
+}
+
+.raw-addons-nav-menu.rnm-fit {
+	// `.rnm-list > li { display: flex }` would beat the [hidden] attribute.
+	.rnm-list > li[hidden] {
+		display: none;
+	}
+
+	// The host sits at the end of the row: open towards the page, not off it.
+	.rnm-more-host > .rnm-submenu {
+		left: auto;
+		right: 0;
+	}
+
+	.rnm-more-host .rnm-submenu .rnm-submenu {
+		left: auto;
+		right: 100%;
+	}
+}

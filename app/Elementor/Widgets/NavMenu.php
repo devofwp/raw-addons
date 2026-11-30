@@ -98,6 +98,31 @@ class NavMenu extends ElementorBase {
 			]
 		);
 
+		$this->add_control(
+			'overflow_more',
+			[
+				'label'        => esc_html__( 'Fit Items On One Line', 'raw-addons' ),
+				'description'  => esc_html__( 'Items that do not fit move into a "More" dropdown, and come back when there is room. If the menu\'s last item is a parent linked to "#", its submenu is used instead.', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'condition'    => [ 'layout' => 'horizontal' ],
+			]
+		);
+
+		$this->add_control(
+			'overflow_label',
+			[
+				'label'     => esc_html__( '"More" Label', 'raw-addons' ),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => esc_html__( 'More', 'raw-addons' ),
+				'condition' => [
+					'layout'        => 'horizontal',
+					'overflow_more' => 'yes',
+				],
+			]
+		);
+
 		$this->add_responsive_control(
 			'align',
 			[

@@ -133,8 +133,132 @@ function syncCollapsed( widget ) {
 	if ( ! collapsed ) closeMenu( widget, false );
 }
 
+/**
+ * "Fit items on one line" — the priority+ pattern.
+ *
+ * Top-level items that do not fit move, from the end, into a "More" item's
+ * submenu, and move back when there is room again. The host is the menu's own
+ * last item when that is a placeholder parent (a link to "#" with a submenu, the
+ * way a "More" item is usually built in Appearance → Menus); otherwise it is the
+ * item the template ships in a <template>. Collapsed or vertical, everything goes
+ * back where it was: the panel lists the whole menu.
+ */
+const FIT_CLASS = 'rnm-fit';
+const MOVED     = 'rnmMoved';
+
+function overflows( list ) {
+	const items = [ ...list.children ].filter( ( li ) => ! li.hidden );
+
+	if ( items.length < 2 ) return false;
+
+	const box   = list.getBoundingClientRect();
+	const first = items[ 0 ].getBoundingClientRect();
+	const last  = items[ items.length - 1 ].getBoundingClientRect();
+
+	// Past either edge (a one-line list, or one aligned to the end), or a
+	// second row (the default list wraps).
+	return last.right > box.right + 1
+		|| first.left < box.left - 1
+		|| items.some( ( li ) => Math.abs( li.getBoundingClientRect().top - first.top ) > first.height / 2 );
+}
+
+function moreHost( widget, list ) {
+	if ( widget.rnmHost ) return widget.rnmHost;
+
+	const items = [ ...list.children ];
+
+	// Remember the order once, so items always come back to their own place.
+	items.forEach( ( li, i ) => {
+		li.dataset.rnmIndex = String( i );
+	} );
+
+	const last = items[ items.length - 1 ];
+	const link = last && last.querySelector( ':scope > a' );
+	const sub  = last && last.querySelector( ':scope > .rnm-submenu' );
+	const href = link ? ( link.getAttribute( 'href' ) || '' ).trim() : null;
+
+	if ( sub && ( '' === href || '#' === href ) ) {
+		last.classList.add( 'rnm-more-host' );
+		widget.rnmHost = { li: last, sub, own: true };
+
+		return widget.rnmHost;
+	}
+
+	const tpl = widget.querySelector( 'template.rnm-more-tpl' );
+
+	if ( ! tpl ) return null;
+
+	const li = tpl.content.firstElementChild.cloneNode( true );
+
+	list.appendChild( li );
+	widget.rnmHost = { li, sub: li.querySelector( ':scope > .rnm-submenu' ), own: false };
+
+	return widget.rnmHost;
+}
+
+function restoreItems( list, host ) {
+	const moved = [ ...host.sub.querySelectorAll( ':scope > li' ) ]
+		.filter( ( li ) => li.dataset[ MOVED ] );
+
+	moved.forEach( ( li ) => {
+		delete li.dataset[ MOVED ];
+		closeItem( li );
+
+		const index = Number( li.dataset.rnmIndex );
+		const next  = [ ...list.children ].find( ( other ) => other === host.li || Number( other.dataset.rnmIndex ) > index );
+
+		list.insertBefore( li, next || null );
+	} );
+}
+
+function fitMenu( widget ) {
+	if ( ! widget.classList.contains( FIT_CLASS ) ) return;
+
+	const list = widget.querySelector( ':scope > .rnm-list' );
+
+	if ( ! list ) return;
+
+	const host = moreHost( widget, list );
+
+	if ( ! host ) return;
+
+	// The Elementor wrapper must be allowed to shrink below its content, or a
+	// one-line list pushes the whole row wider instead of overflowing itself.
+	const wrap = widget.closest( '.elementor-widget' );
+
+	if ( wrap ) wrap.classList.add( 'rnm-fit-host' );
+
+	restoreItems( list, host );
+
+	if ( ! host.own ) host.li.hidden = true;
+
+	if ( widget.classList.contains( COLLAPSED_CLASS ) || widget.classList.contains( 'layout-vertical' ) ) return;
+
+	if ( ! overflows( list ) ) return;
+
+	if ( ! host.own ) host.li.hidden = false;
+
+	// From the end, each one to the top of the submenu: the order inside it is
+	// the menu's own, followed by the host's own children.
+	while ( overflows( list ) ) {
+		const candidates = [ ...list.children ].filter( ( li ) => li !== host.li && ! li.hidden );
+
+		// Down to "More" alone if it must: a narrow column beats a wrapped row.
+		if ( ! candidates.length ) break;
+
+		const li = candidates[ candidates.length - 1 ];
+
+		closeItem( li );
+		li.dataset[ MOVED ] = '1';
+		host.sub.insertBefore( li, host.sub.firstElementChild );
+	}
+}
+
 function syncAll() {
-	document.querySelectorAll( WIDGET ).forEach( syncCollapsed );
+	document.querySelectorAll( WIDGET ).forEach( ( widget ) => {
+		syncCollapsed( widget );
+		fitMenu( widget );
+	} );
 }
 
 /**
@@ -175,6 +299,24 @@ function bindDocument() {
 			const widget = closer.closest( WIDGET );
 
 			if ( widget ) closeMenu( widget, true );
+
+			return;
+		}
+
+		// The "More" item's link goes nowhere: it opens the submenu instead of
+		// jumping to the top of the page.
+		const moreLink = e.target.closest( '.rnm-more-link, .rnm-more-host > a[href="#"]' );
+
+		if ( moreLink ) {
+			e.preventDefault();
+
+			const button = moreLink.parentElement.querySelector( ':scope > .rnm-arrow' );
+
+			if ( button ) {
+				button.click();
+			} else {
+				moreLink.parentElement.classList.toggle( EXPANDED_CLASS );
+			}
 
 			return;
 		}
@@ -235,6 +377,13 @@ function bindDocument() {
 			closeMenu( widget, true );
 		} );
 	} );
+
+	// Item widths change when the web fonts arrive, after the first fit.
+	if ( document.fonts && document.fonts.ready ) {
+		document.fonts.ready.then( syncAll );
+	}
+
+	window.addEventListener( 'load', syncAll );
 
 	// Throttled to one check per frame: a drag-resize fires this continuously,
 	// and getComputedStyle() forces a style recalculation every time.

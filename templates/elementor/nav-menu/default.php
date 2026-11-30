@@ -64,6 +64,20 @@ $wrapper_classes = [
 	$rnm_hover ? 'open-hover' : 'open-click',
 ];
 
+// "Fit items on one line": the script moves what does not fit into a "More"
+// item. Its markup is built here, where the translations and the arrow icon
+// are, and handed to the script in a <template> it clones when needed.
+$rnm_more = ! $rnm_vert && 'yes' === ( $overflow_more ?? '' );
+if ( $rnm_more ) {
+	$wrapper_classes[] = 'rnm-fit';
+
+	$rnm_more_label = trim( (string) ( $overflow_label ?? '' ) );
+	$rnm_more_label = '' !== $rnm_more_label ? $rnm_more_label : __( 'More', 'raw-addons' );
+	$rnm_more_open  = esc_attr( sprintf( /* translators: %s: menu item title. */ __( 'Open submenu of %s', 'raw-addons' ), $rnm_more_label ) );
+	$rnm_more_close = esc_attr( sprintf( /* translators: %s: menu item title. */ __( 'Close submenu of %s', 'raw-addons' ), $rnm_more_label ) );
+	$rnm_more_icon  = $rnm_icon( $arrow_icon ?? [] );
+}
+
 $rnm_toggle_open  = $rnm_icon( $toggle_icon ?? [] );
 $rnm_toggle_close = $rnm_icon( $toggle_icon_active ?? [] );
 $rnm_toggle_text  = trim( (string) ( $toggle_text ?? '' ) );
@@ -115,4 +129,24 @@ $rnm_toggle_text  = trim( (string) ( $toggle_text ?? '' ) );
 	// walker's own additions are built with esc_attr__() and sprintf().
 	echo $rnm_html; // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
+
+	<?php if ( $rnm_more ) : ?>
+		<?php
+		// Same shape as a parent item from the walker: a link, the disclosure
+		// button, the submenu. The link goes nowhere, so when there is a button
+		// it is taken out of the tab order and hidden from screen readers — the
+		// button is the control. Without arrows the link is the only way in, and
+		// `:focus-within` opens the submenu.
+		?>
+		<template class="rnm-more-tpl">
+			<li class="menu-item menu-item-has-children rnm-more rnm-more-host" hidden>
+				<?php if ( $rnm_arrows ) : ?>
+					<a href="#" class="rnm-more-link" tabindex="-1" aria-hidden="true"><?php echo esc_html( $rnm_more_label ); ?></a><button type="button" class="rnm-arrow" aria-expanded="false" aria-label="<?php echo $rnm_more_open; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_attr() above. ?>" data-rnm-label-open="<?php echo $rnm_more_open; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_attr() above. ?>" data-rnm-label-close="<?php echo $rnm_more_close; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_attr() above. ?>"><?php echo $rnm_more_icon ? $rnm_more_icon : '<span class="rnm-caret" aria-hidden="true"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Icons_Manager output. ?></button>
+				<?php else : ?>
+					<a href="#" class="rnm-more-link" role="button" aria-haspopup="true"><?php echo esc_html( $rnm_more_label ); ?></a>
+				<?php endif; ?>
+				<ul class="sub-menu rnm-submenu"></ul>
+			</li>
+		</template>
+	<?php endif; ?>
 </nav>
