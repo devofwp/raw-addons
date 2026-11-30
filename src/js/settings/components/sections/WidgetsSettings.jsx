@@ -78,6 +78,12 @@ const MODULE_GROUPS = [
 				icon: FolderOpen,
 			},
 			{
+				key: 'rawadd_module_event_list',
+				label: 'Event List',
+				description: 'Upcoming events from posts with an event date.',
+				icon: CalendarDays,
+			},
+			{
 				key: 'rawadd_module_ajax_search',
 				label: 'Ajax Search',
 				description: 'Live search with real-time results.',
@@ -355,6 +361,18 @@ const MODULE_GROUPS = [
 				label: 'Section Title',
 				description: 'Styled section titles with subtitles.',
 				icon: Type,
+			},
+			{
+				key: 'rawadd_module_section_heading',
+				label: 'Section Heading',
+				description: 'News-style section head with rule, marker and a "view all" link.',
+				icon: Heading,
+			},
+			{
+				key: 'rawadd_module_current_date',
+				label: 'Current Date',
+				description: "Today's date for headers, kept fresh on cached pages.",
+				icon: CalendarDays,
 			},
 			{
 				key: 'rawadd_module_button',

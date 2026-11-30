@@ -151,6 +151,8 @@ class ElementorController {
 			'raw_addons_elemetor_widgets', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			value: [
 				'SectionTitle',
+				'SectionHeading',
+				'CurrentDate',
 				'Button',
 				'Slider',
 				'Marquee',
@@ -159,6 +161,7 @@ class ElementorController {
 				'Testimonial',
 				'PostGrid',
 				'ModernPostGrid',
+				'EventList',
 				'CategoryBlock',
 				'VideoIcon',
 				'Video',

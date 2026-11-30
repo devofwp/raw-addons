@@ -54,6 +54,8 @@ class WidgetRegistry {
 		self::$setting_map = (array) apply_filters( 'raw_addons_widget_setting_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			// Free widgets.
 			'SectionTitle'            => 'rawadd_module_section_title',
+			'SectionHeading'          => 'rawadd_module_section_heading',
+			'CurrentDate'             => 'rawadd_module_current_date',
 			'Button'                  => 'rawadd_module_button',
 			'Slider'                  => 'rawadd_module_slider',
 			'Marquee'                 => 'rawadd_module_marquee',
@@ -62,6 +64,7 @@ class WidgetRegistry {
 			'Testimonial'             => 'rawadd_module_testimonial',
 			'PostGrid'                => 'rawadd_module_post_grid',
 			'ModernPostGrid'          => 'rawadd_module_modern_post_grid',
+			'EventList'               => 'rawadd_module_event_list',
 			'CategoryBlock'           => 'rawadd_module_category_block',
 			'VideoIcon'               => 'rawadd_module_video_icon',
 			'Video'                   => 'rawadd_module_video',
@@ -234,6 +237,8 @@ class WidgetRegistry {
 
 		self::$css_map = (array) apply_filters( 'raw_addons_widget_css_map', [ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Prefixed with raw_addons.
 			'SectionTitle'            => 'section-title',
+			'SectionHeading'          => 'section-heading',
+			'CurrentDate'             => 'current-date',
 			'Button'                  => 'button',
 			'Slider'                  => 'slider',
 			'Marquee'                 => 'marquee',
@@ -242,6 +247,7 @@ class WidgetRegistry {
 			'Testimonial'             => 'testimonial',
 			'PostGrid'                => 'post-grid',
 			'ModernPostGrid'          => 'modern-post-grid',
+			'EventList'               => 'event-list',
 			'CategoryBlock'           => 'category-block',
 			'VideoIcon'               => 'video-icon',
 			'Video'                   => 'video',
@@ -334,6 +340,7 @@ class WidgetRegistry {
 			'FunFactor'         => 'fun-factor',
 			'IconCardGrid'      => 'icon-card-grid',
 			'PanelHeader'       => 'panel-header',
+			'CurrentDate'       => 'current-date',
 			'AnchorNav'         => 'anchor-nav',
 			'SidebarNav'        => 'sidebar-nav',
 			'ImageHoverEffect'  => 'image-hover-effect',
@@ -485,6 +492,7 @@ class WidgetRegistry {
 			// Post & Blog.
 			'PostGrid'                => 'post-blog',
 			'ModernPostGrid'          => 'post-blog',
+			'EventList'               => 'post-blog',
 			'CategoryBlock'           => 'post-blog',
 			'AjaxSearch'              => 'post-blog',
 			'PostSlider'              => 'post-blog',
@@ -532,6 +540,8 @@ class WidgetRegistry {
 
 			// Content.
 			'SectionTitle'            => 'content',
+			'SectionHeading'          => 'content',
+			'CurrentDate'             => 'content',
 			'Button'                  => 'content',
 			'InfoBox'                 => 'content',
 			'ListsItem'               => 'content',

@@ -38,9 +38,37 @@ class PostQuery {
 		}
 		$query = new WP_Query( self::prepare_query_args() );
 		// Remember what this widget shows, for later widgets with "Avoid duplicates".
-		self::$shown = array_values( array_unique( array_merge( self::$shown, array_map( 'intval', wp_list_pluck( $query->posts, 'ID' ) ) ) ) );
+		self::remember( $query );
 
 		return $query;
+	}
+
+	/**
+	 * Record the posts a widget shows, so later widgets with "Avoid duplicates" leave them out.
+	 * Public for post widgets that build their own WP_Query (Post Slider, Pro Post Flex…).
+	 *
+	 * @param WP_Query $query Query whose posts are rendered.
+	 *
+	 * @return void
+	 */
+	public static function remember( WP_Query $query ): void {
+		self::$shown = array_values( array_unique( array_merge( self::$shown, array_map( 'intval', wp_list_pluck( $query->posts, 'ID' ) ) ) ) );
+	}
+
+	/**
+	 * Add the posts shown so far on this page to post__not_in when "Avoid duplicates" is on.
+	 *
+	 * @param array $args Query args.
+	 * @param array $data Widget settings.
+	 *
+	 * @return array
+	 */
+	public static function exclude_shown( array $args, array $data ): array {
+		if ( 'on' === ( $data['avoid_duplicates'] ?? '' ) && self::$shown ) {
+			$args['post__not_in'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $args['post__not_in'] ?? [] ) ), self::$shown ) ) );
+		}
+
+		return $args;
 	}
 
 	/**
@@ -229,9 +257,7 @@ class PostQuery {
 				break;
 		}
 
-		if ( 'on' === ( self::$data['avoid_duplicates'] ?? '' ) && self::$shown ) {
-			$args['post__not_in'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $args['post__not_in'] ?? [] ) ), self::$shown ) ) );
-		}
+		$args = self::exclude_shown( $args, self::$data );
 
 		if ( ! empty( self::$data['author'] ) ) {
 			$args['author__in'] = array_map( 'intval', self::$data['author'] );

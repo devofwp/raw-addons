@@ -58,6 +58,7 @@ class SiteLogo extends ElementorBase {
 		$this->text_section();
 
 		$this->style_logo_section();
+		$this->style_wordmark_section();
 		$this->style_text_section();
 	}
 
@@ -84,7 +85,78 @@ class SiteLogo extends ElementorBase {
 				'options'     => [
 					'site'   => esc_html__( 'The site logo', 'raw-addons' ),
 					'custom' => esc_html__( 'An image chosen here', 'raw-addons' ),
+					'text'   => esc_html__( 'Text wordmark', 'raw-addons' ),
 				],
+			]
+		);
+
+		$this->add_control(
+			'wm_text',
+			[
+				'label'       => esc_html__( 'Wordmark Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'placeholder' => esc_html__( 'Site title', 'raw-addons' ),
+				'description' => esc_html__( 'Leave empty to use the site title.', 'raw-addons' ),
+				'dynamic'     => [ 'active' => true ],
+				'condition'   => [ 'logo_source' => 'text' ],
+			]
+		);
+
+		$this->add_control(
+			'wm_accent',
+			[
+				'label'       => esc_html__( 'Accent Text', 'raw-addons' ),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'description' => esc_html__( 'Optional second part styled on its own, e.g. "." or "Sport" or a tagline.', 'raw-addons' ),
+				'dynamic'     => [ 'active' => true ],
+				'condition'   => [ 'logo_source' => 'text' ],
+			]
+		);
+
+		$this->add_control(
+			'wm_accent_position',
+			[
+				'label'     => esc_html__( 'Accent Position', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'inline',
+				'options'   => [
+					'inline' => esc_html__( 'Right after the text', 'raw-addons' ),
+					'below'  => esc_html__( 'Below the text', 'raw-addons' ),
+				],
+				'condition' => [ 'logo_source' => 'text', 'wm_accent!' => '' ],
+			]
+		);
+
+		$this->add_control(
+			'wm_marker',
+			[
+				'label'     => esc_html__( 'Mark Before Text', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'none',
+				'options'   => [
+					'none'   => esc_html__( 'None', 'raw-addons' ),
+					'square' => esc_html__( 'Square', 'raw-addons' ),
+					'dot'    => esc_html__( 'Dot', 'raw-addons' ),
+					'bar'    => esc_html__( 'Bar', 'raw-addons' ),
+				],
+				'condition' => [ 'logo_source' => 'text' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'wm_accent_display',
+			[
+				'label'     => esc_html__( 'Show Accent', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '',
+				'options'   => [
+					''     => esc_html__( 'Show', 'raw-addons' ),
+					'none' => esc_html__( 'Hide', 'raw-addons' ),
+				],
+				'selectors' => [ '{{WRAPPER}} .rsl-wm-accent' => 'display: {{VALUE}};' ],
+				'condition' => [ 'logo_source' => 'text', 'wm_accent!' => '' ],
 			]
 		);
 
@@ -133,6 +205,7 @@ class SiteLogo extends ElementorBase {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'description' => esc_html__( 'Leave empty to use the image\'s own alt text, or the site title when it has none.', 'raw-addons' ),
+				'condition'   => [ 'logo_source!' => 'text' ],
 			]
 		);
 
@@ -176,6 +249,7 @@ class SiteLogo extends ElementorBase {
 				],
 				'description' => esc_html__( 'A header template often outlives the logo it was built with — or goes onto a site that has none yet.', 'raw-addons' ),
 				'separator'   => 'before',
+				'condition'   => [ 'logo_source!' => 'text' ],
 			]
 		);
 
@@ -186,8 +260,9 @@ class SiteLogo extends ElementorBase {
 		$this->start_controls_section(
 			'sec_text',
 			[
-				'label' => esc_html__( 'Site Title & Tagline', 'raw-addons' ),
-				'tab'   => Controls_Manager::TAB_CONTENT,
+				'label'     => esc_html__( 'Site Title & Tagline', 'raw-addons' ),
+				'tab'       => Controls_Manager::TAB_CONTENT,
+				'condition' => [ 'logo_source!' => 'text' ],
 			]
 		);
 
@@ -465,6 +540,100 @@ class SiteLogo extends ElementorBase {
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
+
+		$this->end_controls_section();
+	}
+
+	protected function style_wordmark_section() {
+		$this->start_controls_section(
+			'sec_style_wm',
+			[
+				'label'     => esc_html__( 'Wordmark', 'raw-addons' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [ 'logo_source' => 'text' ],
+			]
+		);
+
+		$this->add_group_control( Group_Control_Typography::get_type(), [ 'name' => 'wm_typo', 'selector' => '{{WRAPPER}} .rsl-wm' ] );
+		$this->add_control( 'wm_color', [ 'label' => esc_html__( 'Color', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .rsl-wm, {{WRAPPER}} .rsl-wm-link' => 'color: {{VALUE}};' ] ] );
+		$this->add_control( 'wm_color_hover', [ 'label' => esc_html__( 'Hover Color', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} a.rsl-wm-link:hover .rsl-wm-text' => 'color: {{VALUE}};' ] ] );
+
+		$this->add_control( 'wm_accent_heading', [ 'label' => esc_html__( 'Accent', 'raw-addons' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before', 'condition' => [ 'wm_accent!' => '' ] ] );
+		$this->add_group_control( Group_Control_Typography::get_type(), [ 'name' => 'wm_accent_typo', 'selector' => '{{WRAPPER}} .rsl-wm-accent', 'condition' => [ 'wm_accent!' => '' ] ] );
+		$this->add_control( 'wm_accent_color', [ 'label' => esc_html__( 'Color', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .rsl-wm-accent' => 'color: {{VALUE}};' ], 'condition' => [ 'wm_accent!' => '' ] ] );
+		$this->add_control( 'wm_accent_bg', [ 'label' => esc_html__( 'Background', 'raw-addons' ), 'description' => esc_html__( 'Turns the accent into a badge.', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .rsl-wm-accent' => 'background-color: {{VALUE}};' ], 'condition' => [ 'wm_accent!' => '' ] ] );
+		$this->add_responsive_control(
+			'wm_accent_pad',
+			[
+				'label'      => esc_html__( 'Padding', 'raw-addons' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em' ],
+				'selectors'  => [ '{{WRAPPER}} .rsl-wm-accent' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'condition'  => [ 'wm_accent!' => '' ],
+			]
+		);
+		$this->add_control(
+			'wm_accent_radius',
+			[
+				'label'      => esc_html__( 'Corner Radius', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 20 ] ],
+				'selectors'  => [ '{{WRAPPER}} .rsl-wm-accent' => 'border-radius: {{SIZE}}{{UNIT}};' ],
+				'condition'  => [ 'wm_accent!' => '' ],
+			]
+		);
+		$this->add_control(
+			'wm_accent_slant',
+			[
+				'label'        => esc_html__( 'Slanted', 'raw-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'selectors'    => [ '{{WRAPPER}} .rsl-wm-accent' => 'transform: skewX(-12deg);' ],
+				'condition'    => [ 'wm_accent!' => '' ],
+			]
+		);
+		$this->add_control(
+			'wm_valign',
+			[
+				'label'     => esc_html__( 'Vertical Align', 'raw-addons' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => '',
+				'options'   => [
+					''       => esc_html__( 'Baseline', 'raw-addons' ),
+					'center' => esc_html__( 'Middle', 'raw-addons' ),
+				],
+				'selectors' => [ '{{WRAPPER}} .rsl-wm' => '--rsl-wm-valign: {{VALUE}};' ],
+				'separator' => 'before',
+			]
+		);
+		$this->add_responsive_control(
+			'wm_accent_gap',
+			[
+				'label'      => esc_html__( 'Spacing', 'raw-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em' ],
+				'range'      => [ 'px' => [ 'min' => 0, 'max' => 30 ] ],
+				'selectors'  => [ '{{WRAPPER}} .rsl-wm' => '--rsl-wm-gap: {{SIZE}}{{UNIT}};' ],
+			]
+		);
+
+		$this->add_control( 'wm_mk_heading', [ 'label' => esc_html__( 'Mark', 'raw-addons' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before', 'condition' => [ 'wm_marker!' => 'none' ] ] );
+		$this->add_control( 'wm_mk_color', [ 'label' => esc_html__( 'Color', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .rsl-wm-mk' => 'background-color: {{VALUE}};' ], 'condition' => [ 'wm_marker!' => 'none' ] ] );
+		foreach ( [ 'w' => esc_html__( 'Width', 'raw-addons' ), 'h' => esc_html__( 'Height', 'raw-addons' ) ] as $k => $label ) {
+			$this->add_responsive_control(
+				'wm_mk_' . $k,
+				[
+					'label'      => $label,
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px' ],
+					'range'      => [ 'px' => [ 'min' => 2, 'max' => 40 ] ],
+					'selectors'  => [ '{{WRAPPER}} .rsl-wm' => '--rsl-wm-mk-' . $k . ': {{SIZE}}{{UNIT}};' ],
+					'condition'  => [ 'wm_marker!' => 'none' ],
+				]
+			);
+		}
+		$this->add_control( 'wm_mk_ring', [ 'label' => esc_html__( 'Ring Colour', 'raw-addons' ), 'description' => esc_html__( 'Optional soft ring around the mark.', 'raw-addons' ), 'type' => Controls_Manager::COLOR, 'selectors' => [ '{{WRAPPER}} .rsl-wm-mk' => 'box-shadow: 0 0 0 4px {{VALUE}};' ], 'condition' => [ 'wm_marker!' => 'none' ] ] );
 
 		$this->end_controls_section();
 	}

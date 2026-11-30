@@ -18,6 +18,10 @@
  * @var string $show_tagline
  * @var string $title_tag
  * @var string $text_position
+ * @var string $wm_text
+ * @var string $wm_accent
+ * @var string $wm_accent_position
+ * @var string $wm_marker
  */
 
 use RawAddons\Helper\LinkFns;
@@ -33,6 +37,34 @@ $rsl_link   = SiteLogoFns::link(
 	(string) ( $link_to ?? 'home' ),
 	is_array( $link_url ?? null ) ? $link_url : []
 );
+
+// Text wordmark: "Neuzin" plus an optional accent part ("." / "Sport" / a tagline below).
+if ( 'text' === ( $logo_source ?? 'site' ) ) {
+	$rsl_wm     = trim( (string) ( $wm_text ?? '' ) );
+	$rsl_wm     = '' !== $rsl_wm ? $rsl_wm : (string) get_bloginfo( 'name', 'display' );
+	$rsl_accent = trim( (string) ( $wm_accent ?? '' ) );
+	$rsl_below  = 'below' === ( $wm_accent_position ?? 'inline' );
+	$rsl_tags   = [ 'p', 'div', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ];
+	$rsl_tag    = strtolower( (string) ( $title_tag ?? 'p' ) );
+	$rsl_tag    = in_array( $rsl_tag, $rsl_tags, true ) ? $rsl_tag : 'p';
+	$rsl_marks  = [ 'square', 'dot', 'bar' ];
+	$rsl_mark   = in_array( $wm_marker ?? 'none', $rsl_marks, true ) ? $wm_marker : '';
+	$rsl_inner  = ( $rsl_mark ? '<span class="rsl-wm-mk is-' . esc_attr( $rsl_mark ) . '" aria-hidden="true"></span>' : '' )
+		. '<span class="rsl-wm-text">' . esc_html( $rsl_wm ) . '</span>'
+		. ( '' !== $rsl_accent ? '<span class="rsl-wm-accent">' . esc_html( $rsl_accent ) . '</span>' : '' );
+	?>
+	<div class="raw-addons-site-logo is-wordmark">
+		<<?php echo $rsl_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- whitelisted above. ?> class="rsl-wm<?php echo $rsl_below ? ' is-below' : ''; ?>">
+			<?php if ( '' !== $rsl_link['href'] ) : ?>
+				<a class="rsl-wm-link"<?php echo LinkFns::attributes( $rsl_link ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper. ?>><?php echo $rsl_inner; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></a>
+			<?php else : ?>
+				<span class="rsl-wm-link"><?php echo $rsl_inner; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></span>
+			<?php endif; ?>
+		</<?php echo $rsl_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- whitelisted above. ?>>
+	</div>
+	<?php
+	return;
+}
 
 $rsl_logo = 'custom' === $rsl_source
 	? SiteLogoFns::custom_image_html(

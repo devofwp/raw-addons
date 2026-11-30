@@ -4,6 +4,7 @@ namespace RawAddons\Controllers;
 
 defined( 'ABSPATH' ) || exit;
 
+use RawAddons\Helper\MetaBoxUi;
 use RawAddons\Traits\SingletonTraits;
 
 class PostMetaController {
@@ -77,105 +78,75 @@ class PostMetaController {
 			'center-25'     => __( 'From Top 25%', 'raw-addons' ),
 			'center-35'     => __( 'From Top 35%', 'raw-addons' ),
 		] );
+		MetaBoxUi::styles();
 		?>
-		<div class="raw-addons-meta">
-			<p>
-				<label for="<?php echo esc_attr( self::META_FORMAT ); ?>">
-					<strong><?php esc_html_e( 'Post Format', 'raw-addons' ); ?></strong>
-				</label>
-				<select name="<?php echo esc_attr( self::META_FORMAT ); ?>"
-				        id="<?php echo esc_attr( self::META_FORMAT ); ?>"
-				        class="widefat raw-addons-format-select">
+		<div class="rawmb raw-addons-meta">
+			<div class="rawmb-f">
+				<label class="rawmb-l" for="<?php echo esc_attr( self::META_FORMAT ); ?>"><?php esc_html_e( 'Post Format', 'raw-addons' ); ?></label>
+				<select name="<?php echo esc_attr( self::META_FORMAT ); ?>" id="<?php echo esc_attr( self::META_FORMAT ); ?>" class="raw-addons-format-select">
 					<?php foreach ( $formats as $value => $label ) : ?>
-						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $format, $value ); ?>>
-							<?php echo esc_html( $label ); ?>
-						</option>
+						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $format, $value ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
-			</p>
-
-			<p class="raw-addons-conditional" data-show-when="video">
-				<label for="<?php echo esc_attr( self::META_VIDEO ); ?>">
-					<strong><?php esc_html_e( 'Video URL', 'raw-addons' ); ?></strong>
-				</label>
-				<input type="url"
-				       name="<?php echo esc_attr( self::META_VIDEO ); ?>"
-				       id="<?php echo esc_attr( self::META_VIDEO ); ?>"
-				       class="widefat"
-				       value="<?php echo esc_attr( $video_url ); ?>"
-				       placeholder="<?php esc_attr_e( 'Enter Video URL', 'raw-addons' ); ?>">
-				<span class="description">
-					<?php esc_html_e( 'Enter video link from youtube, vimeo or any .mp4 link.', 'raw-addons' ); ?>
-				</span>
-			</p>
-
-			<p class="raw-addons-conditional" data-show-when="audio">
-				<label for="<?php echo esc_attr( self::META_AUDIO ); ?>">
-					<strong><?php esc_html_e( 'Audio URL', 'raw-addons' ); ?></strong>
-				</label>
-				<input type="url"
-				       name="<?php echo esc_attr( self::META_AUDIO ); ?>"
-				       id="<?php echo esc_attr( self::META_AUDIO ); ?>"
-				       class="widefat"
-				       value="<?php echo esc_attr( $audio_url ); ?>"
-				       placeholder="<?php esc_attr_e( 'Enter Audio URL', 'raw-addons' ); ?>">
-				<span class="description">
-					<?php esc_html_e( 'Enter audio link from soundcloud, spotify or any .mp3 link.', 'raw-addons' ); ?>
-				</span>
-			</p>
-
-			<div class="raw-addons-conditional" data-show-when="gallery">
-				<label><strong><?php esc_html_e( 'Choose Gallery', 'raw-addons' ); ?></strong></label>
-				<input type="hidden"
-				       name="<?php echo esc_attr( self::META_GALLERY ); ?>"
-				       id="raw_addons_gallery_input"
-				       value="<?php echo esc_attr( implode( ',', $gallery_ids ) ); ?>">
-				<ul id="raw_addons_gallery_preview" class="raw-addons-gallery-preview">
-					<?php foreach ( $gallery_ids as $id ) :
-						$thumb = wp_get_attachment_image( $id, 'thumbnail' );
-						if ( ! $thumb ) {
-							continue;
-						}
-						?>
-						<li data-id="<?php echo esc_attr( $id ); ?>">
-							<?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core wp_get_attachment_image() returns escaped markup; wp_kses_post() would strip srcset/sizes/decoding. ?>
-							<button type="button" class="raw-addons-gallery-remove" aria-label="<?php esc_attr_e( 'Remove', 'raw-addons' ); ?>">&times;</button>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-				<button type="button" class="button raw-addons-gallery-select">
-					<?php esc_html_e( 'Add / Edit Images', 'raw-addons' ); ?>
-				</button>
-				<span class="description"><?php esc_html_e( 'Choose gallery images', 'raw-addons' ); ?></span>
 			</div>
 
-			<p>
-				<label for="<?php echo esc_attr( self::META_IMG_POSITION ); ?>">
-					<strong><?php esc_html_e( 'Image Position', 'raw-addons' ); ?></strong>
-				</label>
-				<select name="<?php echo esc_attr( self::META_IMG_POSITION ); ?>"
-				        id="<?php echo esc_attr( self::META_IMG_POSITION ); ?>"
-				        class="widefat">
+			<div class="rawmb-sub raw-addons-conditional" data-show-when="video" hidden>
+				<div class="rawmb-f">
+					<label class="rawmb-l" for="<?php echo esc_attr( self::META_VIDEO ); ?>"><?php esc_html_e( 'Video URL', 'raw-addons' ); ?></label>
+					<input type="url" name="<?php echo esc_attr( self::META_VIDEO ); ?>" id="<?php echo esc_attr( self::META_VIDEO ); ?>" value="<?php echo esc_attr( $video_url ); ?>" placeholder="https://">
+					<p class="rawmb-help"><?php esc_html_e( 'A YouTube or Vimeo link, or any .mp4 file.', 'raw-addons' ); ?></p>
+				</div>
+			</div>
+
+			<div class="rawmb-sub raw-addons-conditional" data-show-when="audio" hidden>
+				<div class="rawmb-f">
+					<label class="rawmb-l" for="<?php echo esc_attr( self::META_AUDIO ); ?>"><?php esc_html_e( 'Audio URL', 'raw-addons' ); ?></label>
+					<input type="url" name="<?php echo esc_attr( self::META_AUDIO ); ?>" id="<?php echo esc_attr( self::META_AUDIO ); ?>" value="<?php echo esc_attr( $audio_url ); ?>" placeholder="https://">
+					<p class="rawmb-help"><?php esc_html_e( 'A SoundCloud or Spotify link, or any .mp3 file.', 'raw-addons' ); ?></p>
+				</div>
+			</div>
+
+			<div class="rawmb-sub raw-addons-conditional" data-show-when="gallery" hidden>
+				<div class="rawmb-f">
+					<span class="rawmb-l"><?php esc_html_e( 'Gallery', 'raw-addons' ); ?></span>
+					<input type="hidden" name="<?php echo esc_attr( self::META_GALLERY ); ?>" id="raw_addons_gallery_input" value="<?php echo esc_attr( implode( ',', $gallery_ids ) ); ?>">
+					<ul id="raw_addons_gallery_preview" class="raw-addons-gallery-preview">
+						<?php
+						foreach ( $gallery_ids as $id ) :
+							$thumb = wp_get_attachment_image( $id, 'thumbnail' );
+							if ( ! $thumb ) {
+								continue;
+							}
+							?>
+							<li data-id="<?php echo esc_attr( $id ); ?>">
+								<?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core wp_get_attachment_image() returns escaped markup; wp_kses_post() would strip srcset/sizes/decoding. ?>
+								<button type="button" class="raw-addons-gallery-remove" aria-label="<?php esc_attr_e( 'Remove', 'raw-addons' ); ?>">&times;</button>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<div class="rawmb-actions">
+						<button type="button" class="button raw-addons-gallery-select"><?php esc_html_e( 'Add / Edit Images', 'raw-addons' ); ?></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="rawmb-f">
+				<label class="rawmb-l" for="<?php echo esc_attr( self::META_IMG_POSITION ); ?>"><?php esc_html_e( 'Image Position', 'raw-addons' ); ?></label>
+				<select name="<?php echo esc_attr( self::META_IMG_POSITION ); ?>" id="<?php echo esc_attr( self::META_IMG_POSITION ); ?>">
 					<?php foreach ( $positions as $value => $label ) : ?>
-						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $img_position, $value ); ?>>
-							<?php echo esc_html( $label ); ?>
-						</option>
+						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $img_position, $value ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<span class="description">
-					<?php esc_html_e( 'Change image y-position. Applies everywhere this post is shown.', 'raw-addons' ); ?>
-				</span>
-			</p>
+				<p class="rawmb-help"><?php esc_html_e( 'Which part of the featured image stays in view when it is cropped. Applies everywhere this post is shown.', 'raw-addons' ); ?></p>
+			</div>
 		</div>
 
 		<style>
-			.raw-addons-meta .raw-addons-conditional { display: none; margin-top: 10px; }
-			/* Fit the editor sidebar: selects there are content-box, so width:100% plus padding overflowed. */
-			.raw-addons-meta select, .raw-addons-meta input[type="url"], .raw-addons-meta input[type="text"] { box-sizing: border-box; max-width: 100%; }
-			.raw-addons-gallery-preview { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
-			.raw-addons-gallery-preview li { position: relative; width: 60px; height: 60px; }
-			.raw-addons-gallery-preview img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
-			.raw-addons-gallery-remove { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border: 0; border-radius: 50%; background: #d63638; color: #fff; cursor: pointer; line-height: 1; padding: 0; font-size: 14px; }
+			.raw-addons-gallery-preview { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+			.raw-addons-gallery-preview:empty { display: none; }
+			.raw-addons-gallery-preview li { position: relative; width: 56px; height: 56px; margin: 0; }
+			.raw-addons-gallery-preview img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+			.raw-addons-gallery-remove { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #d63638; color: #fff; font-size: 14px; line-height: 1; cursor: pointer; }
 		</style>
 
 		<script>
@@ -187,7 +158,7 @@ class PostMetaController {
 					function toggleConditionals() {
 						var format = $wrap.find('.raw-addons-format-select').val();
 						$wrap.find('.raw-addons-conditional').each(function () {
-							$(this).toggle($(this).attr('data-show-when') === format);
+							this.hidden = $(this).attr('data-show-when') !== format;
 						});
 					}
 
@@ -222,12 +193,11 @@ class PostMetaController {
 								var a = att.toJSON();
 								ids.push(a.id);
 								var thumb = (a.sizes && a.sizes.thumbnail) ? a.sizes.thumbnail.url : a.url;
-								$preview.append(
-									'<li data-id="' + a.id + '">' +
-									'<img src="' + thumb + '" alt="">' +
-									'<button type="button" class="raw-addons-gallery-remove">&times;</button>' +
-									'</li>'
-								);
+								// Build nodes, not an HTML string: the URL comes from attachment data.
+								$('<li>').attr('data-id', parseInt(a.id, 10))
+									.append($('<img alt="">').attr('src', thumb))
+									.append($('<button type="button" class="raw-addons-gallery-remove">&times;</button>').attr('aria-label', '<?php echo esc_js( __( 'Remove', 'raw-addons' ) ); ?>'))
+									.appendTo($preview);
 							});
 							$('#raw_addons_gallery_input').val(ids.join(','));
 						});

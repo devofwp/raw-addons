@@ -71,6 +71,7 @@ final class Init {
 		Api\RestApi::instance();
 		Controllers\ScriptController::instance();
 		Controllers\PostMetaController::instance();
+		Controllers\EventMetaController::instance();
 		Controllers\GutenbergController::instance();
 
 		if ( is_admin() ) {

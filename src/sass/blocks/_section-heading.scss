@@ -1,0 +1,223 @@
+// Section Heading
+.rsh {
+  --rsh-gap: 16px;
+  --rsh-valign: baseline;
+  --rsh-halign: start;
+  --rsh-rule: currentColor;
+  --rsh-rule-w: 2px;
+  --rsh-rule-s: solid;
+  --rsh-space: 12px;
+  --rsh-accent: var(--e-global-color-accent, #d6336c);
+  --rsh-acc-w: 44px;
+  --rsh-acc-h: 3px;
+  --rsh-mk-gap: 10px;
+  --rsh-mk-r: 0px;
+  --rsh-num-gap: 12px;
+  --rsh-kicker-gap: 8px;
+  --rsh-icon-gap: 0.35em;
+
+  position: relative;
+  min-width: 0;
+
+  // Default marker size per shape; the Width / Height controls override them.
+  --rsh-mk-dw: 10px;
+  --rsh-mk-dh: 10px;
+  &.rsh--mk-bar {
+    --rsh-mk-dw: 4px;
+    --rsh-mk-dh: 0.9em;
+  }
+  &.rsh--mk-slant {
+    --rsh-mk-dw: 0.4em;
+    --rsh-mk-dh: 0.85em;
+  }
+}
+
+.rsh--row {
+  display: flex;
+  align-items: var(--rsh-valign);
+  justify-content: space-between;
+  gap: var(--rsh-gap);
+}
+
+.rsh--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--rsh-halign);
+  gap: var(--rsh-gap);
+  text-align: var(--rsh-halign);
+
+  .rsh-main {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--rsh-halign);
+  }
+}
+
+.rsh-main {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+// Rule.
+.rsh--line-top {
+  border-top: var(--rsh-rule-w) var(--rsh-rule-s) var(--rsh-rule);
+  padding-top: var(--rsh-space);
+}
+
+.rsh--line-bottom {
+  border-bottom: var(--rsh-rule-w) var(--rsh-rule-s) var(--rsh-rule);
+  padding-bottom: var(--rsh-space);
+}
+
+.rsh-fill {
+  flex: 1 1 auto;
+  align-self: center;
+  min-width: 24px;
+  border-top: var(--rsh-rule-w) var(--rsh-rule-s) var(--rsh-rule);
+}
+
+.rsh--line-between.rsh--stack .rsh-fill {
+  align-self: stretch;
+}
+
+// Accent bar sitting on the rule.
+.rsh--acc-rule::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc((var(--rsh-rule-w) + var(--rsh-acc-h)) / -2);
+  width: var(--rsh-acc-w);
+  height: var(--rsh-acc-h);
+  background: var(--rsh-accent);
+}
+
+.rsh--acc-rule.rsh--line-none::after {
+  bottom: calc(var(--rsh-acc-h) * -1);
+}
+
+.rsh--acc-rule.rsh--line-top::after {
+  top: calc((var(--rsh-rule-w) + var(--rsh-acc-h)) / -2);
+  bottom: auto;
+}
+
+// Accent bar under the title.
+.rsh-acc {
+  display: block;
+  width: var(--rsh-acc-w);
+  height: var(--rsh-acc-h);
+  margin-top: var(--rsh-space);
+  background: var(--rsh-accent);
+}
+
+// Title.
+.rsh-kicker {
+  margin-bottom: var(--rsh-kicker-gap);
+  color: var(--rsh-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.rsh .rsh-title {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  line-height: 1.15;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+}
+
+.rsh--stack .rsh-title {
+  justify-content: var(--rsh-halign);
+}
+
+.rsh-title-text {
+  min-width: 0;
+}
+
+.rsh-num {
+  flex: 0 0 auto;
+  margin-inline-end: var(--rsh-num-gap);
+  font-variant-numeric: tabular-nums;
+}
+
+.rsh-mk {
+  flex: 0 0 auto;
+  align-self: center;
+  width: var(--rsh-mk-w, var(--rsh-mk-dw));
+  height: var(--rsh-mk-h, var(--rsh-mk-dh));
+  border-radius: var(--rsh-mk-r);
+  background: var(--rsh-mk, var(--rsh-accent));
+  margin-inline-end: var(--rsh-mk-gap);
+
+  .rsh-title-text + &,
+  .rsh-num + & {
+    margin-inline: var(--rsh-mk-gap) 0;
+  }
+}
+
+.rsh--mk-dot .rsh-mk {
+  border-radius: 50%;
+}
+
+.rsh--mk-slant .rsh-mk {
+  transform: skewX(-14deg);
+}
+
+// "More" link.
+.rsh .rsh-more {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: var(--rsh-icon-gap);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.rsh-title a .rsh-icon {
+  margin-inline-start: var(--rsh-icon-gap);
+}
+
+.rsh-icon {
+  display: inline-flex;
+  transition: transform 0.2s;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+}
+
+.rsh-more:hover .rsh-icon,
+.rsh-title a:hover .rsh-icon {
+  transform: translateX(2px);
+}
+
+.rsh-u-always .rsh-more-text,
+.rsh-u-hover:hover .rsh-more-text,
+.rsh-u-hover:focus-visible .rsh-more-text {
+  text-decoration: underline;
+  text-decoration-color: var(--rsh-ul-c, currentColor);
+  text-decoration-thickness: var(--rsh-ul-w, 1px);
+  text-underline-offset: var(--rsh-ul-o, 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsh-icon,
+  .rsh .rsh-more,
+  .rsh .rsh-title a {
+    transition: none;
+  }
+}

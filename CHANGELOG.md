@@ -1,6 +1,13 @@
 # Changelog
 
 = 4.1.1.1 ( UNRELEASE ) =
+New: Current Date widget shows today's date, refreshed on cached pages.
+New: Site Logo "Text wordmark" mode with styled accent, marker and badge options.
+New: Section Heading widget: title, rule, marker, number, kicker and a "view all" link.
+Tweak: Cleaner Post Format and Event Details boxes that fit the editor sidebar.
+New: Event List widget shows upcoming events from posts, with date badges and full styling.
+New: "Event Details" box on posts to set an event's date, time and venue.
+Fix: "Avoid duplicates" now also works for Raw Addons Pro Post Flex and Post Slider widgets.
 Fix: Missing widget icons in the Elementor panel; restored the Lucide icon font.
 Fix: Category colors set in Raw Addons Pro now show on post category badges.
 Fix: Post widgets now respect the selected categories, tags and other taxonomy filters.

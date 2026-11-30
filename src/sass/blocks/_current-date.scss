@@ -1,0 +1,31 @@
+// Current Date
+.rcd {
+  --rcd-gap: 6px;
+  --rcd-align: start;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: var(--rcd-align);
+  gap: 0 var(--rcd-gap);
+  line-height: 1.35;
+  text-align: var(--rcd-align);
+}
+
+.rcd--stacked {
+  flex-direction: column;
+  align-items: var(--rcd-align);
+  gap: 0;
+
+  .rcd-after {
+    margin-top: var(--rcd-gap);
+  }
+}
+
+.rcd-date {
+  font-weight: 600;
+}
+
+.rcd-sep {
+  opacity: 0.6;
+}

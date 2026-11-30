@@ -96,3 +96,48 @@
 		transition: none;
 	}
 }
+
+// Text wordmark.
+.raw-addons-site-logo .rsl-wm {
+	--rsl-wm-gap: 0;
+
+	margin: 0;
+	line-height: 1;
+
+	.rsl-wm-link {
+		display: inline-flex;
+		align-items: var(--rsl-wm-valign, baseline);
+		gap: var(--rsl-wm-gap);
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	&.is-below .rsl-wm-link {
+		flex-direction: column;
+		align-items: var(--rsl-align);
+	}
+
+	.rsl-wm-accent {
+		display: inline-block;
+		color: var(--e-global-color-accent, currentColor);
+		line-height: 1;
+	}
+
+	.rsl-wm-mk {
+		flex: 0 0 auto;
+		align-self: center;
+		width: var(--rsl-wm-mk-w, 10px);
+		height: var(--rsl-wm-mk-h, 10px);
+		background: var(--e-global-color-accent, currentColor);
+
+		&.is-dot {
+			border-radius: 50%;
+		}
+
+		&.is-bar {
+			width: var(--rsl-wm-mk-w, 6px);
+			height: var(--rsl-wm-mk-h, 0.8em);
+		}
+	}
+}
