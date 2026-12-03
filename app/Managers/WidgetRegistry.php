@@ -106,6 +106,7 @@ class WidgetRegistry {
 			'ButtonGroup'             => 'rawadd_module_button_group',
 			'SpecTable'               => 'rawadd_module_spec_table',
 			'Changelog'               => 'rawadd_module_changelog',
+			'StatusBars'              => 'rawadd_module_status_bars',
 			'SidebarNav'              => 'rawadd_module_sidebar_nav',
 			'LogoGrid'                => 'rawadd_module_logo_grid',
 			'TableOfContent'          => 'rawadd_module_table_of_content',
@@ -285,6 +286,7 @@ class WidgetRegistry {
 			'ButtonGroup'             => 'button-group',
 			'SpecTable'               => 'spec-table',
 			'Changelog'               => 'changelog',
+			'StatusBars'              => 'status-bars',
 			'SidebarNav'              => 'sidebar-nav',
 			'LogoGrid'                => 'logo-grid',
 			'DataTable'               => 'data-table',
@@ -578,6 +580,7 @@ class WidgetRegistry {
 			'ButtonGroup'             => 'buttons',
 			'SpecTable'               => 'data',
 			'Changelog'               => 'data',
+			'StatusBars'              => 'data',
 			'SidebarNav'              => 'navigation',
 			'PromoBox'                => 'cards',
 

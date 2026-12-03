@@ -1,6 +1,7 @@
 # Changelog
 
 = 4.1.1.1 ( UNRELEASE ) =
+New: Status Bars widget shows uptime as daily bars with coloured incidents.
 New: Nav Menu "Fit items on one line" moves items that do not fit into "More".
 New: Current Date widget shows today's date, refreshed on cached pages.
 New: Site Logo "Text wordmark" mode with styled accent, marker and badge options.

@@ -200,6 +200,7 @@ class ElementorController {
 				'ButtonGroup',
 				'SpecTable',
 				'Changelog',
+				'StatusBars',
 				'SidebarNav',
 				'LogoGrid',
 				'DataTable',

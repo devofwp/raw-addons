@@ -1084,6 +1084,12 @@ const MODULE_GROUPS = [
 				icon: FileClock,
 			},
 			{
+				key: 'rawadd_module_status_bars',
+				label: 'Status Bars',
+				description: 'Uptime strip with one bar per day and coloured incidents.',
+				icon: Activity,
+			},
+			{
 				key: 'rawadd_module_source_code',
 				label: 'Source Code',
 				description: 'Syntax-highlighted code block.',

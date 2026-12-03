@@ -1,0 +1,85 @@
+// Status Bars: uptime strip, one bar per day.
+.rsb {
+  --rsb-h: 40px;
+  --rsb-gap: 3px;
+  --rsb-radius: 3px;
+  --rsb-ok: #12a06a;
+  --rsb-minor: #e8a33b;
+  --rsb-major: #e5673b;
+  --rsb-outage: #d63b3b;
+  --rsb-muted: #6b7280;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rsb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.rsb-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.rsb-meta,
+.rsb-foot {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rsb-muted);
+}
+
+.rsb-figure {
+  color: inherit;
+  font-weight: 700;
+}
+
+.rsb-sep {
+  margin: 0 6px;
+}
+
+.rsb-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--rsb-gap);
+  height: var(--rsb-h);
+}
+
+.rsb-bar {
+  flex: 1 1 0;
+  min-width: 1px;
+  height: 100%;
+  border-radius: var(--rsb-radius);
+  background: var(--rsb-ok);
+  opacity: .85;
+  transition: opacity .2s;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &.is-minor { background: var(--rsb-minor); }
+  &.is-major { background: var(--rsb-major); }
+  &.is-outage { background: var(--rsb-outage); }
+}
+
+.rsb-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -6px;
+  font-size: 12.5px;
+  color: var(--rsb-muted);
+}
+
+@media (max-width: 767px) {
+  .rsb {
+    --rsb-gap: 1px;
+  }
+}
